@@ -61,6 +61,33 @@ body {
   height: 100%;
   z-index: 0;
   display: block;
+  /* Nền thật: bình minh sương mỏng trên đồi thông Đà Lạt (Phi Long / Pexels).
+     Canvas vẽ trong suốt (alpha) nên ảnh này phủ toàn bộ phía sau cảnh 3D,
+     kèm lớp phủ tối nhẹ + tối dần ở đáy để khung ảnh địa danh vẫn nổi nhất. */
+  background-color: #0b1026;
+  background-image:
+    linear-gradient(180deg,
+      rgba(11, 16, 38, .46) 0%,
+      rgba(11, 16, 38, .22) 30%,
+      rgba(11, 16, 38, .42) 62%,
+      rgba(11, 16, 38, .78) 88%,
+      rgba(11, 16, 38, .92) 100%),
+    url('../images/dalat-dawn-3d.webp');
+  background-position: center center, center 42%;
+  background-size: cover, cover;
+  background-repeat: no-repeat, no-repeat;
+}
+@media (max-width: 820px) {
+  #scene3d {
+    background-image:
+      linear-gradient(180deg,
+        rgba(11, 16, 38, .44) 0%,
+        rgba(11, 16, 38, .24) 34%,
+        rgba(11, 16, 38, .55) 70%,
+        rgba(11, 16, 38, .92) 100%),
+      url('../images/dalat-dawn-3d-sm.webp');
+    background-position: center center, center 38%;
+  }
 }
 
 main { position: relative; z-index: 1; }
@@ -98,6 +125,30 @@ main { position: relative; z-index: 1; }
   backdrop-filter: blur(12px);
   border-bottom: 1px solid rgba(255,255,255,.08);
 }
+/* Breadcrumb: Dạo Việt › Đà Lạt (Dạo Việt = logo, dẫn về index.html) */
+.topnav .crumbs {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  font-size: .84rem;
+  color: #8fa0d0;
+  white-space: nowrap;
+}
+.topnav .crumb-home {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #fff;
+  text-decoration: none;
+  padding: 6px 2px;
+}
+.topnav .crumb-home:hover { color: #f6c453; }
+.topnav .crumb-sep { color: #5a6690; }
+.topnav .crumb-cur { color: #f6c453; font-weight: 600; }
+
 /* Hai nút điều hướng: ← Đà Lạt (bước trước) và Dạo Việt (trang chủ lớn) */
 .topnav .nav-left {
   display: flex;
@@ -424,6 +475,22 @@ main { position: relative; z-index: 1; }
   font-weight: 300;
 }
 
+/* ---------- Màn hình thấp (1366×768, 1280×800…): thẻ gọn lại để đọc trọn
+   ở zoom 100%, không phải thu nhỏ trình duyệt xuống 90%. Chỉ áp cho desktop;
+   màn cao từ 831px trở lên giữ nguyên tỉ lệ cũ. ---------- */
+@media (min-width: 821px) and (max-height: 830px) {
+  .landmark { padding: 5vh 6vw; }
+  .card { padding: 20px 26px 18px; }
+  .card-top { margin-bottom: 8px; }
+  .card h2 { font-size: 2rem; }
+  .subtitle { margin: 2px 0 10px; }
+  .card p { font-size: .9rem; line-height: 1.62; margin-bottom: 8px; }
+  .stats { gap: 8px; margin: 12px 0 14px; }
+  .stat { padding: 8px 12px; }
+  .card-img img { height: 148px; }
+  .card-img figcaption { margin-top: 6px; font-size: .74rem; }
+}
+
 /* ---------- Phần mẹo du lịch + kết thúc ---------- */
 .tips::before {
   content: '';
@@ -609,6 +676,10 @@ main { position: relative; z-index: 1; }
 }
 
 /* Máy rất nhỏ */
+@media (max-width: 560px) {
+  .topnav .crumb-sep, .topnav .crumb-cur { display: none; }
+  .topnav .crumb-home { font-size: .88rem; }
+}
 @media (max-width: 420px) {
   .card p { font-size: .81rem; }
   .card-img img { height: 104px; }
