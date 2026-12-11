@@ -28,14 +28,18 @@ h2 {
   position: relative;
   padding: 70px 20px;
   text-align: center;
+  overflow: hidden;            /* chặn tràn ngang do .hero-bg phóng to */
 }
 .hero-bg {
   position: absolute;
   inset: 0;
-  background: url('../images/langbiang.jpg') center/cover no-repeat;
+  background: url('../images/langbiang-hero.webp') center/cover no-repeat;
   opacity: .55;
   transform: scale(1.06);
   animation: heroZoom 26s ease-in-out infinite alternate;
+}
+@media (max-width: 760px) {
+  .hero-bg { background-image: url('../images/langbiang-hero-sm.webp'); }
 }
 @keyframes heroZoom {
   from { transform: scale(1.04); }
@@ -244,7 +248,7 @@ h2 {
   color: #7f8cbd;
   font-weight: 300;
 }
-.credit a { color: #9fb4ea; text-decoration: none; border-bottom: 1px dotted rgba(159,180,234,.6); word-break: break-all; }
+.credit a { color: #9fb4ea; text-decoration: none; border-bottom: 1px dotted rgba(159,180,234,.6); overflow-wrap: break-word; }
 .credit a:hover { color: #fff; }
 .credit .author { color: #f6c453; font-weight: 600; }
 

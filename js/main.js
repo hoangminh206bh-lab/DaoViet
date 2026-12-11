@@ -11,15 +11,15 @@
 
   /* ---------- Danh sách địa danh (khớp thứ tự với dalat-3d.html) ---------- */
   var LANDMARKS = [
-    { main: 'images/xuanhuong.jpg', sub: 'images/xuanhuong-2.jpg' }, // 1. Hồ Xuân Hương
-    { main: 'images/lamvien.jpg',   sub: 'images/lamvien-2.jpg' },   // 2. Quảng trường Lâm Viên
-    { main: 'images/langbiang.jpg', sub: 'images/langbiang-2.jpg' }, // 3. Núi Langbiang
-    { main: 'images/caudat.jpg',    sub: 'images/caudat-2.jpg' },    // 4. Đồi chè Cầu Đất
-    { main: 'images/ga.jpg',        sub: 'images/ga-2.jpg' },        // 5. Ga Đà Lạt
-    { main: 'images/dinh.jpg',      sub: 'images/dinh-2.jpg' },      // 6. Dinh Bảo Đại
-    { main: 'images/datanla.jpg',   sub: 'images/datanla-2.jpg' },   // 7. Thác Datanla
-    { main: 'images/crazy.jpg',     sub: 'images/crazy-2.jpg' },     // 8. Crazy House
-    { main: 'images/truclam.jpg',   sub: 'images/truclam-2.jpg' }    // 9. Thiền viện Trúc Lâm
+    { main: 'images/tex/xuanhuong.webp', sub: 'images/xuanhuong-2.webp' }, // 1. Hồ Xuân Hương
+    { main: 'images/tex/lamvien.webp',   sub: 'images/lamvien-2.webp' },   // 2. Quảng trường Lâm Viên
+    { main: 'images/tex/langbiang.webp', sub: 'images/langbiang-2.webp' }, // 3. Núi Langbiang
+    { main: 'images/tex/caudat.webp',    sub: 'images/caudat-2.webp' },    // 4. Đồi chè Cầu Đất
+    { main: 'images/tex/ga.webp',        sub: 'images/ga-2.webp' },        // 5. Ga Đà Lạt
+    { main: 'images/tex/dinh.webp',      sub: 'images/dinh-2.webp' },      // 6. Dinh Bảo Đại
+    { main: 'images/tex/datanla.webp',   sub: 'images/datanla-2.webp' },   // 7. Thác Datanla
+    { main: 'images/tex/crazy.webp',     sub: 'images/crazy-2.webp' },     // 8. Crazy House
+    { main: 'images/tex/truclam.webp',   sub: 'images/truclam-2.webp' }    // 9. Thiền viện Trúc Lâm
   ];
 
   // Không để trình duyệt tự khôi phục vị trí cuộn cũ khi mở lại trang
@@ -328,7 +328,7 @@
 
   /* Khung ảnh lớn ở cuối hành trình (nền cho phần mẹo du lịch) */
   var lastZ = frameZ(LANDMARKS.length - 1);
-  loader.load('images/langbiang.jpg', function (tex) {
+  loader.load('images/langbiang.webp', function (tex) {
     var f = makeFrame(tex, 14, 8, 0xf6c453);
     f.position.set(0, 3.4, lastZ - 24);
     scene.add(f);

@@ -74,11 +74,11 @@ body {
 .hero-bg {
   position: absolute;
   inset: 0;
-  background: #0d1730 url('../images/dalat-dawn.jpg') center/cover no-repeat;
+  background: #0d1730 url('../images/dalat-dawn.webp') center/cover no-repeat;
 }
 /* Điện thoại dọc: dùng bản cắt dọc cho khung hình chặt hơn */
 @media (max-aspect-ratio: 3/4) {
-  .hero-bg { background-image: url('../images/dalat-dawn-tall.jpg'); }
+  .hero-bg { background-image: url('../images/dalat-dawn-tall.webp'); }
 }
 .hero-bg::after {
   content: '';

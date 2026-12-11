@@ -219,8 +219,11 @@ main { position: relative; z-index: 1; }
 .hero-bg {
   position: absolute;
   inset: 0;
-  background: url('../images/langbiang.jpg') center/cover no-repeat;
+  background: url('../images/langbiang-hero.webp') center/cover no-repeat;
   opacity: .3;
+}
+@media (max-width: 760px) {
+  .hero-bg { background-image: url('../images/langbiang-hero-sm.webp'); }
 }
 .hero-bg::after {
   content: '';
