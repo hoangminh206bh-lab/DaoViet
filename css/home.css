@@ -237,7 +237,16 @@ h2 {
   margin-bottom: 6px;
 }
 .footer p { color: #aebadd; font-weight: 300; margin-bottom: 22px; }
-.credit { margin-top: 30px; font-size: .8rem; color: #7f8cbd; }
+.credit {
+  margin-top: 26px;
+  font-size: .8rem;
+  line-height: 1.75;
+  color: #7f8cbd;
+  font-weight: 300;
+}
+.credit a { color: #9fb4ea; text-decoration: none; border-bottom: 1px dotted rgba(159,180,234,.6); word-break: break-all; }
+.credit a:hover { color: #fff; }
+.credit .author { color: #f6c453; font-weight: 600; }
 
 /* ---------- Hiệu ứng hiện dần ---------- */
 .reveal {

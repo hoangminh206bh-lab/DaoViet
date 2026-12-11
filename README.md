@@ -3,6 +3,10 @@
 Website giới thiệu Đà Lạt với **trang chủ** và **trang tour 3D bay xuyên sương mù**.
 Toàn bộ chạy offline bằng VS Code / trình duyệt, không cần cài đặt gì thêm.
 
+- **Thiết kế & thực hiện:** Hoàng Văn Minh
+- **Nguồn ảnh:** https://01a21059-f2cf-7950-ba8c-0959b0008934.arena.site/images
+  (18 ảnh Đà Lạt thật, mỗi địa danh 2 ảnh, đã tải sẵn về thư mục `images/`)
+
 ## Cấu trúc dự án
 
 ```
@@ -93,6 +97,12 @@ Camera hoạt động theo **từng chặng bay**, không trượt đều:
 
 - Ba.js r128 phiên bản local (`libs/three.min.js`) → không cần internet khi chạy.
 - Ảnh Đà Lạt thật nằm trong `images/`, mỗi địa danh 2 ảnh: `ten.jpg` và `ten-2.jpg`.
+  Toàn bộ ảnh tải từ https://01a21059-f2cf-7950-ba8c-0959b0008934.arena.site/images
+- **Tối ưu cho điện thoại:** tự nhận diện màn hình nhỏ để giảm số cây/sương/sao,
+  dùng vật liệu nhẹ (Lambert), bỏ hiệu ứng blur nền của thẻ và giới hạn vẽ 3D ~30 khung/giây
+  → cuộn mượt hơn nhiều trên máy yếu.
+- **Đồng bộ camera – nội dung:** camera chỉ bay sang cảnh mới khi thẻ nội dung của địa danh
+  hiện tại đã đi qua tâm màn hình, nên ảnh minh hoạ cuối thẻ không bị cảnh 3D "vượt mặt".
 - Muốn thêm địa danh mới: thêm 2 ảnh vào `images/`, thêm một `<section class="landmark" id="lm-10">`
   trong `dalat-3d.html`, thêm dòng vào mảng `LANDMARKS` và `dotTitles` trong `js/main.js`,
   thêm một thẻ vào `index.html`.

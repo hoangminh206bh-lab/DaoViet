@@ -21,16 +21,19 @@
     { main: 'images/truclam.jpg',   sub: 'images/truclam-2.jpg' }    // 9. Thiền viện Trúc Lâm
   ];
 
+  // Thiết bị di động / máy yếu: giảm chi tiết để cuộn mượt
+  var IS_LOW = window.matchMedia('(max-width: 820px), (pointer: coarse)').matches;
+
   var canvas = document.getElementById('scene3d');
   var renderer;
   try {
-    renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
+    renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: !IS_LOW, powerPreference: 'high-performance' });
   } catch (e) {
     canvas.style.display = 'none';
     document.getElementById('loader').classList.add('done');
     return;
   }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, IS_LOW ? 1 : 2));
   renderer.setSize(window.innerWidth, window.innerHeight);
 
   var scene = new THREE.Scene();
@@ -68,7 +71,7 @@
 
   var ground = new THREE.Mesh(
     new THREE.PlaneGeometry(150, 440),
-    new THREE.MeshStandardMaterial({ color: 0x22314f, roughness: 1, map: groundTexture() })
+    new THREE.MeshLambertMaterial({ color: 0x1c2942, map: groundTexture() })
   );
   ground.rotation.x = -Math.PI / 2;
   ground.position.set(0, 0, -95);
@@ -84,9 +87,9 @@
 
   /* ---------- Rừng thông hai bên đường (tránh khung ảnh) ---------- */
   var trunkGeo = new THREE.CylinderGeometry(0.16, 0.24, 0.9, 6);
-  var trunkMat = new THREE.MeshStandardMaterial({ color: 0x4a3220, roughness: 1 });
-  var pineGeo = new THREE.ConeGeometry(1.25, 3.6, 7);
-  var pineMat = new THREE.MeshStandardMaterial({ color: 0x14402e, roughness: 1, flatShading: true });
+  var trunkMat = new THREE.MeshLambertMaterial({ color: 0x4a3220 });
+  var pineGeo = new THREE.ConeGeometry(1.25, 3.6, IS_LOW ? 5 : 7);
+  var pineMat = new THREE.MeshLambertMaterial({ color: 0x1a4d36 });
 
   function makePine(scale) {
     var g = new THREE.Group();
@@ -98,7 +101,8 @@
     g.scale.setScalar(scale);
     return g;
   }
-  for (var t = 0; t < 80; t++) {
+  var PINE_COUNT = IS_LOW ? 38 : 80;
+  for (var t = 0; t < PINE_COUNT; t++) {
     var side = t % 2 === 0 ? -1 : 1;
     var pine = makePine(0.7 + Math.random() * 1.1);
     pine.position.set(side * (13 + Math.random() * 9), 0, 8 - Math.random() * 185);
@@ -107,15 +111,16 @@
   }
 
   /* ---------- Bụi cây thấp ven đường (tạo cảm giác bay) ---------- */
-  var bushGeo = new THREE.IcosahedronGeometry(0.9, 0);
+  var bushGeo = new THREE.IcosahedronGeometry(0.55, 0);
   var bushMats = [
-    new THREE.MeshStandardMaterial({ color: 0x1b5138, roughness: 1, flatShading: true }),
-    new THREE.MeshStandardMaterial({ color: 0x24613f, roughness: 1, flatShading: true }),
-    new THREE.MeshStandardMaterial({ color: 0x163f2c, roughness: 1, flatShading: true })
+    new THREE.MeshLambertMaterial({ color: 0x143d28 }),
+    new THREE.MeshLambertMaterial({ color: 0x1a4a31 }),
+    new THREE.MeshLambertMaterial({ color: 0x102f20 })
   ];
-  for (var b = 0; b < 110; b++) {
+  var BUSH_COUNT = IS_LOW ? 46 : 110;
+  for (var b = 0; b < BUSH_COUNT; b++) {
     var bush = new THREE.Mesh(bushGeo, bushMats[b % 3]);
-    var bs = 0.45 + Math.random() * 0.9;
+    var bs = 0.35 + Math.random() * 0.6;
     bush.scale.set(bs * (1 + Math.random()), bs * (0.5 + Math.random() * 0.5), bs * (1 + Math.random()));
     bush.position.set(
       (Math.random() < 0.5 ? -1 : 1) * (6.5 + Math.random() * 16),
@@ -127,10 +132,10 @@
   }
 
   /* ---------- Núi xa ---------- */
-  var mountainMat = new THREE.MeshStandardMaterial({ color: 0x16224a, roughness: 1, flatShading: true });
+  var mountainMat = new THREE.MeshLambertMaterial({ color: 0x1a2752 });
   for (var m = 0; m < 14; m++) {
     var h = 22 + Math.random() * 20;
-    var mountain = new THREE.Mesh(new THREE.ConeGeometry(18 + Math.random() * 14, h, 7), mountainMat);
+    var mountain = new THREE.Mesh(new THREE.ConeGeometry(18 + Math.random() * 14, h, IS_LOW ? 5 : 7), mountainMat);
     var mSide = m % 2 === 0 ? -1 : 1;
     mountain.position.set(
       mSide * (40 + Math.random() * 22),
@@ -171,18 +176,21 @@
     });
     return new THREE.Points(geo, mat);
   }
-  var stars = makePoints(700, { x: 140, yMin: 10, yMax: 55, zMin: -220, zMax: 15 }, 0xffffff, 0.35, 0.8);
+  var STAR_COUNT = IS_LOW ? 320 : 700;
+  var stars = makePoints(STAR_COUNT, { x: 140, yMin: 10, yMax: 55, zMin: -220, zMax: 15 }, 0xffffff, 0.35, 0.8);
   scene.add(stars);
 
   /* ---------- Cánh hoa rơi ---------- */
-  var petals = makePoints(380, { x: 32, yMin: 0, yMax: 15, zMin: -165, zMax: 10 }, 0xffb3c6, 0.3, 0.9);
+  var PETAL_COUNT = IS_LOW ? 130 : 380;
+  var petals = makePoints(PETAL_COUNT, { x: 32, yMin: 0, yMax: 15, zMin: -165, zMax: 10 }, 0xffb3c6, 0.3, 0.9);
   scene.add(petals);
-  var petalSpeeds = new Float32Array(380);
-  for (var p = 0; p < 380; p++) petalSpeeds[p] = 0.008 + Math.random() * 0.02;
+  var petalSpeeds = new Float32Array(PETAL_COUNT);
+  for (var p = 0; p < PETAL_COUNT; p++) petalSpeeds[p] = 0.008 + Math.random() * 0.02;
 
   /* ---------- Màn sương trôi (camera bay xuyên qua) ---------- */
   var mists = [];
-  for (var s = 0; s < 90; s++) {
+  var MIST_COUNT = IS_LOW ? 30 : 90;
+  for (var s = 0; s < MIST_COUNT; s++) {
     var mistMat = new THREE.SpriteMaterial({
       map: softTex, color: 0xdfe8ff, transparent: true,
       opacity: 0.045 + Math.random() * 0.055, depthWrite: false
@@ -200,7 +208,8 @@
 
   /* ---------- Sương mù sát mặt đất (che đường chân trời) ---------- */
   var groundFog = [];
-  for (var gf = 0; gf < 42; gf++) {
+  var GFOG_COUNT = IS_LOW ? 14 : 42;
+  for (var gf = 0; gf < GFOG_COUNT; gf++) {
     var gfMat = new THREE.SpriteMaterial({
       map: softTex, color: 0xcfdcff, transparent: true,
       opacity: 0.05 + Math.random() * 0.035, depthWrite: false
@@ -243,9 +252,8 @@
       new THREE.PlaneGeometry(w, h),
       new THREE.MeshBasicMaterial({ map: tex })
     );
-    var light = new THREE.PointLight(0xff8fab, 0.7, 22);
-    light.position.set(0, 0.5, 2.5);
-    group.add(glow, border, photo, light);
+    // Không dùng PointLight nữa (rất nặng trên điện thoại) — dùng quầng sáng mờ thay thế
+    group.add(glow, border, photo);
     return group;
   }
 
@@ -289,11 +297,13 @@
 
   /* ---------- Các điểm dừng của camera ---------- */
   var stops = [];
-  stops.push({ pos: new THREE.Vector3(0, 5.2, 9), look: new THREE.Vector3(0, 2.2, -16) }); // mở đầu
+  stops.push({ pos: new THREE.Vector3(0, 5.2, 9), look: new THREE.Vector3(0, IS_LOW ? 1.4 : 2.2, -16) }); // mở đầu
   LANDMARKS.forEach(function (_, i) {
+    // Trên điện thoại thẻ nội dung chiếm gần hết màn hình, nên hạ góc nhìn
+    // để khung ảnh 3D nằm ở khoảng trời phía trên thẻ.
     stops.push({
-      pos: new THREE.Vector3(frameX(i) * 0.30, 2.9, frameZ(i) + 11),
-      look: new THREE.Vector3(frameX(i) * 0.72, 2.3, frameZ(i) - 1)
+      pos:  new THREE.Vector3(frameX(i) * 0.30, IS_LOW ? 3.3 : 2.9, frameZ(i) + (IS_LOW ? 13 : 11)),
+      look: new THREE.Vector3(frameX(i) * 0.72, IS_LOW ? 1.7 : 2.3, frameZ(i) - 1)
     });
   });
   stops.push({ pos: new THREE.Vector3(0, 3.4, lastZ - 6), look: new THREE.Vector3(0, 3.4, lastZ - 24) }); // mẹo du lịch
@@ -301,10 +311,25 @@
   /* ---------- Ánh xạ cuộn chuột -> khung cảnh gần nhất ---------- */
   var sections = Array.prototype.slice.call(document.querySelectorAll('.hero, .landmark, .tips'));
   var anchors = [];
+
+  // "Điểm neo" của mỗi khung cảnh = lúc thẻ nội dung của nó nằm giữa màn hình.
+  // Nhờ vậy camera chỉ bay sang cảnh mới khi đã đọc/ngắm xong thẻ hiện tại,
+  // ảnh minh hoạ cuối thẻ không bị "vượt mặt" bởi cảnh 3D phía sau.
   function computeAnchors() {
-    anchors = sections.map(function (s) {
-      return Math.max(0, s.offsetTop - window.innerHeight / 2);
+    var vh = window.innerHeight;
+    anchors = sections.map(function (sec) {
+      var inner = sec.querySelector('.card') ||
+                  sec.querySelector('.hero-content') ||
+                  sec.querySelector('.tips-content') || sec;
+      var rect = inner.getBoundingClientRect();
+      var absTop = rect.top + (window.scrollY || window.pageYOffset);
+      var h = Math.min(rect.height, vh * 0.9);
+      return Math.max(0, absTop + h / 2 - vh / 2);
     });
+    // bảo đảm các mốc tăng dần
+    for (var i = 1; i < anchors.length; i++) {
+      if (anchors[i] <= anchors[i - 1]) anchors[i] = anchors[i - 1] + 1;
+    }
   }
   computeAnchors();
 
@@ -322,17 +347,23 @@
     return 0;
   }
 
+  // Khung cảnh gần nhất so với vị trí cuộn hiện tại
   function currentIndex() {
     var y = window.scrollY || window.pageYOffset;
-    var idx = 0;
+    var best = 0, bestD = Infinity;
     for (var i = 0; i < anchors.length; i++) {
-      if (y >= anchors[i]) idx = i;
+      var d = Math.abs(y - anchors[i]);
+      if (d < bestD) { bestD = d; best = i; }
     }
-    return idx;
+    return best;
   }
+  function maxScroll() {
+    return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+  }
+  // Đi tới đúng "điểm neo" của khung cảnh (tâm thẻ nội dung) để camera và nội dung luôn khớp
   function goTo(i) {
-    i = Math.max(0, Math.min(sections.length - 1, i));
-    sections[i].scrollIntoView({ behavior: 'smooth' });
+    i = Math.max(0, Math.min(anchors.length - 1, i));
+    window.scrollTo({ top: Math.min(anchors[i], maxScroll()), behavior: 'smooth' });
   }
 
   /* ============================================================
@@ -344,6 +375,15 @@
   var flight = null;        // chuyến bay đang diễn ra
   var flightTarget = 0;     // khung cảnh đang bay tới / đang đậu
   var lookCur = stops[0].look.clone();
+  var lastFov = BASE_FOV;
+
+  // Chỉ tính lại ma trận chiếu khi góc nhìn thay đổi đủ lớn (đỡ tốn CPU mỗi khung hình)
+  function applyFov(v) {
+    if (Math.abs(v - lastFov) < 0.05) return;
+    lastFov = v;
+    camera.fov = v;
+    camera.updateProjectionMatrix();
+  }
 
   function easeInOutCubic(x) {
     return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
@@ -368,6 +408,7 @@
     flight = null;
     camera.position.copy(stops[idx].pos);
     lookCur.copy(stops[idx].look);
+    lastFov = BASE_FOV;
     camera.fov = BASE_FOV;
     camera.updateProjectionMatrix();
     camera.lookAt(lookCur);
@@ -381,9 +422,8 @@
     lookCur.lerpVectors(flight.fromLook, flight.toLook, e);
     camera.lookAt(lookCur);
     camera.rotateZ(flight.roll * Math.sin(Math.PI * t));   // nghiêng khi rẽ
-    camera.fov = BASE_FOV + Math.sin(Math.PI * t) * 16;    // giãn góc nhìn
-    camera.updateProjectionMatrix();
-    if (t >= 1) flight = null;
+    applyFov(BASE_FOV + Math.sin(Math.PI * t) * 16);       // giãn góc nhìn khi tăng tốc
+    if (t >= 1) { flight = null; applyFov(BASE_FOV); }
   }
 
   function updateIdle(t) {
@@ -395,8 +435,7 @@
     camera.position.y += Math.sin(t * 0.1) * 0.28 + Math.sin(t * 0.65) * 0.08;
     lookCur.x += Math.sin(t * 0.07) * 0.4;
     camera.lookAt(lookCur);
-    camera.fov += (BASE_FOV - camera.fov) * 0.06;          // thu góc nhìn về bình thường
-    camera.updateProjectionMatrix();
+    applyFov(lastFov + (BASE_FOV - lastFov) * 0.08);       // thu góc nhìn về bình thường
   }
 
   /* ---------- Thanh tiến trình + chấm điều hướng + gợi ý cuộn ---------- */
@@ -477,6 +516,7 @@
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
     renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, IS_LOW ? 1 : 2));
     computeAnchors();
   });
 
@@ -508,11 +548,19 @@
 
   /* ---------- Vòng lặp animation ---------- */
   var clock = new THREE.Clock();
+  var frameNo = 0;
+
+  var lastPaint = 0;
 
   function animate() {
     requestAnimationFrame(animate);
-    var t = clock.getElapsedTime();
     var now = performance.now();
+
+    // Máy yếu: chỉ vẽ 3D ~30 khung/giây để cuộn trang vẫn mượt
+    if (IS_LOW && now - lastPaint < 32) return;
+    lastPaint = now;
+
+    var t = clock.getElapsedTime();
 
     // Cuộn tới khung cảnh mới -> cất cánh bay tới đó
     var desired = Math.round(continuousFloat());
@@ -521,15 +569,19 @@
     if (flight) updateFlight(now);
     else updateIdle(t);
 
-    // Cánh hoa rơi
-    var pos = petals.geometry.attributes.position;
-    for (var i = 0; i < pos.count; i++) {
-      var y = pos.getY(i) - petalSpeeds[i];
-      if (y < 0.2) y = 13 + Math.random() * 3;
-      pos.setY(i, y);
-      pos.setX(i, pos.getX(i) + Math.sin(t * 0.8 + i) * 0.004);
+    // Cánh hoa rơi (máy yếu: cập nhật cách khung hình để đỡ giật)
+    frameNo++;
+    if (!IS_LOW || frameNo % 2 === 0) {
+      var pos = petals.geometry.attributes.position;
+      var arr = pos.array;
+      for (var i = 0; i < pos.count; i++) {
+        var y = arr[i * 3 + 1] - petalSpeeds[i] * (IS_LOW ? 2 : 1);
+        if (y < 0.2) y = 13 + Math.random() * 3;
+        arr[i * 3 + 1] = y;
+        arr[i * 3] += Math.sin(t * 0.8 + i) * 0.004;
+      }
+      pos.needsUpdate = true;
     }
-    pos.needsUpdate = true;
 
     // Sương mù sát đất trôi chầm chậm
     for (var k = 0; k < groundFog.length; k++) {
