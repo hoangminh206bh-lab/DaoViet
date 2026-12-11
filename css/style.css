@@ -3,7 +3,10 @@
    ============================================================ */
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  overscroll-behavior-y: none; /* hết trang thì dừng gọn, không giật nảy */
+}
 
 body {
   font-family: 'Be Vietnam Pro', 'Segoe UI', Roboto, Arial, sans-serif;
@@ -73,9 +76,11 @@ main { position: relative; z-index: 1; }
 }
 .progress-fill {
   height: 100%;
-  width: 0%;
+  width: 100%;
   background: linear-gradient(90deg, #ff8fab, #f6c453);
-  transition: width .1s linear;
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
 }
 
 /* ---------- Thanh điều hướng trên cùng ---------- */
@@ -83,16 +88,48 @@ main { position: relative; z-index: 1; }
   position: fixed;
   top: 4px; left: 0;
   width: 100%;
-  height: 54px;
+  height: 56px;
   z-index: 55;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 22px;
+  padding: 0 14px;
   background: rgba(11,16,38,.55);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid rgba(255,255,255,.08);
 }
+/* Hai nút điều hướng: ← Đà Lạt (bước trước) và Dạo Việt (trang chủ lớn) */
+.topnav .nav-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.topnav .navback,
+.topnav .navroot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: .8rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.topnav .navback {
+  color: #fff;
+  border: 1px solid rgba(255,255,255,.32);
+  background: rgba(255,255,255,.07);
+}
+.topnav .navback:hover { background: rgba(255,255,255,.16); }
+.topnav .navroot {
+  color: #f6c453;
+  border: 1px solid rgba(246,196,83,.5);
+  background: rgba(246,196,83,.1);
+}
+.topnav .navroot:hover { background: rgba(246,196,83,.22); color: #fff; }
+
 .topnav .logo {
   font-family: 'Playfair Display', Georgia, serif;
   font-weight: 800;
@@ -168,27 +205,11 @@ main { position: relative; z-index: 1; }
 .fly-hint.hide { opacity: 0; transform: translateX(-50%) translateY(14px); }
 
 /* ---------- Nút về trang chủ ---------- */
-.btn-home {
-  position: fixed;
-  bottom: 22px;
-  right: 22px;
-  z-index: 50;
-  padding: 10px 20px;
-  border-radius: 999px;
-  background: rgba(13,20,45,.7);
-  border: 1px solid rgba(255,255,255,.18);
-  backdrop-filter: blur(10px);
-  color: #e6ecff;
-  font-size: .88rem;
-  font-weight: 500;
-  text-decoration: none;
-  transition: all .25s;
-}
-.btn-home:hover { border-color: #ff8fab; color: #fff; transform: translateY(-2px); }
 
 /* ---------- Phần mở đầu ---------- */
 .hero {
   min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -300,9 +321,12 @@ main { position: relative; z-index: 1; }
 .landmark {
   /* mỗi địa danh = một màn hình: cuộn một nhịp là camera bay sang cảnh mới */
   min-height: 100vh;
+  min-height: 100svh; /* chiều cao KHÔNG đổi khi thanh địa chỉ ẩn/hiện -> không giật */
   display: flex;
   align-items: center;
   padding: 11vh 6vw;
+  /* cô lập phần vẽ: cuộn qua mục nào chỉ vẽ lại mục đó */
+  contain: layout paint style;
 }
 .card {
   max-width: 540px;
@@ -407,9 +431,11 @@ main { position: relative; z-index: 1; }
   background: radial-gradient(ellipse at 50% 42%, rgba(6,11,28,.74) 0%, rgba(6,11,28,.46) 58%, rgba(6,11,28,.12) 100%);
 }
 .tips > * { position: relative; z-index: 1; }
+.tips { contain: layout paint style; }
 .tips {
   position: relative;
   min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -491,6 +517,7 @@ main { position: relative; z-index: 1; }
   /* Mỗi địa danh gọn trong một màn hình, chừa chỗ cho nút nổi ở đáy */
   .landmark {
     min-height: 100vh;
+    min-height: 100svh;
     padding: 68px 14px 92px;
     align-items: flex-end; /* thẻ nằm dưới, chừa khoảng trời phía trên để ngắm cảnh 3D */
   }
@@ -500,9 +527,10 @@ main { position: relative; z-index: 1; }
     /* bỏ blur nền: đây là thứ làm cuộn trên điện thoại bị khựng */
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
-    background: rgba(9,14,32,.88);
+    background: linear-gradient(180deg, rgba(15,23,48,.98) 0%, rgba(9,14,32,.98) 100%);
     box-shadow: 0 10px 28px rgba(0,0,0,.35);
     border-radius: 18px;
+    transition: opacity .3s ease, transform .3s ease;
   }
   .card.right { margin-left: 0; }
 
@@ -518,19 +546,23 @@ main { position: relative; z-index: 1; }
   .card-img img { height: 112px; }
   .card-img figcaption { font-size: .7rem; margin-top: 6px; }
 
-  .dots { display: none; }
-  .topnav-links { display: none; }
-
-  /* Nút nổi nhỏ lại, không đè lên nội dung */
-  .btn-home {
-    padding: 8px 15px;
-    font-size: .8rem;
-    bottom: 14px;
-    right: 14px;
+  /* đầu trang (.feature) và CUỐI trang (.tip) vẫn còn blur -> phải vẽ lại mỗi khung
+     khi nền 3D chuyển động. Bỏ hẳn, thay bằng nền đặc. */
+  .feature, .tip {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
-    background: rgba(13,20,45,.92);
+    background: rgba(15,23,52,.9);
   }
+  .feature:hover, .tip:hover { transform: none; }
+
+  .dots { display: none; }
+  .topnav-links { display: none; }
+  /* màn hẹp: 2 nút cao 44px, chữ vừa 1 dòng */
+  .topnav { padding: 0 10px; background: rgba(8,12,28,.82); }
+  .topnav .nav-left { gap: 6px; }
+  .topnav .navback,
+  .topnav .navroot { min-height: 44px; padding: 0 10px; font-size: .74rem; }
+
   .fly-hint {
     bottom: 14px;
     left: 14px;
@@ -541,14 +573,30 @@ main { position: relative; z-index: 1; }
     -webkit-backdrop-filter: none;
   }
   .hero { padding: 84px 18px 72px; }
+  /* Bỏ filter: blur() trên điện thoại: phần tử lớn bị blur phải vẽ lại mỗi khung khi cuộn */
+  .hero-content::before {
+    filter: none;
+    inset: -10% -8%;
+    background: radial-gradient(ellipse at center, rgba(6,11,28,.9) 0%, rgba(6,11,28,.62) 46%, rgba(6,11,28,0) 74%);
+  }
   .hero h1 { letter-spacing: 5px; }
-  .hero-content::before { inset: -6% -6%; }
 
   /* Bỏ blur ở thanh điều hướng trên điện thoại cho mượt */
   .topnav {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
-    background: rgba(8,12,28,.94);
+    background: #080c1c;
+  }
+  /* mép dưới tan dần: nội dung cuộn qua trông mềm, không bị cắt cụt */
+  .topnav::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 100%;
+    width: 100%;
+    height: 22px;
+    pointer-events: none;
+    background: linear-gradient(180deg, #080c1c 0%, rgba(8,12,28,.75) 45%, rgba(8,12,28,0) 100%);
   }
 
   .tips { padding: 76px 14px 90px; }

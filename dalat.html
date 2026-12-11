@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dạo Việt | Đà Lạt — Tour 3D 9 địa danh</title>
+  <meta name="description" content="Hành trình Đà Lạt của Dạo Việt: 9 địa danh với ảnh thật, mô tả, câu chuyện và mẹo đi lại.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/home.css">
+  <style>
+    /* Dải breadcrumb: Dạo Việt › Đà Lạt */
+    .crumb-bar {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 56px;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      padding: 0 14px;
+      background: rgba(8,12,28,.82);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(246,196,83,.5);
+      background: rgba(246,196,83,.1);
+      color: #f6c453;
+      font-size: .86rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .btn-back:hover, .btn-back:active { background: #f6c453; color: #0b1026; }
+    [id] { scroll-margin-top: 66px; }
+    /* chừa chỗ cho thanh nút ở đầu trang */
+    .hero { padding-top: 74px; }
+    @media (max-width: 820px) {
+      .crumb-bar { height: 58px; }
+      .btn-back { font-size: .82rem; padding: 0 14px; }
+      .hero { padding-top: 70px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="crumb-bar" aria-label="Điều hướng">
+    <a class="btn-back" href="index.html">← Trang chủ Dạo Việt</a>
+  </nav>
+
+  <!-- ============ HERO ============ -->
+  <header class="hero" id="top">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <span class="badge">Du lịch ảo • Trải nghiệm 3D</span>
+      <h1>ĐÀ LẠT</h1>
+      <p class="hero-sub">Thành phố ngàn thông – xứ sở sương mù</p>
+      <p class="hero-desc">
+        Chào mừng bạn đến với chuyến du hành xuyên Đà Lạt. Hãy chọn một địa danh bên dưới —
+        hoặc bấm nút bắt đầu — và để chiếc camera 3D đưa bạn <strong>bay xuyên màn sương</strong>,
+        đáp xuống từng khung cảnh với ảnh thật, mô tả và câu chuyện của từng nơi.
+      </p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="dalat-3d.html">✈️ Bắt đầu chuyến bay 3D</a>
+        <a class="btn-ghost" href="#landmarks">Xem các địa danh ↓</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ TRANG WEB CÓ GÌ ============ -->
+  <section class="features-section">
+    <h2>Trang web này có gì?</h2>
+    <div class="features">
+      <div class="feature reveal">
+        <div class="feature-icon">🎥</div>
+        <h4>Camera 3D bay xuyên cảnh</h4>
+        <p>Mỗi lần cuộn, camera lướt qua màn sương, nghiêng khi rẽ để đáp xuống một khung cảnh mới.</p>
+      </div>
+      <div class="feature reveal">
+        <div class="feature-icon">📍</div>
+        <h4>9 địa danh nổi tiếng</h4>
+        <p>Ảnh thật cùng mô tả, con số và câu chuyện của từng nơi.</p>
+      </div>
+      <div class="feature reveal">
+        <div class="feature-icon">🧭</div>
+        <h4>Điều hướng linh hoạt</h4>
+        <p>Cuộn chuột, vuốt màn hình, phím mũi tên hoặc bấm các chấm bên phải.</p>
+      </div>
+      <div class="feature reveal">
+        <div class="feature-icon">🍓</div>
+        <h4>Mẹo du lịch</h4>
+        <p>Thời điểm đẹp, thời tiết, món ngon và cách di chuyển lên phố núi.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DANH SÁCH ĐỊA DANH ============ -->
+  <section class="landmarks" id="landmarks">
+    <h2>Các địa danh nổi tiếng</h2>
+    <p class="section-desc">Bấm vào một địa danh để bay thẳng tới khung cảnh 3D của nó.</p>
+
+    <div class="grid">
+
+      <a class="place-card reveal" href="dalat-3d.html#lm-1">
+        <div class="place-img"><img src="images/xuanhuong.jpg" alt="Hồ Xuân Hương"></div>
+        <div class="place-body">
+          <span class="place-num">01</span>
+          <h3>Hồ Xuân Hương</h3>
+          <p class="place-sub">Trái tim xanh giữa lòng thành phố</p>
+          <p class="place-text">Hồ nhân tạo hình trăng lưỡi liềm với hàng thông, anh đào và liễu rủ quanh bờ.</p>
+          <div class="place-meta"><span>≈ 5 km</span><span>Thập niên 1920</span></div>
+          <span class="place-cta">Khám phá 3D →</span>
+        </div>
+      </a>
+
+      <a class="place-card reveal" href="dalat-3d.html#lm-2">
+        <div class="place-img"><img src="images/lamvien.jpg" alt="Quảng trường Lâm Viên"></div>
+        <div class="place-body">
+          <span class="place-num">02</span>
+          <h3>Quảng trường Lâm Viên</h3>
+          <p class="place-sub">Bông dã quỳ khổng lồ bên hồ</p>
+          <p class="place-text">Kiến trúc nụ atisô và bông dã quỳ khổng lồ — biểu tượng mới của xứ hoa.</p>
+          <div class="place-meta"><span>Bên hồ Xuân Hương</span><span>Buổi tối</span></div>
+          <span class="place-cta">Khám phá 3D →</span>
+        </div>
+      </a>
+
+      <a class="place-card reveal" href="dalat-3d.html#lm-3">
+        <div class="place-img"><img src="images/langbiang.jpg" alt="Núi Langbiang"></div>
+        <div class="place-body">
+          <span class="place-num">03</span>
+          <h3>Núi Langbiang</h3>
+          <p class="place-sub">Nóc nhà của Đà Lạt</p>
+          <p class="place-text">Ngọn núi biểu tượng cao hơn 2.100 m gắn với truyền thuyết K'Lang – Hơ Biang.</p>
+          <div class="place-meta"><span>&gt; 2.100 m</span><span>≈ 12 km</span></div>
+          <span class="place-cta">Khám phá 3D →</span>
+        </div>
+      </a>
+
+      <a class="place-card reveal" href="dalat-3d.html#lm-4">
+        <div class="place-img"><img src="images/caudat.jpg" alt="Đồi chè Cầu Đất"></div>
+        <div class="place-body">
+          <span class="place-num">04</span>
+          <h3>Đồi chè Cầu Đất</h3>
+          <p class="place-sub">Biển mây trên những luống chè xanh</p>
+          <p class="place-text">Đồi chè bạt ngàn là điểm săn mây bình minh nổi tiếng nhất Đà Lạt.</p>
+          <div class="place-meta"><span>&gt; 1.500 m</span><span>Săn mây rạng sáng</span></div>
+          <span class="place-cta">Khám phá 3D →</span>
+        </div>
+      </a>
+
+      <a class="place-card reveal" href="dalat-3d.html#lm-5">
+        <div class="place-img"><img src="images/ga.jpg" alt="Ga Đà Lạt"></div>
+        <div class="place-body">
+          <span class="place-num">05</span>
+          <h3>Ga Đà Lạt</h3>
+          <p class="place-sub">Nhà ga cổ đẹp bậc nhất Đông Dương</p>
+          <p class="place-text">Kiến trúc Art Deco với ba mái nhọn mô phỏng đỉnh Langbiang, xây năm 1932–1938.</p>
+          <div class="place-meta"><span>Art Deco</span><span>Di tích quốc gia</span></div>
+          <span class="place-cta">Khám phá 3D →</span>
+        </div>
+      </a>
+
+      <a class="place-card reveal" href="dalat-3d.html#lm-6">
+        <div class="place-img"><img src="images/dinh.jpg" alt="Dinh Bảo Đại"></div>
+        <div class="place-body">
+          <span class="place-num">06</span>
+          <h3>Dinh Bảo Đại</h3>
+          <p class="place-sub">Dinh thự của vị hoàng đế cuối cùng</p>
+          <p class="place-text">Dinh III trên đồi thông yên tĩnh, nơi nghỉ mát và làm việc của vua Bảo Đại.</p>
+          <div class="place-meta"><span>1933 – 1937</span><span>Dinh III</span></div>
+          <span class="place-cta">Khám phá 3D →</span>
+        </div>
+      </a>
+
+      <a class="place-card reveal" href="dalat-3d.html#lm-7">
+        <div class="place-img"><img src="images/datanla.jpg" alt="Thác Datanla"></div>
+        <div class="place-body">
+          <span class="place-num">07</span>
+          <h3>Thác Datanla</h3>
+          <p class="place-sub">Phiêu lưu giữa rừng thông</p>
+          <p class="place-text">Thác nhiều tầng dưới chân đèo Prenn với máng trượt xuyên rừng nổi tiếng.</p>
+          <div class="place-meta"><span>≈ 5 km</span><span>Chân đèo Prenn</span></div>
+          <span class="place-cta">Khám phá 3D →</span>
+        </div>
+      </a>
+
+      <a class="place-card reveal" href="dalat-3d.html#lm-8">
+        <div class="place-img"><img src="images/crazy.jpg" alt="Crazy House"></div>
+        <div class="place-body">
+          <span class="place-num">08</span>
+          <h3>Crazy House</h3>
+          <p class="place-sub">Ngôi nhà ngược đời giữa phố núi</p>
+          <p class="place-text">Công trình siêu thực của kiến trúc sư Đặng Việt Nga — không có đường thẳng.</p>
+          <div class="place-meta"><span>Khởi công 1990</span><span>Siêu thực</span></div>
+          <span class="place-cta">Khám phá 3D →</span>
+        </div>
+      </a>
+
+      <a class="place-card reveal" href="dalat-3d.html#lm-9">
+        <div class="place-img"><img src="images/truclam.jpg" alt="Thiền viện Trúc Lâm"></div>
+        <div class="place-body">
+          <span class="place-num">09</span>
+          <h3>Thiền viện Trúc Lâm</h3>
+          <p class="place-sub">Bình yên trên đồi Phượng Hoàng</p>
+          <p class="place-text">Thiền viện lớn nhìn xuống hồ Tuyền Lâm, đến bằng cáp treo ngắm toàn cảnh.</p>
+          <div class="place-meta"><span>1993 – 1994</span><span>Hồ Tuyền Lâm</span></div>
+          <span class="place-cta">Khám phá 3D →</span>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <p class="footer-logo">ĐÀ LẠT</p>
+    <p>Thành phố ngàn thông — xứ sở sương mù</p>
+    <a class="btn-primary small" href="dalat-3d.html">✈️ Bay tới chuyến du hành 3D</a>
+    <p class="credit">
+      Ảnh 9 hành trình (<code>xuanhuong, lamvien, langbiang, caudat, ga, dinh, datanla, crazy, truclam</code>
+      và các bản <code>-2</code>): <strong>chưa xác minh tác giả &amp; giấy phép</strong> — cần kiểm tra lại trước khi xuất bản.<br>
+      Thiết kế &amp; thực hiện: <span class="author">Hoàng Văn Minh</span>
+    </p>
+  </footer>
+
+  <script src="js/home.js"></script>
+</body>
+</html>

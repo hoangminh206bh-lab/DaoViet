@@ -1,8 +1,9 @@
 /* ============================================================
-   ĐÀ LẠT 3D — Camera bay từng chặng xuyên sương mù (Three.js)
-   Cuộn tới đâu, camera cất cánh bay theo vòng cung qua màn
-   sương, nghiêng khi rẽ, giãn góc nhìn khi tăng tốc rồi đáp
-   xuống khung cảnh mới và lơ lửng ngắm cảnh.
+   ĐÀ LẠT 3D — Camera bám theo cuộn (Three.js)
+   Cuộn tới đâu, cảnh 3D lướt đúng tới đó: vị trí camera suy ra
+   trực tiếp từ vị trí cuộn, nên nội dung và cảnh nền luôn khớp
+   nhau từng nhịp. Khung ảnh 3D lướt qua, mờ dần khi camera tới
+   gần, rồi camera dừng lại ngắm cảnh khi tới mốc của thẻ.
    ============================================================ */
 
 (function () {
@@ -20,6 +21,9 @@
     { main: 'images/crazy.jpg',     sub: 'images/crazy-2.jpg' },     // 8. Crazy House
     { main: 'images/truclam.jpg',   sub: 'images/truclam-2.jpg' }    // 9. Thiền viện Trúc Lâm
   ];
+
+  // Không để trình duyệt tự khôi phục vị trí cuộn cũ khi mở lại trang
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
   // Thiết bị di động / máy yếu: giảm chi tiết để cuộn mượt
   var IS_LOW = window.matchMedia('(max-width: 820px), (pointer: coarse)').matches;
@@ -91,24 +95,30 @@
   var pineGeo = new THREE.ConeGeometry(1.25, 3.6, IS_LOW ? 5 : 7);
   var pineMat = new THREE.MeshLambertMaterial({ color: 0x1a4d36 });
 
-  function makePine(scale) {
-    var g = new THREE.Group();
-    var trunk = new THREE.Mesh(trunkGeo, trunkMat);
-    trunk.position.y = 0.45;
-    var top = new THREE.Mesh(pineGeo, pineMat);
-    top.position.y = 2.4;
-    g.add(trunk, top);
-    g.scale.setScalar(scale);
-    return g;
-  }
+  // Gộp cả rừng thông vào 2 lệnh vẽ (InstancedMesh) thay vì ~80 lệnh vẽ rời
   var PINE_COUNT = IS_LOW ? 38 : 80;
+  var trunkMesh = new THREE.InstancedMesh(trunkGeo, trunkMat, PINE_COUNT);
+  var crownMesh = new THREE.InstancedMesh(pineGeo, pineMat, PINE_COUNT);
+  var UPAXIS = new THREE.Vector3(0, 1, 0);
+  var _mat4 = new THREE.Matrix4(), _quat = new THREE.Quaternion(),
+      _pos = new THREE.Vector3(), _scl = new THREE.Vector3();
   for (var t = 0; t < PINE_COUNT; t++) {
     var side = t % 2 === 0 ? -1 : 1;
-    var pine = makePine(0.7 + Math.random() * 1.1);
-    pine.position.set(side * (13 + Math.random() * 9), 0, 8 - Math.random() * 185);
-    pine.rotation.y = Math.random() * Math.PI;
-    scene.add(pine);
+    var sc = 0.7 + Math.random() * 1.1;
+    var px = side * (13 + Math.random() * 9);
+    var pz = 8 - Math.random() * 185;
+    _quat.setFromAxisAngle(UPAXIS, Math.random() * Math.PI);
+    _scl.set(sc, sc, sc);
+    _pos.set(px, 0.45 * sc, pz);
+    _mat4.compose(_pos, _quat, _scl); trunkMesh.setMatrixAt(t, _mat4);
+    _pos.set(px, 2.4 * sc, pz);
+    _mat4.compose(_pos, _quat, _scl); crownMesh.setMatrixAt(t, _mat4);
   }
+  trunkMesh.instanceMatrix.needsUpdate = true;
+  crownMesh.instanceMatrix.needsUpdate = true;
+  trunkMesh.frustumCulled = false;
+  crownMesh.frustumCulled = false;
+  scene.add(trunkMesh, crownMesh);
 
   /* ---------- Bụi cây thấp ven đường (tạo cảm giác bay) ---------- */
   var bushGeo = new THREE.IcosahedronGeometry(0.55, 0);
@@ -118,32 +128,52 @@
     new THREE.MeshLambertMaterial({ color: 0x102f20 })
   ];
   var BUSH_COUNT = IS_LOW ? 46 : 110;
+  // Mỗi màu gom thành một lưới (InstancedMesh) -> 3 lệnh vẽ cho cả bụi rậm
+  var bushMeshes = bushMats.map(function (mat) {
+    var im = new THREE.InstancedMesh(bushGeo, mat, Math.ceil(BUSH_COUNT / 3) + 1);
+    im.frustumCulled = false;
+    scene.add(im);
+    return { mesh: im, used: 0 };
+  });
   for (var b = 0; b < BUSH_COUNT; b++) {
-    var bush = new THREE.Mesh(bushGeo, bushMats[b % 3]);
     var bs = 0.35 + Math.random() * 0.6;
-    bush.scale.set(bs * (1 + Math.random()), bs * (0.5 + Math.random() * 0.5), bs * (1 + Math.random()));
-    bush.position.set(
+    var slot = bushMeshes[b % 3];
+    _quat.setFromAxisAngle(UPAXIS, Math.random() * Math.PI);
+    _scl.set(bs * (1 + Math.random()), bs * (0.5 + Math.random() * 0.5), bs * (1 + Math.random()));
+    _pos.set(
       (Math.random() < 0.5 ? -1 : 1) * (6.5 + Math.random() * 16),
       0.2,
       8 - Math.random() * 200
     );
-    bush.rotation.y = Math.random() * Math.PI;
-    scene.add(bush);
+    _mat4.compose(_pos, _quat, _scl);
+    slot.mesh.setMatrixAt(slot.used++, _mat4);
   }
+  bushMeshes.forEach(function (slot) {
+    slot.mesh.count = slot.used;
+    slot.mesh.instanceMatrix.needsUpdate = true;
+  });
 
   /* ---------- Núi xa ---------- */
   var mountainMat = new THREE.MeshLambertMaterial({ color: 0x1a2752 });
+  var mountainGeo = new THREE.ConeGeometry(1, 1, IS_LOW ? 5 : 7);
+  var mountainMesh = new THREE.InstancedMesh(mountainGeo, mountainMat, 14);
+  mountainMesh.frustumCulled = false;
   for (var m = 0; m < 14; m++) {
-    var h = 22 + Math.random() * 20;
-    var mountain = new THREE.Mesh(new THREE.ConeGeometry(18 + Math.random() * 14, h, IS_LOW ? 5 : 7), mountainMat);
+    var mh = 22 + Math.random() * 20;
+    var mr = 18 + Math.random() * 14;
     var mSide = m % 2 === 0 ? -1 : 1;
-    mountain.position.set(
+    _quat.setFromAxisAngle(UPAXIS, 0);
+    _scl.set(mr, mh, mr);
+    _pos.set(
       mSide * (40 + Math.random() * 22),
-      h / 2 - 3,
+      mh / 2 - 3,
       -20 - m * 16 - Math.random() * 14
     );
-    scene.add(mountain);
+    _mat4.compose(_pos, _quat, _scl);
+    mountainMesh.setMatrixAt(m, _mat4);
   }
+  mountainMesh.instanceMatrix.needsUpdate = true;
+  scene.add(mountainMesh);
 
   /* ---------- Texture tròn mềm (sao, cánh hoa, sương) ---------- */
   function softCircleTexture() {
@@ -176,12 +206,12 @@
     });
     return new THREE.Points(geo, mat);
   }
-  var STAR_COUNT = IS_LOW ? 320 : 700;
+  var STAR_COUNT = IS_LOW ? 210 : 700;
   var stars = makePoints(STAR_COUNT, { x: 140, yMin: 10, yMax: 55, zMin: -220, zMax: 15 }, 0xffffff, 0.35, 0.8);
   scene.add(stars);
 
   /* ---------- Cánh hoa rơi ---------- */
-  var PETAL_COUNT = IS_LOW ? 130 : 380;
+  var PETAL_COUNT = IS_LOW ? 80 : 380;
   var petals = makePoints(PETAL_COUNT, { x: 32, yMin: 0, yMax: 15, zMin: -165, zMax: 10 }, 0xffb3c6, 0.3, 0.9);
   scene.add(petals);
   var petalSpeeds = new Float32Array(PETAL_COUNT);
@@ -189,17 +219,18 @@
 
   /* ---------- Màn sương trôi (camera bay xuyên qua) ---------- */
   var mists = [];
-  var MIST_COUNT = IS_LOW ? 30 : 90;
+  // Điện thoại: rất ít sprite sương, vì mỗi sprite là một lớp phủ kín màn hình (overdraw)
+  var MIST_COUNT = IS_LOW ? 12 : 90;
   for (var s = 0; s < MIST_COUNT; s++) {
     var mistMat = new THREE.SpriteMaterial({
       map: softTex, color: 0xdfe8ff, transparent: true,
       opacity: 0.045 + Math.random() * 0.055, depthWrite: false
     });
     var mist = new THREE.Sprite(mistMat);
-    var sc = 7 + Math.random() * 9;
+    var sc = IS_LOW ? 5 + Math.random() * 5 : 7 + Math.random() * 9;
     mist.scale.set(sc, sc * 0.55, 1);
     // một phần đám sương nằm ngay hành lang bay để camera lao xuyên qua
-    var mx = s < 22 ? (Math.random() - 0.5) * 12 : (Math.random() - 0.5) * 34;
+    var mx = s < (IS_LOW ? 6 : 22) ? (Math.random() - 0.5) * 12 : (Math.random() - 0.5) * 34;
     mist.position.set(mx, 1.2 + Math.random() * 6.5, 5 - Math.random() * 200);
     mist.userData = { baseX: mist.position.x, baseY: mist.position.y, phase: Math.random() * Math.PI * 2 };
     scene.add(mist);
@@ -208,14 +239,14 @@
 
   /* ---------- Sương mù sát mặt đất (che đường chân trời) ---------- */
   var groundFog = [];
-  var GFOG_COUNT = IS_LOW ? 14 : 42;
+  var GFOG_COUNT = IS_LOW ? 7 : 42;
   for (var gf = 0; gf < GFOG_COUNT; gf++) {
     var gfMat = new THREE.SpriteMaterial({
       map: softTex, color: 0xcfdcff, transparent: true,
       opacity: 0.05 + Math.random() * 0.035, depthWrite: false
     });
     var gfs = new THREE.Sprite(gfMat);
-    var gsc = 11 + Math.random() * 11;
+    var gsc = IS_LOW ? 9 + Math.random() * 7 : 11 + Math.random() * 11;
     gfs.scale.set(gsc, gsc * 0.42, 1);
     gfs.position.set((Math.random() - 0.5) * 34, 0.6 + Math.random() * 1.6, 4 - Math.random() * 200);
     gfs.userData = { baseX: gfs.position.x, phase: Math.random() * Math.PI * 2 };
@@ -230,6 +261,9 @@
   var frameX = function (i) { return i % 2 === 0 ? 4.6 : -4.6; };
   var subX   = function (i) { return frameX(i) * 0.4; };
 
+  // Danh sách khung ảnh 3D — dùng để làm mờ dần khi camera lướt sát qua (khỏi che chữ)
+  var PANELS = [];
+
   function makeFrame(tex, maxW, maxH, borderColor) {
     var img = tex.image;
     var aspect = img.width / img.height;
@@ -238,22 +272,27 @@
     else { h = maxH; w = maxH * aspect; }
 
     var group = new THREE.Group();
-    var glow = new THREE.Mesh(
-      new THREE.PlaneGeometry(w + 1.2, h + 1.2),
-      new THREE.MeshBasicMaterial({ color: 0xff8fab, transparent: true, opacity: 0.06 })
-    );
-    glow.position.z = -0.12;
     var border = new THREE.Mesh(
       new THREE.PlaneGeometry(w + 0.4, h + 0.4),
-      new THREE.MeshBasicMaterial({ color: borderColor })
+      new THREE.MeshBasicMaterial({ color: borderColor, transparent: true })
     );
     border.position.z = -0.06;
     var photo = new THREE.Mesh(
       new THREE.PlaneGeometry(w, h),
-      new THREE.MeshBasicMaterial({ map: tex })
+      new THREE.MeshBasicMaterial({ map: tex, transparent: true })
     );
-    // Không dùng PointLight nữa (rất nặng trên điện thoại) — dùng quầng sáng mờ thay thế
-    group.add(glow, border, photo);
+    // Không dùng PointLight nữa (rất nặng trên điện thoại).
+    // Quầng sáng mờ chỉ thêm ở máy mạnh; điện thoại bỏ hẳn để đỡ một lớp phủ trong suốt.
+    if (!IS_LOW) {
+      var glow = new THREE.Mesh(
+        new THREE.PlaneGeometry(w + 1.2, h + 1.2),
+        new THREE.MeshBasicMaterial({ color: 0xff8fab, transparent: true, opacity: 0.06 })
+      );
+      glow.position.z = -0.12;
+      group.add(glow);
+    }
+    group.add(border, photo);
+    PANELS.push({ group: group, mats: [border.material, photo.material], last: 1 });
     return group;
   }
 
@@ -315,15 +354,22 @@
   // "Điểm neo" của mỗi khung cảnh = lúc thẻ nội dung của nó nằm giữa màn hình.
   // Nhờ vậy camera chỉ bay sang cảnh mới khi đã đọc/ngắm xong thẻ hiện tại,
   // ảnh minh hoạ cuối thẻ không bị "vượt mặt" bởi cảnh 3D phía sau.
+  // Vị trí thật của phần tử trong trang, KHÔNG tính hiệu ứng dịch chuyển (transform)
+  // của hiệu ứng "hiện dần" — nếu tính cả transform thì mốc neo bị lệch khi thẻ vừa hiện ra.
+  function docTop(el) {
+    var y = 0;
+    while (el) { y += el.offsetTop; el = el.offsetParent; }
+    return y;
+  }
+
   function computeAnchors() {
     var vh = window.innerHeight;
     anchors = sections.map(function (sec) {
       var inner = sec.querySelector('.card') ||
                   sec.querySelector('.hero-content') ||
                   sec.querySelector('.tips-content') || sec;
-      var rect = inner.getBoundingClientRect();
-      var absTop = rect.top + (window.scrollY || window.pageYOffset);
-      var h = Math.min(rect.height, vh * 0.9);
+      var absTop = docTop(inner);
+      var h = Math.min(inner.offsetHeight, vh * 0.9);
       return Math.max(0, absTop + h / 2 - vh / 2);
     });
     // bảo đảm các mốc tăng dần
@@ -367,86 +413,70 @@
   }
 
   /* ============================================================
-     HỆ THỐNG BAY TỪNG CHẶNG
-     - Cuộn tới khung cảnh mới -> camera cất cánh
-     - Bay theo vòng cung, nghiêng khi rẽ, giãn góc nhìn
-     - Đáp xuống -> lơ lửng xoay nhẹ ngắm cảnh
+     CAMERA BÁM THEO CUỘN — "cuộn tới đâu, cảnh lướt tới đó"
+     - Vị trí camera suy ra TRỰC TIẾP từ vị trí cuộn: mỗi điểm dừng
+       ứng với một mốc neo (tâm thẻ nội dung). Nằm giữa hai mốc thì
+       camera nội suy đúng theo tỉ lệ đã cuộn -> nội dung và cảnh 3D
+       luôn khớp nhau, không còn cảnh "đuổi theo" hay phải chờ.
+     - Một lớp làm mượt rất nhẹ (hằng số thời gian ~0,1 giây) chỉ để
+       khử rung khi cuộn bằng bánh xe; gần như không trễ so với tay.
+     - Vì mọi thứ tính theo deltaTime nên máy 30fps hay 120fps đều
+       cho cùng một tốc độ lướt.
      ============================================================ */
-  var flight = null;        // chuyến bay đang diễn ra
-  var flightTarget = 0;     // khung cảnh đang bay tới / đang đậu
+  var ARC = IS_LOW ? 0.30 : 1.20;       // độ vồng rất nhẹ của đường bay giữa hai mốc
+  var ARC_BACK = IS_LOW ? 3.0 : 3.0;    // lùi ra sau khi đi qua giữa hai mốc (không lao sát ảnh)
+  var SMOOTH = 0.00002;            // càng nhỏ càng bám sát ngón tay (0.1s)
+  var camF = 0;                    // camera đang ở đâu trên đường bay (số thực theo chỉ số điểm dừng)
+  var posCur = camera.position.clone();
   var lookCur = stops[0].look.clone();
-  var lastFov = BASE_FOV;
 
-  // Chỉ tính lại ma trận chiếu khi góc nhìn thay đổi đủ lớn (đỡ tốn CPU mỗi khung hình)
-  function applyFov(v) {
-    if (Math.abs(v - lastFov) < 0.05) return;
-    lastFov = v;
-    camera.fov = v;
-    camera.updateProjectionMatrix();
+  // Vị trí camera ứng với "độ cuộn" f (0 = mở đầu, 1 = địa danh 1, ... 10 = mẹo du lịch)
+  function pathPos(f, out) {
+    var last = stops.length - 1;
+    if (f <= 0) {                                   // còn phía sau điểm đầu: lùi ra xa dần
+      out.copy(stops[0].pos);
+      out.z += (-f) * FRAME_GAP;
+      return out;
+    }
+    if (f >= last) return out.copy(stops[last].pos);
+    var i = Math.floor(f), fr = f - i;
+    out.lerpVectors(stops[i].pos, stops[i + 1].pos, fr);
+    var bump = Math.sin(Math.PI * fr);
+    out.y += bump * ARC;                            // vồng lên một chút khi lướt qua
+    out.z += bump * ARC_BACK;                       // và lùi lại, giữ khoảng cách với ảnh kế
+    return out;
   }
-
-  function easeInOutCubic(x) {
-    return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
-  }
-
-  function startFlight(target) {
-    flightTarget = target;
-    var dist = Math.abs(stops[target].pos.z - camera.position.z);
-    flight = {
-      start: performance.now(),
-      dur: 1500 + Math.min(dist / 30, 1) * 800, // 1.5 – 2.3 giây
-      fromPos: camera.position.clone(),
-      toPos: stops[target].pos.clone(),
-      fromLook: lookCur.clone(),
-      toLook: stops[target].look.clone(),
-      roll: -(stops[target].pos.x - camera.position.x) * 0.055 // nghiêng khi rẽ
-    };
-  }
-
-  function snapToScene(idx) {
-    flightTarget = idx;
-    flight = null;
-    camera.position.copy(stops[idx].pos);
-    lookCur.copy(stops[idx].look);
-    lastFov = BASE_FOV;
-    camera.fov = BASE_FOV;
-    camera.updateProjectionMatrix();
-    camera.lookAt(lookCur);
-  }
-
-  function updateFlight(now) {
-    var t = Math.min((now - flight.start) / flight.dur, 1);
-    var e = easeInOutCubic(t);
-    camera.position.lerpVectors(flight.fromPos, flight.toPos, e);
-    camera.position.y += Math.sin(Math.PI * t) * 1.7;      // vòng cung bay lên
-    lookCur.lerpVectors(flight.fromLook, flight.toLook, e);
-    camera.lookAt(lookCur);
-    camera.rotateZ(flight.roll * Math.sin(Math.PI * t));   // nghiêng khi rẽ
-    applyFov(BASE_FOV + Math.sin(Math.PI * t) * 16);       // giãn góc nhìn khi tăng tốc
-    if (t >= 1) { flight = null; applyFov(BASE_FOV); }
-  }
-
-  function updateIdle(t) {
-    var stop = stops[flightTarget];
-    camera.position.lerp(stop.pos, 0.08);                   // đậu êm vào điểm dừng
-    lookCur.lerp(stop.look, 0.08);
-    // Lơ lửng xoay nhẹ ngắm khung cảnh
-    camera.position.x += Math.sin(t * 0.12) * 0.9 + Math.sin(t * 0.45) * 0.12;
-    camera.position.y += Math.sin(t * 0.1) * 0.28 + Math.sin(t * 0.65) * 0.08;
-    lookCur.x += Math.sin(t * 0.07) * 0.4;
-    camera.lookAt(lookCur);
-    applyFov(lastFov + (BASE_FOV - lastFov) * 0.08);       // thu góc nhìn về bình thường
+  function pathLook(f, out) {
+    var last = stops.length - 1;
+    if (f <= 0) {
+      out.copy(stops[0].look);
+      out.z -= (-f) * FRAME_GAP;
+      return out;
+    }
+    if (f >= last) return out.copy(stops[last].look);
+    var i = Math.floor(f), fr = f - i;
+    return out.lerpVectors(stops[i].look, stops[i + 1].look, fr);
   }
 
   /* ---------- Thanh tiến trình + chấm điều hướng + gợi ý cuộn ---------- */
   var progressFill = document.getElementById('progressFill');
   var flyHint = document.getElementById('flyHint');
+  var lastPct = -1, hintHidden = null;
   function updateProgress() {
     var doc = document.documentElement;
     var max = doc.scrollHeight - window.innerHeight;
-    var pct = max > 0 ? (window.scrollY / max) * 100 : 0;
-    progressFill.style.width = pct + '%';
-    flyHint.classList.toggle('hide', window.scrollY > 120);
+    var pct = max > 0 ? Math.round((window.scrollY / max) * 100) : 0;
+    // Chỉ ghi vào DOM khi thật sự đổi -> không việc gì làm thì không tốn khung hình
+    if (pct !== lastPct) {
+      lastPct = pct;
+      // scaleX chạy trên GPU, không bắt trình duyệt dàn trang lại như đổi width
+      progressFill.style.transform = 'scaleX(' + (pct / 100) + ')';
+    }
+    var hide = window.scrollY > 120;
+    if (hide !== hintHidden) {
+      hintHidden = hide;
+      flyHint.classList.toggle('hide', hide);
+    }
   }
 
   var dotsNav = document.getElementById('dotsNav');
@@ -489,19 +519,11 @@
     }
   });
 
-  /* ---------- Điều hướng bằng vuốt nhanh trên cảm ứng ---------- */
-  var touchStartY = 0, touchStartTime = 0;
-  window.addEventListener('touchstart', function (e) {
-    touchStartY = e.touches[0].clientY;
-    touchStartTime = Date.now();
-  }, { passive: true });
-  window.addEventListener('touchend', function (e) {
-    var dy = touchStartY - e.changedTouches[0].clientY;
-    var dt = Date.now() - touchStartTime;
-    if (dt < 300 && Math.abs(dy) > 70) {
-      goTo(currentIndex() + (dy > 0 ? 1 : -1));
-    }
-  }, { passive: true });
+  /* ---------- Vuốt trên cảm ứng ----------
+     Trước đây mỗi cú vuốt nhanh còn gọi goTo() nhảy thêm một mục, cộng dồn
+     với quán tính cuộn của trình duyệt -> camera giật/nhảy. Nay để trình duyệt
+     tự cuộn (quán tính tự nhiên) và camera chỉ bám theo vị trí cuộn.
+     ------------------------------------------------------------ */
 
   /* ---------- Nút quay lại từ đầu ---------- */
   document.getElementById('btnTop').addEventListener('click', function () {
@@ -509,18 +531,35 @@
   });
 
   /* ---------- Sự kiện cuộn & resize ---------- */
-  window.addEventListener('scroll', updateProgress, { passive: true });
+  // Cập nhật ở đây một lần để có giá trị ban đầu; sau đó chạy chung trong vòng rAF
   updateProgress();
 
-  window.addEventListener('resize', function () {
-    camera.aspect = window.innerWidth / window.innerHeight;
+  /* Trên điện thoại, mỗi lần thanh địa chỉ của trình duyệt ẩn/hiện thì chiều cao
+     vùng nhìn đổi ~60–100px và trình duyệt bắn sự kiện resize. Nếu xử lý mọi
+     resize, trang bị dựng lại kích thước canvas + tính lại mốc cuộn giữa lúc
+     đang vuốt -> camera và nội dung nhảy. Nên chỉ xử lý khi bề NGANG đổi
+     (xoay máy) hoặc chiều cao đổi nhiều (xoay/thu cửa sổ thật). */
+  var lastW = window.innerWidth, lastH = window.innerHeight, resizeTick = 0;
+  function applyViewportSize() {
+    lastW = window.innerWidth;
+    lastH = window.innerHeight;
+    camera.aspect = lastW / lastH;
     camera.updateProjectionMatrix();
-    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setSize(lastW, lastH);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, IS_LOW ? 1 : 2));
     computeAnchors();
+  }
+  window.addEventListener('resize', function () {
+    var w = window.innerWidth, h = window.innerHeight;
+    if (w === lastW && Math.abs(h - lastH) < 160) return; // chỉ là thanh địa chỉ: bỏ qua
+    if (resizeTick) return;
+    resizeTick = requestAnimationFrame(function () {
+      resizeTick = 0;
+      applyViewportSize();
+    });
   });
 
-  /* ---------- Khởi tạo: bay thẳng tới địa danh được chọn từ trang chủ ---------- */
+  /* ---------- Khởi tạo: vào đúng địa danh được chọn từ trang chủ ---------- */
   window.addEventListener('load', function () {
     computeAnchors();
     var idx = 0;
@@ -531,47 +570,85 @@
         if (found >= 0) idx = found;
       }
     }
-
-    if (idx === 0) {
-      // Mở trang bằng một cú cất cánh: camera lao từ xa xuyên sương vào điểm đầu
-      camera.position.set(0, 9.5, 34);
-      lookCur.set(0, 3.4, -30);
-      camera.lookAt(lookCur);
-      setTimeout(function () { startFlight(0); }, 500);
-    } else {
-      // Vào thẳng địa danh được bấm từ trang chủ
-      snapToScene(idx);
-      camera.position.z += 8; // lùi lại rồi trôi tới cho có cảm giác đáp xuống
-      setTimeout(function () { startFlight(idx); }, 250);
+    // Vào thẳng bằng #lm-3...: tự căn đúng mốc neo của thẻ (trình duyệt chỉ cuộn tới
+    // mép trên của mục nên dễ lệch), rồi để camera trượt tới cho khớp nội dung.
+    if (idx > 0) {
+      // Trình duyệt tự cuộn tới mép trên của #lm-x (và cuộn mượt), trong khi mốc neo
+      // của mình là tâm thẻ -> căn lại vài khung cho tới khi khớp hẳn.
+      var stopAlign = false, deadline = performance.now() + 1200;
+      var cancelAlign = function () { stopAlign = true; };
+      window.addEventListener('touchstart', cancelAlign, { passive: true, once: true });
+      window.addEventListener('wheel', cancelAlign, { passive: true, once: true });
+      window.addEventListener('keydown', cancelAlign, { once: true });
+      var align = function () {
+        if (stopAlign) return;
+        computeAnchors();
+        var prevBehavior = document.documentElement.style.scrollBehavior;
+        document.documentElement.style.scrollBehavior = 'auto';
+        window.scrollTo(0, Math.min(anchors[idx], maxScroll()));
+        document.documentElement.style.scrollBehavior = prevBehavior;
+        if (performance.now() < deadline) setTimeout(align, 50);
+      };
+      align();
     }
+    // Đứng hơi lùi về phía sau rồi trượt tới mốc thật: cảm giác "đáp xuống" rất ngắn
+    camF = idx - 0.35;
+    pathPos(camF, posCur);
+    pathLook(camF, lookCur);
+    camera.position.copy(posCur);
+    camera.lookAt(lookCur);
+    lastFrameAt = performance.now();
   });
 
   /* ---------- Vòng lặp animation ---------- */
   var clock = new THREE.Clock();
   var frameNo = 0;
 
-  var lastPaint = 0;
+  var lastFrameAt = performance.now();
+  var emaFrame = 16;   // thời gian khung hình trung bình (ms) để tự hạ chất lượng khi máy yếu
 
   function animate() {
     requestAnimationFrame(animate);
+    if (document.hidden) return; // tab bị ẩn: không vẽ, không tốn pin
     var now = performance.now();
 
-    // Máy yếu: chỉ vẽ 3D ~30 khung/giây để cuộn trang vẫn mượt
-    if (IS_LOW && now - lastPaint < 32) return;
-    lastPaint = now;
+    // deltaTime (giây). Chặn ở 0.25s để khi quay lại tab cũ camera không nhảy cóc.
+    var dt = Math.min((now - lastFrameAt) / 1000, 0.25);
+    if (dt <= 0) return;
+
+    // Máy quá yếu (khung hình trung bình > ~34ms) thì vẽ cách khung cho trang khỏi ì
+    emaFrame = emaFrame * 0.9 + (now - lastFrameAt) * 0.1;
+    var skipDraw = IS_LOW && emaFrame > 26 && (frameNo & 1) === 1;  // máy yếu thì hạ còn ~30 hình/giây
+    if (skipDraw) { frameNo++; return; }
+    lastFrameAt = now;
 
     var t = clock.getElapsedTime();
 
-    // Cuộn tới khung cảnh mới -> cất cánh bay tới đó
-    var desired = Math.round(continuousFloat());
-    if (desired !== flightTarget) startFlight(desired);
+    /* ---- Camera bám theo vị trí cuộn ---- */
+    var targetF = Math.max(0, Math.min(stops.length - 1, continuousFloat()));
+    // Làm mượt cực nhẹ: bám gần như tức thì nhưng không rung
+    camF += (targetF - camF) * (1 - Math.pow(SMOOTH, dt));
 
-    if (flight) updateFlight(now);
-    else updateIdle(t);
+    pathPos(camF, posCur);
+    pathLook(camF, lookCur);
+    camera.position.copy(posCur);
+    camera.lookAt(lookCur);
+
+    // Đứng yên (đã tới mốc): chỉ đung đưa rất nhẹ cho khung cảnh "thở"
+    if (Math.abs(targetF - camF) < 0.0015) {
+      var amp = IS_LOW ? 0.14 : 0.30;
+      camera.position.x += (Math.sin(t * 0.11) * 0.30 + Math.sin(t * 0.41) * 0.05) * amp;
+      camera.position.y += (Math.sin(t * 0.09) * 0.10 + Math.sin(t * 0.62) * 0.03) * amp;
+      camera.lookAt(lookCur.x + Math.sin(t * 0.07) * 0.12 * amp, lookCur.y, lookCur.z);
+    }
+
+    updateProgress();
 
     // Cánh hoa rơi (máy yếu: cập nhật cách khung hình để đỡ giật)
     frameNo++;
-    if (!IS_LOW || frameNo % 2 === 0) {
+    // Đang lướt nhanh trên điện thoại thì bỏ qua cánh hoa + sương trôi cho nhẹ máy
+    var fastScroll = IS_LOW && Math.abs(targetF - camF) > 0.02;
+    if (!IS_LOW || (!fastScroll && frameNo % 2 === 0)) {
       var pos = petals.geometry.attributes.position;
       var arr = pos.array;
       for (var i = 0; i < pos.count; i++) {
@@ -583,17 +660,36 @@
       pos.needsUpdate = true;
     }
 
-    // Sương mù sát đất trôi chầm chậm
-    for (var k = 0; k < groundFog.length; k++) {
-      var gfog = groundFog[k];
-      gfog.position.x = gfog.userData.baseX + Math.sin(t * 0.035 + gfog.userData.phase) * 3;
+    // Sương trôi (khi lướt nhanh thì đứng yên cho khỏi tốn CPU)
+    if (!fastScroll) {
+      for (var k = 0; k < groundFog.length; k++) {
+        var gfog = groundFog[k];
+        gfog.position.x = gfog.userData.baseX + Math.sin(t * 0.035 + gfog.userData.phase) * 3;
+      }
+      for (var j = 0; j < mists.length; j++) {
+        var mist = mists[j];
+        mist.position.x = mist.userData.baseX + Math.sin(t * 0.05 + mist.userData.phase) * 2.2;
+        mist.position.y = mist.userData.baseY + Math.sin(t * 0.07 + mist.userData.phase) * 0.6;
+      }
     }
 
-    // Sương trôi lững lờ
-    for (var j = 0; j < mists.length; j++) {
-      var mist = mists[j];
-      mist.position.x = mist.userData.baseX + Math.sin(t * 0.05 + mist.userData.phase) * 2.2;
-      mist.position.y = mist.userData.baseY + Math.sin(t * 0.07 + mist.userData.phase) * 0.6;
+    // Ảnh 3D mờ dần khi camera lướt sát qua -> không có tấm ảnh nào phủ kín màn hình
+    for (var pi = 0; pi < PANELS.length; pi++) {
+      var pn = PANELS[pi];
+      var dist = camera.position.z - pn.group.position.z;  // dương = ảnh đang ở phía trước
+      if (dist > 8) {
+        // đủ xa: luôn hiện rõ, không cần tính gì thêm
+        if (pn.last !== 1) {
+          pn.last = 1;
+          for (var mj = 0; mj < pn.mats.length; mj++) pn.mats[mj].opacity = 1;
+        }
+      } else {
+        var op = Math.max(0, (dist - 1.2) / 6.8);
+        if (Math.abs(op - pn.last) > 0.02) {
+          pn.last = op;
+          for (var mi = 0; mi < pn.mats.length; mi++) pn.mats[mi].opacity = op;
+        }
+      }
     }
 
     // Sao xoay chậm
