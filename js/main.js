@@ -31,7 +31,7 @@
   var canvas = document.getElementById('scene3d');
   var renderer;
   try {
-    renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: !IS_LOW, powerPreference: 'high-performance' });
+    renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: !IS_LOW, alpha: true, powerPreference: 'high-performance' });
   } catch (e) {
     canvas.style.display = 'none';
     document.getElementById('loader').classList.add('done');
@@ -41,7 +41,8 @@
   renderer.setSize(window.innerWidth, window.innerHeight);
 
   var scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x0b1026);
+  // Nền do CSS của #scene3d vẽ (ảnh thật + lớp phủ), canvas để trong suốt.
+  renderer.setClearColor(0x000000, 0);
   scene.fog = new THREE.Fog(0x0b1026, 8, 55); // sương mù dày — camera bay xuyên qua
 
   var BASE_FOV = 55;
@@ -56,6 +57,7 @@
 
   /* ---------- Mặt đất + vệt sáng dẫn đường ---------- */
   // Texture nhiễu nhẹ cho mặt đất bớt phẳng
+  /* (không dùng nữa — nền là ảnh thật) */
   function groundTexture() {
     var c = document.createElement('canvas');
     c.width = c.height = 128;
@@ -73,108 +75,17 @@
     return tex;
   }
 
-  var ground = new THREE.Mesh(
-    new THREE.PlaneGeometry(150, 440),
-    new THREE.MeshLambertMaterial({ color: 0x1c2942, map: groundTexture() })
-  );
-  ground.rotation.x = -Math.PI / 2;
-  ground.position.set(0, 0, -95);
-  scene.add(ground);
+  /* Mặt đất + vệt sáng dẫn đường: đã bỏ.
+     Nền giờ là ảnh bình minh thật phủ toàn màn hình (css/style.css), nên tấm
+     mặt đất phẳng màu xanh đậm tạo một đường cắt ngang rất giả ở giữa khung hình.
+     Bỏ đi thì ảnh thật hiện ra liền mạch, chỉ còn sương và cánh hoa bay phía trước. */
+  // (hàm groundTexture() bên trên được giữ lại nhưng không còn dùng — xem ghi chú dưới)
 
-  var trail = new THREE.Mesh(
-    new THREE.PlaneGeometry(0.35, 440),
-    new THREE.MeshBasicMaterial({ color: 0xff8fab, transparent: true, opacity: 0.18 })
-  );
-  trail.rotation.x = -Math.PI / 2;
-  trail.position.set(0, 0.03, -95);
-  scene.add(trail);
-
-  /* ---------- Rừng thông hai bên đường (tránh khung ảnh) ---------- */
-  var trunkGeo = new THREE.CylinderGeometry(0.16, 0.24, 0.9, 6);
-  var trunkMat = new THREE.MeshLambertMaterial({ color: 0x4a3220 });
-  var pineGeo = new THREE.ConeGeometry(1.25, 3.6, IS_LOW ? 5 : 7);
-  var pineMat = new THREE.MeshLambertMaterial({ color: 0x1a4d36 });
-
-  // Gộp cả rừng thông vào 2 lệnh vẽ (InstancedMesh) thay vì ~80 lệnh vẽ rời
-  var PINE_COUNT = IS_LOW ? 38 : 80;
-  var trunkMesh = new THREE.InstancedMesh(trunkGeo, trunkMat, PINE_COUNT);
-  var crownMesh = new THREE.InstancedMesh(pineGeo, pineMat, PINE_COUNT);
-  var UPAXIS = new THREE.Vector3(0, 1, 0);
-  var _mat4 = new THREE.Matrix4(), _quat = new THREE.Quaternion(),
-      _pos = new THREE.Vector3(), _scl = new THREE.Vector3();
-  for (var t = 0; t < PINE_COUNT; t++) {
-    var side = t % 2 === 0 ? -1 : 1;
-    var sc = 0.7 + Math.random() * 1.1;
-    var px = side * (13 + Math.random() * 9);
-    var pz = 8 - Math.random() * 185;
-    _quat.setFromAxisAngle(UPAXIS, Math.random() * Math.PI);
-    _scl.set(sc, sc, sc);
-    _pos.set(px, 0.45 * sc, pz);
-    _mat4.compose(_pos, _quat, _scl); trunkMesh.setMatrixAt(t, _mat4);
-    _pos.set(px, 2.4 * sc, pz);
-    _mat4.compose(_pos, _quat, _scl); crownMesh.setMatrixAt(t, _mat4);
-  }
-  trunkMesh.instanceMatrix.needsUpdate = true;
-  crownMesh.instanceMatrix.needsUpdate = true;
-  trunkMesh.frustumCulled = false;
-  crownMesh.frustumCulled = false;
-  scene.add(trunkMesh, crownMesh);
-
-  /* ---------- Bụi cây thấp ven đường (tạo cảm giác bay) ---------- */
-  var bushGeo = new THREE.IcosahedronGeometry(0.55, 0);
-  var bushMats = [
-    new THREE.MeshLambertMaterial({ color: 0x143d28 }),
-    new THREE.MeshLambertMaterial({ color: 0x1a4a31 }),
-    new THREE.MeshLambertMaterial({ color: 0x102f20 })
-  ];
-  var BUSH_COUNT = IS_LOW ? 46 : 110;
-  // Mỗi màu gom thành một lưới (InstancedMesh) -> 3 lệnh vẽ cho cả bụi rậm
-  var bushMeshes = bushMats.map(function (mat) {
-    var im = new THREE.InstancedMesh(bushGeo, mat, Math.ceil(BUSH_COUNT / 3) + 1);
-    im.frustumCulled = false;
-    scene.add(im);
-    return { mesh: im, used: 0 };
-  });
-  for (var b = 0; b < BUSH_COUNT; b++) {
-    var bs = 0.35 + Math.random() * 0.6;
-    var slot = bushMeshes[b % 3];
-    _quat.setFromAxisAngle(UPAXIS, Math.random() * Math.PI);
-    _scl.set(bs * (1 + Math.random()), bs * (0.5 + Math.random() * 0.5), bs * (1 + Math.random()));
-    _pos.set(
-      (Math.random() < 0.5 ? -1 : 1) * (6.5 + Math.random() * 16),
-      0.2,
-      8 - Math.random() * 200
-    );
-    _mat4.compose(_pos, _quat, _scl);
-    slot.mesh.setMatrixAt(slot.used++, _mat4);
-  }
-  bushMeshes.forEach(function (slot) {
-    slot.mesh.count = slot.used;
-    slot.mesh.instanceMatrix.needsUpdate = true;
-  });
-
-  /* ---------- Núi xa ---------- */
-  var mountainMat = new THREE.MeshLambertMaterial({ color: 0x1a2752 });
-  var mountainGeo = new THREE.ConeGeometry(1, 1, IS_LOW ? 5 : 7);
-  var mountainMesh = new THREE.InstancedMesh(mountainGeo, mountainMat, 14);
-  mountainMesh.frustumCulled = false;
-  for (var m = 0; m < 14; m++) {
-    var mh = 22 + Math.random() * 20;
-    var mr = 18 + Math.random() * 14;
-    var mSide = m % 2 === 0 ? -1 : 1;
-    _quat.setFromAxisAngle(UPAXIS, 0);
-    _scl.set(mr, mh, mr);
-    _pos.set(
-      mSide * (40 + Math.random() * 22),
-      mh / 2 - 3,
-      -20 - m * 16 - Math.random() * 14
-    );
-    _mat4.compose(_pos, _quat, _scl);
-    mountainMesh.setMatrixAt(m, _mat4);
-  }
-  mountainMesh.instanceMatrix.needsUpdate = true;
-  scene.add(mountainMesh);
-
+  /* ---------- Cây cối mô hình 3D đã bỏ ----------
+     Trước đây hai bên đường có rừng thông low-poly + bụi cây + núi nón của Three.js.
+     Chúng nằm ngay sau khung ảnh địa danh nên trông giả khi đặt cạnh ảnh thật.
+     Nay cảnh nền là ảnh bình minh Đà Lạt thật (xem #scene3d trong css/style.css),
+     chỉ còn mặt đất, vệt sáng dẫn đường, sương và cánh hoa để giữ cảm giác bay. */
   /* ---------- Texture tròn mềm (sao, cánh hoa, sương) ---------- */
   function softCircleTexture() {
     var c = document.createElement('canvas');
@@ -316,12 +227,14 @@
       var f = makeFrame(tex, 10, 6.2, 0xf6c453);
       f.position.set(frameX(i), 2.4, frameZ(i));
       f.rotation.y = frameX(i) < 0 ? 0.32 : -0.32;
+      f.userData.lmIndex = i + 1;          // khung chính của địa danh thứ i+1
       scene.add(f);
     });
     loader.load(lm.sub, function (tex) {
       var f = makeFrame(tex, 5.5, 3.6, 0xff8fab);
       f.position.set(subX(i), 2.1, frameZ(i) - 3);
       f.rotation.y = frameX(i) < 0 ? 0.55 : -0.55;
+      f.userData.lmIndex = i + 1;          // khung phụ đi kèm cùng địa danh
       scene.add(f);
     });
   });
@@ -331,6 +244,7 @@
   loader.load('images/langbiang.webp', function (tex) {
     var f = makeFrame(tex, 14, 8, 0xf6c453);
     f.position.set(0, 3.4, lastZ - 24);
+    f.userData.lmIndex = LANDMARKS.length + 1;   // khung lớn ứng với phần "mẹo du lịch"
     scene.add(f);
   });
 
@@ -709,22 +623,27 @@
       }
     }
 
-    // Ảnh 3D mờ dần khi camera lướt sát qua -> không có tấm ảnh nào phủ kín màn hình
+    /* Ảnh 3D hiện theo địa danh đang xem:
+       - chỉ khung của địa danh hiện tại (chính + phụ) là hiện rõ;
+       - lùi về hai phía thì mờ hẳn, nên không còn cảnh nhiều khung chồng chéo
+         trên ảnh nền thật (từ khi bỏ rừng thông mô hình, các khung phía trước
+         lộ ra hết và rất rối);
+       - sát qua (dist < 8) vẫn mờ để không có tấm ảnh nào phủ kín màn hình. */
     for (var pi = 0; pi < PANELS.length; pi++) {
       var pn = PANELS[pi];
       var dist = camera.position.z - pn.group.position.z;  // dương = ảnh đang ở phía trước
-      if (dist > 8) {
-        // đủ xa: luôn hiện rõ, không cần tính gì thêm
-        if (pn.last !== 1) {
-          pn.last = 1;
-          for (var mj = 0; mj < pn.mats.length; mj++) pn.mats[mj].opacity = 1;
-        }
-      } else {
-        var op = Math.max(0, (dist - 1.2) / 6.8);
-        if (Math.abs(op - pn.last) > 0.02) {
-          pn.last = op;
-          for (var mi = 0; mi < pn.mats.length; mi++) pn.mats[mi].opacity = op;
-        }
+      var near = Math.min(1, Math.max(0, (dist - 1.2) / 6.8));   // mờ khi lướt sát qua
+      var lmIdx = pn.group.userData.lmIndex;
+      var idxFade = 1;
+      if (lmIdx !== undefined) {
+        var gap = Math.abs(camF - lmIdx);
+        idxFade = 1 - Math.min(1, Math.max(0, (gap - 0.32) / 0.42)); // hiện rõ quanh mốc, xa thì mờ
+      }
+      var op = near * idxFade;
+      if (op < 0.004) op = 0;
+      if (Math.abs(op - pn.last) > 0.02) {
+        pn.last = op;
+        for (var mi = 0; mi < pn.mats.length; mi++) pn.mats[mi].opacity = op;
       }
     }
 
