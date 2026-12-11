@@ -423,15 +423,23 @@
      - Vì mọi thứ tính theo deltaTime nên máy 30fps hay 120fps đều
        cho cùng một tốc độ lướt.
      ============================================================ */
-  var ARC = IS_LOW ? 0.30 : 1.20;       // độ vồng rất nhẹ của đường bay giữa hai mốc
-  var ARC_BACK = IS_LOW ? 3.0 : 3.0;    // lùi ra sau khi đi qua giữa hai mốc (không lao sát ảnh)
-  var SMOOTH = 0.00002;            // càng nhỏ càng bám sát ngón tay (0.1s)
+  var ARC = IS_LOW ? 0.12 : 1.20;       // độ vồng của đường bay giữa hai mốc (mobile: rất thấp)
+  var ARC_BACK = IS_LOW ? 0.70 : 3.00;  // lùi ra sau khi đi qua giữa hai mốc (không lao sát ảnh)
+  var ARC_FAR = 1.15;               // xa hơn chừng này coi như "bay xuyên nhiều địa danh" -> đường thẳng
+  var CAM_TAU = IS_LOW ? 0.17 : 0.09;   // hằng số thời gian làm mượt (giây) — mobile chậm hơn
+  var CAM_SPEED = IS_LOW ? 1.7 : 4.0;   // tốc độ tối đa của camera (địa danh/giây) — chặn "nhảy cóc"
+  var CAM_DT_MAX = 0.05;            // chặn deltaTime riêng cho camera: khung hình khựng không làm camera nhảy
   var camF = 0;                    // camera đang ở đâu trên đường bay (số thực theo chỉ số điểm dừng)
+  var swayRamp = 0;                // 0..1: độ hiện diện của hiệu ứng đung đưa khi đứng yên
   var posCur = camera.position.clone();
   var lookCur = stops[0].look.clone();
 
   // Vị trí camera ứng với "độ cuộn" f (0 = mở đầu, 1 = địa danh 1, ... 10 = mẹo du lịch)
-  function pathPos(f, out) {
+  // arcK: hệ số nhân của vòng cung. Khi camera còn cách đích rất xa (vuốt nhanh xuyên
+  // nhiều địa danh) thì arcK -> 0: bay gần như đường thẳng, không còn cảnh vồng lên /
+  // lùi ra liên tục ở từng mốc trung gian (nguyên nhân của "các chuyến bay chồng nhau").
+  function pathPos(f, out, arcK) {
+    if (arcK === undefined) arcK = 1;
     var last = stops.length - 1;
     if (f <= 0) {                                   // còn phía sau điểm đầu: lùi ra xa dần
       out.copy(stops[0].pos);
@@ -441,9 +449,11 @@
     if (f >= last) return out.copy(stops[last].pos);
     var i = Math.floor(f), fr = f - i;
     out.lerpVectors(stops[i].pos, stops[i + 1].pos, fr);
-    var bump = Math.sin(Math.PI * fr);
-    out.y += bump * ARC;                            // vồng lên một chút khi lướt qua
-    out.z += bump * ARC_BACK;                       // và lùi lại, giữ khoảng cách với ảnh kế
+    if (arcK > 0.001) {
+      var bump = Math.sin(Math.PI * fr) * arcK;
+      out.y += bump * ARC;                          // vồng lên một chút khi lướt qua
+      out.z += bump * ARC_BACK;                     // và lùi lại, giữ khoảng cách với ảnh kế
+    }
     return out;
   }
   function pathLook(f, out) {
@@ -626,17 +636,43 @@
 
     /* ---- Camera bám theo vị trí cuộn ---- */
     var targetF = Math.max(0, Math.min(stops.length - 1, continuousFloat()));
-    // Làm mượt cực nhẹ: bám gần như tức thì nhưng không rung
-    camF += (targetF - camF) * (1 - Math.pow(SMOOTH, dt));
 
-    pathPos(camF, posCur);
+    /* Một "chuyến bay" duy nhất, luôn hướng tới vị trí cuộn MỚI NHẤT:
+       - Làm mượt theo hằng số thời gian CAM_TAU (chậm, đều, không phụ thuộc fps).
+       - Chặn tốc độ CAM_SPEED (địa danh/giây) để một cú vuốt xuyên nhiều địa danh
+         không biến thành cú nhảy cóc; tốc độ nới ra khi còn xa đích và tự ghìm lại
+         khi gần tới -> vào đích êm, không giật ở mét cuối.
+       - Không có hàng đợi: nếu người dùng đổi hướng giữa chừng, camera bỏ đích cũ
+         ngay và đi theo đích mới (không bao giờ có hai chuyến bay cùng lúc). */
+    var diff = targetF - camF;
+    var adiff = Math.abs(diff);
+    if (adiff > 0.0008) {
+      var cdt = Math.min(dt, CAM_DT_MAX);   // khựng khung hình: camera đi tiếp từ từ, không nhảy cóc
+      var step = diff * (1 - Math.exp(-cdt / CAM_TAU));
+      var maxStep = CAM_SPEED * Math.min(2.2, 0.55 + adiff * 0.55) * cdt;
+      if (step > maxStep) step = maxStep;
+      else if (step < -maxStep) step = -maxStep;
+      camF += step;
+      if (Math.abs(targetF - camF) < 0.0008) camF = targetF;
+    } else if (camF !== targetF) {
+      camF = targetF;                    // khớp hẳn mốc: không rung, không trôi
+    }
+
+    // Càng xa đích thì vòng cung càng dẹt (bay nhanh = đường thẳng, không "chồng chuyến bay")
+    var arcK = 1 - Math.min(1, adiff / ARC_FAR);
+
+    pathPos(camF, posCur, arcK);
     pathLook(camF, lookCur);
     camera.position.copy(posCur);
     camera.lookAt(lookCur);
 
-    // Đứng yên (đã tới mốc): chỉ đung đưa rất nhẹ cho khung cảnh "thở"
-    if (Math.abs(targetF - camF) < 0.0015) {
-      var amp = IS_LOW ? 0.14 : 0.30;
+    /* Đứng yên (đã tới mốc): chỉ đung đưa rất nhẹ cho khung cảnh "thở".
+       Biên độ đã giảm mạnh và được nhân với swayRamp để hiệu ứng hiện ra/ tan đi
+       từ từ, không bật/tắt đột ngột lúc camera vừa dừng. */
+    var atRest = adiff < 0.0015 ? 1 : 0;
+    swayRamp += (atRest - swayRamp) * (1 - Math.exp(-dt / 0.35));
+    if (swayRamp > 0.002) {
+      var amp = (IS_LOW ? 0.035 : 0.10) * swayRamp;
       camera.position.x += (Math.sin(t * 0.11) * 0.30 + Math.sin(t * 0.41) * 0.05) * amp;
       camera.position.y += (Math.sin(t * 0.09) * 0.10 + Math.sin(t * 0.62) * 0.03) * amp;
       camera.lookAt(lookCur.x + Math.sin(t * 0.07) * 0.12 * amp, lookCur.y, lookCur.z);
