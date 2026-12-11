@@ -40,6 +40,22 @@
       text-decoration: none;
     }
     .btn-back:hover, .btn-back:active { background: #f6c453; color: #0b1026; }
+    .crumbs {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-left: 14px;
+      font-size: .84rem;
+      color: #8fa0d0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .crumbs a { color: #c9d4f5; text-decoration: none; }
+    .crumbs a:hover { color: #f6c453; }
+    .crumb-sep { color: #5a6690; }
+    .crumb-cur { color: #f6c453; font-weight: 600; }
+    @media (max-width: 480px) { .crumbs { font-size: .78rem; margin-left: 10px; } }
     [id] { scroll-margin-top: 66px; }
     /* chừa chỗ cho thanh nút ở đầu trang */
     .hero { padding-top: 74px; }
@@ -53,7 +69,12 @@
 <body>
 
   <nav class="crumb-bar" aria-label="Điều hướng">
-    <a class="btn-back" href="index.html">← Trang chủ Dạo Việt</a>
+    <a class="btn-back" href="index.html">← Trang chủ</a>
+    <span class="crumbs">
+      <a href="index.html">Dạo Việt</a>
+      <span class="crumb-sep" aria-hidden="true">›</span>
+      <span class="crumb-cur">Đà Lạt</span>
+    </span>
   </nav>
 
   <!-- ============ HERO ============ -->
@@ -62,7 +83,7 @@
     <div class="hero-content">
       <span class="badge">Du lịch ảo • Trải nghiệm 3D</span>
       <h1>ĐÀ LẠT</h1>
-      <p class="hero-sub">Thành phố ngàn thông – xứ sở sương mù</p>
+      <p class="hero-sub">Sáng săn mây, chiều dạo hồ, tối ngắm phố lên đèn.</p>
       <p class="hero-desc">
         Chào mừng bạn đến với chuyến du hành xuyên Đà Lạt. Hãy chọn một địa danh bên dưới —
         hoặc bấm nút bắt đầu — và để chiếc camera 3D đưa bạn <strong>bay xuyên màn sương</strong>,
@@ -81,23 +102,23 @@
     <div class="features">
       <div class="feature reveal">
         <div class="feature-icon">🎥</div>
-        <h4>Camera 3D bay xuyên cảnh</h4>
-        <p>Mỗi lần cuộn, camera lướt qua màn sương, nghiêng khi rẽ để đáp xuống một khung cảnh mới.</p>
+        <h4>Hành trình 3D sống động</h4>
+        <p>Cuộn là bay: camera lướt qua sương, đáp xuống từng khung cảnh như đang ngồi trên máy bay.</p>
       </div>
       <div class="feature reveal">
         <div class="feature-icon">📍</div>
-        <h4>9 địa danh nổi tiếng</h4>
-        <p>Ảnh thật cùng mô tả, con số và câu chuyện của từng nơi.</p>
+        <h4>Chín điểm dừng có thật</h4>
+        <p>Mỗi hành trình gồm ảnh thật, mô tả, con số và câu chuyện của từng nơi.</p>
       </div>
       <div class="feature reveal">
         <div class="feature-icon">🧭</div>
-        <h4>Điều hướng linh hoạt</h4>
-        <p>Cuộn chuột, vuốt màn hình, phím mũi tên hoặc bấm các chấm bên phải.</p>
+        <h4>Tự chọn nhịp hành trình</h4>
+        <p>Cuộn chuột, vuốt màn hình, bấm phím mũi tên hay chọn nhanh ở thanh trên.</p>
       </div>
       <div class="feature reveal">
         <div class="feature-icon">🍓</div>
-        <h4>Mẹo du lịch</h4>
-        <p>Thời điểm đẹp, thời tiết, món ngon và cách di chuyển lên phố núi.</p>
+        <h4>Mẹo cho chuyến đi</h4>
+        <p>Cuối hành trình là thời điểm đẹp, thời tiết, món ngon và cách lên phố núi.</p>
       </div>
     </div>
   </section>
@@ -117,7 +138,7 @@
           <p class="place-sub">Trái tim xanh giữa lòng thành phố</p>
           <p class="place-text">Hồ nhân tạo hình trăng lưỡi liềm với hàng thông, anh đào và liễu rủ quanh bờ.</p>
           <div class="place-meta"><span>≈ 5 km</span><span>Thập niên 1920</span></div>
-          <span class="place-cta">Khám phá 3D →</span>
+          <span class="place-cta">Hồ Xuân Hương →</span>
         </div>
       </a>
 
@@ -129,7 +150,7 @@
           <p class="place-sub">Bông dã quỳ khổng lồ bên hồ</p>
           <p class="place-text">Kiến trúc nụ atisô và bông dã quỳ khổng lồ — biểu tượng mới của xứ hoa.</p>
           <div class="place-meta"><span>Bên hồ Xuân Hương</span><span>Buổi tối</span></div>
-          <span class="place-cta">Khám phá 3D →</span>
+          <span class="place-cta">Quảng trường Lâm Viên →</span>
         </div>
       </a>
 
@@ -141,7 +162,7 @@
           <p class="place-sub">Nóc nhà của Đà Lạt</p>
           <p class="place-text">Ngọn núi biểu tượng cao hơn 2.100 m gắn với truyền thuyết K'Lang – Hơ Biang.</p>
           <div class="place-meta"><span>&gt; 2.100 m</span><span>≈ 12 km</span></div>
-          <span class="place-cta">Khám phá 3D →</span>
+          <span class="place-cta">Núi Langbiang →</span>
         </div>
       </a>
 
@@ -153,7 +174,7 @@
           <p class="place-sub">Biển mây trên những luống chè xanh</p>
           <p class="place-text">Đồi chè bạt ngàn là điểm săn mây bình minh nổi tiếng nhất Đà Lạt.</p>
           <div class="place-meta"><span>&gt; 1.500 m</span><span>Săn mây rạng sáng</span></div>
-          <span class="place-cta">Khám phá 3D →</span>
+          <span class="place-cta">Đồi chè Cầu Đất →</span>
         </div>
       </a>
 
@@ -165,7 +186,7 @@
           <p class="place-sub">Nhà ga cổ đẹp bậc nhất Đông Dương</p>
           <p class="place-text">Kiến trúc Art Deco với ba mái nhọn mô phỏng đỉnh Langbiang, xây năm 1932–1938.</p>
           <div class="place-meta"><span>Art Deco</span><span>Di tích quốc gia</span></div>
-          <span class="place-cta">Khám phá 3D →</span>
+          <span class="place-cta">Ga Đà Lạt →</span>
         </div>
       </a>
 
@@ -177,7 +198,7 @@
           <p class="place-sub">Dinh thự của vị hoàng đế cuối cùng</p>
           <p class="place-text">Dinh III trên đồi thông yên tĩnh, nơi nghỉ mát và làm việc của vua Bảo Đại.</p>
           <div class="place-meta"><span>1933 – 1937</span><span>Dinh III</span></div>
-          <span class="place-cta">Khám phá 3D →</span>
+          <span class="place-cta">Dinh Bảo Đại →</span>
         </div>
       </a>
 
@@ -189,7 +210,7 @@
           <p class="place-sub">Phiêu lưu giữa rừng thông</p>
           <p class="place-text">Thác nhiều tầng dưới chân đèo Prenn với máng trượt xuyên rừng nổi tiếng.</p>
           <div class="place-meta"><span>≈ 5 km</span><span>Chân đèo Prenn</span></div>
-          <span class="place-cta">Khám phá 3D →</span>
+          <span class="place-cta">Thác Datanla →</span>
         </div>
       </a>
 
@@ -201,7 +222,7 @@
           <p class="place-sub">Ngôi nhà ngược đời giữa phố núi</p>
           <p class="place-text">Công trình siêu thực của kiến trúc sư Đặng Việt Nga — không có đường thẳng.</p>
           <div class="place-meta"><span>Khởi công 1990</span><span>Siêu thực</span></div>
-          <span class="place-cta">Khám phá 3D →</span>
+          <span class="place-cta">Crazy House →</span>
         </div>
       </a>
 
@@ -213,7 +234,7 @@
           <p class="place-sub">Bình yên trên đồi Phượng Hoàng</p>
           <p class="place-text">Thiền viện lớn nhìn xuống hồ Tuyền Lâm, đến bằng cáp treo ngắm toàn cảnh.</p>
           <div class="place-meta"><span>1993 – 1994</span><span>Hồ Tuyền Lâm</span></div>
-          <span class="place-cta">Khám phá 3D →</span>
+          <span class="place-cta">Thiền viện Trúc Lâm →</span>
         </div>
       </a>
 
