@@ -292,7 +292,15 @@ main { position: relative; z-index: 1; }
 .hero-content::before {
   content: '';
   position: absolute;
-  inset: -8% -12%;
+  /* Nguyên nhân tràn ngang cũ: inset ngang -12% rộng ra 24% chiều rộng khối chữ
+     (tới ~110px mỗi bên), nhiều hơn lề 20px của .hero -> lớp trang trí vượt mép
+     màn hình ở các khổ 821–1139px. Nay giữ nguyên độ rộng mong muốn (124%) nhưng
+     chặn trên bằng bề rộng màn hình, canh giữa bằng translateX(-50%). */
+  top: -8%;
+  bottom: -8%;
+  left: 50%;
+  width: min(124%, calc(100vw - 20px));
+  transform: translateX(-50%);
   z-index: -1;
   pointer-events: none;
   background: radial-gradient(ellipse at center, rgba(6,11,28,.82) 0%, rgba(6,11,28,.55) 45%, rgba(6,11,28,0) 72%);
@@ -646,7 +654,10 @@ main { position: relative; z-index: 1; }
   /* Bỏ filter: blur() trên điện thoại: phần tử lớn bị blur phải vẽ lại mỗi khung khi cuộn */
   .hero-content::before {
     filter: none;
-    inset: -10% -8%;
+    /* Chỉ chỉnh chiều dọc; chiều ngang đã được chặn trên bằng min(124%, 100vw - 20px)
+       ở quy tắc gốc, nên KHÔNG đặt lại left/right/inset ở đây. */
+    top: -10%;
+    bottom: -10%;
     background: radial-gradient(ellipse at center, rgba(6,11,28,.9) 0%, rgba(6,11,28,.62) 46%, rgba(6,11,28,0) 74%);
   }
   .hero h1 { letter-spacing: 5px; }
