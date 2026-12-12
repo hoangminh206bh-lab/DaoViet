@@ -8,7 +8,7 @@
       id: 'dalat',
       name: 'Đà Lạt',
       tagline: 'Sáng săn mây, chiều dạo hồ, tối nghe phố thở.',
-      desc: 'Chín điểm quen mà lạ: hồ giữa lòng phố, nhà ga cổ, đồi chè phủ mây và đỉnh núi cao hơn 2.100 m.',
+      desc: 'Chín điểm trong và quanh thành phố: hồ giữa phố, ga xây 1932, đồi chè trên 1.500 m và đỉnh Langbiang hơn 2.100 m.',
       img: 'images/dalat-dawn.webp',
       imgW: 1600,
       imgH: 1068,
@@ -22,7 +22,7 @@
     {
       id: 'vungtau',
       name: 'Vũng Tàu',
-      tagline: 'Biển xanh và những con dốc',
+      tagline: 'Sóng, hải đăng và những con dốc ven biển.',
       desc: 'Hành trình ven biển đang được chuẩn bị.',
       img: '',
       href: '',

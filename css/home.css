@@ -82,6 +82,9 @@ h2 {
   font-size: clamp(1.1rem, 3vw, 1.6rem);
   color: #ff8fab;
   margin-bottom: 20px;
+  /* câu subtitle dài: chia hai dòng cho cân, không để một chữ rơi xuống dòng dưới.
+     Trình duyệt cũ bỏ qua thuộc tính này, hiển thị như trước. */
+  text-wrap: balance;
 }
 .hero-desc {
   font-size: clamp(1rem, 2.2vw, 1.12rem);

@@ -215,7 +215,7 @@
   manager.onProgress = function (url, loaded, total) {
     var pct = Math.round((loaded / total) * 100);
     loaderFill.style.width = pct + '%';
-    loaderText.textContent = 'Đang chuẩn bị chuyến bay… ' + pct + '%';
+    loaderText.textContent = 'Đang chuẩn bị hành trình… ' + pct + '%';
   };
   manager.onLoad = function () {
     setTimeout(function () { loaderEl.classList.add('done'); }, 350);

@@ -156,6 +156,18 @@ body {
   transition: border-color .25s, color .25s;
 }
 .btn-ghost:hover { border-color: #ff8fab; color: #fff; }
+/* Liên kết phụ dưới 2 nút hero (đủ 44px để bấm trên điện thoại) */
+.hero-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  font-size: .88rem;
+  color: #c9d4f5;
+  text-decoration: none;
+  border-radius: 12px;
+}
+.hero-link:hover { color: #f6c453; }
 
 /* ---------- Các điểm đến ---------- */
 .places {
