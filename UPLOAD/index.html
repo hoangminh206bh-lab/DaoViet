@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dạo Việt — Đi chậm, nhìn kỹ từng vùng đất</title>
+  <meta name="description" content="Dạo Việt đưa bạn đi qua từng vùng đất bằng hành trình 3D: ảnh thật, mô tả, câu chuyện và mẹo đi lại của từng nơi.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="images/dalat-dawn.webp" type="image/webp" media="(min-aspect-ratio: 3/4)">
+  <link rel="preload" as="image" href="images/dalat-dawn-tall.webp" type="image/webp" media="(max-aspect-ratio: 3/4)">
+  <link rel="stylesheet" href="css/brand.css">
+</head>
+<body>
+
+  <!-- ============ THANH TRÊN CÙNG ============ -->
+  <header class="bar">
+    <a class="bar-logo" href="index.html">DẠO VIỆT</a>
+    <span class="bar-note">Đi chậm, nhìn kỹ</span>
+  </header>
+
+  <!-- ============ MỞ ĐẦU ============ -->
+  <section class="hero">
+    <div class="hero-bg" role="img" aria-label="Sương sớm phủ trên những rặng thông ở Đà Lạt"></div>
+    <div class="hero-inner">
+      <span class="badge">Hành trình 3D</span>
+      <h1>Đi chậm một chút, <span class="nw">Việt Nam</span> đẹp hơn bạn tưởng.</h1>
+      <p class="hero-desc">Mỗi vùng đất là một hành trình: ảnh chụp thật, vài con số đáng nhớ và những chi tiết chỉ thấy khi đi chậm.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="dalat.html">Bắt đầu ở Đà Lạt →</a>
+        <a class="btn-ghost" href="dalat-3d.html">Vào thẳng hành trình 3D →</a>
+        <a class="hero-link" href="#noi-den">Hoặc xem các điểm đến ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CÁC ĐIỂM ĐẾN (do js/dao-viet.js vẽ ra) ============ -->
+  <section class="places" id="noi-den">
+    <h2>Bạn muốn thức dậy ở đâu?</h2>
+    <p class="section-desc">Chọn một vùng đất để bắt đầu.</p>
+    <div class="place-grid" id="placeGrid"></div>
+  </section>
+
+  <!-- ============ GIỚI THIỆU NGẮN ============ -->
+  <section class="intro" id="gioi-thieu">
+    <h2>Bạn sẽ thấy gì?</h2>
+    <ul class="intro-list">
+      <li class="intro-row">
+        <span class="intro-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="10" r="1.6"/><path d="M3.5 17l5-4.5 4 3.5 3-2.5 5 4"/></svg>
+        </span>
+        <div class="intro-body">
+          <h3 class="intro-title">Ảnh thật, đúng nơi</h3>
+          <p class="intro-desc">Ảnh chụp thật, kèm chú thích cho biết bạn đang nhìn thấy gì.</p>
+        </div>
+      </li>
+      <li class="intro-row">
+        <span class="intro-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3.2 2"/></svg>
+        </span>
+        <div class="intro-body">
+          <h3 class="intro-title">Đúng giờ, đúng mùa</h3>
+          <p class="intro-desc">Mỗi địa danh ghi nên đến lúc nào: sáng sớm, buổi tối hay mùa hoa.</p>
+        </div>
+      </li>
+      <li class="intro-row">
+        <span class="intro-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 19V9a3 3 0 013-3h7"/><circle cx="7" cy="19" r="1.8"/><circle cx="17" cy="6" r="1.8"/></svg>
+        </span>
+        <div class="intro-body">
+          <h3 class="intro-title">Con số trước khi đi</h3>
+          <p class="intro-desc">Chu vi, độ cao, khoảng cách từ trung tâm — có sẵn trong từng mục.</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ============ CHÂN TRANG ============ -->
+  <footer class="footer">
+    <p class="footer-logo">DẠO VIỆT</p>
+    <p>Đi chậm, nhìn kỹ từng vùng đất.</p>
+    <p class="credit">
+      Ảnh mở đầu &amp; ảnh bìa Đà Lạt: <span class="author">Quang Nguyen Vinh</span> —
+      <a href="https://www.pexels.com/photo/scenic-view-of-mountains-during-dawn-2582526/" target="_blank" rel="noopener">Pexels</a>,
+      giấy phép Pexels (dùng miễn phí, không bắt buộc ghi công).<br>
+      Ảnh dự phòng: <span class="author">Phi Long</span> —
+      <a href="https://www.pexels.com/photo/misty-mountain-landscape-at-dawn-with-fog-37969397/" target="_blank" rel="noopener">Pexels</a>,
+      giấy phép Pexels.<br>
+      Ảnh địa danh — ghi công và giấy phép đối chiếu theo từng tệp:<br>• Hồ Xuân Hương — nguồn ứng viên theo báo cáo nghiên cứu: <a href="https://commons.wikimedia.org/wiki/File:Xuan_Huong_Lake_14.jpg" target="_blank" rel="noopener">Xuan Huong Lake 14.jpg</a>; các ảnh chính/-2/texture chưa xác minh khớp nguồn và giấy phép.<br>
+      • Quảng trường Lâm Viên — tệp chính, -2 và texture chưa xác minh được nguồn/tác giả/giấy phép.<br>
+      • Núi Langbiang — các tệp chính, -2 và texture chưa xác minh được nguồn/tác giả/giấy phép; các file Commons được nêu trong Deep Research hiện chỉ là ứng viên, chưa khớp trực quan rõ ràng.<br>
+      • Đồi chè Cầu Đất — ảnh chính, ảnh phụ và texture: chưa xác minh được tệp nguồn/tác giả/giấy phép.<br>
+      • Ga Đà Lạt — ảnh chính, ảnh phụ và texture: chưa xác minh được tệp nguồn/tác giả/giấy phép.<br>
+      • Dinh Bảo Đại III — ảnh chính, ảnh phụ và texture: chưa xác minh được tệp nguồn/tác giả/giấy phép.<br>
+      • Thác Datanla — ảnh chính, ảnh phụ và texture: chưa xác minh được tệp nguồn/tác giả/giấy phép.<br>
+      • Crazy House — ảnh chính, ảnh phụ và texture: chưa xác minh được tệp nguồn/tác giả/giấy phép.<br>
+      • Thiền viện Trúc Lâm — ảnh chính, ảnh phụ và texture: chưa xác minh được tệp nguồn/tác giả/giấy phép.<br>
+      Thiết kế &amp; thực hiện: <span class="author">Hoàng Văn Minh</span>
+    </p>
+  </footer>
+
+  <script src="js/dao-viet.js"></script>
+</body>
+</html>

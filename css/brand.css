@@ -397,7 +397,7 @@ body {
 }
 .footer > p { font-size: .88rem; color: #aebadd; font-weight: 300; }
 .credit { margin-top: 20px; font-size: .72rem; line-height: 1.75; color: #7f8cbd; }
-.credit a { color: #9fb4ea; text-decoration: none; border-bottom: 1px dotted rgba(159,180,234,.6); }
+.credit a { color: #9fb4ea; text-decoration: none; border-bottom: 1px dotted rgba(159,180,234,.6); display: inline-flex; align-items: center; min-height: 44px; padding-inline: 2px; }
 .credit a:hover { color: #fff; }
 .credit .author { color: #f6c453; font-weight: 600; }
 .credit code { font-family: ui-monospace, Menlo, monospace; font-size: .68rem; color: #9fb0dc; }
