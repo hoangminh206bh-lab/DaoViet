@@ -470,12 +470,16 @@ main { position: relative; z-index: 1; }
 .stat-value { font-size: .92rem; font-weight: 600; color: #fff; }
 .card-img img {
   width: 100%;
-  height: 185px;
+  height: auto;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
   border-radius: 14px;
   display: block;
   border: 1px solid rgba(255,255,255,.14);
 }
+.detail-image-link { display: block; border-radius: 14px; }
+.detail-cta { color: #f6c453; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: 44px; }
+.detail-cta:hover { color: #ff8fab; }
 .card-img figcaption {
   margin-top: 8px;
   font-size: .8rem;
@@ -495,7 +499,7 @@ main { position: relative; z-index: 1; }
   .card p { font-size: .9rem; line-height: 1.62; margin-bottom: 8px; }
   .stats { gap: 8px; margin: 12px 0 14px; }
   .stat { padding: 8px 12px; }
-  .card-img img { height: 148px; }
+  .card-img img { height: auto; }
   .card-img figcaption { margin-top: 6px; font-size: .74rem; }
 }
 
@@ -566,6 +570,9 @@ main { position: relative; z-index: 1; }
   transition: transform .25s, box-shadow .25s;
 }
 .btn-top:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(255,143,171,.4); }
+.stat-footnote { margin: -4px 0 14px; color: #b9c2d8; font-size: .74rem; line-height: 1.5; }
+.stat-footnote a { display: inline-flex; align-items: center; min-height: 44px; color: #f6c453; text-underline-offset: 3px; }
+.credit-warning { color: #ffe2a8; background: rgba(246,196,83,.1); border-left: 3px solid #f6c453; padding: 10px 14px; border-radius: 0 8px 8px 0; font-size: .82rem; line-height: 1.6; }
 .credit {
   max-width: 780px;
   margin: 30px auto 0;
@@ -574,7 +581,7 @@ main { position: relative; z-index: 1; }
   color: #7f8cbd;
   font-weight: 300;
 }
-.credit a { color: #9fb4ea; text-decoration: none; border-bottom: 1px dotted rgba(159,180,234,.6); }
+.credit a { color: #9fb4ea; text-decoration: none; border-bottom: 1px dotted rgba(159,180,234,.6); display: inline-flex; align-items: center; min-height: 44px; padding-inline: 2px; }
 .credit a:hover { color: #fff; }
 .credit .author { color: #f6c453; font-weight: 600; }
 
@@ -621,7 +628,7 @@ main { position: relative; z-index: 1; }
   .stat { padding: 7px 10px; }
   .stat-label { font-size: .6rem; margin-bottom: 2px; }
   .stat-value { font-size: .8rem; }
-  .card-img img { height: 112px; }
+  .card-img img { height: auto; }
   .card-img figcaption { font-size: .7rem; margin-top: 6px; }
 
   /* đầu trang (.feature) và CUỐI trang (.tip) vẫn còn blur -> phải vẽ lại mỗi khung
@@ -693,6 +700,6 @@ main { position: relative; z-index: 1; }
 }
 @media (max-width: 420px) {
   .card p { font-size: .81rem; }
-  .card-img img { height: 104px; }
+  .card-img img { height: auto; }
   .card h2 { font-size: 1.42rem; }
 }

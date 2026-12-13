@@ -222,8 +222,16 @@
   };
 
   var loader = new THREE.TextureLoader(manager);
+  var frameAnisotropy = Math.min(renderer.capabilities.getMaxAnisotropy(), IS_LOW ? 2 : 4);
+  function prepareFrameTexture(tex) {
+    // The image planes are viewed obliquely while scrolling; modest anisotropy
+    // keeps detail sharper without changing camera motion or mipmap defaults.
+    tex.anisotropy = frameAnisotropy;
+    return tex;
+  }
   LANDMARKS.forEach(function (lm, i) {
     loader.load(lm.main, function (tex) {
+      prepareFrameTexture(tex);
       var f = makeFrame(tex, 10, 6.2, 0xf6c453);
       f.position.set(frameX(i), 2.4, frameZ(i));
       f.rotation.y = frameX(i) < 0 ? 0.32 : -0.32;
@@ -231,6 +239,7 @@
       scene.add(f);
     });
     loader.load(lm.sub, function (tex) {
+      prepareFrameTexture(tex);
       var f = makeFrame(tex, 5.5, 3.6, 0xff8fab);
       f.position.set(subX(i), 2.1, frameZ(i) - 3);
       f.rotation.y = frameX(i) < 0 ? 0.55 : -0.55;
@@ -242,6 +251,7 @@
   /* Khung ảnh lớn ở cuối hành trình (nền cho phần mẹo du lịch) */
   var lastZ = frameZ(LANDMARKS.length - 1);
   loader.load('images/langbiang.webp', function (tex) {
+    prepareFrameTexture(tex);
     var f = makeFrame(tex, 14, 8, 0xf6c453);
     f.position.set(0, 3.4, lastZ - 24);
     f.userData.lmIndex = LANDMARKS.length + 1;   // khung lớn ứng với phần "mẹo du lịch"
