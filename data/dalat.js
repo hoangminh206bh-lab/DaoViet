@@ -10,6 +10,10 @@ window.DA_LAT_DETAILS = [
     secondaryImageAlt: 'Hồ Xuân Hương và khu vực ven hồ nhìn từ trên cao',
     secondaryImageCaption: 'Góc nhìn toàn cảnh hồ và đường ven bờ.',
     secondaryImageCredit: { author: 'Bún bòa', workTitle: 'Phường Xuân Hương - Đà Lạt.jpg', sourceLabel: 'Wikimedia Commons', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Ph%C6%B0%E1%BB%9Dng_Xu%C3%A2n_H%C6%B0%C6%A1ng_-_%C4%90%C3%A0_L%E1%BA%A1t.jpg', license: 'CC0 1.0', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/', originalWidth: 2568, originalHeight: 1926, modification: 'WebP derivative, proportional resize to max 1400 px; no upscaling.' },
+    secondaryImage2: 'images/detail-secondary-2/xuanhuong.webp', secondaryImageWidth2: 1400, secondaryImageHeight2: 930,
+    secondaryImageAlt2: 'Hồ Xuân Hương và dãy nhà, đường phố ven bờ',
+    secondaryImageCaption2: 'Một góc nhìn rộng ra hồ và khu phố ven hồ.',
+    secondaryImageCredit2: { author: 'P. Hughes', workTitle: 'Da Lat - Xuan Huong Lake.jpg', sourceLabel: 'Wikimedia Commons', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Da_Lat_-_Xuan_Huong_Lake.jpg', license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/', originalWidth: 4288, originalHeight: 2848, modification: 'WebP derivative resized proportionally to max 1400 px; original retained, no upscaling or crop.' },
     experienceNote: 'Chọn một đoạn bờ để đi bộ hoặc đạp xe đôi, rồi nối sang Quảng trường Lâm Viên ở phía đông hồ. Nếu thuê pedalo hoặc dùng dịch vụ quanh hồ, hỏi riêng giá và thời lượng tại điểm cung cấp; các khoản này không nằm trong giá vào cửa.',
     facts: ['Vào cửa miễn phí', 'Mở 00:00–23:59 theo cổng du lịch', 'Đi bộ · xe đạp đôi · pedalo'],
     sections: [
@@ -37,6 +41,10 @@ window.DA_LAT_DETAILS = [
     secondaryImageAlt: 'Toàn cảnh từ trên cao Quảng trường Lâm Viên và hồ Xuân Hương',
     secondaryImageCaption: 'Ảnh chụp từ trên cao, thấy quảng trường và hồ bên cạnh.',
     secondaryImageCredit: { author: 'Phi Long', workTitle: 'Aerial view of the Lam Vien Square in Da Lat, Vietnam', sourceLabel: 'Pexels', sourceUrl: 'https://www.pexels.com/photo/aerial-view-of-the-lam-vien-square-in-da-lat-vietnam-21250288/', license: 'Pexels License', licenseUrl: 'https://www.pexels.com/license/', originalWidth: 4000, originalHeight: 2250, modification: 'WebP derivative, proportional resize to max 1400 px; no upscaling.' },
+    secondaryImage2: 'images/detail-secondary-2/lamvien.webp', secondaryImageWidth2: 1400, secondaryImageHeight2: 1050,
+    secondaryImageAlt2: 'Quảng trường Lâm Viên nhìn từ trên cao cạnh hồ Xuân Hương',
+    secondaryImageCaption2: 'Quảng trường Lâm Viên bên hồ Xuân Hương.',
+    secondaryImageCredit2: { author: 'Damian Vo', workTitle: 'Lâm Viên square (August 7, 2018) (29079784067).jpg', sourceLabel: 'Wikimedia Commons', sourceUrl: 'https://commons.wikimedia.org/wiki/File:L%C3%A2m_Vi%C3%AAn_square_(August_7,_2018)_(29079784067).jpg', license: 'CC BY-SA 2.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/', originalWidth: 4160, originalHeight: 3120, modification: 'WebP derivative resized proportionally to max 1400 px; original retained, no upscaling or crop.' },
     experienceNote: 'Đi vòng qua hai biểu tượng để quan sát hình khối dã quỳ và nụ atisô từ nhiều phía; sau đó nối chuyến đi với lối dạo ven hồ Xuân Hương. Quảng trường rộng và ít bóng râm ở khu mở, nên chuẩn bị nước nếu ghé ban ngày.',
     facts: ['Hơn 72.000 m²', 'Vào cửa miễn phí', 'Mở 07:00–22:00 theo cổng du lịch'],
     sections: [
@@ -213,6 +221,10 @@ window.DA_LAT_DETAILS = [
     secondaryImageAlt: 'Bảng tên Thung lũng Tình Yêu giữa rừng thông và vườn hoa',
     secondaryImageCaption: 'Ảnh phụ: bảng tên và khu vườn trong khu du lịch.',
     imageCredit: { author: 'Chưa xác nhận trong hồ sơ ảnh', sourceLabel: 'Ảnh người dùng cung cấp; nguồn/điều kiện tái sử dụng chưa xác nhận', sourceUrl: '', license: 'Chưa xác nhận', licenseUrl: '', modification: 'Ảnh chính WebP xuất ở đúng kích thước pixel gốc, không phóng nội suy; ảnh phụ dùng bản JPEG sao chép nguyên byte. Hai JPEG gốc vẫn được giữ riêng.' },
+    secondaryImage2: 'images/detail-secondary-2/thunglungtinhyeu.webp', secondaryImageWidth2: 1400, secondaryImageHeight2: 974,
+    secondaryImageAlt2: 'Toàn cảnh hồ Đa Thiện và rừng thông tại Thung lũng Tình Yêu',
+    secondaryImageCaption2: 'Hồ Đa Thiện giữa thung lũng và những triền thông.',
+    secondaryImageCredit2: { author: 'Diane Selwyn', workTitle: 'Valley of Love 02.jpg', sourceLabel: 'Wikimedia Commons', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Valley_of_Love_02.jpg', license: 'Public Domain (PD-self)', licenseUrl: 'https://commons.wikimedia.org/wiki/Template:PD-self', originalWidth: 3072, originalHeight: 2138, modification: 'WebP derivative resized proportionally to max 1400 px; original retained, no upscaling or crop.' },
     experienceNote: 'Chọn lối đi phù hợp thể lực và kiểm tra các khu vực đang mở tại chỗ. Nếu muốn ngắm toàn cảnh, tìm điểm nhìn được phép hướng xuống hồ và các đồi thông; các hoạt động trên hồ hoặc dịch vụ trong khu du lịch có điều kiện và chi phí riêng.',
     facts: ['Phía đông bắc Đà Lạt', 'Hồ Đa Thiện', 'Đồi thông và thung lũng', 'Giờ/giá cần kiểm tra trước chuyến đi'],
     sections: [

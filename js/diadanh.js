@@ -85,7 +85,7 @@
     if (!imagePath) return '';
     var imageCredit = entry['secondaryImageCredit' + suffix];
     var creditMarkup = imageCredit
-      ? '<span class="image-credit secondary-credit">Ảnh: <a href="' + escapeHtml(imageCredit.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(imageCredit.author) + ' · ' + escapeHtml(imageCredit.workTitle || '') + ' · ' + escapeHtml(imageCredit.sourceLabel) + '</a> · <a href="' + escapeHtml(imageCredit.licenseUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(imageCredit.license) + '</a>' + (imageCredit.modification ? ' · ' + escapeHtml(imageCredit.modification) : '') + '</span>'
+      ? '<span class="image-credit secondary-credit">Ảnh: <a href="' + escapeHtml(imageCredit.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(imageCredit.author) + ' · ' + escapeHtml(imageCredit.workTitle || '') + ' · ' + escapeHtml(imageCredit.sourceLabel) + '</a> · <a href="' + escapeHtml(imageCredit.licenseUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(imageCredit.license) + '</a></span>'
       : '';
     return '<figure class="secondary-image"><img src="' + escapeHtml(imagePath) + '" alt="' + escapeHtml(entry['secondaryImageAlt' + suffix] || '') + '" width="' + escapeHtml(entry['secondaryImageWidth' + suffix] || 640) + '" height="' + escapeHtml(entry['secondaryImageHeight' + suffix] || 480) + '" loading="lazy" decoding="async"><figcaption>' + escapeHtml(entry['secondaryImageCaption' + suffix] || '') + creditMarkup + '</figcaption></figure>';
   }).filter(Boolean).join('');
