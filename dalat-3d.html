@@ -377,16 +377,46 @@
   <script src="data/dalat.js?v=20261215a"></script>
   <script>
   (function(){
-    var root=document.querySelector('main'); var tips=document.getElementById('tips');
-    var places=(window.DA_LAT_DETAILS||[]).filter(function(p){return Number(p.stop.slice(3))>9;});
-    var nav=document.querySelector('.topnav-links');
-    places.forEach(function(p,i){
-      var n=Number(p.stop.slice(3)); var a=document.createElement('a');a.href='#'+p.stop;a.textContent=p.name;nav.insertBefore(a,nav.querySelector('a[href="#tips"]'));
-      var sec=document.createElement('section');sec.className='landmark';sec.id=p.stop;
-      sec.innerHTML='<article class="card '+(n%2?'left':'right')+'"><div class="card-top"><span class="counter">Địa danh '+n+' / 15</span><span class="tag">'+p.category+'</span></div><h2>'+p.name+'</h2><p class="subtitle">'+p.subtitle+'</p><p>'+p.lead+'</p><p>'+p.experienceNote+'</p><div class="stats">'+p.facts.slice(0,4).map(function(f){return '<div class="stat"><span class="stat-value">'+f+'</span></div>';}).join('')+'</div><figure class="card-img"><a class="detail-image-link" href="diadanh.html?id='+encodeURIComponent(p.id)+'&amp;from=3d" aria-label="Đọc chi tiết '+p.name+'"><img src="'+p.image+'" alt="'+p.imageAlt+'" width="'+(p.imageWidth||1000)+'" height="'+(p.imageHeight||700)+'" loading="lazy" decoding="async"></a><figcaption>'+p.imageCaption+' · <a class="detail-cta" href="diadanh.html?id='+encodeURIComponent(p.id)+'&amp;from=3d">Đọc chi tiết →</a></figcaption></figure></article></section>';
+    var root=document.querySelector('main');
+    var tips=document.getElementById('tips');
+    var allPlaces=window.DA_LAT_DETAILS||[];
+    var groups=window.GROUPS||[];
+    var params=new URLSearchParams(window.location.search);
+    var groupId=params.get('group')||'';
+    var selectedGroup=groups.find(function(g){return g.id===groupId;});
+    var places=allPlaces.filter(function(p){return Number(p.stop.slice(3))>9;});
+    var menu=document.querySelector('.topnav-links');
+    places.forEach(function(p){
+      if(menu){var a=document.createElement('a');a.href='#'+p.stop;a.textContent=p.name;menu.insertBefore(a,menu.querySelector('a[href="#tips"]'));}
+      var sec=document.createElement('section');sec.className='landmark';sec.id=p.stop;sec.setAttribute('data-stop',p.stop);
+      sec.innerHTML='<article class="card '+(Number(p.stop.slice(3))%2?'left':'right')+'"><div class="card-top"><span class="counter">'+p.stop.slice(3)+' / 15</span><span class="tag">'+p.category+'</span></div><h2>'+p.name+'</h2><p class="subtitle">'+p.subtitle+'</p><p>'+p.lead+'</p><p>'+p.experienceNote+'</p><div class="stats">'+p.facts.slice(0,4).map(function(f){return '<div class="stat"><span class="stat-value">'+f+'</span></div>';}).join('')+'</div><figure class="card-img"><a class="detail-image-link" href="diadanh.html?id='+encodeURIComponent(p.id)+'&amp;from=3d'+(groupId?'&amp;group='+encodeURIComponent(groupId):'')+'" aria-label="Đọc chi tiết '+p.name+'"><img src="'+p.image+'" alt="'+p.imageAlt+'" width="'+(p.imageWidth||1000)+'" height="'+(p.imageHeight||700)+'" loading="lazy" decoding="async"></a><figcaption>'+p.imageCaption+' · <a class="detail-cta" href="diadanh.html?id='+encodeURIComponent(p.id)+'&amp;from=3d'+(groupId?'&amp;group='+encodeURIComponent(groupId):'')+'">Đọc chi tiết →</a></figcaption></figure></article></section>';
       root.insertBefore(sec,tips);
     });
-    var hero=document.querySelector('.hero-desc'); if(hero)hero.innerHTML='Trang này đưa bạn đi qua <strong>15 điểm dừng</strong> ở Đà Lạt bằng camera 3D: mỗi lần cuộn, khung cảnh trượt sang nơi kế tiếp — kèm ảnh, mô tả và thông tin cần biết.';
+    var sections=Array.prototype.slice.call(document.querySelectorAll('.landmark'));
+    sections.forEach(function(sec){if(!sec.dataset.stop)sec.dataset.stop=sec.id;});
+    if(selectedGroup){
+      var byId={}; allPlaces.forEach(function(p){byId[p.id]=p;});
+      var ordered=selectedGroup.landmarks.map(function(id){return byId[id];}).filter(Boolean);
+      var byStop={}; sections.forEach(function(sec){byStop[sec.dataset.stop]=sec;});
+      sections.forEach(function(sec){if(ordered.every(function(p){return p.stop!==sec.dataset.stop;}))sec.remove();});
+      ordered.forEach(function(p,i){var sec=byStop[p.stop]; if(!sec)return; sec.id='lm-'+(i+1); var counter=sec.querySelector('.counter'); if(counter)counter.textContent=(i+1)+' / '+ordered.length;});
+      window.DA_LAT_TOUR_STOPS=ordered.map(function(p){return p.stop;});
+      var hero=document.querySelector('.hero-desc'); if(hero)hero.innerHTML='Hành trình 3D theo nhóm <strong>'+selectedGroup.name+'</strong>: '+ordered.length+' điểm dừng theo đúng thứ tự đã chọn.';
+      var hashStop=window.location.hash;
+      if(hashStop){var place=ordered.find(function(p){return '#'+p.stop===hashStop;});if(place)history.replaceState(null,'','#'+(ordered.indexOf(place)+1===0?'intro':'lm-'+(ordered.indexOf(place)+1)));}
+    } else {
+      window.DA_LAT_TOUR_STOPS=allPlaces.map(function(p){return p.stop;});
+      var hero=document.querySelector('.hero-desc'); if(hero)hero.innerHTML='Trang này đưa bạn đi qua <strong>15 điểm dừng</strong> ở Đà Lạt bằng camera 3D: mỗi lần cuộn, khung cảnh trượt sang nơi kế tiếp — kèm ảnh, mô tả và thông tin cần biết.';
+    }
+    var actualSections=Array.prototype.slice.call(document.querySelectorAll('.landmark'));
+    var placesByStop={}; allPlaces.forEach(function(p){placesByStop[p.stop]=p;});
+    actualSections.forEach(function(sec){
+      var place=placesByStop[sec.dataset.stop]; if(!place)return;
+      var figure=sec.querySelector('.card-img'); if(!figure)return;
+      var detailUrl='diadanh.html?id='+encodeURIComponent(place.id)+'&from=3d'+(selectedGroup?'&group='+encodeURIComponent(groupId):'');
+      var imageLink=figure.querySelector('.detail-image-link'); if(imageLink)imageLink.href=detailUrl;
+      var detailLink=figure.querySelector('.detail-cta'); if(detailLink)detailLink.href=detailUrl;
+    });
   }());
   </script>
   <script src="libs/three.min.js"></script>

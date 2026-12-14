@@ -10,7 +10,7 @@
   'use strict';
 
   /* ---------- Danh sách địa danh (khớp thứ tự với dalat-3d.html) ---------- */
-  var LANDMARKS = [
+  var ALL_LANDMARKS = [
     { main: 'images/tex/xuanhuong.webp', sub: 'images/xuanhuong-2.webp' }, // 1. Hồ Xuân Hương
     { main: 'images/tex/lamvien.webp',   sub: 'images/lamvien-2.webp' },   // 2. Quảng trường Lâm Viên
     { main: 'images/tex/langbiang.webp', sub: 'images/langbiang-2.webp' }, // 3. Núi Langbiang
@@ -27,6 +27,10 @@
     { main: 'images/tex/1000007601.webp', sub: 'images/sub/1000007601.webp' },
     { main: 'images/tex/1000007604.webp', sub: 'images/sub/1000007604.webp' }
   ];
+  var tourStops = window.DA_LAT_TOUR_STOPS || [];
+  var LANDMARKS = tourStops.length
+    ? tourStops.map(function (stop) { var item = ALL_LANDMARKS[Number(stop.slice(3)) - 1]; return item && Object.assign({ sourceStop: Number(stop.slice(3)) }, item); }).filter(Boolean)
+    : ALL_LANDMARKS.map(function (item, index) { return Object.assign({ sourceStop: index + 1 }, item); });
 
   // Không để trình duyệt tự khôi phục vị trí cuộn cũ khi mở lại trang
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -236,12 +240,13 @@
     return tex;
   }
   LANDMARKS.forEach(function (lm, i) {
+    var isLoveValley = lm.sourceStop === 8;
     loader.load(lm.main, function (tex) {
       prepareFrameTexture(tex);
       // The Love Valley panorama is only 583×343; keep its 3D photo panel smaller
       // so it stays a native-resolution preview instead of a faux high-res texture.
-      var mainMaxW = i === 7 ? 7.4 : 10;
-      var mainMaxH = i === 7 ? 4.4 : 6.2;
+      var mainMaxW = isLoveValley ? 7.4 : 10;
+      var mainMaxH = isLoveValley ? 4.4 : 6.2;
       var f = makeFrame(tex, mainMaxW, mainMaxH, 0xf6c453);
       f.position.set(frameX(i), 2.4, frameZ(i));
       f.rotation.y = frameX(i) < 0 ? 0.32 : -0.32;
@@ -250,8 +255,8 @@
     });
     loader.load(lm.sub, function (tex) {
       prepareFrameTexture(tex);
-      var subMaxW = i === 7 ? 3.4 : 5.5;
-      var subMaxH = i === 7 ? 2.6 : 3.6;
+      var subMaxW = isLoveValley ? 3.4 : 5.5;
+      var subMaxH = isLoveValley ? 2.6 : 3.6;
       var f = makeFrame(tex, subMaxW, subMaxH, 0xff8fab);
       f.position.set(subX(i), 2.1, frameZ(i) - 3);
       f.rotation.y = frameX(i) < 0 ? 0.55 : -0.55;

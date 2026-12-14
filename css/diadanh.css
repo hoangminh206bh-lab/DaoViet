@@ -32,6 +32,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-
 }
 .wordmark { color: var(--gold); text-decoration: none; font-weight: 700; letter-spacing: .16em; font-size: .9rem; }
 .site-header nav { display: flex; gap: clamp(12px, 3vw, 28px); }
+.header-return { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 14px; border:1px solid rgba(246,196,83,.45); border-radius:999px; color:var(--gold); text-decoration:none; white-space:nowrap; }
+.header-return:hover { background:rgba(246,196,83,.12); }
 .site-header nav a, .site-footer a { color: var(--muted); text-decoration-thickness: 1px; text-underline-offset: 4px; font-size: .9rem; }
 .site-header nav a:hover, .site-footer a:hover { color: var(--pink); }
 main { min-height: 72vh; }
@@ -86,9 +88,9 @@ h1 { font-size: clamp(2.25rem, 5vw, 4.4rem); margin: 12px 0; }
 @media (max-width: 720px) {
   .secondary-gallery { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   :root { --page: min(560px, calc(100% - 32px)); }
-  .site-header { padding-inline: 16px; }
-  .site-header nav { gap: 13px; }
-  .site-header nav a { font-size: .78rem; }
+  .site-header { padding: 8px 12px; gap: 8px; flex-wrap:wrap; }
+  .wordmark { font-size: .78rem; }
+  .header-return { max-width:100%; padding: 0 9px; font-size: .78rem; }
   .page-wrap { padding-top: 25px; }
   .detail-hero { grid-template-columns: 1fr; gap: 20px; }
   .hero-image { grid-row: 1; }

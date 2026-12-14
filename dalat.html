@@ -122,7 +122,7 @@
     .groups-list { display: grid; gap: 24px; }
     .group-switcher { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; max-width:1000px; margin:0 auto; }
     .group-choice { min-width:0; }
-    .group-choice-button { display:flex; flex-direction:column; gap:10px; width:100%; height:100%; min-height:150px; padding:22px; text-align:left; border:1px solid rgba(246,196,83,.35); border-radius:18px; color:#fff; background:rgba(17,25,54,.74); cursor:pointer; font:inherit; }
+    .group-choice-button { display:flex; flex-direction:column; gap:10px; width:100%; height:100%; min-height:150px; padding:22px; text-align:left; border:1px solid rgba(246,196,83,.35); border-radius:18px; color:#fff; text-decoration:none; background:rgba(17,25,54,.74); cursor:pointer; font:inherit; }
     .group-choice-button:hover,.group-choice-button:focus-visible { border-color:#f6c453; background:rgba(246,196,83,.1); }
     .group-choice-button strong { font:700 clamp(1.2rem,2.5vw,1.55rem) 'Playfair Display',serif; }
     .group-choice-button > span:not(.group-count) { color:#aebadd; line-height:1.6; }
@@ -182,11 +182,10 @@
       }
       groups.forEach(function (group) {
         var card = document.createElement('article'); card.className = 'group-choice';
-        var button = document.createElement('button'); button.type = 'button'; button.className = 'group-choice-button';
+        var button = document.createElement('a'); button.className = 'group-choice-button'; button.href = 'dalat-3d.html?group=' + encodeURIComponent(group.id);
         var title = document.createElement('strong'); title.textContent = group.name; button.appendChild(title);
         var desc = document.createElement('span'); desc.textContent = group.description; button.appendChild(desc);
         var count = document.createElement('span'); count.className = 'group-count'; count.textContent = group.landmarks.length + ' địa danh'; button.appendChild(count);
-        button.addEventListener('click', function () { chooseGroup(group.id, true); document.getElementById('group-results').scrollIntoView({behavior:'smooth', block:'start'}); });
         card.appendChild(button); switcher.appendChild(card);
 
         var section = document.createElement('section'); section.className = 'experience-group'; section.dataset.group = group.id; section.hidden = true;
