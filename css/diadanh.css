@@ -61,13 +61,15 @@ h1 { font-size: clamp(2.25rem, 5vw, 4.4rem); margin: 12px 0; }
 .content-card p + p { margin-top: 10px; }
 .content-card p strong { color: #fff; }
 .content-card .feedback-source { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--line); font-size: .78rem; color: var(--muted); }
-.experience-note { scroll-margin-top: 64px; margin-top: 18px; padding: 20px 24px; border: 1px solid rgba(255,143,171,.38); border-radius: 16px; background: rgba(255,143,171,.06); }
-.experience-note h2 { margin: 0 0 8px; color: #ffc0ce; font: 600 1.15rem 'Playfair Display', Georgia, serif; }
-.experience-note p { margin: 0; color: #d1d8e8; }
-.source-list { list-style: none; padding: 0; margin: 0; }
-.source-list li + li { margin-top: 12px; }
+.experience-note { scroll-margin-top: 64px; margin-top: 18px; padding: 12px 16px; border: 1px solid rgba(255,143,171,.38); border-radius: 14px; background: rgba(255,143,171,.06); }
+.experience-note h2 { margin: 0 0 5px; color: #ffc0ce; font: 600 1rem 'Playfair Display', Georgia, serif; }
+.experience-note p { margin: 0; color: #d1d8e8; font-size: .88rem; line-height: 1.55; }
+.source-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; }
+.source-list li + li { margin-top: 0; }
 .source-list a { color: #f7d77e; text-underline-offset: 3px; overflow-wrap: anywhere; display: inline-flex; align-items: center; min-height: 44px; }
-.sources-grid { margin-top: 18px; }
+.sources-grid { display: block; margin-top: 18px; }
+.sources-grid .content-card { width: 100%; }
+.experience-note:empty { display: none; }
 .source-meta { display: block; color: var(--muted); font-size: .78rem; }
 .notice { margin-top: 22px; border-left: 3px solid var(--pink); padding: 12px 16px; color: var(--muted); background: rgba(255,143,171,.06); font-size: .86rem; }
 .not-found { width: var(--page); margin: 0 auto; padding: 90px 0; }
@@ -86,6 +88,7 @@ h1 { font-size: clamp(2.25rem, 5vw, 4.4rem); margin: 12px 0; }
   .hero-image { grid-row: 1; }
   .hero-image img { aspect-ratio: auto; }
   .content-grid { grid-template-columns: 1fr; gap: 12px; margin-top: 28px; }
+  .source-list { grid-template-columns: 1fr; gap: 10px; }
   .content-card { padding: 19px; }
   .site-footer { align-items: flex-start; flex-direction: column; justify-content: center; padding: 18px 0; }
 }
