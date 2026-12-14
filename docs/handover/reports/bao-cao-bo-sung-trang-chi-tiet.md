@@ -75,4 +75,4 @@ Chưa có ảnh mới nào được chấp nhận để tích hợp. Cần ảnh
 
 ## Trạng thái bàn giao
 
-Báo cáo và sáu ảnh PNG nằm cạnh nhau dưới `docs/handover/reports/`. Phần bố cục đã kiểm thử. Phần thêm chín ảnh vẫn chưa hoàn tất và cần Minh duyệt/chọn nguồn ảnh. Không merge PR; chờ Minh review.
+Báo cáo và **12 ảnh PNG thực tế** (6 ảnh phần đầu trang và 6 ảnh phần cuối trang) nằm dưới `docs/handover/reports/`. Đã kiểm thử Chromium headless trên các viewport 390×844 và 1366×768. Phần bố cục đã hoàn tất và Minh xác nhận đạt. Phần thêm chín ảnh vẫn chưa hoàn tất; chưa tích hợp ảnh nào và không tự chọn ảnh không rõ nguồn/giấy phép. Không merge PR; chờ Minh review.
