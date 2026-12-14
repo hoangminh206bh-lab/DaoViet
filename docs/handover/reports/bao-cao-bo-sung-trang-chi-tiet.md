@@ -48,6 +48,17 @@ Kết quả browser assertions:
 - 390×844: [Mở/tải PNG](screenshots/lamvien-390x844.png)
 - 1366×768: [Mở/tải PNG](screenshots/lamvien-1366x768.png)
 
+## Ảnh chụp bổ sung — phần cuối trang
+
+Các ảnh dưới đây được chụp thật bằng Chromium ở viewport đúng kích thước, đã cuộn đến card nội dung cuối và khung Nguồn tham khảo. Chúng được kiểm tra để xác nhận card cuối, nền nguồn và cách chia cột đều nhìn thấy trong khung hình.
+
+- LM-8, 390×844: [PNG](screenshots/lm8-bottom-390x844.png)
+- LM-8, 1366×768: [PNG](screenshots/lm8-bottom-1366x768.png)
+- Thiền viện Trúc Lâm, 390×844: [PNG](screenshots/truclam-bottom-390x844.png)
+- Thiền viện Trúc Lâm, 1366×768: [PNG](screenshots/truclam-bottom-1366x768.png)
+- Quảng trường Lâm Viên, 390×844: [PNG](screenshots/lamvien-bottom-390x844.png)
+- Quảng trường Lâm Viên, 1366×768: [PNG](screenshots/lamvien-bottom-1366x768.png)
+
 ## Danh sách ảnh mới còn chờ lựa chọn
 
 Chưa có ảnh mới nào được chấp nhận để tích hợp. Cần ảnh phù hợp, không trùng, không watermark, đúng địa danh và có nguồn sử dụng rõ ràng cho:
