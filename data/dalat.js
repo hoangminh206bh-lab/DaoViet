@@ -300,7 +300,7 @@ window.GROUPS = [
     landmarks: ['lamvien', 'ga', 'dinh', 'truclam', 'nhathotho', 'linhphuoc', 'domainemarie']
   },
   {
-    id: 'urban', name: 'Không gian đô thị và dạo bộ',
+    id: 'urban', name: 'Dạo phố và không gian ven hồ',
     description: 'Một điểm dạo giữa trung tâm, nơi mặt nước và nhịp phố cùng hiện diện.',
     landmarks: ['xuanhuong']
   },
