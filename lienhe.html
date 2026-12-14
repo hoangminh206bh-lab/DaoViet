@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/diadanh.css?v=20261214d">
-  <link rel="stylesheet" href="css/lienhe.css?v=20261214b">
+  <link rel="stylesheet" href="css/lienhe.css?v=20261214c">
 </head>
 <body>
   <header class="site-header">
@@ -36,10 +36,10 @@
       <div class="contact-form-intro">
         <span class="contact-index">BIỂU MẪU LIÊN HỆ</span>
         <h2 id="contact-form-title">Thông tin phản hồi</h2>
-        <p>Các mục có dấu <span class="required-mark">*</span> là bắt buộc. Hãy ghi rõ trang, địa danh và vị trí cụ thể để Dạo Việt xác định đúng nội dung cần xem.</p>
+        <p>Các mục có dấu <span class="required-mark">*</span> là bắt buộc. Bạn chỉ cần điền bốn mục có dấu *; các thông tin bổ sung đều có thể để trống.</p>
       </div>
 
-      <form class="contact-form" action="https://formsubmit.co/hoangminh206bh@gmail.com" method="POST" enctype="multipart/form-data">
+      <form class="contact-form" action="https://formsubmit.co/hoangminh206bh@gmail.com" method="POST">
         <input type="hidden" name="_subject" value="Phản hồi mới từ biểu mẫu Dạo Việt">
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_next" value="https://hoangminh206bh-lab.github.io/DaoViet/lienhe-thanhcong.html">
@@ -81,13 +81,13 @@
           <h3>02. Nội dung cần phản hồi</h3>
           <div class="contact-fields">
             <div class="contact-field">
-              <label for="contact-place">Tên trang / địa danh liên quan <span class="required-mark">*</span></label>
-              <input id="contact-place" type="text" name="Ten trang hoac dia danh" maxlength="180" required placeholder="Ví dụ: Thung lũng Tình Yêu">
+              <label for="contact-place">Tên trang / địa danh liên quan</label>
+              <input id="contact-place" type="text" name="Ten trang hoac dia danh" maxlength="180" placeholder="Ví dụ: Thung lũng Tình Yêu">
             </div>
 
             <div class="contact-field">
-              <label for="contact-location">Vị trí cụ thể cần xem <span class="required-mark">*</span></label>
-              <input id="contact-location" type="text" name="Vi tri cu the" maxlength="240" required placeholder="Ví dụ: ảnh phụ thứ nhất, mục 02, nút điều hướng...">
+              <label for="contact-location">Vị trí cụ thể cần xem</label>
+              <input id="contact-location" type="text" name="Vi tri cu the" maxlength="240" placeholder="Ví dụ: ảnh phụ thứ nhất, mục 02, nút điều hướng...">
             </div>
 
             <div class="contact-field contact-field-wide">
@@ -96,13 +96,13 @@
             </div>
 
             <div class="contact-field contact-field-wide">
-              <label for="contact-description">Mô tả chi tiết nội dung / lỗi <span class="required-mark">*</span></label>
-              <textarea id="contact-description" name="Mo ta noi dung hoac loi" rows="5" maxlength="5000" required placeholder="Nội dung nào chưa chính xác? Lỗi xảy ra như thế nào?"></textarea>
+              <label for="contact-description">Nội dung phản hồi <span class="required-mark">*</span></label>
+              <textarea id="contact-description" name="Noi dung phan hoi" rows="6" maxlength="5000" required placeholder="Bạn có thể gửi một góp ý ngắn tại đây; nếu muốn, hãy bổ sung chi tiết hoặc đường dẫn liên quan."></textarea>
             </div>
 
             <div class="contact-field contact-field-wide">
-              <label for="contact-reason">Vì sao bạn cho rằng cần sửa hoặc xử lý? <span class="required-mark">*</span></label>
-              <textarea id="contact-reason" name="Ly do can sua hoac xu ly" rows="4" maxlength="4000" required placeholder="Nêu lý do, thông tin đối chiếu hoặc căn cứ liên quan..."></textarea>
+              <label for="contact-reason">Lý do đề nghị sửa hoặc xử lý (không bắt buộc)</label>
+              <textarea id="contact-reason" name="Ly do can sua hoac xu ly" rows="4" maxlength="4000" placeholder="Nêu lý do, thông tin đối chiếu hoặc căn cứ liên quan..."></textarea>
             </div>
 
             <div class="contact-field contact-field-wide">
@@ -122,9 +122,27 @@
           </div>
         </div>
 
-        <div class="contact-form-section">
+        <div class="contact-form-section" id="hinh-anh">
           <h3>03. Thông tin bổ sung về hình ảnh</h3>
           <p class="contact-section-note">Chỉ cần điền phần này nếu bạn đang phản ánh ảnh, đề nghị ghi công hoặc yêu cầu gỡ ảnh. Có thể để trống nếu không liên quan.</p>
+          <h4 class="image-status-title">Tình trạng ghi nhận nguồn ảnh chính trên Dạo Việt</h4>
+          <div class="image-status-table-wrap">
+            <table class="image-status-table">
+              <thead><tr><th scope="col">Địa danh</th><th scope="col">Tình trạng</th></tr></thead>
+              <tbody>
+                <tr><td data-label="Địa danh">Hồ Xuân Hương</td><td data-label="Tình trạng">Chưa có thông tin nguồn trong dữ liệu hiện tại — cần rà soát</td></tr>
+                <tr><td data-label="Địa danh">Quảng trường Lâm Viên</td><td data-label="Tình trạng">Chưa xác minh</td></tr>
+                <tr><td data-label="Địa danh">Núi Langbiang</td><td data-label="Tình trạng">Chưa xác minh</td></tr>
+                <tr><td data-label="Địa danh">Đồi chè Cầu Đất</td><td data-label="Tình trạng">Chưa xác minh</td></tr>
+                <tr><td data-label="Địa danh">Ga Đà Lạt</td><td data-label="Tình trạng">Chưa xác minh</td></tr>
+                <tr><td data-label="Địa danh">Dinh Bảo Đại (Dinh III)</td><td data-label="Tình trạng">Chưa xác minh</td></tr>
+                <tr><td data-label="Địa danh">Thác Datanla</td><td data-label="Tình trạng">Chưa xác minh</td></tr>
+                <tr><td data-label="Địa danh">Thung lũng Tình Yêu (LM-8)</td><td data-label="Tình trạng">Chưa xác định</td></tr>
+                <tr><td data-label="Địa danh">Thiền viện Trúc Lâm</td><td data-label="Tình trạng">Chưa xác minh</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="image-status-note">Bảng chỉ ghi nhận tình trạng nguồn của ảnh chính; không xác nhận nguồn hoặc giấy phép của ảnh phụ.</p>
           <div class="contact-fields">
             <div class="contact-field">
               <label for="contact-image-position">Vị trí ảnh trên Dạo Việt</label>
@@ -167,12 +185,6 @@
           </div>
         </div>
 
-        <div class="contact-upload">
-          <label for="contact-attachment">Đính kèm ảnh chụp hoặc tài liệu (không bắt buộc)</label>
-          <input id="contact-attachment" type="file" name="attachment" accept="image/png,image/jpeg,image/webp,application/pdf">
-          <p>Chấp nhận JPG, PNG, WebP hoặc PDF. Tổng dung lượng tệp đính kèm tối đa 10 MB.</p>
-        </div>
-
         <div class="contact-submit-row">
           <button class="contact-submit" type="submit">Gửi phản hồi <span aria-hidden="true">→</span></button>
           <p>Sau khi gửi, bạn sẽ được chuyển đến trang xác nhận của Dạo Việt.</p>
@@ -182,7 +194,7 @@
 
     <aside class="contact-privacy">
       <h2>Về việc tiếp nhận thông tin</h2>
-      <p>Biểu mẫu được chuyển qua dịch vụ FormSubmit để gửi đến hộp thư quản lý Dạo Việt. Theo tài liệu của FormSubmit, dữ liệu biểu mẫu được lưu trong hệ thống của họ tối đa 30 ngày. Không gửi mật khẩu, thông tin thanh toán hoặc dữ liệu cá nhân nhạy cảm qua biểu mẫu này.</p>
+      <p>Biểu mẫu được tiếp nhận bởi dịch vụ bên thứ ba FormSubmit, không phải hệ thống lưu trữ riêng của Dạo Việt. Theo <a href="https://formsubmit.co/documentation" target="_blank" rel="noopener noreferrer">tài liệu FormSubmit</a>, dữ liệu biểu mẫu có thể được lưu trong hệ thống của dịch vụ tối đa 30 ngày. Không gửi mật khẩu, thông tin thanh toán hoặc dữ liệu cá nhân nhạy cảm qua biểu mẫu này.</p>
     </aside>
   </main>
 
