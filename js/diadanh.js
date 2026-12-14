@@ -7,12 +7,14 @@
   var query = rawQuery.split('&');
   var requestedId = '';
   var from3d = false;
+  var returnGroup = '';
   for (var q = 0; q < query.length; q += 1) {
     var pair = query[q].split('=');
     var key = decodeURIComponent(pair[0]);
     var value = decodeURIComponent(pair.slice(1).join('=') || '');
     if (key === 'id') requestedId = value;
     if (key === 'from' && value === '3d') from3d = true;
+    if (key === 'group') returnGroup = value;
   }
   var entry = entries.filter(function (item) { return item.id === requestedId; })[0];
 
@@ -100,7 +102,8 @@
   }
 
   var returnLink = document.getElementById('return-link');
-  var returnHref = from3d ? 'dalat-3d.html#' + entry.stop : 'dalat.html';
+  var returnHref = from3d ? 'dalat-3d.html#' + entry.stop :
+    (returnGroup ? 'dalat.html?group=' + encodeURIComponent(returnGroup) + '#group-results' : 'dalat.html');
   if (returnLink) returnLink.href = returnHref;
   var topReturn = document.getElementById('top-return-link');
   if (topReturn) topReturn.href = returnHref;

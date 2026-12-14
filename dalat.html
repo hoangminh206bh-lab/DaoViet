@@ -95,12 +95,12 @@
   </header>
 
   <main class="experience-groups" id="experience-groups">
-    <section class="landmarks group-intro">
+    <section class="landmarks group-intro" id="group-results">
       <h2>Đà Lạt theo nhịp trải nghiệm của bạn</h2>
       <p class="section-desc">Chọn một nhóm để bắt đầu. Mỗi địa danh thuộc một nhóm trải nghiệm; mỗi thẻ mở trang thông tin riêng của điểm đến.</p>
       <p class="all-points-entry"><a class="btn-ghost" href="#all-destinations">Xem cả 15 địa danh ↓</a></p>
       <nav id="group-switcher" class="group-switcher" aria-label="Chọn một nhóm địa danh"></nav>
-      <div id="groups-list" class="groups-list" aria-live="polite"></div>
+      <div id="groups-list" class="groups-list" aria-live="polite" hidden></div>
       <div id="groups-fallback" class="groups-fallback" hidden role="alert">
         <h2>Chưa tải được danh sách địa danh</h2>
         <p>Hãy thử tải lại trang hoặc tiếp tục từ các lối vào bên dưới.</p>
@@ -120,6 +120,15 @@
     .group-intro { padding-bottom: 30px; }
     .all-points-entry { text-align: center; margin: 0 0 32px; }
     .groups-list { display: grid; gap: 24px; }
+    .group-switcher { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; max-width:1000px; margin:0 auto; }
+    .group-choice { min-width:0; }
+    .group-choice-button { display:flex; flex-direction:column; gap:10px; width:100%; height:100%; min-height:150px; padding:22px; text-align:left; border:1px solid rgba(246,196,83,.35); border-radius:18px; color:#fff; background:rgba(17,25,54,.74); cursor:pointer; font:inherit; }
+    .group-choice-button:hover,.group-choice-button:focus-visible { border-color:#f6c453; background:rgba(246,196,83,.1); }
+    .group-choice-button strong { font:700 clamp(1.2rem,2.5vw,1.55rem) 'Playfair Display',serif; }
+    .group-choice-button > span:not(.group-count) { color:#aebadd; line-height:1.6; }
+    .group-count { color:#f6c453; font-size:.88rem; font-weight:700; }
+    .back-to-groups { min-height:44px; margin-bottom:14px; padding:0 14px; border:1px solid rgba(246,196,83,.45); border-radius:999px; color:#f6c453; background:transparent; cursor:pointer; font:inherit; }
+    .back-to-groups:hover { background:rgba(246,196,83,.1); }
     [hidden] { display: none !important; }
     .experience-group { padding: 26px; border: 1px solid rgba(255,255,255,.13); border-radius: 20px; background: rgba(17,25,54,.74); }
     .experience-group h3 { margin: 0 0 8px; color: #fff; font: 700 clamp(1.35rem,3vw,1.8rem) 'Playfair Display',serif; }
@@ -131,7 +140,7 @@
     .all-points-entry .btn-ghost { display: inline-flex; align-items: center; min-height: 44px; }
     .groups-fallback { max-width: 760px; margin: 20px auto; padding: 24px; border: 1px solid rgba(246,196,83,.5); border-radius: 16px; color: #fff; }
     .groups-fallback a { color: #f6c453; }
-    @media (max-width: 600px) { .experience-group { padding: 20px 16px; } .group-actions a { width: 100%; justify-content: center; } }
+    @media (max-width: 600px) { .group-switcher { grid-template-columns:1fr; } .experience-group { padding: 20px 16px; } .group-actions a { width: 100%; justify-content: center; } }
   </style>
 
   <script src="data/dalat.js?v=20261214a"></script>
@@ -139,12 +148,14 @@
   <script>
     (function () {
       var groupsRoot = document.getElementById('groups-list');
+      var switcher = document.getElementById('group-switcher');
       var allRoot = document.getElementById('all-points-list');
       var fallback = document.getElementById('groups-fallback');
       var details = window.DA_LAT_DETAILS;
       var groups = window.GROUPS;
       if (!Array.isArray(details) || details.length !== 15 || !Array.isArray(groups) || groups.length !== 4) {
         groupsRoot.hidden = true;
+        switcher.hidden = true;
         allRoot.hidden = true;
         fallback.hidden = false;
         return;
@@ -156,23 +167,48 @@
         if (className) a.className = className;
         return a;
       }
+      var params = new URLSearchParams(window.location.search);
+      var selectedGroup = params.get('group') || '';
+      var groupViews = {};
+      function chooseGroup(groupId, updateUrl) {
+        selectedGroup = groupId || '';
+        switcher.hidden = !!selectedGroup;
+        groupsRoot.hidden = !selectedGroup;
+        Object.keys(groupViews).forEach(function (id) { groupViews[id].hidden = id !== selectedGroup; });
+        if (updateUrl) {
+          var next = selectedGroup ? '?group=' + encodeURIComponent(selectedGroup) + '#group-results' : window.location.pathname + '#group-results';
+          window.history.replaceState(null, '', next);
+        }
+      }
       groups.forEach(function (group) {
-        var section = document.createElement('section'); section.className = 'experience-group';
+        var card = document.createElement('article'); card.className = 'group-choice';
+        var button = document.createElement('button'); button.type = 'button'; button.className = 'group-choice-button';
+        var title = document.createElement('strong'); title.textContent = group.name; button.appendChild(title);
+        var desc = document.createElement('span'); desc.textContent = group.description; button.appendChild(desc);
+        var count = document.createElement('span'); count.className = 'group-count'; count.textContent = group.landmarks.length + ' địa danh'; button.appendChild(count);
+        button.addEventListener('click', function () { chooseGroup(group.id, true); document.getElementById('group-results').scrollIntoView({behavior:'smooth', block:'start'}); });
+        card.appendChild(button); switcher.appendChild(card);
+
+        var section = document.createElement('section'); section.className = 'experience-group'; section.dataset.group = group.id; section.hidden = true;
+        var back = document.createElement('button'); back.type = 'button'; back.className = 'back-to-groups'; back.textContent = '← Tất cả nhóm';
+        back.addEventListener('click', function () { chooseGroup('', true); switcher.scrollIntoView({behavior:'smooth', block:'start'}); });
+        section.appendChild(back);
         var h = document.createElement('h3'); h.textContent = group.name; section.appendChild(h);
-        var desc = document.createElement('p'); desc.textContent = group.description; section.appendChild(desc);
+        var descText = document.createElement('p'); descText.textContent = group.description; section.appendChild(descText);
         var list = document.createElement('ul'); list.className = 'group-places';
         var firstPlace = null;
         group.landmarks.forEach(function (id) {
           var place = byId[id]; if (!place) return;
           if (!firstPlace) firstPlace = place;
-          var li = document.createElement('li'); li.appendChild(link(place.name, 'diadanh.html?id=' + encodeURIComponent(place.id)));
+          var li = document.createElement('li'); li.appendChild(link(place.name, 'diadanh.html?id=' + encodeURIComponent(place.id) + '&group=' + encodeURIComponent(group.id)));
           list.appendChild(li);
         });
         section.appendChild(list);
         var actions = document.createElement('div'); actions.className = 'group-actions';
         if (firstPlace) actions.appendChild(link('Khám phá nhóm trong tour 3D →', 'dalat-3d.html#' + encodeURIComponent(firstPlace.stop), 'btn-primary small'));
-        section.appendChild(actions); groupsRoot.appendChild(section);
+        section.appendChild(actions); groupsRoot.appendChild(section); groupViews[group.id] = section;
       });
+      chooseGroup(groups.some(function (group) { return group.id === selectedGroup; }) ? selectedGroup : '', false);
       details.forEach(function (place, index) {
         var card = document.createElement('article'); card.className = 'place-card reveal';
         var imageWrap = document.createElement('div'); imageWrap.className = 'place-img';
