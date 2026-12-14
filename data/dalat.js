@@ -188,7 +188,7 @@ window.DA_LAT_DETAILS = [
     lead: 'Thung lũng Tình Yêu nằm ở phía đông bắc Đà Lạt, quanh hồ Đa Thiện và những sườn đồi thông. Từ các điểm nhìn cao, mặt hồ, thung lũng và rừng thông tạo thành lớp cảnh quan nối tiếp nhau.',
     image: 'images/thunglungtinhyeu.webp', imageWidth: 583, imageHeight: 343, imageFit: 'contain',
     imageAlt: 'Hồ Đa Thiện giữa thung lũng và những đồi thông nhìn từ trên cao',
-    imageCaption: 'Ảnh toàn cảnh Thung lũng Tình Yêu; ảnh gốc do người dùng cung cấp.',
+    imageCaption: 'Toàn cảnh Thung lũng Tình Yêu.',
     secondaryImage: 'images/thunglungtinhyeu-2.jpg', secondaryImageWidth: 640, secondaryImageHeight: 480,
     secondaryImageAlt: 'Bảng tên Thung lũng Tình Yêu giữa rừng thông và vườn hoa',
     secondaryImageCaption: 'Ảnh phụ: bảng tên và khu vườn trong khu du lịch.',

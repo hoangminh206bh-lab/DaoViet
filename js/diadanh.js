@@ -62,13 +62,22 @@
   var sourceSections = entry.sections.filter(function (section) { return section.kind === 'sources'; });
   var cards = contentSections.map(sectionMarkup).join('');
   var sources = sourceSections.map(sectionMarkup).join('');
-  var imageSource = entry.imageCredit && entry.imageCredit.sourceUrl
-    ? '<a href="' + escapeHtml(entry.imageCredit.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(entry.imageCredit.sourceLabel) + '</a>'
+  var credit = entry.imageCredit;
+  var hasVerifiedCreditField = function (value) {
+    return typeof value === 'string' && value.trim() !== '' &&
+      !/chưa xác minh|chưa xác nhận|đang chờ|unverified|pending/i.test(value);
+  };
+  var hasHttpUrl = function (value) {
+    return hasVerifiedCreditField(value) && /^https?:\/\//i.test(value.trim());
+  };
+  var imageSource = credit && hasVerifiedCreditField(credit.sourceLabel) && hasHttpUrl(credit.sourceUrl)
+    ? '<a href="' + escapeHtml(credit.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(credit.sourceLabel) + '</a>'
     : '';
-  // Only render credit when the exact public image file has verified attribution and license.
+  // Only render a credit when author, source, license name, and license URL are all present and verified.
   var publicImageCaption = /chưa xác minh|đang chờ xác minh/i.test(entry.imageCaption || '') ? '' : (entry.imageCaption || '');
-  var imageCreditMarkup = entry.imageCredit && entry.imageCredit.author !== 'Chưa xác minh' && imageSource
-    ? '<span class="image-credit">Nguồn gốc: ' + imageSource + '<br>Ảnh: ' + escapeHtml(entry.imageCredit.author) + (entry.imageCredit.licenseUrl ? ' · <a href="' + escapeHtml(entry.imageCredit.licenseUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(entry.imageCredit.license) + '</a>.' : ' · ' + escapeHtml(entry.imageCredit.license) + '.') + (entry.imageCredit.modification ? '<br>' + escapeHtml(entry.imageCredit.modification) : '') + '</span>'
+  var imageCreditMarkup = credit && hasVerifiedCreditField(credit.author) && imageSource &&
+      hasVerifiedCreditField(credit.license) && hasHttpUrl(credit.licenseUrl)
+    ? '<span class="image-credit">Nguồn gốc: ' + imageSource + '<br>Ảnh: ' + escapeHtml(credit.author) + ' · <a href="' + escapeHtml(credit.licenseUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(credit.license) + '</a>.' + (credit.modification ? '<br>' + escapeHtml(credit.modification) : '') + '</span>'
     : '';
   var secondaryCredit = entry.secondaryImageCredit
     ? '<span class="image-credit secondary-credit">Ảnh: <a href="' + escapeHtml(entry.secondaryImageCredit.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(entry.secondaryImageCredit.author) + ' · ' + escapeHtml(entry.secondaryImageCredit.workTitle || '') + ' · ' + escapeHtml(entry.secondaryImageCredit.sourceLabel) + '</a> · <a href="' + escapeHtml(entry.secondaryImageCredit.licenseUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(entry.secondaryImageCredit.license) + '</a></span>'
