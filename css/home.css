@@ -277,3 +277,16 @@ h2 {
   .hero h1 { letter-spacing: 5px; }
   .grid { grid-template-columns: 1fr; }
 }
+
+
+/* Ghi chú nguồn ảnh LM-8 */
+.place-image-credit {
+  margin: 0;
+  padding: 9px 16px;
+  border-top: 1px solid rgba(255,255,255,.08);
+  background: rgba(255,143,171,.035);
+  color: #aebadd;
+  font-size: .72rem;
+  line-height: 1.55;
+}
+.place-image-credit a { color: #f6c453; text-underline-offset: 3px; }

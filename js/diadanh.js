@@ -78,7 +78,16 @@
   var imageCreditMarkup = credit && hasVerifiedCreditField(credit.author) && imageSource &&
       hasVerifiedCreditField(credit.license) && hasHttpUrl(credit.licenseUrl)
     ? '<span class="image-credit">Nguồn gốc: ' + imageSource + '<br>Ảnh: ' + escapeHtml(credit.author) + ' · <a href="' + escapeHtml(credit.licenseUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(credit.license) + '</a>.' + (credit.modification ? '<br>' + escapeHtml(credit.modification) : '') + '</span>'
-    : '';
+    : (credit && hasVerifiedCreditField(credit.sourceLabel)
+      ? '<span class="image-credit image-credit-note">' + (function () {
+          var label = credit.sourceLabel;
+          var contactLabel = 'liên hệ Dạo Việt';
+          var contactIndex = label.lastIndexOf(contactLabel);
+          return contactIndex >= 0
+            ? escapeHtml(label.slice(0, contactIndex)) + '<a href="lienhe.html">' + escapeHtml(contactLabel) + '</a>' + escapeHtml(label.slice(contactIndex + contactLabel.length))
+            : escapeHtml(label);
+        }()) + '</span>'
+      : '');
   var secondaryImages = [1, 2].map(function (number) {
     var suffix = number === 1 ? '' : '2';
     var imagePath = entry['secondaryImage' + suffix];
