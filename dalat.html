@@ -89,7 +89,7 @@
       </p>
       <div class="hero-actions">
         <a class="btn-primary" href="#experience-groups">Chọn nhóm trải nghiệm ↓</a>
-        <a class="btn-ghost" href="#all-destinations">Xem cả 9 điểm</a>
+        <a class="btn-ghost" href="#all-destinations">Xem cả 15 điểm</a>
       </div>
     </div>
   </header>
@@ -97,8 +97,8 @@
   <main class="experience-groups" id="experience-groups">
     <section class="landmarks group-intro">
       <h2>Đà Lạt theo nhịp trải nghiệm của bạn</h2>
-      <p class="section-desc">Chọn một nhóm để bắt đầu. Một địa danh có thể xuất hiện trong nhiều hành trình; mỗi thẻ mở trang thông tin riêng của điểm đến.</p>
-      <p class="all-points-entry"><a class="btn-ghost" href="#all-destinations">Xem cả 9 địa danh ↓</a></p>
+      <p class="section-desc">Chọn một nhóm để bắt đầu. Mỗi địa danh thuộc một nhóm trải nghiệm; mỗi thẻ mở trang thông tin riêng của điểm đến.</p>
+      <p class="all-points-entry"><a class="btn-ghost" href="#all-destinations">Xem cả 15 địa danh ↓</a></p>
       <div id="groups-list" class="groups-list" aria-live="polite"></div>
       <div id="groups-fallback" class="groups-fallback" hidden role="alert">
         <h2>Chưa tải được danh sách địa danh</h2>
@@ -108,7 +108,7 @@
     </section>
 
     <section class="landmarks all-destinations" id="all-destinations">
-      <h2>Cả 9 địa danh ở Đà Lạt</h2>
+      <h2>Cả 15 địa danh ở Đà Lạt</h2>
       <p class="section-desc">Mở trực tiếp trang chi tiết của bất kỳ điểm nào.</p>
       <div id="all-points-list" class="grid"></div>
     </section>
@@ -141,7 +141,7 @@
       var fallback = document.getElementById('groups-fallback');
       var details = window.DA_LAT_DETAILS;
       var groups = window.GROUPS;
-      if (!Array.isArray(details) || details.length !== 9 || !Array.isArray(groups) || groups.length !== 3) {
+      if (!Array.isArray(details) || details.length !== 15 || !Array.isArray(groups) || groups.length !== 4) {
         groupsRoot.hidden = true;
         allRoot.hidden = true;
         fallback.hidden = false;

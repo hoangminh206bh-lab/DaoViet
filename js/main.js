@@ -19,7 +19,13 @@
     { main: 'images/tex/dinh.webp',      sub: 'images/dinh-2.webp' },      // 6. Dinh Bảo Đại
     { main: 'images/tex/datanla.webp',   sub: 'images/datanla-2.webp' },   // 7. Thác Datanla
     { main: 'images/thunglungtinhyeu.webp', sub: 'images/thunglungtinhyeu-2.jpg' }, // 8. Thung lũng Tình Yêu
-    { main: 'images/tex/truclam.webp',   sub: 'images/truclam-2.webp' }    // 9. Thiền viện Trúc Lâm
+    { main: 'images/tex/truclam.webp',   sub: 'images/truclam-2.webp' },   // 9. Thiền viện Trúc Lâm
+    { main: 'images/tex/1000007599.webp', sub: 'images/sub/1000007599.webp' },
+    { main: 'images/tex/1000007600.webp', sub: 'images/sub/1000007600.webp' },
+    { main: 'images/tex/1000007605.webp', sub: 'images/sub/1000007605.webp' },
+    { main: 'images/tex/1000007602.webp', sub: 'images/sub/1000007602.webp' },
+    { main: 'images/tex/1000007601.webp', sub: 'images/sub/1000007601.webp' },
+    { main: 'images/tex/1000007604.webp', sub: 'images/sub/1000007604.webp' }
   ];
 
   // Không để trình duyệt tự khôi phục vị trí cuộn cũ khi mở lại trang
@@ -420,8 +426,11 @@
   }
 
   var dotsNav = document.getElementById('dotsNav');
-  var dotTitles = ['Giới thiệu', 'Hồ Xuân Hương', 'Lâm Viên', 'Langbiang', 'Cầu Đất',
-    'Ga Đà Lạt', 'Bảo Đại', 'Datanla', 'Thung lũng Tình Yêu', 'Trúc Lâm', 'Mẹo du lịch'];
+  var dotTitles = sections.map(function (sec, i) {
+    if (sec.classList.contains('hero')) return 'Giới thiệu';
+    if (sec.classList.contains('tips')) return 'Mẹo du lịch';
+    var heading = sec.querySelector('h2'); return heading ? heading.textContent.trim() : ('Mục ' + (i + 1));
+  });
   sections.forEach(function (sec, i) {
     var b = document.createElement('button');
     b.title = dotTitles[i] || ('Mục ' + (i + 1));

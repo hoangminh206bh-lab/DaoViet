@@ -198,10 +198,13 @@ main { position: relative; z-index: 1; }
 }
 .topnav-links::-webkit-scrollbar { display: none; }
 .topnav-links a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
   color: #c9d4f5;
   text-decoration: none;
   font-size: .82rem;
-  padding: 7px 11px;
+  padding: 0 11px;
   border-radius: 999px;
   white-space: nowrap;
   transition: all .25s;
@@ -211,30 +214,45 @@ main { position: relative; z-index: 1; }
 /* ---------- Chấm điều hướng ---------- */
 .dots {
   position: fixed;
-  right: 22px;
+  right: 8px;
   top: 50%;
   transform: translateY(-50%);
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 0;
   z-index: 50;
 }
 .dots button {
-  width: 11px; height: 11px;
+  position: relative;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  border: 0;
   border-radius: 50%;
-  border: 1px solid rgba(255,255,255,.5);
-  background: rgba(255,255,255,.15);
+  background: transparent;
   cursor: pointer;
   padding: 0;
-  transition: all .3s;
 }
-.dots button:hover { background: rgba(255,255,255,.5); }
-.dots button.active {
+.dots button::before {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  inset: 0;
+  margin: auto;
+  border: 1px solid rgba(255,255,255,.6);
+  border-radius: 50%;
+  background: rgba(255,255,255,.2);
+  transition: transform .2s, background-color .2s, box-shadow .2s;
+}
+.dots button:hover::before { background: rgba(255,255,255,.6); transform: scale(1.25); }
+.dots button.active::before {
   background: #ff8fab;
   border-color: #ff8fab;
   transform: scale(1.45);
   box-shadow: 0 0 12px rgba(255,143,171,.8);
 }
+.dots button:focus-visible, .topnav-links a:focus-visible { outline: 2px solid #f6c453; outline-offset: 2px; }
 
 /* ---------- Gợi ý cuộn ---------- */
 .fly-hint {

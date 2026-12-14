@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dạo Việt | Đà Lạt — Hành trình xuyên thành phố ngàn thông</title>
-  <meta name="description" content="Hành trình 3D Đà Lạt của Dạo Việt: cuộn tới đâu, cảnh lướt tới đó — 9 địa danh với ảnh thật và câu chuyện của từng nơi.">
+  <meta name="description" content="Hành trình 3D Đà Lạt của Dạo Việt: cuộn tới đâu, cảnh lướt tới đó — 15 địa danh với ảnh thật và câu chuyện của từng nơi.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
@@ -69,7 +69,7 @@
         <h1>ĐÀ LẠT</h1>
         <p class="hero-sub">Sáng săn mây, chiều dạo hồ, tối nghe phố thở</p>
         <p class="hero-desc">
-          Trang này đưa bạn đi qua <strong>chín điểm dừng</strong> ở Đà Lạt bằng camera 3D:
+          Trang này đưa bạn đi qua <strong>15 điểm dừng</strong> ở Đà Lạt bằng camera 3D:
           mỗi lần cuộn, khung cảnh trượt sang nơi kế tiếp — kèm ảnh chụp thật, mô tả và
           những con số cần biết trước khi đi.
         </p>
@@ -82,7 +82,7 @@
           </div>
           <div class="feature">
             <div class="feature-icon">📍</div>
-            <h4>Chín điểm dừng có thật</h4>
+            <h4>15 điểm dừng có thật</h4>
             <p>Hai ảnh chụp thật, mô tả và bốn con số cho mỗi nơi.</p>
           </div>
           <div class="feature">
@@ -392,6 +392,21 @@
 
   </main>
 
+  <script src="data/dalat.js?v=20261215a"></script>
+  <script>
+  (function(){
+    var root=document.querySelector('main'); var tips=document.getElementById('tips');
+    var places=(window.DA_LAT_DETAILS||[]).filter(function(p){return Number(p.stop.slice(3))>9;});
+    var nav=document.querySelector('.topnav-links');
+    places.forEach(function(p,i){
+      var n=Number(p.stop.slice(3)); var a=document.createElement('a');a.href='#'+p.stop;a.textContent=p.name;nav.insertBefore(a,nav.querySelector('a[href="#tips"]'));
+      var sec=document.createElement('section');sec.className='landmark';sec.id=p.stop;
+      sec.innerHTML='<article class="card '+(n%2?'left':'right')+'"><div class="card-top"><span class="counter">Địa danh '+n+' / 15</span><span class="tag">'+p.category+'</span></div><h2>'+p.name+'</h2><p class="subtitle">'+p.subtitle+'</p><p>'+p.lead+'</p><p>'+p.experienceNote+'</p><div class="stats">'+p.facts.slice(0,4).map(function(f){return '<div class="stat"><span class="stat-value">'+f+'</span></div>';}).join('')+'</div><figure class="card-img"><a class="detail-image-link" href="diadanh.html?id='+encodeURIComponent(p.id)+'&amp;from=3d" aria-label="Đọc chi tiết '+p.name+'"><img src="'+p.image+'" alt="'+p.imageAlt+'" width="'+(p.imageWidth||1000)+'" height="'+(p.imageHeight||700)+'" loading="lazy" decoding="async"></a><figcaption>'+p.imageCaption+' · <a class="detail-cta" href="diadanh.html?id='+encodeURIComponent(p.id)+'&amp;from=3d">Đọc chi tiết →</a></figcaption></figure></article></section>';
+      root.insertBefore(sec,tips);
+    });
+    var hero=document.querySelector('.hero-desc'); if(hero)hero.innerHTML='Trang này đưa bạn đi qua <strong>15 điểm dừng</strong> ở Đà Lạt bằng camera 3D: mỗi lần cuộn, khung cảnh trượt sang nơi kế tiếp — kèm ảnh, mô tả và thông tin cần biết.';
+  }());
+  </script>
   <script src="libs/three.min.js"></script>
   <script src="js/main.js?v=20261214a"></script>
 </body>
