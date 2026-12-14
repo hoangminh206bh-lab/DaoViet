@@ -37,3 +37,36 @@ Các file ảnh Crazy House cũ (`images/crazy.webp`, `images/crazy-2.webp`, `im
 - Không có trình duyệt automation/render engine cài sẵn trong sandbox (Playwright/Puppeteer/Chromium không có), nên chưa chụp/đo pixel thực tế trên desktop và mobile, chưa xác nhận WebGL/camera/panel khi cuộn. CSS responsive và bounds đã rà thủ công, nhưng đây chưa phải browser visual test. Preview server đang chạy để duyệt thủ công.
 - Quan trọng hơn, quyền tái sử dụng hai ảnh của slot LM8 chưa được xác nhận. Không nên đưa binary ảnh lên website công khai/main trước khi có xác nhận nguồn/permission hoặc license hợp lệ.
 - Hệ thống phiên làm việc này khóa thay đổi vào branch `arena/6025a152-daoviet`; không được chuyển hoặc push trực tiếp branch `main`. Vì thiếu kiểm tra browser thực tế và quyền ảnh còn pending, chưa commit/push ở lượt này. Backup và ảnh gốc được giữ nguyên.
+
+
+## Cập nhật 14/12/2026 — Minh chọn phương án C cho credit ảnh chính LM-8
+
+Trạng thái hiện tại của mục `thunglungtinhyeu` trong `data/dalat.js`:
+
+- `imageCredit.author`: `Chưa xác định`.
+- `imageCredit.license`: `Chưa xác định`.
+- `imageCredit.sourceLabel`: `Chưa xác định được nguồn ảnh. Nếu bạn là chủ ảnh và muốn ghi công hoặc gỡ ảnh, hãy liên hệ Dạo Việt.`
+- `sourceUrl` và `licenseUrl` để trống. Repo hiện chưa có `lienhe.html`, nên không thêm liên kết liên hệ.
+- `imageCaption` giữ nguyên: `Toàn cảnh Thung lũng Tình Yêu.`
+- Đã bỏ trường `modification` khỏi object `imageCredit`; ghi chú xử lý file được giữ trong hồ sơ nội bộ này, không đưa ra giao diện.
+
+### Ghi chú kỹ thuật nội bộ (không render công khai)
+
+- Ảnh chính: tệp người dùng cung cấp `IMG_511e5611-b716-4e5e-88b1-3c5bcc95075e.jpg`, 583×343 px; bản website là `images/thunglungtinhyeu.webp`, WebP xuất ở đúng kích thước pixel gốc, không phóng nội suy.
+- Ảnh phụ thứ nhất: tệp người dùng cung cấp `IMG_4e4a544e-dff8-4926-96d1-a92f5b35a6b5.jpg`; bản website `images/thunglungtinhyeu-2.jpg` là bản JPEG sao chép nguyên byte, 640×480 px. JPEG gốc riêng vẫn được lưu.
+- Hai ảnh là hai tệp đầu vào riêng. Hồ sơ không chứng minh chúng cùng nguồn, cùng tác giả hoặc cùng chủ thể quyền. Vì vậy **không thêm `secondaryImageCredit` cho ảnh phụ thứ nhất và không sao chép credit của ảnh chính sang ảnh phụ** cho tới khi có thông tin xác nhận.
+- Ảnh phụ thứ hai `images/detail-secondary-2/thunglungtinhyeu.webp` là ảnh riêng của Diane Selwyn, `Valley of Love 02.jpg`, Public Domain (PD-self), có credit riêng trong dữ liệu.
+
+### Đối chiếu ba nơi hiển thị ảnh chính LM-8
+
+- Thẻ địa danh trong `dalat.html` lấy ảnh từ `place.image` của `data/dalat.js`.
+- Thẻ LM-8 trong `dalat-3d.html` dùng trực tiếp `images/thunglungtinhyeu.webp`.
+- Trang chi tiết lấy ảnh chính từ `entry.image` của cùng entry `thunglungtinhyeu`.
+- Mapping slot 8 trong `js/main.js` dùng `main: 'images/thunglungtinhyeu.webp'`; ảnh `sub` là `images/thunglungtinhyeu-2.jpg`.
+
+Như vậy, ảnh chính là cùng một tệp ở cả ba nơi. Thẻ `dalat.html` và thẻ 3D hiện không render credit. Trang chi tiết cũng không render credit chưa xác minh vì renderer yêu cầu URL nguồn và license hợp lệ; `sourceLabel` phương án C được lưu trong dữ liệu nhưng không hiện công khai. Không thay đổi renderer trong đợt này theo ràng buộc chỉ sửa hai trường của entry.
+
+### Việc tồn đọng
+
+- `lm-8: nguồn ảnh chưa xác minh, thay trước 19/12`.
+- Nguồn riêng của `images/thunglungtinhyeu-2.jpg` cũng chưa rõ; không gán credit cho đến khi xác nhận được nguồn.
