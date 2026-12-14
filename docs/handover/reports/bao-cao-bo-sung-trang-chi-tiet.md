@@ -3,7 +3,7 @@
 **Dự án:** Dạo Việt
 **Branch:** `arena/6025a152-daoviet`
 **Phạm vi:** card nội dung cuối hàng, khung Nguồn tham khảo, kiểm thử 3 trang mẫu.
-**PR:** [#4 — Polish Dạo Việt homepage and public photo credits](https://github.com/hoangminh206bh-lab/DaoViet/pull/4), đang mở và chưa merge. Các thay đổi website được mô tả trong báo cáo hiện nằm trên branch `arena/6025a152-daoviet`; `main` chưa nhận các thay đổi code/ảnh này.
+**PR:** [#4 — Polish Dạo Việt homepage and public photo credits](https://github.com/hoangminh206bh-lab/DaoViet/pull/4), đã hợp nhất vào `main` ngày 14/12/2026.
 
 ## Kết quả tóm tắt
 
@@ -97,4 +97,4 @@ Cầu Đất dùng chính attachment đã nhận; gốc 600×397 px, WebP giữ 
 
 ## Trạng thái bàn giao
 
-Bộ bàn giao có **20 screenshot PNG**: 12 ảnh cũ (6 đầu trang, 6 cuối trang), 2 ảnh gallery Cầu Đất, và 6 ảnh gallery cho Hồ Xuân Hương, Quảng trường Lâm Viên, Thung lũng Tình Yêu (mỗi trang desktop/mobile). Ba ảnh mobile gallery mới nhất được chụp sau khi `img.decode()` hoàn tất và xác nhận `naturalWidth > 0`. Contact sheet `images/contact-sheet-anh-phu-tien-do.jpg` đủ 9 địa danh, không còn ô chờ. Cả 9 địa danh đã có hai ảnh phụ. **Lưu ý phiên bản:** thay đổi website được kiểm thử nằm trên branch `arena/6025a152-daoviet`; PR #4 vẫn mở, chưa merge; do đó không được hiểu rằng `main` đã có các thay đổi website này.
+Bộ bàn giao có **20 screenshot PNG**: 12 ảnh cũ (6 đầu trang, 6 cuối trang), 2 ảnh gallery Cầu Đất, và 6 ảnh gallery cho Hồ Xuân Hương, Quảng trường Lâm Viên, Thung lũng Tình Yêu (mỗi trang desktop/mobile). Ba ảnh mobile gallery mới nhất được chụp sau khi `img.decode()` hoàn tất và xác nhận `naturalWidth > 0`. Contact sheet `images/contact-sheet-anh-phu-tien-do.jpg` đủ 9 địa danh, không còn ô chờ. Cả 9 địa danh đã có hai ảnh phụ. **Trạng thái phát hành:** PR #4 đã được hợp nhất vào `main` ngày 14/12/2026. Merge commit: `1a345312180bdeebbd7c4de3d4e85833b45db043`. Các thay đổi giao diện, dữ liệu và ảnh phụ được mô tả trong báo cáo hiện đã có trên `main`.
