@@ -65,15 +65,22 @@
   var imageSource = entry.imageCredit.sourceUrl
     ? '<a href="' + escapeHtml(entry.imageCredit.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(entry.imageCredit.sourceLabel) + '</a>'
     : escapeHtml(entry.imageCredit.sourceLabel);
+  // LM8 keeps its source metadata in data/handover, but its unverified legal-status
+  // note is intentionally not rendered under the hero image.
+  var imageCreditMarkup = entry.id === 'thunglungtinhyeu' ? ''
+    : '<span class="image-credit">Nguồn gốc: ' + imageSource + '<br>Ảnh: ' + escapeHtml(entry.imageCredit.author) + (entry.imageCredit.licenseUrl ? ' · <a href="' + escapeHtml(entry.imageCredit.licenseUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(entry.imageCredit.license) + '</a>.' : ' · ' + escapeHtml(entry.imageCredit.license) + '.') + (entry.imageCredit.modification ? '<br>' + escapeHtml(entry.imageCredit.modification) : '') + '</span>';
+  var secondaryCredit = entry.secondaryImageCredit
+    ? '<span class="image-credit secondary-credit">Ảnh: <a href="' + escapeHtml(entry.secondaryImageCredit.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(entry.secondaryImageCredit.author) + ' · ' + escapeHtml(entry.secondaryImageCredit.sourceLabel) + '</a> · <a href="' + escapeHtml(entry.secondaryImageCredit.licenseUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(entry.secondaryImageCredit.license) + '</a>.</span>'
+    : '';
   var secondaryImage = entry.secondaryImage
-    ? '<figure class="secondary-image"><img src="' + escapeHtml(entry.secondaryImage) + '" alt="' + escapeHtml(entry.secondaryImageAlt || '') + '" width="' + escapeHtml(entry.secondaryImageWidth || 640) + '" height="' + escapeHtml(entry.secondaryImageHeight || 480) + '" loading="lazy" decoding="async"><figcaption>' + escapeHtml(entry.secondaryImageCaption || '') + '</figcaption></figure>'
+    ? '<figure class="secondary-image"><img src="' + escapeHtml(entry.secondaryImage) + '" alt="' + escapeHtml(entry.secondaryImageAlt || '') + '" width="' + escapeHtml(entry.secondaryImageWidth || 640) + '" height="' + escapeHtml(entry.secondaryImageHeight || 480) + '" loading="lazy" decoding="async"><figcaption>' + escapeHtml(entry.secondaryImageCaption || '') + secondaryCredit + '</figcaption></figure>'
     : '';
   main.innerHTML = '<article class="page-wrap">' +
     '<nav class="breadcrumbs" aria-label="Đường dẫn"><a href="index.html">Dạo Việt</a><span aria-hidden="true">›</span><a href="dalat.html">Đà Lạt</a><span aria-hidden="true">›</span><a href="dalat-3d.html#' + escapeHtml(entry.stop) + '">' + escapeHtml(entry.name) + '</a></nav>' +
     '<header class="detail-hero"><div class="hero-copy"><p class="eyebrow">' + escapeHtml(entry.category) + '</p><h1>' + escapeHtml(entry.name) + '</h1>' +
     '<p class="lede">' + escapeHtml(entry.lead) + '</p><ul class="quick-facts" aria-label="Thông tin nhanh">' + facts + '</ul></div>' +
     '<figure class="hero-image"><img src="' + escapeHtml(entry.image) + '" alt="' + escapeHtml(entry.imageAlt) + '" width="' + escapeHtml(entry.imageWidth || 1000) + '" height="' + escapeHtml(entry.imageHeight || 562) + '" fetchpriority="high"><figcaption>' + escapeHtml(entry.imageCaption) +
-      '<span class="image-credit">Nguồn gốc: ' + imageSource + '<br>Ảnh: ' + escapeHtml(entry.imageCredit.author) + (entry.imageCredit.licenseUrl ? ' · <a href="' + escapeHtml(entry.imageCredit.licenseUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(entry.imageCredit.license) + '</a>.' : ' · ' + escapeHtml(entry.imageCredit.license) + '.') + (entry.imageCredit.modification ? '<br>' + escapeHtml(entry.imageCredit.modification) : '') + '</span></figcaption></figure></header>' +
+      imageCreditMarkup + '</figcaption></figure></header>' +
     secondaryImage +
     '<div class="content-grid">' + cards + '</div>' +
     '<aside class="experience-note"><h2>Gợi ý trải nghiệm của Dạo Việt</h2><p>' + escapeHtml(entry.experienceNote) + '</p></aside>' +
