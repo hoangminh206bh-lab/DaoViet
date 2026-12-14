@@ -91,9 +91,9 @@ Cầu Đất dùng chính attachment đã nhận; gốc 600×397 px, WebP giữ 
 
 ## Ảnh chụp cụm ảnh — ba trang mới hoàn thiện
 
-- Hồ Xuân Hương: [desktop 1366×768](xuanhuong-gallery-1366x768.png) · [mobile 390×844](xuanhuong-gallery-390x844.png)
-- Quảng trường Lâm Viên: [desktop 1366×768](lamvien-gallery-1366x768.png) · [mobile 390×844](lamvien-gallery-390x844.png)
-- Thung lũng Tình Yêu: [desktop 1366×768](thunglungtinhyeu-gallery-1366x768.png) · [mobile 390×844](thunglungtinhyeu-gallery-390x844.png)
+- Hồ Xuân Hương: [desktop 1366×768](images/xuanhuong-gallery-1366x768.png) · [mobile 390×844](images/xuanhuong-gallery-390x844.png)
+- Quảng trường Lâm Viên: [desktop 1366×768](images/lamvien-gallery-1366x768.png) · [mobile 390×844](images/lamvien-gallery-390x844.png)
+- Thung lũng Tình Yêu: [desktop 1366×768](images/thunglungtinhyeu-gallery-1366x768.png) · [mobile 390×844](images/thunglungtinhyeu-gallery-390x844.png)
 
 ## Trạng thái bàn giao
 
