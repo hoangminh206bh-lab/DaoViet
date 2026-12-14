@@ -73,4 +73,5 @@ URL source và license chi tiết, SHA-1 Commons/local match, SHA-256, kích th�
 - Xử lý conflict ở `diadanh.html`, `js/diadanh.js` và bảng nguồn bằng cách lấy phiên bản main làm nền; chỉ giữ phần render credit ảnh phụ và điều kiện ẩn credit dài riêng LM8, đồng thời tăng cache-bust của JS/data detail.
 - So sánh trực tiếp `git diff origin/main`: không còn thay đổi lặp lại về `dalat.html`, `dalat-3d.html`, `README.md`, `index.html`, `js/main.js` hoặc `main.js`. `data/dalat.js` chỉ thêm metadata secondary cho 8 entry; ảnh phụ Love Valley nguyên trạng.
 - Bộ kiểm tra sau merge pass: cú pháp JS, thứ tự 9 ID, tất cả ảnh chính/phụ và alt/caption, credit nguồn/license, điều kiện LM8, 8 JPEG gốc + 8 WebP giải mã được, ảnh panel cũ còn nguyên, HTML local refs và `git diff --check`.
-- Merge commit/chốt push chưa có tại thời điểm ghi dòng này; sẽ điền trạng thái sau khi hoàn tất đồng bộ GitHub. Browser responsive pixel test vẫn chưa có công cụ chạy trong sandbox.
+- Merge commit hoàn tất: `94e08be` (`Merge origin/main before secondary photo review`); merge commit giữ nguyên cả hai parent, không reset/rebase/force-push. Sau khi push, xác nhận lại mergeable và số file trên PR bằng GitHub API.
+- Browser responsive pixel test vẫn chưa có công cụ chạy trong sandbox; preview port 8081 còn hoạt động.
