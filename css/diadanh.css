@@ -99,3 +99,7 @@ h1 { font-size: clamp(2.25rem, 5vw, 4.4rem); margin: 12px 0; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+.image-credit-note { color: var(--muted); }
+.lm8-image-credit { display: inline-block; margin-top: 4px; color: #aebadd; font-size: .76rem; line-height: 1.55; }
+.lm8-image-credit a { color: #f6c453; text-underline-offset: 3px; }
