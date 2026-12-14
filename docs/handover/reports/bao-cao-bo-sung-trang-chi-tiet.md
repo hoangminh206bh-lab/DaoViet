@@ -3,7 +3,7 @@
 **Dự án:** Dạo Việt
 **Branch:** `arena/6025a152-daoviet`
 **Phạm vi:** card nội dung cuối hàng, khung Nguồn tham khảo, kiểm thử 3 trang mẫu.
-**PR:** [#4 — Polish Dạo Việt homepage and public photo credits](https://github.com/hoangminh206bh-lab/DaoViet/pull/4), chưa merge.
+**PR:** [#4 — Polish Dạo Việt homepage and public photo credits](https://github.com/hoangminh206bh-lab/DaoViet/pull/4), đang mở và chưa merge. Các thay đổi website được mô tả trong báo cáo hiện nằm trên branch `arena/6025a152-daoviet`; `main` chưa nhận các thay đổi code/ảnh này.
 
 ## Kết quả tóm tắt
 
@@ -30,7 +30,7 @@ Kết quả browser assertions:
 - Khung nguồn phủ toàn bộ chiều rộng nội dung; danh sách là 1 cột ở 390px và 2 cột ở 1366px.
 - Không phát hiện tràn ngang ở các viewport đã chụp.
 - Gợi ý rỗng không tạo ô trong kiểm tra render trước đó.
-- Sáu tệp PNG đã được kiểm tra kích thước pixel thực tế và đọc được.
+- Sáu screenshot của ba trang kiểm thử mẫu (mỗi trang desktop/mobile) có kích thước pixel đúng và mở được. Tổng bộ bàn giao hiện có **20 PNG** (12 screenshot cũ + 2 Cầu Đất + 6 gallery mới).
 
 ## Ảnh chụp thật
 
@@ -97,4 +97,4 @@ Cầu Đất dùng chính attachment đã nhận; gốc 600×397 px, WebP giữ 
 
 ## Trạng thái bàn giao
 
-Báo cáo giữ lại **12 screenshot PNG cũ** (6 đầu trang, 6 cuối trang), cộng **2 screenshot Cầu Đất** và **6 screenshot bổ sung** cho Hồ Xuân Hương, Quảng trường Lâm Viên và Thung lũng Tình Yêu — tổng **20 PNG**. Contact sheet `images/contact-sheet-anh-phu-tien-do.jpg` hiện đủ 9 ảnh, không còn ô chờ. Cả 9 địa danh đã có đủ hai ảnh phụ. PR #4 được cập nhật, vẫn mở và chưa merge.
+Bộ bàn giao có **20 screenshot PNG**: 12 ảnh cũ (6 đầu trang, 6 cuối trang), 2 ảnh gallery Cầu Đất, và 6 ảnh gallery cho Hồ Xuân Hương, Quảng trường Lâm Viên, Thung lũng Tình Yêu (mỗi trang desktop/mobile). Ba ảnh mobile gallery mới nhất được chụp sau khi `img.decode()` hoàn tất và xác nhận `naturalWidth > 0`. Contact sheet `images/contact-sheet-anh-phu-tien-do.jpg` đủ 9 địa danh, không còn ô chờ. Cả 9 địa danh đã có hai ảnh phụ. **Lưu ý phiên bản:** thay đổi website được kiểm thử nằm trên branch `arena/6025a152-daoviet`; PR #4 vẫn mở, chưa merge; do đó không được hiểu rằng `main` đã có các thay đổi website này.
