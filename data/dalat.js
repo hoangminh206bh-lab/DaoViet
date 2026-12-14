@@ -9,7 +9,7 @@ window.DA_LAT_DETAILS = [
     secondaryImage: 'images/detail-secondary/xuanhuong.webp', secondaryImageWidth: 1400, secondaryImageHeight: 1050,
     secondaryImageAlt: 'Hồ Xuân Hương và khu vực ven hồ nhìn từ trên cao',
     secondaryImageCaption: 'Góc nhìn toàn cảnh hồ và đường ven bờ.',
-    secondaryImageCredit: { author: 'Bún bòa', sourceLabel: 'Wikimedia Commons', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Ph%C6%B0%E1%BB%9Dng_Xu%C3%A2n_H%C6%B0%C6%A1ng_-_%C4%90%C3%A0_L%E1%BA%A1t.jpg', license: 'CC0 1.0', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/', originalWidth: 2568, originalHeight: 1926, modification: 'WebP derivative, proportional resize to max 1400 px; no upscaling.' },
+    secondaryImageCredit: { author: 'Bún bòa', workTitle: 'Phường Xuân Hương - Đà Lạt.jpg', sourceLabel: 'Wikimedia Commons', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Ph%C6%B0%E1%BB%9Dng_Xu%C3%A2n_H%C6%B0%C6%A1ng_-_%C4%90%C3%A0_L%E1%BA%A1t.jpg', license: 'CC0 1.0', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/', originalWidth: 2568, originalHeight: 1926, modification: 'WebP derivative, proportional resize to max 1400 px; no upscaling.' },
     experienceNote: 'Chọn một đoạn bờ để đi bộ hoặc đạp xe đôi, rồi nối sang Quảng trường Lâm Viên ở phía đông hồ. Nếu thuê pedalo hoặc dùng dịch vụ quanh hồ, hỏi riêng giá và thời lượng tại điểm cung cấp; các khoản này không nằm trong giá vào cửa.',
     facts: ['Vào cửa miễn phí', 'Mở 00:00–23:59 theo cổng du lịch', 'Đi bộ · xe đạp đôi · pedalo'],
     sections: [
@@ -36,7 +36,7 @@ window.DA_LAT_DETAILS = [
     secondaryImage: 'images/detail-secondary/lamvien.webp', secondaryImageWidth: 1400, secondaryImageHeight: 788,
     secondaryImageAlt: 'Toàn cảnh từ trên cao Quảng trường Lâm Viên và hồ Xuân Hương',
     secondaryImageCaption: 'Ảnh chụp từ trên cao, thấy quảng trường và hồ bên cạnh.',
-    secondaryImageCredit: { author: 'Phi Long', sourceLabel: 'Pexels', sourceUrl: 'https://www.pexels.com/photo/aerial-view-of-the-lam-vien-square-in-da-lat-vietnam-21250288/', license: 'Pexels License', licenseUrl: 'https://www.pexels.com/license/', originalWidth: 4000, originalHeight: 2250, modification: 'WebP derivative, proportional resize to max 1400 px; no upscaling.' },
+    secondaryImageCredit: { author: 'Phi Long', workTitle: 'Aerial view of the Lam Vien Square in Da Lat, Vietnam', sourceLabel: 'Pexels', sourceUrl: 'https://www.pexels.com/photo/aerial-view-of-the-lam-vien-square-in-da-lat-vietnam-21250288/', license: 'Pexels License', licenseUrl: 'https://www.pexels.com/license/', originalWidth: 4000, originalHeight: 2250, modification: 'WebP derivative, proportional resize to max 1400 px; no upscaling.' },
     experienceNote: 'Đi vòng qua hai biểu tượng để quan sát hình khối dã quỳ và nụ atisô từ nhiều phía; sau đó nối chuyến đi với lối dạo ven hồ Xuân Hương. Quảng trường rộng và ít bóng râm ở khu mở, nên chuẩn bị nước nếu ghé ban ngày.',
     facts: ['Hơn 72.000 m²', 'Vào cửa miễn phí', 'Mở 07:00–22:00 theo cổng du lịch'],
     sections: [
@@ -59,7 +59,7 @@ window.DA_LAT_DETAILS = [
     secondaryImage: 'images/detail-secondary/langbiang.webp', secondaryImageWidth: 1400, secondaryImageHeight: 1050,
     secondaryImageAlt: 'Dòng chữ Langbiang trên đỉnh đồi cỏ',
     secondaryImageCaption: 'Biển tên Langbiang tại khu vực núi.',
-    secondaryImageCredit: { author: 'Tilamdong', sourceLabel: 'Wikimedia Commons', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Langbiang_Mountain.JPG', license: 'Public Domain', licenseUrl: 'https://commons.wikimedia.org/wiki/Template:PD-self', originalWidth: 3456, originalHeight: 2592, modification: 'WebP derivative, proportional resize to max 1400 px; no upscaling.' },
+    secondaryImageCredit: { author: 'Tilamdong', workTitle: 'Langbiang Mountain.JPG', sourceLabel: 'Wikimedia Commons', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Langbiang_Mountain.JPG', license: 'Public Domain', licenseUrl: 'https://commons.wikimedia.org/wiki/Template:PD-self', originalWidth: 3456, originalHeight: 2592, modification: 'WebP derivative, proportional resize to max 1400 px; no upscaling.' },
     experienceNote: 'Trước khi xuất phát, xác nhận tuyến đi bộ đang được phép, điểm quay đầu, phí vào cổng và chi phí phương tiện với đơn vị vận hành. Chọn đường phù hợp thể lực, mang nước và giày bám tốt; nếu quan tâm đến phúc lợi động vật, cân nhắc bỏ qua hoạt động chụp ảnh có sử dụng động vật.',
     facts: ['Cách trung tâm khoảng 12 km', 'Vé tham quan 30.000đ theo cổng du lịch', 'Giờ 07:00–17:00 theo cổng du lịch'], 
     sections: [
@@ -85,7 +85,7 @@ window.DA_LAT_DETAILS = [
     secondaryImage: 'images/detail-secondary/caudat.webp', secondaryImageWidth: 1400, secondaryImageHeight: 969,
     secondaryImageAlt: 'Đồi chè Cầu Đất dưới bầu trời xanh và mây trắng',
     secondaryImageCaption: 'Một góc đồi chè Cầu Đất.',
-    secondaryImageCredit: { author: 'Hmoong', sourceLabel: 'Wikimedia Commons', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Doi_che_Cau_Dat.jpg', license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0/', originalWidth: 1600, originalHeight: 1107, modification: 'WebP derivative, proportional resize to max 1400 px; no upscaling.' },
+    secondaryImageCredit: { author: 'Hmoong', workTitle: 'Doi che Cau Dat.jpg', sourceLabel: 'Wikimedia Commons', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Doi_che_Cau_Dat.jpg', license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0/', originalWidth: 1600, originalHeight: 1107, modification: 'WebP derivative, proportional resize to max 1400 px; no upscaling.' },
     experienceNote: 'Nếu đi từ trung tâm, dành thời gian cho quãng đường ra ngoại ô thay vì ghép quá nhiều điểm. Tản bộ ở lối được phép giữa các luống chè, dừng ở quán tại khu vực để nghỉ và hỏi trước nếu muốn vào khu sản xuất hoặc tham gia hoạt động có phí.',
     facts: ['Vùng đồi chè Cầu Đất', 'Ngoại ô phía đông nam Đà Lạt', 'Hỏi trước điều kiện vào khu canh tác'],
     sections: [
@@ -111,7 +111,7 @@ window.DA_LAT_DETAILS = [
     secondaryImage: 'images/detail-secondary/ga.webp', secondaryImageWidth: 1400, secondaryImageHeight: 1050,
     secondaryImageAlt: 'Đầu máy xe lửa D4H-528 tại Ga Đà Lạt',
     secondaryImageCaption: 'Đầu máy diesel tại Ga Đà Lạt.',
-    secondaryImageCredit: { author: 'Dragfyre', sourceLabel: 'Wikimedia Commons', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Da_Lat_Locomotive.JPG', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/', originalWidth: 2048, originalHeight: 1536, modification: 'WebP derivative, proportional resize to max 1400 px; no upscaling.' },
+    secondaryImageCredit: { author: 'Dragfyre', workTitle: 'Da Lat Locomotive.JPG', sourceLabel: 'Wikimedia Commons', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Da_Lat_Locomotive.JPG', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/', originalWidth: 2048, originalHeight: 1536, modification: 'WebP derivative, proportional resize to max 1400 px; no upscaling.' },
     experienceNote: 'Bắt đầu ở khoảng sân trước để ngắm toàn bộ mặt tiền, rồi vào khu vực tham quan và xem đầu máy, toa tàu trưng bày. Nếu định đi tàu tới Trại Mát, hỏi trực tiếp quầy vé về chuyến chạy, chỗ còn trống và giá cho đúng ngày; vé tham quan ga và vé tàu là hai hạng mục cần xác nhận riêng.',
     facts: ['Đường Quang Trung, Đà Lạt', 'Công trình đường sắt lịch sử', 'Lịch tàu cần xác nhận tại ga'],
     sections: [
@@ -138,7 +138,7 @@ window.DA_LAT_DETAILS = [
     secondaryImage: 'images/detail-secondary/dinh.webp', secondaryImageWidth: 1400, secondaryImageHeight: 1050,
     secondaryImageAlt: 'Phòng tiếp tân với ghế bành màu cam tại Dinh Bảo Đại III',
     secondaryImageCaption: 'Không gian phòng tiếp tân bên trong Dinh Bảo Đại III.',
-    secondaryImageCredit: { author: 'Prenn', sourceLabel: 'Wikimedia Commons', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Ph%C3%B2ng_ti%E1%BA%BFp_t%C3%A2n,_Dinh_B%E1%BA%A3o_%C4%90%E1%BA%A1i,_%C4%90%C3%A0_L%E1%BA%A1t.JPG', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/', originalWidth: 2592, originalHeight: 1944, modification: 'WebP derivative, proportional resize to max 1400 px; no upscaling.' },
+    secondaryImageCredit: { author: 'Prenn', workTitle: 'Phòng tiếp tân, Dinh Bảo Đại, Đà Lạt.JPG', sourceLabel: 'Wikimedia Commons', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Ph%C3%B2ng_ti%E1%BA%BFp_t%C3%A2n,_Dinh_B%E1%BA%A3o_%C4%90%E1%BA%A1i,_%C4%90%C3%A0_L%E1%BA%A1t.JPG', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/', originalWidth: 2592, originalHeight: 1944, modification: 'WebP derivative, proportional resize to max 1400 px; no upscaling.' },
     experienceNote: 'Đi theo lối tham quan được chỉ dẫn, xem lần lượt các phòng tầng trệt rồi lên tầng trên để hiểu cách bố trí không gian công vụ và sinh hoạt. Dành thêm ít phút cho khuôn viên bên ngoài; hỏi nhân viên về quy định chụp ảnh, bảo vệ hiện vật và dịch vụ tính phí trước khi sử dụng.',
     facts: ['Số 1 Triệu Việt Vương', 'Biệt điện gắn với vua Bảo Đại', 'Giờ và giá vé cần xác nhận trước'],
     sections: [
@@ -163,7 +163,7 @@ window.DA_LAT_DETAILS = [
     secondaryImage: 'images/detail-secondary/datanla.webp', secondaryImageWidth: 1400, secondaryImageHeight: 1050,
     secondaryImageAlt: 'Thác Datanla đổ qua ghềnh đá bên lối cầu gỗ',
     secondaryImageCaption: 'Một góc thác và cầu đi bộ tại Datanla.',
-    secondaryImageCredit: { author: 'thalling55', sourceLabel: 'Wikimedia Commons', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Datanla_Waterfall_2.jpg', license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0/', originalWidth: 2592, originalHeight: 1944, modification: 'WebP derivative, proportional resize to max 1400 px; no upscaling.' },
+    secondaryImageCredit: { author: 'thalling55', workTitle: 'Datanla Waterfall 2.jpg', sourceLabel: 'Wikimedia Commons', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Datanla_Waterfall_2.jpg', license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0/', originalWidth: 2592, originalHeight: 1944, modification: 'WebP derivative, proportional resize to max 1400 px; no upscaling.' },
     experienceNote: 'Nếu muốn ngắm cảnh, đi bộ xuống thác theo lối mở cho khách rồi dừng ở các điểm quan sát an toàn. Nếu chọn xe trượt, zipline hay canyoning, xác định trước loại vé và thời lượng; những hoạt động này tính riêng theo sản phẩm. Mang giày đế bám tốt vì bậc và lối đi có thể ướt.',
     facts: ['Đèo Prenn, phía nam Đà Lạt', 'Giờ khu du lịch: 07:30–16:30*', 'Vé và hoạt động tính theo hạng mục*'],
     sections: [
@@ -216,7 +216,7 @@ window.DA_LAT_DETAILS = [
     secondaryImage: 'images/detail-secondary/truclam.webp', secondaryImageWidth: 1400, secondaryImageHeight: 1050,
     secondaryImageAlt: 'Hồ nước, bờ kè và rừng núi phía trước Thiền viện Trúc Lâm',
     secondaryImageCaption: 'Phong cảnh nhìn về hồ và triền núi phía trước thiền viện.',
-    secondaryImageCredit: { author: 'Bùi Thụy Đào Nguyên', sourceLabel: 'Wikimedia Commons', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Phong_c%E1%BA%A3nh_%E1%BB%9F_thi%E1%BB%81n_vi%E1%BB%87n_Tr%C3%BAc_L%C3%A2m.jpg', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/', originalWidth: 3296, originalHeight: 2472, modification: 'WebP derivative, proportional resize to max 1400 px; no upscaling.' },
+    secondaryImageCredit: { author: 'Bùi Thụy Đào Nguyên', workTitle: 'Phong cảnh ở thiền viện Trúc Lâm.jpg', sourceLabel: 'Wikimedia Commons', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Phong_c%E1%BA%A3nh_%E1%BB%9F_thi%E1%BB%81n_vi%E1%BB%87n_Tr%C3%BAc_L%C3%A2m.jpg', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/', originalWidth: 3296, originalHeight: 2472, modification: 'WebP derivative, proportional resize to max 1400 px; no upscaling.' },
     experienceNote: 'Ăn mặc lịch sự, giữ yên lặng và đi theo các lối tham quan được phép. Dành thời gian nhìn các đường nét mái và khu vườn, rồi tìm điểm nhìn về hồ Tuyền Lâm ở khu vực mở cho khách. Nếu muốn đi cáp treo, xem đó là dịch vụ riêng và kiểm tra khung giờ nhận khách cùng giá trước khi xuất phát.',
     facts: ['Núi Phụng Hoàng, cạnh hồ Tuyền Lâm', 'Tham quan miễn phí · 07:00–17:00*', 'Cáp treo là dịch vụ riêng*'],
     sections: [
