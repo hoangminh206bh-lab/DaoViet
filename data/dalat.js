@@ -1,7 +1,7 @@
 /* Dữ liệu chi tiết dùng chung cho các địa danh Đà Lạt đã được triển khai theo từng đợt. */
 window.DA_LAT_DETAILS = [
   {
-    id: 'xuanhuong', stop: 'lm-1', name: 'Hồ Xuân Hương', category: 'MẶT NƯỚC GIỮA LÒNG ĐÀ LẠT',
+    id: 'xuanhuong', stop: 'lm-1', groups: ['nature', 'slow'], name: 'Hồ Xuân Hương', category: 'MẶT NƯỚC GIỮA LÒNG ĐÀ LẠT',
     subtitle: 'Một vòng hồ giữa phố',
     lead: 'Hồ nhân tạo hình lưỡi liềm ở trung tâm Đà Lạt, phía đông Quảng trường Lâm Viên. Lối ven hồ nối mặt nước với các tuyến phố và không gian xanh.',
     image: 'images/xuanhuong.webp', imageAlt: 'Hồ Xuân Hương và không gian ven bờ', imageCaption: 'Ảnh: Chưa xác minh · Wikimedia Commons.',
@@ -24,7 +24,7 @@ window.DA_LAT_DETAILS = [
     ]
   },
   {
-    id: 'lamvien', stop: 'lm-2', name: 'Quảng trường Lâm Viên', category: 'KIẾN TRÚC BÊN HỒ',
+    id: 'lamvien', stop: 'lm-2', groups: ['culture'], name: 'Quảng trường Lâm Viên', category: 'KIẾN TRÚC BÊN HỒ',
     subtitle: 'Hai hình khối, hai loài hoa',
     lead: 'Quảng trường rộng bên hồ Xuân Hương, nổi bật với công trình mái kính gợi hoa dã quỳ và khối kính hình nụ atisô.',
     image: 'images/lamvien.webp', imageAlt: 'Kiến trúc mái kính ở Quảng trường Lâm Viên', imageCaption: 'Nguồn và giấy phép ảnh đang chờ xác minh.',
@@ -43,7 +43,7 @@ window.DA_LAT_DETAILS = [
     ]
   },
   {
-    id: 'langbiang', stop: 'lm-3', name: 'Núi Langbiang', category: 'CAO NGUYÊN VÀ ĐƯỜNG LÊN NÚI',
+    id: 'langbiang', stop: 'lm-3', groups: ['nature'], name: 'Núi Langbiang', category: 'CAO NGUYÊN VÀ ĐƯỜNG LÊN NÚI',
     subtitle: 'Hai đỉnh núi giữa cao nguyên',
     lead: 'Cụm núi Langbiang thuộc Lạc Dương, cách trung tâm Đà Lạt khoảng 12 km về phía bắc. Hai đỉnh K’Lang và H’Biang gắn với truyền thuyết địa phương.',
     image: 'images/langbiang.webp', imageAlt: 'Dãy núi Langbiang nhìn từ xa', imageCaption: 'Nguồn và giấy phép ảnh đang chờ xác minh.',
@@ -65,7 +65,7 @@ window.DA_LAT_DETAILS = [
     ]
   },
   {
-    id: 'caudat', stop: 'lm-4', name: 'Đồi chè Cầu Đất', category: 'ĐỒI CHÈ NGOẠI Ô ĐÀ LẠT',
+    id: 'caudat', stop: 'lm-4', groups: ['nature', 'slow'], name: 'Đồi chè Cầu Đất', category: 'ĐỒI CHÈ NGOẠI Ô ĐÀ LẠT',
     subtitle: 'Luống chè men theo triền đồi',
     lead: 'Cầu Đất là vùng đồi chè ở phía đông nam Đà Lạt. Những hàng chè chạy theo triền đất tạo nên cảnh quan nông nghiệp rộng mở, khác hẳn nhịp phố trung tâm.',
     image: 'images/caudat.webp', imageAlt: 'Những luống chè Cầu Đất dưới tán cây trong sương', imageCaption: 'Đồi chè Cầu Đất.',
@@ -87,7 +87,7 @@ window.DA_LAT_DETAILS = [
     ]
   },
   {
-    id: 'ga', stop: 'lm-5', name: 'Ga Đà Lạt', category: 'DI TÍCH KIẾN TRÚC VÀ ĐƯỜNG SẮT',
+    id: 'ga', stop: 'lm-5', groups: ['culture'], name: 'Ga Đà Lạt', category: 'DI TÍCH KIẾN TRÚC VÀ ĐƯỜNG SẮT',
     subtitle: 'Ba chóp mái giữa phố núi',
     lead: 'Ga Đà Lạt là điểm dừng để ngắm công trình đường sắt lịch sử, các mái chóp đặc trưng và đầu máy, toa tàu được lưu giữ trong khuôn viên.',
     image: 'images/ga.webp', imageAlt: 'Mặt tiền Ga Đà Lạt với mái chóp và bồn hoa', imageCaption: 'Mặt tiền Ga Đà Lạt.',
@@ -110,7 +110,7 @@ window.DA_LAT_DETAILS = [
     ]
   },
   {
-    id: 'dinh', stop: 'lm-6', name: 'Dinh Bảo Đại (Dinh III)', category: 'BIỆT ĐIỆN LỊCH SỬ',
+    id: 'dinh', stop: 'lm-6', groups: ['culture'], name: 'Dinh Bảo Đại (Dinh III)', category: 'BIỆT ĐIỆN LỊCH SỬ',
     subtitle: 'Nếp sống hoàng gia giữa đồi thông',
     lead: 'Dinh III là biệt điện gắn với vua Bảo Đại, gồm các không gian tiếp khách và làm việc ở tầng trệt cùng khu sinh hoạt gia đình ở tầng trên.',
     image: 'images/dinh.webp', imageAlt: 'Mặt trước Dinh Bảo Đại III giữa vườn cây', imageCaption: 'Dinh Bảo Đại III.',
@@ -131,7 +131,7 @@ window.DA_LAT_DETAILS = [
     ]
   },
   {
-    id: 'datanla', stop: 'lm-7', name: 'Thác Datanla', category: 'THÁC NƯỚC VÀ TRẢI NGHIỆM NGOÀI TRỜI',
+    id: 'datanla', stop: 'lm-7', groups: ['nature'], name: 'Thác Datanla', category: 'THÁC NƯỚC VÀ TRẢI NGHIỆM NGOÀI TRỜI',
     subtitle: 'Dòng thác giữa rừng thông',
     lead: 'Trên đèo Prenn, Datanla kết hợp cảnh thác nhiều tầng với lối đi bộ trong rừng và các hoạt động do khu du lịch tổ chức.',
     image: 'images/datanla.webp', imageAlt: 'Dòng nước Thác Datanla đổ qua ghềnh đá giữa rừng', imageCaption: 'Thác Datanla.',
@@ -155,30 +155,32 @@ window.DA_LAT_DETAILS = [
     ]
   },
   {
-    id: 'crazy', stop: 'lm-8', name: 'Crazy House (Biệt thự Hằng Nga)', category: 'KIẾN TRÚC KHÁC LẠ',
-    subtitle: 'Lối đi quanh co giữa những khối nhà hữu cơ',
-    lead: 'Crazy House đưa khách qua cầu nối, cầu thang xoắn và các không gian tạo hình gợi thân cây, hang động, vỏ sò và mạng nhện.',
-    image: 'images/crazy.webp', imageAlt: 'Các khối kiến trúc hữu cơ của Crazy House dưới trời xanh', imageCaption: 'Crazy House, còn gọi là Biệt thự Hằng Nga.',
-    imageCredit: { author: 'Chưa xác minh', sourceLabel: 'Nguồn ảnh chưa được đối chiếu với bản gốc', sourceUrl: '', license: 'Chưa xác minh', licenseUrl: '', modification: '' },
-    experienceNote: 'Đi chậm theo các lối nối giữa khối nhà, để ý các chi tiết mô phỏng hình thái tự nhiên và dừng ở điểm nhìn mở khi lối đó đang cho khách tiếp cận. Cầu thang có đoạn hẹp và xoắn; nhường đường, giữ khoảng cách và tránh vội khi có người đi ngược chiều.',
-    facts: ['Số 3 Huỳnh Thúc Kháng', 'Giờ tham quan: 08:30–18:00*', 'Vé theo chiều cao khách*'],
+    id: 'thunglungtinhyeu', stop: 'lm-8', groups: ['nature', 'slow'], name: 'Thung lũng Tình Yêu', category: 'HỒ ĐA THIỆN VÀ ĐỒI THÔNG',
+    subtitle: 'Hồ nước giữa thung lũng xanh',
+    lead: 'Thung lũng Tình Yêu nằm ở phía đông bắc Đà Lạt, quanh hồ Đa Thiện và những sườn đồi thông. Từ các điểm nhìn cao, mặt hồ, thung lũng và rừng thông tạo thành lớp cảnh quan nối tiếp nhau.',
+    image: 'images/thunglungtinhyeu.webp', imageWidth: 583, imageHeight: 343, imageFit: 'contain',
+    imageAlt: 'Hồ Đa Thiện giữa thung lũng và những đồi thông nhìn từ trên cao',
+    imageCaption: 'Ảnh toàn cảnh Thung lũng Tình Yêu; ảnh gốc do người dùng cung cấp.',
+    secondaryImage: 'images/thunglungtinhyeu-2.jpg', secondaryImageWidth: 640, secondaryImageHeight: 480,
+    secondaryImageAlt: 'Bảng tên Thung lũng Tình Yêu giữa rừng thông và vườn hoa',
+    secondaryImageCaption: 'Ảnh phụ: bảng tên và khu vườn trong khu du lịch.',
+    imageCredit: { author: 'Chưa xác nhận trong hồ sơ ảnh', sourceLabel: 'Ảnh người dùng cung cấp; nguồn/điều kiện tái sử dụng chưa xác nhận', sourceUrl: '', license: 'Chưa xác nhận', licenseUrl: '', modification: 'Ảnh chính WebP xuất ở đúng kích thước pixel gốc, không phóng nội suy; ảnh phụ dùng bản JPEG sao chép nguyên byte. Hai JPEG gốc vẫn được giữ riêng.' },
+    experienceNote: 'Chọn lối đi phù hợp thể lực và kiểm tra các khu vực đang mở tại chỗ. Nếu muốn ngắm toàn cảnh, tìm điểm nhìn được phép hướng xuống hồ và các đồi thông; các hoạt động trên hồ hoặc dịch vụ trong khu du lịch có điều kiện và chi phí riêng.',
+    facts: ['Phía đông bắc Đà Lạt', 'Hồ Đa Thiện', 'Đồi thông và thung lũng', 'Giờ/giá cần kiểm tra trước chuyến đi'],
     sections: [
-      { id: 'tong-quan', title: '01 · Tổng quan', text: 'Crazy House, hay Biệt thự Hằng Nga, gắn với kiến trúc sư Đặng Việt Nga. Trang chính thức cho biết bà bắt đầu phác thảo ý tưởng vào tháng 02/1990. Thay vì mặt bằng vuông vức quen thuộc, công trình dẫn khách qua các hình khối uốn lượn lấy cảm hứng từ thiên nhiên.' },
-      { id: 'mua-thoi-gian', title: '02 · Mùa và thời điểm', text: 'Không có nguồn đủ căn cứ để chọn một tháng là mùa đẹp nhất. Khu tham quan mở cửa ban ngày; thời tiết thuận lợi giúp việc đi qua sân vườn và các điểm nhìn ngoài trời dễ chịu hơn. Cuối tuần từng được một du khách mô tả là khá đông trong lần ghé của họ, nhưng không thể suy ra đó là quy luật hiện tại.' },
-      { id: 'khong-gian', title: '03 · Không gian tham quan', text: 'Trải nghiệm gồm các phòng theo chủ đề, những khối nhà mô phỏng thân cây, khu vườn dạng mạng nhện, lối đi như nhánh cây, cầu nối và cầu thang xoắn. Có dịch vụ lưu trú và khu vực cà phê/đồ ăn nhẹ; khu ở không mặc nhiên thuộc lộ trình tham quan. Tuân theo biển báo tại chỗ, nhất là ở cầu hẹp và các khu vực hạn chế.' },
-      { id: 'goc-nhin', title: '04 · Góc nhìn đáng chú ý', text: 'Quan sát các khối nhà từ sân vườn để thấy chúng liên kết như một tổng thể, rồi chọn một điểm cao được mở cho khách để nhìn xuống khuôn viên và thành phố. Các lối đi hẹp cũng là một phần trải nghiệm; dừng ở nơi không cản trở dòng khách.' },
-      { id: 'phan-hoi', title: '05 · Phản hồi du khách', kind: 'feedback', positive: 'Jen U (trải nghiệm 08/2025; bài đăng 10/08/2025) thích các hành lang quanh co, cầu thang, hình khối cây/con vật và tầm nhìn từ sân thượng. Hoàng (trải nghiệm 01/2025; đăng 13/02/2025) cũng khen thiết kế lạ.', critical: 'Aric M (trải nghiệm 09/2025; bài đăng 26/02/2026) thích ý tưởng và các chủ đề khác nhau nhưng nhận xét một số cầu thang hẹp, cho rằng khoảng một giờ là đủ và không nhất thiết đi riêng chỉ vì điểm này. Thúy Hà (trải nghiệm 09/2024; đăng 22/09/2024) ghi nhận cuối tuần khá đông và thấy một chi tiết điêu khắc hơi đáng sợ. Đây là cảm nhận riêng tại các lần ghé đó.', reviewSource: 'Tripadvisor — Crazy House', reviewUrl: 'https://www.tripadvisor.com/Attraction_Review-g293922-d5503688-Reviews-Crazy_House-Da_Lat_Lam_Dong_Province.html', reviewSample: 'Các bài được tóm tắt theo trải nghiệm và ngày đăng hiển thị trên nguồn; không đại diện cho mọi khách.' },
-      { id: 'thuc-te', title: '06 · Thông tin thực tế', text: 'Website chính thức công bố giờ tham quan 08:30–18:00 hằng ngày. Vé theo chiều cao: từ 1,4 m là 80.000đ; từ 1,2 m đến dưới 1,4 m là 30.000đ; dưới 1,2 m miễn phí. Giá/giờ ghi theo thông tin kiểm tra ngày 13/12/2026; kiểm tra lại trước khi đi. Địa chỉ số 3 Huỳnh Thúc Kháng theo nguồn du lịch quốc gia.' },
-      { id: 'nguon', title: '07 · Nguồn tham khảo', kind: 'sources', sources: [
-        { label: 'The Story Behind Vietnam’s Crazy House', publisher: 'Crazy House · website chính thức', url: 'https://crazyhouse.vn/the-story-behind-vietnam-s-crazy-house' },
-        { label: 'Tham quan', publisher: 'Crazy House · website chính thức', url: 'https://crazyhouse.vn/tham-quan' },
-        { label: 'Vietnam’s Crazy House', publisher: 'Cục Du lịch Quốc gia Việt Nam', url: 'https://vietnamtourism.gov.vn/en/post/3061' },
-        { label: 'Đánh giá Crazy House', publisher: 'Tripadvisor', url: 'https://www.tripadvisor.com/Attraction_Review-g293922-d5503688-Reviews-Crazy_House-Da_Lat_Lam_Dong_Province.html' }
+      { id: 'tong-quan', title: '01 · Tổng quan', text: 'Thung lũng Tình Yêu là khu thắng cảnh ở phía đông bắc Đà Lạt. Cảnh quan trung tâm gồm hồ Đa Thiện nằm giữa thung lũng, những đồi thông và các khu vườn. Khu du lịch hiện do TTC Hospitality giới thiệu cùng các phân khu và hoạt động tham quan.' },
+      { id: 'mua-thoi-gian', title: '02 · Mùa và thời điểm', text: 'Ánh sáng, mây và màu nước thay đổi theo thời tiết; không có bảo đảm rằng hồ luôn có màu xanh hoặc trời quang. Đi ban ngày giúp quan sát đường dạo và các điểm nhìn; kiểm tra thông báo vận hành trước chuyến đi.' },
+      { id: 'khong-gian', title: '03 · Không gian', text: 'Từ khu vực hồ Đa Thiện, sườn đồi thông và lối dạo mở ra các góc nhìn khác nhau. Khu du lịch TTC cũng liệt kê nhiều phân khu, vườn và dịch vụ; tình trạng hoạt động của từng khu có thể thay đổi.' },
+      { id: 'goc-nhin', title: '04 · Một góc nhìn để thử', text: 'Từ một điểm cao được mở cho khách, nhìn xuống hồ để thấy mặt nước nằm giữa các triền thông. Khi chụp ảnh, giữ cả đường bờ và một phần đồi cây trong khung để thể hiện địa hình thung lũng; tránh đứng hoặc đi vào khu vực hạn chế.' },
+      { id: 'thuc-te', title: '05 · Thông tin thực tế', text: 'Cổng du lịch Đà Lạt mô tả địa điểm cách trung tâm khoảng 6 km về hướng đông bắc, ghi địa chỉ 7 Mai Anh Đào, giờ 07:00–17:00 và mức giá 250.000đ tại trang được tra cứu. TTC Hospitality hiện ghi địa chỉ 03–05–07 Mai Anh Đào. Địa chỉ, giờ và giá có thể khác giữa nguồn hoặc thay đổi theo thời điểm; kiểm tra trực tiếp với đơn vị vận hành trước khi đi.' },
+      { id: 'nguon', title: '06 · Nguồn tham khảo', kind: 'sources', sources: [
+        { label: 'Thung Lũng Tình Yêu', publisher: 'Cổng thông tin du lịch Đà Lạt (dalat.vn)', url: 'https://dalat.vn/vi/thunglungtinhyeu', note: 'Trang hiển thị địa chỉ, giờ/giá tham khảo và mô tả hồ Đa Thiện; thông tin cần xác nhận lại trước chuyến đi.' },
+        { label: 'TTC World — Thung Lũng Tình Yêu', publisher: 'TTC Hospitality · đơn vị vận hành', url: 'https://ttchospitality.vn/ttc-world/thung-lung-tinh-yeu', note: 'Thông tin về khu du lịch, địa chỉ, phân khu và hoạt động.' }
       ] }
     ]
   },
   {
-    id: 'truclam', stop: 'lm-9', name: 'Thiền viện Trúc Lâm', category: 'KHÔNG GIAN THIỀN BÊN HỒ TUYỀN LÂM',
+    id: 'truclam', stop: 'lm-9', groups: ['culture', 'slow'], name: 'Thiền viện Trúc Lâm', category: 'KHÔNG GIAN THIỀN BÊN HỒ TUYỀN LÂM',
     subtitle: 'Kiến trúc chùa Việt trên núi Phụng Hoàng',
     lead: 'Thiền viện Trúc Lâm nằm trên núi Phụng Hoàng cạnh hồ Tuyền Lâm, là nơi tu tập đang hoạt động với khuôn viên vườn và các lối tham quan được chỉ dẫn.',
     image: 'images/truclam.webp', imageAlt: 'Cổng và mái ngói của Thiền viện Trúc Lâm giữa vườn cây', imageCaption: 'Thiền viện Trúc Lâm.',
@@ -199,5 +201,27 @@ window.DA_LAT_DETAILS = [
         { label: 'Đánh giá Truc Lam Monastery of Da Lat', publisher: 'Tripadvisor', url: 'https://www.tripadvisor.com/Attraction_Review-g293922-d451021-Reviews-Truc_Lam_Monastery_of_Da_Lat-Da_Lat_Lam_Dong_Province.html' }
       ] }
     ]
+  }
+];
+
+
+window.GROUPS = [
+  {
+    id: 'nature',
+    name: 'Thiên nhiên và ngoài trời',
+    description: 'Đi dọc mặt hồ, lên triền núi và đồi chè, hoặc khám phá thác giữa rừng.',
+    landmarks: ['xuanhuong', 'langbiang', 'caudat', 'datanla', 'thunglungtinhyeu']
+  },
+  {
+    id: 'culture',
+    name: 'Văn hóa, lịch sử và kiến trúc',
+    description: 'Nhìn Đà Lạt qua quảng trường, nhà ga, dinh thự, kiến trúc đương đại và không gian thiền.',
+    landmarks: ['lamvien', 'ga', 'dinh', 'truclam']
+  },
+  {
+    id: 'slow',
+    name: 'Đi chậm và thư giãn',
+    description: 'Chọn những điểm để đi bộ thong thả, ngắm cảnh và dành thời gian cho không gian quanh mình.',
+    landmarks: ['xuanhuong', 'caudat', 'thunglungtinhyeu', 'truclam']
   }
 ];

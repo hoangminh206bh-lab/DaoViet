@@ -94,7 +94,7 @@ Camera hoạt động theo **từng chặng bay**, không trượt đều:
 5. Ga Đà Lạt
 6. Dinh Bảo Đại
 7. Thác Datanla
-8. Crazy House
+8. Thung lũng Tình Yêu
 9. Thiền viện Trúc Lâm
 
 ## Ghi chú kỹ thuật
