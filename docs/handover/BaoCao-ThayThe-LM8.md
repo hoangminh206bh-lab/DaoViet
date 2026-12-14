@@ -80,4 +80,4 @@ Như vậy, ảnh chính là cùng một tệp ở cả ba nơi. Thẻ `dalat.ht
 - `sourceLabel` phương án C của ảnh chính LM-8 hiện được render thành thông báo có liên kết `lienhe.html` ở cả ba nơi: thẻ địa danh trong `dalat.html`, thẻ LM-8 trong `dalat-3d.html`, và trang chi tiết `diadanh.html`.
 - Không thay đổi ảnh chính, ảnh phụ thứ nhất/thứ hai, caption, nội dung địa danh, `js/main.js` hoặc camera 3D.
 - Ảnh phụ thứ nhất `images/thunglungtinhyeu-2.jpg` vẫn chưa có nguồn riêng được xác nhận; không gán credit.
-- Trang liên hệ và các liên kết LM-8 đang được review trong PR #5; chưa merge vào `main`.
+- Trang liên hệ và các liên kết LM-8 đã được hợp nhất vào `main` qua PR #5 ngày 14/12/2026. Merge commit: `557a50bdfce51db9fe8720bd3f2afa19fdc75c99`.
