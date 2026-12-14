@@ -70,3 +70,14 @@ Như vậy, ảnh chính là cùng một tệp ở cả ba nơi. Thẻ `dalat.ht
 
 - `lm-8: nguồn ảnh chưa xác minh, thay trước 19/12`.
 - Nguồn riêng của `images/thunglungtinhyeu-2.jpg` cũng chưa rõ; không gán credit cho đến khi xác nhận được nguồn.
+
+
+## Cập nhật 14/12/2026 — trang liên hệ và thông báo nguồn ảnh LM-8
+
+- Đã có trang `lienhe.html`. Kênh tiếp nhận hiện tại là GitHub Issues của repository: https://github.com/hoangminh206bh-lab/DaoViet/issues/new. Repository đang bật Issues.
+- Trang cung cấp hai luồng: góp ý/báo lỗi và yêu cầu ghi công/chỉnh thông tin/gỡ ảnh.
+- Không tạo email giả hoặc biểu mẫu không có backend; trang nói rõ chưa công bố email riêng và Issues là kênh công khai.
+- `sourceLabel` phương án C của ảnh chính LM-8 hiện được render thành thông báo có liên kết `lienhe.html` ở cả ba nơi: thẻ địa danh trong `dalat.html`, thẻ LM-8 trong `dalat-3d.html`, và trang chi tiết `diadanh.html`.
+- Không thay đổi ảnh chính, ảnh phụ thứ nhất/thứ hai, caption, nội dung địa danh, `js/main.js` hoặc camera 3D.
+- Ảnh phụ thứ nhất `images/thunglungtinhyeu-2.jpg` vẫn chưa có nguồn riêng được xác nhận; không gán credit.
+- Trang liên hệ và các liên kết LM-8 đang được review trong PR #5; chưa merge vào `main`.
