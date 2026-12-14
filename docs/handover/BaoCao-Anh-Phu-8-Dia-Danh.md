@@ -1,6 +1,6 @@
 # Báo cáo bổ sung ảnh phụ cho 8 địa danh Đà Lạt
 
-**Trạng thái triển khai:** ảnh gốc và derivative đã kiểm tra, tích hợp trong working tree. Chưa commit/push trong báo cáo này. Working branch vẫn là `arena/6025a152-daoviet` theo quy tắc phiên Arena; không đổi/tạo branch khác.
+**Trạng thái triển khai:** ảnh gốc và derivative đã kiểm tra, tích hợp, commit và push trên `arena/6025a152-daoviet`. PR #3 đang mở nhắm `main`; không merge. Branch không được tạo mới vì phiên Arena cố định branch hiện hành.
 
 ## Kết quả tóm tắt
 
@@ -61,4 +61,8 @@ URL source và license chi tiết, SHA-1 Commons/local match, SHA-256, kích th�
 
 ## Git / PR
 
-Branch phiên hiện hành bị cố định là `arena/6025a152-daoviet`; không tạo/chuyển sang branch mới từ main. Thay đổi lượt này vẫn chưa commit/push. Sau bước duyệt preview responsive và khi xử lý được giới hạn branch theo môi trường, cập nhật PR hiện có hoặc tạo PR theo branch được phiên cho phép; tuyệt đối không merge tự động.
+- Branch được dùng: `arena/6025a152-daoviet` (phiên Arena cố định branch; không tạo/chuyển branch).
+- Commit triển khai ảnh: `a5703bb` — `Add verified secondary photos for Dalat landmarks`, đã push lên origin.
+- PR: [#3 Add credited secondary images to Dalat detail pages](https://github.com/hoangminh206bh-lab/DaoViet/pull/3), base `main`, đang mở và chưa merge.
+- PR #2 cho thay Crazy House/Thung lũng Tình Yêu đã merged trước lượt này; không thay đổi trạng thái merge.
+- Browser visual test chưa có; PR nêu rõ preview thủ công còn cần thiết. Tuyệt đối không merge tự động.
