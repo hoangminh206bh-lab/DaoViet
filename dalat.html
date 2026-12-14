@@ -177,6 +177,23 @@
         var image = document.createElement('img'); image.src = place.image; image.alt = place.imageAlt; image.width = place.imageWidth || 1000; image.height = place.imageHeight || 562; image.loading = 'lazy'; image.decoding = 'async';
         if (place.imageFit === 'contain') imageWrap.classList.add('natural-image');
         imageWrap.appendChild(image); card.appendChild(imageWrap);
+        if (place.id === 'thunglungtinhyeu' && place.imageCredit && place.imageCredit.sourceLabel) {
+          var noteText = place.imageCredit.sourceLabel;
+          var contactLabel = 'liên hệ Dạo Việt';
+          var contactIndex = noteText.lastIndexOf(contactLabel);
+          var imageNote = document.createElement('p');
+          imageNote.className = 'place-image-credit';
+          if (contactIndex >= 0) {
+            imageNote.appendChild(document.createTextNode(noteText.slice(0, contactIndex)));
+            imageNote.appendChild(link(contactLabel, 'lienhe.html#hinh-anh'));
+            imageNote.appendChild(document.createTextNode(noteText.slice(contactIndex + contactLabel.length)));
+          } else {
+            imageNote.appendChild(document.createTextNode(noteText + ' Nếu bạn là chủ ảnh và muốn ghi công hoặc yêu cầu gỡ ảnh, hãy '));
+            imageNote.appendChild(link(contactLabel, 'lienhe.html#hinh-anh'));
+            imageNote.appendChild(document.createTextNode('.'));
+          }
+          card.appendChild(imageNote);
+        }
         var body = document.createElement('div'); body.className = 'place-body';
         var num = document.createElement('span'); num.className = 'place-num'; num.textContent = String(index + 1).padStart(2, '0'); body.appendChild(num);
         var title = document.createElement('h3'); title.textContent = place.name; body.appendChild(title);
