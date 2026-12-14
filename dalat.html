@@ -99,6 +99,7 @@
       <h2>Đà Lạt theo nhịp trải nghiệm của bạn</h2>
       <p class="section-desc">Chọn một nhóm để bắt đầu. Mỗi địa danh thuộc một nhóm trải nghiệm; mỗi thẻ mở trang thông tin riêng của điểm đến.</p>
       <p class="all-points-entry"><a class="btn-ghost" href="#all-destinations">Xem cả 15 địa danh ↓</a></p>
+      <nav id="group-switcher" class="group-switcher" aria-label="Chọn một nhóm địa danh"></nav>
       <div id="groups-list" class="groups-list" aria-live="polite"></div>
       <div id="groups-fallback" class="groups-fallback" hidden role="alert">
         <h2>Chưa tải được danh sách địa danh</h2>
@@ -134,6 +135,7 @@
   </style>
 
   <script src="data/dalat.js?v=20261214a"></script>
+  <script src="data/dalat-editorial.js?v=20261215a"></script>
   <script>
     (function () {
       var groupsRoot = document.getElementById('groups-list');

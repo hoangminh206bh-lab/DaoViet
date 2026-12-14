@@ -54,8 +54,8 @@
   function buildImageSourceRows(entry) {
     var rows = [];
     if (entry.image) rows.push(imageSourceRow('Ảnh đại diện', entry.imageCredit));
-    if (entry.secondaryImage) rows.push(imageSourceRow('Ảnh phụ 1', entry.secondaryImageCredit));
-    if (entry.secondaryImage2) rows.push(imageSourceRow('Ảnh phụ 2', entry.secondaryImageCredit2));
+    if (entry.secondaryImage && entry.secondaryImageCredit) rows.push(imageSourceRow(entry.secondaryImageCredit.workTitle || 'Nguồn hình ảnh', entry.secondaryImageCredit));
+    if (entry.secondaryImage2 && entry.secondaryImageCredit2) rows.push(imageSourceRow(entry.secondaryImageCredit2.workTitle || 'Nguồn hình ảnh', entry.secondaryImageCredit2));
     return rows;
   }
 
@@ -100,7 +100,10 @@
   }
 
   var returnLink = document.getElementById('return-link');
-  if (from3d && returnLink) returnLink.href = 'dalat-3d.html#' + entry.stop;
+  var returnHref = from3d ? 'dalat-3d.html#' + entry.stop : 'dalat.html';
+  if (returnLink) returnLink.href = returnHref;
+  var topReturn = document.getElementById('top-return-link');
+  if (topReturn) topReturn.href = returnHref;
 
   document.title = entry.name + ' | Dạo Việt';
   var facts = entry.facts.map(function (fact) { return '<li>' + escapeHtml(fact) + '</li>'; }).join('');
@@ -126,7 +129,7 @@
     return '<figure class="secondary-image"><img src="' + escapeHtml(imagePath) + '" alt="' + escapeHtml(entry['secondaryImageAlt' + suffix] || '') + '" width="' + escapeHtml(entry['secondaryImageWidth' + suffix] || 640) + '" height="' + escapeHtml(entry['secondaryImageHeight' + suffix] || 480) + '" loading="lazy" decoding="async">' + captionMarkup + '</figure>';
   }).filter(Boolean).join('');
   var secondaryGallery = secondaryImages ? '<div class="secondary-gallery">' + secondaryImages + '</div>' : '';
-  main.innerHTML = '<article class="page-wrap">' +
+  main.innerHTML = '<a id="top-return-link" class="detail-return-top" href="' + escapeHtml(returnHref) + '">← Các địa danh Đà Lạt</a><article class="page-wrap">' +
     '<nav class="breadcrumbs" aria-label="Đường dẫn"><a href="index.html">Dạo Việt</a><span aria-hidden="true">›</span><a href="dalat.html">Đà Lạt</a><span aria-hidden="true">›</span><a href="dalat-3d.html#' + escapeHtml(entry.stop) + '">' + escapeHtml(entry.name) + '</a></nav>' +
     '<header class="detail-hero"><div class="hero-copy"><p class="eyebrow">' + escapeHtml(entry.category) + '</p><h1>' + escapeHtml(entry.name) + '</h1>' +
     '<p class="lede">' + escapeHtml(entry.lead) + '</p><ul class="quick-facts" aria-label="Thông tin nhanh">' + facts + '</ul></div>' +

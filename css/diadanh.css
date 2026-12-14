@@ -35,6 +35,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-
 .site-header nav a, .site-footer a { color: var(--muted); text-decoration-thickness: 1px; text-underline-offset: 4px; font-size: .9rem; }
 .site-header nav a:hover, .site-footer a:hover { color: var(--pink); }
 main { min-height: 72vh; }
+.detail-return-top { display: inline-flex; align-items: center; min-height: 44px; margin: 18px max(20px, calc((100% - 1120px) / 2)) 0; padding: 0 14px; border: 1px solid rgba(246,196,83,.45); border-radius: 999px; color: var(--gold); text-decoration: none; }
+.detail-return-top:hover { background: rgba(246,196,83,.12); }
 .page-wrap { width: var(--page); margin: 0 auto; padding: 38px 0 70px; }
 .breadcrumbs { color: var(--muted); font-size: .82rem; margin: 0 0 26px; }
 .breadcrumbs a { text-decoration: none; }
