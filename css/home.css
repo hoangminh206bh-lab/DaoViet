@@ -181,7 +181,10 @@ h2 {
   display: block;
   transition: transform .6s ease;
 }
+.place-img.natural-image { background: #11182d; }
+.place-img.natural-image img { object-fit: contain; }
 .place-card:hover .place-img img { transform: scale(1.08); }
+.place-card:hover .place-img.natural-image img { transform: none; }
 .place-body { padding: 20px 22px 22px; }
 .place-num {
   font-family: 'Playfair Display', Georgia, serif;

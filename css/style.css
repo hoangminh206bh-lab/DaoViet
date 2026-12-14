@@ -477,6 +477,7 @@ main { position: relative; z-index: 1; }
   display: block;
   border: 1px solid rgba(255,255,255,.14);
 }
+.card-img img.natural-image { aspect-ratio: auto; object-fit: contain; background: rgba(11,16,38,.55); }
 .detail-image-link { display: block; border-radius: 14px; }
 .detail-cta { color: #f6c453; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: 44px; }
 .detail-cta:hover { color: #ff8fab; }

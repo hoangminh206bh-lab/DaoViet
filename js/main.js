@@ -18,7 +18,7 @@
     { main: 'images/tex/ga.webp',        sub: 'images/ga-2.webp' },        // 5. Ga Đà Lạt
     { main: 'images/tex/dinh.webp',      sub: 'images/dinh-2.webp' },      // 6. Dinh Bảo Đại
     { main: 'images/tex/datanla.webp',   sub: 'images/datanla-2.webp' },   // 7. Thác Datanla
-    { main: 'images/tex/crazy.webp',     sub: 'images/crazy-2.webp' },     // 8. Crazy House
+    { main: 'images/thunglungtinhyeu.webp', sub: 'images/thunglungtinhyeu-2.jpg' }, // 8. Thung lũng Tình Yêu
     { main: 'images/tex/truclam.webp',   sub: 'images/truclam-2.webp' }    // 9. Thiền viện Trúc Lâm
   ];
 
@@ -232,7 +232,11 @@
   LANDMARKS.forEach(function (lm, i) {
     loader.load(lm.main, function (tex) {
       prepareFrameTexture(tex);
-      var f = makeFrame(tex, 10, 6.2, 0xf6c453);
+      // The Love Valley panorama is only 583×343; keep its 3D photo panel smaller
+      // so it stays a native-resolution preview instead of a faux high-res texture.
+      var mainMaxW = i === 7 ? 7.4 : 10;
+      var mainMaxH = i === 7 ? 4.4 : 6.2;
+      var f = makeFrame(tex, mainMaxW, mainMaxH, 0xf6c453);
       f.position.set(frameX(i), 2.4, frameZ(i));
       f.rotation.y = frameX(i) < 0 ? 0.32 : -0.32;
       f.userData.lmIndex = i + 1;          // khung chính của địa danh thứ i+1
@@ -240,7 +244,9 @@
     });
     loader.load(lm.sub, function (tex) {
       prepareFrameTexture(tex);
-      var f = makeFrame(tex, 5.5, 3.6, 0xff8fab);
+      var subMaxW = i === 7 ? 3.4 : 5.5;
+      var subMaxH = i === 7 ? 2.6 : 3.6;
+      var f = makeFrame(tex, subMaxW, subMaxH, 0xff8fab);
       f.position.set(subX(i), 2.1, frameZ(i) - 3);
       f.rotation.y = frameX(i) < 0 ? 0.55 : -0.55;
       f.userData.lmIndex = i + 1;          // khung phụ đi kèm cùng địa danh
@@ -415,7 +421,7 @@
 
   var dotsNav = document.getElementById('dotsNav');
   var dotTitles = ['Giới thiệu', 'Hồ Xuân Hương', 'Lâm Viên', 'Langbiang', 'Cầu Đất',
-    'Ga Đà Lạt', 'Bảo Đại', 'Datanla', 'Crazy House', 'Trúc Lâm', 'Mẹo du lịch'];
+    'Ga Đà Lạt', 'Bảo Đại', 'Datanla', 'Thung lũng Tình Yêu', 'Trúc Lâm', 'Mẹo du lịch'];
   sections.forEach(function (sec, i) {
     var b = document.createElement('button');
     b.title = dotTitles[i] || ('Mục ' + (i + 1));
