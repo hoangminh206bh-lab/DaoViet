@@ -79,12 +79,17 @@
       hasVerifiedCreditField(credit.license) && hasHttpUrl(credit.licenseUrl)
     ? '<span class="image-credit">Nguồn gốc: ' + imageSource + '<br>Ảnh: ' + escapeHtml(credit.author) + ' · <a href="' + escapeHtml(credit.licenseUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(credit.license) + '</a>.' + (credit.modification ? '<br>' + escapeHtml(credit.modification) : '') + '</span>'
     : '';
-  var secondaryCredit = entry.secondaryImageCredit
-    ? '<span class="image-credit secondary-credit">Ảnh: <a href="' + escapeHtml(entry.secondaryImageCredit.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(entry.secondaryImageCredit.author) + ' · ' + escapeHtml(entry.secondaryImageCredit.workTitle || '') + ' · ' + escapeHtml(entry.secondaryImageCredit.sourceLabel) + '</a> · <a href="' + escapeHtml(entry.secondaryImageCredit.licenseUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(entry.secondaryImageCredit.license) + '</a></span>'
-    : '';
-  var secondaryImage = entry.secondaryImage
-    ? '<figure class="secondary-image"><img src="' + escapeHtml(entry.secondaryImage) + '" alt="' + escapeHtml(entry.secondaryImageAlt || '') + '" width="' + escapeHtml(entry.secondaryImageWidth || 640) + '" height="' + escapeHtml(entry.secondaryImageHeight || 480) + '" loading="lazy" decoding="async"><figcaption>' + escapeHtml(entry.secondaryImageCaption || '') + secondaryCredit + '</figcaption></figure>'
-    : '';
+  var secondaryImages = [1, 2].map(function (number) {
+    var suffix = number === 1 ? '' : '2';
+    var imagePath = entry['secondaryImage' + suffix];
+    if (!imagePath) return '';
+    var imageCredit = entry['secondaryImageCredit' + suffix];
+    var creditMarkup = imageCredit
+      ? '<span class="image-credit secondary-credit">Ảnh: <a href="' + escapeHtml(imageCredit.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(imageCredit.author) + ' · ' + escapeHtml(imageCredit.workTitle || '') + ' · ' + escapeHtml(imageCredit.sourceLabel) + '</a> · <a href="' + escapeHtml(imageCredit.licenseUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(imageCredit.license) + '</a>' + (imageCredit.modification ? ' · ' + escapeHtml(imageCredit.modification) : '') + '</span>'
+      : '';
+    return '<figure class="secondary-image"><img src="' + escapeHtml(imagePath) + '" alt="' + escapeHtml(entry['secondaryImageAlt' + suffix] || '') + '" width="' + escapeHtml(entry['secondaryImageWidth' + suffix] || 640) + '" height="' + escapeHtml(entry['secondaryImageHeight' + suffix] || 480) + '" loading="lazy" decoding="async"><figcaption>' + escapeHtml(entry['secondaryImageCaption' + suffix] || '') + creditMarkup + '</figcaption></figure>';
+  }).filter(Boolean).join('');
+  var secondaryGallery = secondaryImages ? '<div class="secondary-gallery">' + secondaryImages + '</div>' : '';
   main.innerHTML = '<article class="page-wrap">' +
     '<nav class="breadcrumbs" aria-label="Đường dẫn"><a href="index.html">Dạo Việt</a><span aria-hidden="true">›</span><a href="dalat.html">Đà Lạt</a><span aria-hidden="true">›</span><a href="dalat-3d.html#' + escapeHtml(entry.stop) + '">' + escapeHtml(entry.name) + '</a></nav>' +
     '<header class="detail-hero"><div class="hero-copy"><p class="eyebrow">' + escapeHtml(entry.category) + '</p><h1>' + escapeHtml(entry.name) + '</h1>' +
@@ -92,7 +97,7 @@
     '<figure class="hero-image"><img src="' + escapeHtml(entry.image) + '" alt="' + escapeHtml(entry.imageAlt) + '" width="' + escapeHtml(entry.imageWidth || 1000) + '" height="' + escapeHtml(entry.imageHeight || 562) + '" fetchpriority="high"><figcaption>' + escapeHtml(publicImageCaption) +
       imageCreditMarkup + '</figcaption></figure></header>' +
     (entry.experienceNote ? '<aside class="experience-note"><h2>Gợi ý trải nghiệm của Dạo Việt</h2><p>' + escapeHtml(entry.experienceNote) + '</p></aside>' : '') +
-    secondaryImage +
+    secondaryGallery +
     '<div class="content-grid">' + cards + '</div>' +
     '<div class="content-grid sources-grid">' + sources + '</div></article>';
 }());

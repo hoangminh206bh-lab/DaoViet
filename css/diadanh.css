@@ -46,8 +46,10 @@ h1 { font-size: clamp(2.25rem, 5vw, 4.4rem); margin: 12px 0; }
 .lede { font-size: clamp(1rem, 1.6vw, 1.18rem); color: #d7dced; max-width: 54ch; }
 .hero-image { margin: 0; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); background: var(--panel); }
 .hero-image img { display: block; width: 100%; height: auto; object-fit: contain; }
-.secondary-image { width: min(100%, 640px); margin: 28px auto 0; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--panel); }
-.secondary-image img { display: block; width: 100%; height: auto; object-fit: contain; }
+.secondary-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; width: min(100%, 1120px); margin: 28px auto 0; }
+.secondary-gallery:has(.secondary-image:only-child) { grid-template-columns: minmax(0, 640px); justify-content: center; }
+.secondary-image { min-width: 0; margin: 0; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--panel); }
+.secondary-image img { display: block; width: 100%; height: clamp(220px, 28vw, 340px); object-fit: contain; background: #0b1022; }
 .secondary-image figcaption { padding: 9px 14px; color: var(--muted); font-size: .78rem; }
 .hero-image figcaption { padding: 9px 14px; color: var(--muted); font-size: .78rem; }
 .image-credit { display: block; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); font-size: .76rem; line-height: 1.6; }
@@ -80,6 +82,7 @@ h1 { font-size: clamp(2.25rem, 5vw, 4.4rem); margin: 12px 0; }
 .loading { width: var(--page); margin: 0 auto; padding: 80px 0; color: var(--muted); }
 .site-footer { width: var(--page); margin: 0 auto; min-height: 76px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 18px; color: var(--muted); font-size: .8rem; }
 @media (max-width: 720px) {
+  .secondary-gallery { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   :root { --page: min(560px, calc(100% - 32px)); }
   .site-header { padding-inline: 16px; }
   .site-header nav { gap: 13px; }
