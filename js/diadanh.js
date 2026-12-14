@@ -65,8 +65,8 @@
   var imageSource = entry.imageCredit.sourceUrl
     ? '<a href="' + escapeHtml(entry.imageCredit.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(entry.imageCredit.sourceLabel) + '</a>'
     : escapeHtml(entry.imageCredit.sourceLabel);
-  // LM8 keeps its source metadata in data/handover, but its unverified legal-status
-  // note is intentionally not rendered under the hero image.
+  // Keep LM8 source/legal metadata in data and handover, but omit its unverified
+  // long status note from the hero display only.
   var imageCreditMarkup = entry.id === 'thunglungtinhyeu' ? ''
     : '<span class="image-credit">Nguồn gốc: ' + imageSource + '<br>Ảnh: ' + escapeHtml(entry.imageCredit.author) + (entry.imageCredit.licenseUrl ? ' · <a href="' + escapeHtml(entry.imageCredit.licenseUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(entry.imageCredit.license) + '</a>.' : ' · ' + escapeHtml(entry.imageCredit.license) + '.') + (entry.imageCredit.modification ? '<br>' + escapeHtml(entry.imageCredit.modification) : '') + '</span>';
   var secondaryCredit = entry.secondaryImageCredit

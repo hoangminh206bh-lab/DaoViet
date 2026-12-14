@@ -66,3 +66,11 @@ URL source và license chi tiết, SHA-1 Commons/local match, SHA-256, kích th�
 - PR: [#3 Add credited secondary images to Dalat detail pages](https://github.com/hoangminh206bh-lab/DaoViet/pull/3), base `main`, đang mở và chưa merge.
 - PR #2 cho thay Crazy House/Thung lũng Tình Yêu đã merged trước lượt này; không thay đổi trạng thái merge.
 - Browser visual test chưa có; PR nêu rõ preview thủ công còn cần thiết. Tuyệt đối không merge tự động.
+
+## Đồng bộ PR #3 sau khi rà soát diff
+
+- Đã fetch và merge `origin/main` tại `dd596a800b4283f8cfe5a28fc881a8a13c422a9d` vào branch phiên hiện hành; không reset/force-push.
+- Xử lý conflict ở `diadanh.html`, `js/diadanh.js` và bảng nguồn bằng cách lấy phiên bản main làm nền; chỉ giữ phần render credit ảnh phụ và điều kiện ẩn credit dài riêng LM8, đồng thời tăng cache-bust của JS/data detail.
+- So sánh trực tiếp `git diff origin/main`: không còn thay đổi lặp lại về `dalat.html`, `dalat-3d.html`, `README.md`, `index.html`, `js/main.js` hoặc `main.js`. `data/dalat.js` chỉ thêm metadata secondary cho 8 entry; ảnh phụ Love Valley nguyên trạng.
+- Bộ kiểm tra sau merge pass: cú pháp JS, thứ tự 9 ID, tất cả ảnh chính/phụ và alt/caption, credit nguồn/license, điều kiện LM8, 8 JPEG gốc + 8 WebP giải mã được, ảnh panel cũ còn nguyên, HTML local refs và `git diff --check`.
+- Merge commit/chốt push chưa có tại thời điểm ghi dòng này; sẽ điền trạng thái sau khi hoàn tất đồng bộ GitHub. Browser responsive pixel test vẫn chưa có công cụ chạy trong sandbox.

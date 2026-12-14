@@ -83,7 +83,6 @@ Phần trên lưu lịch sử các lần kiểm tra ban đầu; các câu “0/9
 | Thiền viện Trúc Lâm | [Commons — Thiền viện Trúc Lâm (lầu chuông nhìn thẳng) (1).jpg](https://commons.wikimedia.org/wiki/File:Thi%E1%BB%81n_vi%E1%BB%87n_Tr%C3%BAc_L%C3%A2m_(l%E1%BA%A7u_chu%C3%B4ng_nh%C3%ACn_th%E1%BA%B3ng)_(1).jpg) · Phương Huy · “Phương Huy, Wikimedia Commons” | CC BY-SA 4.0; link license, indicate changes; adaptation same/compatible license. Commons SHA-1 match. | Candidate đạt sơ bộ. |
 
 **Lưu ý chung:** credit khuyến nghị phải hiển thị/đi kèm ở nơi phù hợp khi ảnh được phát hành. Các bản WebP đã resize/re-encode; xem đó là thay đổi kỹ thuật và ghi nhận thay đổi theo CC BY/CC BY-SA. CC BY-SA áp dụng với tác phẩm được cấp license tương ứng; không mặc nhiên giải quyết quyền của tác phẩm khác xuất hiện trong ảnh. Danh sách hiện là hồ sơ candidate/credit, chưa phải lệnh tích hợp.
-
 ## Cập nhật — ảnh phụ 8 địa danh, attachment received 14/12/2026
 
 Các JPEG gốc dưới đây được lưu nguyên byte trong `anh-de-duyet/candidates/originals-secondary/`; checksum SHA-256 là fingerprint của file lưu ở workspace. Metadata tác giả/license lấy từ đúng trang nguồn được ghi ở từng dòng. Với bảy file Wikimedia Commons, SHA-1 local được so sánh với `imageinfo.sha1` từ Commons API và khớp chính xác; dimensions và byte size cũng khớp API. Pexels không công bố checksum trên trang được tra cứu; file đính kèm có 4000×2250 như trang ảnh và nội dung aerial match, SHA-256 dưới đây là fingerprint local chứ không phải checksum do Pexels cung cấp.
