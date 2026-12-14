@@ -220,7 +220,7 @@ window.DA_LAT_DETAILS = [
     secondaryImage: 'images/thunglungtinhyeu-2.jpg', secondaryImageWidth: 640, secondaryImageHeight: 480,
     secondaryImageAlt: 'Bảng tên Thung lũng Tình Yêu giữa rừng thông và vườn hoa',
     secondaryImageCaption: 'Ảnh phụ: bảng tên và khu vườn trong khu du lịch.',
-    imageCredit: { author: 'Chưa xác nhận trong hồ sơ ảnh', sourceLabel: 'Ảnh người dùng cung cấp; nguồn/điều kiện tái sử dụng chưa xác nhận', sourceUrl: '', license: 'Chưa xác nhận', licenseUrl: '', modification: 'Ảnh chính WebP xuất ở đúng kích thước pixel gốc, không phóng nội suy; ảnh phụ dùng bản JPEG sao chép nguyên byte. Hai JPEG gốc vẫn được giữ riêng.' },
+    imageCredit: { author: 'Chưa xác định', sourceLabel: 'Chưa xác định được nguồn ảnh. Nếu bạn là chủ ảnh và muốn ghi công hoặc gỡ ảnh, hãy liên hệ Dạo Việt.', sourceUrl: '', license: 'Chưa xác định', licenseUrl: '' },
     secondaryImage2: 'images/detail-secondary-2/thunglungtinhyeu.webp', secondaryImageWidth2: 1400, secondaryImageHeight2: 974,
     secondaryImageAlt2: 'Toàn cảnh hồ Đa Thiện và rừng thông tại Thung lũng Tình Yêu',
     secondaryImageCaption2: 'Hồ Đa Thiện giữa thung lũng và những triền thông.',
