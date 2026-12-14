@@ -46,7 +46,8 @@
     }
     return {
       label: label + ' — chưa xác minh',
-      publisher: 'Chưa xác minh được tác giả, nguồn và giấy phép.'
+      publisher: 'Chưa xác minh được tác giả, nguồn và giấy phép.',
+      needsContact: true
     };
   }
 
@@ -75,9 +76,12 @@
             ? '<span class="source-meta">Giấy phép: <a href="' + escapeHtml(source.licenseUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(source.license) + '</a></span>'
             : '<span class="source-meta">Giấy phép: ' + escapeHtml(source.license) + '</span>')
           : '';
+        var contactLine = source.needsContact
+          ? '<span class="source-meta">Chủ ảnh hoặc người có thông tin về ảnh có thể <a href="lienhe.html#hinh-anh">liên hệ Dạo Việt</a> để bổ sung ghi công hoặc yêu cầu gỡ ảnh.</span>'
+          : '';
         return '<li>' + heading + '<span class="source-meta">' + escapeHtml(source.publisher || '') + '</span>' +
           (source.note ? '<span class="source-meta">' + escapeHtml(source.note) + '</span>' : '') +
-          licenseLine + '</li>';
+          licenseLine + contactLine + '</li>';
       }).join('') + '</ul>';
     } else {
       content = '<p>' + escapeHtml(section.text) + '</p>';
