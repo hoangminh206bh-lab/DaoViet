@@ -185,10 +185,12 @@
           imageNote.className = 'place-image-credit';
           if (contactIndex >= 0) {
             imageNote.appendChild(document.createTextNode(noteText.slice(0, contactIndex)));
-            imageNote.appendChild(link(contactLabel, 'lienhe.html'));
+            imageNote.appendChild(link(contactLabel, 'lienhe.html#hinh-anh'));
             imageNote.appendChild(document.createTextNode(noteText.slice(contactIndex + contactLabel.length)));
           } else {
-            imageNote.textContent = noteText;
+            imageNote.appendChild(document.createTextNode(noteText + ' Nếu bạn là chủ ảnh và muốn ghi công hoặc yêu cầu gỡ ảnh, hãy '));
+            imageNote.appendChild(link(contactLabel, 'lienhe.html#hinh-anh'));
+            imageNote.appendChild(document.createTextNode('.'));
           }
           card.appendChild(imageNote);
         }
