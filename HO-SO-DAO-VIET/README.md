@@ -26,7 +26,7 @@ Cấu trúc sản phẩm được quyết định theo nhu cầu người dùng 
 | Trạng thái | Địa phương | Nội dung |
 |---|---|---|
 | **Đã có — Stable** | Đà Lạt | Bản tham chiếu đầu tiên: homepage, 15 địa danh, 4 nhóm, trang chi tiết, tour 3D và điều hướng. Hiện theo hướng bảo trì, sửa lỗi và tiếp nhận phản hồi; tránh redesign/tính năng mới nếu chưa có nhu cầu xác thực. |
-| **Đang thực hiện** | Vũng Tàu | Giai đoạn khảo sát kiến trúc đã được ghi thành báo cáo và **đang chờ chủ dự án xem xét/thống nhất**. Chưa triển khai mã Vũng Tàu. Các ứng viên 8–10 điểm chỉ là hướng nghiên cứu, chưa phải danh sách được chốt. |
+| **Đang thực hiện — tài liệu nghiên cứu** | Vũng Tàu | Báo cáo khảo sát kiến trúc và báo cáo Giai đoạn 1 về nhu cầu/địa danh đã soạn để chủ dự án, ChatGPT và Claude đánh giá. Shortlist trong báo cáo chỉ là đề xuất; chưa có địa danh/nhóm chính thức và chưa triển khai mã Vũng Tàu. |
 | **Đã thống nhất trong lộ trình, chưa triển khai** | Hà Giang | Địa phương tiếp theo sau khi Vũng Tàu được triển khai/đánh giá. Chưa có khảo sát hoặc báo cáo Hà Giang trong hồ sơ hiện có. |
 
 ## Trạng thái quyết định và tính năng
@@ -121,7 +121,8 @@ HO-SO-DAO-VIET/
 ### Vũng Tàu
 
 - [README Vũng Tàu](03-VUNG-TAU/README.md)
-- [Khảo sát kiến trúc Vũng Tàu](03-VUNG-TAU/khao-sat-kien-truc.md) — bao gồm bản đồ kiến trúc, phụ thuộc Đà Lạt, mô hình data tối thiểu đề xuất, Google Maps, rủi ro, phân loại và thứ tự triển khai.
+- [Khảo sát kiến trúc Vũng Tàu](03-VUNG-TAU/khao-sat-kien-truc.md) — có ghi chú đối chiếu snapshot mã nguồn và giới hạn kết luận theo commit.
+- [Giai đoạn 1 — nghiên cứu và lựa chọn địa danh](03-VUNG-TAU/01-nghien-cuu-va-lua-chon-dia-danh.md) — đề xuất shortlist/nhóm, ứng viên ảnh, nguồn và các dữ liệu cần xác minh; chưa phải quyết định chính thức.
 
 **Chưa có tài liệu độc lập:** `de-xuat-mo-hinh-du-lieu.md` và `ke-hoach-trien-khai.md`; đề xuất hiện nằm trong các mục tương ứng của khảo sát để tránh tạo bản sao.
 
