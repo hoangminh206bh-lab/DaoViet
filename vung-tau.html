@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1026">
+  <meta name="description" content="Chọn một góc nhìn về Vũng Tàu: biển, cảnh quan, kiến trúc và di sản cùng Dạo Việt.">
+  <title>Vũng Tàu — Đi chậm, nhìn kỹ | Dạo Việt</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/vung-tau.css">
+</head>
+<body>
+  <header class="vt-header">
+    <a class="vt-logo" href="index.html" aria-label="Dạo Việt — về trang chủ">DẠO VIỆT</a>
+    <span class="vt-brandline">Đi chậm, nhìn kỹ</span>
+  </header>
+  <main>
+    <section class="vt-intro" aria-labelledby="page-title">
+      <p class="vt-eyebrow">Một góc nhìn khác bên bờ biển</p>
+      <h1 id="page-title">Vũng Tàu</h1>
+      <p class="vt-lead">Từ nhịp biển đến dấu tích văn hóa, chọn một điểm dừng và khám phá thành phố theo cách của bạn.</p>
+      <div class="vt-count" aria-label="Tổng số địa danh"><strong id="total-count">8</strong><span>địa danh để bắt đầu</span></div>
+    </section>
+
+    <section class="vt-places" aria-labelledby="places-title">
+      <div class="vt-section-head">
+        <div><p class="vt-eyebrow">Chọn nhịp dạo</p><h2 id="places-title">Những điểm dừng</h2></div>
+        <p class="vt-section-note">Một vài nơi có thể thuộc nhiều nhóm.</p>
+      </div>
+      <div class="vt-filters" role="group" aria-label="Lọc địa danh theo nhóm">
+        <button type="button" class="vt-filter is-active" data-group="all" aria-pressed="true">Tất cả <span>8</span></button>
+        <div id="group-filters" class="vt-filter-list"></div>
+      </div>
+      <p id="filter-status" class="vt-status" role="status" aria-live="polite">Đang xem tất cả 8 địa danh.</p>
+      <div id="place-list" class="vt-grid" aria-label="Danh sách địa danh"></div>
+    </section>
+  </main>
+  <footer class="vt-footer"><a href="index.html">← Về Dạo Việt</a><p>Dạo Việt · Đi chậm, nhìn kỹ từng vùng đất.</p></footer>
+  <script src="data/vung-tau.js"></script>
+  <script src="js/vung-tau-overview.js"></script>
+</body>
+</html>
