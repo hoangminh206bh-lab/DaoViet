@@ -86,6 +86,7 @@ function validateData(data) {
     placeIds.add(place.id);
     if (place.destinationId !== data.destination?.id) error(`${path}.destinationId`, 'must match destination.id');
     if (typeof place.name !== 'string' || !place.name.trim()) error(`${path}.name`, 'must be a non-empty string');
+    if (!place.mapsSearch || typeof place.mapsSearch.query !== 'string' || !place.mapsSearch.query.trim()) error(`${path}.mapsSearch.query`, 'required Google Maps search query');
 
     if (!Array.isArray(place.groupIds) || place.groupIds.length === 0) error(`${path}.groupIds`, 'must be a non-empty array');
     else {

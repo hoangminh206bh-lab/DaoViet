@@ -82,3 +82,12 @@ Mục chưa có dữ liệu đủ tin cậy, không hiển thị như dữ kiệ
 - Lối vào và bãi gửi xe chính thức của tất cả địa danh chưa khảo sát thực địa.
 - Ảnh cho Tam Thắng và Tượng Chúa: chờ Dot. Bãi Sau và Bãi Trước: chưa được duyệt như ảnh chính thức.
 - Mốc khánh thành Tượng Chúa (1994 hoặc 1995) và số nhà Bạch Dinh (4 hoặc 6) cần đối chiếu hồ sơ quản lý.
+
+## 8. Cập nhật hoàn thiện trải nghiệm (v3)
+
+- **Google Maps:** tọa độ đã xác minh (Tượng Chúa, Đình Thắng Tam) hiện nút "Mở vị trí trên Google Maps" kèm dòng "Vị trí đã kiểm tra trên bản đồ". Các địa danh còn lại hiện nút "Tìm trên Google Maps" theo tên và khu vực, kèm dòng ghi rõ đây là kết quả tìm kiếm, chưa phải vị trí đã xác minh. Không có tọa độ giả.
+- **Kiểm tra kết quả tìm kiếm:** sandbox chỉ truy cập được một số host nên không mở được Google Maps để xem kết quả. Thay vào đó, tên địa danh được đối chiếu với OpenStreetMap: Bãi Sau, Hải đăng, Mũi Nghinh Phong, Tượng Chúa, Đình Thắng Tam và Bạch Dinh khớp; Quảng trường Tam Thắng có quảng trường cùng tên nhưng cần kiểm tra; Bãi Trước chỉ có tên tiếng Anh "Front Beach" nên cần kiểm tra. Người xem cần xác nhận đúng địa điểm trên Google Maps trước khi đi.
+- **Thông tin thực tế:** nội dung ngắn gọn, nhãn trạng thái nhỏ. Giờ mở cửa và giá vé chưa xác nhận hiện hành được đánh dấu "Chưa xác nhận hiện hành" hoặc "Nguồn khác nhau", kèm dòng "Kiểm tra lại trước khi đi". Địa danh chưa có dữ liệu giờ/giá (Bãi Sau, Bãi Trước, Mũi Nghinh Phong, Tam Thắng) hiện dòng "Chưa có giờ mở cửa và giá vé đã đối chiếu nguồn".
+- **Nguồn và ghi chú:** số trích dẫn trong trang khớp danh sách "Nguồn tham khảo" cuối trang. Phần "Ghi chú xác minh" nằm dưới danh sách nguồn, giải thích chi tiết các mâu thuẫn và cách đối chiếu.
+- **Giữ nguyên:** giao diện đã đồng bộ, ảnh đã duyệt, phân nhóm, ID địa danh, Đà Lạt, homepage.
+- **Kiểm thử:** validator PASS (thêm kiểm tra bắt buộc có truy vấn Maps cho mỗi địa danh). Trình duyệt desktop 1366×768 và mobile 390×844 trên cả 8 trang: không lỗi JS, không tràn ngang; loại liên kết Maps đúng; số trích dẫn khớp nguồn.

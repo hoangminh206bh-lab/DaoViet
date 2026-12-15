@@ -29,6 +29,7 @@
         id: 'bai-sau',
         destinationId: 'vung-tau',
         name: 'Bãi Sau',
+        mapsSearch: { query: 'Bãi Sau, Vũng Tàu', note: 'OpenStreetMap có khu vực "Bãi Sau" khớp tên. Chưa mở được Google Maps để đối chiếu kết quả.' },
         groupIds: ['bien-do-pho'],
         content: {
           copyType: 'editorial_draft',
@@ -82,6 +83,7 @@
         id: 'thap-quang-truong-tam-thang',
         destinationId: 'vung-tau',
         name: 'Tháp và Quảng trường Tam Thắng',
+        mapsSearch: { query: 'Quảng trường Tam Thắng, Vũng Tàu', note: 'OpenStreetMap có quảng trường cùng tên; cần kiểm tra vì tên trên Google Maps có thể khác.' },
         groupIds: ['bien-do-pho'],
         content: {
           copyType: 'editorial_draft',
@@ -135,11 +137,12 @@
         id: 'bach-dinh',
         destinationId: 'vung-tau',
         name: 'Bạch Dinh',
+        mapsSearch: { query: 'Bạch Dinh, Vũng Tàu', note: 'OpenStreetMap có điểm Bạch Dinh trên đường Trần Phú. Chưa mở được Google Maps để đối chiếu kết quả.' },
         practicalInfo: {
-          openingHours: { text: 'Donatourist (2/2026) ghi 7:00–17:00 hằng ngày. Ghiền Vũng Tàu (5/2025) ghi 7:00–11:30 và 13:30–17:00. Hai nguồn khác nhau về giờ nghỉ trưa.', kind: 'source_fact', sourceIds: ['donatourist_bach_dinh_2026', 'ghienvungtau_bach_dinh_2025'], verification: { status: 'partial', checkedOn: '2026-12-15', note: 'Mâu thuẫn giữa các blog; chưa xác nhận với đơn vị quản lý.' } },
-          ticketPrices: [{ label: 'Vé vào cổng', amount: 15000, currency: 'VND', text: '15.000 đồng/lượt; trẻ em dưới 14 tuổi miễn phí (Báo Bà Rịa–Vũng Tàu, 17/5/2025).', kind: 'source_fact', sourceIds: ['bao_brvt_bach_dinh_2025'], verification: { status: 'source_checked', checkedOn: '2026-12-15', note: 'Số liệu của báo năm 2025; chưa xác nhận giá hiện hành.' } }],
-          rules: [{ text: 'Gửi xe khoảng 10.000 đồng/xe máy và 30.000–50.000 đồng/ô tô (Donatourist, 2/2026); giá có thể thay đổi.', kind: 'source_fact', sourceIds: ['donatourist_bach_dinh_2026'], verification: { status: 'source_checked', checkedOn: '2026-12-15' } }],
-          accessibility: [{ text: 'Có hai lối lên: đường nhựa vòng dưới rừng giá tỵ cho xe cơ giới tới tiền sảnh, và lối đi bộ 146 bậc tam cấp (Wikipedia tiếng Việt).', kind: 'source_fact', sourceIds: ['vi_wiki_bach_dinh', 'donatourist_bach_dinh_2026'], verification: { status: 'source_checked', checkedOn: '2026-12-15' } }],
+          openingHours: { text: 'Thường 7:00–17:00 hằng ngày; một số nguồn ghi nghỉ trưa.', kind: 'source_fact', sourceIds: ['donatourist_bach_dinh_2026', 'ghienvungtau_bach_dinh_2025'], verification: { status: 'partial', checkedOn: '2026-12-15', note: 'Donatourist (2/2026) ghi 7:00–17:00 mỗi ngày; Ghiền Vũng Tàu (5/2025) ghi nghỉ trưa 11:30–13:30. Chưa xác nhận với đơn vị quản lý.' } },
+          ticketPrices: [{ label: 'Vé vào cổng', amount: 15000, currency: 'VND', text: '15.000 đồng/người; trẻ em dưới 14 tuổi miễn phí.', kind: 'source_fact', sourceIds: ['bao_brvt_bach_dinh_2025'], verification: { status: 'source_checked', checkedOn: '2026-12-15', note: 'Theo Báo Bà Rịa–Vũng Tàu đăng ngày 17/5/2025. Chưa xác nhận giá hiện hành.' } }],
+          rules: [{ text: 'Gửi xe khoảng 10.000 đồng/xe máy, 30.000–50.000 đồng/ô tô.', kind: 'source_fact', sourceIds: ['donatourist_bach_dinh_2026'], verification: { status: 'source_checked', checkedOn: '2026-12-15', note: 'Theo Donatourist (2/2026); giá có thể thay đổi.' } }],
+          accessibility: [{ text: 'Có đường xe lên tới tiền sảnh và lối đi bộ 146 bậc tam cấp.', kind: 'source_fact', sourceIds: ['vi_wiki_bach_dinh', 'donatourist_bach_dinh_2026'], verification: { status: 'source_checked', checkedOn: '2026-12-15' } }],
         },
         groupIds: ['van-hoa-di-san'],
         content: {
@@ -210,6 +213,7 @@
         id: 'bai-truoc',
         destinationId: 'vung-tau',
         name: 'Bãi Trước',
+        mapsSearch: { query: 'Bãi Trước, Vũng Tàu', note: 'OpenStreetMap ghi tên tiếng Anh "Front Beach", không khớp tên tiếng Việt. Cần kiểm tra kết quả.' },
         groupIds: ['bien-do-pho'],
         content: {
           copyType: 'editorial_draft',
@@ -227,12 +231,13 @@
         id: 'hai-dang-vung-tau',
         destinationId: 'vung-tau',
         name: 'Hải đăng Vũng Tàu',
+        mapsSearch: { query: 'Hải đăng Vũng Tàu', note: 'OpenStreetMap có "Vung Tau Lighthouse" khớp địa danh.' },
         practicalInfo: {
-          openingHours: { text: 'Khuôn viên 7:00–22:00 hằng ngày (vungtau.travel, 6/2026; intour, 6/2026). Tháp đèn bên trong 7:30–17:00 (vungtau.travel; Green SM, 7/2025). vungtau.travel khuyên đến trước 16:30 để kịp leo.', kind: 'source_fact', sourceIds: ['vungtau_travel_hai_dang_2026', 'intour_hai_dang_2026', 'xanhsm_hai_dang_2025'], verification: { status: 'source_checked', checkedOn: '2026-12-15', note: 'Đối chiếu trích đoạn nguồn; một nguồn ghi giờ tháp 7:00–17:00 tùy ngày. Chưa xác nhận tại chỗ.' } },
-          ticketPrices: [{ label: 'Vào cổng khuôn viên', amount: 0, currency: 'VND', text: 'Miễn phí vào cổng (vungtau.travel, 6/2026; Green SM, 7/2025).', kind: 'source_fact', sourceIds: ['vungtau_travel_hai_dang_2026', 'xanhsm_hai_dang_2025'], verification: { status: 'source_checked', checkedOn: '2026-12-15' } }],
-          rules: [{ text: 'Phí gửi xe khoảng 5.000–10.000 đồng/xe máy (intour, 6/2026). Cuối tuần đông khách và có thể thu thêm phí gửi xe, phí vệ sinh (vungtau.travel, 6/2026).', kind: 'source_fact', sourceIds: ['intour_hai_dang_2026', 'vungtau_travel_hai_dang_2026'], verification: { status: 'source_checked', checkedOn: '2026-12-15' } }],
-          accessibility: [{ text: 'Bên trong tháp có 55 bậc cầu thang xoắn ốc bằng thép. Đường lên núi dốc, hẹp, nhiều khúc cua; xe du lịch 16–45 chỗ không lên được (intour, 6/2026; vungtau.travel, 6/2026).', kind: 'source_fact', sourceIds: ['intour_hai_dang_2026', 'vungtau_travel_hai_dang_2026'], verification: { status: 'source_checked', checkedOn: '2026-12-15' } }],
-          safetyNotes: [{ text: 'Đi chậm ở các khúc cua, đặc biệt khi trời mưa; không leo trèo khu vực nguy hiểm hoặc có biển cấm (vungtau.travel, 6/2026; Green SM, 7/2025).', kind: 'source_fact', sourceIds: ['vungtau_travel_hai_dang_2026', 'xanhsm_hai_dang_2025'], verification: { status: 'source_checked', checkedOn: '2026-12-15' } }],
+          openingHours: { text: 'Khuôn viên 7:00–22:00. Leo tháp đèn 7:30–17:00; nên đến trước 16:30.', kind: 'source_fact', sourceIds: ['vungtau_travel_hai_dang_2026', 'intour_hai_dang_2026', 'xanhsm_hai_dang_2025'], verification: { status: 'partial', checkedOn: '2026-12-15', note: 'vungtau.travel (6/2026) và Green SM (7/2025) ghi tháp 7:30–17:00; INTOUR (6/2026) ghi khoảng 7:00–17:00 tùy ngày. Chưa xác nhận với đơn vị quản lý.' } },
+          ticketPrices: [{ label: 'Vào cổng', amount: 0, currency: 'VND', text: 'Vào cổng miễn phí.', kind: 'source_fact', sourceIds: ['vungtau_travel_hai_dang_2026', 'xanhsm_hai_dang_2025'], verification: { status: 'source_checked', checkedOn: '2026-12-15', note: 'vungtau.travel (6/2026); Green SM (7/2025).' } }],
+          rules: [{ text: 'Gửi xe khoảng 5.000–10.000 đồng/xe máy; cuối tuần đông khách.', kind: 'source_fact', sourceIds: ['intour_hai_dang_2026', 'vungtau_travel_hai_dang_2026'], verification: { status: 'source_checked', checkedOn: '2026-12-15', note: 'INTOUR (6/2026). vungtau.travel (6/2026) cũng nêu có thể thu thêm phí vệ sinh cuối tuần.' } }],
+          accessibility: [{ text: 'Đường lên núi dốc, hẹp, nhiều khúc cua; xe 16–45 chỗ không lên được. Trong tháp có 55 bậc xoắn ốc.', kind: 'source_fact', sourceIds: ['intour_hai_dang_2026', 'vungtau_travel_hai_dang_2026'], verification: { status: 'source_checked', checkedOn: '2026-12-15' } }],
+          safetyNotes: [{ text: 'Đi chậm ở khúc cua, cẩn thận khi trời mưa; không leo trèo khu vực cấm.', kind: 'source_fact', sourceIds: ['vungtau_travel_hai_dang_2026', 'xanhsm_hai_dang_2025'], verification: { status: 'source_checked', checkedOn: '2026-12-15' } }],
         },
         groupIds: ['canh-quan-kham-pha'],
         content: {
@@ -257,6 +262,7 @@
         id: 'mui-nghinh-phong',
         destinationId: 'vung-tau',
         name: 'Mũi Nghinh Phong',
+        mapsSearch: { query: 'Mũi Nghinh Phong, Vũng Tàu', note: 'OpenStreetMap có "Nghinh Phong Cape" khớp địa danh.' },
         groupIds: ['canh-quan-kham-pha'],
         content: {
           copyType: 'editorial_draft',
@@ -286,6 +292,7 @@
         id: 'tuong-chua-kito-vua',
         destinationId: 'vung-tau',
         name: 'Tượng Chúa Kitô Vua',
+        mapsSearch: { query: 'Tượng Chúa Kitô Vua, Vũng Tàu', note: 'Khớp OpenStreetMap và Wikipedia tiếng Việt.' },
         groupIds: ['canh-quan-kham-pha', 'van-hoa-di-san'],
         content: {
           copyType: 'editorial_draft',
@@ -301,12 +308,12 @@
           { id: 'christ-statue-outdoor-steps', text: 'VNAT nêu hơn 800 bậc ngoài trời để lên khu vực tượng.', kind: 'source_fact', sourceIds: ['vnat_vung_tau_48h'], verification: { status: 'source_checked', checkedOn: '2026-12-12' } },
         ],
         practicalInfo: {
-          openingHours: { text: 'Hằng ngày 7:00–17:00 theo ITTPA (10/2022), VinWonders (8/2025) và VUTAGO (7/2026); các nguồn ghi giờ nghỉ trưa 11:30–13:00 hoặc 11:30–13:30. Chưa xác nhận với Ban quản lý.', kind: 'source_fact', sourceIds: ['ittpa_tuong_chua_2022', 'vinwonders_tuong_chua_2025', 'vutago_tuong_chua_2026', 'vesun_tuong_chua_2026'], verification: { status: 'partial', checkedOn: '2026-12-15', note: 'Giờ nghỉ trưa khác nhau giữa các nguồn; nên kiểm tra khi đi.' } },
-          ticketPrices: [{ label: 'Vào cổng', amount: 0, currency: 'VND', text: 'Miễn phí; khuôn viên có thùng quyên góp tự nguyện (ITTPA 2022; VnGuide).', kind: 'source_fact', sourceIds: ['ittpa_tuong_chua_2022', 'vnguide_tuong_chua'], verification: { status: 'source_checked', checkedOn: '2026-12-15' } }],
-          suggestedDuration: { value: 1.5, unit: 'giờ', text: 'Gợi ý Dạo Việt: dành khoảng 1–2 giờ để leo bộ, vào trong tượng và ngắm cảnh.', kind: 'editorial_hint', sourceIds: [], verification: { status: 'editorial_research', checkedOn: '2026-12-15' } },
-          accessibility: [{ text: 'Khoảng 800 bậc đá ngoài trời (VNAT 2024); bên trong tượng có 133 bậc xoắn ốc hẹp, một chiều (VnGuide 2026).', kind: 'source_fact', sourceIds: ['vnat_vung_tau_48h', 'vnguide_tuong_chua'], verification: { status: 'source_checked', checkedOn: '2026-12-15' } }],
-          rules: [{ text: 'Khi vào lòng tượng: bỏ giày dép, nón và túi xách bên ngoài (ITTPA 2022; VUTAGO 2026). Nam mặc quần dài; nữ mặc váy hoặc quần dài qua gối và áo có tay; không đội mũ (VnGuide 2026). Đứng ở tay tượng khoảng 5–10 phút mỗi lượt (ITTPA 2022).', kind: 'source_fact', sourceIds: ['ittpa_tuong_chua_2022', 'vnguide_tuong_chua', 'vutago_tuong_chua_2026'], verification: { status: 'source_checked', checkedOn: '2026-12-15', note: 'Quy định từ bài viết du lịch và thông tin năm 2022; chưa có văn bản của đơn vị quản lý.' } }],
-          safetyNotes: [{ text: 'Bậc đá có thể trơn khi mưa; khu leo có thể tạm đóng khi mưa lớn (VnGuide 2026). Không sờ vào hào quang quanh đầu tượng vì đây là cột thu lôi (ITTPA 2022).', kind: 'source_fact', sourceIds: ['vnguide_tuong_chua', 'ittpa_tuong_chua_2022'], verification: { status: 'source_checked', checkedOn: '2026-12-15' } }],
+          openingHours: { text: '7:00–17:00 hằng ngày; có nghỉ trưa.', kind: 'source_fact', sourceIds: ['ittpa_tuong_chua_2022', 'vinwonders_tuong_chua_2025', 'vutago_tuong_chua_2026', 'vesun_tuong_chua_2026'], verification: { status: 'partial', checkedOn: '2026-12-15', note: 'ITTPA (10/2022), VinWonders (8/2025) và VUTAGO (7/2026) ghi nghỉ trưa 11:30–13:00; Vesun (1/2026) ghi 11:30–13:30. Chưa xác nhận với Ban quản lý.' } },
+          ticketPrices: [{ label: 'Vào cổng', amount: 0, currency: 'VND', text: 'Miễn phí; có thùng quyên góp tự nguyện.', kind: 'source_fact', sourceIds: ['ittpa_tuong_chua_2022', 'vnguide_tuong_chua'], verification: { status: 'source_checked', checkedOn: '2026-12-15', note: 'ITTPA (2022); VnGuide.' } }],
+          suggestedDuration: { value: 1.5, unit: 'giờ', text: 'Khoảng 1–2 giờ để leo bộ và tham quan.', kind: 'editorial_hint', sourceIds: [], verification: { status: 'editorial_research', checkedOn: '2026-12-15' } },
+          accessibility: [{ text: 'Khoảng 800 bậc đá ngoài trời; bên trong tượng có 133 bậc xoắn ốc hẹp, một chiều.', kind: 'source_fact', sourceIds: ['vnat_vung_tau_48h', 'vnguide_tuong_chua'], verification: { status: 'source_checked', checkedOn: '2026-12-15' } }],
+          rules: [{ text: 'Vào trong tượng: bỏ giày dép, nón, túi xách bên ngoài. Nam mặc quần dài; nữ mặc váy hoặc quần dài qua gối và áo có tay.', kind: 'source_fact', sourceIds: ['ittpa_tuong_chua_2022', 'vnguide_tuong_chua', 'vutago_tuong_chua_2026'], verification: { status: 'source_checked', checkedOn: '2026-12-15', note: 'Quy định từ bài viết du lịch và thông tin năm 2022; chưa có văn bản của đơn vị quản lý.' } }],
+          safetyNotes: [{ text: 'Bậc đá trơn khi mưa; khu leo có thể tạm đóng khi mưa lớn. Không sờ vào hào quang quanh đầu tượng (cột thu lôi).', kind: 'source_fact', sourceIds: ['vnguide_tuong_chua', 'ittpa_tuong_chua_2022'], verification: { status: 'source_checked', checkedOn: '2026-12-15' } }],
         },
         media: [], sources: ['vnat_vung_tau_48h'],
         verification: { status: 'editorial_research', checkedOn: '2026-12-12', note: 'Giờ và quy định đã đối chiếu nguồn 2022–2026, chưa xác nhận với Ban quản lý; có tọa độ đủ điều kiện nên hiện nút Maps; ảnh/quyền chưa có (chờ Dot).' },
@@ -315,10 +322,11 @@
         id: 'dinh-than-thang-tam',
         destinationId: 'vung-tau',
         name: 'Đình thần Thắng Tam',
+        mapsSearch: { query: 'Đình thần Thắng Tam, Vũng Tàu', note: 'Khớp OpenStreetMap và Wikidata.' },
         practicalInfo: {
-          openingHours: { text: 'Lalago (5/2025) và Crystal Bay (9/2024) ghi sáng 7:00–11:30, chiều 13:30–17:00 hằng ngày. Một bài Crystal Bay (8/2024) ghi 6:00–18:00 nhưng kèm địa chỉ sai nên không dùng. Chưa xác nhận với Ban quản lý.', kind: 'source_fact', sourceIds: ['lalago_dinh_thang_tam_2025', 'crystalbay_dinh_2024', 'crystalbay_top10_2024'], verification: { status: 'partial', checkedOn: '2026-12-15', note: 'Có mâu thuẫn giữa các nguồn blog; cần xác nhận khi đi.' } },
-          ticketPrices: [{ label: 'Vào cổng', amount: 0, currency: 'VND', text: 'Không thu vé vào cổng; có thể ủng hộ công đức tự nguyện (Saigon Star Travel, 5/2025; Anh Quốc, 12/2025).', kind: 'source_fact', sourceIds: ['saigonstartravel_dinh_2025', 'anhquoc_dinh_2025'], verification: { status: 'source_checked', checkedOn: '2026-12-15' } }],
-          rules: [{ text: 'Ăn mặc lịch sự, kín đáo khi vào khu thờ tự; không chụp ảnh ở khu vực thờ cúng và nơi có biển cấm (Lalago, 5/2025; Crystal Bay, 9/2024).', kind: 'source_fact', sourceIds: ['lalago_dinh_thang_tam_2025', 'crystalbay_dinh_2024'], verification: { status: 'source_checked', checkedOn: '2026-12-15' } }],
+          openingHours: { text: 'Sáng 7:00–11:30, chiều 13:30–17:00 hằng ngày (theo blog).', kind: 'source_fact', sourceIds: ['lalago_dinh_thang_tam_2025', 'crystalbay_dinh_2024', 'crystalbay_top10_2024'], verification: { status: 'partial', checkedOn: '2026-12-15', note: 'Lalago (5/2025) và Crystal Bay (9/2024) ghi như trên; Crystal Bay (8/2024) ghi 6:00–18:00 kèm địa chỉ sai, không dùng. Chưa xác nhận với Ban quản lý.' } },
+          ticketPrices: [{ label: 'Vào cổng', amount: 0, currency: 'VND', text: 'Miễn phí; có thể công đức tự nguyện.', kind: 'source_fact', sourceIds: ['saigonstartravel_dinh_2025', 'anhquoc_dinh_2025'], verification: { status: 'source_checked', checkedOn: '2026-12-15', note: 'Saigon Star Travel (5/2025); Anh Quốc (12/2025).' } }],
+          rules: [{ text: 'Ăn mặc kín đáo khi vào khu thờ tự; không chụp ảnh ở khu vực thờ cúng.', kind: 'source_fact', sourceIds: ['lalago_dinh_thang_tam_2025', 'crystalbay_dinh_2024'], verification: { status: 'source_checked', checkedOn: '2026-12-15', note: 'Lalago (5/2025); Crystal Bay (9/2024).' } }],
         },
         groupIds: ['van-hoa-di-san'],
         content: {
@@ -472,5 +480,12 @@
     return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${point.latitude},${point.longitude}`)}`;
   }
 
-  return { VUNG_TAU_DATA, VUNG_TAU_COORDINATE_BOUNDS, VUNG_TAU_POINT_TYPES, buildGoogleMapsUrl };
+  // Liên kết tìm kiếm theo tên và khu vực; không phải tọa độ đã xác minh.
+  function buildGoogleMapsSearchUrl(place) {
+    const query = place && place.mapsSearch && typeof place.mapsSearch.query === 'string' ? place.mapsSearch.query.trim() : '';
+    if (!query) return null;
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+  }
+
+  return { VUNG_TAU_DATA, VUNG_TAU_COORDINATE_BOUNDS, VUNG_TAU_POINT_TYPES, buildGoogleMapsUrl, buildGoogleMapsSearchUrl };
 });

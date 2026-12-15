@@ -25,25 +25,40 @@
   document.title = `${place.name} — Vũng Tàu | Dạo Việt`;
   document.getElementById('detail-title').textContent = place.name;
   document.getElementById('detail-crumbs').innerHTML = `<a href="index.html">Dạo Việt</a><span aria-hidden="true">›</span><a href="vung-tau.html">Vũng Tàu</a><span aria-hidden="true">›</span><span aria-current="page">${escapeHtml(place.name)}</span>`;
+
   const sourcesById = new Map(data.sources.map((source) => [source.id, source]));
-  const usedSourceIds = new Set();
-  const introCitations = (place.sources || []).filter((id) => sourcesById.has(id)).map((id) => {
-    usedSourceIds.add(id);
-    return `<a class="vtd-citation" href="#nguon-${escapeHtml(id)}" aria-label="Xem nguồn: ${escapeHtml(sourcesById.get(id).publisher)}">[nguồn]</a>`;
-  }).join(' ');
+  // Số trích dẫn gán theo thứ tự xuất hiện; danh sách nguồn cuối trang dùng cùng thứ tự.
+  const citeNumbers = new Map();
+  const cite = (id) => {
+    if (!sourcesById.has(id)) return '';
+    if (!citeNumbers.has(id)) citeNumbers.set(id, citeNumbers.size + 1);
+    const n = citeNumbers.get(id);
+    return `<sup class="vtd-cite"><a href="#nguon-${escapeHtml(id)}" aria-label="Xem nguồn ${n}: ${escapeHtml(sourcesById.get(id).publisher)}">${n}</a></sup>`;
+  };
+  const citeAll = (ids) => (ids || []).map(cite).join('');
+  const verificationNotes = [];
+
+  const introCitations = citeAll(place.sources);
   const detailIntroductions = {
-    'bai-sau': 'Bãi Sau mang nhịp nghỉ dưỡng bên biển—một lát cắt khác với trải nghiệm dạo phố ven biển ở Bãi Trước. Cơ quan du lịch quốc gia gợi ý trải nghiệm bãi biển trong hành trình Vũng Tàu.',
-    'hai-dang-vung-tau': 'Hải đăng Vũng Tàu gắn với dấu ấn hàng hải và địa hình đường lên cao; đây là một điểm tham quan được cơ quan du lịch quốc gia giới thiệu.'
+    'bai-sau': 'Bãi Sau mang nhịp nghỉ dưỡng bên biển, khác với trải nghiệm dạo phố ven biển ở Bãi Trước. Cơ quan du lịch quốc gia gợi ý trải nghiệm bãi biển trong hành trình Vũng Tàu.',
+    'hai-dang-vung-tau': 'Hải đăng Vũng Tàu gắn với dấu ấn hàng hải và đường lên cao; đây là một điểm tham quan được cơ quan du lịch quốc gia giới thiệu.'
   };
   document.getElementById('detail-intro').innerHTML = `${escapeHtml(detailIntroductions[place.id] || place.content.introduction)} ${introCitations}`;
   document.getElementById('detail-groups').innerHTML = place.groupIds.map((id) => data.groups.find((group) => group.id === id)).filter(Boolean).map((group) => `<span class="vt-tag">${escapeHtml(group.name)}</span>`).join('');
-  // Nút Google Maps chỉ xuất hiện khi tọa độ đã đủ điều kiện xác minh (helper trả null nếu không đạt).
-  const mapsUrl = typeof moduleData.buildGoogleMapsUrl === 'function' ? moduleData.buildGoogleMapsUrl(place) : null;
-  if (mapsUrl) {
+
+  // Google Maps: tọa độ đã xác minh thì mở đúng vị trí; chưa có thì chỉ mở kết quả tìm kiếm theo tên.
+  const coordinateUrl = typeof moduleData.buildGoogleMapsUrl === 'function' ? moduleData.buildGoogleMapsUrl(place) : null;
+  const searchUrl = !coordinateUrl && typeof moduleData.buildGoogleMapsSearchUrl === 'function' ? moduleData.buildGoogleMapsSearchUrl(place) : null;
+  if (coordinateUrl || searchUrl) {
     const mapsSlot = document.getElementById('detail-maps');
-    mapsSlot.innerHTML = `<a class="vtd-maps-link" href="${escapeHtml(mapsUrl)}" target="_blank" rel="noopener noreferrer">Mở trên Google Maps <span aria-hidden="true">→</span></a>`;
+    mapsSlot.innerHTML = coordinateUrl
+      ? `<a class="vtd-maps-link" href="${escapeHtml(coordinateUrl)}" target="_blank" rel="noopener noreferrer">Mở vị trí trên Google Maps <span aria-hidden="true">→</span></a><span class="vtd-maps-hint">Vị trí đã kiểm tra trên bản đồ.</span>`
+      : `<a class="vtd-maps-link vtd-maps-search" href="${escapeHtml(searchUrl)}" target="_blank" rel="noopener noreferrer">Tìm trên Google Maps <span aria-hidden="true">→</span></a><span class="vtd-maps-hint">Kết quả tìm theo tên và khu vực, chưa phải vị trí đã xác minh. Kiểm tra đúng địa điểm trước khi đi.</span>`;
     mapsSlot.hidden = false;
+    if (coordinateUrl && place.location?.coordinates?.verification?.note) verificationNotes.push({ label: 'Vị trí trên bản đồ', note: place.location.coordinates.verification.note });
+    if (!coordinateUrl && place.mapsSearch?.note) verificationNotes.push({ label: 'Liên kết tìm kiếm', note: place.mapsSearch.note });
   }
+
   const approvedMedia = (place.media || []).filter((item) => item.rightsStatus === 'approved');
   if (approvedMedia.length) {
     // Ảnh chính đứng đầu; ảnh phụ hiển thị dưới dạng thư viện nhỏ, mỗi ảnh có chú thích riêng.
@@ -55,17 +70,21 @@
       const licenseCredit = item.license === 'Public domain'
         ? `<a href="${escapeHtml(item.licenseUrl)}" target="_blank" rel="noopener noreferrer">Tình trạng bản quyền: phạm vi công cộng</a>`
         : `giấy phép <a href="${escapeHtml(item.licenseUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.license)}</a>`;
-      return `<li><strong>${escapeHtml(item.author)}</strong>, ảnh tư liệu năm ${escapeHtml(item.year)}. <a href="${escapeHtml(item.sourceUrl)}" target="_blank" rel="noopener noreferrer">Trang hồ sơ ảnh trên Wikimedia Commons</a>; ${licenseCredit}. Đã chuyển sang WebP và thu nhỏ, không crop; không upscale.</li>`;
+      return `<li><strong>${escapeHtml(item.author)}</strong>, ảnh tư liệu năm ${escapeHtml(item.year)}. <a href="${escapeHtml(item.sourceUrl)}" target="_blank" rel="noopener noreferrer">Trang hồ sơ ảnh trên Wikimedia Commons</a>; ${licenseCredit}.</li>`;
     }).join('');
   }
-  // Thông tin thực tế: mỗi mục có nhãn trạng thái và nguồn; gợi ý của Dạo Việt được gắn nhãn riêng.
+
+  // Thông tin thực tế: nội dung ngắn; nhãn trạng thái nhỏ; ghi chú chi tiết đặt cuối trang.
   const practical = place.practicalInfo || {};
-  const statusLabels = {
-    verified: ['Đã xác minh', 'vtd-status-ok'],
-    source_checked: ['Đã đối chiếu nguồn', 'vtd-status-ok'],
-    partial: ['Nguồn mâu thuẫn, cần kiểm tra', 'vtd-status-warn'],
-    unverified: ['Chưa xác minh', 'vtd-status-warn'],
-    editorial_research: ['Chưa xác minh', 'vtd-status-warn']
+  const statusFor = (item, label) => {
+    if (item.kind === 'editorial_hint') return ['Gợi ý của Dạo Việt', 'vtd-pill-hint'];
+    if (label === 'Giờ mở cửa' || label === 'Vé và giá') {
+      return item.verification?.status === 'partial'
+        ? ['Nguồn khác nhau', 'vtd-pill-warn']
+        : ['Chưa xác nhận hiện hành', 'vtd-pill-warn'];
+    }
+    if (item.verification?.status === 'partial') return ['Nguồn khác nhau', 'vtd-pill-warn'];
+    return ['Đã đối chiếu nguồn', 'vtd-pill-ok'];
   };
   const practicalGroups = [
     ['Giờ mở cửa', practical.openingHours ? [practical.openingHours] : []],
@@ -76,21 +95,19 @@
     ['Thời gian tham quan', practical.suggestedDuration ? [practical.suggestedDuration] : []]
   ];
   const practicalRows = practicalGroups.flatMap(([label, items]) => items.filter((item) => item && item.text).map((item) => {
-    const isHint = item.kind === 'editorial_hint';
-    const [statusText, statusClass] = isHint
-      ? ['Gợi ý của Dạo Việt, không phải dữ kiện', 'vtd-status-hint']
-      : (statusLabels[item.verification?.status] || ['Chưa xác minh', 'vtd-status-warn']);
-    const links = (item.sourceIds || []).filter((id) => sourcesById.has(id)).map((id) => {
-      usedSourceIds.add(id);
-      return `<a class="vtd-citation" href="#nguon-${escapeHtml(id)}" aria-label="Xem nguồn: ${escapeHtml(sourcesById.get(id).publisher)}">[nguồn]</a>`;
-    }).join(' ');
-    const note = item.verification?.note ? `<span class="vtd-practical-note-line">${escapeHtml(item.verification.note)}</span>` : '';
-    return `<li class="vtd-practical-item"><span class="vtd-practical-label">${escapeHtml(label)}</span> <span class="vtd-status ${statusClass}">${escapeHtml(statusText)}</span><p>${escapeHtml(item.text)} ${links}</p>${note}</li>`;
+    const [statusText, statusClass] = statusFor(item, label);
+    const needsCheck = label === 'Giờ mở cửa' || label === 'Vé và giá';
+    const check = needsCheck ? '<small class="vtd-practical-check">Kiểm tra lại trước khi đi.</small>' : '';
+    if (item.verification?.note) verificationNotes.push({ label, note: item.verification.note });
+    return `<li class="vtd-practical-item"><span class="vtd-practical-label">${escapeHtml(label)}</span><div class="vtd-practical-body"><p>${escapeHtml(item.text)}${citeAll(item.sourceIds)}</p><span class="vtd-pill ${statusClass}">${escapeHtml(statusText)}</span>${check}</div></li>`;
   }));
-  if (practicalRows.length) {
-    document.getElementById('detail-practical').innerHTML = practicalRows.join('');
-    document.getElementById('practical-section').hidden = false;
+  // Chưa có dữ liệu giờ/giá đã đối chiếu: nói rõ để người dùng không hiểu nhầm là không có giờ mở cửa.
+  if (!practicalRows.length) {
+    practicalRows.push('<li class="vtd-practical-item"><span class="vtd-practical-label">Giờ và giá</span><div class="vtd-practical-body"><p>Chưa có giờ mở cửa và giá vé đã đối chiếu nguồn.</p><span class="vtd-pill vtd-pill-warn">Chưa xác nhận hiện hành</span><small class="vtd-practical-check">Kiểm tra với đơn vị quản lý hoặc nguồn chính thức trước khi đi.</small></div></li>');
   }
+  document.getElementById('detail-practical').innerHTML = practicalRows.join('');
+  document.getElementById('practical-section').hidden = false;
+
   const experiences = (place.content.experiences || [])
     .filter((item) => !/Chỉ nêu hoạt động|Không hứa hẹn mở cửa/i.test(item))
     .map((item) => item.replace(/^Gợi ý Dạo Việt:\s*/i, ''));
@@ -101,24 +118,27 @@
     document.getElementById('detail-notes').innerHTML = notes.map((item) => `<li>${escapeHtml(item)}</li>`).join('');
     document.getElementById('notes-section').hidden = false;
   }
+
   const facts = (place.facts || []).filter((fact) => Array.isArray(fact.sourceIds) && fact.sourceIds.some((id) => sourcesById.has(id)));
   if (facts.length) {
-    document.getElementById('detail-facts').innerHTML = facts.map((fact) => {
-      const links = fact.sourceIds.filter((id) => sourcesById.has(id)).map((id) => {
-        usedSourceIds.add(id);
-        return `<a class="vtd-citation" href="#nguon-${escapeHtml(id)}" aria-label="Xem nguồn: ${escapeHtml(sourcesById.get(id).publisher)}">[nguồn]</a>`;
-      }).join(' ');
-      return `<li>${escapeHtml(fact.text)} ${links}</li>`;
-    }).join('');
+    document.getElementById('detail-facts').innerHTML = facts.map((fact) => `<li>${escapeHtml(fact.text)}${citeAll(fact.sourceIds)}</li>`).join('');
     document.getElementById('facts-section').hidden = false;
   }
-  const sourceIds = [...usedSourceIds];
+
+  // Nguồn và ghi chú xác minh: đặt cuối trang.
+  const sourceIds = [...citeNumbers.keys()];
   if (sourceIds.length) {
     document.getElementById('detail-sources').innerHTML = sourceIds.map((id) => {
       const source = sourcesById.get(id);
       const date = source.publishedOn ? ` · ${escapeHtml(source.publishedOn)}` : '';
-      return `<li id="nguon-${escapeHtml(id)}"><strong>${escapeHtml(source.publisher)}</strong>${date}. <a href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.title)}</a></li>`;
+      const scope = source.scope ? `<span class="vtd-source-scope">${escapeHtml(source.scope)}</span>` : '';
+      return `<li id="nguon-${escapeHtml(id)}"><strong>${escapeHtml(source.publisher)}</strong>${date}. <a href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.title)}</a>${scope}</li>`;
     }).join('');
+    document.getElementById('sources-section').hidden = false;
+  }
+  if (verificationNotes.length) {
+    document.getElementById('detail-verification-notes').innerHTML = verificationNotes.map((item) => `<li><strong>${escapeHtml(item.label)}:</strong> ${escapeHtml(item.note)}</li>`).join('');
+    document.getElementById('verification-notes').hidden = false;
     document.getElementById('sources-section').hidden = false;
   }
 })();
