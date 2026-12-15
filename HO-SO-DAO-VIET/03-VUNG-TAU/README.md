@@ -1,13 +1,16 @@
 # Vũng Tàu — khảo sát khả năng mở rộng
 
-**Trạng thái:** Giai đoạn 1 đã hoàn tất; ChatGPT chấp nhận nội dung nghiên cứu và chủ dự án xác nhận phạm vi gồm 8 ưu tiên + 2 dự phòng. Chưa triển khai mã hoặc schema dữ liệu Vũng Tàu.
+**Trạng thái:** Giai đoạn 2, đợt 1 — có đề xuất mô hình và file dữ liệu thử nghiệm riêng cho 3 POI, kèm validator Node.js. Chưa tích hợp vào website; chờ ChatGPT kiểm tra, không xây giao diện ở đợt này.
 
 ## Mục lục
 
-Trong thư mục hiện có **2 báo cáo** và README này:
+Trong thư mục có **2 báo cáo nghiên cứu**; Giai đoạn 2, đợt 1 bổ sung tài liệu mô hình, không tạo giai đoạn/báo cáo độc lập tách khỏi hồ sơ hiện hành:
 
 - [Khảo sát kiến trúc](khao-sat-kien-truc.md) — khảo sát mã nguồn Đà Lạt/khả năng mở rộng.
-- [Giai đoạn 1 — nghiên cứu và lựa chọn địa danh](01-nghien-cuu-va-lua-chon-dia-danh.md) — nhu cầu, phạm vi 8+2, nội dung trải nghiệm, ảnh, phân nhóm, nguồn và dữ liệu cần xác minh.
+- [Giai đoạn 1 — nghiên cứu và lựa chọn địa danh](01-nghien-cuu-va-lua-chon-dia-danh.md) — phạm vi 8+2 và nghiên cứu nội dung.
+- [Giai đoạn 2, đợt 1 — mô hình dữ liệu](giai-doan-2-dot-1-mo-hinh-du-lieu.md) — đề xuất schema, nguồn, test, rủi ro và dữ kiện còn thiếu.
+- [Module dữ liệu thử nghiệm](../../data/vung-tau.js) — 3 POI, chưa được website nạp.
+- [Script kiểm tra](../../scripts/check-vung-tau-data.js) — chạy bằng `node scripts/check-vung-tau-data.js` từ repo root.
 
 ## Phạm vi đã xác nhận
 
@@ -22,6 +25,6 @@ Trong thư mục hiện có **2 báo cáo** và README này:
 - Taxonomy/schema dữ liệu cuối cùng; một POI có thể thuộc nhiều nhóm, chưa cần nhóm chính; toàn bộ POI phải unique theo ID. Không làm UI nhóm ở Giai đoạn 1.
 - Tọa độ/địa chỉ chính xác và thông tin vận hành hiện hành cho từng POI.
 - Quyền sử dụng các ứng viên ảnh; chưa tải hoặc tích hợp ảnh.
-- Schema/renderer/ghi công đa địa phương; Maps là ưu tiên khi triển khai nhưng chưa thiết kế/thi hành; tour 3D, bản đồ tổng hợp và lịch trình tự động chưa quyết định.
+- Phê duyệt schema/renderer/ghi công đa địa phương; helper sinh Maps URL từ tọa độ đã xác minh chỉ là thiết kế/thử nghiệm, chưa có tọa độ hoặc tích hợp thật; tour 3D, bản đồ tổng hợp và lịch trình tự động chưa quyết định.
 
-Giai đoạn 1 đã đóng. Bước kế tiếp là thiết kế mô hình dữ liệu Vũng Tàu, nhưng chưa bắt đầu cho đến khi chủ dự án giao việc; không triển khai UI/code.
+Tập dữ liệu và script chỉ phục vụ review kiến trúc/mô hình; chưa nối vào app, không sửa renderer/router, UI, maps thật hoặc Đà Lạt. Dừng chờ ChatGPT kiểm tra; không chuyển sang xây giao diện.
