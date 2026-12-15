@@ -11,9 +11,14 @@
   const groupId = params.get('nhom');
   const validGroup = data && data.groups.some((group) => group.id === groupId) ? groupId : 'all';
   const returnGroup = place && validGroup !== 'all' && place.groupIds.includes(validGroup) ? validGroup : 'all';
-  const returnUrl = `vung-tau.html${returnGroup === 'all' ? '' : `?nhom=${encodeURIComponent(returnGroup)}`}${place ? `#diem-${encodeURIComponent(place.id)}` : ''}`;
+  const fromTour = Boolean(place && params.get('from') === 'tour');
+  const returnUrl = fromTour ? `vung-tau-3d.html#${encodeURIComponent(place.id)}` : `vung-tau.html${returnGroup === 'all' ? '' : `?nhom=${encodeURIComponent(returnGroup)}`}${place ? `#diem-${encodeURIComponent(place.id)}` : ''}`;
   document.getElementById('detail-return').href = returnUrl;
   document.getElementById('footer-return').href = returnUrl;
+  if (fromTour) {
+    document.getElementById('detail-return').textContent = '← Quay lại hành trình 3D';
+    document.getElementById('footer-return').textContent = '← Quay lại hành trình 3D';
+  }
   document.getElementById('error-return').href = `vung-tau.html${validGroup === 'all' ? '' : `?nhom=${encodeURIComponent(validGroup)}`}`;
   if (!place) {
     error.hidden = false;
