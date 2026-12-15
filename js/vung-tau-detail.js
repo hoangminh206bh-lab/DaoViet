@@ -46,17 +46,23 @@
   document.getElementById('detail-intro').innerHTML = `${escapeHtml(detailIntroductions[place.id] || place.content.introduction)} ${introCitations}`;
   document.getElementById('detail-groups').innerHTML = place.groupIds.map((id) => data.groups.find((group) => group.id === id)).filter(Boolean).map((group) => `<span class="vt-tag">${escapeHtml(group.name)}</span>`).join('');
 
-  // Google Maps: tọa độ đã xác minh thì mở đúng vị trí; chưa có thì chỉ mở kết quả tìm kiếm theo tên.
+  // Google Maps: tọa độ đã xác minh thì mở đúng vị trí; chưa có thì dùng chỉ đường do nguồn đặt, hoặc tìm kiếm theo tên.
   const coordinateUrl = typeof moduleData.buildGoogleMapsUrl === 'function' ? moduleData.buildGoogleMapsUrl(place) : null;
-  const searchUrl = !coordinateUrl && typeof moduleData.buildGoogleMapsSearchUrl === 'function' ? moduleData.buildGoogleMapsSearchUrl(place) : null;
-  if (coordinateUrl || searchUrl) {
+  const directionsUrl = !coordinateUrl && typeof moduleData.buildGoogleMapsDirectionsUrl === 'function' ? moduleData.buildGoogleMapsDirectionsUrl(place) : null;
+  const searchUrl = !coordinateUrl && !directionsUrl && typeof moduleData.buildGoogleMapsSearchUrl === 'function' ? moduleData.buildGoogleMapsSearchUrl(place) : null;
+  if (coordinateUrl || directionsUrl || searchUrl) {
     const mapsSlot = document.getElementById('detail-maps');
-    mapsSlot.innerHTML = coordinateUrl
-      ? `<a class="vtd-maps-link" href="${escapeHtml(coordinateUrl)}" target="_blank" rel="noopener noreferrer">Mở vị trí trên Google Maps <span aria-hidden="true">→</span></a><span class="vtd-maps-hint">Vị trí đã kiểm tra trên bản đồ.</span>`
-      : `<a class="vtd-maps-link vtd-maps-search" href="${escapeHtml(searchUrl)}" target="_blank" rel="noopener noreferrer">Tìm trên Google Maps <span aria-hidden="true">→</span></a><span class="vtd-maps-hint">Kết quả tìm theo tên và khu vực, chưa phải vị trí đã xác minh. Kiểm tra đúng địa điểm trước khi đi.</span>`;
+    if (coordinateUrl) {
+      mapsSlot.innerHTML = `<a class="vtd-maps-link" href="${escapeHtml(coordinateUrl)}" target="_blank" rel="noopener noreferrer">Mở vị trí trên Google Maps <span aria-hidden="true">→</span></a><span class="vtd-maps-hint">Vị trí đã kiểm tra trên bản đồ.</span>`;
+    } else if (directionsUrl) {
+      mapsSlot.innerHTML = `<a class="vtd-maps-link" href="${escapeHtml(directionsUrl)}" target="_blank" rel="noopener noreferrer">Chỉ đường trên Google Maps <span aria-hidden="true">→</span></a><span class="vtd-maps-hint">${escapeHtml(place.mapsDirections.hint)}</span>`;
+    } else {
+      mapsSlot.innerHTML = `<a class="vtd-maps-link vtd-maps-search" href="${escapeHtml(searchUrl)}" target="_blank" rel="noopener noreferrer">Tìm trên Google Maps <span aria-hidden="true">→</span></a><span class="vtd-maps-hint">Kết quả tìm theo tên và khu vực, chưa phải vị trí đã xác minh. Kiểm tra đúng địa điểm trước khi đi.</span>`;
+    }
     mapsSlot.hidden = false;
     if (coordinateUrl && place.location?.coordinates?.verification?.note) verificationNotes.push({ label: 'Vị trí trên bản đồ', note: place.location.coordinates.verification.note });
-    if (!coordinateUrl && place.mapsSearch?.note) verificationNotes.push({ label: 'Liên kết tìm kiếm', note: place.mapsSearch.note });
+    if (directionsUrl && place.mapsDirections?.note) verificationNotes.push({ label: 'Chỉ đường', note: place.mapsDirections.note });
+    if (searchUrl && place.mapsSearch?.note) verificationNotes.push({ label: 'Liên kết tìm kiếm', note: place.mapsSearch.note });
   }
 
   const approvedMedia = (place.media || []).filter((item) => item.rightsStatus === 'approved');

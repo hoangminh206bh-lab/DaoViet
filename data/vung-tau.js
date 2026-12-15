@@ -140,8 +140,11 @@
         mapsSearch: { query: 'Bạch Dinh, Vũng Tàu', note: 'Kiểm tra 15/12/2026 qua Google Maps (xem hạn chế): kết quả tên Bạch Dinh, đánh giá 4,7. Giờ hiển thị khác dữ liệu nguồn (xem thông tin thực tế). Đây là liên kết tìm theo tên, không phải vị trí đã xác minh.' },
         practicalInfo: {
           openingHours: { text: 'Nguồn ghi khác nhau: 7:00–17:00 mỗi ngày, hoặc nghỉ trưa 11:30–13:30. Hồ sơ Google Maps ghi thứ Hai đóng cửa.', kind: 'source_fact', sourceIds: ['donatourist_bach_dinh_2026', 'ghienvungtau_bach_dinh_2025', 'google_maps_bach_dinh_2026'], verification: { status: 'partial', checkedOn: '2026-12-15', note: 'Donatourist (2/2026) ghi 7:00–17:00 mỗi ngày; Ghiền Vũng Tàu (5/2025) ghi nghỉ trưa 11:30–13:30; hồ sơ Google Maps (xem hạn chế, 15/12/2026) ghi thứ Hai đóng cửa và giờ khác. Chưa xác nhận với đơn vị quản lý.' } },
-          ticketPrices: [{ label: 'Vé vào cổng', amount: 15000, currency: 'VND', text: '15.000 đồng/người (Donatourist 2/2026; Ghiền Vũng Tàu 5/2025).', kind: 'source_fact', sourceIds: ['donatourist_bach_dinh_2026', 'ghienvungtau_bach_dinh_2025'], verification: { status: 'partial', checkedOn: '2026-12-15', note: 'Hai nguồn 2025–2026 cùng ghi mức giá này. Chưa xác nhận giá hiện hành với đơn vị quản lý. Thông tin miễn phí dưới 14 tuổi (báo BR-VT 2025) chưa mở lại được nên không ghi.' } }],
-          rules: [{ text: 'Gửi xe khoảng 10.000 đồng/xe máy, 30.000–50.000 đồng/ô tô.', kind: 'source_fact', sourceIds: ['donatourist_bach_dinh_2026'], verification: { status: 'source_checked', checkedOn: '2026-12-15', note: 'Theo Donatourist (2/2026); giá có thể thay đổi.' } }],
+          ticketPrices: [
+            { label: 'Vé vào cổng', amount: 30000, currency: 'VND', text: '30.000 đồng/người/lượt, áp dụng từ 01/10/2026 (Nghị quyết 29/2026/NQ-HĐND, Điều 2.2).', kind: 'source_fact', sourceIds: ['nq_29_2026_hdnd', 'nq_29_2026_trang_van_ban'], verification: { status: 'source_checked', checkedOn: '2026-12-15', note: 'Phí vé theo văn bản đã ban hành; không gồm phí gửi xe. Mức 15.000 đồng trong bài du lịch 2025–2026 không còn dùng làm giá hiện hành. Chưa xác nhận tại chỗ với đơn vị quản lý.' } },
+            { label: 'Miễn phí', amount: 0, currency: 'VND', text: 'Trẻ em, học sinh và sinh viên được miễn phí (Nghị quyết 29/2026/NQ-HĐND, Điều 3.1 a và b).', kind: 'source_fact', sourceIds: ['nq_29_2026_hdnd'], verification: { status: 'source_checked', checkedOn: '2026-12-15', note: 'Theo văn bản; chưa xác nhận cách kiểm tra giấy tờ tại chỗ.' } },
+          ],
+          rules: [{ text: 'Gửi xe (không thuộc phí vé): khoảng 10.000 đồng/xe máy, 30.000–50.000 đồng/ô tô theo Donatourist (2/2026).', kind: 'source_fact', sourceIds: ['donatourist_bach_dinh_2026'], verification: { status: 'partial', checkedOn: '2026-12-15', note: 'Không thuộc Nghị quyết 29/2026; mức giá lấy từ bài du lịch cũ, chưa xác nhận hiện hành với đơn vị quản lý.' } }],
           accessibility: [{ text: 'Có đường xe lên tới tiền sảnh và lối đi bộ 146 bậc tam cấp.', kind: 'source_fact', sourceIds: ['vi_wiki_bach_dinh', 'donatourist_bach_dinh_2026'], verification: { status: 'source_checked', checkedOn: '2026-12-15' } }],
         },
         groupIds: ['van-hoa-di-san'],
@@ -205,7 +208,7 @@
         verification: {
           status: 'editorial_research',
           checkedOn: '2026-12-12',
-          note: 'Giờ và giá đã đối chiếu nguồn 2025–2026 nhưng chưa xác nhận với đơn vị quản lý; nội quy và pin chưa xác minh; ảnh đã duyệt ở media. Chưa có tọa độ đủ điều kiện nên chưa hiện nút Maps.',
+          note: 'Phí vé theo Nghị quyết 29/2026 (hiệu lực 01/10/2026); giờ mở cửa còn mâu thuẫn giữa nguồn và chưa xác nhận với đơn vị quản lý; nội quy và pin chưa xác minh; ảnh đã duyệt ở media. Chưa có tọa độ đủ điều kiện nên chưa hiện nút Maps.',
         },
       },
 
@@ -292,7 +295,8 @@
         id: 'tuong-chua-kito-vua',
         destinationId: 'vung-tau',
         name: 'Tượng Chúa Kitô Vua',
-        mapsSearch: { query: 'Tượng Chúa Kitô Vua, Vũng Tàu', note: 'Kiểm tra 15/12/2026 qua Google Maps (xem hạn chế): đánh giá 4,6. Đây là liên kết tìm theo tên; điểm trên bản đồ dùng tọa độ đã xác minh riêng.' },
+        mapsSearch: { query: 'Tượng Chúa Kitô Vua, Vũng Tàu', note: 'Kiểm tra 15/12/2026 qua Google Maps (xem hạn chế): đánh giá 4,6. Đây là liên kết tìm theo tên.' },
+        mapsDirections: { url: 'https://www.google.com/maps/dir/?api=1&destination=T%C6%B0%E1%BB%A3ng+%C4%91%C3%A0i+Ch%C3%BAa+Kit%C3%B4', hint: 'Liên kết chỉ đường do Trung tâm Hành hương Chúa Kitô Vua đặt trên trang của Trung tâm; không phải tọa độ lối vào đã xác minh.', note: 'Trung tâm đặt nút Chỉ Đường đến tượng trên trang nội quy (kiểm tra 15/12/2026). Điểm đến theo tên.', sourceId: 'kitovungtau_noi_quy' },
         groupIds: ['canh-quan-kham-pha', 'van-hoa-di-san'],
         content: {
           copyType: 'editorial_draft',
@@ -301,22 +305,25 @@
           experiences: ['Gợi ý Dạo Việt: tìm hiểu kiến trúc và ý nghĩa tôn giáo; chỉ leo nếu nội quy và thể lực phù hợp.', 'Tầm nhìn/bên trong tượng chỉ khả thi khi khu vực tương ứng mở cửa.'],
           preparation: ['Chuẩn bị thể lực cho khoảng 800 bậc đá ngoài trời và 133 bậc xoắn ốc bên trong tượng.', 'Mang giày phù hợp, nước; kiểm tra nội quy, trang phục, giờ và khả năng tiếp cận.'],
         },
-        location: { address: { text: 'Núi Nhỏ, phường Vũng Tàu, TP. Hồ Chí Minh; cổng leo từ phía Bãi Sau theo đường Thùy Vân hoặc từ Bãi Trước theo đường Hạ Long (Wikipedia tiếng Việt, VnGuide).', sourceIds: ['vi_wiki_tuong_chua', 'vnguide_tuong_chua', 'vutago_tuong_chua_2026'], verification: { status: 'source_checked', checkedOn: '2026-12-15', note: 'Một số nguồn ghi phường 2 thay vì phường Vũng Tàu.' } }, coordinates: { latitude: 10.3265017, longitude: 107.0845208, pointType: 'attraction', sourceIds: ['osm_tuong_chua', 'vi_wiki_tuong_chua'], verifiedOn: '2026-12-15', verification: { status: 'verified', checkedOn: '2026-12-15', note: 'OpenStreetMap (way 235008112) và Wikipedia tiếng Việt lệch khoảng 60 m. VnGuide dùng một điểm khác (10,3309; 107,0851), cách khoảng 500 m; chưa giải thích được. Cần kiểm tra trên bản đồ trước khi giữ trạng thái verified. Kiểm tra trên bản đồ; chưa khảo sát thực địa.' } } },
+        location: { address: { text: 'Núi Nhỏ, phường Vũng Tàu, TP. Hồ Chí Minh; cổng leo từ phía Bãi Sau theo đường Thùy Vân hoặc từ Bãi Trước theo đường Hạ Long (Wikipedia tiếng Việt, VnGuide).', sourceIds: ['vi_wiki_tuong_chua', 'vnguide_tuong_chua', 'vutago_tuong_chua_2026'], verification: { status: 'source_checked', checkedOn: '2026-12-15', note: 'Một số nguồn ghi phường 2 thay vì phường Vũng Tàu.' } }, coordinateEvidence: { status: 'not_verified', latitude: 10.3265017, longitude: 107.0845208, pointType: 'attraction', sourceIds: ['osm_tuong_chua', 'vi_wiki_tuong_chua'], verifiedOn: '2026-12-15', verification: { status: 'partial', checkedOn: '2026-12-15', note: 'Không hiển thị như vị trí đã xác minh và không phải lối vào. OpenStreetMap (way 235008112) và Wikipedia tiếng Việt lệch khoảng 60 m. VnGuide dùng một điểm khác (10,3309; 107,0851), cách khoảng 500 m; chưa giải thích được. Điểm này là vị trí công trình, không phải cổng leo. Chưa khảo sát thực địa.' } } },
         facts: [
           { id: 'christ-statue-build-start', text: 'Wikipedia tiếng Việt ghi công việc khởi sự năm 1972, bị tạm ngưng năm 1973 do khiếu nại, đạt thỏa thuận năm 1974 và khánh thành ngày 1/12/1995.', kind: 'source_fact', sourceIds: ['vi_wiki_tuong_chua'], verification: { status: 'partial', checkedOn: '2026-12-15', note: 'Mốc khánh thành khác nhau: VUTAGO (7/2026) ghi 1/12/1994 khi hoàn tất hạng mục chính; VnGuide ghi 1993; VinWonders (8/2025) ghi 1994 nhưng chưa mở lại được. Cần đối chiếu hồ sơ trước khi chốt năm.' } },
           { id: 'christ-statue-height', text: 'VUTAGO và Vesun (2026) cùng ghi tượng cao 32 m, sải tay 18,4 m; bên trong có 133 bậc xoắn ốc.', kind: 'source_fact', sourceIds: ['vutago_tuong_chua_2026', 'vesun_tuong_chua_2026'], verification: { status: 'source_checked', checkedOn: '2026-12-15', note: 'Thông số theo bài du lịch 2026; chưa đối chiếu hồ sơ quản lý.' } },
           { id: 'christ-statue-outdoor-steps', text: 'Các bài du lịch ghi khoảng 800 bậc ngoài trời (VnGuide, VUTAGO), đến 811 bậc (Vesun, 2026).', kind: 'source_fact', sourceIds: ['vnguide_tuong_chua', 'vutago_tuong_chua_2026', 'vesun_tuong_chua_2026'], verification: { status: 'source_checked', checkedOn: '2026-12-15' } },
         ],
         practicalInfo: {
-          openingHours: { text: '7:00–17:00 hằng ngày; có nghỉ trưa.', kind: 'source_fact', sourceIds: ['vutago_tuong_chua_2026', 'vesun_tuong_chua_2026', 'vnguide_tuong_chua'], verification: { status: 'partial', checkedOn: '2026-12-15', note: 'VUTAGO (7/2026) ghi nghỉ trưa 11:30–13:00; Vesun (2026) ghi 11:30–13:30; VnGuide ghi khu vực đóng cửa lúc 17:00. ITTPA (2022) và VinWonders (8/2025) chưa mở lại được. Chưa xác nhận với Ban quản lý.' } },
+          openingHours: { text: '7:00–17:00 hằng ngày; có nghỉ trưa.', kind: 'source_fact', sourceIds: ['vutago_tuong_chua_2026', 'vesun_tuong_chua_2026', 'vnguide_tuong_chua'], verification: { status: 'partial', checkedOn: '2026-12-15', note: 'VUTAGO (7/2026) ghi nghỉ trưa 11:30–13:00; Vesun (2026) ghi 11:30–13:30; VnGuide ghi khu vực đóng cửa lúc 17:00. ITTPA (2022) và VinWonders (8/2025) chưa mở lại được. Trang nội quy của Trung tâm không ghi giờ tham quan; lịch Thánh lễ không dùng để suy giờ. Chưa xác nhận với Ban quản lý.' } },
           ticketPrices: [{ label: 'Vào cổng', amount: 0, currency: 'VND', text: 'Miễn phí vào cổng.', kind: 'source_fact', sourceIds: ['vutago_tuong_chua_2026'], verification: { status: 'source_checked', checkedOn: '2026-12-15', note: 'VUTAGO (7/2026). Thông tin thùng quyên góp tự nguyện chưa có nguồn đã mở lại nên không ghi.' } }],
           suggestedDuration: { value: 1.5, unit: 'giờ', text: 'Khoảng 1–2 giờ để leo bộ và tham quan.', kind: 'editorial_hint', sourceIds: [], verification: { status: 'editorial_research', checkedOn: '2026-12-15' } },
           accessibility: [{ text: 'Khoảng 800 bậc đá ngoài trời; bên trong tượng có 133 bậc xoắn ốc hẹp, một chiều.', kind: 'source_fact', sourceIds: ['vnat_vung_tau_48h', 'vnguide_tuong_chua'], verification: { status: 'source_checked', checkedOn: '2026-12-15' } }],
-          rules: [{ text: 'Vào trong tượng: bỏ giày dép, nón, túi xách bên ngoài. Nam mặc quần dài; nữ mặc váy hoặc quần dài qua gối và áo có tay.', kind: 'source_fact', sourceIds: ['vnguide_tuong_chua', 'vutago_tuong_chua_2026', 'vesun_tuong_chua_2026'], verification: { status: 'source_checked', checkedOn: '2026-12-15', note: 'VnGuide, VUTAGO và Vesun (2026) cùng mô tả quy định trang phục và bỏ giày dép. Chưa có văn bản của đơn vị quản lý.' } }],
+          rules: [
+            { text: 'Mặc trang phục lịch sự, kín đáo khi vào Trung tâm; trang phục vào tượng có hướng dẫn riêng trên trang nội quy của Trung tâm.', kind: 'source_fact', sourceIds: ['kitovungtau_noi_quy'], verification: { status: 'source_checked', checkedOn: '2026-12-15' } },
+            { text: 'Các bài du lịch ghi vào trong tượng bỏ giày dép, nón và túi xách bên ngoài; nội quy của Trung tâm không nêu điều này.', kind: 'source_fact', sourceIds: ['vnguide_tuong_chua', 'vutago_tuong_chua_2026', 'vesun_tuong_chua_2026'], verification: { status: 'partial', checkedOn: '2026-12-15', note: 'Theo bài du lịch; chưa có văn bản của đơn vị quản lý.' } },
+          ],
           safetyNotes: [{ text: 'Đường đá trơn khi mưa; VUTAGO khuyên hạn chế đi vào mùa mưa.', kind: 'source_fact', sourceIds: ['vutago_tuong_chua_2026'], verification: { status: 'source_checked', checkedOn: '2026-12-15' } }],
         },
         media: [], sources: ['vnat_vung_tau_48h'],
-        verification: { status: 'editorial_research', checkedOn: '2026-12-12', note: 'Giờ và quy định đã đối chiếu nguồn 2022–2026, chưa xác nhận với Ban quản lý; có tọa độ đủ điều kiện nên hiện nút Maps; ảnh/quyền chưa có (chờ Dot).' },
+        verification: { status: 'editorial_research', checkedOn: '2026-12-12', note: 'Giờ và quy định đã đối chiếu nguồn 2022–2026, chưa xác nhận với Ban quản lý. Nút chỉ đường là liên kết của Trung tâm; tọa độ tượng không dùng như lối vào. Ảnh/quyền chưa có (chờ Dot).' },
       },
       {
         id: 'dinh-than-thang-tam',
@@ -336,7 +343,7 @@
           experiences: ['Gợi ý Dạo Việt: tìm hiểu từng không gian thờ tự và câu chuyện cư dân làng biển trong khu vực được phép.', 'Nếu trùng dịp lễ, chỉ mô tả hoạt động sau khi xác minh lịch với Ban quản lý.'],
           preparation: ['Ăn mặc và ứng xử phù hợp nơi thờ tự; hỏi trước quy định chụp ảnh.', 'Kiểm tra giờ mở, khu vực được vào và lịch nghi lễ với Ban quản lý trước khi đi.'],
         },
-        location: { address: { text: '77A Hoàng Hoa Thám, phường Vũng Tàu, TP. Hồ Chí Minh (Wikipedia tiếng Việt; Lalago, 5/2025; Crystal Bay, 9/2024).', sourceIds: ['vi_wiki_dinh_thang_tam', 'lalago_dinh_thang_tam_2025', 'crystalbay_dinh_2024'], verification: { status: 'source_checked', checkedOn: '2026-12-15', note: 'Một blog 8/2024 ghi số 3 Hoàng Hoa Thám và giờ 6:00–18:00, không dùng. Nguồn cũ ghi phường Thắng Tam.' } }, coordinates: { latitude: 10.340239, longitude: 107.083051, pointType: 'attraction', sourceIds: ['wikidata_dinh_thang_tam', 'osm_dinh_thang_tam'], verifiedOn: '2026-12-15', verification: { status: 'verified', checkedOn: '2026-12-15', note: 'Wikidata Q138466306 (không có tham chiếu) và OpenStreetMap (way 221463920) lệch khoảng 10 m. Kiểm tra trên bản đồ; chưa khảo sát thực địa. Wikidata không có tham chiếu, nên chưa đạt hai nguồn độc lập; cần quyết định trước khi giữ verified.' } } },
+        location: { address: { text: '77A Hoàng Hoa Thám, phường Vũng Tàu, TP. Hồ Chí Minh (Wikipedia tiếng Việt; Lalago, 5/2025; Crystal Bay, 9/2024).', sourceIds: ['vi_wiki_dinh_thang_tam', 'lalago_dinh_thang_tam_2025', 'crystalbay_dinh_2024'], verification: { status: 'source_checked', checkedOn: '2026-12-15', note: 'Một blog 8/2024 ghi số 3 Hoàng Hoa Thám và giờ 6:00–18:00, không dùng. Nguồn cũ ghi phường Thắng Tam.' } }, coordinateEvidence: { status: 'not_verified', latitude: 10.340239, longitude: 107.083051, pointType: 'attraction', sourceIds: ['wikidata_dinh_thang_tam', 'osm_dinh_thang_tam'], verifiedOn: '2026-12-15', verification: { status: 'partial', checkedOn: '2026-12-15', note: 'Không hiển thị như vị trí đã xác minh; chưa đủ hai nguồn độc lập. Wikidata Q138466306 (không có tham chiếu) và OpenStreetMap (way 221463920) lệch khoảng 10 m. Kiểm tra trên bản đồ; chưa khảo sát thực địa. Wikidata không có tham chiếu, nên chưa đạt hai nguồn độc lập; cần quyết định trước khi giữ verified.' } } },
         facts: [
           { id: 'thang-tam-heritage-status', text: 'Đình thần Thắng Tam được công nhận là di tích lịch sử – văn hóa quốc gia ngày 25/3/1991 theo Quyết định 457 của Bộ Văn hóa – Thông tin.', kind: 'source_fact', sourceIds: ['vi_wiki_dinh_thang_tam'], verification: { status: 'source_checked', checkedOn: '2026-12-15' } },
           { id: 'thang-tam-founding', text: 'Wikipedia tiếng Việt ghi đình được khởi dựng đầu triều Minh Mạng, năm Canh Thìn (1820); tôn tạo năm 1835 và trùng tu năm 1965.', kind: 'source_fact', sourceIds: ['vi_wiki_dinh_thang_tam'], verification: { status: 'source_checked', checkedOn: '2026-12-15' } },
@@ -357,7 +364,7 @@
           rightsStatus: 'approved', sourceIds: ['vungtau_image_dinh_thang_tam'], year: '2014', note: 'Ảnh tư liệu năm 2014; đây là cổng vào đình, không khẳng định hiện trạng.',
           verification: { status: 'verified', checkedOn: '2026-12-15', note: 'Đối chiếu bản gốc do người dùng cung cấp với trang hồ sơ Commons; tối ưu hóa WebP, giảm kích thước, không crop.' },
         }], sources: ['vietnamnet_thangtam_2025'],
-        verification: { status: 'editorial_research', checkedOn: '2026-12-12', note: 'Giờ và giá đã đối chiếu nguồn 2024–2025 (chủ yếu blog), chưa xác nhận với Ban quản lý; tọa độ đủ điều kiện nên hiện nút Maps; ảnh đã duyệt ở media.' },
+        verification: { status: 'editorial_research', checkedOn: '2026-12-12', note: 'Giờ và giá đã đối chiếu nguồn 2024–2025 (chủ yếu blog), chưa xác nhận với Ban quản lý; chưa đủ nguồn độc lập để coi là vị trí đã xác minh, nên chỉ hiện liên kết tìm theo tên; ảnh đã duyệt ở media.' },
       },
     ],
     sources: [
@@ -462,6 +469,9 @@
       { id: 'lalago_dinh_thang_tam_2025', title: 'Viếng Đình Thần Thắng Tam Vũng Tàu: Cầu bình an, tài lộc cho năm mới', publisher: 'Lalago', url: 'https://lalago.vn/dinh-than-thang-tam/', publishedOn: '2025-05-12', checkedOn: '2026-12-15', scope: 'Địa chỉ 77A Hoàng Hoa Thám; giờ 7:00–11:30 và 13:30–17:00; miễn phí; quy định chụp ảnh.' },
       { id: 'crystalbay_dinh_2024', title: 'Đình thần Thắng Tam (Vũng Tàu): Hơn cả một điểm đến tâm linh', publisher: 'Crystal Bay', url: 'https://crystalbay.com/dinh-than-thang-tam-vung-tau-hon-ca-mot-diem-den-tam-linh-n51215.html', publishedOn: '2024-09-13', checkedOn: '2026-12-15', scope: 'Giờ 7:00–11:30 và 13:30–17:00; lễ hội Nghinh Ông 16–18 tháng 8 âm lịch; quy định trang phục và chụp ảnh.' },
       { id: 'crystalbay_top10_2024', title: 'Top 10 điểm đến tâm linh nổi tiếng ở thành phố Vũng Tàu', publisher: 'Crystal Bay', url: 'https://crystalbay.com/top-10-diem-den-tam-linh-noi-tieng-o-thanh-pho-vung-tau-n51007.html', publishedOn: '2024-08-27', checkedOn: '2026-12-15', scope: 'Chưa tái xác nhận trong lượt 15/12/2026. Ghi giờ 6:00–18:00 và địa chỉ số 3 Hoàng Hoa Thám, khác các nguồn khác; chỉ dùng để ghi nhận mâu thuẫn.' },
+      { id: 'nq_29_2026_hdnd', title: 'Nghị quyết 29/2026/NQ-HĐND quy định phí tham quan di tích lịch sử và các bảo tàng do Sở Văn hóa và Thể thao TP. Hồ Chí Minh quản lý (PDF, Công báo 303+304)', publisher: 'HĐND TP. Hồ Chí Minh', url: 'https://tphcm.cdnchinhphu.vn/document/2026/10/8/292026nq-hdnd-17914300272591444856588.pdf#page=2', publishedOn: '2026-08-27', checkedOn: '2026-12-15', scope: 'Điều 2.2: Bạch Dinh 30.000 đồng/người/lượt. Điều 3.1 a, b: miễn phí trẻ em, học sinh, sinh viên. Điều 6.1: hiệu lực từ 01/10/2026. Chỉ là phí vé, không gồm gửi xe.' },
+      { id: 'nq_29_2026_trang_van_ban', title: 'Văn bản số 29/2026/NQ-HĐND – Cổng văn bản điều hành TP. Hồ Chí Minh', publisher: 'Văn phòng UBND TP. Hồ Chí Minh', url: 'https://tphcm.chinhphu.vn/van-ban-dieu-hanh/5285.htm', publishedOn: '2026-08-27', checkedOn: '2026-12-15', scope: 'Xác nhận số ký hiệu, ngày ban hành 27/08/2026 và ngày có hiệu lực 01/10/2026.' },
+      { id: 'kitovungtau_noi_quy', title: 'Nội quy Khách tham quan – Trung tâm Hành hương Chúa Kitô Vua', publisher: 'Trung tâm Hành hương Chúa Kitô Vua', url: 'https://kitovungtau.com/page/noi-quy-khach-tham-quan.html', checkedOn: '2026-12-15', scope: 'Trang phục lịch sự, kín đáo; có hướng dẫn trang phục vào tượng; có nút Chỉ Đường đến tượng. Trang không ghi giờ tham quan; lịch Thánh lễ và chầu không dùng để suy giờ.' },
     ],
   };
 
@@ -477,6 +487,16 @@
     return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${point.latitude},${point.longitude}`)}`;
   }
 
+  // Liên kết chỉ đường do nguồn đặt (điểm đến theo tên); không phải tọa độ đã xác minh.
+  function buildGoogleMapsDirectionsUrl(place, sourceRecords = VUNG_TAU_DATA.sources) {
+    const directions = place && place.mapsDirections;
+    if (!directions || typeof directions.url !== 'string' || !/^https:\/\/www\.google\.com\/maps\/dir\/\?api=1&destination=[^&\s]+$/.test(directions.url)) return null;
+    if (typeof directions.hint !== 'string' || !directions.hint.trim() || !Array.isArray(sourceRecords)) return null;
+    const source = sourceRecords.find((item) => item.id === directions.sourceId);
+    if (!source || !source.url || !source.publisher || !/^\d{4}-\d{2}-\d{2}$/.test(source.checkedOn || '')) return null;
+    return directions.url;
+  }
+
   // Liên kết tìm kiếm theo tên và khu vực; không phải tọa độ đã xác minh.
   function buildGoogleMapsSearchUrl(place) {
     const query = place && place.mapsSearch && typeof place.mapsSearch.query === 'string' ? place.mapsSearch.query.trim() : '';
@@ -484,5 +504,5 @@
     return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
   }
 
-  return { VUNG_TAU_DATA, VUNG_TAU_COORDINATE_BOUNDS, VUNG_TAU_POINT_TYPES, buildGoogleMapsUrl, buildGoogleMapsSearchUrl };
+  return { VUNG_TAU_DATA, VUNG_TAU_COORDINATE_BOUNDS, VUNG_TAU_POINT_TYPES, buildGoogleMapsUrl, buildGoogleMapsDirectionsUrl, buildGoogleMapsSearchUrl };
 });

@@ -87,6 +87,12 @@ function validateData(data) {
     if (place.destinationId !== data.destination?.id) error(`${path}.destinationId`, 'must match destination.id');
     if (typeof place.name !== 'string' || !place.name.trim()) error(`${path}.name`, 'must be a non-empty string');
     if (!place.mapsSearch || typeof place.mapsSearch.query !== 'string' || !place.mapsSearch.query.trim()) error(`${path}.mapsSearch.query`, 'required Google Maps search query');
+    if (place.mapsDirections !== undefined) {
+      const directions = place.mapsDirections;
+      if (!directions || typeof directions.url !== 'string' || !/^https:\/\/www\.google\.com\/maps\/dir\/\?api=1&destination=[^&\s]+$/.test(directions.url)) error(`${path}.mapsDirections.url`, 'must be a Google Maps directions link to a named destination');
+      if (typeof directions?.hint !== 'string' || !directions.hint.trim()) error(`${path}.mapsDirections.hint`, 'required hint text');
+      if (!directions?.sourceId || !sourcesById.has(directions.sourceId)) error(`${path}.mapsDirections.sourceId`, 'must reference a known source');
+    }
 
     if (!Array.isArray(place.groupIds) || place.groupIds.length === 0) error(`${path}.groupIds`, 'must be a non-empty array');
     else {
