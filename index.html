@@ -3,90 +3,56 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dạo Việt — Đi chậm, nhìn kỹ từng vùng đất</title>
-  <meta name="description" content="Dạo Việt đưa bạn đi qua từng vùng đất bằng hành trình 3D: ảnh thật, mô tả, câu chuyện và mẹo đi lại của từng nơi.">
+  <title>Dạo Việt — Bắt đầu khám phá Đà Lạt</title>
+  <meta name="description" content="Khám phá Đà Lạt qua 15 địa danh và 4 nhóm trải nghiệm. Đọc câu chuyện từng nơi hoặc bắt đầu hành trình 3D cùng Dạo Việt.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="images/dalat-dawn.webp" type="image/webp" media="(min-aspect-ratio: 3/4)">
   <link rel="preload" as="image" href="images/dalat-dawn-tall.webp" type="image/webp" media="(max-aspect-ratio: 3/4)">
-  <link rel="stylesheet" href="css/brand.css">
+  <link rel="stylesheet" href="css/brand.css?v=20261215-review1">
+  <link rel="stylesheet" href="css/image-attributions.css?v=20261215-review1">
 </head>
 <body>
-
-  <!-- ============ THANH TRÊN CÙNG ============ -->
-  <header class="bar">
-    <a class="bar-logo" href="index.html">DẠO VIỆT</a>
-    <span class="bar-note">Đi chậm, nhìn kỹ</span>
-  </header>
-
-  <!-- ============ MỞ ĐẦU ============ -->
-  <section class="hero">
-    <div class="hero-bg" role="img" aria-label="Sương sớm phủ trên những rặng thông ở Đà Lạt"></div>
-    <div class="hero-inner">
-      <span class="badge">Hành trình 3D</span>
-      <h1>Đi chậm một chút, <span class="nw">Việt Nam</span> đẹp hơn bạn tưởng.</h1>
-      <p class="hero-desc">Mỗi vùng đất là một hành trình: ảnh chụp thật, vài con số đáng nhớ và những chi tiết chỉ thấy khi đi chậm.</p>
-      <div class="hero-actions">
-        <a class="btn-primary" href="dalat.html">Bắt đầu ở Đà Lạt →</a>
-        <a class="btn-ghost" href="dalat-3d.html">Vào thẳng hành trình 3D →</a>
+  <header class="bar"><a class="bar-logo" href="index.html">DẠO VIỆT</a><span class="bar-note">Đi chậm, nhìn kỹ</span></header>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-bg" role="img" aria-label="Sương sớm phủ trên những rặng thông ở Đà Lạt"></div>
+      <div class="hero-inner">
+        <p class="eyebrow">Một cách chậm rãi để hiểu nơi mình đến</p>
+        <h1 id="hero-title">Đi chậm một chút, <span class="nw">Việt Nam</span> đẹp hơn bạn tưởng.</h1>
+        <p class="hero-desc">Dạo Việt đưa bạn khám phá Đà Lạt qua <strong id="hero-place-count">15 địa danh</strong>, <strong id="hero-group-count">4 nhóm trải nghiệm</strong> và hành trình 3D — với hình ảnh, thông tin và câu chuyện riêng của từng nơi.</p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="dalat.html">Khám phá Đà Lạt <span aria-hidden="true">→</span></a>
+          <a class="btn-ghost" href="dalat-3d.html">Xem hành trình 3D</a>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ============ CÁC ĐIỂM ĐẾN (do js/dao-viet.js vẽ ra) ============ -->
-  <section class="places" id="noi-den">
-    <h2>Bạn muốn thức dậy ở đâu?</h2>
-    <p class="section-desc">Chọn một vùng đất để bắt đầu.</p>
-    <div class="place-grid" id="placeGrid"></div>
-  </section>
+    <section class="featured" id="diem-den" aria-labelledby="featured-title">
+      <div class="section-heading"><p class="eyebrow">Bắt đầu từ một nơi</p><h2 id="featured-title">Ba góc nhìn về Đà Lạt</h2><p class="section-desc">Chọn một địa danh để mở câu chuyện và thông tin tham quan của riêng nơi ấy.</p></div>
+      <div class="featured-grid" id="featuredGrid" aria-live="polite"></div>
+      <p class="all-places"><a href="dalat.html">Xem đủ <span id="all-place-count">15</span> địa danh và chọn một trong <span id="all-group-count">4</span> nhóm trải nghiệm <span aria-hidden="true">→</span></a></p>
+    </section>
 
-  <!-- ============ GIỚI THIỆU NGẮN ============ -->
-  <section class="intro" id="gioi-thieu">
-    <h2>Bạn sẽ thấy gì?</h2>
-    <ul class="intro-list">
-      <li class="intro-row">
-        <span class="intro-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="10" r="1.6"/><path d="M3.5 17l5-4.5 4 3.5 3-2.5 5 4"/></svg>
-        </span>
-        <div class="intro-body">
-          <h3 class="intro-title">Ảnh và góc nhìn</h3>
-          <p class="intro-desc">Ảnh và chú thích giúp bạn nhận ra từng địa danh.</p>
-        </div>
-      </li>
-      <li class="intro-row">
-        <span class="intro-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3.2 2"/></svg>
-        </span>
-        <div class="intro-body">
-          <h3 class="intro-title">Chọn thời điểm ghé thăm</h3>
-          <p class="intro-desc">Gợi ý thời điểm ghé thăm — từ sớm mai đến mùa hoa.</p>
-        </div>
-      </li>
-      <li class="intro-row">
-        <span class="intro-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 19V9a3 3 0 013-3h7"/><circle cx="7" cy="19" r="1.8"/><circle cx="17" cy="6" r="1.8"/></svg>
-        </span>
-        <div class="intro-body">
-          <h3 class="intro-title">Thông tin trước khi đi</h3>
-          <p class="intro-desc">Khoảng cách, độ cao và những điều thiết thực cho chuyến đi.</p>
-        </div>
-      </li>
-    </ul>
-  </section>
+    <section class="how" aria-labelledby="how-title">
+      <div class="section-heading"><p class="eyebrow">Khám phá theo cách của bạn</p><h2 id="how-title">Đọc, ngắm, rồi lên đường</h2></div>
+      <div class="how-grid">
+        <article><span class="how-index">01</span><h3>Hiểu từng địa danh</h3><p>Đọc phần giới thiệu, câu chuyện và lưu ý thực tế được biên soạn riêng cho từng nơi.</p></article>
+        <article><span class="how-index">02</span><h3>Nhìn từ nhiều góc</h3><p>Xem ảnh và chú thích để hình dung không gian, kiến trúc và cảnh quan trước chuyến đi.</p></article>
+        <article><span class="how-index">03</span><h3>Đi theo hành trình 3D</h3><p>Cuộn qua các điểm dừng trong tour 3D, hoặc chọn nhóm trải nghiệm phù hợp với mình.</p></article>
+      </div>
+    </section>
 
-  <!-- ============ CHÂN TRANG ============ -->
-  <footer class="footer">
-    <p class="footer-logo">DẠO VIỆT</p>
-    <p>Đi chậm, nhìn kỹ từng vùng đất.</p>
-    <p class="credit">
-      Ảnh mở đầu: <span class="author">Quang Nguyen Vinh</span> —
-      <a href="https://www.pexels.com/photo/scenic-view-of-mountains-during-dawn-2582526/" target="_blank" rel="noopener">Pexels</a>.
-      Thiết kế &amp; thực hiện: <span class="author">Hoàng Văn Minh</span>.<br>
-      <a href="lienhe.html">Liên hệ Dạo Việt</a>
-    </p>
-  </footer>
-
-  <script src="js/dao-viet.js"></script>
+    <section class="about" aria-labelledby="about-title">
+      <div class="about-copy"><p class="eyebrow">Về dự án</p><h2 id="about-title">Một lời mời nhìn kỹ hơn</h2><p>Dạo Việt là dự án khám phá các địa danh Việt Nam qua trang thông tin và hành trình tương tác. Mỗi nội dung hướng tới sự rõ ràng, hữu ích và có căn cứ; thông tin có thể thay đổi được trình bày thận trọng thay vì đoán thay người đi.</p><p>Dự án do <strong>Hoàng Văn Minh</strong> thiết kế và thực hiện.</p></div>
+      <aside class="next-journeys" aria-label="Các hành trình đang chuẩn bị"><p class="eyebrow">Những hành trình tiếp theo</p><div class="next-place"><h3>Vũng Tàu</h3><span>Đang chuẩn bị</span></div><div class="next-place"><h3>Hà Giang</h3><span>Đang chuẩn bị</span></div></aside>
+    </section>
+  </main>
+  <footer class="footer"><p class="footer-logo">DẠO VIỆT</p><p>Đi chậm, nhìn kỹ từng vùng đất.</p><details class="image-attributions-disclosure"><summary>Nguồn ảnh &amp; giấy phép</summary><div id="image-attributions-list"></div></details><p class="credit">Thiết kế &amp; thực hiện: <span class="author">Hoàng Văn Minh</span>.<br><a href="lienhe.html">Liên hệ Dạo Việt</a></p></footer>
+  <script src="data/dalat.js?v=20261215-review1" onerror="console.error('[Dạo Việt] Không tải được data/dalat.js', this.src)"></script>
+  <script src="js/dao-viet.js?v=20261215-review1" onerror="console.error('[Dạo Việt] Không tải được js/dao-viet.js', this.src)"></script>
+  <script src="data/image-attributions.js?v=20261215-review1" onerror="console.error('[Dạo Việt] Không tải được data/image-attributions.js', this.src)"></script>
+  <script>window.renderImageAttributions && window.renderImageAttributions(document.getElementById('image-attributions-list'), 'home');</script>
 </body>
 </html>
