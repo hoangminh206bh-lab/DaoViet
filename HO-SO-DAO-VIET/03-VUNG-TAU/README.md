@@ -1,6 +1,6 @@
 # Vũng Tàu — khảo sát khả năng mở rộng
 
-**Trạng thái:** Giai đoạn 2, đợt 1 — có đề xuất mô hình và file dữ liệu thử nghiệm riêng cho 3 POI, kèm validator Node.js. Chưa tích hợp vào website; chờ ChatGPT kiểm tra, không xây giao diện ở đợt này.
+**Trạng thái:** Giai đoạn 2, đợt 2 — mở rộng module dữ liệu riêng từ 3 lên đúng 8 POI ưu tiên, chuẩn hóa ba nhóm và validator. Chưa tích hợp vào website; chờ ChatGPT kiểm tra, không xây giao diện ở đợt này.
 
 ## Mục lục
 
@@ -8,7 +8,7 @@ Trong thư mục có **2 báo cáo nghiên cứu**; Giai đoạn 2, đợt 1 b�
 
 - [Khảo sát kiến trúc](khao-sat-kien-truc.md) — khảo sát mã nguồn Đà Lạt/khả năng mở rộng.
 - [Giai đoạn 1 — nghiên cứu và lựa chọn địa danh](01-nghien-cuu-va-lua-chon-dia-danh.md) — phạm vi 8+2 và nghiên cứu nội dung.
-- [Giai đoạn 2, đợt 1 — mô hình dữ liệu](giai-doan-2-dot-1-mo-hinh-du-lieu.md) — đề xuất schema, nguồn, test, rủi ro và dữ kiện còn thiếu.
+- [Giai đoạn 2 — mô hình dữ liệu (đợt 1–2)](giai-doan-2-dot-1-mo-hinh-du-lieu.md) — schema, nguồn, validator, quyết định tích hợp và dữ kiện còn thiếu.
 - [Module dữ liệu thử nghiệm](../../data/vung-tau.js) — 3 POI, chưa được website nạp.
 - [Script kiểm tra](../../scripts/check-vung-tau-data.js) — chạy bằng `node scripts/check-vung-tau-data.js` từ repo root.
 

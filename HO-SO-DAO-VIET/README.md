@@ -26,7 +26,7 @@ Cấu trúc sản phẩm được quyết định theo nhu cầu người dùng 
 | Trạng thái | Địa phương | Nội dung |
 |---|---|---|
 | **Đã có — Stable** | Đà Lạt | Bản tham chiếu đầu tiên: homepage, 15 địa danh, 4 nhóm, trang chi tiết, tour 3D và điều hướng. Hiện theo hướng bảo trì, sửa lỗi và tiếp nhận phản hồi; tránh redesign/tính năng mới nếu chưa có nhu cầu xác thực. |
-| **Giai đoạn 2, đợt 1 — chờ review** | Vũng Tàu | Giai đoạn 1 đã được chấp nhận; phạm vi là 8 ưu tiên (Bãi Sau, Bãi Trước, Tháp/Quảng trường Tam Thắng, Hải đăng, Nghinh Phong, Tượng Chúa, Bạch Dinh, Đình Thắng Tam) và 2 dự phòng (Thích Ca Phật Đài, Hồ Mây Park). Có mô hình đề xuất, module thử nghiệm 3 POI và validator Node.js; dữ liệu chưa được website nạp. Chờ ChatGPT review, chưa làm UI. |
+| **Giai đoạn 2, đợt 2 — chờ review** | Vũng Tàu | Giai đoạn 1 đã được chấp nhận; phạm vi là 8 ưu tiên (Bãi Sau, Bãi Trước, Tháp/Quảng trường Tam Thắng, Hải đăng, Nghinh Phong, Tượng Chúa, Bạch Dinh, Đình Thắng Tam) và 2 dự phòng (Thích Ca Phật Đài, Hồ Mây Park). Có mô hình đề xuất, module thử nghiệm 3 POI và validator Node.js; dữ liệu chưa được website nạp. Chờ ChatGPT review, chưa làm UI. |
 | **Đã thống nhất trong lộ trình, chưa triển khai** | Hà Giang | Địa phương tiếp theo sau khi Vũng Tàu được triển khai/đánh giá. Chưa có khảo sát hoặc báo cáo Hà Giang trong hồ sơ hiện có. |
 
 ## Trạng thái quyết định và tính năng
@@ -122,8 +122,8 @@ HO-SO-DAO-VIET/
 - [README Vũng Tàu](03-VUNG-TAU/README.md)
 - [Khảo sát kiến trúc Vũng Tàu](03-VUNG-TAU/khao-sat-kien-truc.md) — có ghi chú đối chiếu snapshot mã nguồn và giới hạn kết luận theo commit.
 - [Giai đoạn 1 — nghiên cứu và lựa chọn địa danh](03-VUNG-TAU/01-nghien-cuu-va-lua-chon-dia-danh.md) — phạm vi 8 ưu tiên + 2 dự phòng đã xác nhận, nội dung trải nghiệm, ảnh, phân nhóm và dữ liệu cần xác minh.
-- [Giai đoạn 2, đợt 1 — mô hình dữ liệu](03-VUNG-TAU/giai-doan-2-dot-1-mo-hinh-du-lieu.md) — quyết định schema, kiểm tra tối thiểu và giới hạn thử nghiệm.
-- [Module dữ liệu thử nghiệm](../data/vung-tau.js) và [script kiểm tra](../scripts/check-vung-tau-data.js) — chỉ 3 POI, không được website nạp.
+- [Giai đoạn 2 — mô hình dữ liệu (đợt 1–2)](03-VUNG-TAU/giai-doan-2-dot-1-mo-hinh-du-lieu.md) — schema, nguồn, validator, cách nạp plain script đề xuất và dữ liệu cần xác minh.
+- [Module dữ liệu thử nghiệm](../data/vung-tau.js) và [script kiểm tra](../scripts/check-vung-tau-data.js) — đúng 8 POI ưu tiên, chưa được website nạp.
 
 **Chưa có tài liệu độc lập:** `de-xuat-mo-hinh-du-lieu.md` và `ke-hoach-trien-khai.md`; đề xuất hiện nằm trong các mục tương ứng của khảo sát để tránh tạo bản sao.
 
