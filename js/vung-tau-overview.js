@@ -19,12 +19,14 @@
     'dinh-than-thang-tam': 'Không gian tín ngưỡng của cộng đồng làng biển và di sản địa phương.'
   };
   const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
-  let activeGroup = 'all';
-  const allButton = document.querySelector('.vt-filter[data-group="all"]');
   if (!Array.isArray(data.places) || !Array.isArray(data.groups)) {
     console.error('[Dạo Việt] Cấu trúc dữ liệu Vũng Tàu không hợp lệ.');
     return;
   }
+  const validGroups = new Set(data.groups.map((group) => group.id));
+  const requestedGroup = new URLSearchParams(window.location.search).get('nhom');
+  let activeGroup = validGroups.has(requestedGroup) ? requestedGroup : 'all';
+  const allButton = document.querySelector('.vt-filter[data-group="all"]');
   document.getElementById('total-count').textContent = String(data.places.length);
   allButton.querySelector('span').textContent = String(data.places.length);
   data.groups.forEach((group) => {
@@ -44,7 +46,8 @@
     const uniquePlaces = places.filter((place) => !seen.has(place.id) && seen.add(place.id));
     list.innerHTML = uniquePlaces.map((place, index) => {
       const tags = place.groupIds.map((id) => data.groups.find((item) => item.id === id)).filter(Boolean);
-      return `<article class="vt-card"><span class="vt-card-index">ĐIỂM DỪNG ${String(index + 1).padStart(2, '0')}</span><h3>${escapeHtml(place.name)}</h3><p>${escapeHtml(shortDescriptions[place.id] || 'Một điểm dừng để khám phá Vũng Tàu theo nhịp riêng.')}</p><div class="vt-tags" aria-label="Nhóm địa danh">${tags.map((tag) => `<span class="vt-tag">${escapeHtml(tag.name)}</span>`).join('')}</div></article>`;
+      const detailUrl = `vung-tau-diem-den.html?id=${encodeURIComponent(place.id)}${activeGroup === 'all' ? '' : `&nhom=${encodeURIComponent(activeGroup)}`}`;
+      return `<article class="vt-card" id="diem-${escapeHtml(place.id)}"><a class="vt-card-open" href="${detailUrl}" data-place-id="${escapeHtml(place.id)}"><span class="vt-card-index">ĐIỂM DỪNG ${String(index + 1).padStart(2, '0')}</span><h3>${escapeHtml(place.name)}</h3><p>${escapeHtml(shortDescriptions[place.id] || 'Một điểm dừng để khám phá Vũng Tàu theo nhịp riêng.')}</p><span class="vt-card-action">Khám phá địa danh <span aria-hidden="true">→</span></span><div class="vt-tags" aria-label="Nhóm địa danh">${tags.map((tag) => `<span class="vt-tag">${escapeHtml(tag.name)}</span>`).join('')}</div></a></article>`;
     }).join('');
     status.textContent = activeGroup === 'all'
       ? `Đang xem tất cả ${uniquePlaces.length} địa danh.`
@@ -55,9 +58,36 @@
       button.setAttribute('aria-pressed', String(active));
     });
   }
+  function syncGroupToUrl() {
+    const url = new URL(window.location.href);
+    if (activeGroup === 'all') url.searchParams.delete('nhom');
+    else url.searchParams.set('nhom', activeGroup);
+    window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
+  }
   document.querySelectorAll('.vt-filter').forEach((button) => button.addEventListener('click', () => {
     activeGroup = button.dataset.group;
+    syncGroupToUrl();
     render();
   }));
+  list.addEventListener('click', (event) => {
+    const link = event.target.closest('.vt-card-open');
+    if (link) {
+      try { window.sessionStorage.setItem('vung-tau-return-focus', link.dataset.placeId); } catch (_) { /* focus restore is an enhancement */ }
+    }
+  });
+  window.addEventListener('pageshow', () => {
+    const groupFromUrl = new URLSearchParams(window.location.search).get('nhom');
+    if (groupFromUrl === 'all' || validGroups.has(groupFromUrl)) activeGroup = groupFromUrl || 'all';
+    render();
+    let focusId = window.location.hash.startsWith('#diem-') ? window.location.hash.slice(6) : '';
+    try {
+      focusId = window.sessionStorage.getItem('vung-tau-return-focus') || focusId;
+      window.sessionStorage.removeItem('vung-tau-return-focus');
+    } catch (_) { /* focus restoration remains optional */ }
+    if (focusId) {
+      const target = document.querySelector(`[data-place-id="${CSS.escape(focusId)}"]`);
+      if (target) { target.focus({ preventScroll: true }); target.scrollIntoView({ block: 'center' }); }
+    }
+  });
   render();
 })();

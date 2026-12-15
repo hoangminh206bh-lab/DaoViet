@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1026">
+  <meta name="description" content="Câu chuyện và gợi ý khám phá từng địa danh ở Vũng Tàu cùng Dạo Việt.">
+  <title>Địa danh Vũng Tàu — Dạo Việt</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/vung-tau.css">
+  <link rel="stylesheet" href="css/vung-tau-detail.css">
+</head>
+<body class="vt-detail-page">
+  <header class="vt-header">
+    <a class="vt-logo" href="index.html" aria-label="Dạo Việt — về trang chủ">DẠO VIỆT</a>
+    <span class="vt-brandline">Đi chậm, nhìn kỹ</span>
+  </header>
+  <main id="detail-main" class="vtd-main" tabindex="-1">
+    <div id="detail-error" class="vtd-error" hidden role="alert">
+      <p class="vt-eyebrow">Chưa tìm thấy điểm dừng</p>
+      <h1>Địa danh này chưa có trong danh sách.</h1>
+      <p>Hãy quay lại danh sách Vũng Tàu để chọn một địa danh hợp lệ.</p>
+      <a id="error-return" class="vtd-back" href="vung-tau.html">← Quay lại danh sách</a>
+    </div>
+    <article id="detail-content" hidden>
+      <a id="detail-return" class="vtd-back" href="vung-tau.html">← Quay lại danh sách</a>
+      <header class="vtd-hero">
+        <p class="vt-eyebrow">Vũng Tàu · Đi chậm, nhìn kỹ</p>
+        <h1 id="detail-title"></h1>
+        <p id="detail-intro" class="vtd-intro"></p>
+        <div id="detail-groups" class="vt-tags" aria-label="Nhóm địa danh"></div>
+      </header>
+      <div class="vtd-columns">
+        <section class="vtd-section" aria-labelledby="experience-heading">
+          <p class="vt-eyebrow">Một cách để khám phá</p>
+          <h2 id="experience-heading">Trải nghiệm</h2>
+          <ul id="detail-experiences"></ul>
+        </section>
+        <section id="notes-section" class="vtd-section" aria-labelledby="notes-heading" hidden>
+          <p class="vt-eyebrow">Điều nên lưu tâm</p>
+          <h2 id="notes-heading">Lưu ý</h2>
+          <ul id="detail-notes"></ul>
+        </section>
+      </div>
+      <section id="facts-section" class="vtd-facts" aria-labelledby="facts-heading" hidden>
+        <p class="vt-eyebrow">Thông tin có nguồn</p>
+        <h2 id="facts-heading">Tìm hiểu thêm</h2>
+        <ul id="detail-facts"></ul>
+      </section>
+      <section id="sources-section" class="vtd-sources" aria-labelledby="sources-heading" hidden>
+        <h2 id="sources-heading">Nguồn tham khảo</h2>
+        <ol id="detail-sources"></ol>
+      </section>
+    </article>
+  </main>
+  <footer class="vt-footer"><a href="vung-tau.html">← Danh sách địa danh Vũng Tàu</a><p>Dạo Việt · Đi chậm, nhìn kỹ từng vùng đất.</p></footer>
+  <script src="data/vung-tau.js"></script>
+  <script src="js/vung-tau-detail.js"></script>
+</body>
+</html>
