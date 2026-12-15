@@ -44,11 +44,7 @@
   const verificationNotes = [];
 
   const introCitations = citeAll(place.sources);
-  const detailIntroductions = {
-    'bai-sau': 'Bãi Sau mang nhịp nghỉ dưỡng bên biển, khác với trải nghiệm dạo phố ven biển ở Bãi Trước. Cơ quan du lịch quốc gia gợi ý trải nghiệm bãi biển trong hành trình Vũng Tàu.',
-    'hai-dang-vung-tau': 'Hải đăng Vũng Tàu gắn với dấu ấn hàng hải và đường lên cao; đây là một điểm tham quan được cơ quan du lịch quốc gia giới thiệu.'
-  };
-  document.getElementById('detail-intro').innerHTML = `${escapeHtml(detailIntroductions[place.id] || place.content.introduction)} ${introCitations}`;
+  document.getElementById('detail-intro').innerHTML = `${escapeHtml(place.content.introduction)} ${introCitations}`;
   document.getElementById('detail-groups').innerHTML = place.groupIds.map((id) => data.groups.find((group) => group.id === id)).filter(Boolean).map((group) => `<span class="vt-tag">${escapeHtml(group.name)}</span>`).join('');
 
   // Google Maps: tọa độ đã xác minh thì mở đúng vị trí; chưa có thì dùng chỉ đường do nguồn đặt, hoặc tìm kiếm theo tên.
@@ -104,7 +100,7 @@
     if (label === 'Giờ mở cửa' || label === 'Vé và giá') {
       return item.verification?.status === 'partial'
         ? ['Nguồn khác nhau', 'vtd-pill-warn']
-        : ['Chưa xác nhận hiện hành', 'vtd-pill-warn'];
+        : ['Tham khảo trước chuyến đi', 'vtd-pill-warn'];
     }
     if (item.verification?.status === 'partial') return ['Nguồn khác nhau', 'vtd-pill-warn'];
     return ['Đã đối chiếu nguồn', 'vtd-pill-ok'];

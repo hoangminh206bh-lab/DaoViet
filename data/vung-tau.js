@@ -34,16 +34,10 @@
         groupIds: ['bien-do-pho'],
         content: {
           copyType: 'editorial_draft',
-          introduction: 'Bãi Sau là một phần quan trọng của trải nghiệm nghỉ dưỡng biển Vũng Tàu. Nguồn du lịch quốc gia gợi ý bãi biển như một hoạt động trong chuyến đi ngắn ngày; tình trạng từng đoạn bờ và tiện ích có thể đổi theo thời điểm.',
-          distinctiveness: 'Định hướng biên tập: kể nhịp sống nghỉ dưỡng bên biển, không gộp với trải nghiệm dạo đô thị của Bãi Trước.',
-          experiences: [
-            'Gợi ý Dạo Việt: chọn đoạn bờ đang mở để dạo hoặc nghỉ bên biển.',
-            'Chỉ cân nhắc xuống nước ở khu vực được phép và theo chỉ dẫn/cảnh báo tại chỗ.',
-          ],
-          preparation: [
-            'Kiểm tra thời tiết, tình trạng bãi và chỉ dẫn cứu hộ trong ngày.',
-            'Không coi nội dung tĩnh của website là cảnh báo biển theo thời gian thực.',
-          ],
+          introduction: "Dọc đường Thùy Vân, Bãi Sau cho bạn hai nhịp nghỉ: xuống bãi cát nghe sóng hoặc dạo công viên ven biển. Ghé buổi sớm nếu muốn ngắm bình minh, rồi đi bộ về phía quảng trường Tam Thắng.",
+          distinctiveness: "Một dải bãi tắm hướng ra biển Đông, thích hợp dành thời gian bên cát và sóng.",
+          experiences: ["Dạo công viên ven biển rồi dừng ở đoạn bãi có cứu hộ nếu muốn tắm.", "Từ bãi cát, đi bộ đến quảng trường Tam Thắng để đổi góc nhìn về phía thành phố."],
+          preparation: ["Quan sát cờ cảnh báo và hỏi nhân viên cứu hộ trước khi xuống nước.", "Mang nước, chống nắng và chọn lối công cộng đang mở."],
         },
         location: {
           address: {
@@ -59,10 +53,10 @@
         facts: [
           {
             id: 'bai-sau-short-break-context',
-            text: 'Bãi biển là một trong các trải nghiệm được gợi ý trong lịch trình ngắn ngày ở Vũng Tàu.',
+            text: "Dự án chỉnh trang đường Thùy Vân khánh thành ngày 19/12/2025. Công viên ven biển kéo dài khoảng 3,2 km dọc Bãi Sau.",
             kind: 'source_fact',
-            sourceIds: ['vnat_vung_tau_48h'],
-            verification: { status: 'partial', checkedOn: '2026-12-15', note: 'VNAT không mở lại được khi kiểm tra 15/12/2026 (trang trả nội dung rỗng); chưa xác nhận lại.' },
+            sourceIds: ["baovanhoa_thuy_van_2025"],
+            verification: { status: 'source_checked', checkedOn: '2026-12-15' },
           },
           {
             id: 'bai-sau-safety-context',
@@ -89,16 +83,10 @@
         groupIds: ['bien-do-pho'],
         content: {
           copyType: 'editorial_draft',
-          introduction: 'Quảng trường Tam Thắng là không gian công cộng mới bên Bãi Sau, với cụm tháp là điểm nhấn kiến trúc đương đại. Công trình được báo chí ghi nhận khánh thành ngày 2/9/2025.',
-          distinctiveness: 'Định hướng biên tập: giới thiệu diện mạo Vũng Tàu hiện đại, tách biệt với bờ biển nghỉ dưỡng và các di tích lịch sử.',
-          experiences: [
-            'Gợi ý Dạo Việt: quan sát nhịp cột, vật liệu và cách quảng trường mở ra phía biển.',
-            'Chỉ nêu hoạt động/sự kiện cụ thể nếu có lịch chính thức được kiểm tra.',
-          ],
-          preparation: [
-            'Ảnh đại diện cần phản ánh công trình hoàn thiện, không dùng phối cảnh hoặc ảnh thi công làm hiện trạng.',
-            'Giờ mở, lịch nhạc nước, tiện ích và khu vực đang hoạt động chưa được xác minh.',
-          ],
+          introduction: "Giữa tuyến dạo Thùy Vân, những hàng trụ cao dần của tháp Tam Thắng hướng ra Bãi Sau. Đứng xa để thấy dáng tháp và cả quảng trường; đi lại gần để nhìn màu gốm thay đổi theo ánh sáng.",
+          distinctiveness: "Một quảng trường mở ra biển, nơi có thể nhìn công trình từ cả phía phố lẫn bờ cát.",
+          experiences: ["Thử nhìn tháp từ hai phía: dọc đường Thùy Vân và từ lối đi ven biển.", "Nếu ghé lúc chạng vạng, dành thời gian ngắm quảng trường lên đèn; đừng lên lịch dựa vào một suất nhạc nước chưa xác nhận."],
+          preparation: ["Đi theo lối mở cho khách; kiểm tra thông báo tại chỗ nếu ghé đúng dịp sự kiện."],
         },
         location: {
           address: {
@@ -114,17 +102,17 @@
         facts: [
           {
             id: 'tam-thang-opening-date',
-            text: 'Quảng trường được khánh thành ngày 2/9/2025.',
+            text: "Quảng trường Tam Thắng khánh thành ngày 2/9/2025; dự án chỉnh trang trục Thùy Vân (gồm khu tháp và công viên ven biển) khánh thành ngày 19/12/2025.",
             kind: 'source_fact',
-            sourceIds: ['tamthang_sggp_2025'],
-            verification: { status: 'source_checked', checkedOn: '2026-12-12' },
+            sourceIds: ["baovanhoa_tam_thang_quoc_khanh", "baovanhoa_thuy_van_2025"],
+            verification: { status: 'source_checked', checkedOn: '2026-12-15' },
           },
           {
             id: 'tam-thang-pillar-count-height',
-            text: 'Báo chí mô tả tháp gồm 143 trụ, cao khoảng 4,55–34,25 m; số liệu kỹ thuật nên đối chiếu hồ sơ công trình nếu cần độ chính xác thiết kế.',
+            text: "Tháp có 143 trụ với độ cao tăng dần, gợi hình ba mũi thuyền hướng ra biển.",
             kind: 'source_fact',
-            sourceIds: ['tamthang_sggp_2025', 'tamthang_tinnhanh_2025'],
-            verification: { status: 'source_checked', checkedOn: '2026-12-12', note: 'Số liệu báo chí, chưa đối chiếu hồ sơ thiết kế/hoàn công.' },
+            sourceIds: ["baovanhoa_tam_thang_quoc_khanh"],
+            verification: { status: 'source_checked', checkedOn: '2026-12-15' },
           },
         ],
         media: [],
@@ -152,16 +140,10 @@
         groupIds: ['van-hoa-di-san'],
         content: {
           copyType: 'editorial_draft',
-          introduction: 'Bạch Dinh là di tích kiến trúc gắn với lịch sử Vũng Tàu. Cơ quan du lịch quốc gia mô tả công trình được người Pháp xây vào cuối thế kỷ XIX theo kiến trúc châu Âu.',
-          distinctiveness: 'Định hướng biên tập: đọc dấu tích lịch sử qua kiến trúc và tư liệu tại chỗ; không dùng cùng cách kể với quảng trường đương đại.',
-          experiences: [
-            'Gợi ý Dạo Việt: quan sát kiến trúc và nội dung trưng bày trong phạm vi được phép.',
-            'Kết nối câu chuyện địa điểm với cảnh quan Bãi Trước nếu tuyến và khả năng tiếp cận phù hợp.',
-          ],
-          preparation: [
-            'Xác nhận khu vực mở cửa, nội quy chụp ảnh và tiếp cận bậc/dốc với đơn vị quản lý.',
-            'Xác nhận lại giờ mở và giá vé tại chỗ trước chuyến đi.',
-          ],
+          introduction: "Nằm trên sườn Núi Lớn, Bạch Dinh nổi lên với tường trắng, mái ngói và hàng cửa vòm. Đây là điểm dừng để xem kiến trúc dinh thự và tìm hiểu một lát cắt lịch sử của Vũng Tàu.",
+          distinctiveness: "Một di tích trên sườn núi nhìn về phía Bãi Trước, phù hợp cho chuyến đi chậm.",
+          experiences: ["Dành một vòng quan sát mặt tiền và cửa vòm trước khi vào khu trưng bày mở cho khách.", "Có thể ghép Bạch Dinh với một đoạn dạo Bãi Trước trong cùng buổi."],
+          preparation: ["Kiểm tra giờ mở cửa và quy định chụp ảnh tại di tích.", "Lối đi có dốc và bậc; chọn giày bám tốt, nhất là sau mưa."],
         },
         location: {
           address: {
@@ -223,13 +205,13 @@
         groupIds: ['bien-do-pho'],
         content: {
           copyType: 'editorial_draft',
-          introduction: 'Bãi Trước nằm trên dải bờ biển đô thị được VNAT giới thiệu cùng tuyến cà phê ven biển từ Bãi Trước đến Bãi Dâu. Đây là một trải nghiệm dạo phố và nhìn biển, không mặc định là bãi tắm.',
-          distinctiveness: 'Khác Bãi Sau thiên nghỉ dưỡng biển, Bãi Trước được kể qua nhịp đi chậm giữa phố, bờ biển và các điểm dừng ven đường.',
-          experiences: ['Gợi ý Dạo Việt: chọn một đoạn promenade phù hợp để dạo, quan sát thành phố và biển.', 'VNAT gợi ý tuyến cà phê ven biển; không đảm bảo quán cụ thể còn hoạt động.'],
-          preparation: ['Kiểm tra lối đi và tình hình giao thông tại chỗ.', 'Không coi đây là khu bơi an toàn nếu chưa có chỉ dẫn chính thức.'],
+          introduction: "Bãi Trước ôm một vịnh nhỏ giữa Núi Lớn và Núi Nhỏ. Đi dọc đường Quang Trung để nhìn thuyền neo trong vịnh; cuối buổi chiều, tìm một chỗ thoáng để ngắm mặt trời lặn.",
+          distinctiveness: "Bờ vịnh và phố nằm sát nhau; đây là điểm đi bộ ngắm biển, không phải lựa chọn mặc định để tắm.",
+          experiences: ["Dạo một đoạn ven biển, rồi ghé quán nước nếu muốn ngồi nhìn vịnh lâu hơn.", "Có thể nối chuyến dạo với Bạch Dinh nếu đi theo hướng đường Trần Phú."],
+          preparation: ["Công viên đang được chỉnh trang; chọn lối đi mở và tránh đoạn rào chắn.", "Nếu muốn tắm biển, chọn bãi tắm có cứu hộ và làm theo chỉ dẫn tại chỗ."],
         },
         location: { address: { text: 'Dải bờ biển Bãi Trước; nguồn VNAT nhắc tuyến ven biển Trần Phú và Quang Trung.', sourceIds: ['vnat_vung_tau_48h', 'vnat_city_vung_tau_2021'], verification: { status: 'partial', checkedOn: '2026-12-12', note: 'Chưa xác định pin tuyến đi bộ/lối vào cụ thể.' } } },
-        facts: [{ id: 'bai-truoc-urban-waterfront', text: 'VNAT gợi ý cà phê dọc tuyến ven biển từ Bãi Trước đến Bãi Dâu; nguồn du lịch địa phương mô tả Bãi Trước có thể ngắm mặt trời lặn.', kind: 'source_fact', sourceIds: ['vnat_vung_tau_48h', 'vnat_city_vung_tau_2021'], verification: { status: 'partial', checkedOn: '2026-12-15', note: 'VNAT không mở lại được khi kiểm tra 15/12/2026 (trang trả nội dung rỗng); chưa xác nhận lại.' } }],
+        facts: [{ id: 'bai-truoc-urban-waterfront', text: "Phường Vũng Tàu đang chỉnh trang công viên Bãi Trước; Ban Quản lý dự án dự kiến đưa công trình vào phục vụ từ 1/1/2027. Đây là kế hoạch, chưa phải xác nhận đã mở lại.", kind: 'source_fact', sourceIds: ["ttbc_hcm_bai_truoc_2026"], verification: { status: 'source_checked', checkedOn: '2026-12-15' } }],
         media: [], sources: ['vnat_vung_tau_48h', 'vnat_city_vung_tau_2021'],
         verification: { status: 'editorial_research', checkedOn: '2026-12-12', note: 'Chưa khảo sát lối đi, pin tuyến, access, tiện ích hoặc ảnh/quyền.' },
       },
@@ -248,10 +230,10 @@
         groupIds: ['canh-quan-kham-pha'],
         content: {
           copyType: 'editorial_draft',
-          introduction: 'Hải đăng Vũng Tàu là địa danh được VNAT liệt kê trong các điểm tham quan thành phố. Trải nghiệm ở đây kết hợp tìm hiểu dấu ấn hàng hải với địa hình đường lên cao; quyền vào trong tháp chưa xác minh.',
-          distinctiveness: 'Khác Mũi Nghinh Phong là địa hình bờ biển mở, Hải đăng gắn với công trình dẫn đường hàng hải và góc nhìn từ cao.',
-          experiences: ['Gợi ý Dạo Việt: tìm hiểu vai trò hải đăng và quan sát cảnh quan từ khu vực công cộng được phép.', 'Không hứa hẹn mở cửa nội thất hay tầm nhìn cụ thể khi chưa xác minh điều kiện vận hành.'],
-          preparation: ['Xác minh tuyến vào, giờ leo tháp và khu vực khách được phép với đơn vị quản lý.', 'Chuẩn bị giày phù hợp đường dốc; theo dõi thời tiết.'],
+          introduction: "Ngọn tháp trắng đứng trên Núi Nhỏ, cuối một đoạn đường dốc uốn qua sườn cây. Lên đây để nhìn từ cao xuống phố biển và tìm hiểu công trình từng dẫn đường cho tàu thuyền.",
+          distinctiveness: "Một điểm ngắm thành phố từ trên cao, với dấu ấn hàng hải thay vì không gian bãi tắm.",
+          experiences: ["Quan sát tháp từ khu vực mở cho khách, rồi tìm một góc nhìn về phố biển.", "Nếu đi bộ lên, dành thời gian nghỉ dọc đường; không cần vào trong tháp để ngắm cảnh."],
+          preparation: ["Đường có dốc, cua và có thể trơn khi mưa. Kiểm tra thông báo giao thông trước khi lên.", "Không mặc định khách được leo vào bên trong ngọn tháp."],
         },
         location: { address: { text: '40 Hải Đăng, Phường Vũng Tàu, TP. Hồ Chí Minh (vungtau.travel, 5/2026); lối lên từ đường Hạ Long, rẽ vào đường Hải Đăng.', sourceIds: ['vungtau_travel_hai_dang_2026', 'vi_wiki_hai_dang'], verification: { status: 'source_checked', checkedOn: '2026-12-15', note: 'Một số nguồn chỉ ghi đỉnh Núi Nhỏ; cổng vào và bãi gửi xe chưa khảo sát.' } } },
         facts: [{ id: 'hai-dang-built-1862', text: 'Wikipedia tiếng Việt ghi hải đăng do người Pháp khánh thành ngày 15/8/1862; tháp hình trụ cao 18 m. Sau lần xây lại năm 1913, độ cao công trình so với mặt biển là 170 m.', kind: 'source_fact', sourceIds: ['vi_wiki_hai_dang'], verification: { status: 'source_checked', checkedOn: '2026-12-15' } }, { id: 'lighthouse-listed-attraction', text: 'VNAT liệt kê Hải đăng trong nhóm điểm tham quan ở Vũng Tàu; bài VNAT về Đồi Con Heo mô tả đây là một biểu tượng của thành phố biển.', kind: 'source_fact', sourceIds: ['vnat_vung_tau_48h', 'vnat_doi_con_heo_2019'], verification: { status: 'partial', checkedOn: '2026-12-15', note: 'VNAT không mở lại được khi kiểm tra 15/12/2026 (trang trả nội dung rỗng); chưa xác nhận lại.' } }],
@@ -278,10 +260,10 @@
         groupIds: ['canh-quan-kham-pha'],
         content: {
           copyType: 'editorial_draft',
-          introduction: 'Mũi Nghinh Phong là điểm cảnh quan ven biển thường được kết hợp trong hành trình với Tượng Chúa Kitô Vua. Địa hình nơi đất liền nhô ra biển tạo trải nghiệm khác với dạo bờ biển đô thị.',
-          distinctiveness: 'Trọng tâm là khám phá địa hình và cảm nhận gió/sóng ở mũi đất, không phải tắm biển hay leo lên công trình.',
-          experiences: ['Gợi ý Dạo Việt: quan sát đường bờ và địa hình từ lối được phép, chọn điểm dừng an toàn.', 'Có thể cân nhắc ghép với Tượng Chúa nếu thời gian, tuyến và điều kiện sức khỏe phù hợp.'],
-          preparation: ['Kiểm tra lối mở, gió, sóng và mưa tại chỗ; tránh mép đá/trơn trượt.', 'Không xuống nước tại nơi chưa được xác nhận là khu tắm an toàn.'],
+          introduction: "Ở Mũi Nghinh Phong, đường bờ đá nhô ra phía biển, mở góc nhìn rộng về sóng và sườn núi. Trải nghiệm đáng nhất là dừng lại ở một chỗ an toàn, nhìn đường viền bờ biển và nghe gió.",
+          distinctiveness: "Mũi đất nhiều gió, hợp ngắm cảnh từ bờ hơn là xuống nước hay leo mép đá.",
+          experiences: ["Ngắm biển từ lối đi được phép, giữ khoảng cách với mép đá.", "Nếu đi cùng Tượng Chúa trên Núi Nhỏ, dành riêng thời gian cho đoạn leo bậc."],
+          preparation: ["Tránh lối đá ướt và dừng lại nếu gió mạnh hoặc mưa.", "Không vượt rào, xuống bãi vắng hoặc xuống nước ở khu vực không có chỉ dẫn."],
         },
         location: { address: { text: 'Khu đường Hạ Long/Núi Nhỏ theo nguồn du lịch; pin và lối vào hiện hành chưa xác minh.', sourceIds: ['vnat_vung_tau_48h', 'ba_vung_tau_hai_ngay_2024'], verification: { status: 'partial', checkedOn: '2026-12-12', note: 'Không dùng geotag ảnh làm pin mũi hoặc cổng.' } } },
         facts: [{ id: 'nghinh-phong-near-christ-statue', text: 'VNAT mô tả Mũi Nghinh Phong ở gần Tượng Chúa và thường được du khách kết hợp trong cùng chuyến tham quan.', kind: 'source_fact', sourceIds: ['vnat_vung_tau_48h'], verification: { status: 'partial', checkedOn: '2026-12-15', note: 'VNAT không mở lại được khi kiểm tra 15/12/2026 (trang trả nội dung rỗng); chưa xác nhận lại.' } }],
@@ -310,14 +292,14 @@
         groupIds: ['canh-quan-kham-pha', 'van-hoa-di-san'],
         content: {
           copyType: 'editorial_draft',
-          introduction: 'Tượng Chúa Kitô Vua trên Núi Nhỏ là công trình tôn giáo và dấu mốc nhận diện Vũng Tàu. VNAT mô tả cầu thang bên trong dẫn lên vị trí cao có thể nhìn ra biển và thành phố.',
-          distinctiveness: 'Điểm này có hành trình leo bậc và bối cảnh tôn giáo; khác quảng trường hiện đại hay viewpoint tự nhiên.',
-          experiences: ['Gợi ý Dạo Việt: tìm hiểu kiến trúc và ý nghĩa tôn giáo; chỉ leo nếu nội quy và thể lực phù hợp.', 'Tầm nhìn/bên trong tượng chỉ khả thi khi khu vực tương ứng mở cửa.'],
-          preparation: ['Chuẩn bị thể lực cho khoảng 800 bậc đá ngoài trời và 133 bậc xoắn ốc bên trong tượng.', 'Mang giày phù hợp, nước; kiểm tra nội quy, trang phục, giờ và khả năng tiếp cận.'],
+          introduction: "Tượng Chúa Kitô Vua đứng trên Núi Nhỏ. Lối bậc đá đi qua Trung tâm Hành hương; khi khu vực bên trong mở cho khách, cầu thang xoắn dẫn lên phần vai tượng nhìn ra biển.",
+          distinctiveness: "Đây vừa là chuyến leo bậc ngắm cảnh, vừa là nơi hành hương cần giữ sự yên tĩnh.",
+          experiences: ["Đi chậm, dành thời gian nghỉ ở các điểm dừng dọc lối lên.", "Nếu vào bên trong tượng, làm theo hướng dẫn của Trung tâm; không cần leo tiếp nếu không thoải mái."],
+          preparation: ["Chọn giày bám tốt, mang nước và mặc trang phục kín đáo.", "Xem nội quy trước chuyến đi; giờ tham quan không đồng nhất với giờ Thánh lễ."],
         },
         location: { address: { text: 'Núi Nhỏ, phường Vũng Tàu, TP. Hồ Chí Minh; cổng leo từ phía Bãi Sau theo đường Thùy Vân hoặc từ Bãi Trước theo đường Hạ Long (Wikipedia tiếng Việt, VnGuide).', sourceIds: ['vi_wiki_tuong_chua', 'vnguide_tuong_chua', 'vutago_tuong_chua_2026'], verification: { status: 'source_checked', checkedOn: '2026-12-15', note: 'Một số nguồn ghi phường 2 thay vì phường Vũng Tàu.' } }, coordinateEvidence: { status: 'not_verified', latitude: 10.3265017, longitude: 107.0845208, pointType: 'attraction', sourceIds: ['osm_tuong_chua', 'vi_wiki_tuong_chua'], verifiedOn: '2026-12-15', verification: { status: 'partial', checkedOn: '2026-12-15', note: 'Không hiển thị như vị trí đã xác minh và không phải lối vào. OpenStreetMap (way 235008112) và Wikipedia tiếng Việt lệch khoảng 60 m. VnGuide dùng một điểm khác (10,3309; 107,0851), cách khoảng 500 m; chưa giải thích được. Điểm này là vị trí công trình, không phải cổng leo. Chưa khảo sát thực địa.' } } },
         facts: [
-          { id: 'christ-statue-build-start', text: 'Wikipedia tiếng Việt ghi công việc khởi sự năm 1972, bị tạm ngưng năm 1973 do khiếu nại, đạt thỏa thuận năm 1974 và khánh thành ngày 1/12/1995.', kind: 'source_fact', sourceIds: ['vi_wiki_tuong_chua'], verification: { status: 'partial', checkedOn: '2026-12-15', note: 'Mốc khánh thành khác nhau: VUTAGO (7/2026) ghi 1/12/1994 khi hoàn tất hạng mục chính; VnGuide ghi 1993; VinWonders (8/2025) ghi 1994 nhưng chưa mở lại được. Cần đối chiếu hồ sơ trước khi chốt năm.' } },
+          { id: 'christ-statue-build-start', text: 'Theo Trung tâm Hành hương, tượng chính thức khởi công năm 1974 và được làm phép khánh thành ngày 24/11/1994.', kind: 'source_fact', sourceIds: ['kitovungtau_lich_su'], verification: { status: 'source_checked', checkedOn: '2026-12-15' } },
           { id: 'christ-statue-height', text: 'VUTAGO và Vesun (2026) cùng ghi tượng cao 32 m, sải tay 18,4 m; bên trong có 133 bậc xoắn ốc.', kind: 'source_fact', sourceIds: ['vutago_tuong_chua_2026', 'vesun_tuong_chua_2026'], verification: { status: 'source_checked', checkedOn: '2026-12-15', note: 'Thông số theo bài du lịch 2026; chưa đối chiếu hồ sơ quản lý.' } },
           { id: 'christ-statue-outdoor-steps', text: 'Các bài du lịch ghi khoảng 800 bậc ngoài trời (VnGuide, VUTAGO), đến 811 bậc (Vesun, 2026).', kind: 'source_fact', sourceIds: ['vnguide_tuong_chua', 'vutago_tuong_chua_2026', 'vesun_tuong_chua_2026'], verification: { status: 'source_checked', checkedOn: '2026-12-15' } },
         ],
@@ -348,10 +330,10 @@
         groupIds: ['van-hoa-di-san'],
         content: {
           copyType: 'editorial_draft',
-          introduction: 'Đình thần Thắng Tam là quần thể tín ngưỡng gắn với cộng đồng làng biển, gồm đình, Lăng Ông Nam Hải và Miếu Bà Ngũ Hành theo nguồn báo chí dẫn Ban quản lý.',
-          distinctiveness: 'Khác Bạch Dinh là kiến trúc dinh thự, nơi đây kể bản sắc tín ngưỡng và đời sống cư dân biển; nội dung nghi lễ cần tôn trọng cộng đồng thực hành.',
-          experiences: ['Gợi ý Dạo Việt: tìm hiểu từng không gian thờ tự và câu chuyện cư dân làng biển trong khu vực được phép.', 'Nếu trùng dịp lễ, chỉ mô tả hoạt động sau khi xác minh lịch với Ban quản lý.'],
-          preparation: ['Ăn mặc và ứng xử phù hợp nơi thờ tự; hỏi trước quy định chụp ảnh.', 'Kiểm tra giờ mở, khu vực được vào và lịch nghi lễ với Ban quản lý trước khi đi.'],
+          introduction: "Đình thần Thắng Tam, Lăng Ông Nam Hải và Miếu Bà Ngũ Hành cùng kể câu chuyện tín ngưỡng của cư dân Vũng Tàu. Dành thời gian phân biệt ba không gian thờ tự thay vì chỉ ghé qua cổng đình.",
+          distinctiveness: "Một quần thể tín ngưỡng của làng biển, không phải không gian trưng bày thông thường.",
+          experiences: ["Quan sát mái ngói, sân đình và biển giới thiệu ở những khu mở cho khách.", "Nếu đến đúng dịp lễ, giữ khoảng cách và làm theo hướng dẫn của người phụ trách."],
+          preparation: ["Ăn mặc lịch sự, nói khẽ và hỏi trước khi chụp ảnh ở khu thờ tự.", "Kiểm tra lịch nghi lễ nếu muốn ghé vào dịp lễ hội."],
         },
         location: { address: { text: '77A Hoàng Hoa Thám, phường Vũng Tàu, TP. Hồ Chí Minh (Wikipedia tiếng Việt; Lalago, 5/2025; Crystal Bay, 9/2024).', sourceIds: ['vi_wiki_dinh_thang_tam', 'lalago_dinh_thang_tam_2025', 'crystalbay_dinh_2024'], verification: { status: 'source_checked', checkedOn: '2026-12-15', note: 'Một blog 8/2024 ghi số 3 Hoàng Hoa Thám và giờ 6:00–18:00, không dùng. Nguồn cũ ghi phường Thắng Tam.' } }, coordinateEvidence: { status: 'not_verified', latitude: 10.340239, longitude: 107.083051, pointType: 'attraction', sourceIds: ['wikidata_dinh_thang_tam', 'osm_dinh_thang_tam'], verifiedOn: '2026-12-15', verification: { status: 'partial', checkedOn: '2026-12-15', note: 'Không hiển thị như vị trí đã xác minh; chưa đủ hai nguồn độc lập. Wikidata Q138466306 (không có tham chiếu) và OpenStreetMap (way 221463920) lệch khoảng 10 m. Kiểm tra trên bản đồ; chưa khảo sát thực địa. Wikidata không có tham chiếu, nên chưa đạt hai nguồn độc lập; cần quyết định trước khi giữ verified.' } } },
         facts: [
@@ -486,6 +468,10 @@
       { id: 'crystalbay_top10_2024', title: 'Top 10 điểm đến tâm linh nổi tiếng ở thành phố Vũng Tàu', publisher: 'Crystal Bay', url: 'https://crystalbay.com/top-10-diem-den-tam-linh-noi-tieng-o-thanh-pho-vung-tau-n51007.html', publishedOn: '2024-08-27', checkedOn: '2026-12-15', scope: 'Chưa tái xác nhận trong lượt 15/12/2026. Ghi giờ 6:00–18:00 và địa chỉ số 3 Hoàng Hoa Thám, khác các nguồn khác; chỉ dùng để ghi nhận mâu thuẫn.' },
       { id: 'nq_29_2026_hdnd', title: 'Nghị quyết 29/2026/NQ-HĐND quy định phí tham quan di tích lịch sử và các bảo tàng do Sở Văn hóa và Thể thao TP. Hồ Chí Minh quản lý (PDF, Công báo 303+304)', publisher: 'HĐND TP. Hồ Chí Minh', url: 'https://tphcm.cdnchinhphu.vn/document/2026/10/8/292026nq-hdnd-17914300272591444856588.pdf#page=2', publishedOn: '2026-08-27', checkedOn: '2026-12-15', scope: 'Điều 2.2: Bạch Dinh 30.000 đồng/người/lượt. Điều 3.1 a, b: miễn phí trẻ em, học sinh, sinh viên. Điều 6.1: hiệu lực từ 01/10/2026. Chỉ là phí vé, không gồm gửi xe.' },
       { id: 'nq_29_2026_trang_van_ban', title: 'Văn bản số 29/2026/NQ-HĐND – Cổng văn bản điều hành TP. Hồ Chí Minh', publisher: 'Văn phòng UBND TP. Hồ Chí Minh', url: 'https://tphcm.chinhphu.vn/van-ban-dieu-hanh/5285.htm', publishedOn: '2026-08-27', checkedOn: '2026-12-15', scope: 'Xác nhận số ký hiệu, ngày ban hành 27/08/2026 và ngày có hiệu lực 01/10/2026.' },
+      { id: "baovanhoa_thuy_van_2025", title: "Tháp Tam Thắng chính thức mở cửa, đánh thức không gian biển Thùy Vân", publisher: "Báo Văn Hóa", url: "https://baovanhoa.vn/du-lich/thap-tam-thang-chinh-thuc-mo-cua-danh-thuc-khong-gian-bien-thuy-van-190046.html", checkedOn: '2026-12-15', scope: "Khánh thành dự án chỉnh trang Thùy Vân ngày 19/12/2025." },
+      { id: "baovanhoa_tam_thang_quoc_khanh", title: "Tháp Tam Thắng Vũng Tàu: những cột trụ hướng ra biển", publisher: "Báo Văn Hóa", url: "https://baovanhoa.vn/thap-tam-thang-vung-tau-ky-luc-than-toc-trong-75-ngay-165344.html", checkedOn: '2026-12-15', scope: "Mốc khánh thành quảng trường ngày 2/9/2025 và kiến trúc 143 trụ." },
+      { id: "ttbc_hcm_bai_truoc_2026", title: "Vũng Tàu chỉnh trang công viên Bãi Trước", publisher: "Trung tâm Báo chí TP.HCM", url: "https://ttbc-hcm.gov.vn/vung-tau-chinh-trang-cong-vien-bai-truoc-lam-moi-quang-truong-trung-tam-1022650.html", checkedOn: '2026-12-15', scope: "Kế hoạch chỉnh trang, dự kiến đưa công viên vào phục vụ từ 1/1/2027." },
+      { id: "kitovungtau_lich_su", title: "Lịch sử hình thành, phát triển", publisher: "Trung tâm Hành hương Chúa Kitô Vua", url: "https://kitovungtau.com/page/lich-su-hinh-thanh-phat-trien.html", checkedOn: '2026-12-15', scope: "Trang chính thức của đơn vị quản lý về quá trình khởi công và làm phép khánh thành tượng." },
       { id: 'kitovungtau_noi_quy', title: 'Nội quy Khách tham quan – Trung tâm Hành hương Chúa Kitô Vua', publisher: 'Trung tâm Hành hương Chúa Kitô Vua', url: 'https://kitovungtau.com/page/noi-quy-khach-tham-quan.html', checkedOn: '2026-12-15', scope: 'Trang phục lịch sự, kín đáo; có hướng dẫn trang phục vào tượng; có nút Chỉ Đường đến tượng. Trang không ghi giờ tham quan; lịch Thánh lễ và chầu không dùng để suy giờ.' },
     ],
   };
