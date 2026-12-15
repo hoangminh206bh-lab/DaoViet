@@ -189,7 +189,15 @@ function run() {
   assert.equal(VUNG_TAU_DATA.places.length, 8, 'must contain exactly the eight approved places');
   assert.deepEqual(VUNG_TAU_DATA.places.map((place) => place.id), EXPECTED_PLACE_IDS, 'place IDs/order must match the approved list');
   assert.equal(new Set(VUNG_TAU_DATA.places.map((place) => place.id)).size, 8, 'total place list must have unique IDs');
-  assert.ok(VUNG_TAU_DATA.places.every((place) => place.media.length === 0), 'no unapproved image assets are included');
+  const approvedImageIds = ['bai-sau', 'bach-dinh', 'bai-truoc', 'hai-dang-vung-tau', 'mui-nghinh-phong', 'dinh-than-thang-tam'];
+  for (const place of VUNG_TAU_DATA.places) {
+    const shouldHaveImage = approvedImageIds.includes(place.id);
+    assert.equal(place.media.length, shouldHaveImage ? 1 : 0, `${place.id} image inclusion must match the approved six-POI scope`);
+    for (const image of place.media) {
+      assert.ok(image.file && fs.existsSync(require('node:path').join(__dirname, '..', image.file)), `${place.id} local image file must exist`);
+      assert.ok(image.alt && image.width > 0 && image.height > 0, `${place.id} image needs useful alt text and intrinsic dimensions`);
+    }
+  }
 
   const optionalFieldsRemoved = structuredClone(VUNG_TAU_DATA);
   delete optionalFieldsRemoved.places[0].location;

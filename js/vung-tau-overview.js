@@ -47,7 +47,9 @@
     list.innerHTML = uniquePlaces.map((place, index) => {
       const tags = place.groupIds.map((id) => data.groups.find((item) => item.id === id)).filter(Boolean);
       const detailUrl = `vung-tau-diem-den.html?id=${encodeURIComponent(place.id)}${activeGroup === 'all' ? '' : `&nhom=${encodeURIComponent(activeGroup)}`}`;
-      return `<article class="vt-card" id="diem-${escapeHtml(place.id)}"><a class="vt-card-open" href="${detailUrl}" data-place-id="${escapeHtml(place.id)}"><span class="vt-card-index">ĐIỂM DỪNG ${String(index + 1).padStart(2, '0')}</span><h3>${escapeHtml(place.name)}</h3><p>${escapeHtml(shortDescriptions[place.id] || 'Một điểm dừng để khám phá Vũng Tàu theo nhịp riêng.')}</p><span class="vt-card-action">Khám phá địa danh <span aria-hidden="true">→</span></span><div class="vt-tags" aria-label="Nhóm địa danh">${tags.map((tag) => `<span class="vt-tag">${escapeHtml(tag.name)}</span>`).join('')}</div></a></article>`;
+      const image = Array.isArray(place.media) ? place.media.find((item) => item.rightsStatus === 'approved') : null;
+      const imageMarkup = image ? `<img class="vt-card-image" src="${escapeHtml(image.file)}" alt="${escapeHtml(image.alt)}" width="${image.width}" height="${image.height}" loading="lazy" decoding="async">` : '';
+      return `<article class="vt-card${image ? ' vt-card-has-image' : ''}" id="diem-${escapeHtml(place.id)}"><a class="vt-card-open" href="${detailUrl}" data-place-id="${escapeHtml(place.id)}">${imageMarkup}<span class="vt-card-index">ĐIỂM DỪNG ${String(index + 1).padStart(2, '0')}</span><h3>${escapeHtml(place.name)}</h3><p>${escapeHtml(shortDescriptions[place.id] || 'Một điểm dừng để khám phá Vũng Tàu theo nhịp riêng.')}</p><span class="vt-card-action">Khám phá địa danh <span aria-hidden="true">→</span></span><div class="vt-tags" aria-label="Nhóm địa danh">${tags.map((tag) => `<span class="vt-tag">${escapeHtml(tag.name)}</span>`).join('')}</div></a></article>`;
     }).join('');
     status.textContent = activeGroup === 'all'
       ? `Đang xem tất cả ${uniquePlaces.length} địa danh.`
