@@ -16,6 +16,9 @@ Trong thư mục hiện có **2 báo cáo** và README này:
 **2 dự phòng:** Thích Ca Phật Đài; Hồ Mây Park.
 
 Đồi Con Heo, Hòn Bà và các địa danh khác thuộc nghiên cứu mở rộng, không nằm trong 8+2.
+
+## Các quyết định kỹ thuật còn mở
+
 - Taxonomy/schema dữ liệu cuối cùng; một POI có thể thuộc nhiều nhóm, chưa cần nhóm chính; toàn bộ POI phải unique theo ID. Không làm UI nhóm ở Giai đoạn 1.
 - Tọa độ/địa chỉ chính xác và thông tin vận hành hiện hành cho từng POI.
 - Quyền sử dụng các ứng viên ảnh; chưa tải hoặc tích hợp ảnh.
