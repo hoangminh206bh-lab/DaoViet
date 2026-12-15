@@ -4,7 +4,15 @@
 **Phạm vi:** cấu trúc hiện có và phương án thử nghiệm cho Vũng Tàu  
 **Quyết định triển khai:** chưa có; cần chủ dự án xem xét báo cáo này trước.
 
-> Khảo sát được thực hiện trên working tree của branch `arena/6025a152-daoviet`, tại HEAD `426c684`. Working tree đã có các sửa đổi chưa commit từ những lượt trước; không sửa mã nguồn trong lần khảo sát này. Dẫn chiếu dòng bên dưới là theo nội dung đang có trong working tree và có thể khác commit HEAD ở những tệp đang modified.
+> Khảo sát ban đầu được ghi tại HEAD `426c684` trên working tree có sửa đổi chưa commit. Rà soát tài liệu ngày 12/12/2026 đã đối chiếu lại các nhận định/dẫn chiếu với cây Git sạch tại commit `426c684cd5ae6b64d0d8af4c1a7e55353541389f`. Các dẫn chiếu bên dưới được hiệu chỉnh theo commit này; quan sát chỉ có ở working tree được tách riêng và không coi là trạng thái đã commit. Không sửa mã nguồn website trong đợt rà soát.
+
+## Biên bản đối chiếu commit sạch
+
+- **Mã nguồn đối chiếu:** `426c684cd5ae6b64d0d8af4c1a7e55353541389f` (parent trực tiếp của commit hồ sơ `8fe39e6`).
+- **Đã xác nhận trên commit:** `data/dalat.js` có data/global ở dòng 2–288 và groups 291–312; `js/dao-viet.js` dùng data và hardcode featured IDs/15 entries/4 groups ở 4–34; `dalat.html` kiểm tra độ dài ở 154–164, đọc group members ở 183–208; renderer detail tìm ID ở `js/diadanh.js:3–19` và tạo return link ở 104–117; tour ghép tour stops với slot texture qua `js/main.js:13–33` và tạo camera anchors ở 278–355.
+- **Đã hiệu chỉnh dẫn chiếu sai:** logic `dalat.html` về group không nằm trọn trong 155–168; detail return logic không nằm ở `js/diadanh.js:72–85`; việc tạo tour từ data/nhóm nằm ở `dalat-3d.html:390–410`, không phải 131–173. Tour có các section ban đầu và script sinh/cập nhật section từ data; do đó không mô tả đơn giản rằng trang chỉ có 9 điểm.
+- **Working-tree-only:** `data/image-attributions.js` không có trong commit sạch (cũng không có trong tree commit); nó chỉ là file chưa track trong working tree khảo sát. Không xem đó là kiến trúc đã commit. `data/dalat.js`, `dalat-editorial.js`, `dalat.html`, `diadanh.html`, `js/diadanh.js`, `dalat-3d.html`, `js/main.js`, `css/diadanh.css` và `css/style.css` khi ấy có khác biệt working tree so với commit; vị trí dòng được chốt theo commit sạch.
+- **Vũng Tàu:** `dao-viet.js:22–31` và `index.html:48` có placeholder “đang chuẩn bị”; không tìm thấy trang/data điểm đến triển khai riêng. Không kết luận source không có tên/ID Vũng Tàu.
 
 ## Tóm tắt điều hành
 
@@ -26,7 +34,8 @@ dalat.html
   └── js/home.js ──> hiệu ứng reveal
 
 diadanh.html?id=<id>
-  ├── data/dalat.js + data/dalat-editorial.js + data/image-attributions.js
+  ├── data/dalat.js + data/dalat-editorial.js
+  ├── [working tree only, uncommitted at audit] data/image-attributions.js
   └── js/diadanh.js ──> tìm entry bằng id, dựng nội dung và liên kết quay lại
 
 dalat-3d.html[?group=<groupId>]
@@ -37,28 +46,28 @@ dalat-3d.html[?group=<groupId>]
 
 | Khu vực | Vai trò và căn cứ trong mã | Nhận xét |
 |---|---|---|
-| Trang chủ | `index.html:18–53`; script data/renderer được nạp cuối trang. `js/dao-viet.js:4–34` đọc `DA_LAT_DETAILS`, `GROUPS`, cập nhật số lượng và dựng ba thẻ chọn cố định theo ID `ga`, `langbiang`, `xuanhuong`. | Cấu trúc trang tĩnh có thể làm mẫu; nội dung/featured points và số lượng hiện thiên về Đà Lạt. |
-| Dữ liệu điểm đến | `data/dalat.js:2–288` tạo `window.DA_LAT_DETAILS`; mỗi entry trộn ID, `stop`, `groups`, nội dung, facts, ảnh và credit. `:291–312` tạo `window.GROUPS`. | Có dữ liệu định danh và nội dung, nhưng không phải cấu hình vùng đất riêng biệt; globals dùng tên Đà Lạt ngầm định. |
+| Trang chủ | `index.html:18–53`; `data/dalat.js` và `js/dao-viet.js` được nạp ở `index.html:52–53`. `js/dao-viet.js:4–34` đọc `DA_LAT_DETAILS`, `GROUPS`, cập nhật số lượng và dựng ba thẻ chọn cố định theo ID `ga`, `langbiang`, `xuanhuong`. | Cấu trúc trang tĩnh có thể làm mẫu; nội dung/featured points và số lượng hiện thiên về Đà Lạt. |
+| Dữ liệu điểm đến | `data/dalat.js:2–288` tạo `window.DA_LAT_DETAILS`; mỗi entry trộn ID, `stop`, `groups`, nội dung, facts, ảnh và credit. `data/dalat.js:291–312` tạo `window.GROUPS`. Các phạm vi này đã xác nhận trên commit sạch. | Có dữ liệu định danh và nội dung, nhưng không phải cấu hình vùng đất riêng biệt; globals dùng tên Đà Lạt ngầm định. |
 | Nội dung biên tập | `data/dalat-editorial.js` bổ sung nội dung theo ID của từng điểm; ví dụ các key `tuyenlam`, `vuonhoa`, `nhathotho`, `linhphuoc`, `domainemarie`, `chodem`. | Lớp bổ sung cũng phụ thuộc các ID Đà Lạt; cần tránh copy các ID/field có nghĩa không phù hợp nơi mới. |
-| Trang tổng quan | `dalat.html:155–168` kiểm tra 15 ID, 4 nhóm và số thành viên của từng nhóm; `:212–252` dựng lựa chọn nhóm và danh sách điểm từ `GROUPS`. | Đây là nơi có validation tốt, nhưng expected IDs/counts bị hardcode. Không thể dùng trực tiếp cho số lượng nhóm khác. |
-| Trang chi tiết | `diadanh.html:12–17` tải data chung; `js/diadanh.js:3–19` tìm `entry` bằng query `id`; `:72–85` tạo đường quay lại theo `from`, `group`; `:109+` dựng trang từ entry. | Có thể tái sử dụng ý tưởng template; router hiện không nhận dạng vùng đất nên slug trùng giữa địa phương có thể gây nhập nhằng. |
-| Tour 3D | `dalat-3d.html:131–173` dựng landmarks, lọc `selectedGroup`, cập nhật counter và `DA_LAT_TOUR_STOPS`. `js/main.js:14–35` có `ALL_LANDMARKS` riêng, ghép với stop số thứ tự. `:280–355` tạo điểm dừng/camera theo danh sách. | Tour gắn mạnh với thứ tự/index, stop `lm-N`, texture và hình ảnh Đà Lạt. Cần chứng minh nhu cầu Vũng Tàu trước khi tái sử dụng. |
-| Ghi công ảnh | `data/image-attributions.js:28–65` duyệt các field ảnh của `DA_LAT_DETAILS`, sau đó có danh sách cặp texture/panel; `:66–76` ghi ảnh nền. Renderer lọc theo trang/file ở `:78–94`. | Registry tập trung là hướng có giá trị, nhưng cách nối texture và asset vẫn có mapping riêng cho Đà Lạt. |
-| CSS/tài nguyên | Các trang dùng CSS riêng (`css/brand.css`, `home.css`, `diadanh.css`, `style.css`); font tải từ Google Fonts; Three.js được lưu local tại `libs/three.min.js`. Repo không có `package.json` và không thấy file workflow trong `.github` tại working tree đang khảo sát; README mô tả chạy server tĩnh. | Không thấy backend/API layer để lưu thông tin địa phương hoặc secrets. Deployment và build cần được xác nhận lại khi chọn môi trường chính thức. |
+| Trang tổng quan | `dalat.html:154–162` kiểm tra data có 15 entries và 4 nhóm; `:163–164` tạo map theo ID; `:183–208` dựng lựa chọn nhóm, số thành viên và danh sách điểm từ `GROUPS`. Không có phép kiểm tra từng ID/count thành viên tại `155–168` như mô tả ban đầu. | Đây là nơi có validation tốt, nhưng expected IDs/counts bị hardcode. Không thể dùng trực tiếp cho số lượng nhóm khác. |
+| Trang chi tiết | `diadanh.html:13–15` nạp data/editorial/renderer; `js/diadanh.js:3–19` tìm `entry` theo query `id`; `:104–117` tạo đường quay lại theo `from`, `group`; `:143–151` dựng trang từ entry. Phạm vi `72–85` là phần xử lý nguồn, không phải logic quay lại. | Có thể tái sử dụng ý tưởng template; router hiện không nhận dạng vùng đất nên slug trùng giữa địa phương có thể gây nhập nhằng. |
+| Tour 3D | `dalat-3d.html:45+` có các section landmark tĩnh ban đầu; script ở `:365–420` tạo/cập nhật nội dung từ data, lọc nhóm và gán `DA_LAT_TOUR_STOPS` (đặc biệt `:390–410`). `js/main.js:13–33` khai báo 15 slot `ALL_LANDMARKS`, ánh xạ stop số thứ tự; `:278–355` tạo camera stops/anchors. Nội dung báo cáo ban đầu gán nhầm logic động cho dòng 131–173. | Tour gắn mạnh với thứ tự/index, stop `lm-N`, texture và hình ảnh Đà Lạt. Cần chứng minh nhu cầu Vũng Tàu trước khi tái sử dụng. |
+| Ghi công ảnh | Tại commit sạch `426c684`, **không có file `data/image-attributions.js`**. Tệp cùng tên chỉ xuất hiện trong working tree chưa commit khi khảo sát ban đầu; vì vậy registry/renderer nêu ở đây là ghi nhận working-tree-only, không phải kiến trúc đã có trong commit. Không dùng nhận định này làm căn cứ kiến trúc đã xác nhận. | Registry tập trung là hướng có giá trị, nhưng cách nối texture và asset vẫn có mapping riêng cho Đà Lạt. |
+| CSS/tài nguyên | Các trang dùng CSS riêng (`css/brand.css`, `home.css`, `diadanh.css`, `style.css`); font tải từ Google Fonts; Three.js được lưu local tại `libs/three.min.js`. Không thấy `package.json` và workflow trong `.github` tại commit được rà; README mô tả chạy server tĩnh. | Không thấy backend/API layer để lưu thông tin địa phương hoặc secrets. Deployment và build cần được xác nhận lại khi chọn môi trường chính thức. |
 
 ## 2. Các phụ thuộc trực tiếp vào dữ liệu Đà Lạt
 
-1. **Global names và schema:** mọi trang dùng `window.DA_LAT_DETAILS` và `window.GROUPS` (`js/dao-viet.js:4–5`, `js/diadanh.js:3–4`, `dalat-3d.html:131–132`). Nạp một data file thứ hai vào cùng global sẽ ghi đè hoặc trộn dữ liệu nếu không có namespace.
-2. **Validation Đà Lạt:** `js/dao-viet.js:17–18` yêu cầu đúng 15 điểm/4 nhóm; `dalat.html:159–168` có danh sách 15 ID và số lượng từng group; `dalat-3d.html:133` cũng chặn nếu không đúng 15/4. Các điều kiện này không phù hợp Vũng Tàu.
+1. **Global names và schema:** homepage/detail/tour nạp hoặc đọc `window.DA_LAT_DETAILS` và `window.GROUPS` (`js/dao-viet.js:4–5`, `js/diadanh.js:3–4`, `dalat-3d.html:377–383`). Nạp một data file thứ hai vào cùng global sẽ ghi đè hoặc trộn dữ liệu nếu không có namespace.
+2. **Validation Đà Lạt:** `js/dao-viet.js:17–18` yêu cầu đúng 15 điểm/4 nhóm; `dalat.html:156` lặp lại kiểm tra độ dài, còn `:188–200` đọc landmarks của mỗi group; không thấy kiểm tra số lượng cố định từng group. Không có kiểm tra data 15/4 tại `dalat-3d.html:133`; logic trang tour được thực hiện trong script cuối file (`:390–410`). Các điều kiện này không phù hợp Vũng Tàu.
 3. **ID và thứ tự tour:** điểm có `stop: 'lm-N'`; `js/main.js:32–34` lấy số sau `lm-` rồi ánh xạ vào mảng texture theo vị trí. Đổi thứ tự hoặc thiếu phần tử có thể đưa texture của nơi này sang thẻ/camera của nơi khác.
-4. **Tên nhóm và danh sách điểm:** group IDs hiện là `nature`, `culture`, `urban`, `food` (`data/dalat.js:291–312`). `dalat.html` giả định các group có `landmarks`; detail return logic cũng tìm group trong `window.GROUPS` (`js/diadanh.js:74–81`).
-5. **Detail route:** `diadanh.html?id=...` chỉ có một tập ID (`js/diadanh.js:5–19`); mọi breadcrumb/return link ghi Đà Lạt (`js/diadanh.js:65–81, 109+`). Cùng slug giữa hai nơi có thể mở nhầm entry.
+4. **Tên nhóm và danh sách điểm:** group IDs hiện là `nature`, `culture`, `urban`, `food` (`data/dalat.js:291–312`). `dalat.html` giả định các group có `landmarks`; detail return logic cũng tìm group trong `window.GROUPS` (`js/diadanh.js:106–109`).
+5. **Detail route:** `diadanh.html?id=...` chỉ tìm trong `DA_LAT_DETAILS` (`js/diadanh.js:3–19`); breadcrumb cố định Đà Lạt tại `:143–145`, các return link tại `:104–117`. Cùng slug giữa hai nơi có thể mở nhầm entry.
 6. **Editorial:** `data/dalat-editorial.js` ghép theo ID Đà Lạt và giữ section IDs/kinds có quy ước hiện có. Mọi nội dung Vũng Tàu nếu đưa vào đây sẽ tiếp tục làm data layer phụ thuộc hệ hiện tại.
-7. **3D:** markup phụ thuộc `.hero`, `.landmark`, `.tips`, `.card`, `#dotsNav` và `data-stop`; `js/main.js:294–323` đo vị trí DOM để làm anchor; animation phụ thuộc số landmarks/texture và đúng thứ tự. Hiện arrays chứa đúng 15 slot (line 14–30), nhưng nội dung ảnh và cảnh nền là asset Đà Lạt.
-8. **Ảnh:** `data/image-attributions.js` lấy ảnh từ các field `image`, `secondaryImage`, `secondaryImage2`, rồi có texturePairs mapping cho 15 điểm. `role`, view-filter và các asset background hiện là cách làm chuyên biệt, không tự động nhận diện địa phương mới.
+7. **3D:** markup phụ thuộc `.hero`, `.landmark`, `.tips`, `.card`, `#dotsNav` và `data-stop`; `js/main.js:291–321` đo vị trí DOM để làm anchor; animation phụ thuộc số landmarks/texture và đúng thứ tự. Hiện arrays chứa đúng 15 slot (line 14–30), nhưng nội dung ảnh và cảnh nền là asset Đà Lạt.
+8. **Ảnh:** nội dung về registry `data/image-attributions.js` ở báo cáo khảo sát ban đầu chỉ phản ánh file working tree chưa commit; file đó không tồn tại trong commit đối chiếu `426c684`. Vì vậy không coi registry là thành phần đã triển khai trên GitHub tại mốc khảo sát. Phần mapping texture/background chuyên biệt cho Đà Lạt được xác nhận riêng trong `js/main.js:13–33`.
 9. **Nội dung/SEO:** title, descriptions và các văn bản ở `index.html`, `dalat.html`, `dalat-3d.html` nêu tên Đà Lạt; không có template route theo `destination`.
 10. **Không có Google Maps hiện hành:** tìm trong HTML/JS/CSS không thấy Maps SDK, Google Maps URL hay trường lat/lng trong schema. Cũng chưa thấy module làm geocoding.
-11. **Chưa có Vũng Tàu:** tìm tên file/chuỗi `Vung Tau`, `Vũng Tàu` và `vungtau` trong source không thấy trang/data triển khai. Homepage chỉ nêu Vũng Tàu là hành trình “Đang chuẩn bị” (`index.html:48`; nội dung card này nằm ngoài khu vực đang được yêu cầu thay đổi).
+11. **Chưa có Vũng Tàu:** không thấy trang hoặc data địa danh triển khai cho Vũng Tàu. Tuy nhiên placeholder Vũng Tàu có trong `dao-viet.js:22–31` (`ready: false`, `href: ""`) và homepage có dòng “Đang chuẩn bị” tại `index.html:48`; vì vậy không được nói rằng source hoàn toàn không có chuỗi/định danh Vũng Tàu.
 
 ## 3. Mô hình dữ liệu tối thiểu đề xuất để thử với Vũng Tàu
 

@@ -6,6 +6,7 @@ Các báo cáo giữ nguyên phạm vi và trạng thái nguyên gốc. Việc c
 - `anh-de-duyet/previews/` giữ các ảnh preview được gắn với quy trình kiểm tra.
 - `ContactSheet-34-Anh-HienHuu.png` là contact sheet tham chiếu.
 - Candidate ảnh gốc được giữ trong `anh-de-duyet/candidates/originals/`; preview candidate trong `anh-de-duyet/candidates/`. Các tệp này là tài nguyên tham khảo, không đồng nghĩa ảnh đã được chọn hoặc được cấp quyền.
+- [Script kiểm tra ảnh gốc](tools/kiem-tra-anh-goc.py) — bản sao đã đưa vào hồ sơ; bản gốc untracked ở `docs/handover/kiem-tra-anh-goc.py` được giữ nguyên.
 
 ## Danh mục
 

@@ -32,7 +32,7 @@
 3. Từ repo root chạy:
 
    ```bash
-   python3 docs/handover/kiem-tra-anh-goc.py docs/handover/anh-de-duyet/candidates/originals/<file>
+   python3 HO-SO-DAO-VIET/02-DA-LAT/02-ANH-VA-BAN-QUYEN/tools/kiem-tra-anh-goc.py HO-SO-DAO-VIET/02-DA-LAT/02-ANH-VA-BAN-QUYEN/anh-de-duyet/candidates/originals/<file>
    ```
 
 4. Script kiểm tra decode ảnh, định dạng, dimensions, dung lượng thực, SHA-256 và SHA-1. Với Commons, script tra SHA-1 nguồn theo tên file dự kiến và báo lỗi/exit code khác 0 nếu không khớp. Tên file Pexels không có expected Commons SHA-1 nên sẽ chỉ ghi hash thực, không đưa ra kết luận match.

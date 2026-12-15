@@ -1,8 +1,10 @@
 # HỒ SƠ DỰ ÁN DẠO VIỆT
 
 **Vai trò:** mục lục chính và bản tóm tắt trạng thái dự án.  
-**Ngày cập nhật gần nhất:** 12/12/2026 (UTC).  
-**Định hướng sản phẩm được lưu:** phiên bản 1.0, ngày 15/12/2026 như trong tài liệu do chủ dự án cung cấp.  
+**Ngày cập nhật hồ sơ:** 12/12/2026 (UTC, theo ngày phiên làm việc được cung cấp).
+
+**Ngày gốc của Product Direction:** phiên bản 1.0 ghi ngày 15/12/2026; ngày này được giữ nguyên như metadata nguồn, không phải ngày di chuyển hồ sơ. Lưu ý: metadata 15/12 nằm sau ngày cập nhật theo mốc phiên làm việc và cần chủ dự án xác nhận nếu cần hiệu chỉnh lịch sử.
+
 **Trạng thái:** tài liệu tổng hợp; không phải xác nhận triển khai hay nghiệm thu kỹ thuật.
 
 > Hồ sơ này được tổ chức lại từ các báo cáo đã có. Báo cáo chuyên đề được giữ nguyên nội dung/trạng thái; chỉ các đường dẫn nội bộ cần thiết được cập nhật. Báo cáo chưa tồn tại được đánh dấu rõ, không tạo tài liệu giả để lấp cấu trúc.
@@ -11,6 +13,7 @@
 
 - [Nhật ký di chuyển/tên cũ–mới và các ngoại lệ](DI-CHUYEN.md).
 - Số lượng thu gom: **16 báo cáo Đà Lạt** (không tính README/index và bản Markdown xuất bản trùng trong `reports/`); **1 báo cáo Vũng Tàu** (khảo sát kiến trúc). Tài liệu tham chiếu hỗ trợ khác được giữ cùng hồ sơ Đà Lạt.
+- Mốc Git khi đối chiếu hồ sơ: branch `arena/6025a152-daoviet`; commit hồ sơ trước đợt đính chính `8fe39e66410d0cbdcb627438f92e3d368b5bc9dd`; parent và `origin/main` tại lần fetch ngày rà soát: `426c684cd5ae6b64d0d8af4c1a7e55353541389f`. Đây là trạng thái fetch thực tế, không phải khẳng định main sẽ không đổi sau đó.
 
 ## Dạo Việt là gì
 
@@ -60,10 +63,10 @@ Tài khoản/đăng nhập, bình luận/đánh giá sao, mạng xã hội nội
 ## Kiến trúc và công nghệ hiện tại
 
 - Website tĩnh nhiều trang HTML/CSS/JavaScript; README repository hướng dẫn chạy qua static server.
-- Dữ liệu Đà Lạt hiện nằm trong `data/dalat.js`, xuất globals `window.DA_LAT_DETAILS` và `window.GROUPS`; nội dung biên tập bổ sung tại `data/dalat-editorial.js`.
+- Theo snapshot mã sạch `426c684`, data Đà Lạt nằm trong `data/dalat.js`, xuất globals `window.DA_LAT_DETAILS` và `window.GROUPS`; nội dung biên tập bổ sung tại `data/dalat-editorial.js`.
 - Trang chi tiết dùng `diadanh.html?id=...` và renderer `js/diadanh.js`.
-- Tour 3D kết hợp nội dung dựng từ data với Three.js local (`libs/three.min.js`) và `js/main.js`; một phần mapping texture/stop còn phụ thuộc thứ tự Đà Lạt.
-- Ghi nguồn ảnh tập trung một phần tại `data/image-attributions.js`; mapping vẫn có các giả định asset Đà Lạt.
+- Tour 3D có 9 section markup ban đầu, bổ sung/cập nhật từ data bằng inline script (`dalat-3d.html:377–420`) và kết hợp Three.js local (`libs/three.min.js`) cùng `js/main.js`; texture mapping phụ thuộc thứ tự stop Đà Lạt.
+- Ở commit nguồn sạch `426c684`, chưa có `data/image-attributions.js`. Tên file này từng xuất hiện dưới dạng tệp untracked trong working tree, không phải thành phần đã commit; phần mapping texture của tour vẫn gắn với asset Đà Lạt.
 - Có CSS riêng cho homepage, trang danh sách, detail và 3D; font hiện tải từ Google Fonts.
 - Chưa thấy Google Maps SDK/link builder hoặc trường tọa độ trong data Đà Lạt được rà soát.
 
