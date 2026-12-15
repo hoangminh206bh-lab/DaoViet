@@ -1,4 +1,6 @@
 # Dạo Việt — Vũng Tàu — Giai đoạn 1
+
+> **Lưu ý Giai đoạn 4 (15/12/2026):** phạm vi 8+2 và phân nhóm vẫn đúng. Các mục về giờ, giá, tọa độ và ảnh trong tài liệu này là khảo sát ban đầu, đã được thay bằng trạng thái đối chiếu mới trong [giai-doan-4-noi-dung-va-xac-minh.md](giai-doan-4-noi-dung-va-xac-minh.md).
 ## Nghiên cứu nhu cầu và lựa chọn địa danh sơ bộ
 
 - **Trạng thái:** nghiên cứu Giai đoạn 1 đã được ChatGPT chấp nhận về nội dung; danh sách 8 ưu tiên + 2 dự phòng đã được chủ dự án xác nhận. Giai đoạn 1 hoàn tất; chưa triển khai mã hay thiết kế schema dữ liệu.

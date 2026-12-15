@@ -58,6 +58,39 @@
       return `<li><strong>${escapeHtml(item.author)}</strong>, ảnh tư liệu năm ${escapeHtml(item.year)}. <a href="${escapeHtml(item.sourceUrl)}" target="_blank" rel="noopener noreferrer">Trang hồ sơ ảnh trên Wikimedia Commons</a>; ${licenseCredit}. Đã chuyển sang WebP và thu nhỏ, không crop; không upscale.</li>`;
     }).join('');
   }
+  // Thông tin thực tế: mỗi mục có nhãn trạng thái và nguồn; gợi ý của Dạo Việt được gắn nhãn riêng.
+  const practical = place.practicalInfo || {};
+  const statusLabels = {
+    verified: ['Đã xác minh', 'vtd-status-ok'],
+    source_checked: ['Đã đối chiếu nguồn', 'vtd-status-ok'],
+    partial: ['Nguồn mâu thuẫn, cần kiểm tra', 'vtd-status-warn'],
+    unverified: ['Chưa xác minh', 'vtd-status-warn'],
+    editorial_research: ['Chưa xác minh', 'vtd-status-warn']
+  };
+  const practicalGroups = [
+    ['Giờ mở cửa', practical.openingHours ? [practical.openingHours] : []],
+    ['Vé và giá', practical.ticketPrices || []],
+    ['Quy định và chi phí', practical.rules || []],
+    ['Đi lại và tiếp cận', practical.accessibility || []],
+    ['Lưu ý an toàn', practical.safetyNotes || []],
+    ['Thời gian tham quan', practical.suggestedDuration ? [practical.suggestedDuration] : []]
+  ];
+  const practicalRows = practicalGroups.flatMap(([label, items]) => items.filter((item) => item && item.text).map((item) => {
+    const isHint = item.kind === 'editorial_hint';
+    const [statusText, statusClass] = isHint
+      ? ['Gợi ý của Dạo Việt, không phải dữ kiện', 'vtd-status-hint']
+      : (statusLabels[item.verification?.status] || ['Chưa xác minh', 'vtd-status-warn']);
+    const links = (item.sourceIds || []).filter((id) => sourcesById.has(id)).map((id) => {
+      usedSourceIds.add(id);
+      return `<a class="vtd-citation" href="#nguon-${escapeHtml(id)}" aria-label="Xem nguồn: ${escapeHtml(sourcesById.get(id).publisher)}">[nguồn]</a>`;
+    }).join(' ');
+    const note = item.verification?.note ? `<span class="vtd-practical-note-line">${escapeHtml(item.verification.note)}</span>` : '';
+    return `<li class="vtd-practical-item"><span class="vtd-practical-label">${escapeHtml(label)}</span> <span class="vtd-status ${statusClass}">${escapeHtml(statusText)}</span><p>${escapeHtml(item.text)} ${links}</p>${note}</li>`;
+  }));
+  if (practicalRows.length) {
+    document.getElementById('detail-practical').innerHTML = practicalRows.join('');
+    document.getElementById('practical-section').hidden = false;
+  }
   const experiences = (place.content.experiences || [])
     .filter((item) => !/Chỉ nêu hoạt động|Không hứa hẹn mở cửa/i.test(item))
     .map((item) => item.replace(/^Gợi ý Dạo Việt:\s*/i, ''));

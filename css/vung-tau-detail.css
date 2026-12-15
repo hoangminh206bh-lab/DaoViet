@@ -24,3 +24,16 @@
 .vtd-gallery-extra{margin-top:0}
 /* Khung ôm đúng tỉ lệ ảnh: ảnh dọc không bị đặt trong khung ngang trống (Đà Lạt làm tương tự) */
 .vtd-media img{width:auto;max-width:100%;height:auto;margin:0 auto}
+
+/* Giai đoạn 4: thông tin thực tế có trạng thái đối chiếu */
+.vtd-practical{margin-top:8px}
+.vtd-practical-intro{color:var(--vt-muted);margin:0 0 18px;max-width:72ch}
+.vtd-practical-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.vtd-practical-item{border:1px solid var(--vt-line);border-radius:14px;background:var(--vt-panel);padding:14px 18px}
+.vtd-practical-label{font-weight:700;color:var(--vt-text);margin-right:8px}
+.vtd-status{display:inline-block;font-size:.8rem;line-height:1.4;padding:2px 10px;border-radius:999px;border:1px solid var(--vt-line);color:var(--vt-muted);vertical-align:middle}
+.vtd-status-ok{border-color:rgba(246,196,83,.55);color:var(--vt-gold)}
+.vtd-status-warn{border-color:rgba(255,143,171,.55);color:var(--vt-pink)}
+.vtd-status-hint{border-style:dashed;color:var(--vt-muted)}
+.vtd-practical-item p{margin:8px 0 0;color:var(--vt-text);line-height:1.6}
+.vtd-practical-note-line{display:block;margin-top:6px;font-size:.88rem;color:var(--vt-muted);line-height:1.5}

@@ -1,5 +1,7 @@
 # Vũng Tàu — Giai đoạn 2: mô hình dữ liệu và kiểm chứng mở rộng
 
+> **Cập nhật Giai đoạn 4 (15/12/2026):** các ghi chú về tọa độ, Maps, ảnh và giờ/giá trong tài liệu này là trạng thái lúc Giai đoạn 2. Hiện tại: Tượng Chúa và Đình Thắng Tam có tọa độ đủ điều kiện; ảnh đã duyệt cho bốn địa danh; giờ và giá đã đối chiếu nguồn với trạng thái rõ ràng. Xem [giai-doan-4-noi-dung-va-xac-minh.md](giai-doan-4-noi-dung-va-xac-minh.md).
+
 - **Đợt 1:** thử schema bằng Bãi Sau, Tháp/Quảng trường Tam Thắng và Bạch Dinh.
 - **Đợt 2:** giữ nguyên ba ID, mở rộng thành đủ 8 địa danh ưu tiên và chuẩn hóa nhóm, practicalInfo, tọa độ, Maps gate, validator.
 - **Trạng thái:** schema/data thử nghiệm 8 địa danh đã hoàn thiện để ChatGPT review; chưa được nối vào website và chưa phải schema dùng chung đã duyệt.
