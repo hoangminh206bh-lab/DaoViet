@@ -183,6 +183,32 @@ function validatePracticalInfo(info, path, context) {
   }
 }
 
+function readWebpDimensions(filePath) {
+  const bytes = fs.readFileSync(filePath);
+  assert.equal(bytes.toString('ascii', 0, 4), 'RIFF', `${filePath} must have a RIFF header`);
+  assert.equal(bytes.toString('ascii', 8, 12), 'WEBP', `${filePath} must be a WebP`);
+  let offset = 12;
+  while (offset + 8 <= bytes.length) {
+    const chunk = bytes.toString('ascii', offset, offset + 4);
+    const size = bytes.readUInt32LE(offset + 4);
+    const data = offset + 8;
+    if (chunk === 'VP8X' && size >= 10) {
+      return { width: 1 + bytes.readUIntLE(data + 4, 3), height: 1 + bytes.readUIntLE(data + 7, 3) };
+    }
+    if (chunk === 'VP8L' && size >= 5 && bytes[data] === 0x2f) {
+      return {
+        width: 1 + (((bytes[data + 2] & 0x3f) << 8) | bytes[data + 1]),
+        height: 1 + (((bytes[data + 2] & 0xc0) << 6) | (bytes[data + 3] << 8) | bytes[data + 4]),
+      };
+    }
+    if (chunk === 'VP8 ' && size >= 10 && bytes[data + 3] === 0x9d && bytes[data + 4] === 0x01 && bytes[data + 5] === 0x2a) {
+      return { width: bytes.readUInt16LE(data + 6) & 0x3fff, height: bytes.readUInt16LE(data + 8) & 0x3fff };
+    }
+    offset = data + size + (size & 1);
+  }
+  throw new Error(`${filePath} has no recognized WebP dimension chunk`);
+}
+
 function run() {
   const errors = validateData(VUNG_TAU_DATA);
   assert.deepEqual(errors, [], `Data validation failed:\n${errors.join('\n')}`);
@@ -194,8 +220,21 @@ function run() {
     const shouldHaveImage = approvedImageIds.includes(place.id);
     assert.equal(place.media.length, shouldHaveImage ? 1 : 0, `${place.id} image inclusion must match the approved six-POI scope`);
     for (const image of place.media) {
-      assert.ok(image.file && fs.existsSync(require('node:path').join(__dirname, '..', image.file)), `${place.id} local image file must exist`);
+      const imagePath = require('node:path').join(__dirname, '..', image.file);
+      assert.ok(image.file && fs.existsSync(imagePath), `${place.id} local image file must exist`);
       assert.ok(image.alt && image.width > 0 && image.height > 0, `${place.id} image needs useful alt text and intrinsic dimensions`);
+      assert.deepEqual(readWebpDimensions(imagePath), { width: image.width, height: image.height }, `${place.id} declared dimensions must match the WebP header`);
+      assert.equal(image.verification.checkedOn, '2026-12-15', `${place.id} image must use the requested comparison date`);
+      const canonicalLicenses = {
+        'CC BY 4.0': 'https://creativecommons.org/licenses/by/4.0/',
+        'CC BY 3.0': 'https://creativecommons.org/licenses/by/3.0/',
+        'CC BY-SA 3.0': 'https://creativecommons.org/licenses/by-sa/3.0/',
+        'CC BY-SA 4.0': 'https://creativecommons.org/licenses/by-sa/4.0/',
+        'Public domain': `https://commons.wikimedia.org/wiki/File:Sau_Beach_in_Vungtau.jpg#Licensing`,
+      };
+      assert.equal(image.licenseUrl, canonicalLicenses[image.license], `${place.id} license link must be the canonical URL`);
+      const imageSource = VUNG_TAU_DATA.sources.find((source) => source.id === image.sourceIds[0]);
+      assert.equal(imageSource?.checkedOn, '2026-12-15', `${place.id} source record must use the requested comparison date`);
     }
   }
 

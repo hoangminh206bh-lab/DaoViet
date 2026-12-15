@@ -42,8 +42,10 @@
     document.getElementById('detail-media').innerHTML = `<figure class="vtd-media"><img src="${escapeHtml(image.file)}" alt="${escapeHtml(image.alt)}" width="${image.width}" height="${image.height}" decoding="async"><figcaption>${escapeHtml(image.note)}</figcaption></figure>`;
     document.getElementById('image-attributions').hidden = false;
     document.getElementById('detail-image-attributions').innerHTML = approvedMedia.map((item) => {
-      const licenseUrl = item.license === 'Public domain' ? 'https://commons.wikimedia.org/wiki/Commons:Licensing' : `https://creativecommons.org/licenses/${item.license.toLowerCase().replaceAll(' ', '-').replace('cc-by', 'by').replace('cc-', '')}/`;
-      return `<li><strong>${escapeHtml(item.author)}</strong>, ảnh tư liệu năm ${escapeHtml(item.year)}. <a href="${escapeHtml(item.sourceUrl)}" target="_blank" rel="noopener noreferrer">Trang hồ sơ ảnh trên Wikimedia Commons</a>; giấy phép <a href="${escapeHtml(licenseUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.license)}</a>. Đã chuyển sang WebP và thu nhỏ, không crop; không upscale.</li>`;
+      const licenseCredit = item.license === 'Public domain'
+        ? `<a href="${escapeHtml(item.licenseUrl)}" target="_blank" rel="noopener noreferrer">Tình trạng bản quyền: phạm vi công cộng</a>`
+        : `giấy phép <a href="${escapeHtml(item.licenseUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.license)}</a>`;
+      return `<li><strong>${escapeHtml(item.author)}</strong>, ảnh tư liệu năm ${escapeHtml(item.year)}. <a href="${escapeHtml(item.sourceUrl)}" target="_blank" rel="noopener noreferrer">Trang hồ sơ ảnh trên Wikimedia Commons</a>; ${licenseCredit}. Đã chuyển sang WebP và thu nhỏ, không crop; không upscale.</li>`;
     }).join('');
   }
   const experiences = (place.content.experiences || [])
