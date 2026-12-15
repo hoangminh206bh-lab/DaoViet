@@ -215,10 +215,11 @@ function run() {
   assert.equal(VUNG_TAU_DATA.places.length, 8, 'must contain exactly the eight approved places');
   assert.deepEqual(VUNG_TAU_DATA.places.map((place) => place.id), EXPECTED_PLACE_IDS, 'place IDs/order must match the approved list');
   assert.equal(new Set(VUNG_TAU_DATA.places.map((place) => place.id)).size, 8, 'total place list must have unique IDs');
-  const approvedImageIds = ['bai-sau', 'bach-dinh', 'bai-truoc', 'hai-dang-vung-tau', 'mui-nghinh-phong', 'dinh-than-thang-tam'];
+  // Approved image scope (Giai đoạn 3): Bãi Sau/Bãi Trước withdrawn; Tam Thắng and Tượng Chúa intentionally have no image.
+  const expectedImageCounts = { 'bai-sau': 0, 'thap-quang-truong-tam-thang': 0, 'bach-dinh': 2, 'bai-truoc': 0, 'hai-dang-vung-tau': 1, 'mui-nghinh-phong': 2, 'tuong-chua-kito-vua': 0, 'dinh-than-thang-tam': 2 };
   for (const place of VUNG_TAU_DATA.places) {
-    const shouldHaveImage = approvedImageIds.includes(place.id);
-    assert.equal(place.media.length, shouldHaveImage ? 1 : 0, `${place.id} image inclusion must match the approved six-POI scope`);
+    assert.equal(place.media.length, expectedImageCounts[place.id], `${place.id} image inclusion must match the approved image scope`);
+    if (place.media.length > 1) assert.equal(place.media[0].role, 'primary', `${place.id} primary image must come first`);
     for (const image of place.media) {
       const imagePath = require('node:path').join(__dirname, '..', image.file);
       assert.ok(image.file && fs.existsSync(imagePath), `${place.id} local image file must exist`);
@@ -230,6 +231,8 @@ function run() {
         'CC BY 3.0': 'https://creativecommons.org/licenses/by/3.0/',
         'CC BY-SA 3.0': 'https://creativecommons.org/licenses/by-sa/3.0/',
         'CC BY-SA 4.0': 'https://creativecommons.org/licenses/by-sa/4.0/',
+        'CC BY 2.0': 'https://creativecommons.org/licenses/by/2.0/',
+        'CC0 1.0': 'https://creativecommons.org/publicdomain/zero/1.0/',
         'Public domain': `https://commons.wikimedia.org/wiki/File:Sau_Beach_in_Vungtau.jpg#Licensing`,
       };
       assert.equal(image.licenseUrl, canonicalLicenses[image.license], `${place.id} license link must be the canonical URL`);

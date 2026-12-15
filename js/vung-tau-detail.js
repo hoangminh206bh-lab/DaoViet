@@ -45,8 +45,10 @@
   }
   const approvedMedia = (place.media || []).filter((item) => item.rightsStatus === 'approved');
   if (approvedMedia.length) {
-    const image = approvedMedia[0];
-    document.getElementById('detail-media').innerHTML = `<figure class="vtd-media"><img src="${escapeHtml(image.file)}" alt="${escapeHtml(image.alt)}" width="${image.width}" height="${image.height}" decoding="async"><figcaption>${escapeHtml(image.note)}</figcaption></figure>`;
+    // Ảnh chính đứng đầu; ảnh phụ hiển thị dưới dạng thư viện nhỏ, mỗi ảnh có chú thích riêng.
+    const figureFor = (item, extraClass) => `<figure class="vtd-media${extraClass}"><img src="${escapeHtml(item.file)}" alt="${escapeHtml(item.alt)}" width="${item.width}" height="${item.height}" decoding="async"><figcaption>${escapeHtml(item.note)}</figcaption></figure>`;
+    const [primaryImage, ...extraImages] = approvedMedia;
+    document.getElementById('detail-media').innerHTML = figureFor(primaryImage, '') + (extraImages.length ? `<div class="vtd-gallery-extra">${extraImages.map((item) => figureFor(item, ' vtd-media-secondary')).join('')}</div>` : '');
     document.getElementById('image-attributions').hidden = false;
     document.getElementById('detail-image-attributions').innerHTML = approvedMedia.map((item) => {
       const licenseCredit = item.license === 'Public domain'

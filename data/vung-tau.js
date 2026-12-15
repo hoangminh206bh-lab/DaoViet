@@ -29,7 +29,7 @@
         id: 'bai-sau',
         destinationId: 'vung-tau',
         name: 'Bãi Sau',
-        groupIds: ['bien-do-pho', 'canh-quan-kham-pha'],
+        groupIds: ['bien-do-pho'],
         content: {
           copyType: 'editorial_draft',
           introduction: 'Bãi Sau là một phần quan trọng của trải nghiệm nghỉ dưỡng biển Vũng Tàu. Nguồn du lịch quốc gia gợi ý bãi biển như một hoạt động trong chuyến đi ngắn ngày; tình trạng từng đoạn bờ và tiện ích có thể đổi theo thời điểm.',
@@ -70,12 +70,7 @@
             verification: { status: 'source_checked', checkedOn: '2026-12-12', note: 'Thông tin theo thời điểm bài báo, không dùng làm hướng dẫn an toàn thời gian thực.' },
           },
         ],
-        media: [{
-          file: 'images/vung-tau/bai-sau.webp', alt: 'Toàn cảnh Bãi Sau Vũng Tàu nhìn dọc bờ biển, ảnh tư liệu năm 2007.', width: 1600, height: 1200,
-          originalWidth: 2592, originalHeight: 1944, author: 'Genghiskhanviet', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Sau_Beach_in_Vungtau.jpg', license: 'Public domain', licenseUrl: 'https://commons.wikimedia.org/wiki/File:Sau_Beach_in_Vungtau.jpg#Licensing',
-          rightsStatus: 'approved', sourceIds: ['vungtau_image_bai_sau'], year: '2007', note: 'Ảnh tư liệu chụp năm 2007; không đại diện cho hiện trạng hôm nay.',
-          verification: { status: 'verified', checkedOn: '2026-12-15', note: 'Đối chiếu bản gốc do người dùng cung cấp với trang hồ sơ Commons; tối ưu hóa WebP, giảm kích thước, không crop.' },
-        }],
+        media: [],
         sources: ['vnat_vung_tau_48h', 'bai_sau_safety_2025'],
         verification: {
           status: 'editorial_research',
@@ -87,7 +82,7 @@
         id: 'thap-quang-truong-tam-thang',
         destinationId: 'vung-tau',
         name: 'Tháp và Quảng trường Tam Thắng',
-        groupIds: ['bien-do-pho', 'canh-quan-kham-pha'],
+        groupIds: ['bien-do-pho'],
         content: {
           copyType: 'editorial_draft',
           introduction: 'Quảng trường Tam Thắng là không gian công cộng mới bên Bãi Sau, với cụm tháp là điểm nhấn kiến trúc đương đại. Công trình được báo chí ghi nhận khánh thành ngày 2/9/2025.',
@@ -140,7 +135,7 @@
         id: 'bach-dinh',
         destinationId: 'vung-tau',
         name: 'Bạch Dinh',
-        groupIds: ['van-hoa-di-san', 'canh-quan-kham-pha'],
+        groupIds: ['van-hoa-di-san'],
         content: {
           copyType: 'editorial_draft',
           introduction: 'Bạch Dinh là di tích kiến trúc gắn với lịch sử Vũng Tàu. Cơ quan du lịch quốc gia mô tả công trình được người Pháp xây vào cuối thế kỷ XIX theo kiến trúc châu Âu.',
@@ -182,6 +177,13 @@
           },
         ],
         media: [{
+          role: 'primary',
+          file: 'images/vung-tau/bach-dinh-2013.webp', alt: 'Mặt tiền Bạch Dinh ba tầng với cửa vòm và lan can, ảnh chụp năm 2013.', width: 1600, height: 1116,
+          originalWidth: 4268, originalHeight: 2978, author: 'Balou46', sourceUrl: 'https://commons.wikimedia.org/wiki/File:VN-vungtau-bach-dinh-1.jpg', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+          rightsStatus: 'approved', sourceIds: ['vungtau_image_bach_dinh_2013'], year: '2013', note: 'Ảnh chụp năm 2013; không khẳng định hiện trạng hôm nay.',
+          verification: { status: 'verified', checkedOn: '2026-12-15', note: 'Đối chiếu file gốc do người dùng cung cấp (kích thước, EXIF/checksum) với trang hồ sơ Commons ngày 15/12/2026; tối ưu WebP 1600 px, không crop.' },
+        }, {
+          role: 'secondary',
           file: 'images/vung-tau/bach-dinh.webp', alt: 'Bạch Dinh giữa tán cây trong khuôn viên, ảnh tư liệu năm 2014.', width: 898, height: 1600,
           originalWidth: 2048, originalHeight: 3648, author: 'trungydang', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Bach_dinh,_duong_Tran_phu,_tp_Vung_tau,_Vietnam_-_panoramio.jpg', license: 'CC BY 3.0', licenseUrl: 'https://creativecommons.org/licenses/by/3.0/',
           rightsStatus: 'approved', sourceIds: ['vungtau_image_bach_dinh'], year: '2014', note: 'Ảnh tư liệu năm 2014; công trình nhìn qua tán cây, không khẳng định hiện trạng.',
@@ -199,7 +201,7 @@
         id: 'bai-truoc',
         destinationId: 'vung-tau',
         name: 'Bãi Trước',
-        groupIds: ['bien-do-pho', 'canh-quan-kham-pha'],
+        groupIds: ['bien-do-pho'],
         content: {
           copyType: 'editorial_draft',
           introduction: 'Bãi Trước nằm trên dải bờ biển đô thị được VNAT giới thiệu cùng tuyến cà phê ven biển từ Bãi Trước đến Bãi Dâu. Đây là một trải nghiệm dạo phố và nhìn biển, không mặc định là bãi tắm.',
@@ -209,19 +211,14 @@
         },
         location: { address: { text: 'Dải bờ biển Bãi Trước; nguồn VNAT nhắc tuyến ven biển Trần Phú và Quang Trung.', sourceIds: ['vnat_vung_tau_48h', 'vnat_city_vung_tau_2021'], verification: { status: 'partial', checkedOn: '2026-12-12', note: 'Chưa xác định pin tuyến đi bộ/lối vào cụ thể.' } } },
         facts: [{ id: 'bai-truoc-urban-waterfront', text: 'VNAT gợi ý cà phê dọc tuyến ven biển từ Bãi Trước đến Bãi Dâu; nguồn du lịch địa phương mô tả Bãi Trước có thể ngắm mặt trời lặn.', kind: 'source_fact', sourceIds: ['vnat_vung_tau_48h', 'vnat_city_vung_tau_2021'], verification: { status: 'source_checked', checkedOn: '2026-12-12', note: 'Mô tả trải nghiệm theo nguồn, không phải cam kết về quán hay thời tiết.' } }],
-        media: [{
-          file: 'images/vung-tau/bai-truoc.webp', alt: 'Bờ biển Bãi Trước nhìn từ Núi Lớn, Vũng Tàu (2022).', width: 1600, height: 1067,
-          originalWidth: 6000, originalHeight: 4000, author: 'NDTK08', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Bai_Truoc_Vung_Tau.jpg', license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
-          rightsStatus: 'approved', sourceIds: ['vungtau_image_bai_truoc'], year: '2022', note: 'Bãi Trước nhìn từ Núi Lớn; ảnh chụp năm 2022.',
-          verification: { status: 'verified', checkedOn: '2026-12-15', note: 'Đối chiếu bản gốc do người dùng cung cấp với trang hồ sơ Commons; tối ưu hóa WebP, giảm kích thước, không crop.' },
-        }], sources: ['vnat_vung_tau_48h', 'vnat_city_vung_tau_2021'],
+        media: [], sources: ['vnat_vung_tau_48h', 'vnat_city_vung_tau_2021'],
         verification: { status: 'editorial_research', checkedOn: '2026-12-12', note: 'Chưa khảo sát lối đi, pin tuyến, access, tiện ích hoặc ảnh/quyền.' },
       },
       {
         id: 'hai-dang-vung-tau',
         destinationId: 'vung-tau',
         name: 'Hải đăng Vũng Tàu',
-        groupIds: ['canh-quan-kham-pha', 'van-hoa-di-san'],
+        groupIds: ['canh-quan-kham-pha'],
         content: {
           copyType: 'editorial_draft',
           introduction: 'Hải đăng Vũng Tàu là địa danh được VNAT liệt kê trong các điểm tham quan thành phố. Trải nghiệm ở đây kết hợp tìm hiểu dấu ấn hàng hải với địa hình đường lên cao; quyền vào trong tháp chưa xác minh.',
@@ -232,6 +229,7 @@
         location: { address: { text: 'Khu Núi Nhỏ/đường Hải Đăng theo cách gọi trong hồ sơ nghiên cứu; địa chỉ hiện hành và pin cổng chưa xác minh.', sourceIds: ['vnat_vung_tau_48h', 'vnat_doi_con_heo_2019'], verification: { status: 'partial', checkedOn: '2026-12-12', note: 'Nguồn nhắc điểm đến nhưng không xác nhận visitor entrance.' } } },
         facts: [{ id: 'lighthouse-listed-attraction', text: 'VNAT liệt kê Hải đăng trong nhóm điểm tham quan ở Vũng Tàu; bài VNAT về Đồi Con Heo mô tả đây là một biểu tượng của thành phố biển.', kind: 'source_fact', sourceIds: ['vnat_vung_tau_48h', 'vnat_doi_con_heo_2019'], verification: { status: 'source_checked', checkedOn: '2026-12-12', note: 'Nguồn du lịch; chưa xác minh lịch sử kỹ thuật, công năng hiện thời hoặc quyền vào.' } }],
         media: [{
+          role: 'secondary',
           file: 'images/vung-tau/hai-dang.webp', alt: 'Hải đăng Vũng Tàu, thân tháp trắng và đèn trên đỉnh, ảnh tư liệu năm 2010.', width: 1065, height: 1600,
           originalWidth: 3056, originalHeight: 4592, author: 'Hoangvantoanajc', sourceUrl: 'https://commons.wikimedia.org/wiki/File:H%E1%BA%A3i_%C4%91%C4%83ng_V%C5%A9ng_T%C3%A0u.JPG', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
           rightsStatus: 'approved', sourceIds: ['vungtau_image_hai_dang'], year: '2010', note: 'Ảnh tư liệu chụp năm 2010; không khẳng định hiện trạng hôm nay.',
@@ -243,7 +241,7 @@
         id: 'mui-nghinh-phong',
         destinationId: 'vung-tau',
         name: 'Mũi Nghinh Phong',
-        groupIds: ['bien-do-pho', 'canh-quan-kham-pha'],
+        groupIds: ['canh-quan-kham-pha'],
         content: {
           copyType: 'editorial_draft',
           introduction: 'Mũi Nghinh Phong là điểm cảnh quan ven biển thường được kết hợp trong hành trình với Tượng Chúa Kitô Vua. Địa hình nơi đất liền nhô ra biển tạo trải nghiệm khác với dạo bờ biển đô thị.',
@@ -254,6 +252,13 @@
         location: { address: { text: 'Khu đường Hạ Long/Núi Nhỏ theo nguồn du lịch; pin và lối vào hiện hành chưa xác minh.', sourceIds: ['vnat_vung_tau_48h', 'ba_vung_tau_hai_ngay_2024'], verification: { status: 'partial', checkedOn: '2026-12-12', note: 'Không dùng geotag ảnh làm pin mũi hoặc cổng.' } } },
         facts: [{ id: 'nghinh-phong-near-christ-statue', text: 'VNAT mô tả Mũi Nghinh Phong ở gần Tượng Chúa và thường được du khách kết hợp trong cùng chuyến tham quan.', kind: 'source_fact', sourceIds: ['vnat_vung_tau_48h'], verification: { status: 'source_checked', checkedOn: '2026-12-12' } }],
         media: [{
+          role: 'primary',
+          file: 'images/vung-tau/mui-nghinh-phong-2026.webp', alt: 'Đường bờ đá và bãi cát dưới chân Mũi Nghinh Phong, nhìn từ trên cao, ảnh chụp năm 2026.', width: 1600, height: 900,
+          originalWidth: 2048, originalHeight: 1152, author: 'Chuhai07', sourceUrl: 'https://commons.wikimedia.org/wiki/File:M%C5%A9i_Nghinh_Phong_05022026.jpg', license: 'CC0 1.0', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+          rightsStatus: 'approved', sourceIds: ['vungtau_image_nghinh_phong_2026'], year: '2026', note: 'Ảnh chụp năm 2026; không khẳng định vận hành hay tình trạng lối lên tại thời điểm xem.',
+          verification: { status: 'verified', checkedOn: '2026-12-15', note: 'Đối chiếu file gốc do người dùng cung cấp (kích thước, EXIF/checksum) với trang hồ sơ Commons ngày 15/12/2026; tối ưu WebP 1600 px, không crop.' },
+        }, {
+          role: 'secondary',
           file: 'images/vung-tau/nghinh-phong.webp', alt: 'Mũi Nghinh Phong nhìn từ khu vực Tượng Chúa Kitô Vua, ảnh tư liệu năm 2010.', width: 1600, height: 1065,
           originalWidth: 4592, originalHeight: 3056, author: 'Hoangvantoanajc', sourceUrl: 'https://commons.wikimedia.org/wiki/File:M%C5%A9i_Nghinh_Phong.JPG', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
           rightsStatus: 'approved', sourceIds: ['vungtau_image_nghinh_phong'], year: '2010', note: 'Ảnh tư liệu chụp năm 2010; góc nhìn từ Tượng Chúa, không khẳng định hiện trạng.',
@@ -299,6 +304,13 @@
           { id: 'thang-tam-architecture', text: 'Nguồn này mô tả bốn khu nối tiếp và mái ngói âm dương; thông tin niên đại/lịch lễ cần đối chiếu hồ sơ di tích và Ban quản lý.', kind: 'source_fact', sourceIds: ['vietnamnet_thangtam_2025'], verification: { status: 'source_checked', checkedOn: '2026-12-12', note: 'Không suy ra giờ, giá hoặc lịch nghi lễ hiện hành.' } },
         ],
         media: [{
+          role: 'primary',
+          file: 'images/vung-tau/dinh-thang-tam-2016.webp', alt: 'Sân và ngôi Tiền Hiền của Đình Thắng Tam, mái ngói đỏ và tượng sư đá, ảnh chụp năm 2016.', width: 1600, height: 901,
+          originalWidth: 5472, originalHeight: 3080, author: 'ixmatex wu', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Thang_Tam_communal_house,_Vung_Tau_(31601786266).jpg', license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0/',
+          rightsStatus: 'approved', sourceIds: ['vungtau_image_dinh_thang_tam_2016'], year: '2016', note: 'Ảnh chụp năm 2016; không khẳng định hiện trạng hôm nay.',
+          verification: { status: 'verified', checkedOn: '2026-12-15', note: 'Đối chiếu file gốc do người dùng cung cấp (kích thước, EXIF/checksum) với trang hồ sơ Commons ngày 15/12/2026; tối ưu WebP 1600 px, không crop.' },
+        }, {
+          role: 'secondary',
           file: 'images/vung-tau/dinh-thang-tam.webp', alt: 'Cổng vào Đình Thắng Tam, ảnh tư liệu ngày 18 tháng 5 năm 2014.', width: 1600, height: 1200,
           originalWidth: 2048, originalHeight: 1536, author: 'Phương Huy', sourceUrl: 'https://commons.wikimedia.org/wiki/File:%C4%90%C3%ACnh_Th%E1%BA%AFng_Tam_ng%C3%A0y_18_th%C3%A1ng_5_n%C4%83m_2014_(C%E1%BB%95ng_v%C3%A0o).jpg', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
           rightsStatus: 'approved', sourceIds: ['vungtau_image_dinh_thang_tam'], year: '2014', note: 'Ảnh tư liệu năm 2014; đây là cổng vào đình, không khẳng định hiện trạng.',
@@ -380,12 +392,13 @@
         checkedOn: '2026-12-12',
         scope: 'Thông tin lịch sử/kiến trúc có dẫn Ban quản lý; chưa thay hồ sơ di tích/trao đổi trực tiếp.',
       },
-      { id: 'vungtau_image_bai_sau', title: 'Ảnh bai-sau trên Wikimedia Commons', publisher: 'Wikimedia Commons', url: 'https://commons.wikimedia.org/wiki/File:Sau_Beach_in_Vungtau.jpg', publishedOn: '2007', checkedOn: '2026-12-15', scope: 'Genghiskhanviet; Public domain; ảnh gốc được người dùng cung cấp và đối chiếu.' },
       { id: 'vungtau_image_bach_dinh', title: 'Ảnh bach-dinh trên Wikimedia Commons', publisher: 'Wikimedia Commons', url: 'https://commons.wikimedia.org/wiki/File:Bach_dinh,_duong_Tran_phu,_tp_Vung_tau,_Vietnam_-_panoramio.jpg', publishedOn: '2014', checkedOn: '2026-12-15', scope: 'trungydang; CC BY 3.0; ảnh gốc được người dùng cung cấp và đối chiếu.' },
-      { id: 'vungtau_image_bai_truoc', title: 'Ảnh bai-truoc trên Wikimedia Commons', publisher: 'Wikimedia Commons', url: 'https://commons.wikimedia.org/wiki/File:Bai_Truoc_Vung_Tau.jpg', publishedOn: '2022', checkedOn: '2026-12-15', scope: 'NDTK08; CC BY 4.0; ảnh gốc được người dùng cung cấp và đối chiếu.' },
       { id: 'vungtau_image_hai_dang', title: 'Ảnh hai-dang-vung-tau trên Wikimedia Commons', publisher: 'Wikimedia Commons', url: 'https://commons.wikimedia.org/wiki/File:H%E1%BA%A3i_%C4%91%C4%83ng_V%C5%A9ng_T%C3%A0u.JPG', publishedOn: '2010', checkedOn: '2026-12-15', scope: 'Hoangvantoanajc; CC BY-SA 3.0; ảnh gốc được người dùng cung cấp và đối chiếu.' },
       { id: 'vungtau_image_nghinh_phong', title: 'Ảnh mui-nghinh-phong trên Wikimedia Commons', publisher: 'Wikimedia Commons', url: 'https://commons.wikimedia.org/wiki/File:M%C5%A9i_Nghinh_Phong.JPG', publishedOn: '2010', checkedOn: '2026-12-15', scope: 'Hoangvantoanajc; CC BY-SA 3.0; ảnh gốc được người dùng cung cấp và đối chiếu.' },
       { id: 'vungtau_image_dinh_thang_tam', title: 'Ảnh dinh-than-thang-tam trên Wikimedia Commons', publisher: 'Wikimedia Commons', url: 'https://commons.wikimedia.org/wiki/File:%C4%90%C3%ACnh_Th%E1%BA%AFng_Tam_ng%C3%A0y_18_th%C3%A1ng_5_n%C4%83m_2014_(C%E1%BB%95ng_v%C3%A0o).jpg', publishedOn: '2014', checkedOn: '2026-12-15', scope: 'Phương Huy; CC BY-SA 4.0; ảnh gốc được người dùng cung cấp và đối chiếu.' },
+      { id: 'vungtau_image_bach_dinh_2013', title: 'File:VN-vungtau-bach-dinh-1.jpg trên Wikimedia Commons', publisher: 'Wikimedia Commons', url: 'https://commons.wikimedia.org/wiki/File:VN-vungtau-bach-dinh-1.jpg', publishedOn: '2013-03-02', checkedOn: '2026-12-15', scope: 'Balou46; CC BY-SA 3.0; file gốc do người dùng cung cấp, đối chiếu với trang Commons.' },
+      { id: 'vungtau_image_dinh_thang_tam_2016', title: 'File:Thang Tam communal house, Vung Tau (31601786266).jpg trên Wikimedia Commons', publisher: 'Wikimedia Commons', url: 'https://commons.wikimedia.org/wiki/File:Thang_Tam_communal_house,_Vung_Tau_(31601786266).jpg', publishedOn: '2016-12-03', checkedOn: '2026-12-15', scope: 'ixmatex wu (Flickr); CC BY 2.0; file gốc do người dùng cung cấp, đối chiếu với trang Commons.' },
+      { id: 'vungtau_image_nghinh_phong_2026', title: 'File:Mũi Nghinh Phong 05022026.jpg trên Wikimedia Commons', publisher: 'Wikimedia Commons', url: 'https://commons.wikimedia.org/wiki/File:M%C5%A9i_Nghinh_Phong_05022026.jpg', publishedOn: '2026-05-02', checkedOn: '2026-12-15', scope: 'Chuhai07; CC0 1.0; tự tải lên; checksum file gốc khớp trang Commons.' },
     ],
   };
 
