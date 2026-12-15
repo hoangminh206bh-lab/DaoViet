@@ -20,6 +20,10 @@ Dạo Việt hiện là website tĩnh nhiều trang. Mẫu trải nghiệm Đà 
 
 **Kết luận chính:** có thể tái sử dụng cách tổ chức trang tĩnh, một số mẫu trình bày và quy trình ghi nguồn; chưa nên tái sử dụng nguyên trạng các script dữ liệu, detail routing, nhóm hoặc tour 3D cho Vũng Tàu. Chưa thấy dữ liệu, trang hoặc mã riêng cho Vũng Tàu trong repo được khảo sát. Không nên bắt đầu code trước khi chủ dự án đồng ý mô hình thử nghiệm và nguồn nội dung.
 
+## Bổ sung định hướng sau phản biện đa AI (12/12/2026)
+
+Đây là định hướng cho các bước sau, không phải phê duyệt triển khai: tái sử dụng nhận diện thương hiệu và component Đà Lạt **nếu kiểm chứng phù hợp**; không mặc định renderer, schema hay hệ thống ghi công ảnh hiện tại đã hỗ trợ đa địa phương. Google Maps được ưu tiên khi bước triển khai bắt đầu, nhưng trước hết cần tọa độ điểm vào đã xác minh và fallback. Tour 3D, bản đồ tổng hợp và lịch trình tự động chưa được quyết định. Phạm vi nghiên cứu nội dung hiện giữ đúng 8 ưu tiên + 2 dự phòng theo báo cáo Giai đoạn 1; số này không tự áp thành ràng buộc kỹ thuật.
+
 ## 1. Bản đồ kiến trúc hiện tại
 
 ```text
@@ -130,9 +134,9 @@ visit:
 - **Facts không có kiểu:** `facts` là chuỗi tự do; khó phân biệt dữ kiện tĩnh với giờ/giá/tọa độ cần nguồn và ngày hiệu lực.
 - **Attribution thiếu provenance:** renderer dùng mapping và views; thêm ảnh mà không đồng bộ registry sẽ thiếu credit, còn dùng lại source nhầm sẽ gây ghi công sai.
 - **Static site không backend:** cập nhật giờ/giá, review workflow, kiểm duyệt nguồn và secrets đều cần quy trình tĩnh hoặc dịch vụ bên ngoài; không có chỗ lưu/refresh tự động.
-- **Google Maps có thể kéo theo yêu cầu không cần thiết:** API key, billing, external tracking/requests, accessibility và fallback nếu dùng embed/API quá sớm.
+- **Google Maps:** là ưu tiên ở giai đoạn triển khai theo bổ sung 12/12/2026; tránh embed/API không cần thiết (API key, billing, tracking). External link từ tọa độ lối vào đã xác minh, accessibility và fallback vẫn cần kiểm tra.
 - **Tải và hiệu năng 3D:** `js/main.js` dùng Three.js, texture nhiều file và camera tính theo kích thước DOM. Một tour khác cần asset, thứ tự và kiểm tra mobile riêng; không thể coi hiện trạng Đà Lạt đã chứng minh mọi địa phương phù hợp.
-- **Nội dung/nhóm thiếu căn cứ:** lấy sẵn 8–10 ứng viên làm chỉ tiêu có thể làm giảm chất lượng; danh sách hiện tại chỉ là gợi ý nghiên cứu, không phải quyết định.
+- **Nội dung/nhóm:** danh sách nghiên cứu hiện giữ 8 ưu tiên + 2 dự phòng theo thống nhất sau phản biện; không biến số lượng thành ràng buộc kỹ thuật hoặc quyết định phát hành. Cho phép quan hệ nhóm nhiều-nhiều, unique ID trong toàn danh sách; chưa làm UI nhóm.
 
 ## 6. Phân loại thành phần
 
@@ -148,20 +152,20 @@ visit:
 | Tour camera/Three.js `js/main.js` | **Không dùng lại nguyên trạng** | `ALL_LANDMARKS` hardcodes texture pairs, `lm-N` order mapping và 3D choreography; chỉ đánh giá nếu có user need và xác nhận asset/UX cho Vũng Tàu. |
 | Ảnh background/tour textures Đà Lạt | **Không dùng lại** | Asset hình ảnh là đặc thù địa phương; không tái dùng làm ảnh đại diện Vũng Tàu. |
 | Quy trình registry ghi công | **Cần chỉnh** | Tập trung metadata có ích; mapping hiện dò từ `DA_LAT_DETAILS` và `texturePairs`, cần hỗ trợ source/file/variant theo từng destination và trạng thái xác minh mà không gán nhầm. |
-| Google Maps link từ tọa độ | **Chưa biết** | Chưa có lat/lng hay maps integration trong repo. Cần thử trên một/vài tọa độ đã xác minh, accessibility và fallback trước khi kết luận pattern. |
-| Danh sách 8–10 điểm Vũng Tàu, taxonomy/grouping | **Chưa biết** | Chưa thấy nghiên cứu/nguồn dữ liệu Vũng Tàu trong source. Chỉ chọn sau khi đánh giá giá trị, nguồn, vị trí, ảnh và độ đa dạng. |
+| Google Maps link từ tọa độ | **Ưu tiên khi triển khai; chưa tích hợp** | Chưa có lat/lng hay Maps integration trong repo. Dùng điểm vào đã xác minh, accessibility và fallback; tránh mặc định embed/API. |
+| Danh sách 8+2 và quan hệ nhóm | **Phạm vi nghiên cứu đã thống nhất; chưa khóa phát hành** | Giai đoạn 1 giữ 8 ưu tiên + 2 dự phòng; POI many-to-many, không bắt buộc nhóm chính, unique ID trong toàn danh sách. UI/schema chưa quyết định. |
 | Tour 3D Vũng Tàu | **Chưa biết** | Chưa có bằng chứng người dùng cần tour kiểu này cho Vũng Tàu; chưa xác minh khả năng tạo ảnh/texture phù hợp. Không đưa vào MVP mặc định. |
 | Bản đồ tổng hợp, itineraries, accounts/chatbot | **Không dùng lại / chưa triển khai** | Không có implementation hiện tại; Product Direction đặt chúng ngoài ưu tiên hoặc chưa triển khai. Không đưa vào proof of concept. |
 
 ## 7. Đề xuất thứ tự triển khai (sau khi báo cáo được duyệt)
 
-1. **Duyệt giả thuyết và tiêu chí:** chủ dự án xác nhận người dùng Vũng Tàu cần gì; không quyết định trước số điểm/nhóm/tour.
-2. **Nghiên cứu nội dung trước code:** lập candidate ledger; cho mỗi điểm ghi giá trị trải nghiệm, nguồn nội dung, tọa độ xác minh, ảnh và quyền sử dụng. Loại điểm không đạt chất lượng, không ép đủ 8–10.
+1. **Duyệt giả thuyết và tiêu chí:** chủ dự án xác nhận người dùng Vũng Tàu cần gì; dùng shortlist 8+2 đã thống nhất làm phạm vi nghiên cứu, vẫn chờ chủ dự án khóa chính thức; không suy ra quyết định về taxonomy/tour.
+2. **Nghiên cứu nội dung trước code:** lập candidate ledger cho đúng danh sách 8+2; ghi giá trị, nguồn, tọa độ, ảnh và quyền. Không tự thêm/bớt hoặc coi đó là danh sách phát hành chính thức.
 3. **Kiểm tra thông tin thực tế:** kiểm tra địa chỉ/tọa độ, giờ/giá nếu có nguồn đáng tin, thời lượng gợi ý và ngày kiểm tra; field không có căn cứ thì bỏ.
 4. **Prototype data-only:** đề xuất file riêng Vũng Tàu với vài entries mẫu có nguồn đầy đủ; review ID, optional fields, group có/không có, ảnh và references trước khi nối vào UI.
 5. **Kiểm chứng workflow bằng người dùng:** nhiệm vụ cụ thể (tìm hiểu điểm, xác định vị trí, mở Maps, tìm điểm liên quan); quan sát thao tác, lỗi, tần suất và ảnh hưởng. Không redesign dựa trên cảm giác.
 6. **Chọn phần UI nhỏ nhất:** trước hết một trang overview và detail; tái dùng pattern có lý do. Không bật 3D chỉ vì Đà Lạt có 3D.
-7. **Tích hợp Maps tối thiểu:** external link từ lat/lng đã xác minh; kiểm tra desktop/mobile, keyboard, thiếu tọa độ và lỗi network.
+7. **Ưu tiên Maps:** external link từ lat/lng lối vào đã xác minh; kiểm tra desktop/mobile, keyboard, fallback khi thiếu tọa độ/lỗi network. Chưa mặc định embed/API.
 8. **Review quyền ảnh/nội dung và điều hướng:** xác minh không trùng slug, không mất context khi đi/return, không tạo credit sai.
 9. **Đánh giá khả năng chuẩn hóa:** chỉ sau khi Vũng Tàu chạy thực tế và có so sánh với Đà Lạt mới đề xuất abstraction/shared component. Giữ scope, test và rollback riêng.
 

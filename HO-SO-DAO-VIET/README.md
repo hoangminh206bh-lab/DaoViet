@@ -26,7 +26,7 @@ Cấu trúc sản phẩm được quyết định theo nhu cầu người dùng 
 | Trạng thái | Địa phương | Nội dung |
 |---|---|---|
 | **Đã có — Stable** | Đà Lạt | Bản tham chiếu đầu tiên: homepage, 15 địa danh, 4 nhóm, trang chi tiết, tour 3D và điều hướng. Hiện theo hướng bảo trì, sửa lỗi và tiếp nhận phản hồi; tránh redesign/tính năng mới nếu chưa có nhu cầu xác thực. |
-| **Đang thực hiện — tài liệu nghiên cứu** | Vũng Tàu | Báo cáo khảo sát kiến trúc và báo cáo Giai đoạn 1 về nhu cầu/địa danh đã soạn để chủ dự án, ChatGPT và Claude đánh giá. Shortlist trong báo cáo chỉ là đề xuất; chưa có địa danh/nhóm chính thức và chưa triển khai mã Vũng Tàu. |
+| **Đang thực hiện — tài liệu nghiên cứu** | Vũng Tàu | Báo cáo khảo sát kiến trúc và Giai đoạn 1 đã bổ sung theo phản biện đa AI; phạm vi nghiên cứu giữ 8 địa danh ưu tiên + 2 dự phòng. Chờ ChatGPT kiểm tra và chủ dự án khóa danh sách chính thức; chưa triển khai mã Vũng Tàu. |
 | **Đã thống nhất trong lộ trình, chưa triển khai** | Hà Giang | Địa phương tiếp theo sau khi Vũng Tàu được triển khai/đánh giá. Chưa có khảo sát hoặc báo cáo Hà Giang trong hồ sơ hiện có. |
 
 ## Trạng thái quyết định và tính năng
