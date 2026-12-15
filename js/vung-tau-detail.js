@@ -8,11 +8,12 @@
   const content = document.getElementById('detail-content');
   const error = document.getElementById('detail-error');
   const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
-  const cleanFactText = (value) => String(value).replace(/;\s*(?:số liệu|thông tin|đây không phải|cần đối chiếu).*$/i, '');
   const groupId = params.get('nhom');
   const validGroup = data && data.groups.some((group) => group.id === groupId) ? groupId : 'all';
-  const returnUrl = `vung-tau.html${validGroup === 'all' ? '' : `?nhom=${encodeURIComponent(validGroup)}`}#diem-${encodeURIComponent(requestedId || '')}`;
+  const returnGroup = place && validGroup !== 'all' && place.groupIds.includes(validGroup) ? validGroup : 'all';
+  const returnUrl = `vung-tau.html${returnGroup === 'all' ? '' : `?nhom=${encodeURIComponent(returnGroup)}`}${place ? `#diem-${encodeURIComponent(place.id)}` : ''}`;
   document.getElementById('detail-return').href = returnUrl;
+  document.getElementById('footer-return').href = returnUrl;
   document.getElementById('error-return').href = `vung-tau.html${validGroup === 'all' ? '' : `?nhom=${encodeURIComponent(validGroup)}`}`;
   if (!place) {
     error.hidden = false;
@@ -36,22 +37,23 @@
   document.getElementById('detail-intro').innerHTML = `${escapeHtml(detailIntroductions[place.id] || place.content.introduction)} ${introCitations}`;
   document.getElementById('detail-groups').innerHTML = place.groupIds.map((id) => data.groups.find((group) => group.id === id)).filter(Boolean).map((group) => `<span class="vt-tag">${escapeHtml(group.name)}</span>`).join('');
   const experiences = (place.content.experiences || [])
-    .filter((item) => !/Gợi ý Dạo Việt:|Chỉ nêu hoạt động|Không hứa hẹn mở cửa/i.test(item))
+    .filter((item) => !/Chỉ nêu hoạt động|Không hứa hẹn mở cửa/i.test(item))
     .map((item) => item.replace(/^Gợi ý Dạo Việt:\s*/i, ''));
   document.getElementById('detail-experiences').innerHTML = experiences.map((item) => `<li>${escapeHtml(item)}</li>`).join('');
+  if (!experiences.length) document.getElementById('experience-section').hidden = true;
   const notes = (place.content.preparation || []).filter((item) => !/ảnh đại diện|giờ mở, lịch nhạc nước|không dùng giờ\/giá trong nguồn cũ|nguồn VNAT năm|VNAT năm \d{4} nêu/i.test(item));
   if (notes.length) {
     document.getElementById('detail-notes').innerHTML = notes.map((item) => `<li>${escapeHtml(item)}</li>`).join('');
     document.getElementById('notes-section').hidden = false;
   }
-  const facts = (place.facts || []).filter((fact) => fact.id !== 'bai-sau-safety-context' && Array.isArray(fact.sourceIds) && fact.sourceIds.some((id) => sourcesById.has(id)));
+  const facts = (place.facts || []).filter((fact) => Array.isArray(fact.sourceIds) && fact.sourceIds.some((id) => sourcesById.has(id)));
   if (facts.length) {
     document.getElementById('detail-facts').innerHTML = facts.map((fact) => {
       const links = fact.sourceIds.filter((id) => sourcesById.has(id)).map((id) => {
         usedSourceIds.add(id);
         return `<a class="vtd-citation" href="#nguon-${escapeHtml(id)}" aria-label="Xem nguồn: ${escapeHtml(sourcesById.get(id).publisher)}">[nguồn]</a>`;
       }).join(' ');
-      return `<li>${escapeHtml(cleanFactText(fact.text))} ${links}</li>`;
+      return `<li>${escapeHtml(fact.text)} ${links}</li>`;
     }).join('');
     document.getElementById('facts-section').hidden = false;
   }
@@ -64,12 +66,4 @@
     }).join('');
     document.getElementById('sources-section').hidden = false;
   }
-  document.getElementById('detail-return').addEventListener('click', (event) => {
-    try {
-      if (window.history.length > 1 && document.referrer && new URL(document.referrer).origin === window.location.origin) {
-        event.preventDefault();
-        window.history.back();
-      }
-    } catch (_) { /* keep the working fallback link */ }
-  });
 })();
