@@ -36,6 +36,13 @@
   };
   document.getElementById('detail-intro').innerHTML = `${escapeHtml(detailIntroductions[place.id] || place.content.introduction)} ${introCitations}`;
   document.getElementById('detail-groups').innerHTML = place.groupIds.map((id) => data.groups.find((group) => group.id === id)).filter(Boolean).map((group) => `<span class="vt-tag">${escapeHtml(group.name)}</span>`).join('');
+  // Nút Google Maps chỉ xuất hiện khi tọa độ đã đủ điều kiện xác minh (helper trả null nếu không đạt).
+  const mapsUrl = typeof moduleData.buildGoogleMapsUrl === 'function' ? moduleData.buildGoogleMapsUrl(place) : null;
+  if (mapsUrl) {
+    const mapsSlot = document.getElementById('detail-maps');
+    mapsSlot.innerHTML = `<a class="vtd-maps-link" href="${escapeHtml(mapsUrl)}" target="_blank" rel="noopener noreferrer">Mở trên Google Maps <span aria-hidden="true">→</span></a>`;
+    mapsSlot.hidden = false;
+  }
   const approvedMedia = (place.media || []).filter((item) => item.rightsStatus === 'approved');
   if (approvedMedia.length) {
     const image = approvedMedia[0];
