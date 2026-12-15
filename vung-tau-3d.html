@@ -15,6 +15,8 @@
     .vt-tour-stage{position:relative;isolation:isolate;display:grid;place-items:center;min-height:235px;aspect-ratio:2.16;overflow:hidden;perspective:820px;touch-action:pan-y pinch-zoom;border:1px solid #465170;border-radius:16px;background:radial-gradient(ellipse at 50% 90%,#304974,#0e162e 64%);user-select:none}
     .vt-tour-frame{grid-area:1/1;display:grid;place-items:center;position:relative;overflow:hidden;width:min(68%,680px);height:auto;aspect-ratio:16/9;min-height:200px;max-height:calc(100% - 28px);border:1px solid #ad9870;border-radius:13px;background:#15223d;transform:translateZ(22px);box-shadow:0 18px 45px #060913b3;z-index:2}
     .vt-tour-frame img{display:block;width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+    .vt-tour-frame img.vt-tour-portrait{object-fit:contain}
+    .vt-tour .vt-tour-source{background:none;border:0;color:#f6c453;padding-inline:0;text-decoration:underline;line-height:1.45}
     .vt-tour-empty{padding:16px;text-align:center;color:#dfe7fa;font-size:.85rem}
     .vt-tour-empty b{display:block;font:700 clamp(1.25rem,5vw,2.5rem)/1.15 Georgia,serif;margin-bottom:10px;color:#ffe1a2}
     .vt-tour-side{grid-area:1/1;width:41%;aspect-ratio:16/9;padding:18px;display:grid;align-items:center;border-radius:12px;border:1px solid #526183;background:#182b48;color:#9eafcd;font-size:.85rem;overflow:hidden}
@@ -54,10 +56,13 @@
         <p class="vt-tour-count" id="tour-count" aria-hidden="true"></p>
       </div>
       <div class="vt-tour-meta">
-        <div aria-live="polite" aria-atomic="true">
+        <div>
+          <div aria-live="polite" aria-atomic="true">
           <p id="tour-groups"></p>
           <h2 id="tour-title"></h2>
           <p id="tour-caption"></p>
+          </div>
+          <a id="tour-photo-ref" class="vt-tour-source" target="_blank" rel="noopener noreferrer" hidden></a>
         </div>
         <a id="tour-detail" href="vung-tau.html#dia-danh">Xem chi tiết →</a>
       </div>
@@ -80,6 +85,7 @@
   }
   const places = data.places;
   const groups = new Map(data.groups.map((group) => [group.id, group.name]));
+  const sources = new Map(data.sources.map((source) => [source.id, source]));
   const picker = byId('tour-picker');
   const stage = byId('tour-stage');
   const prev = byId('tour-prev');
@@ -128,12 +134,23 @@
     });
     const image = (place.media || []).find((item) => item.role === 'primary' && item.rightsStatus === 'approved');
     byId('tour-caption').textContent = image ? ('Ảnh: ' + image.author + (image.year ? ' · ' + image.year : '') + ' · Nguồn và giấy phép trong trang chi tiết.') : 'Ảnh chính chưa chốt.';
+    const linkedPhoto = sources.get(place.photoReferenceId);
+    const ref = byId('tour-photo-ref');
+    ref.hidden = !linkedPhoto;
+    if (linkedPhoto) {
+      ref.href = linkedPhoto.url;
+      ref.textContent = 'Xem ảnh tại ' + linkedPhoto.publisher + ' ↗';
+    } else {
+      ref.removeAttribute('href');
+      ref.textContent = '';
+    }
     if (!image) {
-      placeholder(place, 'Đang bổ sung ảnh chính');
+      placeholder(place, linkedPhoto ? 'Có ảnh tại nguồn tham khảo bên dưới' : 'Đang bổ sung ảnh chính');
       return;
     }
     const img = document.createElement('img');
     img.alt = image.alt;
+    if (image.height > image.width) img.className = 'vt-tour-portrait';
     img.width = image.width;
     img.height = image.height;
     img.decoding = 'async';

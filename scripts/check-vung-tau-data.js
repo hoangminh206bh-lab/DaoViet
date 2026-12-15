@@ -223,8 +223,13 @@ function run() {
   assert.deepEqual(VUNG_TAU_DATA.places.map((place) => place.id), EXPECTED_PLACE_IDS, 'place IDs/order must match the approved list');
   assert.equal(new Set(VUNG_TAU_DATA.places.map((place) => place.id)).size, 8, 'total place list must have unique IDs');
   // Approved image scope (Giai đoạn 3): Bãi Sau/Bãi Trước withdrawn; Tam Thắng and Tượng Chúa intentionally have no image.
-  const expectedImageCounts = { 'bai-sau': 0, 'thap-quang-truong-tam-thang': 0, 'bach-dinh': 2, 'bai-truoc': 0, 'hai-dang-vung-tau': 1, 'mui-nghinh-phong': 2, 'tuong-chua-kito-vua': 0, 'dinh-than-thang-tam': 2 };
+  const expectedImageCounts = { 'bai-sau': 0, 'thap-quang-truong-tam-thang': 0, 'bach-dinh': 2, 'bai-truoc': 0, 'hai-dang-vung-tau': 2, 'mui-nghinh-phong': 2, 'tuong-chua-kito-vua': 0, 'dinh-than-thang-tam': 2 };
   for (const place of VUNG_TAU_DATA.places) {
+    if (place.photoReferenceId) {
+      const source = VUNG_TAU_DATA.sources.find((item) => item.id === place.photoReferenceId);
+      assert.ok(source && new URL(source.url).protocol === 'https:', `${place.id} external photo reference needs an HTTPS source`);
+      assert.ok(source.title && source.publisher, `${place.id} external photo reference needs an editorial label`);
+    }
     assert.equal(place.media.length, expectedImageCounts[place.id], `${place.id} image inclusion must match the approved image scope`);
     if (place.media.length > 1) assert.equal(place.media[0].role, 'primary', `${place.id} primary image must come first`);
     for (const image of place.media) {

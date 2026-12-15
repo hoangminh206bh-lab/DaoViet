@@ -70,6 +70,18 @@
     if (searchUrl && place.mapsSearch?.note) verificationNotes.push({ label: 'Liên kết tìm kiếm', note: place.mapsSearch.note });
   }
 
+  const photoRef = sourcesById.get(place.photoReferenceId);
+  if (photoRef && new URL(photoRef.url).protocol === 'https:') {
+    const wrapper = document.getElementById('detail-photo-reference');
+    const link = document.createElement('a');
+    link.href = photoRef.url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = photoRef.title + ' · ' + photoRef.publisher;
+    wrapper.append('Xem ảnh tại nguồn: ', link);
+    wrapper.hidden = false;
+  }
+
   const approvedMedia = (place.media || []).filter((item) => item.rightsStatus === 'approved');
   if (approvedMedia.length) {
     // Ảnh chính đứng đầu; ảnh phụ hiển thị dưới dạng thư viện nhỏ, mỗi ảnh có chú thích riêng.
@@ -81,7 +93,7 @@
       const licenseCredit = item.license === 'Public domain'
         ? `<a href="${escapeHtml(item.licenseUrl)}" target="_blank" rel="noopener noreferrer">Tình trạng bản quyền: phạm vi công cộng</a>`
         : `giấy phép <a href="${escapeHtml(item.licenseUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.license)}</a>`;
-      return `<li><strong>${escapeHtml(item.author)}</strong>, ảnh tư liệu năm ${escapeHtml(item.year)}. <a href="${escapeHtml(item.sourceUrl)}" target="_blank" rel="noopener noreferrer">Trang hồ sơ ảnh trên Wikimedia Commons</a>; ${licenseCredit}.</li>`;
+      return `<li><strong>${escapeHtml(item.author)}</strong>, ảnh tư liệu năm ${escapeHtml(item.year)}. <a href="${escapeHtml(item.sourceUrl)}" target="_blank" rel="noopener noreferrer">Trang hồ sơ ảnh trên Wikimedia Commons</a>; ${licenseCredit}. Ảnh đã đổi kích thước và chuyển sang WebP.</li>`;
     }).join('');
   }
 

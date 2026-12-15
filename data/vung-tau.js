@@ -27,6 +27,7 @@
     places: [
       {
         id: 'bai-sau',
+        photoReferenceId: "vungtau_photo_ref_bai_sau",
         destinationId: 'vung-tau',
         name: 'Bãi Sau',
         mapsSearch: { query: 'Bãi Sau, Vũng Tàu', note: 'Kiểm tra 15/12/2026 qua Google Maps (xem hạn chế): kết quả tên Back beach, đánh giá 4,4. Đây là liên kết tìm theo tên, không phải vị trí đã xác minh.' },
@@ -81,6 +82,7 @@
       },
       {
         id: 'thap-quang-truong-tam-thang',
+        photoReferenceId: "vungtau_photo_ref_tam_thang",
         destinationId: 'vung-tau',
         name: 'Tháp và Quảng trường Tam Thắng',
         mapsSearch: { query: 'Quảng trường Tam Thắng, Vũng Tàu', note: 'Kiểm tra 15/12/2026 qua Google Maps (xem hạn chế): kết quả tên Tam Thang Square, đánh giá 4,8; khớp tên với quảng trường trong OSM. Đây là liên kết tìm theo tên, không phải vị trí đã xác minh.' },
@@ -214,6 +216,7 @@
 
       {
         id: 'bai-truoc',
+        photoReferenceId: "vungtau_photo_ref_bai_truoc",
         destinationId: 'vung-tau',
         name: 'Bãi Trước',
         mapsSearch: { query: 'Bãi Trước, Vũng Tàu', note: 'Kiểm tra 15/12/2026 qua Google Maps (xem hạn chế): kết quả tên Front Beach, đánh giá 4,5. Đây là liên kết tìm theo tên, không phải vị trí đã xác minh.' },
@@ -253,6 +256,12 @@
         location: { address: { text: '40 Hải Đăng, Phường Vũng Tàu, TP. Hồ Chí Minh (vungtau.travel, 5/2026); lối lên từ đường Hạ Long, rẽ vào đường Hải Đăng.', sourceIds: ['vungtau_travel_hai_dang_2026', 'vi_wiki_hai_dang'], verification: { status: 'source_checked', checkedOn: '2026-12-15', note: 'Một số nguồn chỉ ghi đỉnh Núi Nhỏ; cổng vào và bãi gửi xe chưa khảo sát.' } } },
         facts: [{ id: 'hai-dang-built-1862', text: 'Wikipedia tiếng Việt ghi hải đăng do người Pháp khánh thành ngày 15/8/1862; tháp hình trụ cao 18 m. Sau lần xây lại năm 1913, độ cao công trình so với mặt biển là 170 m.', kind: 'source_fact', sourceIds: ['vi_wiki_hai_dang'], verification: { status: 'source_checked', checkedOn: '2026-12-15' } }, { id: 'lighthouse-listed-attraction', text: 'VNAT liệt kê Hải đăng trong nhóm điểm tham quan ở Vũng Tàu; bài VNAT về Đồi Con Heo mô tả đây là một biểu tượng của thành phố biển.', kind: 'source_fact', sourceIds: ['vnat_vung_tau_48h', 'vnat_doi_con_heo_2019'], verification: { status: 'partial', checkedOn: '2026-12-15', note: 'VNAT không mở lại được khi kiểm tra 15/12/2026 (trang trả nội dung rỗng); chưa xác nhận lại.' } }],
         media: [{
+          role: 'primary',
+          file: 'images/vung-tau/hai-dang-2012.webp', alt: 'Tháp trắng Hải đăng Vũng Tàu nhìn từ chân tháp; ảnh tư liệu năm 2012.', width: 1200, height: 1600,
+          originalWidth: 2736, originalHeight: 3648, author: 'BrightRaven', sourceUrl: "https://commons.wikimedia.org/wiki/File:Vung_Tau_lighthouse.JPG", license: 'CC BY 3.0', licenseUrl: 'https://creativecommons.org/licenses/by/3.0/',
+          rightsStatus: 'approved', sourceIds: ['vungtau_image_hai_dang_2012'], year: '2012', note: 'Ảnh tư liệu năm 2012; không dùng để mô tả tình trạng đường lên hay lối vào hiện nay.',
+          verification: { status: 'verified', checkedOn: '2026-12-15', note: 'Mở tệp gốc trên Wikimedia Commons, xác nhận đúng tháp, năm, tác giả và giấy phép; giảm kích thước và chuyển WebP, không cắt ảnh.' },
+        }, {
           role: 'secondary',
           file: 'images/vung-tau/hai-dang.webp', alt: 'Hải đăng Vũng Tàu, thân tháp trắng và đèn trên đỉnh, ảnh tư liệu năm 2010.', width: 1065, height: 1600,
           originalWidth: 3056, originalHeight: 4592, author: 'Hoangvantoanajc', sourceUrl: 'https://commons.wikimedia.org/wiki/File:H%E1%BA%A3i_%C4%91%C4%83ng_V%C5%A9ng_T%C3%A0u.JPG', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
@@ -293,6 +302,7 @@
       },
       {
         id: 'tuong-chua-kito-vua',
+        photoReferenceId: "vungtau_photo_ref_tuong_chua",
         destinationId: 'vung-tau',
         name: 'Tượng Chúa Kitô Vua',
         mapsSearch: { query: 'Tượng Chúa Kitô Vua, Vũng Tàu', note: 'Kiểm tra 15/12/2026 qua Google Maps (xem hạn chế): đánh giá 4,6. Đây là liên kết tìm theo tên.' },
@@ -441,6 +451,11 @@
         scope: 'Chưa tái xác nhận trong lượt 15/12/2026. Thông tin lịch sử/kiến trúc có dẫn Ban quản lý; chưa thay hồ sơ di tích/trao đổi trực tiếp.',
       },
       { id: 'vungtau_image_bach_dinh', title: 'Ảnh bach-dinh trên Wikimedia Commons', publisher: 'Wikimedia Commons', url: 'https://commons.wikimedia.org/wiki/File:Bach_dinh,_duong_Tran_phu,_tp_Vung_tau,_Vietnam_-_panoramio.jpg', publishedOn: '2014', checkedOn: '2026-12-15', scope: 'trungydang; CC BY 3.0; ảnh gốc được người dùng cung cấp và đối chiếu.' },
+      { id: 'vungtau_image_hai_dang_2012', title: 'Vung Tau lighthouse.JPG', publisher: 'Wikimedia Commons', url: "https://commons.wikimedia.org/wiki/File:Vung_Tau_lighthouse.JPG", publishedOn: '2012-12-03', checkedOn: '2026-12-15', scope: 'BrightRaven; CC BY 3.0; ảnh tư liệu, đã giảm kích thước và chuyển WebP.' },
+      { id: "vungtau_photo_ref_bai_sau", title: "Toàn cảnh Bãi Sau sáng 1/9/2026", publisher: "Báo Nhân Dân", url: "https://nhandan.vn/bien-vung-tau-dong-kin-du-khach-post985798.html", publishedOn: "2026-09-01", checkedOn: '2026-12-15', scope: "Ảnh Lê Đình Thìn; chụp sau đợt chỉnh trang đường Thùy Vân, dẫn độc giả tới bài ảnh gốc." },
+      { id: "vungtau_photo_ref_bai_truoc", title: "Bãi Trước nhìn từ Núi Nhỏ", publisher: "Tuổi Trẻ", url: "https://tuoitre.vn/cai-tao-mo-rong-duong-len-ngon-hai-dang-co-o-vung-tau-100260707142336259.htm", publishedOn: "2026-07-07", checkedOn: '2026-12-15', scope: "Ảnh A Lộc đăng tháng 7/2026; không thể hiện công viên sau chỉnh trang cuối năm." },
+      { id: "vungtau_photo_ref_tam_thang", title: "Tháp Tam Thắng chiều 17/1/2026", publisher: "Wikimedia Commons", url: "https://commons.wikimedia.org/wiki/File:Th%C3%A1p_Tam_Th%E1%BA%AFng,_chi%E1%BB%81u_17-01-2026.png", publishedOn: "2026-12-08", checkedOn: '2026-12-15', scope: "Ảnh Hoang1708; xem tại nguồn. Không suy quyền công trình từ giấy phép của nhiếp ảnh gia." },
+      { id: "vungtau_photo_ref_tuong_chua", title: "Tượng Chúa Kitô Vua nhìn từ trên cao", publisher: "Hello HCM", url: "https://hello.hochiminhcity.gov.vn/vi/discover/tuong-chua-kito-vua", checkedOn: '2026-12-15', scope: "Ảnh Chuhai07 năm 2026 được ghi nguồn tại cổng du lịch; liên kết tới nguồn, không sao chép." },
       { id: 'vungtau_image_hai_dang', title: 'Ảnh hai-dang-vung-tau trên Wikimedia Commons', publisher: 'Wikimedia Commons', url: 'https://commons.wikimedia.org/wiki/File:H%E1%BA%A3i_%C4%91%C4%83ng_V%C5%A9ng_T%C3%A0u.JPG', publishedOn: '2010', checkedOn: '2026-12-15', scope: 'Hoangvantoanajc; CC BY-SA 3.0; ảnh gốc được người dùng cung cấp và đối chiếu.' },
       { id: 'vungtau_image_nghinh_phong', title: 'Ảnh mui-nghinh-phong trên Wikimedia Commons', publisher: 'Wikimedia Commons', url: 'https://commons.wikimedia.org/wiki/File:M%C5%A9i_Nghinh_Phong.JPG', publishedOn: '2010', checkedOn: '2026-12-15', scope: 'Hoangvantoanajc; CC BY-SA 3.0; ảnh gốc được người dùng cung cấp và đối chiếu.' },
       { id: 'vungtau_image_dinh_thang_tam', title: 'Ảnh dinh-than-thang-tam trên Wikimedia Commons', publisher: 'Wikimedia Commons', url: 'https://commons.wikimedia.org/wiki/File:%C4%90%C3%ACnh_Th%E1%BA%AFng_Tam_ng%C3%A0y_18_th%C3%A1ng_5_n%C4%83m_2014_(C%E1%BB%95ng_v%C3%A0o).jpg', publishedOn: '2014', checkedOn: '2026-12-15', scope: 'Phương Huy; CC BY-SA 4.0; ảnh gốc được người dùng cung cấp và đối chiếu.' },
