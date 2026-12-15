@@ -24,6 +24,7 @@
   content.hidden = false;
   document.title = `${place.name} — Vũng Tàu | Dạo Việt`;
   document.getElementById('detail-title').textContent = place.name;
+  document.getElementById('detail-crumbs').innerHTML = `<a href="index.html">Dạo Việt</a><span aria-hidden="true">›</span><a href="vung-tau.html">Vũng Tàu</a><span aria-hidden="true">›</span><span aria-current="page">${escapeHtml(place.name)}</span>`;
   const sourcesById = new Map(data.sources.map((source) => [source.id, source]));
   const usedSourceIds = new Set();
   const introCitations = (place.sources || []).filter((id) => sourcesById.has(id)).map((id) => {

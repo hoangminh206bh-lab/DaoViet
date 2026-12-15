@@ -4,3 +4,23 @@
 .vtd-gallery-extra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:-18px}.vtd-gallery-extra .vtd-media{margin:0}.vtd-gallery-extra .vtd-media img{max-height:420px}.vtd-media-secondary figcaption{font-size:.72rem}@media(max-width:640px){.vtd-gallery-extra{grid-template-columns:1fr}}
 
 .vtd-media img{height:auto}
+/* ---- Đồng bộ với Đà Lạt (trang chi tiết): header dính, nút quay lại góc phải, breadcrumb, footer hàng ngang */
+.vt-site-header{min-height:64px;padding:10px max(18px,calc((100% - 980px)/2 + 24px));display:flex;align-items:center;justify-content:space-between;gap:18px;position:sticky;top:0;z-index:5;background:rgba(11,16,38,.94);border-bottom:1px solid var(--vt-line);backdrop-filter:blur(14px)}
+.vt-wordmark{color:var(--vt-gold);text-decoration:none;font-weight:700;letter-spacing:.16em;font-size:.9rem}
+.vt-header-return{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border:1px solid rgba(246,196,83,.45);border-radius:999px;color:var(--vt-gold);text-decoration:none;white-space:nowrap}
+.vt-header-return:hover{background:rgba(246,196,83,.12)}
+.vt-header-return:focus-visible,.vt-wordmark:focus-visible,.vt-site-footer a:focus-visible{outline:3px solid var(--vt-gold);outline-offset:4px}
+.vtd-crumbs{color:var(--vt-muted);font-size:.82rem;margin:0 0 26px;display:flex;flex-wrap:wrap;gap:0 8px;align-items:center}
+.vtd-crumbs a{text-decoration:none;color:var(--vt-muted)}
+.vtd-crumbs a:hover{color:var(--vt-pink)}
+.vtd-crumbs span[aria-hidden]{color:var(--vt-gold)}
+.vtd-crumbs [aria-current]{color:var(--vt-gold);font-weight:600}
+.vt-site-footer{width:min(980px,calc(100% - 36px));margin:0 auto;min-height:76px;border-top:1px solid var(--vt-line);display:flex;align-items:center;justify-content:space-between;gap:18px;color:var(--vt-muted);font-size:.8rem}
+.vt-site-footer a{color:var(--vt-muted);font-size:.9rem;text-decoration-thickness:1px;text-underline-offset:4px}
+.vt-site-footer a:hover{color:var(--vt-pink)}
+@media(max-width:640px){.vt-site-footer{flex-direction:column;align-items:flex-start;justify-content:center;padding:18px 0}}
+/* Thư viện ảnh phụ: một ảnh thì căn giữa, không chia đôi khung trống (giống Đà Lạt) */
+.vtd-gallery-extra:has(.vtd-media:only-child){grid-template-columns:minmax(0,640px);justify-content:center}
+.vtd-gallery-extra{margin-top:0}
+/* Khung ôm đúng tỉ lệ ảnh: ảnh dọc không bị đặt trong khung ngang trống (Đà Lạt làm tương tự) */
+.vtd-media img{width:auto;max-width:100%;height:auto;margin:0 auto}

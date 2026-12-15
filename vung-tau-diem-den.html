@@ -13,9 +13,9 @@
   <link rel="stylesheet" href="css/vung-tau-detail.css">
 </head>
 <body class="vt-detail-page">
-  <header class="vt-header">
-    <a class="vt-logo" href="index.html" aria-label="Dạo Việt — về trang chủ">DẠO VIỆT</a>
-    <span class="vt-brandline">Đi chậm, nhìn kỹ</span>
+  <header class="vt-site-header">
+    <a class="vt-wordmark" href="index.html" aria-label="Dạo Việt — trang chủ">DẠO VIỆT</a>
+    <a id="detail-return" class="vt-header-return" href="vung-tau.html">← Các địa danh Vũng Tàu</a>
   </header>
   <main id="detail-main" class="vtd-main" tabindex="-1">
     <div id="detail-error" class="vtd-error" hidden role="alert">
@@ -25,7 +25,7 @@
       <a id="error-return" class="vtd-back" href="vung-tau.html">← Quay lại danh sách</a>
     </div>
     <article id="detail-content" hidden>
-      <a id="detail-return" class="vtd-back" href="vung-tau.html">← Quay lại danh sách</a>
+      <nav id="detail-crumbs" class="vtd-crumbs" aria-label="Đường dẫn"></nav>
       <header class="vtd-hero">
         <p class="vt-eyebrow">Vũng Tàu · Đi chậm, nhìn kỹ</p>
         <h1 id="detail-title"></h1>
@@ -61,7 +61,11 @@
       </section>
     </article>
   </main>
-  <footer class="vt-footer"><a id="footer-return" href="vung-tau.html">← Danh sách địa danh Vũng Tàu</a><p>Dạo Việt · Đi chậm, nhìn kỹ từng vùng đất.</p></footer>
+  <footer class="vt-site-footer">
+    <a id="footer-return" href="vung-tau.html">← Các địa danh Vũng Tàu</a>
+    <a href="lienhe.html">Liên hệ</a>
+    <span>Dạo Việt — Đi chậm, nhìn kỹ.</span>
+  </footer>
   <script src="data/vung-tau.js"></script>
   <script src="js/vung-tau-detail.js"></script>
 </body>

@@ -12,10 +12,14 @@
   <link rel="stylesheet" href="css/vung-tau.css">
 </head>
 <body>
-  <header class="vt-header">
-    <a class="vt-logo" href="index.html" aria-label="Dạo Việt — về trang chủ">DẠO VIỆT</a>
-    <span class="vt-brandline">Đi chậm, nhìn kỹ</span>
-  </header>
+  <nav class="vt-crumb-bar" aria-label="Điều hướng">
+    <a class="vt-btn-back" href="index.html">← Trang chủ</a>
+    <span class="vt-crumbs">
+      <a href="index.html">Dạo Việt</a>
+      <span class="vt-crumb-sep" aria-hidden="true">›</span>
+      <span class="vt-crumb-cur">Vũng Tàu</span>
+    </span>
+  </nav>
   <main>
     <section class="vt-intro" aria-labelledby="page-title">
       <p class="vt-eyebrow">Một góc nhìn khác bên bờ biển</p>
@@ -37,7 +41,15 @@
       <div id="place-list" class="vt-grid" aria-label="Danh sách địa danh"></div>
     </section>
   </main>
-  <footer class="vt-footer"><a href="index.html">← Về Dạo Việt</a><p>Dạo Việt · Đi chậm, nhìn kỹ từng vùng đất.</p></footer>
+  <footer class="vt-footer">
+    <p class="vt-footer-logo">VŨNG TÀU</p>
+    <p>Vũng Tàu — đi chậm, nhìn kỹ.</p>
+    <a class="vt-footer-home" href="index.html">← Trang chủ Dạo Việt</a>
+    <p class="vt-credit">
+      Thiết kế &amp; thực hiện: <span class="vt-author">Hoàng Văn Minh</span><br>
+      <a href="lienhe.html">Liên hệ Dạo Việt</a>
+    </p>
+  </footer>
   <script src="data/vung-tau.js"></script>
   <script src="js/vung-tau-overview.js"></script>
 </body>
