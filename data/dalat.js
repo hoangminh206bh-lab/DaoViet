@@ -1,285 +1,1240 @@
-/* Dữ liệu chi tiết dùng chung cho các địa danh Đà Lạt đã được triển khai theo từng đợt. */
+/* Dữ liệu 15 địa danh Đà Lạt (Đợt G). Nội dung biên tập và nguồn đối chiếu ngày 15/12/2026.
+   Ảnh, giấy phép và tác giả giữ nguyên theo bản đã nghiệm thu. Không còn lớp ghi đè nào: mọi trường nằm ở đây. */
 window.DA_LAT_DETAILS = [
   {
-    id: 'xuanhuong', stop: 'lm-1', groups: ['urban'], name: 'Hồ Xuân Hương', category: 'MẶT NƯỚC GIỮA LÒNG ĐÀ LẠT',
-    subtitle: 'Một vòng hồ giữa phố',
-    lead: 'Hồ nhân tạo hình lưỡi liềm ở trung tâm Đà Lạt, phía đông Quảng trường Lâm Viên. Lối ven hồ nối mặt nước với các tuyến phố và không gian xanh.',
-    image: 'images/xuanhuong.webp', imageAlt: 'Hồ Xuân Hương và không gian ven bờ', imageCaption: '',
-    imageCredit: null,
-    secondaryImage: 'images/detail-secondary/xuanhuong.webp', secondaryImageWidth: 1400, secondaryImageHeight: 1050,
-    secondaryImageAlt: 'Hồ Xuân Hương và khu vực ven hồ nhìn từ trên cao',
-    secondaryImageCaption: 'Góc nhìn toàn cảnh hồ và đường ven bờ.',
-    secondaryImageCredit: { author: 'Bún bòa', workTitle: 'Phường Xuân Hương - Đà Lạt.jpg', sourceLabel: 'Wikimedia Commons', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Ph%C6%B0%E1%BB%9Dng_Xu%C3%A2n_H%C6%B0%C6%A1ng_-_%C4%90%C3%A0_L%E1%BA%A1t.jpg', license: 'CC0 1.0', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/', originalWidth: 2568, originalHeight: 1926, modification: 'WebP derivative, proportional resize to max 1400 px; no upscaling.' },
-    secondaryImage2: 'images/detail-secondary-2/xuanhuong.webp', secondaryImageWidth2: 1400, secondaryImageHeight2: 930,
-    secondaryImageAlt2: 'Hồ Xuân Hương và dãy nhà, đường phố ven bờ',
-    secondaryImageCaption2: 'Một góc nhìn rộng ra hồ và khu phố ven hồ.',
-    secondaryImageCredit2: { author: 'P. Hughes', workTitle: 'Da Lat - Xuan Huong Lake.jpg', sourceLabel: 'Wikimedia Commons', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Da_Lat_-_Xuan_Huong_Lake.jpg', license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/', originalWidth: 4288, originalHeight: 2848, modification: 'WebP derivative resized proportionally to max 1400 px; original retained, no upscaling or crop.' },
-    experienceNote: 'Chọn một đoạn bờ để đi bộ hoặc đạp xe đôi, rồi nối sang Quảng trường Lâm Viên ở phía đông hồ. Nếu thuê pedalo hoặc dùng dịch vụ quanh hồ, hỏi riêng giá và thời lượng tại điểm cung cấp; các khoản này không nằm trong giá vào cửa.',
-    facts: ['Vào cửa miễn phí', 'Mở 00:00–23:59 theo cổng du lịch', 'Đi bộ · xe đạp đôi · pedalo'],
-    sections: [
-      { id: 'tong-quan', title: '01 · Tổng quan', text: 'Hồ Xuân Hương là hồ nhân tạo có dáng lưỡi liềm, nằm ở trung tâm Đà Lạt và phía đông Quảng trường Lâm Viên. Đường bờ, mặt nước và cây xanh tạo nên khoảng mở giữa khu phố.' },
-      { id: 'mua-thoi-gian', title: '02 · Mùa và khung giờ', text: 'Buổi sáng và cuối buổi chiều là những thời điểm thuận tiện để đi dạo hoặc đạp xe khi ánh sáng dịu. Sương mù và hoàng hôn tùy điều kiện thời tiết, không thể bảo đảm vào mọi ngày.' },
-      { id: 'khong-gian', title: '03 · Không gian', text: 'Không gian ven hồ gồm lối dạo, cây xanh và các điểm dịch vụ quanh bờ; phía đông là Quảng trường Lâm Viên. Một vòng đi có thể kết hợp cả hai điểm, nhưng hãy để ý giao thông ở các đoạn gần đường xe.' },
-      { id: 'dong-vang', title: '04 · Thời điểm đông và vắng', text: 'Lưu lượng xe ở một số đoạn ven bờ có thể ảnh hưởng cảm giác yên tĩnh. Nếu muốn đi thong thả, chọn đoạn có lối dạo và quan sát tình hình giao thông tại chỗ.' },
-      { id: 'goc-nhin', title: '05 · Một góc nhìn để thử', text: 'Đi men theo bờ để quan sát mặt nước, vườn hoa và cảnh phố từ nhiều phía; có thể kết thúc đoạn dạo ở Quảng trường Lâm Viên để hạn chế di chuyển vòng lại.'},
-      { id: 'thuc-te', title: '07 · Thông tin thực tế', text: 'Cổng thông tin du lịch Đà Lạt niêm yết vào cửa miễn phí và giờ 00:00–23:59. Trang cũng liệt kê đi bộ, xe đạp đôi và pedalo; phí thuê phương tiện/dịch vụ nếu có cần hỏi riêng tại nơi cung cấp. Giá vé và thời gian hoạt động có thể thay đổi, nên kiểm tra lại trước chuyến đi.' },
-      { id: 'nguon', title: '08 · Nguồn tham khảo', kind: 'sources', sources: [
-        { label: 'Hồ Xuân Hương', publisher: 'Cổng thông tin du lịch Đà Lạt (dalat.vn)', url: 'https://dalat.vn/vi/hoxuanhuong' },
-        { label: 'Đánh giá Hồ Xuân Hương', publisher: 'Tripadvisor', url: 'https://www.tripadvisor.com/Attraction_Review-g293922-d451022-Reviews-Xuan_Huong_Lake-Da_Lat_Lam_Dong_Province.html' },
-        { label: 'Xuan Huong Lake 14.jpg', publisher: 'Wikimedia Commons · Diane Selwyn', url: 'https://commons.wikimedia.org/wiki/File:Xuan_Huong_Lake_14.jpg' },
-      ] },
-    ]
+    "id": "xuanhuong",
+    "stop": "lm-1",
+    "groups": [
+      "urban"
+    ],
+    "name": "Hồ Xuân Hương",
+    "category": "MẶT NƯỚC GIỮA LÒNG ĐÀ LẠT",
+    "subtitle": "Mặt hồ hình lưỡi liềm giữa phố núi",
+    "lead": "Hồ Xuân Hương là hồ nhân tạo ở trung tâm Đà Lạt, hình thành khi người Pháp ngăn một dòng suối năm 1919. Đi vòng quanh bờ là cách nhanh nhất để thấy nhịp sống của thành phố.",
+    "interests": [
+      "yen-tinh",
+      "chup-anh",
+      "van-hoa"
+    ],
+    "experienceNote": "Đi bộ một đoạn bờ rồi quay lại Quảng trường Lâm Viên ở cạnh hồ. Nếu thuê xe ngựa hay thuyền, hỏi giá trước khi đi.",
+    "facts": [
+      "Hồ nhân tạo, chu vi khoảng 5 km theo Art Travel",
+      "Danh thắng cấp quốc gia từ năm 1988",
+      "Đi bộ quanh bờ hồ không thu vé vào cửa"
+    ],
+    "sections": [
+      {
+        "id": "kham-pha",
+        "title": "Mặt nước và đường bờ",
+        "text": "Hồ có dáng lưỡi liềm và đi qua nhiều điểm du lịch. Ngoài đi bộ, khách có thể đi xe ngựa. Vòng quanh hồ khoảng 5 km, nên có thể đi một đoạn rồi quay lại."
+      },
+      {
+        "id": "lich-su",
+        "title": "Từ con suối đến cái tên hiện nay",
+        "text": "Năm 1919, theo sáng kiến của công sứ Cunhac, kỹ sư Labbé ngăn suối và tạo nên hồ mà người Pháp gọi là Grand Lac (Hồ Lớn). Năm 1921–1922 đập được nâng lên, năm 1923 có thêm một đập phía dưới. Một trận bão lớn đầu những năm 1930 làm vỡ hai đập. Đập đá xây năm 1934–1935 gắn với tên Cầu Ông Đạo. Sau đó hồ được đặt tên Xuân Hương."
+      },
+      {
+        "id": "thuc-te",
+        "title": "Thông tin thực tế",
+        "text": "Đi bộ quanh hồ không thu vé theo Tổng cục Du lịch Việt Nam (VNAT). Giá xe ngựa, thuyền đạp và các dịch vụ khác do từng đơn vị niêm yết. Cập nhật đối chiếu: 15/12/2026."
+      },
+      {
+        "id": "nguon",
+        "title": "Nguồn tham khảo",
+        "kind": "sources",
+        "sources": [
+          {
+            "label": "Lịch sử hình thành hồ Xuân Hương ngay trái tim Đà Lạt",
+            "publisher": "Art Travel",
+            "url": "https://www.arttravel.com.vn/dich-vu/lich-su-hinh-thanh-ho-xuan-huong-ngay-trai-tim-da-lat-473.html",
+            "note": "Mốc 1919–1935, tên gọi 1953, danh thắng 1988."
+          },
+          {
+            "label": "Chuyện kể về Hồ Xuân Hương – Đà Lạt",
+            "publisher": "Tạp chí Đáng Nhớ",
+            "url": "https://dangnho.com/doi-song/ky-su/chuyen-ke-ve-ho-xuan-huong-da-lat.html",
+            "note": "Trích phỏng vấn Cunhac (1944); nêu chưa có bằng chứng cho truyền miệng về Nguyễn Vỹ."
+          },
+          {
+            "label": "Lam Vien Square and Xuan Huong Lake in Da Lat: the complete guide",
+            "publisher": "Vietnam National Authority of Tourism",
+            "url": "https://www.vietnamtourism.com/en/lam-vien-square-and-xuan-huong-lake-in-da-lat-the-complete",
+            "note": "Khu ngoài trời và bờ hồ miễn phí; công trình dã quỳ 18 m, sàn khoảng 1.200 m²."
+          }
+        ]
+      }
+    ],
+    "image": "images/detail-secondary/xuanhuong.webp",
+    "imageAlt": "Hồ Xuân Hương và khu vực ven hồ nhìn từ trên cao",
+    "imageCaption": "Góc nhìn toàn cảnh hồ và đường ven bờ.",
+    "imageCredit": {
+      "author": "Bún bòa",
+      "workTitle": "Phường Xuân Hương - Đà Lạt.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ph%C6%B0%E1%BB%9Dng_Xu%C3%A2n_H%C6%B0%C6%A1ng_-_%C4%90%C3%A0_L%E1%BA%A1t.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "originalWidth": 2568,
+      "originalHeight": 1926,
+      "modification": "Đã chuyển sang WebP và thu nhỏ theo tỷ lệ; không cắt và không phóng to."
+    },
+    "imageWidth": 1400,
+    "imageHeight": 1050,
+    "secondaryImage": "images/detail-secondary-2/xuanhuong.webp",
+    "secondaryImageWidth": 1400,
+    "secondaryImageHeight": 930,
+    "secondaryImageAlt": "Hồ Xuân Hương và dãy nhà, đường phố ven bờ",
+    "secondaryImageCaption": "Một góc nhìn rộng ra hồ và khu phố ven hồ.",
+    "secondaryImageCredit": {
+      "author": "P. Hughes",
+      "workTitle": "Da Lat - Xuan Huong Lake.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Da_Lat_-_Xuan_Huong_Lake.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "originalWidth": 4288,
+      "originalHeight": 2848,
+      "modification": "Đã chuyển sang WebP và thu nhỏ theo tỷ lệ; không cắt và không phóng to."
+    }
   },
   {
-    id: 'lamvien', stop: 'lm-2', groups: ['culture'], name: 'Quảng trường Lâm Viên', category: 'KIẾN TRÚC BÊN HỒ',
-    subtitle: 'Hai hình khối, hai loài hoa',
-    lead: 'Quảng trường rộng bên hồ Xuân Hương, nổi bật với công trình mái kính gợi hoa dã quỳ và khối kính hình nụ atisô.',
-    image: 'images/lamvien.webp', imageAlt: 'Kiến trúc mái kính ở Quảng trường Lâm Viên', imageCaption: 'Nguồn và giấy phép ảnh đang chờ xác minh.',
-    imageCredit: { author: 'Chưa xác minh', sourceLabel: 'Tệp WebP chưa đối chiếu được với ảnh nguồn', sourceUrl: '', license: 'Chưa xác minh', licenseUrl: '', modification: '' },
-    secondaryImage: 'images/detail-secondary/lamvien.webp', secondaryImageWidth: 1400, secondaryImageHeight: 788,
-    secondaryImageAlt: 'Toàn cảnh từ trên cao Quảng trường Lâm Viên và hồ Xuân Hương',
-    secondaryImageCaption: 'Ảnh chụp từ trên cao, thấy quảng trường và hồ bên cạnh.',
-    secondaryImageCredit: { author: 'Phi Long', workTitle: 'Aerial view of the Lam Vien Square in Da Lat, Vietnam', sourceLabel: 'Pexels', sourceUrl: 'https://www.pexels.com/photo/aerial-view-of-the-lam-vien-square-in-da-lat-vietnam-21250288/', license: 'Pexels License', licenseUrl: 'https://www.pexels.com/license/', originalWidth: 4000, originalHeight: 2250, modification: 'WebP derivative, proportional resize to max 1400 px; no upscaling.' },
-    secondaryImage2: 'images/detail-secondary-2/lamvien.webp', secondaryImageWidth2: 1400, secondaryImageHeight2: 1050,
-    secondaryImageAlt2: 'Quảng trường Lâm Viên nhìn từ trên cao cạnh hồ Xuân Hương',
-    secondaryImageCaption2: 'Quảng trường Lâm Viên bên hồ Xuân Hương.',
-    secondaryImageCredit2: { author: 'Damian Vo', workTitle: 'Lâm Viên square (August 7, 2018) (29079784067).jpg', sourceLabel: 'Wikimedia Commons', sourceUrl: 'https://commons.wikimedia.org/wiki/File:L%C3%A2m_Vi%C3%AAn_square_(August_7,_2018)_(29079784067).jpg', license: 'CC BY-SA 2.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/', originalWidth: 4160, originalHeight: 3120, modification: 'WebP derivative resized proportionally to max 1400 px; original retained, no upscaling or crop.' },
-    experienceNote: 'Đi vòng qua hai biểu tượng để quan sát hình khối dã quỳ và nụ atisô từ nhiều phía; sau đó nối chuyến đi với lối dạo ven hồ Xuân Hương. Quảng trường rộng và ít bóng râm ở khu mở, nên chuẩn bị nước nếu ghé ban ngày.',
-    facts: ['Hơn 72.000 m²', 'Vào cửa miễn phí', 'Mở 07:00–22:00 theo cổng du lịch'],
-    sections: [
-      { id: 'tong-quan', title: '01 · Tổng quan', text: 'Quảng trường Lâm Viên nằm cạnh hồ Xuân Hương, có diện tích hơn 72.000 m² theo Cổng thông tin du lịch Đà Lạt. Hai công trình kính gợi hoa dã quỳ và nụ atisô là những điểm nhận diện nổi bật.' },
-      { id: 'mua-thoi-gian', title: '02 · Mùa và khung giờ', text: 'Ban ngày có thể quan sát đường nét công trình dưới ánh sáng tự nhiên; buổi tối, không gian ngoài trời có cách cảm nhận khác. Thời tiết và điều kiện tại chỗ có thể ảnh hưởng trải nghiệm.' },
-      { id: 'khong-gian', title: '03 · Không gian', text: 'Quảng trường là không gian mở cạnh hồ, nổi bật với hai công trình kính gợi hoa dã quỳ và nụ atisô. Phần sân rộng ít bóng râm; cân nhắc nắng và nước uống khi tham quan ban ngày.' },
-      { id: 'goc-nhin', title: '04 · Một góc nhìn để thử', text: 'Quan sát mái kính gợi hoa dã quỳ và khối nụ atisô từ các phía khác nhau; sau đó đi bộ sang bờ hồ. Ban ngày và buổi tối cho hai cách cảm nhận khác nhau về màu kính và ánh sáng.' },
-      { id: 'thuc-te', title: '05 · Thông tin thực tế', text: 'Cổng thông tin du lịch Đà Lạt niêm yết miễn phí, giờ 07:00–22:00 và diện tích hơn 72.000 m². Khu dịch vụ bên trong có thể có điều kiện riêng; giá vé và thời gian hoạt động có thể thay đổi, nên kiểm tra lại trước chuyến đi.' },
-      { id: 'nguon', title: '06 · Nguồn tham khảo', kind: 'sources', sources: [
-        { label: 'Quảng trường Lâm Viên', publisher: 'Cổng thông tin du lịch Đà Lạt (dalat.vn)', url: 'https://dalat.vn/vi/quangtruonglamvien' },
-              ] },
-    ]
+    "id": "lamvien",
+    "stop": "lm-2",
+    "groups": [
+      "culture"
+    ],
+    "name": "Quảng trường Lâm Viên",
+    "category": "KIẾN TRÚC BÊN HỒ",
+    "subtitle": "Hai công trình kính hình dã quỳ và atisô",
+    "lead": "Quảng trường Lâm Viên nằm bên Hồ Xuân Hương, nổi bật với hai công trình kính hình dã quỳ và atisô. Khu ngoài trời không thu vé, nên đây là điểm dừng dễ ghé nhất khi đi dọc hồ.",
+    "interests": [
+      "chup-anh",
+      "van-hoa"
+    ],
+    "experienceNote": "Gợi ý biên tập: ghé buổi sớm hoặc chiều muộn để đi bộ thong thả quanh quảng trường. Kiểm tra lịch sự kiện trước khi đi, vì mái dã quỳ có thể được dùng cho sự kiện.",
+    "facts": [
+      "Diện tích khoảng 72.405 m² (Wikipedia tiếng Việt)",
+      "Hoàn thành giai đoạn 2015–2016",
+      "Mái dã quỳ cao khoảng 18 m, búp atisô cao khoảng 15 m"
+    ],
+    "sections": [
+      {
+        "id": "kien-truc",
+        "title": "Hai công trình kính",
+        "text": "Mái dã quỳ cao khoảng 18 m, sàn khoảng 1.200 m², dùng cho biểu diễn, triển lãm và họp; khách vào tham quan bên trong bị hạn chế ngoài các sự kiện. Búp atisô cao khoảng 15 m, bên trong có quán cà phê. Mái dã quỳ có sức chứa khoảng một nghìn người trở lên khi dùng cho sự kiện."
+      },
+      {
+        "id": "lich-su",
+        "title": "Từ thao trường đến quảng trường",
+        "text": "Năm 2009 khởi công quảng trường theo thiết kế của kiến trúc sư Trần Văn Dũng (Wikipedia tiếng Việt). Quảng trường là nơi tổ chức Festival Hoa, Tết và các buổi chiếu bóng đá lớn. Ngoài sự kiện, khu này dùng cho trượt patin, thả diều và quầy đồ ăn buổi tối (VNAT)."
+      },
+      {
+        "id": "thuc-te",
+        "title": "Thông tin thực tế",
+        "text": "Quảng trường và bờ hồ miễn phí theo VNAT. Vào bên trong hai công trình kính và các dịch vụ khác cần hỏi giá và giờ tại chỗ. Cập nhật đối chiếu: 15/12/2026."
+      },
+      {
+        "id": "nguon",
+        "title": "Nguồn tham khảo",
+        "kind": "sources",
+        "sources": [
+          {
+            "label": "Quảng trường Lâm Viên – Wikipedia tiếng Việt",
+            "publisher": "Wikipedia",
+            "url": "https://vi.wikipedia.org/wiki/Qu%E1%BA%A3ng_tr%C6%B0%E1%BB%9Dng_L%C3%A2m_Vi%C3%AAn",
+            "note": "Diện tích 72.405 m², khởi công 2009, hoàn thành 10/10/2015, KTS Trần Văn Dũng."
+          },
+          {
+            "label": "Lam Vien Square and Xuan Huong Lake in Da Lat: the complete guide",
+            "publisher": "Vietnam National Authority of Tourism",
+            "url": "https://www.vietnamtourism.com/en/lam-vien-square-and-xuan-huong-lake-in-da-lat-the-complete",
+            "note": "Khu ngoài trời và bờ hồ miễn phí; công trình dã quỳ 18 m, sàn khoảng 1.200 m²."
+          }
+        ]
+      }
+    ],
+    "image": "images/detail-secondary-2/lamvien.webp",
+    "imageAlt": "Quảng trường Lâm Viên nhìn từ trên cao cạnh hồ Xuân Hương",
+    "imageCaption": "Quảng trường Lâm Viên bên hồ Xuân Hương.",
+    "imageCredit": {
+      "author": "Damian Vo",
+      "workTitle": "Lâm Viên square (August 7, 2018) (29079784067).jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:L%C3%A2m_Vi%C3%AAn_square_(August_7,_2018)_(29079784067).jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "originalWidth": 4160,
+      "originalHeight": 3120,
+      "modification": "Đã chuyển sang WebP và thu nhỏ theo tỷ lệ; không cắt và không phóng to."
+    },
+    "imageWidth": 1400,
+    "imageHeight": 1050,
+    "secondaryImage": "images/detail-secondary/lamvien.webp",
+    "secondaryImageWidth": 1400,
+    "secondaryImageHeight": 788,
+    "secondaryImageAlt": "Toàn cảnh từ trên cao Quảng trường Lâm Viên và hồ Xuân Hương",
+    "secondaryImageCaption": "Ảnh chụp từ trên cao, thấy quảng trường và hồ bên cạnh.",
+    "secondaryImageCredit": {
+      "author": "Phi Long",
+      "workTitle": "Aerial view of the Lam Vien Square in Da Lat, Vietnam",
+      "sourceLabel": "Pexels",
+      "sourceUrl": "https://www.pexels.com/photo/aerial-view-of-the-lam-vien-square-in-da-lat-vietnam-21250288/",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "originalWidth": 4000,
+      "originalHeight": 2250,
+      "modification": "Đã chuyển sang WebP và thu nhỏ theo tỷ lệ; không cắt và không phóng to."
+    }
   },
   {
-    id: 'langbiang', stop: 'lm-3', groups: ['nature'], name: 'Núi Langbiang', category: 'CAO NGUYÊN VÀ ĐƯỜNG LÊN NÚI',
-    subtitle: 'Hai đỉnh núi giữa cao nguyên',
-    lead: 'Cụm núi Langbiang thuộc Lạc Dương, cách trung tâm Đà Lạt khoảng 12 km về phía bắc. Hai đỉnh K’Lang và H’Biang gắn với truyền thuyết địa phương.',
-    image: 'images/langbiang.webp', imageAlt: 'Dãy núi Langbiang nhìn từ xa', imageCaption: 'Nguồn và giấy phép ảnh đang chờ xác minh.',
-    imageCredit: { author: 'Chưa xác minh', sourceLabel: 'Tệp WebP chưa đối chiếu được với ảnh nguồn', sourceUrl: '', license: 'Chưa xác minh', licenseUrl: '', modification: '' },
-    secondaryImage: 'images/detail-secondary/langbiang.webp', secondaryImageWidth: 1400, secondaryImageHeight: 1050,
-    secondaryImageAlt: 'Dòng chữ Langbiang trên đỉnh đồi cỏ',
-    secondaryImageCaption: 'Biển tên Langbiang tại khu vực núi.',
-    secondaryImageCredit: { author: 'Tilamdong', workTitle: 'Langbiang Mountain.JPG', sourceLabel: 'Wikimedia Commons', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Langbiang_Mountain.JPG', license: 'Public Domain', licenseUrl: 'https://commons.wikimedia.org/wiki/Template:PD-self', originalWidth: 3456, originalHeight: 2592, modification: 'WebP derivative, proportional resize to max 1400 px; no upscaling.' },
-    secondaryImage2: 'images/detail-secondary-2/langbiang.webp', secondaryImageWidth2: 1400, secondaryImageHeight2: 1050,
-    secondaryImageAlt2: 'Núi Langbiang nhìn từ xa giữa màu xanh cao nguyên',
-    secondaryImageCaption2: 'Núi Langbiang trên cao nguyên Đà Lạt.',
-    secondaryImageCredit2: { author: 'Damian Vo', workTitle: 'Langbiang Mountain (August 6, 2018) (30157439748).jpg', sourceLabel: 'Wikimedia Commons', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Langbiang_Mountain_(August_6,_2018)_(30157439748).jpg', license: 'CC BY-SA 2.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/', originalWidth: 4160, originalHeight: 3120, modification: 'WebP derivative resized proportionally to max 1400 px; original retained, no upscaling or crop.' },
-    experienceNote: 'Trước khi xuất phát, xác nhận tuyến đi bộ đang được phép, điểm quay đầu, phí vào cổng và chi phí phương tiện với đơn vị vận hành. Chọn đường phù hợp thể lực, mang nước và giày bám tốt; nếu quan tâm đến phúc lợi động vật, cân nhắc bỏ qua hoạt động chụp ảnh có sử dụng động vật.',
-    facts: ['Cách trung tâm khoảng 12 km', 'Vé tham quan 30.000đ theo cổng du lịch', 'Giờ 07:00–17:00 theo cổng du lịch'], 
-    sections: [
-      { id: 'tong-quan', title: '01 · Tổng quan', text: 'Langbiang thuộc huyện Lạc Dương, cách trung tâm Đà Lạt khoảng 12 km về phía bắc. Cụm núi có hai đỉnh được gọi theo tên K’Lang và H’Biang trong truyền thuyết địa phương; các tuyến tham quan có thể đưa khách tới những khu vực khác nhau.' },
-      { id: 'mua-thoi-gian', title: '02 · Mùa và khung giờ', text: 'Chọn ngày dự báo khô ráo và kiểm tra điều kiện đường trước chuyến đi. Buổi sáng có thể cho ánh sáng sớm trên cao nguyên, nhưng mây và tầm nhìn phụ thuộc thời tiết; không nên xem săn mây là điều chắc chắn.' },
-      { id: 'khong-gian', title: '03 · Không gian', text: 'Từ khu vực chân núi, cảnh quan mở dần ra sườn núi và vùng cao. Đường đi, độ dốc và phương tiện tới các điểm dừng khác nhau; hãy theo tuyến được phép và xác nhận trước điểm đến của dịch vụ.' },
-      { id: 'goc-nhin', title: '04 · Một góc nhìn để thử', text: 'Từ điểm dừng được phép, nhìn về hướng thung lũng để thấy địa hình cao nguyên và các dải rừng. Nếu chọn đi bộ, hỏi rõ độ dài, độ dốc và điểm quay lại trước khi bắt đầu.' },
-      { id: 'thuc-te', title: '06 · Thông tin thực tế', text: 'Cổng thông tin du lịch Đà Lạt đang ghi giờ 07:00–17:00 và vé tham quan 30.000đ; trang chưa nêu ngày cập nhật rõ. Hãy xác nhận lại giờ, vé và tuyến trước khi đi. Giá vé này không mặc nhiên bao gồm xe hoặc dịch vụ khác.' },
-      { id: 'nguon', title: '07 · Nguồn tham khảo', kind: 'sources', sources: [
-        { label: 'Langbiang', publisher: 'Cổng thông tin du lịch Đà Lạt (dalat.vn)', url: 'https://dalat.vn/vi/langbiang' },
-        { label: 'Đánh giá Langbiang', publisher: 'Tripadvisor', url: 'https://www.tripadvisor.com/Attraction_Review-g14759657-d671834-Reviews-Lang_Biang-Lac_Duong.html' },
-        { label: 'Langbiang_Mountain_(August_6,_2018)_(30157438818).jpg', publisher: 'Wikimedia Commons · Damian Vo · CC BY-SA 2.0', url: 'https://commons.wikimedia.org/wiki/File:Langbiang_Mountain_(August_6,_2018)_(30157438818).jpg' },
-      ] },
-    ]
+    "id": "langbiang",
+    "stop": "lm-3",
+    "groups": [
+      "nature"
+    ],
+    "name": "Núi Langbiang",
+    "category": "CAO NGUYÊN VÀ ĐƯỜNG LÊN NÚI",
+    "subtitle": "Đỉnh Radar và truyền thuyết K’Lang, H’Biang",
+    "lead": "Langbiang là khu du lịch cách trung tâm Đà Lạt khoảng 12 km về phía bắc, gắn với truyền thuyết K’Lang và H’Biang. Nhiều người lên đồi Radar để nhìn xuống thung lũng và săn mây.",
+    "interests": [
+      "thien-nhien",
+      "phieu-luu",
+      "chup-anh"
+    ],
+    "experienceNote": "Khu này lạnh và có sương vào buổi sáng, nên mang áo ấm và kiểm tra thời tiết trước. Hỏi giờ chạy jeep trong ngày trước khi đi.",
+    "facts": [
+      "Cách trung tâm Đà Lạt khoảng 12 km về phía bắc",
+      "Đỉnh Radar là điểm ngắm chính của khu",
+      "Vé vào cổng theo nguồn lữ hành: 50.000 đồng người lớn (chưa xác nhận hiện hành)"
+    ],
+    "sections": [
+      {
+        "id": "kham-pha",
+        "title": "Các cách lên đỉnh",
+        "text": "Xe jeep đưa khách lên đỉnh Radar. Đi xe máy từ trung tâm mất khoảng 25–30 phút (HoaBinh Tourist). Từ đỉnh có thể ngắm hồ Suối Vàng, rừng thông và biển mây vào buổi sáng. Ngoài ngắm cảnh, khu này có các hoạt động như giao lưu cồng chiêng và dù lượn, mỗi hoạt động có giá riêng."
+      },
+      {
+        "id": "lich-su",
+        "title": "Một truyền thuyết nhiều phiên bản",
+        "text": "Tên Langbiang gắn với câu chuyện tình của K’Lang và H’Biang, một truyện kể dân gian của đồng bào Tây Nguyên. Chi tiết được kể khác nhau tùy bản, nên đây là truyền thuyết chứ không phải lịch sử."
+      },
+      {
+        "id": "thuc-te",
+        "title": "Thông tin thực tế",
+        "text": "Theo các nguồn lữ hành, giờ mở cửa và giờ chạy jeep chưa được đơn vị quản lý xác nhận; hỏi tại quầy trước khi đi. Giá jeep lên đỉnh theo nguồn lữ hành khoảng 100.000–150.000 đồng mỗi người, chưa xác nhận hiện hành. Cập nhật đối chiếu: 15/12/2026."
+      },
+      {
+        "id": "nguon",
+        "title": "Nguồn tham khảo",
+        "kind": "sources",
+        "sources": [
+          {
+            "label": "Langbiang Đà Lạt 2026: Tour, Giá Vé, Xe Jeep, Kinh Nghiệm",
+            "publisher": "Hoa Dalat Travel",
+            "url": "https://hoadalattravel.vn/dia-diem-du-lich/langbiang-da-lat/",
+            "note": "Đơn vị lữ hành (đăng 02/2026); giờ, vé, khung giờ cao điểm."
+          },
+          {
+            "label": "Khám phá khu du lịch Langbiang Đà Lạt – nóc nhà Tây Nguyên",
+            "publisher": "HoaBinh Tourist",
+            "url": "https://hoabinhtourist.com/cam-nang-du-lich/du-lich-langbiang",
+            "note": "Đơn vị lữ hành (05/2026); giá jeep và giờ mở cửa khác nguồn trên."
+          }
+        ]
+      }
+    ],
+    "image": "images/detail-secondary/langbiang.webp",
+    "imageAlt": "Dòng chữ Langbiang trên đỉnh đồi cỏ",
+    "imageCaption": "Biển tên Langbiang tại khu vực núi.",
+    "imageCredit": {
+      "author": "Tilamdong",
+      "workTitle": "Langbiang Mountain.JPG",
+      "sourceLabel": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Langbiang_Mountain.JPG",
+      "license": "Public Domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+      "originalWidth": 3456,
+      "originalHeight": 2592,
+      "modification": "Đã chuyển sang WebP và thu nhỏ theo tỷ lệ; không cắt và không phóng to."
+    },
+    "imageWidth": 1400,
+    "imageHeight": 1050,
+    "secondaryImage": "images/detail-secondary-2/langbiang.webp",
+    "secondaryImageWidth": 1400,
+    "secondaryImageHeight": 1050,
+    "secondaryImageAlt": "Núi Langbiang nhìn từ xa giữa màu xanh cao nguyên",
+    "secondaryImageCaption": "Núi Langbiang trên cao nguyên Đà Lạt.",
+    "secondaryImageCredit": {
+      "author": "Damian Vo",
+      "workTitle": "Langbiang Mountain (August 6, 2018) (30157439748).jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Langbiang_Mountain_(August_6,_2018)_(30157439748).jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "originalWidth": 4160,
+      "originalHeight": 3120,
+      "modification": "Đã chuyển sang WebP và thu nhỏ theo tỷ lệ; không cắt và không phóng to."
+    }
   },
   {
-    id: 'caudat', stop: 'lm-4', groups: ['nature'], name: 'Đồi chè Cầu Đất', category: 'ĐỒI CHÈ NGOẠI Ô ĐÀ LẠT',
-    subtitle: 'Luống chè men theo triền đồi',
-    lead: 'Cầu Đất là vùng đồi chè ở phía đông nam Đà Lạt. Những hàng chè chạy theo triền đất tạo nên cảnh quan nông nghiệp rộng mở, khác hẳn nhịp phố trung tâm.',
-    image: 'images/caudat.webp', imageAlt: 'Những luống chè Cầu Đất dưới tán cây trong sương', imageCaption: 'Đồi chè Cầu Đất.',
-    imageCredit: { author: 'Chưa xác minh', sourceLabel: 'Nguồn ảnh chưa được đối chiếu với bản gốc', sourceUrl: '', license: 'Chưa xác minh', licenseUrl: '', modification: '' },
-    secondaryImage: 'images/detail-secondary/caudat.webp', secondaryImageWidth: 1400, secondaryImageHeight: 969,
-    secondaryImageAlt: 'Đồi chè Cầu Đất dưới bầu trời xanh và mây trắng',
-    secondaryImageCaption: 'Một góc đồi chè Cầu Đất.',
-    secondaryImageCredit: { author: 'Hmoong', workTitle: 'Doi che Cau Dat.jpg', sourceLabel: 'Wikimedia Commons', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Doi_che_Cau_Dat.jpg', license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0/', originalWidth: 1600, originalHeight: 1107, modification: 'WebP derivative, proportional resize to max 1400 px; no upscaling.' },
-    secondaryImage2: 'images/detail-secondary-2/caudat.webp', secondaryImageWidth2: 600, secondaryImageHeight2: 397,
-    secondaryImageAlt2: 'Các luống chè xanh uốn theo triền đồi ở Cầu Đất, Đà Lạt',
-    secondaryImageCaption2: 'Đồi chè Cầu Đất nhìn qua những luống chè và con đường quanh sườn đồi.',
-    secondaryImageCredit2: { author: 'Thebell1992', workTitle: 'Che-cau-dat-da-lat.jpg', sourceLabel: 'Wikimedia Commons', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Che-cau-dat-da-lat.jpg', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', originalWidth: 600, originalHeight: 397, modification: 'WebP conversion; original dimensions retained, no upscaling or crop.' },
-    experienceNote: 'Nếu đi từ trung tâm, dành thời gian cho quãng đường ra ngoại ô thay vì ghép quá nhiều điểm. Tản bộ ở lối được phép giữa các luống chè, dừng ở quán tại khu vực để nghỉ và hỏi trước nếu muốn vào khu sản xuất hoặc tham gia hoạt động có phí.',
-    facts: ['Vùng đồi chè Cầu Đất', 'Ngoại ô phía đông nam Đà Lạt', 'Hỏi trước điều kiện vào khu canh tác'],
-    sections: [
-      { id: 'tong-quan', title: '01 · Tổng quan', text: 'Cầu Đất hấp dẫn bởi cảnh quan đồi chè đang canh tác: các luống cây uốn theo sườn đồi, xen những khoảng nhìn rộng ra vùng cao. Đây là chuyến đi hợp với người muốn rời khu phố để ngắm cảnh nông nghiệp và tìm hiểu sản phẩm trà tại địa phương.' },
-      { id: 'mua-thoi-gian', title: '02 · Mùa và thời điểm', text: 'VinWonders gợi ý ghé vào sáng sớm hoặc cuối buổi chiều để ánh sáng dịu và nhìn rõ lớp đồi. Sương, mây hay bình minh phụ thuộc thời tiết từng ngày; không nên xem săn mây là điều chắc chắn. Bài này được đăng ngày 8/6/2025, nên xác nhận lại giờ và điều kiện vào khu trước chuyến đi.' },
-      { id: 'khong-gian', title: '03 · Không gian tham quan', text: 'Trải nghiệm chủ yếu ngoài trời giữa các triền chè; một số khu vực là đất sản xuất, không mặc nhiên là lối tham quan tự do. VinWonders giới thiệu nông trại nằm tại thôn Trường Thọ, khu vực Xuân Trường, và hướng tiếp cận từ Quốc lộ 20. Đi theo chỉ dẫn tại chỗ, không bước vào luống chè hay khu làm việc khi chưa được phép.' },
-      { id: 'goc-nhin', title: '04 · Góc nhìn đáng chú ý', text: 'Tìm một điểm nhìn cao, an toàn và được phép để quan sát các hàng chè chạy thành đường cong theo triền đồi. Sương mỏng có thể làm các lớp đồi nổi bật hơn, nhưng tầm nhìn thay đổi theo thời tiết; một ngày quang đãng vẫn cho thấy rõ hình khối canh tác.' },
-      { id: 'thuc-te', title: '06 · Thông tin thực tế', text: 'VinWonders (bài 08/06/2025) ghi địa điểm tại thôn Trường Thọ, khu vực Xuân Trường, cách trung tâm khoảng 20 km; bài nêu giờ 07:00–17:00 và không thu vé vào đồi chè. Vì đây không phải kênh vận hành tại chỗ và thông tin có thể thay đổi, hãy kiểm tra lại giờ, quyền vào khu canh tác, phí gửi xe và các dịch vụ trước khi đi. Không gộp phí tour hay dịch vụ riêng vào vé vào cửa.' },
-      { id: 'nguon', title: '07 · Nguồn tham khảo', kind: 'sources', sources: [
-        { label: 'Cau Dat Tea Hill (Da Lat): A serene escape amidst lush greenery', publisher: 'VinWonders · đăng 08/06/2025', url: 'https://vinwonders.com/en/wonderpedia/news/cau-dat-tea-hill-da-lat/' },
-        { label: 'Cau Dat Tea Hill — đánh giá du khách', publisher: 'Tripadvisor', url: 'https://www.tripadvisor.com/Attraction_Review-g293922-d14155384-Reviews-Cau_Dat_Tea_Hill-Da_Lat_Lam_Dong_Province.html' },
-
-      ] }
-    ]
+    "id": "caudat",
+    "stop": "lm-4",
+    "groups": [
+      "nature"
+    ],
+    "name": "Đồi chè Cầu Đất",
+    "category": "ĐỒI CHÈ NGOẠI Ô",
+    "subtitle": "Đồi chè trăm tuổi phía đông nam Đà Lạt",
+    "lead": "Đồi chè Cầu Đất thuộc xã Xuân Trường, cách trung tâm Đà Lạt khoảng 20 km về phía đông nam. Những luống chè xếp lớp trên triền cao nguyên gắn với lịch sử trồng chè gần một thế kỷ.",
+    "interests": [
+      "thien-nhien",
+      "chup-anh",
+      "yen-tinh"
+    ],
+    "experienceNote": "Đi theo lối khách giữa các luống chè và không vào khu canh tác khi chưa được phép. Chính quyền địa phương định hướng phát triển các trải nghiệm thu hái và thưởng trà; hỏi trước xem có tổ chức nào đang mở không.",
+    "facts": [
+      "Cách trung tâm Đà Lạt khoảng 20 km về phía đông nam",
+      "Sở trà Cầu Đất thành lập năm 1927",
+      "Diện tích trồng chè khoảng 230 ha, theo nguồn đã đối chiếu"
+    ],
+    "sections": [
+      {
+        "id": "kham-pha",
+        "title": "Những luống chè trên cao",
+        "text": "Đồi ở độ cao khoảng 1.600 m, ban ngày khoảng 20–24°C. Khi biển mây phủ thung lũng vào buổi sáng, các đồi chè nhô lên như những hòn đảo xanh. Đây là điểm tham quan tự phát, nên giữ lối khách và không vào khu canh tác."
+      },
+      {
+        "id": "lich-su",
+        "title": "Từ sở trà thuộc địa đến nông trường",
+        "text": "Năm 1927 người Pháp lập Sở trà Cầu Đất với diện tích trên 600 ha; đầu những năm 1930, trà đen Cầu Đất được xuất khẩu sang Đức, Pháp và Hà Lan. Từ 1960 đến 1975, các thương gia người Hoa quản lý sở trà; sau 1975 nông trường giao cho Công ty Chè Lâm Đồng."
+      },
+      {
+        "id": "thuc-te",
+        "title": "Thông tin thực tế",
+        "text": "Chưa có thông báo chính thức về giờ mở cửa và giá vào đồi. Hỏi tại chỗ về gửi xe và các hoạt động trải nghiệm. Cập nhật đối chiếu: 15/12/2026."
+      },
+      {
+        "id": "nguon",
+        "title": "Nguồn tham khảo",
+        "kind": "sources",
+        "sources": [
+          {
+            "label": "Đồi chè Cầu Đất, từ nông trường chè của người Pháp đến điểm check in “siêu hot” tại Đà Lạt",
+            "publisher": "Báo Văn Hóa",
+            "url": "https://baovanhoa.vn/doi-che-cau-dat-tu-nong-truong-che-cua-nguoi-phap-den-diem-check-in-sieu-hot-tai-da-lat-216551.html",
+            "note": "Mốc 1927, 1931, 1960–1975, 2005; diện tích 230 ha (đăng 03/04/2026)."
+          }
+        ]
+      }
+    ],
+    "image": "images/detail-secondary/caudat.webp",
+    "imageAlt": "Đồi chè Cầu Đất dưới bầu trời xanh và mây trắng",
+    "imageCaption": "Một góc đồi chè Cầu Đất.",
+    "imageCredit": {
+      "author": "Hmoong",
+      "workTitle": "Doi che Cau Dat.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Doi_che_Cau_Dat.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "originalWidth": 1600,
+      "originalHeight": 1107,
+      "modification": "Đã chuyển sang WebP và thu nhỏ theo tỷ lệ; không cắt và không phóng to."
+    },
+    "imageWidth": 1400,
+    "imageHeight": 969,
+    "secondaryImage": "images/detail-secondary-2/caudat.webp",
+    "secondaryImageWidth": 600,
+    "secondaryImageHeight": 397,
+    "secondaryImageAlt": "Các luống chè xanh uốn theo triền đồi ở Cầu Đất, Đà Lạt",
+    "secondaryImageCaption": "Đồi chè Cầu Đất nhìn qua những luống chè và con đường quanh sườn đồi.",
+    "secondaryImageCredit": {
+      "author": "Thebell1992",
+      "workTitle": "Che-cau-dat-da-lat.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Che-cau-dat-da-lat.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "originalWidth": 600,
+      "originalHeight": 397,
+      "modification": "Đã chuyển sang WebP và thu nhỏ theo tỷ lệ; không cắt và không phóng to."
+    }
   },
   {
-    id: 'ga', stop: 'lm-5', groups: ['culture'], name: 'Ga Đà Lạt', category: 'DI TÍCH KIẾN TRÚC VÀ ĐƯỜNG SẮT',
-    subtitle: 'Ba chóp mái giữa phố núi',
-    lead: 'Ga Đà Lạt là điểm dừng để ngắm công trình đường sắt lịch sử, các mái chóp đặc trưng và đầu máy, toa tàu được lưu giữ trong khuôn viên.',
-    image: 'images/ga.webp', imageAlt: 'Mặt tiền Ga Đà Lạt với mái chóp và bồn hoa', imageCaption: 'Mặt tiền Ga Đà Lạt.',
-    imageCredit: { author: 'Chưa xác minh', sourceLabel: 'Nguồn ảnh chưa được đối chiếu với bản gốc', sourceUrl: '', license: 'Chưa xác minh', licenseUrl: '', modification: '' },
-    secondaryImage: 'images/detail-secondary/ga.webp', secondaryImageWidth: 1400, secondaryImageHeight: 1050,
-    secondaryImageAlt: 'Đầu máy xe lửa D4H-528 tại Ga Đà Lạt',
-    secondaryImageCaption: 'Đầu máy diesel tại Ga Đà Lạt.',
-    secondaryImageCredit: { author: 'Dragfyre', workTitle: 'Da Lat Locomotive.JPG', sourceLabel: 'Wikimedia Commons', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Da_Lat_Locomotive.JPG', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/', originalWidth: 2048, originalHeight: 1536, modification: 'WebP derivative, proportional resize to max 1400 px; no upscaling.' },
-    secondaryImage2: 'images/detail-secondary-2/ga.webp', secondaryImageWidth2: 1400, secondaryImageHeight2: 930,
-    secondaryImageAlt2: 'Mặt tiền Nhà ga Đà Lạt với ba mái nhọn',
-    secondaryImageCaption2: 'Mặt tiền nhà ga Đà Lạt.',
-    secondaryImageCredit2: { author: 'P. Hughes', workTitle: 'Da Lat - Train Station.jpg', sourceLabel: 'Wikimedia Commons', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Da_Lat_-_Train_Station.jpg', license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/', originalWidth: 4288, originalHeight: 2848, modification: 'WebP derivative resized proportionally to max 1400 px; original retained, no upscaling or crop.' },
-    experienceNote: 'Bắt đầu ở khoảng sân trước để ngắm toàn bộ mặt tiền, rồi vào khu vực tham quan và xem đầu máy, toa tàu trưng bày. Nếu định đi tàu tới Trại Mát, hỏi trực tiếp quầy vé về chuyến chạy, chỗ còn trống và giá cho đúng ngày; vé tham quan ga và vé tàu là hai hạng mục cần xác nhận riêng.',
-    facts: ['Đường Quang Trung, Đà Lạt', 'Công trình đường sắt lịch sử', 'Lịch tàu cần xác nhận tại ga'],
-    sections: [
-      { id: 'tong-quan', title: '01 · Tổng quan', text: 'Ga Đà Lạt kết hợp giá trị kiến trúc với câu chuyện về tuyến đường sắt Tháp Chàm – Đà Lạt. VnExpress ghi công trình được xây dựng giai đoạn 1932–1938 và mô tả ba chóp mái lấy ý tưởng từ các đỉnh Langbiang cùng hình tượng nhà rông Tây Nguyên. Đây là điểm dừng phù hợp cho người thích kiến trúc, lịch sử và phương tiện đường sắt.' },
-      { id: 'mua-thoi-gian', title: '02 · Mùa và thời điểm', text: 'Khu tham quan có cả sân ga ngoài trời và không gian nhà ga; chọn thời điểm thời tiết thuận lợi nếu muốn chụp mặt tiền, còn khu trong nhà có thể xem khi trời mưa. Giờ mở cửa và lịch chạy tàu có thể khác nhau; kiểm tra với nhà ga trước khi sắp lịch.' },
-      { id: 'khong-gian', title: '03 · Không gian tham quan', text: 'VnExpress ghi nhận các khu vực đáng xem gồm sân trước, phòng chờ, đầu máy hơi nước và các toa tàu gỗ trưng bày; tại ga cũng có quán cà phê. Tuyến tàu du lịch Đà Lạt – Trại Mát được bài báo mô tả dài khoảng 7 km, nhưng lịch vận hành và dịch vụ hiện tại cần xác nhận trực tiếp.' },
-      { id: 'dong-vang', title: '04 · Lượng khách', text: 'Bài VnExpress ngày 29/06/2024 ghi nhận ga là điểm tham quan đông khách và nêu khoảng 08:00–10:00 là thời gian đông vào thời điểm bài đăng. Đây không phải dự báo hiện tại; lượng khách thay đổi theo ngày, kỳ nghỉ và lịch tàu.' },
-      { id: 'goc-nhin', title: '05 · Góc nhìn đáng chú ý', text: 'Từ sân trước, lùi đủ xa để lấy trọn mặt tiền và ba chóp mái trong cùng khung hình. Sau đó quan sát đầu máy và các toa tàu ở sân ga; nếu đi tàu, dành thời gian ngắm cảnh ngoại ô trên tuyến thay vì chỉ xem ga như một điểm chụp ảnh.' },
-      { id: 'thuc-te', title: '07 · Thông tin thực tế', text: 'VnExpress (29/06/2024) ghi địa chỉ nhà ga trên đường Quang Trung, phường 9, Đà Lạt; địa giới hành chính có thể đã thay đổi. Bài viết cũng nêu giờ tham quan 07:00–17:00 và giá vé ga tại thời điểm xuất bản, nhưng không dùng các mức cũ này làm giá/giờ hiện hành. Hỏi quầy ga về phí vào khuôn viên, lịch tàu Đà Lạt – Trại Mát và giá vé từng loại trước khi đi.' },
-      { id: 'nguon', title: '08 · Nguồn tham khảo', kind: 'sources', sources: [
-        { label: 'Có gì ở ga Đà Lạt - điểm du lịch mới được công nhận?', publisher: 'VnExpress Du lịch · 29/06/2024', url: 'https://vnexpress.net/co-gi-o-ga-da-lat-diem-du-lich-moi-duoc-cong-nhan-4762392.html' },
-
-        { label: 'Dalat Railway Station And Museum — đánh giá du khách', publisher: 'Tripadvisor', url: 'https://www.tripadvisor.com/Attraction_Review-g293922-d451014-Reviews-Dalat_Railway_Station_And_Museum-Da_Lat_Lam_Dong_Province.html' },
-      ] }
-    ]
+    "id": "ga",
+    "stop": "lm-5",
+    "groups": [
+      "culture"
+    ],
+    "name": "Ga Đà Lạt",
+    "category": "DI TÍCH KIẾN TRÚC VÀ ĐƯỜNG SẮT",
+    "subtitle": "Ba chóp mái và tuyến đường sắt lên cao nguyên",
+    "lead": "Ga Đà Lạt được người Pháp xây từ 1932 đến 1938, là nhà ga đầu mối của tuyến đường sắt Tháp Chàm – Đà Lạt. Mặt tiền ba chóp nhọn được cách điệu theo núi Langbiang hoặc nhà rông Tây Nguyên.",
+    "interests": [
+      "van-hoa",
+      "chup-anh"
+    ],
+    "experienceNote": "Đứng ở sân trước để nhìn mặt tiền và ba chóp mái. Nếu đi tàu lên Trại Mát, hỏi quầy về chuyến và giá trong ngày.",
+    "facts": [
+      "Xây dựng từ 1932 đến 1938",
+      "Di tích lịch sử – văn hóa quốc gia",
+      "Tàu hiện chạy đoạn Đà Lạt – Trại Mát dài 7 km"
+    ],
+    "sections": [
+      {
+        "id": "kien-truc",
+        "title": "Mặt tiền và ba chóp mái",
+        "text": "Công trình dài khoảng 66,5 m, rộng 11,4 m và cao 11 m. Theo Wikipedia tiếng Việt, hai kiến trúc sư người Pháp Moncet và Reveron thiết kế, thầu thi công là Võ Đình Dung. Phía trước có mặt đồng hồ lớn."
+      },
+      {
+        "id": "duong-sat",
+        "title": "Tuyến dài 84 km và đoạn còn lại",
+        "text": "Tuyến Tháp Chàm – Đà Lạt dài 84 km, có đoạn đường ray răng cưa leo đèo. Nhà ga ngừng hoạt động năm 1972 khi tuyến bị cắt đứt; sau giải phóng, tàu chạy lại từ ngày 19/5/1975. Hiện nay tàu chỉ chạy đoạn Đà Lạt – Trại Mát, đi qua chùa Linh Phước."
+      },
+      {
+        "id": "thuc-te",
+        "title": "Thông tin thực tế",
+        "text": "Nhà ga ở đường Quang Trung. Giờ mở cửa, vé vào ga và lịch tàu chưa có nguồn chính thức xác nhận; hỏi trực tiếp tại ga. Cập nhật đối chiếu: 15/12/2026."
+      },
+      {
+        "id": "nguon",
+        "title": "Nguồn tham khảo",
+        "kind": "sources",
+        "sources": [
+          {
+            "label": "Ga Đà Lạt – Wikipedia tiếng Việt",
+            "publisher": "Wikipedia",
+            "url": "https://vi.wikipedia.org/wiki/Ga_%C4%90%C3%A0_L%E1%BA%A1t",
+            "note": "Xây 1932–1938, kích thước, tuyến 84 km, tuyến Trại Mát 7 km."
+          }
+        ]
+      }
+    ],
+    "image": "images/detail-secondary-2/ga.webp",
+    "imageAlt": "Mặt tiền Nhà ga Đà Lạt với ba mái nhọn",
+    "imageCaption": "Mặt tiền nhà ga Đà Lạt.",
+    "imageCredit": {
+      "author": "P. Hughes",
+      "workTitle": "Da Lat - Train Station.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Da_Lat_-_Train_Station.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "originalWidth": 4288,
+      "originalHeight": 2848,
+      "modification": "Đã chuyển sang WebP và thu nhỏ theo tỷ lệ; không cắt và không phóng to."
+    },
+    "imageWidth": 1400,
+    "imageHeight": 930,
+    "secondaryImage": "images/detail-secondary/ga.webp",
+    "secondaryImageWidth": 1400,
+    "secondaryImageHeight": 1050,
+    "secondaryImageAlt": "Đầu máy xe lửa D4H-528 tại Ga Đà Lạt",
+    "secondaryImageCaption": "Đầu máy diesel tại Ga Đà Lạt.",
+    "secondaryImageCredit": {
+      "author": "Dragfyre",
+      "workTitle": "Da Lat Locomotive.JPG",
+      "sourceLabel": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Da_Lat_Locomotive.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "originalWidth": 2048,
+      "originalHeight": 1536,
+      "modification": "Đã chuyển sang WebP và thu nhỏ theo tỷ lệ; không cắt và không phóng to."
+    }
   },
   {
-    id: 'dinh', stop: 'lm-6', groups: ['culture'], name: 'Dinh Bảo Đại (Dinh III)', category: 'BIỆT ĐIỆN LỊCH SỬ',
-    subtitle: 'Nếp sống hoàng gia giữa đồi thông',
-    lead: 'Dinh III là biệt điện gắn với vua Bảo Đại, gồm các không gian tiếp khách và làm việc ở tầng trệt cùng khu sinh hoạt gia đình ở tầng trên.',
-    image: 'images/dinh.webp', imageAlt: 'Mặt trước Dinh Bảo Đại III giữa vườn cây', imageCaption: 'Dinh Bảo Đại III.',
-    imageCredit: { author: 'Chưa xác minh', sourceLabel: 'Nguồn ảnh chưa được đối chiếu với bản gốc', sourceUrl: '', license: 'Chưa xác minh', licenseUrl: '', modification: '' },
-    secondaryImage: 'images/detail-secondary/dinh.webp', secondaryImageWidth: 1400, secondaryImageHeight: 1050,
-    secondaryImageAlt: 'Phòng tiếp tân với ghế bành màu cam tại Dinh Bảo Đại III',
-    secondaryImageCaption: 'Không gian phòng tiếp tân bên trong Dinh Bảo Đại III.',
-    secondaryImageCredit: { author: 'Prenn', workTitle: 'Phòng tiếp tân, Dinh Bảo Đại, Đà Lạt.JPG', sourceLabel: 'Wikimedia Commons', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Ph%C3%B2ng_ti%E1%BA%BFp_t%C3%A2n,_Dinh_B%E1%BA%A3o_%C4%90%E1%BA%A1i,_%C4%90%C3%A0_L%E1%BA%A1t.JPG', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/', originalWidth: 2592, originalHeight: 1944, modification: 'WebP derivative, proportional resize to max 1400 px; no upscaling.' },
-    secondaryImage2: 'images/detail-secondary-2/dinh.webp', secondaryImageWidth2: 1400, secondaryImageHeight2: 760,
-    secondaryImageAlt2: 'Dinh Bảo Đại III giữa hàng cây xanh',
-    secondaryImageCaption2: 'Dinh Bảo Đại III.',
-    secondaryImageCredit2: { author: 'Sandra Cohen-Rose and Colin Rose', workTitle: 'Dinh Bao Dai III - 23047655302.jpg', sourceLabel: 'Wikimedia Commons', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Dinh_Bao_Dai_III_-_23047655302.jpg', license: 'CC BY-SA 2.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/', originalWidth: 3856, originalHeight: 2094, modification: 'WebP derivative resized proportionally to max 1400 px; original retained, no upscaling or crop.' },
-    experienceNote: 'Đi theo lối tham quan được chỉ dẫn, xem lần lượt các phòng tầng trệt rồi lên tầng trên để hiểu cách bố trí không gian công vụ và sinh hoạt. Dành thêm ít phút cho khuôn viên bên ngoài; hỏi nhân viên về quy định chụp ảnh, bảo vệ hiện vật và dịch vụ tính phí trước khi sử dụng.',
-    facts: ['Số 1 Triệu Việt Vương', 'Biệt điện gắn với vua Bảo Đại', 'Giờ và giá vé cần xác nhận trước'],
-    sections: [
-      { id: 'tong-quan', title: '01 · Tổng quan', text: 'Dinh III, còn được gọi là Dinh Bảo Đại, là biệt điện lịch sử gắn với vua Bảo Đại. VnExpress mô tả công trình hai tầng với 25 phòng: tầng trệt có không gian tiếp khách và làm việc, tầng trên dành cho sinh hoạt riêng của gia đình hoàng gia. Điểm đáng chú ý là có thể quan sát cách bố trí không gian cùng đồ đạc và dấu tích lịch sử tại chỗ.' },
-      { id: 'mua-thoi-gian', title: '02 · Mùa và thời điểm', text: 'Phần tham quan trong nhà có thể kết hợp với khuôn viên ngoài trời. Chọn ngày trời khô ráo nếu muốn dạo vườn; trong nhà, dành thời gian đọc thông tin từng phòng thay vì chỉ chụp ảnh. Giờ hoạt động có thể thay đổi, nên xác nhận với điểm tham quan trước khi khởi hành.' },
-      { id: 'khong-gian', title: '03 · Không gian tham quan', text: 'Lộ trình tập trung vào hai tầng của biệt điện và khuôn viên cây xanh bên ngoài. Theo bài viết VnExpress, tầng trệt từng phục vụ tiếp khách và công việc; tầng hai là không gian riêng của vua, hoàng hậu và các hoàng tử, công chúa. Tôn trọng hướng dẫn tại hiện trường và không chạm vào hiện vật nếu chưa được cho phép.' },
-      { id: 'goc-nhin', title: '04 · Góc nhìn đáng chú ý', text: 'Quan sát từ khu vườn để thấy toàn khối công trình giữa cây xanh, rồi nhìn các phòng từ ngưỡng cửa để nhận ra mối liên hệ giữa không gian trong nhà và khuôn viên. Ban công Vọng Nguyệt được nhắc trong các tư liệu về dinh; chỉ tiếp cận nếu tuyến tham quan tại chỗ cho phép.' },
-      { id: 'thuc-te', title: '06 · Thông tin thực tế', text: 'Tripadvisor ghi địa chỉ số 1 Triệu Việt Vương, khu đồi Ái Ân, Đà Lạt. Kiểm tra giờ hoạt động và giá vé với đơn vị quản lý trước chuyến đi; dịch vụ chụp ảnh/thuê trang phục (nếu có) có thể tính riêng.' },
-      { id: 'nguon', title: '07 · Nguồn tham khảo', kind: 'sources', sources: [
-        { label: 'Biệt điện mùa hè của vua Bảo Đại ở Đà Lạt', publisher: 'VnExpress Du lịch · 19/01/2015', url: 'https://vnexpress.net/biet-dien-mua-he-cua-vua-bao-dai-o-da-lat-3134068.html' },
-        { label: 'Dalat Last King Summer Palace - Bao Dai Palace — đánh giá du khách', publisher: 'Tripadvisor', url: 'https://www.tripadvisor.com/Attraction_Review-g293922-d28023373-Reviews-Dalat_Last_King_Summer_Palace_Bao_Dai_Palace-Da_Lat_Lam_Dong_Province.html' },
-      ] }
-    ]
+    "id": "dinh",
+    "stop": "lm-6",
+    "groups": [
+      "culture"
+    ],
+    "name": "Dinh Bảo Đại (Dinh III)",
+    "category": "BIỆT ĐIỆN LỊCH SỬ",
+    "subtitle": "Biệt điện giữa rừng thông, từng gọi là cung điện Mùa Hè",
+    "lead": "Dinh III, còn gọi là Dinh Bảo Đại III, là biệt điện của vua Bảo Đại nằm giữa rừng thông ở số 1 Triệu Việt Vương, cách trung tâm khoảng 2 km. Các không gian trong dinh giúp người xem hình dung cuộc sống hoàng tộc trên cao nguyên.",
+    "interests": [
+      "van-hoa",
+      "chup-anh"
+    ],
+    "experienceNote": "Dành đủ thời gian cho cả trong dinh và khuôn viên. Nếu chụp ảnh với đồ hóa trang, hỏi giá trước khi chọn bộ.",
+    "facts": [
+      "Số 1 Triệu Việt Vương, cách trung tâm khoảng 2 km",
+      "Có không gian trưng bày bên trong và khuôn viên rừng thông",
+      "Giờ mở cửa và giá vé cần xác nhận trước khi đi (xem Thông tin thực tế)"
+    ],
+    "sections": [
+      {
+        "id": "kien-truc",
+        "title": "Kiến trúc Pháp giữa rừng thông",
+        "text": "Dinh nằm trong khuôn viên rừng thông và còn được gọi là cung điện Mùa Hè. Nhiều không gian trong dinh có vẻ cổ điển, xưa cũ, thường được chọn làm nền cho ảnh. Các dịch vụ như thuê đồ hóa trang, cưỡi ngựa hay xe ngựa có phí riêng."
+      },
+      {
+        "id": "tham-quan",
+        "title": "Thời điểm và cách đi",
+        "text": "Theo Dulichvietnam, từ tháng 11 đến tháng 4 là thời gian ít mưa và dễ tham quan cả trong dinh lẫn khuôn viên bên ngoài. Từ chợ Đà Lạt có thể đi theo đường Nguyễn Thị Minh Khai rồi đường Bà Triệu, Trần Phú, Lê Hồng Phong để tới đường Triệu Việt Vương."
+      },
+      {
+        "id": "thuc-te",
+        "title": "Thông tin thực tế",
+        "text": "Theo bài Dulichvietnam đăng ngày 13/04/2025: vé 40.000 đồng người lớn, 20.000 đồng trẻ từ 1 m đến 1,2 m, dưới 1 m miễn phí; thuê đồ 20.000 đồng mỗi bộ; gửi xe 5.000 đồng; giờ mở cửa 7:30–17:30 các ngày trong tuần. Đây là thông tin thời điểm đăng bài, chưa xác nhận hiện hành; hỏi tại quầy trước khi đi. Cập nhật đối chiếu: 15/12/2026."
+      },
+      {
+        "id": "nguon",
+        "title": "Nguồn tham khảo",
+        "kind": "sources",
+        "sources": [
+          {
+            "label": "Dinh Bảo Đại III Đà Lạt 'Biệt Điện Mùa Hè' tuyệt đẹp ở xứ sở sương mù",
+            "publisher": "Du lịch Việt Nam (dulichvietnam.com.vn)",
+            "url": "https://dulichvietnam.com.vn/dinh-bao-dai-iii-da-lat.html",
+            "note": "Giá, giờ, địa chỉ ghi trong bài đăng 13/04/2025; cần xác nhận lại."
+          }
+        ]
+      }
+    ],
+    "image": "images/detail-secondary/dinh.webp",
+    "imageAlt": "Phòng tiếp tân với ghế bành màu cam tại Dinh Bảo Đại III",
+    "imageCaption": "Không gian phòng tiếp tân bên trong Dinh Bảo Đại III.",
+    "imageCredit": {
+      "author": "Prenn",
+      "workTitle": "Phòng tiếp tân, Dinh Bảo Đại, Đà Lạt.JPG",
+      "sourceLabel": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ph%C3%B2ng_ti%E1%BA%BFp_t%C3%A2n,_Dinh_B%E1%BA%A3o_%C4%90%E1%BA%A1i,_%C4%90%C3%A0_L%E1%BA%A1t.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "originalWidth": 2592,
+      "originalHeight": 1944,
+      "modification": "Đã chuyển sang WebP và thu nhỏ theo tỷ lệ; không cắt và không phóng to."
+    },
+    "imageWidth": 1400,
+    "imageHeight": 1050,
+    "secondaryImage": "images/detail-secondary-2/dinh.webp",
+    "secondaryImageWidth": 1400,
+    "secondaryImageHeight": 760,
+    "secondaryImageAlt": "Dinh Bảo Đại III giữa hàng cây xanh",
+    "secondaryImageCaption": "Dinh Bảo Đại III.",
+    "secondaryImageCredit": {
+      "author": "Sandra Cohen-Rose and Colin Rose",
+      "workTitle": "Dinh Bao Dai III - 23047655302.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dinh_Bao_Dai_III_-_23047655302.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "originalWidth": 3856,
+      "originalHeight": 2094,
+      "modification": "Đã chuyển sang WebP và thu nhỏ theo tỷ lệ; không cắt và không phóng to."
+    }
   },
   {
-    id: 'datanla', stop: 'lm-7', groups: ['nature'], name: 'Thác Datanla', category: 'THÁC NƯỚC VÀ TRẢI NGHIỆM NGOÀI TRỜI',
-    subtitle: 'Dòng thác giữa rừng thông',
-    lead: 'Trên đèo Prenn, Datanla kết hợp cảnh thác nhiều tầng với lối đi bộ trong rừng và các hoạt động do khu du lịch tổ chức.',
-    image: 'images/datanla.webp', imageAlt: 'Dòng nước Thác Datanla đổ qua ghềnh đá giữa rừng', imageCaption: 'Thác Datanla.',
-    imageCredit: { author: 'Chưa xác minh', sourceLabel: 'Nguồn ảnh chưa được đối chiếu với bản gốc', sourceUrl: '', license: 'Chưa xác minh', licenseUrl: '', modification: '' },
-    secondaryImage: 'images/detail-secondary/datanla.webp', secondaryImageWidth: 1400, secondaryImageHeight: 1050,
-    secondaryImageAlt: 'Thác Datanla đổ qua ghềnh đá bên lối cầu gỗ',
-    secondaryImageCaption: 'Một góc thác và cầu đi bộ tại Datanla.',
-    secondaryImageCredit: { author: 'thalling55', workTitle: 'Datanla Waterfall 2.jpg', sourceLabel: 'Wikimedia Commons', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Datanla_Waterfall_2.jpg', license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0/', originalWidth: 2592, originalHeight: 1944, modification: 'WebP derivative, proportional resize to max 1400 px; no upscaling.' },
-    secondaryImage2: 'images/detail-secondary-2/datanla.webp', secondaryImageWidth2: 1400, secondaryImageHeight2: 933,
-    secondaryImageAlt2: 'Dòng thác Datanla chảy giữa rừng xanh',
-    secondaryImageCaption2: 'Thác Datanla giữa tán rừng.',
-    secondaryImageCredit2: { author: 'Serg Alesenko', workTitle: 'Waterfall Bao Dai, Lam Dong, Vietnam', sourceLabel: 'Pexels', sourceUrl: 'https://www.pexels.com/photo/waterfall-bao-dai-lam-dong-vietnam-15388109/', license: 'Pexels License', licenseUrl: 'https://www.pexels.com/license/', originalWidth: 6240, originalHeight: 4160, modification: 'WebP derivative resized proportionally to max 1400 px; original retained, no upscaling or crop.' },
-    experienceNote: 'Nếu muốn ngắm cảnh, đi bộ xuống thác theo lối mở cho khách rồi dừng ở các điểm quan sát an toàn. Nếu chọn xe trượt, zipline hay canyoning, xác định trước loại vé và thời lượng; những hoạt động này tính riêng theo sản phẩm. Mang giày đế bám tốt vì bậc và lối đi có thể ướt.',
-    facts: ['Đèo Prenn, phía nam Đà Lạt', 'Giờ khu du lịch: 07:30–16:30*', 'Vé và hoạt động tính theo hạng mục*'],
-    sections: [
-      { id: 'tong-quan', title: '01 · Tổng quan', text: 'Datanla không chỉ là một thác tự nhiên để ngắm từ xa mà là khu du lịch có tổ chức lối tham quan và hoạt động trải nghiệm. Cổng du lịch Đà Lạt mô tả ghềnh thác cao khoảng 20 m; đơn vị quản lý giới thiệu các tuyến đi bộ, xe trượt, hành trình trên cao, zipline và canyoning.' },
-      { id: 'mua-thoi-gian', title: '02 · Mùa và thời điểm', text: 'Một số khách ghi nhận dòng thác nhiều nước hơn sau mưa, nhưng đó là quan sát trong ngày họ ghé chứ không phải dự báo theo mùa. Sau mưa, bậc đá và lối đi có thể trơn; chọn giày bám tốt, đi chậm và làm theo hướng dẫn tại chỗ.' },
-      { id: 'khong-gian', title: '03 · Không gian tham quan', text: 'Khu vực gồm các điểm ngắm thác, lối đi bộ giữa rừng thông và khu tổ chức hoạt động. Lối xuống Thác 1 là đường đi bộ khoảng 1 km với gần 200 bậc theo thông tin đơn vị quản lý; các tuyến trò chơi có điều kiện và vé riêng. Chỉ đi theo lối mở cho khách, không vượt rào hay tiếp cận mép thác.' },
-      { id: 'goc-nhin', title: '04 · Góc nhìn đáng chú ý', text: 'Dừng tại những điểm quan sát được bố trí dọc lối tham quan để nhìn các tầng nước và ghềnh đá từ nhiều góc. Đứng sau ranh giới an toàn và tránh bước xuống đá ướt để tìm góc chụp.' },
-      { id: 'thuc-te', title: '06 · Thông tin thực tế', text: 'Dalattourist công bố giờ hoạt động khu du lịch 07:30–16:30. Vé tham quan Thác 1 được niêm yết riêng: 80.000đ/người lớn, 50.000đ/trẻ em; xe trượt và các trò chơi có giá riêng. Thác 3 có bảng giá riêng và gói được nguồn mô tả đã bao gồm vé tham quan. Kiểm tra bảng giá của đúng hoạt động trước khi mua; giá và khung giờ có thể thay đổi. Cổng du lịch Đà Lạt đang hiển thị giờ/giá khác, nên ưu tiên kiểm tra lại với đơn vị quản lý trực tiếp.' },
-      { id: 'nguon', title: '07 · Nguồn tham khảo', kind: 'sources', sources: [
-        { label: 'Thác Datanla', publisher: 'Cổng thông tin du lịch Đà Lạt', url: 'https://dalat.vn/vi/thacdatanla' },
-        { label: 'Khu du lịch Datanla', publisher: 'Dalattourist · đơn vị quản lý', url: 'https://dalattourist.com.vn/diem-den/khu-du-lich-datanla' },
-        { label: 'Hoạt động', publisher: 'Dalattourist', url: 'https://dalattourist.com.vn/hoat-dong' },
-        { label: 'Đặt vé', publisher: 'Dalattourist', url: 'https://dalattourist.com.vn/dat-ve/buoc1' },
-        { label: 'Đánh giá Datanla Waterfall', publisher: 'Tripadvisor', url: 'https://www.tripadvisor.com/Attraction_Review-g293922-d2448851-Reviews-Datanla_Waterfall-Da_Lat_Lam_Dong_Province.html' }
-      ] }
-    ]
+    "id": "datanla",
+    "stop": "lm-7",
+    "groups": [
+      "nature"
+    ],
+    "name": "Thác Datanla",
+    "category": "THÁC NƯỚC VÀ TRẢI NGHIỆM NGOÀI TRỜI",
+    "subtitle": "Ghềnh thác giữa rừng thông trên đèo Prenn",
+    "lead": "Thác Datanla nằm trên đèo Prenn, dọc Quốc lộ 20. Nước đổ từ ghềnh cao hơn 20 m giữa rừng thông. Khu du lịch quanh thác có xe trượt, zipline và canyoning cho người muốn vận động.",
+    "interests": [
+      "thien-nhien",
+      "phieu-luu"
+    ],
+    "experienceNote": "Nếu chỉ muốn xem thác, đi bộ là đủ. Nếu muốn ngồi xe trượt, cần mua thêm vé xe trượt ngoài vé tham quan Thác 1.",
+    "facts": [
+      "Thác 1 đổ từ ghềnh cao hơn 20 m",
+      "Đường đi bộ xuống Thác 1 khoảng 1 km với 200 bậc thang",
+      "Có xe trượt, zipline 1.500 m và hành trình trên cao"
+    ],
+    "sections": [
+      {
+        "id": "kham-pha",
+        "title": "Thác và lối xuống",
+        "text": "Đường đi bộ xuống Thác 1 đi qua rừng thông và có nhiều bậc thang; nên nghỉ dọc đường khi cần. Có thể đi bộ (đã gồm vé tham quan) hoặc ngồi xe trượt (mua thêm vé)."
+      },
+      {
+        "id": "tro-choi",
+        "title": "Trò chơi trên cao và trên nước",
+        "text": "Khu Datanla có xe trượt Thác 1 và Thác 3, hành trình trên cao, zipline 1.500 m và canyoning. Mỗi trò có điều kiện riêng về chiều cao, cân nặng và sức khỏe. Hỏi nhân viên về điều kiện trước khi lên xe."
+      },
+      {
+        "id": "thuc-te",
+        "title": "Thông tin thực tế",
+        "text": "Theo đơn vị vận hành (Dalattourist): vé tham quan Thác 1 80.000 đồng người lớn, 50.000 đồng trẻ em; xe trượt Thác 1 130.000 đồng người lớn, 90.000 đồng trẻ em, chưa gồm vé tham quan; xe trượt Thác 3 250.000 đồng người lớn, đã gồm vé tham quan. Giờ mở cửa và giờ nhận khách chưa được xác nhận hiện hành; hỏi trước khi đặt vé. Cập nhật đối chiếu: 15/12/2026."
+      },
+      {
+        "id": "nguon",
+        "title": "Nguồn tham khảo",
+        "kind": "sources",
+        "sources": [
+          {
+            "label": "Khu du lịch Datanla",
+            "publisher": "Dalattourist (đơn vị vận hành)",
+            "url": "https://dalattourist.com.vn/diem-den/khu-du-lich-datanla",
+            "note": "Giá vé và giờ theo sản phẩm của đơn vị vận hành."
+          }
+        ]
+      }
+    ],
+    "image": "images/detail-secondary/datanla.webp",
+    "imageAlt": "Thác Datanla đổ qua ghềnh đá bên lối cầu gỗ",
+    "imageCaption": "Một góc thác và cầu đi bộ tại Datanla.",
+    "imageCredit": {
+      "author": "thalling55",
+      "workTitle": "Datanla Waterfall 2.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Datanla_Waterfall_2.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "originalWidth": 2592,
+      "originalHeight": 1944,
+      "modification": "Đã chuyển sang WebP và thu nhỏ theo tỷ lệ; không cắt và không phóng to."
+    },
+    "imageWidth": 1400,
+    "imageHeight": 1050
   },
   {
-    id: 'thunglungtinhyeu', stop: 'lm-8', groups: ['nature'], name: 'Thung lũng Tình Yêu', category: 'HỒ ĐA THIỆN VÀ ĐỒI THÔNG',
-    subtitle: 'Hồ nước giữa thung lũng xanh',
-    lead: 'Thung lũng Tình Yêu nằm ở phía đông bắc Đà Lạt, quanh hồ Đa Thiện và những sườn đồi thông. Từ các điểm nhìn cao, mặt hồ, thung lũng và rừng thông tạo thành lớp cảnh quan nối tiếp nhau.',
-    image: 'images/thunglungtinhyeu.webp', imageWidth: 583, imageHeight: 343, imageFit: 'contain',
-    imageAlt: 'Hồ Đa Thiện giữa thung lũng và những đồi thông nhìn từ trên cao',
-    imageCaption: 'Toàn cảnh Thung lũng Tình Yêu.',
-    secondaryImage: 'images/thunglungtinhyeu-2.jpg', secondaryImageWidth: 640, secondaryImageHeight: 480,
-    secondaryImageAlt: 'Bảng tên Thung lũng Tình Yêu giữa rừng thông và vườn hoa',
-    secondaryImageCaption: 'Ảnh phụ: bảng tên và khu vườn trong khu du lịch.',
-    imageCredit: { author: 'Chưa xác định', sourceLabel: 'Chưa xác định được nguồn ảnh. Nếu bạn là chủ ảnh và muốn ghi công hoặc gỡ ảnh, hãy liên hệ Dạo Việt.', sourceUrl: '', license: 'Chưa xác định', licenseUrl: '' },
-    secondaryImage2: 'images/detail-secondary-2/thunglungtinhyeu.webp', secondaryImageWidth2: 1400, secondaryImageHeight2: 974,
-    secondaryImageAlt2: 'Toàn cảnh hồ Đa Thiện và rừng thông tại Thung lũng Tình Yêu',
-    secondaryImageCaption2: 'Hồ Đa Thiện giữa thung lũng và những triền thông.',
-    secondaryImageCredit2: { author: 'Diane Selwyn', workTitle: 'Valley of Love 02.jpg', sourceLabel: 'Wikimedia Commons', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Valley_of_Love_02.jpg', license: 'Public Domain (PD-self)', licenseUrl: 'https://commons.wikimedia.org/wiki/Template:PD-self', originalWidth: 3072, originalHeight: 2138, modification: 'WebP derivative resized proportionally to max 1400 px; original retained, no upscaling or crop.' },
-    experienceNote: 'Chọn lối đi phù hợp thể lực và kiểm tra các khu vực đang mở tại chỗ. Nếu muốn ngắm toàn cảnh, tìm điểm nhìn được phép hướng xuống hồ và các đồi thông; các hoạt động trên hồ hoặc dịch vụ trong khu du lịch có điều kiện và chi phí riêng.',
-    facts: ['Phía đông bắc Đà Lạt', 'Hồ Đa Thiện', 'Đồi thông và thung lũng', 'Giờ/giá cần kiểm tra trước chuyến đi'],
-    sections: [
-      { id: 'tong-quan', title: '01 · Tổng quan', text: 'Thung lũng Tình Yêu là khu thắng cảnh ở phía đông bắc Đà Lạt. Cảnh quan trung tâm gồm hồ Đa Thiện nằm giữa thung lũng, những đồi thông và các khu vườn. Khu du lịch hiện do TTC Hospitality giới thiệu cùng các phân khu và hoạt động tham quan.' },
-      { id: 'mua-thoi-gian', title: '02 · Mùa và thời điểm', text: 'Ánh sáng, mây và màu nước thay đổi theo thời tiết; không có bảo đảm rằng hồ luôn có màu xanh hoặc trời quang. Đi ban ngày giúp quan sát đường dạo và các điểm nhìn; kiểm tra thông báo vận hành trước chuyến đi.' },
-      { id: 'khong-gian', title: '03 · Không gian', text: 'Từ khu vực hồ Đa Thiện, sườn đồi thông và lối dạo mở ra các góc nhìn khác nhau. Khu du lịch TTC cũng liệt kê nhiều phân khu, vườn và dịch vụ; tình trạng hoạt động của từng khu có thể thay đổi.' },
-      { id: 'goc-nhin', title: '04 · Một góc nhìn để thử', text: 'Từ một điểm cao được mở cho khách, nhìn xuống hồ để thấy mặt nước nằm giữa các triền thông. Khi chụp ảnh, giữ cả đường bờ và một phần đồi cây trong khung để thể hiện địa hình thung lũng; tránh đứng hoặc đi vào khu vực hạn chế.' },
-      { id: 'thuc-te', title: '05 · Thông tin thực tế', text: 'Cổng du lịch Đà Lạt mô tả địa điểm cách trung tâm khoảng 6 km về hướng đông bắc, ghi địa chỉ 7 Mai Anh Đào, giờ 07:00–17:00 và mức giá 250.000đ tại trang được tra cứu. TTC Hospitality hiện ghi địa chỉ 03–05–07 Mai Anh Đào. Địa chỉ, giờ và giá có thể khác giữa nguồn hoặc thay đổi theo thời điểm; kiểm tra trực tiếp với đơn vị vận hành trước khi đi.' },
-      { id: 'nguon', title: '06 · Nguồn tham khảo', kind: 'sources', sources: [
-        { label: 'Thung Lũng Tình Yêu', publisher: 'Cổng thông tin du lịch Đà Lạt (dalat.vn)', url: 'https://dalat.vn/vi/thunglungtinhyeu', note: 'Trang hiển thị địa chỉ, giờ/giá tham khảo và mô tả hồ Đa Thiện; thông tin cần xác nhận lại trước chuyến đi.' },
-        { label: 'TTC World — Thung Lũng Tình Yêu', publisher: 'TTC Hospitality · đơn vị vận hành', url: 'https://ttchospitality.vn/ttc-world/thung-lung-tinh-yeu', note: 'Thông tin về khu du lịch, địa chỉ, phân khu và hoạt động.' }
-      ] }
-    ]
+    "id": "thunglungtinhyeu",
+    "stop": "lm-8",
+    "groups": [
+      "nature"
+    ],
+    "name": "Thung lũng Tình Yêu",
+    "category": "HỒ NƯỚC VÀ KHU VUI CHƠI GIA ĐÌNH",
+    "subtitle": "Hồ Đa Thiện, đồi thông và xe điện giữa các khu",
+    "lead": "Thung lũng Tình Yêu là khu du lịch có hồ Đa Thiện, rừng thông, vườn hoa và xe điện nối các phân khu. Đây là điểm phù hợp cho nửa ngày hoặc cả buổi, nhất là khi đi cùng gia đình.",
+    "interests": [
+      "thien-nhien",
+      "chup-anh",
+      "yen-tinh"
+    ],
+    "experienceNote": "Gợi ý biên tập: đi khu xa trước bằng xe điện, sau đó quay về hồ và cổng. Dành khoảng 20 phút cuối để về cổng thay vì đợi sát giờ mới tìm xe điện.",
+    "facts": [
+      "Hồ Đa Thiện, rừng thông, vườn hoa và xe điện nối các khu",
+      "Khoảng 3–4 giờ cho phần tham quan chính (Hoa Dalat Travel)",
+      "Giá vé theo nguồn lữ hành, chưa xác nhận hiện hành (xem Thông tin thực tế)"
+    ],
+    "sections": [
+      {
+        "id": "ho-doi-thong",
+        "title": "Hồ Đa Thiện và các khu xa",
+        "text": "Trọng tâm là hồ Đa Thiện, nơi có thuyền pedalo. Một số khu xa đi bằng xe điện, sau đó đi bộ thêm từ trạm vào. Nên hỏi từ trạm có dốc hay bậc thang không, nhất là khi đi cùng người lớn tuổi hoặc người đau gối."
+      },
+      {
+        "id": "dich-vu",
+        "title": "Dịch vụ tính riêng",
+        "text": "Cầu kính Ngàn Thông, buffet và một số trò chơi có gói riêng, không nằm trong vé tham quan. Người không muốn trải nghiệm độ cao vẫn có thể tham quan đầy đủ các khu chính."
+      },
+      {
+        "id": "thuc-te",
+        "title": "Thông tin thực tế",
+        "text": "Theo nguồn lữ hành, vé ghi nhận tháng 3/2026 là 250.000 đồng người lớn, 150.000 đồng trẻ em; trẻ dưới 1 m miễn vé. Chưa xác nhận hiện hành; giá dịch vụ thêm và giờ mở cửa hỏi tại cổng. Cập nhật đối chiếu: 15/12/2026."
+      },
+      {
+        "id": "nguon",
+        "title": "Nguồn tham khảo",
+        "kind": "sources",
+        "sources": [
+          {
+            "label": "Thung lũng Tình Yêu Đà Lạt 2026: Giá vé & khảo sát thực tế",
+            "publisher": "Hoa Dalat Travel",
+            "url": "https://hoadalattravel.vn/dia-diem-du-lich/thung-lung-tinh-yeu-da-lat/",
+            "note": "Mức giá ghi nhận tháng 3/2026 (bài đăng 20/07/2026)."
+          }
+        ]
+      }
+    ],
+    "image": "images/love-valley-sourced.webp",
+    "imageAlt": "Hồ Đa Thiện và rừng thông nhìn từ trên cao",
+    "imageCaption": "Ảnh tư liệu năm 2009.",
+    "imageCredit": {
+      "author": "Banhtrung1",
+      "workTitle": "Thung lũng tình yêu.JPG",
+      "sourceLabel": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thung_l%C5%A9ng_t%C3%ACnh_y%C3%AAu.JPG",
+      "license": "Public Domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+      "modification": "Đổi kích thước và chuyển WebP."
+    },
+    "imageWidth": 1400,
+    "imageHeight": 1050,
+    "secondaryImage": "images/detail-secondary-2/thunglungtinhyeu.webp",
+    "secondaryImageWidth": 1400,
+    "secondaryImageHeight": 974,
+    "secondaryImageAlt": "Toàn cảnh hồ Đa Thiện và rừng thông tại Thung lũng Tình Yêu",
+    "secondaryImageCaption": "Hồ Đa Thiện giữa thung lũng và những triền thông.",
+    "secondaryImageCredit": {
+      "author": "Diane Selwyn",
+      "workTitle": "Valley of Love 02.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Valley_of_Love_02.jpg",
+      "license": "Public Domain (PD-self)",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+      "originalWidth": 3072,
+      "originalHeight": 2138,
+      "modification": "Đã chuyển sang WebP và thu nhỏ theo tỷ lệ; không cắt và không phóng to."
+    }
   },
   {
-    id: 'truclam', stop: 'lm-9', groups: ['culture'], name: 'Thiền viện Trúc Lâm', category: 'KHÔNG GIAN THIỀN BÊN HỒ TUYỀN LÂM',
-    subtitle: 'Kiến trúc chùa Việt trên núi Phụng Hoàng',
-    lead: 'Thiền viện Trúc Lâm nằm trên núi Phụng Hoàng cạnh hồ Tuyền Lâm, là nơi tu tập đang hoạt động với khuôn viên vườn và các lối tham quan được chỉ dẫn.',
-    image: 'images/truclam.webp', imageAlt: 'Cổng và mái ngói của Thiền viện Trúc Lâm giữa vườn cây', imageCaption: 'Thiền viện Trúc Lâm.',
-    imageCredit: { author: 'Chưa xác minh', sourceLabel: 'Nguồn ảnh chưa được đối chiếu với bản gốc', sourceUrl: '', license: 'Chưa xác minh', licenseUrl: '', modification: '' },
-    secondaryImage: 'images/detail-secondary/truclam.webp', secondaryImageWidth: 1400, secondaryImageHeight: 1050,
-    secondaryImageAlt: 'Hồ nước, bờ kè và rừng núi phía trước Thiền viện Trúc Lâm',
-    secondaryImageCaption: 'Phong cảnh nhìn về hồ và triền núi phía trước thiền viện.',
-    secondaryImageCredit: { author: 'Bùi Thụy Đào Nguyên', workTitle: 'Phong cảnh ở thiền viện Trúc Lâm.jpg', sourceLabel: 'Wikimedia Commons', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Phong_c%E1%BA%A3nh_%E1%BB%9F_thi%E1%BB%81n_vi%E1%BB%87n_Tr%C3%BAc_L%C3%A2m.jpg', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/', originalWidth: 3296, originalHeight: 2472, modification: 'WebP derivative, proportional resize to max 1400 px; no upscaling.' },
-    secondaryImage2: 'images/detail-secondary-2/truclam.webp', secondaryImageWidth2: 1050, secondaryImageHeight2: 1400,
-    secondaryImageAlt2: 'Lầu chuông trong khuôn viên Thiền viện Trúc Lâm',
-    secondaryImageCaption2: 'Lầu chuông của Thiền viện Trúc Lâm.',
-    secondaryImageCredit2: { author: 'Phương Huy', workTitle: 'Thiền viện Trúc Lâm (lầu chuông nhìn thẳng) (1).jpg', sourceLabel: 'Wikimedia Commons', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Thi%E1%BB%81n_vi%E1%BB%87n_Tr%C3%BAc_L%C3%A2m_(l%E1%BA%A7u_chu%C3%B4ng_nh%C3%ACn_th%E1%BA%B3ng)_(1).jpg', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', originalWidth: 3024, originalHeight: 4032, modification: 'WebP derivative resized proportionally to max 1400 px; original retained, no upscaling or crop.' },
-    experienceNote: 'Ăn mặc lịch sự, giữ yên lặng và đi theo các lối tham quan được phép. Dành thời gian nhìn các đường nét mái và khu vườn, rồi tìm điểm nhìn về hồ Tuyền Lâm ở khu vực mở cho khách. Nếu muốn đi cáp treo, xem đó là dịch vụ riêng và kiểm tra khung giờ nhận khách cùng giá trước khi xuất phát.',
-    facts: ['Núi Phụng Hoàng, cạnh hồ Tuyền Lâm', 'Tham quan miễn phí · 07:00–17:00*', 'Cáp treo là dịch vụ riêng*'],
-    sections: [
-      { id: 'tong-quan', title: '01 · Tổng quan', text: 'Thiền viện Trúc Lâm được khởi lập ngày 08/04/1993 và hoàn thành ngày 08/02/1994 theo nguồn tỉnh Lâm Đồng; công trình gắn với Hòa thượng Thích Thanh Từ, bản phác thảo ban đầu có sự tham gia của kiến trúc sư Ngô Viết Thụ. Nơi đây vừa là thiền viện đang hoạt động vừa là điểm tham quan kiến trúc và cảnh quan.' },
-      { id: 'mua-thoi-gian', title: '02 · Mùa và thời điểm', text: 'Không có căn cứ để khẳng định tháng nào đẹp nhất hoặc lúc nào luôn vắng. Tham quan ban ngày trong khung giờ mở cửa giúp dễ đi bộ trong khuôn viên và quan sát cảnh quan; chọn ngày thời tiết thuận lợi nếu muốn ngắm hồ từ các điểm mở. Cáp treo có lịch riêng, cần kiểm tra trước.' },
-      { id: 'khong-gian', title: '03 · Không gian tham quan', text: 'Quần thể có khu chính điện, các dãy nhà, vườn cây và lối đi trên sườn núi. Đây là không gian tôn giáo đang hoạt động; khu vực nội bộ không mặc nhiên mở cho khách. Giữ yên lặng, ăn mặc phù hợp và làm theo biển chỉ dẫn.' },
-      { id: 'goc-nhin', title: '04 · Góc nhìn đáng chú ý', text: 'Quan sát mái cong và các đầu đao giản dị từ lối đi trong vườn; tại các vị trí được phép, nhìn xuống hồ Tuyền Lâm và các triền đồi. Không đi vào khu vực hạn chế để tìm góc chụp.' },
-      { id: 'thuc-te', title: '06 · Thông tin thực tế', text: 'Cổng du lịch Đà Lạt ghi tham quan miễn phí, giờ 07:00–17:00 và thời gian tham quan tham khảo 90 phút. Dalattourist công bố tuyến cáp treo dài 2.267 m nối đồi Robin với khu vực thiền viện; vé người lớn 150.000đ, trẻ em 120.000đ theo bảng đang hiển thị, và có khung giờ riêng theo ngày cùng khoảng nghỉ trưa. Cáp treo không nằm trong vé vào thiền viện. Kiểm tra lại lịch nhận khách, giá và lối tiếp cận trước chuyến đi.' },
-      { id: 'nguon', title: '07 · Nguồn tham khảo', kind: 'sources', sources: [
-        { label: 'Thiền viện Trúc Lâm', publisher: 'Cổng thông tin du lịch Đà Lạt', url: 'https://dalat.vn/vi/thienvientruclam' },
-        { label: 'Thiền viện Trúc Lâm', publisher: 'Cổng thông tin tỉnh Lâm Đồng', url: 'https://lamdong.gov.vn/sites/dulich/danh-lam-thang-canh/SitePages/Thien-Vien-Truc-Lam.aspx' },
-        { label: 'Cáp treo Đà Lạt', publisher: 'Dalattourist', url: 'https://dalattourist.com.vn/hoat-dong/cap-treo-da-lat' },
-        { label: 'Đánh giá Truc Lam Monastery of Da Lat', publisher: 'Tripadvisor', url: 'https://www.tripadvisor.com/Attraction_Review-g293922-d451021-Reviews-Truc_Lam_Monastery_of_Da_Lat-Da_Lat_Lam_Dong_Province.html' }
-      ] }
-    ]
+    "id": "truclam",
+    "stop": "lm-9",
+    "groups": [
+      "culture"
+    ],
+    "name": "Thiền viện Trúc Lâm",
+    "category": "KHÔNG GIAN THIỀN BÊN HỒ TUYỀN LÂM",
+    "subtitle": "Thiền viện trên núi Phụng Hoàng cạnh hồ Tuyền Lâm",
+    "lead": "Thiền viện Trúc Lâm nằm trên núi Phụng Hoàng, phía trên hồ Tuyền Lâm, cách trung tâm tỉnh Lâm Đồng khoảng 5 km. Đây là thiền viện thuộc thiền phái Trúc Lâm Yên Tử và vẫn là nơi tu tập đang hoạt động.",
+    "interests": [
+      "yen-tinh",
+      "van-hoa"
+    ],
+    "experienceNote": "Ăn mặc kín đáo, giữ yên lặng và đi theo lối khách. Đường bậc đá khá dốc, nên nghỉ ở các điểm dừng hoặc sân ngoài để nhìn về hồ Tuyền Lâm. Khu nội viện là nơi tu học của chư Tăng, Ni.",
+    "facts": [
+      "Xây dựng năm 1993, hoàn thành năm 1994",
+      "Chính điện có diện tích khoảng 192 m²",
+      "Từ hồ Tuyền Lâm có khoảng 140 bậc đá lên thiền viện"
+    ],
+    "sections": [
+      {
+        "id": "len-chanh-dien",
+        "title": "Con đường lên chính điện",
+        "text": "Từ hồ Tuyền Lâm, con đường dốc có 140 bậc đá, hai bên là rặng thông, dẫn qua ba cổng tam quan tới chính điện. Trong chính điện, tượng Phật Thích Ca cao khoảng 2 m cầm cành hoa sen, theo điển tích Niêm hoa vi tiếu."
+      },
+      {
+        "id": "noi-vien",
+        "title": "Các khu trong thiền viện",
+        "text": "Thiền viện chia thành nhiều khu: ngoại viện, tịnh thất của Hòa thượng, khu của Hòa thượng viện trưởng và các khu nội viện. Công trình gắn với tên tuổi Thiền sư Thích Thanh Từ."
+      },
+      {
+        "id": "thuc-te",
+        "title": "Thông tin thực tế",
+        "text": "Giờ mở cửa tham quan và lịch lễ chưa có nguồn chính thức xác nhận; hỏi trực tiếp hoặc theo thông báo tại chỗ. Cập nhật đối chiếu: 15/12/2026."
+      },
+      {
+        "id": "nguon",
+        "title": "Nguồn tham khảo",
+        "kind": "sources",
+        "sources": [
+          {
+            "label": "Thiền viện Trúc Lâm Đà Lạt – Wikipedia tiếng Việt",
+            "publisher": "Wikipedia",
+            "url": "https://vi.wikipedia.org/wiki/Thi%E1%BB%81n_vi%E1%BB%87n_Tr%C3%BAc_L%C3%A2m_%C4%90%C3%A0_L%E1%BA%A1t",
+            "note": "Khởi xây 1993, hoàn thành 1994, 140 bậc đá, chính điện 192 m²."
+          }
+        ]
+      }
+    ],
+    "image": "images/detail-secondary/truclam.webp",
+    "imageAlt": "Hồ nước, bờ kè và rừng núi phía trước Thiền viện Trúc Lâm",
+    "imageCaption": "Phong cảnh nhìn về hồ và triền núi phía trước thiền viện.",
+    "imageCredit": {
+      "author": "Bùi Thụy Đào Nguyên",
+      "workTitle": "Phong cảnh ở thiền viện Trúc Lâm.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Phong_c%E1%BA%A3nh_%E1%BB%9F_thi%E1%BB%81n_vi%E1%BB%87n_Tr%C3%BAc_L%C3%A2m.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "originalWidth": 3296,
+      "originalHeight": 2472,
+      "modification": "Đã chuyển sang WebP và thu nhỏ theo tỷ lệ; không cắt và không phóng to."
+    },
+    "imageWidth": 1400,
+    "imageHeight": 1050,
+    "secondaryImage": "images/detail-secondary-2/truclam.webp",
+    "secondaryImageWidth": 1050,
+    "secondaryImageHeight": 1400,
+    "secondaryImageAlt": "Lầu chuông trong khuôn viên Thiền viện Trúc Lâm",
+    "secondaryImageCaption": "Lầu chuông của Thiền viện Trúc Lâm.",
+    "secondaryImageCredit": {
+      "author": "Phương Huy",
+      "workTitle": "Thiền viện Trúc Lâm (lầu chuông nhìn thẳng) (1).jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thi%E1%BB%81n_vi%E1%BB%87n_Tr%C3%BAc_L%C3%A2m_(l%E1%BA%A7u_chu%C3%B4ng_nh%C3%ACn_th%E1%BA%B3ng)_(1).jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "originalWidth": 3024,
+      "originalHeight": 4032,
+      "modification": "Đã chuyển sang WebP và thu nhỏ theo tỷ lệ; không cắt và không phóng to."
+    }
+  },
+  {
+    "id": "tuyenlam",
+    "stop": "lm-10",
+    "groups": [
+      "nature"
+    ],
+    "name": "Hồ Tuyền Lâm",
+    "category": "HỒ NƯỚC VÀ KHU DU LỊCH QUỐC GIA",
+    "subtitle": "Mặt hồ rộng dưới núi Phụng Hoàng",
+    "lead": "Hồ Tuyền Lâm nằm dưới Thiền viện Trúc Lâm trên núi Phụng Hoàng, mặt nước khoảng 350 ha. Từ năm 2017, khu du lịch quanh hồ được công nhận là khu du lịch quốc gia.",
+    "interests": [
+      "thien-nhien",
+      "yen-tinh",
+      "phieu-luu"
+    ],
+    "experienceNote": "Gợi ý biên tập: chọn một điểm công cộng để ngắm hồ, sau đó hỏi tại chỗ về tuyến thuyền, giá và thời lượng.",
+    "facts": [
+      "Nằm dưới Thiền viện Trúc Lâm trên núi Phụng Hoàng",
+      "Mặt nước khoảng 350 ha",
+      "Khu du lịch quốc gia (công nhận năm 2017), rộng khoảng 2.900 ha"
+    ],
+    "sections": [
+      {
+        "id": "mat-ho",
+        "title": "Hồ và khu du lịch",
+        "text": "Khu du lịch quốc gia rộng khoảng 2.900 ha, trong đó mặt nước hồ khoảng 350 ha, theo Viet Nam News."
+      },
+      {
+        "id": "dich-vu",
+        "title": "Dịch vụ tại chỗ",
+        "text": "Hoạt động và giá dịch vụ do từng đơn vị vận hành quyết định."
+      },
+      {
+        "id": "thuc-te",
+        "title": "Thông tin thực tế",
+        "text": "Giờ hoạt động và giá thuyền chưa có nguồn cập nhật; hỏi tại chỗ trước khi đi. Cập nhật đối chiếu: 15/12/2026."
+      },
+      {
+        "id": "nguon",
+        "title": "Nguồn tham khảo",
+        "kind": "sources",
+        "sources": [
+          {
+            "label": "Tuyền Lâm Lake designated national tourism zone",
+            "publisher": "Viet Nam News (VNS)",
+            "url": "https://vietnamnews.vn/life-style/351371/tuyen-lam-lake-designated-national-tourism-zone.html",
+            "note": "Công nhận khu du lịch quốc gia năm 2017; hồ cách Đà Lạt 6 km; mặt nước 350 ha."
+          }
+        ]
+      }
+    ],
+    "image": "images/detail-photos/1000007599.webp",
+    "imageAlt": "Hồ Tuyền Lâm và núi rừng phía xa",
+    "imageCaption": "Hồ Tuyền Lâm.",
+    "imageCredit": {
+      "author": "Nguyên Đoàn",
+      "workTitle": "Cảnh đẹp của hồ Tuyền Lâm Việt Nam",
+      "sourceLabel": "Pexels",
+      "sourceUrl": "https://www.pexels.com/vi-vn/anh/c-nh-d-p-c-a-h-tuy-n-lam-vi-t-nam-32457295/",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "modification": "Đã chuyển sang WebP và thu nhỏ theo tỷ lệ; không cắt và không phóng to."
+    },
+    "imageWidth": 1400,
+    "imageHeight": 933,
+    "secondaryImage": "images/detail-secondary/tuyenlam.webp",
+    "secondaryImageWidth": 1200,
+    "secondaryImageHeight": 900,
+    "secondaryImageAlt": "Mặt hồ Tuyền Lâm phản chiếu rừng thông và đồi núi xa",
+    "secondaryImageCaption": "Ảnh tư liệu năm 2011, Hồ Tuyền Lâm.",
+    "secondaryImageCredit": {
+      "author": "Diane Selwyn",
+      "workTitle": "Tuyen Lam Lake 01.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tuyen_Lam_Lake_01.jpg",
+      "license": "Public Domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+      "modification": "Đổi kích thước và chuyển WebP."
+    }
+  },
+  {
+    "id": "vuonhoa",
+    "stop": "lm-11",
+    "groups": [
+      "nature"
+    ],
+    "name": "Vườn hoa thành phố Đà Lạt",
+    "category": "VƯỜN HOA VÀ CẢNH QUAN",
+    "subtitle": "Vườn hoa thành phố ở số 2 Trần Nhân Tông",
+    "lead": "Vườn hoa thành phố ở số 2 Trần Nhân Tông, Phường 8, do Công ty Cổ phần Dịch vụ Đô thị Đà Lạt quản lý. Đây là nơi trưng bày hoa và cây cảnh của thành phố.",
+    "interests": [
+      "thien-nhien",
+      "chup-anh",
+      "yen-tinh"
+    ],
+    "experienceNote": "Đi một vòng ngắn nếu chỉ muốn ngắm hoa. Có thể ghép với một buổi đi dạo trong trung tâm thành phố.",
+    "facts": [
+      "Số 2 Trần Nhân Tông, Phường 8",
+      "Đơn vị quản lý: Công ty CP Dịch vụ Đô thị Đà Lạt",
+      "Vé người lớn 100.000 đồng theo thông báo có hiệu lực từ 10/4/2023"
+    ],
+    "sections": [
+      {
+        "id": "luong-hoa",
+        "title": "Luống hoa và lối đi",
+        "text": "Vườn có các luống hoa và lối đi bố trí sẵn. Đi theo lối là cách xem hết các khu mà không bước vào luống hoa."
+      },
+      {
+        "id": "don-vi",
+        "title": "Thông tin đơn vị quản lý",
+        "text": "Đơn vị quản lý đăng thông báo giá vé trên kênh riêng của mình."
+      },
+      {
+        "id": "thuc-te",
+        "title": "Thông tin thực tế",
+        "text": "Thông báo của đơn vị quản lý (có hiệu lực từ 10/4/2023): người lớn 100.000 đồng, trẻ em dưới 1,2 m 50.000 đồng, đã gồm thuế GTGT. Chưa thấy thông báo mới hơn, nên hỏi tại quầy trước khi đi; giờ mở cửa cũng cần xác nhận. Cập nhật đối chiếu: 15/12/2026."
+      },
+      {
+        "id": "nguon",
+        "title": "Nguồn tham khảo",
+        "kind": "sources",
+        "sources": [
+          {
+            "label": "Thông báo thay đổi giá vé vào cổng tham quan Vườn hoa thành phố",
+            "publisher": "Công ty CP Dịch vụ Đô thị Đà Lạt",
+            "url": "http://dothidalat.com.vn/activity/thong-bao-thay-doi-gia-ve-vao-cong-tham-quan-vuon-hoa-thanh-pho",
+            "note": "Thông báo có hiệu lực từ 10/04/2023; cần kiểm lại giá mới."
+          }
+        ]
+      }
+    ],
+    "image": "images/detail-photos/1000007600.webp",
+    "imageAlt": "Các luống hoa tại Vườn hoa thành phố Đà Lạt",
+    "imageCaption": "Vườn hoa thành phố.",
+    "imageCredit": {
+      "author": "hector garcia",
+      "workTitle": "Da Lat Flower Park 1",
+      "sourceLabel": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Da_Lat_Flower_Park_1.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "modification": "Đã chuyển sang WebP và thu nhỏ theo tỷ lệ; không cắt và không phóng to."
+    },
+    "imageWidth": 1400,
+    "imageHeight": 880,
+    "secondaryImage": "images/detail-secondary/vuonhoa.webp",
+    "secondaryImageWidth": 1200,
+    "secondaryImageHeight": 800,
+    "secondaryImageAlt": "Cầu cổng cong bắc qua khóm hoa vàng trong Vườn hoa thành phố Đà Lạt",
+    "secondaryImageCaption": "Ảnh tư liệu năm 2009, Vườn hoa thành phố Đà Lạt.",
+    "secondaryImageCredit": {
+      "author": "nerdcoregirl",
+      "workTitle": "Da Lat Flower Park 2.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Da_Lat_Flower_Park_2.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "modification": "Đổi kích thước và chuyển WebP."
+    }
+  },
+  {
+    "id": "nhathotho",
+    "stop": "lm-12",
+    "groups": [
+      "culture"
+    ],
+    "name": "Nhà thờ Chính tòa Đà Lạt",
+    "category": "KIẾN TRÚC TÔN GIÁO",
+    "subtitle": "Nhà thờ chính tòa mái tháp có hình con gà",
+    "lead": "Nhà thờ Chính tòa Đà Lạt, dân địa phương gọi là nhà thờ Con Gà, là nhà thờ chính tòa của Giáo phận Đà Lạt. Tháp chuông là dấu hiệu dễ nhận trong khu trung tâm; cột thu lôi trên đỉnh tháp đúc hình con gà.",
+    "interests": [
+      "van-hoa",
+      "yen-tinh"
+    ],
+    "experienceNote": "Đứng ở sân trước để nhìn mặt đứng và tháp chuông. Nếu nhà thờ đang mở và không có nghi lễ, có thể vào trong; giữ yên lặng và không chắn lối người đi lễ.",
+    "facts": [
+      "Khởi công năm 1931, hoàn thành năm 1942",
+      "Tháp chuông cao 47 m, nhà thờ dài 65 m",
+      "Cửa chính hướng về núi Lang Biang"
+    ],
+    "sections": [
+      {
+        "id": "kien-truc",
+        "title": "Mặt đứng và cửa kính màu",
+        "text": "Giáo phận mô tả công trình có bố cục đối xứng theo lối cổ điển. Phần áp mái có 70 tấm kính màu do Pháp chế tạo, thể hiện các cảnh Tin Mừng và chân dung các thánh. Trên tường có các phù điêu do nhà điêu khắc Xuân Thi thực hiện."
+      },
+      {
+        "id": "lich-su",
+        "title": "Tên gọi và lịch sử",
+        "text": "Công trình khởi công năm 1931 với tước hiệu Thánh Nicola Bari, sau đổi thành tước hiệu Đức Maria Mẹ Thiên Chúa. Cột thu lôi trên đỉnh tháp đúc theo hình con gà, và đó là lý do nhà thờ có tên Con Gà."
+      },
+      {
+        "id": "thuc-te",
+        "title": "Thông tin thực tế",
+        "text": "Đây là nơi thờ tự đang hoạt động. Lịch lễ và giờ mở cửa theo thông báo của Giáo phận; trong dịp lễ, ưu tiên người dự lễ. Cập nhật đối chiếu: 15/12/2026."
+      },
+      {
+        "id": "nguon",
+        "title": "Nguồn tham khảo",
+        "kind": "sources",
+        "sources": [
+          {
+            "label": "Nhà Thờ Chính Tòa – Giáo Phận Đà Lạt",
+            "publisher": "Giáo phận Đà Lạt",
+            "url": "https://giaophandalat.com/nha-tho-chinh-toa.html",
+            "note": "Khởi công 1931, hoàn thành 1942, tháp chuông 47 m, 70 tấm kính màu."
+          }
+        ]
+      }
+    ],
+    "image": "images/detail-photos/1000007605.webp",
+    "imageAlt": "Tháp chuông Nhà thờ Chính tòa Đà Lạt",
+    "imageCaption": "Nhà thờ Chính tòa.",
+    "imageCredit": {
+      "author": "Quang Minh",
+      "workTitle": "Cathedral of Da Lat Diocese",
+      "sourceLabel": "Pexels",
+      "sourceUrl": "https://www.pexels.com/photo/cathedral-of-da-lat-diocese-11510641/",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "modification": "Đã chuyển sang WebP và thu nhỏ theo tỷ lệ; không cắt và không phóng to."
+    },
+    "imageWidth": 933,
+    "imageHeight": 1400,
+    "secondaryImage": "images/detail-secondary/nhathotho.webp",
+    "secondaryImageWidth": 1200,
+    "secondaryImageHeight": 1199,
+    "secondaryImageAlt": "Tháp chuông màu đỏ gạch của Nhà thờ Chính tòa Đà Lạt dưới bầu trời xanh",
+    "secondaryImageCaption": "Ảnh tư liệu năm 2006, Nhà thờ Chính tòa Đà Lạt.",
+    "secondaryImageCredit": {
+      "author": "qiv",
+      "workTitle": "Cathedral of Da Lat.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cathedral_of_Da_Lat.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "modification": "Đổi kích thước và chuyển WebP."
+    }
+  },
+  {
+    "id": "linhphuoc",
+    "stop": "lm-13",
+    "groups": [
+      "culture"
+    ],
+    "name": "Chùa Linh Phước",
+    "category": "KIẾN TRÚC VÀ TÍN NGƯỠNG",
+    "subtitle": "Chùa khảm sành ở Trại Mát",
+    "lead": "Chùa Linh Phước ở Trại Mát, cách trung tâm Đà Lạt khoảng 8 km về phía đông. Rồng khảm, cột và tháp được ghép từ mảnh sành, sứ và chai; nhiều người gọi chùa là Chùa Ve Chai theo cách gọi dân gian.",
+    "interests": [
+      "van-hoa",
+      "chup-anh"
+    ],
+    "experienceNote": "Xem chính điện trước rồi mới đi quanh vườn. Đi giày ở nơi có biển hướng dẫn và không dùng đèn flash gần người đang lễ. Tháp chuông có cầu thang hẹp và dốc, có thể bị hạn chế khi có nghi lễ.",
+    "facts": [
+      "120 Tự Phước, Trại Mát, khoảng 8 km về phía đông trung tâm",
+      "Rồng khảm dài khoảng 49 m, dùng khoảng 12.000 chai bia",
+      "Chuông đồng nặng khoảng 8.500 kg, đúc năm 1999"
+    ],
+    "sections": [
+      {
+        "id": "kham-sanh",
+        "title": "Khảm sành trong chính điện và vườn",
+        "text": "Rồng khảm chạy qua khu vườn Long Hoa, đầu rồng cao khoảng 7 m. Trong chính điện có cột rồng khảm và phù điêu về cuộc đời Đức Thích Ca. Phía sau chính điện là tượng 18 vị La Hán và tranh Thập mục ngưu. Tượng Quan Âm bằng hoa bất tử cao khoảng 15 m trở lên."
+      },
+      {
+        "id": "lich-su",
+        "title": "Từ ngôi chùa làng đến công trình khảm sành",
+        "text": "Chùa được xây từ 1949 đến 1952 bằng công đức của người dân. Từ năm 1990, Thượng tọa Thích Tâm Vị khởi xướng đợt xây dựng lớn, định hình diện mạo hiện nay. Kỹ thuật khảm sành sứ gắn với truyền thống Huế."
+      },
+      {
+        "id": "thuc-te",
+        "title": "Thông tin thực tế",
+        "text": "Vé vào cổng miễn phí (VNAT, 10/2026). Giờ mở cửa chưa xác nhận từ đơn vị quản lý; nên đến trước 16:30. Có thể đi tàu Đà Lạt – Trại Mát hoặc taxi, xe công nghệ. Cập nhật đối chiếu: 15/12/2026."
+      },
+      {
+        "id": "nguon",
+        "title": "Nguồn tham khảo",
+        "kind": "sources",
+        "sources": [
+          {
+            "label": "Linh Phuoc Pagoda, Da Lat's mosaic pagoda: history, visit and practical guide",
+            "publisher": "Vietnam National Authority of Tourism",
+            "url": "https://www.vietnamtourism.com/en/linh-phuoc-pagoda-da-lat-s-mosaic-pagoda-history-visit",
+            "note": "Kích thước rồng, chuông, lịch sử 1949–1990; giờ mở cửa các nguồn ghi khác nhau (đăng 10/2026)."
+          }
+        ]
+      }
+    ],
+    "image": "images/detail-photos/1000007602.webp",
+    "imageAlt": "Kiến trúc khảm sành tại chùa Linh Phước",
+    "imageCaption": "Chùa Linh Phước.",
+    "imageCredit": {
+      "author": "Diane Selwyn",
+      "workTitle": "Linh Phuoc Pagoda 08",
+      "sourceLabel": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Linh_Phuoc_Pagoda_08.jpg",
+      "license": "Public Domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/Vietnam"
+    },
+    "imageWidth": 1400,
+    "imageHeight": 1050,
+    "secondaryImage": "images/detail-secondary/linhphuoc.webp",
+    "secondaryImageWidth": 1200,
+    "secondaryImageHeight": 900,
+    "secondaryImageAlt": "Chùa Linh Phước với mái tháp và đắp khảm sành nhiều màu",
+    "secondaryImageCaption": "Ảnh tư liệu năm 2011, Chùa Linh Phước.",
+    "secondaryImageCredit": {
+      "author": "Diane Selwyn",
+      "workTitle": "Linh Phuoc Pagoda 01.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Linh_Phuoc_Pagoda_01.jpg",
+      "license": "Public Domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+      "modification": "Đổi kích thước và chuyển WebP."
+    }
+  },
+  {
+    "id": "domainemarie",
+    "stop": "lm-14",
+    "groups": [
+      "culture"
+    ],
+    "name": "Nhà thờ Domaine de Marie",
+    "category": "KIẾN TRÚC TÔN GIÁO",
+    "subtitle": "Nhà thờ tường hồng trên đồi Mai Anh",
+    "lead": "Domaine de Marie, còn gọi là Nhà thờ Mai Anh hay Lãnh địa Đức Bà, nằm trên đồi Mai Anh ở số 1 Ngô Quyền. Mặt tiền tường hồng, cửa sổ tròn và mái ngói dốc là nét dễ nhận. Đây cũng là nơi có tu viện Nữ Tử Bác Ái Vinh Sơn.",
+    "interests": [
+      "van-hoa",
+      "chup-anh",
+      "yen-tinh"
+    ],
+    "experienceNote": "Gợi ý biên tập: buổi sáng có ánh sáng dịu, hợp để chụp mặt tiền. Giữ yên lặng, không đứng chắn lối và tránh chụp ảnh tạo dáng trong thánh đường.",
+    "facts": [
+      "Số 1 Ngô Quyền, đồi Mai Anh, phường Cam Ly",
+      "Tham quan thông thường miễn phí trong phạm vi cho phép",
+      "Có thánh đường, tu viện và khu vườn"
+    ],
+    "sections": [
+      {
+        "id": "mat-tien",
+        "title": "Mặt tiền và hai nhánh cầu thang",
+        "text": "Mặt tiền có khối tường hồng, cửa sổ tròn, mái ngói dốc và hai nhánh cầu thang đối xứng. Đứng lùi ra sân sẽ thấy đủ hình khối mà không cần lên bậc thang."
+      },
+      {
+        "id": "quan-the",
+        "title": "Một khuôn viên nhiều khu",
+        "text": "Khuôn viên gồm thánh đường, các dãy nhà tu viện và khu vườn. Không phải không gian nào cũng mở cho khách, nên khách chỉ vào những khu được cho phép."
+      },
+      {
+        "id": "thuc-te",
+        "title": "Thông tin thực tế",
+        "text": "Khung giờ tham quan ghi nhận 07:00–17:00; phòng khách tu viện 08:00–11:00 và 14:00–16:00 (Hoa Dalat Travel, 05/10/2026). Lịch Thánh lễ khác giờ tham quan: ngày thường và thứ Bảy 17:00, Chủ Nhật 05:45, 08:00 và 16:30 (theo nguồn đã đối chiếu). Nên xác nhận với giáo xứ, đặc biệt dịp lễ. Cập nhật đối chiếu: 15/12/2026."
+      },
+      {
+        "id": "nguon",
+        "title": "Nguồn tham khảo",
+        "kind": "sources",
+        "sources": [
+          {
+            "label": "Nhà Thờ Domaine De Marie Đà Lạt 2026: Giờ Mở Cửa & Khảo sát thực tế",
+            "publisher": "Hoa Dalat Travel",
+            "url": "https://hoadalattravel.vn/dia-diem-du-lich/nha-tho-domaine-de-marie/",
+            "note": "Khảo sát thực tế ngày 05/10/2026: giờ tham quan, giờ tiếp khách, nội quy."
+          }
+        ]
+      }
+    ],
+    "image": "images/detail-photos/1000007601.webp",
+    "imageAlt": "Mặt trước Nhà thờ Domaine de Marie tại Đà Lạt",
+    "imageCaption": "Mặt đứng nhà thờ Domaine de Marie.",
+    "imageCredit": {
+      "author": "Red Nguyen",
+      "workTitle": "The Domaine de Marie Convent in Lam Dong, Vietnam",
+      "sourceLabel": "Pexels",
+      "sourceUrl": "https://www.pexels.com/photo/the-domaine-de-marie-convent-in-lam-dong-vietnam-11408082/",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "modification": "Đã chuyển sang WebP và thu nhỏ theo tỷ lệ; không cắt và không phóng to."
+    },
+    "imageWidth": 933,
+    "imageHeight": 1400,
+    "secondaryImage": "images/detail-secondary/domainemarie.webp",
+    "secondaryImageWidth": 1200,
+    "secondaryImageHeight": 900,
+    "secondaryImageAlt": "Mặt đứng nhà thờ màu hồng Domaine de Marie với cửa vòm và cầu thang",
+    "secondaryImageCaption": "Ảnh tư liệu năm 2012, mặt đứng nhà thờ Domaine de Marie.",
+    "secondaryImageCredit": {
+      "author": "Prenn",
+      "workTitle": "Domaine de Marie, Đà Lạt (2).JPG",
+      "sourceLabel": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Domaine_de_Marie,_%C4%90%C3%A0_L%E1%BA%A1t_(2).JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "modification": "Đổi kích thước và chuyển WebP."
+    }
+  },
+  {
+    "id": "chodem",
+    "stop": "lm-15",
+    "groups": [
+      "food"
+    ],
+    "name": "Chợ đêm Đà Lạt",
+    "category": "ẨM THỰC VÀ CHỢ ĐÊM",
+    "subtitle": "Quầy ăn và nhịp phố quanh chợ trung tâm",
+    "lead": "Chợ đêm Đà Lạt họp gần Chợ Đà Lạt, dọc đường Nguyễn Thị Minh Khai. Khu này đông nhất khoảng 19 đến 21 giờ 30.",
+    "interests": [
+      "am-thuc",
+      "van-hoa"
+    ],
+    "experienceNote": "Gợi ý biên tập: đi trước khoảng 19 giờ để dễ tìm chỗ gửi xe và chỗ đứng. Nếu đi nhóm lớn hay có người lớn tuổi, nên đi sớm.",
+    "facts": [
+      "Gần Chợ Đà Lạt, dọc đường Nguyễn Thị Minh Khai",
+      "Đông nhất khoảng 19–21 giờ 30",
+      "Gửi xe máy khoảng 10.000 đồng mỗi lượt"
+    ],
+    "sections": [
+      {
+        "id": "quay-hang",
+        "title": "Quầy hàng và món ăn",
+        "text": "Đồ ăn vặt và đồ uống nóng nằm rải rác quanh chợ. Nên đi một vòng xem trước rồi mới chọn, và hỏi giá trước khi gọi món."
+      },
+      {
+        "id": "ban-dem",
+        "title": "Chợ và phố quanh đó",
+        "text": "Khu này gần Chợ Đà Lạt, có thể đi bộ từ các điểm trung tâm."
+      },
+      {
+        "id": "thuc-te",
+        "title": "Thông tin thực tế",
+        "text": "Giờ hoạt động từng quầy khác nhau; giá món do từng quầy niêm yết. Gửi xe khoảng 10.000 đồng mỗi lượt (Lâm Đồng Tours, 07/2026). Cập nhật đối chiếu: 15/12/2026."
+      },
+      {
+        "id": "nguon",
+        "title": "Nguồn tham khảo",
+        "kind": "sources",
+        "sources": [
+          {
+            "label": "Chợ đêm Đà Lạt 2026: địa chỉ, giờ đi, ăn gì, mua gì và kinh nghiệm tránh bị chặt chém",
+            "publisher": "Lâm Đồng Tours",
+            "url": "https://lamdongtours.com/dia-diem-du-lich-da-lat/du-lich-van-hoa/cho-dem-da-lat/",
+            "note": "Cập nhật 07/2026; giờ đông, gửi xe, địa chỉ."
+          }
+        ]
+      }
+    ],
+    "image": "images/detail-photos/1000007604.webp",
+    "imageAlt": "Không gian Chợ Đà Lạt buổi tối",
+    "imageCaption": "Chợ Đà Lạt về đêm.",
+    "imageCredit": {
+      "author": "King Panther",
+      "workTitle": "Cho Da Lat in Da Lat city in Vietnam at night",
+      "sourceLabel": "Pexels",
+      "sourceUrl": "https://www.pexels.com/photo/cho-da-lat-in-da-lat-city-in-vietnam-at-night-20411011/",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "modification": "Đã chuyển sang WebP và thu nhỏ theo tỷ lệ; không cắt và không phóng to."
+    },
+    "imageWidth": 1400,
+    "imageHeight": 1400,
+    "secondaryImage": "images/detail-secondary/chodem.webp",
+    "secondaryImageWidth": 1200,
+    "secondaryImageHeight": 900,
+    "secondaryImageAlt": "Đông người đi chợ đêm Đà Lạt dưới ánh đèn",
+    "secondaryImageCaption": "Ảnh tư liệu năm 2010, chợ đêm Đà Lạt.",
+    "secondaryImageCredit": {
+      "author": "The Erica Chang",
+      "workTitle": "Dalat night market - panoramio (1).jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dalat_night_market_-_panoramio_(1).jpg",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "modification": "Đổi kích thước và chuyển WebP."
+    }
   }
-
-  ,{
-    id:'tuyenlam', secondaryImage:'images/detail-secondary/tuyenlam.webp', secondaryImageWidth:1200, secondaryImageHeight:900, secondaryImageAlt:"Mặt hồ Tuyền Lâm phản chiếu rừng thông và đồi núi xa", secondaryImageCaption:"Ảnh tư liệu năm 2011, Hồ Tuyền Lâm.", secondaryImageCredit:{"author":"Diane Selwyn","workTitle":"Tuyen Lam Lake 01.jpg","sourceLabel":"Wikimedia Commons","sourceUrl":"https://commons.wikimedia.org/wiki/File:Tuyen_Lam_Lake_01.jpg","license":"Public Domain","licenseUrl":"https://commons.wikimedia.org/wiki/Template:PD-self","modification":"Đổi kích thước và chuyển WebP."}, stop:'lm-10', groups:['nature'], name:'Hồ Tuyền Lâm', category:'HỒ NƯỚC VÀ RỪNG THÔNG', subtitle:'Mặt hồ dưới chân núi', lead:'Hồ Tuyền Lâm nằm giữa rừng thông và các triền núi phía nam Đà Lạt. Mặt nước mở ra nhiều góc nhìn yên tĩnh, với bến thuyền và các lối tiếp cận ven hồ.', image:'images/detail-photos/1000007599.webp', imageWidth:1400,imageHeight:933,imageAlt:'Hồ Tuyền Lâm và núi rừng phía xa',imageCaption:'Hồ Tuyền Lâm.', imageCredit:{author:'Nguyên Đoàn',workTitle:'Cảnh đẹp của hồ Tuyền Lâm Việt Nam',sourceLabel:'Pexels',sourceUrl:'https://www.pexels.com/vi-vn/anh/c-nh-d-p-c-a-h-tuy-n-lam-vi-t-nam-32457295/',license:'Pexels License',licenseUrl:'https://www.pexels.com/license/',modification:'WebP proportional resize; no crop or upscaling.'}, experienceNote:'Chọn bến hoặc lối ven hồ đang mở, kiểm tra dịch vụ thuyền tại chỗ và giữ khoảng cách an toàn với mép nước.',facts:['Phía nam Đà Lạt','Hồ và rừng thông','Dịch vụ thuyền tính riêng'],sections:[{id:'tong-quan',title:'01 · Tổng quan',text:'Hồ Tuyền Lâm là hồ nước rộng được bao quanh bởi rừng thông và địa hình đồi núi. Cảnh quan thay đổi theo góc nhìn từ bờ, bến thuyền và các điểm cao.'},{id:'khong-gian',title:'02 · Không gian',text:'Khu vực có mặt nước, rừng và các cơ sở du lịch rải quanh hồ. Chỉ đi vào tuyến và bến được phép tiếp cận.'},{id:'thuc-te',title:'03 · Thông tin thực tế',text:'Đường đi và dịch vụ có thể thay đổi theo thời tiết; kiểm tra tình trạng hoạt động tại điểm đến.'},{id:'nguon',title:'04 · Nguồn tham khảo',kind:'sources',sources:[{label:'Hồ Tuyền Lâm',publisher:'Cổng thông tin du lịch Đà Lạt',url:'https://dalat.vn/'}]}]
-  },{
-    id:'vuonhoa', secondaryImage:'images/detail-secondary/vuonhoa.webp', secondaryImageWidth:1200, secondaryImageHeight:800, secondaryImageAlt:"Cầu cổng cong bắc qua khóm hoa vàng trong Vườn hoa thành phố Đà Lạt", secondaryImageCaption:"Ảnh tư liệu năm 2009, Vườn hoa thành phố Đà Lạt.", secondaryImageCredit:{"author":"nerdcoregirl","workTitle":"Da Lat Flower Park 2.jpg","sourceLabel":"Wikimedia Commons","sourceUrl":"https://commons.wikimedia.org/wiki/File:Da_Lat_Flower_Park_2.jpg","license":"CC BY-SA 2.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/2.0/","modification":"Đổi kích thước và chuyển WebP."},stop:'lm-11',groups:['nature'],name:'Vườn hoa thành phố Đà Lạt',category:'VƯỜN HOA BÊN HỒ XUÂN HƯƠNG',subtitle:'Không gian hoa theo mùa',lead:'Vườn hoa thành phố tập hợp nhiều khu trồng hoa và lối dạo gần Hồ Xuân Hương. Màu sắc và loài hoa thay đổi theo mùa chăm sóc.',image:'images/detail-photos/1000007600.webp',imageWidth:1400,imageHeight:880,imageAlt:'Các luống hoa tại Vườn hoa thành phố Đà Lạt',imageCaption:'Vườn hoa thành phố.',imageCredit:{author:'hector garcia',workTitle:'Da Lat Flower Park 1',sourceLabel:'Wikimedia Commons',sourceUrl:'https://commons.wikimedia.org/wiki/File:Da_Lat_Flower_Park_1.jpg',license:'CC BY-SA 2.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/2.0/',modification:'WebP conversion and proportional resizing; credited under CC BY-SA 2.0 with ShareAlike.'},experienceNote:'Đi theo lối tham quan, không bước vào luống hoa; kiểm tra giờ mở cửa và giá vé trước khi ghé.',facts:['Gần Hồ Xuân Hương','Vườn hoa theo mùa','Tuân thủ lối tham quan'],sections:[{id:'tong-quan',title:'01 · Tổng quan',text:'Vườn hoa là không gian trưng bày hoa và cây cảnh ngoài trời của thành phố. Cảnh quan, giống hoa và thời điểm nở thay đổi theo mùa.'},{id:'thuc-te',title:'02 · Thông tin thực tế',text:'Xác nhận giờ, giá vé và khu vực đang mở tại đơn vị quản lý trước chuyến đi.'},{id:'bao-ton',title:'03 · Ứng xử tại vườn',text:'Đi trên lối quy định, không hái hoa và không làm hư hại khu trưng bày.'},{id:'nguon',title:'04 · Nguồn tham khảo',kind:'sources',sources:[{label:'Da Lat Flower Park 1',publisher:'Wikimedia Commons · hector garcia',url:'https://commons.wikimedia.org/wiki/File:Da_Lat_Flower_Park_1.jpg',license:'CC BY-SA 2.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/2.0/',note:'Ảnh chuyển sang WebP; thay đổi định dạng/kích thước, giữ nguyên tỷ lệ. Chia sẻ theo cùng giấy phép.'}]}]
-  },{
-    id:'nhathotho', secondaryImage:'images/detail-secondary/nhathotho.webp', secondaryImageWidth:1200, secondaryImageHeight:1199, secondaryImageAlt:"Tháp chuông màu đỏ gạch của Nhà thờ Chính tòa Đà Lạt dưới bầu trời xanh", secondaryImageCaption:"Ảnh tư liệu năm 2006, Nhà thờ Chính tòa Đà Lạt.", secondaryImageCredit:{"author":"qiv","workTitle":"Cathedral of Da Lat.jpg","sourceLabel":"Wikimedia Commons","sourceUrl":"https://commons.wikimedia.org/wiki/File:Cathedral_of_Da_Lat.jpg","license":"CC BY-SA 2.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/2.0/","modification":"Đổi kích thước và chuyển WebP."},stop:'lm-12',groups:['culture'],name:'Nhà thờ Chính tòa Đà Lạt',category:'KIẾN TRÚC TÔN GIÁO',subtitle:'Tháp chuông giữa phố núi',lead:'Nhà thờ Chính tòa Đà Lạt là công trình Công giáo nổi bật với tháp chuông cao và kiến trúc nhà thờ châu Âu. Đây là nơi sinh hoạt tôn giáo đang hoạt động.',image:'images/detail-photos/1000007605.webp',imageWidth:933,imageHeight:1400,imageAlt:'Tháp chuông Nhà thờ Chính tòa Đà Lạt',imageCaption:'Nhà thờ Chính tòa.',imageCredit:{author:'Quang Minh',workTitle:'Cathedral of Da Lat Diocese',sourceLabel:'Pexels',sourceUrl:'https://www.pexels.com/photo/cathedral-of-da-lat-diocese-11510641/',license:'Pexels License',licenseUrl:'https://www.pexels.com/license/',modification:'WebP derivative, proportional resize; no crop or upscaling.'},experienceNote:'Đây là không gian tôn giáo đang hoạt động; giữ yên lặng, tôn trọng giờ lễ và quy định chụp ảnh.',facts:['Trung tâm Đà Lạt','Công trình tôn giáo','Tôn trọng sinh hoạt tại nhà thờ'],sections:[{id:'tong-quan',title:'01 · Tổng quan',text:'Nhà thờ Chính tòa là công trình Công giáo với tháp chuông dễ nhận biết trong cảnh quan trung tâm. Hoạt động tôn giáo diễn ra thường xuyên.'},{id:'kien-truc',title:'02 · Kiến trúc',text:'Quan sát tháp chuông, mặt đứng và các chi tiết kiến trúc từ khu vực công cộng; không xâm nhập khu vực hạn chế.'},{id:'thuc-te',title:'03 · Khi ghé thăm',text:'Kiểm tra lịch sinh hoạt tại chỗ. Ăn mặc phù hợp và tránh làm gián đoạn nghi lễ.'},{id:'nguon',title:'04 · Nguồn tham khảo',kind:'sources',sources:[{label:'Cathedral of Da Lat Diocese',publisher:'Quang Minh · Pexels',url:'https://www.pexels.com/photo/cathedral-of-da-lat-diocese-11510641/'}]}]
-  },{
-    id:'linhphuoc', secondaryImage:'images/detail-secondary/linhphuoc.webp', secondaryImageWidth:1200, secondaryImageHeight:900, secondaryImageAlt:"Chùa Linh Phước với mái tháp và đắp khảm sành nhiều màu", secondaryImageCaption:"Ảnh tư liệu năm 2011, Chùa Linh Phước.", secondaryImageCredit:{"author":"Diane Selwyn","workTitle":"Linh Phuoc Pagoda 01.jpg","sourceLabel":"Wikimedia Commons","sourceUrl":"https://commons.wikimedia.org/wiki/File:Linh_Phuoc_Pagoda_01.jpg","license":"Public Domain","licenseUrl":"https://commons.wikimedia.org/wiki/Template:PD-self","modification":"Đổi kích thước và chuyển WebP."},stop:'lm-13',groups:['culture'],name:'Chùa Linh Phước',category:'KIẾN TRÚC KHẢM SÀNH',subtitle:'Khảm sành và tháp chuông',lead:'Chùa Linh Phước tại Trại Mát được biết đến với các mảng khảm sành và kiến trúc nhiều tầng. Công trình vừa là cơ sở Phật giáo vừa là điểm tham quan.',image:'images/detail-photos/1000007602.webp',imageWidth:1400,imageHeight:1050,imageAlt:'Kiến trúc khảm sành tại chùa Linh Phước',imageCaption:'Chùa Linh Phước.',imageCredit:{author:'Diane Selwyn',workTitle:'Linh Phuoc Pagoda 08',sourceLabel:'Wikimedia Commons',sourceUrl:'https://commons.wikimedia.org/wiki/File:Linh_Phuoc_Pagoda_08.jpg',license:'Public Domain',licenseUrl:'https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/Vietnam'},experienceNote:'Đây là nơi thờ tự đang hoạt động. Giữ trật tự, ăn mặc phù hợp và tuân thủ quy định chụp ảnh.',facts:['Trại Mát, Đà Lạt','Chùa đang hoạt động','Có thể kết hợp tuyến tàu hỏa'],sections:[{id:'tong-quan',title:'01 · Tổng quan',text:'Chùa Linh Phước là cơ sở Phật giáo ở khu vực Trại Mát, có các chi tiết trang trí khảm sành đặc trưng.'},{id:'kien-truc',title:'02 · Kiến trúc',text:'Các mảng khảm và tháp nhiều tầng tạo nên diện mạo nổi bật. Quan sát từ lối khách được phép.'},{id:'ung-xu',title:'03 · Ứng xử',text:'Tôn trọng hoạt động tín ngưỡng, giữ yên lặng và làm theo chỉ dẫn của nhà chùa.'},{id:'nguon',title:'04 · Nguồn tham khảo',kind:'sources',sources:[{label:'Linh Phuoc Pagoda 08',publisher:'Diane Selwyn · Wikimedia Commons',url:'https://commons.wikimedia.org/wiki/File:Linh_Phuoc_Pagoda_08.jpg',license:'Public Domain',licenseUrl:'https://commons.wikimedia.org/commons:Copyright_rules_by_territory/Vietnam'}]}]
-  },{
-    id:'domainemarie', secondaryImage:'images/detail-secondary/domainemarie.webp', secondaryImageWidth:1200, secondaryImageHeight:900, secondaryImageAlt:"Mặt đứng nhà thờ màu hồng Domaine de Marie với cửa vòm và cầu thang", secondaryImageCaption:"Ảnh tư liệu năm 2012, mặt đứng nhà thờ Domaine de Marie.", secondaryImageCredit:{"author":"Prenn","workTitle":"Domaine de Marie, Đà Lạt (2).JPG","sourceLabel":"Wikimedia Commons","sourceUrl":"https://commons.wikimedia.org/wiki/File:Domaine_de_Marie,_%C4%90%C3%A0_L%E1%BA%A1t_(2).JPG","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/","modification":"Đổi kích thước và chuyển WebP."},stop:'lm-14',groups:['culture'],name:'Nhà thờ Domaine de Marie',category:'NHÀ THỜ MÀU HỒNG',subtitle:'Một dấu ấn kiến trúc Đà Lạt',lead:'Domaine de Marie là quần thể nhà thờ Công giáo với mặt đứng màu hồng đặc trưng, nằm trên một ngọn đồi trong thành phố.',image:'images/detail-photos/1000007601.webp',imageWidth:933,imageHeight:1400,imageAlt:'Mặt trước Nhà thờ Domaine de Marie tại Đà Lạt',imageCaption:'Mặt đứng nhà thờ Domaine de Marie.',imageCredit:{author:'Red Nguyen',workTitle:'The Domaine de Marie Convent in Lam Dong, Vietnam',sourceLabel:'Pexels',sourceUrl:'https://www.pexels.com/photo/the-domaine-de-marie-convent-in-lam-dong-vietnam-11408082/',license:'Pexels License',licenseUrl:'https://www.pexels.com/license/',modification:'WebP derivative resized proportionally from the retained original; no crop or upscaling.'},experienceNote:'Tôn trọng giờ lễ và sinh hoạt tại khuôn viên; kiểm tra giờ mở cửa trước khi ghé.',facts:['Đà Lạt','Nhà thờ Công giáo'],sections:[{id:'tong-quan',title:'01 · Tổng quan',text:'Domaine de Marie là nhà thờ Công giáo với kiến trúc và màu sắc dễ nhận biết.'},{id:'kien-truc',title:'02 · Kiến trúc',text:'Mặt đứng, mái và các chi tiết trang trí thể hiện phong cách kiến trúc đặc trưng của công trình.'},{id:'thuc-te',title:'03 · Khi ghé thăm',text:'Đây là khu vực tôn giáo; giữ yên lặng và làm theo hướng dẫn tại chỗ.'},{id:'nguon',title:'04 · Nguồn tham khảo',kind:'sources',sources:[{label:'The Domaine de Marie Convent in Lam Dong, Vietnam',publisher:'Red Nguyen · Pexels',url:'https://www.pexels.com/photo/the-domaine-de-marie-convent-in-lam-dong-vietnam-11408082/'}]}]
-  },{
-    id:'chodem', secondaryImage:'images/detail-secondary/chodem.webp', secondaryImageWidth:1200, secondaryImageHeight:900, secondaryImageAlt:"Đông người đi chợ đêm Đà Lạt dưới ánh đèn", secondaryImageCaption:"Ảnh tư liệu năm 2010, chợ đêm Đà Lạt.", secondaryImageCredit:{"author":"The Erica Chang","workTitle":"Dalat night market - panoramio (1).jpg","sourceLabel":"Wikimedia Commons","sourceUrl":"https://commons.wikimedia.org/wiki/File:Dalat_night_market_-_panoramio_(1).jpg","license":"CC BY 3.0","licenseUrl":"https://creativecommons.org/licenses/by/3.0/","modification":"Đổi kích thước và chuyển WebP."},stop:'lm-15',groups:['food'],name:'Chợ đêm Đà Lạt',category:'NHỊP SỐNG VỀ ĐÊM',subtitle:'Chợ Đà Lạt khi phố lên đèn',lead:'Chợ Đà Lạt và các tuyến phố xung quanh là khu vực mua sắm, ăn uống nhộn nhịp vào buổi tối.',image:'images/detail-photos/1000007604.webp',imageWidth:1400,imageHeight:1400,imageAlt:'Không gian Chợ Đà Lạt buổi tối',imageCaption:'Chợ Đà Lạt về đêm.',imageCredit:{author:'King Panther',workTitle:'Cho Da Lat in Da Lat city in Vietnam at night',sourceLabel:'Pexels',sourceUrl:'https://www.pexels.com/photo/cho-da-lat-in-da-lat-city-in-vietnam-at-night-20411011/',license:'Pexels License',licenseUrl:'https://www.pexels.com/license/',modification:'WebP derivative, proportional resize; no crop or upscaling.'},experienceNote:'Buổi tối có thể đông người và xe cộ. Giữ đồ cá nhân cẩn thận, quan sát lối qua đường và hỏi giá trước khi mua.',facts:['Trung tâm Đà Lạt','Nhộn nhịp buổi tối'],sections:[{id:'tong-quan',title:'01 · Tổng quan',text:'Chợ Đà Lạt là điểm mua sắm và ẩm thực ở khu trung tâm.'},{id:'khong-khi',title:'02 · Không khí buổi tối',text:'Các tuyến quanh chợ có thể đông vào buổi tối và cuối tuần. Thời điểm đông thay đổi theo mùa và lịch địa phương.'},{id:'thuc-te',title:'03 · Lưu ý',text:'Giữ gìn tư trang, hỏi giá trước khi mua và tuân thủ hướng dẫn giao thông.'},{id:'nguon',title:'04 · Nguồn tham khảo',kind:'sources',sources:[{label:'Cho Da Lat in Da Lat city in Vietnam at night',publisher:'King Panther · Pexels',url:'https://www.pexels.com/photo/cho-da-lat-in-da-lat-city-in-vietnam-at-night-20411011/'}]}]
-  }
-
 ];
-
 
 window.GROUPS = [
   {

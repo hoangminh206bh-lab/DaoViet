@@ -4,7 +4,7 @@ const fs = require('fs'), path = require('path'), vm = require('vm');
 const root = path.resolve(__dirname, '..');
 const EXPECTED = { dalatPlaces: 15, dalatGroups: 4, vungTauPlaces: 8, vungTauGroups: 3, total: 23 };
 const ctx = { window: {}, console }; vm.createContext(ctx);
-for (const f of ['data/dalat.js', 'data/dalat-editorial.js', 'data/vung-tau.js']) vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8'), ctx);
+for (const f of ['data/dalat.js', 'data/vung-tau.js']) vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8'), ctx);
 const fail = [];
 const check = (cond, msg) => { if (!cond) fail.push(msg); };
 const dalat = ctx.window.DA_LAT_DETAILS || [], dGroups = ctx.window.GROUPS || [];
