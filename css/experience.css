@@ -39,3 +39,23 @@
 .site-footer>.dv-footer-credits{flex:0 0 100%;width:min(680px,100%);margin:0 auto}
 .vt-site-footer{flex-wrap:wrap}
 .vt-site-footer>.image-attributions-disclosure{flex:0 0 100%;width:min(680px,100%);margin:0 auto}
+
+/* Hotfix mobile (sau Đợt I): footer trang chi tiết Đà Lạt và Vũng Tàu — một bố cục, căn giữa, thứ tự thống nhất:
+   Nguồn ảnh & giấy phép (thu gọn) → Liên hệ Dạo Việt → DẠO VIỆT → Đi chậm, nhìn kỹ. Nội dung giấy phép vẫn căn trái. */
+.dv-detail-footer{box-sizing:border-box;width:min(980px,calc(100% - 32px));margin:0 auto;padding:20px 0 22px;border-top:1px solid #34415f;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:0;text-align:center;color:#b5c0df;font-size:.85rem;line-height:1.6}
+.dv-detail-footer>*{margin:0;max-width:100%}
+.dv-detail-footer>details{width:min(680px,100%);margin:0 auto;text-align:left}
+.dv-detail-footer>details[hidden]{display:none}
+.dv-detail-footer>details>summary{text-align:center}
+.dv-detail-footer>a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;color:#dfe6fb;text-decoration-thickness:1px;text-underline-offset:4px}
+.dv-detail-footer .dv-footer-brand{margin-top:2px;color:#f6c453;font-size:1.05rem;font-weight:700;letter-spacing:.14em}
+.dv-detail-footer .dv-footer-slogan{color:#b5c0df;font-size:.85rem}
+
+/* Hotfix mobile: cụm hai nút cuối tour Đà Lạt 3D (cùng chiều rộng, căn giữa; không chia nền theo dòng chữ) */
+.tour-end-actions{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center;gap:14px;width:min(100%,560px);margin:28px auto 0}
+.tour-end-actions>.btn-top{margin:0;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;text-align:center;text-decoration:none;line-height:1.25;white-space:normal}
+.tour-end-actions>.btn-top-alt{background:#0b1026;color:#f6c453;border:1px solid #f6c453;box-shadow:none}
+.tour-end-actions>.btn-top-alt:hover{background:#17204a;box-shadow:0 10px 26px rgba(246,196,83,.22)}
+.tour-end-actions>.btn-top-alt:focus-visible{outline:2px solid #f6c453;outline-offset:3px}
+@media (min-width:600px){.tour-end-actions>.btn-top{min-width:230px}}
+@media (max-width:599px){.tour-end-actions{flex-direction:column;width:min(100%,320px)}.tour-end-actions>.btn-top{width:100%}}
