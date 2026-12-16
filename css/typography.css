@@ -1,0 +1,13 @@
+/* Typography Dạo Việt: tiêu đề Playfair Display; nội dung, nút, form Be Vietnam Pro. Nạp sau mọi CSS trang. */
+body,button,input,select,textarea{font-family:'Be Vietnam Pro','Segoe UI',Roboto,Arial,sans-serif}
+body{line-height:1.65;letter-spacing:.005em}
+h1,h2,h3,h4,.bar-logo,.wordmark,.footer-logo,.vt-footer-logo{font-family:'Playfair Display',Georgia,serif;font-weight:700;line-height:1.2;letter-spacing:0}
+h1{letter-spacing:-.01em}
+main p+p,article p+p,section p+p{margin-top:.75em}
+/* Nhãn nhỏ: bỏ in hoa, giữ tracking nhẹ để dễ đọc tiếng Việt có dấu */
+.eyebrow,.vtd-verification-title{text-transform:none;letter-spacing:.03em;font-weight:600}
+/* Chữ phụ: tương phản đủ trên nền tối */
+small,figcaption,.source-meta,.credit,.vt-credit,.dv-credits p,.dv-credit-list p,.footer>p,.vt-footer p,.site-footer span,.image-attributions-disclosure li span{color:#c9d3ee}
+.footer>p{font-weight:400}
+/* Khóa tiêu đề: Playfair Display, đậm vừa phải (700), không để CSS cục bộ đổi font. */
+:is(h1,h2,h3,h4){font-family:'Playfair Display',Georgia,serif !important;font-weight:700 !important;line-height:1.2}

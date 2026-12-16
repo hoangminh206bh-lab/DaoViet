@@ -21,3 +21,20 @@
 .dv-practical h2{margin:0 0 10px;font-size:1.25rem;color:#fff}
 .dv-practical p{line-height:1.7;color:#e1e7fa}
 @media(max-width:600px){.dv-filter-tools{align-items:stretch}.dv-filter-tools label{width:100%}.dv-filter-tools input,.dv-filter-tools a{width:100%;margin:0}.dv-action-row a{flex:1}.dv-practical{padding:16px}}
+
+/* Footer ghi công ảnh: nút căn giữa, mặc định thu gọn, nội dung căn trái (đồng bộ mọi trang). */
+.dv-credits{width:min(680px,100%);margin:20px auto;padding:0;border-top:0;text-align:left}
+.dv-credits>summary{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 0;list-style:none;cursor:pointer;text-align:center;color:#dfe6fb;font-size:.9rem;font-weight:600}
+.dv-credits>summary::-webkit-details-marker{display:none}
+.dv-credits>summary::after{content:'▾';font-size:.8rem;transition:transform .2s}
+.dv-credits[open]>summary::after{transform:rotate(180deg)}
+.dv-credits>summary:focus-visible{outline:2px solid #c5dfa9;outline-offset:3px;border-radius:8px}
+.dv-credits p,.dv-credit-list p{line-height:1.65;overflow-wrap:anywhere}
+.dv-site-footer{width:min(1000px,100%);margin:0 auto;padding:28px 20px 40px;border-top:1px solid #34415f;text-align:center;color:#b5c0df;font-size:.9rem;line-height:1.6}
+.dv-site-footer a{color:#dfe6fb}
+.dv-site-footer p{margin:8px 0}
+/* Ghi công trong footer dạng hàng ngang: đưa khối ghi công xuống dòng riêng, căn giữa. */
+.site-footer{flex-wrap:wrap}
+.site-footer>.dv-footer-credits{flex:0 0 100%;width:min(680px,100%);margin:0 auto}
+.vt-site-footer{flex-wrap:wrap}
+.vt-site-footer>.image-attributions-disclosure{flex:0 0 100%;width:min(680px,100%);margin:0 auto}

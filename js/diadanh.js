@@ -130,11 +130,7 @@
   var contentSections = entry.sections.filter(function (section) { return section.kind !== 'sources' && section.id !== 'thuc-te'; });
   var sourceSections = entry.sections.filter(function (section) { return section.kind === 'sources'; });
   var imageSources = buildImageSourceRows(entry);
-  if (sourceSections.length) {
-    sourceSections[0].sources = (sourceSections[0].sources || []).concat(imageSources);
-  } else if (imageSources.length) {
-    sourceSections.push({ id: 'nguon-anh', title: 'Nguồn hình ảnh', kind: 'sources', sources: imageSources });
-  }
+  // Ghi công ảnh được đưa xuống footer (xem bên dưới); thân trang chỉ giữ nguồn tham khảo.
   var cards = contentSections.map(sectionMarkup).join('');
   var sources = sourceSections.map(sectionMarkup).join('');
   var practical=entry.sections.find(function(s){return s.id==='thuc-te';});
@@ -159,5 +155,13 @@
     (entry.experienceNote ? '<aside class="experience-note"><h2>Gợi ý trải nghiệm của Dạo Việt</h2><p>' + escapeHtml(entry.experienceNote) + '</p></aside>' : '') +
     secondaryGallery +
     '<div class="content-grid">' + cards + '</div>' +
-    '<details class="dv-credits"><summary>Nguồn tham khảo &amp; giấy phép ảnh</summary><div class="content-grid sources-grid">' + sources + '</div></details></article>';
+    (sources ? '<details class="dv-credits"><summary>Nguồn tham khảo</summary><div class="content-grid sources-grid">' + sources + '</div></details>' : '') + '</article>';
+  var siteFooter = document.querySelector('footer.site-footer');
+  if (siteFooter && imageSources.length) {
+    var creditBox = document.createElement('details');
+    creditBox.className = 'dv-credits dv-footer-credits';
+    var creditList = sectionMarkup({ id: 'nguon-anh', title: '', kind: 'sources', sources: imageSources }).replace(/<h2>[\s\S]*?<\/h2>/, '');
+    creditBox.innerHTML = '<summary>Nguồn ảnh &amp; giấy phép</summary><div class="dv-credit-list">' + creditList + '</div>';
+    siteFooter.insertBefore(creditBox, siteFooter.firstChild);
+  }
 }());
