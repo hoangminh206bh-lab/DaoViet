@@ -298,7 +298,7 @@ main { position: relative; z-index: 1; }
 @media (max-width: 760px) {
   .hero-bg::after { background: linear-gradient(180deg, rgba(11,16,38,.78), rgba(11,16,38,.86) 60%, #0b1026); }
   /* Lớp phủ sau khối chữ: hero-bg có opacity .3 nên lớp phủ ở trên chỉ tối được ~1/4; canvas 3D nằm dưới */
-  #intro .hero-content { background: linear-gradient(180deg, rgba(8,12,28,0), rgba(8,12,28,.7) 18%, rgba(8,12,28,.7) 82%, rgba(8,12,28,0)); }
+  #intro .hero-content { background: linear-gradient(180deg, rgba(8,12,28,.5), rgba(8,12,28,.76) 16%, rgba(8,12,28,.76) 82%, rgba(8,12,28,0)); }
 }
 .hero-bg::after {
   content: '';
