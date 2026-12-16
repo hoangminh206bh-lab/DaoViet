@@ -59,3 +59,13 @@
 .tour-end-actions>.btn-top-alt:focus-visible{outline:2px solid #f6c453;outline-offset:3px}
 @media (min-width:600px){.tour-end-actions>.btn-top{min-width:230px}}
 @media (max-width:599px){.tour-end-actions{flex-direction:column;width:min(100%,320px)}.tour-end-actions>.btn-top{width:100%}}
+
+/* Hotfix 3D Đà Lạt: footer nằm trên canvas #scene3d (fixed, z-index 0). Nền tối đặc để ảnh nền 3D không lộ qua footer;
+   bố cục theo mẫu footer trang chi tiết đã duyệt: Nguồn ảnh (thu gọn) → Liên hệ → DẠO VIỆT → Đi chậm, nhìn kỹ. */
+.dv-site-footer.dv-footer-3d{position:relative;z-index:2;isolation:isolate;background:#080c1c;width:100%;max-width:none;margin:0;padding:22px 20px 26px;border-top:1px solid #34415f;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;color:#b5c0df;font-size:.85rem;line-height:1.6}
+.dv-site-footer.dv-footer-3d>*{margin:0;max-width:100%}
+.dv-site-footer.dv-footer-3d>.dv-credits{width:min(680px,100%);margin:0 auto;padding:0;border-top:0;text-align:left}
+.dv-site-footer.dv-footer-3d>.dv-credits>summary{text-align:center}
+.dv-site-footer.dv-footer-3d>a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;color:#dfe6fb;text-underline-offset:4px}
+.dv-site-footer.dv-footer-3d .dv-footer-brand{margin-top:2px;color:#f6c453;font-size:1.05rem;font-weight:700;letter-spacing:.14em}
+.dv-site-footer.dv-footer-3d .dv-footer-slogan{color:#b5c0df;font-size:.85rem}
