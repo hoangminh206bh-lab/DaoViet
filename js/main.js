@@ -9,6 +9,19 @@
 (function () {
   'use strict';
 
+  /* Chấm mục luôn đặt theo mục đang nằm giữa màn hình, tính từ vị trí thật của
+     các mục mỗi lần cuộn. Không dựa vào sự kiện bật/tắt của IntersectionObserver:
+     khi cuộn nhanh qua nhiều mục, chấm có thể dừng ở một mục đã đi qua. */
+  function markCentreDot(list, buttons) {
+    var mid = window.innerHeight / 2, best = 0, bestD = Infinity;
+    for (var i = 0; i < list.length; i++) {
+      var r = list[i].getBoundingClientRect();
+      var d = (r.top <= mid && r.bottom >= mid) ? 0 : Math.min(Math.abs(r.top - mid), Math.abs(r.bottom - mid));
+      if (d < bestD) { bestD = d; best = i; }
+    }
+    for (var j = 0; j < buttons.length; j++) buttons[j].classList.toggle('active', j === best);
+  }
+
   /* ---------- Danh sách địa danh (khớp thứ tự với dalat-3d.html) ---------- */
   var ALL_LANDMARKS = (window.DA_LAT_DETAILS || []).map(function(p){
     return {main:p.image,sub:p.secondaryImage};
@@ -43,12 +56,10 @@
         btn.addEventListener('click', function () { sec.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); });
         fbDots.appendChild(btn); return btn;
       });
-      var fbObserver = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) {
-          if (en.isIntersecting) { var idx = fbSections.indexOf(en.target); fbButtons.forEach(function (d, j) { d.classList.toggle('active', j === idx); }); }
-        });
-      }, { rootMargin: '-45% 0px -45% 0px' });
-      fbSections.forEach(function (sec) { fbObserver.observe(sec); });
+      var fbSync = function () { markCentreDot(fbSections, fbButtons); };
+      window.addEventListener('scroll', fbSync, { passive: true });
+      window.addEventListener('resize', fbSync);
+      fbSync();
     }
     return;
   }
@@ -423,7 +434,8 @@
   /* ---------- Thanh tiến trình + chấm điều hướng + gợi ý cuộn ---------- */
   var progressFill = document.getElementById('progressFill');
   var flyHint = document.getElementById('flyHint');
-  var lastPct = -1, hintHidden = null;
+  var lastPct = -1, hintHidden = null, hintTimedOut = false;
+  setTimeout(function () { hintTimedOut = true; if (flyHint) { flyHint.classList.add('hide'); } hintHidden = true; }, 4500);
   function updateProgress() {
     var doc = document.documentElement;
     var max = doc.scrollHeight - window.innerHeight;
@@ -434,7 +446,7 @@
       // scaleX chạy trên GPU, không bắt trình duyệt dàn trang lại như đổi width
       progressFill.style.transform = 'scaleX(' + (pct / 100) + ')';
     }
-    var hide = window.scrollY > 120;
+    var hide = window.scrollY > 120 || hintTimedOut;
     if (hide !== hintHidden) {
       hintHidden = hide;
       flyHint.classList.toggle('hide', hide);
@@ -456,15 +468,11 @@
   });
   var dots = dotsNav.querySelectorAll('button');
 
-  var dotObserver = new IntersectionObserver(function (entries) {
-    entries.forEach(function (en) {
-      if (en.isIntersecting) {
-        var idx = sections.indexOf(en.target);
-        dots.forEach(function (d, j) { d.classList.toggle('active', j === idx); });
-      }
-    });
-  }, { rootMargin: '-45% 0px -45% 0px' });
-  sections.forEach(function (s) { dotObserver.observe(s); });
+  // Chấm mục theo vị trí cuộn thật (xem markCentreDot)
+  var dotSync = function () { markCentreDot(sections, dots); };
+  window.addEventListener('scroll', dotSync, { passive: true });
+  window.addEventListener('resize', dotSync);
+  dotSync();
 
   /* ---------- Hiện dần thẻ giới thiệu khi cuộn tới ---------- */
   var cardObserver = new IntersectionObserver(function (entries) {

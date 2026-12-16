@@ -1,6 +1,7 @@
 /* Mẫu chung cho hai vùng */
 .dv-filter-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0}
 .dv-filter-tools label{font-weight:600;font-size:.85rem}
+.dv-filter-tools input::placeholder{color:#a9b3cc;opacity:1}
 .dv-filter-tools input{flex:1;min-width:150px;min-height:44px;background:#0d152c;color:#fff;border:1px solid #64728f;border-radius:8px;padding:10px 12px;font:inherit}
 .dv-filter-tools a{margin-left:auto}
 .dv-dalat{--vt-gold:#c5dfa9}
@@ -19,7 +20,7 @@
 .dv-action-row a:hover{background:#332b24}
 .dv-practical{margin:18px 0;padding:20px;border:1px solid #435171;border-radius:16px;background:#17213a}
 .dv-practical h2{margin:0 0 10px;font-size:1.25rem;color:#fff}
-.dv-practical p{line-height:1.7;color:#e1e7fa}
+.dv-practical p{line-height:1.7;color:#e1e7fa;max-width:68ch}
 @media(max-width:600px){.dv-filter-tools{align-items:stretch}.dv-filter-tools label{width:100%}.dv-filter-tools input,.dv-filter-tools a{width:100%;margin:0}.dv-action-row a{flex:1}.dv-practical{padding:16px}}
 
 /* Footer ghi công ảnh: nút căn giữa, mặc định thu gọn, nội dung căn trái (đồng bộ mọi trang). */

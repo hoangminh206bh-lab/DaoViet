@@ -94,7 +94,6 @@ h1 { font-size: clamp(2.25rem, 5vw, 4.4rem); margin: 12px 0; }
   .page-wrap { padding-top: 25px; }
   .detail-hero { grid-template-columns: 1fr; gap: 20px; }
   .hero-image { grid-row: 1; }
-  .hero-image img { aspect-ratio: auto; }
   .content-grid { grid-template-columns: 1fr; gap: 12px; margin-top: 28px; }
   .source-list { grid-template-columns: 1fr; gap: 10px; }
   .content-card { padding: 19px; }

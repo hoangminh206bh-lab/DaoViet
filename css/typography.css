@@ -11,3 +11,20 @@ small,figcaption,.source-meta,.credit,.vt-credit,.dv-credits p,.dv-credit-list p
 .footer>p{font-weight:400}
 /* Khóa tiêu đề: Playfair Display, đậm vừa phải (700), không để CSS cục bộ đổi font. */
 :is(h1,h2,h3,h4){font-family:'Playfair Display',Georgia,serif !important;font-weight:700 !important;line-height:1.2}
+
+/* Đợt I: cân dòng tiêu đề, tránh chữ đứng riêng cuối đoạn */
+h1,h2,h3{text-wrap:balance}
+p,li,figcaption{text-wrap:pretty}
+/* Đợt I: nội dung chỉ dành cho trình đọc màn hình */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+/* Đợt I: liên kết điều hướng đạt vùng chạm tối thiểu 24×24 px (WCAG 2.2 AA 2.5.8) */
+.topnav a,a.wordmark,a.vt-wordmark,.vtd-crumbs a,#detail-crumbs a{min-height:24px;display:inline-flex;align-items:center}
+.topnav .nav-left{font-size:.78rem}
+
+/* Đợt I: vùng chạm mobile 44x44 CSS px cho điều khiển độc lập (logo, quay lại, Liên hệ). Liên kết nằm trong câu không áp dụng. */
+.wordmark,.bar-logo,.vt-wordmark,.footer-logo{display:inline-flex;align-items:center;min-height:44px}
+.breadcrumbs a{display:inline-block;min-height:24px;line-height:24px}
+@media (max-width:760px){
+  .vt-crumbs a{display:inline-flex;align-items:center;min-height:44px}
+  #return-link,#footer-return,a[href="lienhe.html"]{display:inline-flex;align-items:center;min-height:44px}
+}
