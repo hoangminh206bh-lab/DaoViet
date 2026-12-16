@@ -33,6 +33,23 @@
     document.body.classList.add('dv-no-webgl');
     document.getElementById('btnTop').addEventListener('click', function(){window.scrollTo({top:0,behavior:'smooth'});});
     document.getElementById('loader').classList.add('done');
+    // Không có WebGL: vẫn dựng thanh chấm để cuộn tới từng mục (không có camera 3D).
+    var fbDots = document.getElementById('dotsNav');
+    if (fbDots) {
+      var fbSections = Array.prototype.slice.call(document.querySelectorAll('.hero, .landmark, .tips'));
+      var fbButtons = fbSections.map(function (sec, i) {
+        var title = sec.classList.contains('hero') ? 'Giới thiệu' : sec.classList.contains('tips') ? 'Mẹo du lịch' : ((sec.querySelector('h2') || {}).textContent || ('Mục ' + (i + 1))).trim();
+        var btn = document.createElement('button'); btn.title = title; btn.setAttribute('aria-label', title);
+        btn.addEventListener('click', function () { sec.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); });
+        fbDots.appendChild(btn); return btn;
+      });
+      var fbObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { var idx = fbSections.indexOf(en.target); fbButtons.forEach(function (d, j) { d.classList.toggle('active', j === idx); }); }
+        });
+      }, { rootMargin: '-45% 0px -45% 0px' });
+      fbSections.forEach(function (sec) { fbObserver.observe(sec); });
+    }
     return;
   }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, IS_LOW ? 1 : 2));
