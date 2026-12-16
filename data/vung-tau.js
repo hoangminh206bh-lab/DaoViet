@@ -257,7 +257,7 @@
             "verification": {
               "status": "verified",
               "checkedOn": "2026-12-16",
-              "note": "Đã mở ảnh, đối chiếu hồ sơ Wikimedia Commons và kích thước WebP. Giấy phép trên hồ sơ áp dụng cho ảnh; dùng để giới thiệu địa danh, không dùng cho quảng cáo hay thương mại."
+              "note": "Đã mở ảnh, đối chiếu hồ sơ Wikimedia Commons và kích thước WebP. Giấy phép ảnh theo hồ sơ Wikimedia Commons. Giấy phép này không bao gồm quyền tác giả của công trình kiến trúc hoặc tác phẩm tạo hình xuất hiện trong ảnh; quyền đó chưa được xác minh riêng. Phạm vi nội bộ của Dạo Việt: giới thiệu địa danh trên website phi thương mại, ghi rõ tác giả và nguồn (căn cứ tham khảo: Điều 25 Luật Sở hữu trí tuệ, ngoại lệ chụp ảnh tác phẩm được trưng bày nơi công cộng; phạm vi áp dụng với tác phẩm kiến trúc và tạo hình cần luật sư xác nhận)."
             },
             "useContext": "noncommercial-editorial"
           }
@@ -1229,7 +1229,7 @@
             "verification": {
               "status": "verified",
               "checkedOn": "2026-12-16",
-              "note": "Đã mở ảnh, đối chiếu hồ sơ Wikimedia Commons và kích thước WebP. Giấy phép trên hồ sơ áp dụng cho ảnh; dùng để giới thiệu địa danh, không dùng cho quảng cáo hay thương mại."
+              "note": "Đã mở ảnh, đối chiếu hồ sơ Wikimedia Commons và kích thước WebP. Giấy phép ảnh theo hồ sơ Wikimedia Commons. Giấy phép này không bao gồm quyền tác giả của công trình kiến trúc hoặc tác phẩm tạo hình xuất hiện trong ảnh; quyền đó chưa được xác minh riêng. Phạm vi nội bộ của Dạo Việt: giới thiệu địa danh trên website phi thương mại, ghi rõ tác giả và nguồn (căn cứ tham khảo: Điều 25 Luật Sở hữu trí tuệ, ngoại lệ chụp ảnh tác phẩm được trưng bày nơi công cộng; phạm vi áp dụng với tác phẩm kiến trúc và tạo hình cần luật sư xác nhận)."
             },
             "useContext": "noncommercial-editorial"
           },
@@ -1528,7 +1528,7 @@
         "publisher": "Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:Th%C3%A1p_Tam_Th%E1%BA%AFng,_chi%E1%BB%81u_17-01-2026.png",
         "checkedOn": "2026-12-16",
-        "scope": "Giấy phép trên hồ sơ áp dụng cho ảnh; dùng để giới thiệu địa danh, không dùng cho quảng cáo hay thương mại."
+        "scope": "Giấy phép ảnh theo hồ sơ Wikimedia Commons. Giấy phép này không bao gồm quyền tác giả của công trình kiến trúc hoặc tác phẩm tạo hình xuất hiện trong ảnh; quyền đó chưa được xác minh riêng. Phạm vi nội bộ của Dạo Việt: giới thiệu địa danh trên website phi thương mại, ghi rõ tác giả và nguồn (căn cứ tham khảo: Điều 25 Luật Sở hữu trí tuệ, ngoại lệ chụp ảnh tác phẩm được trưng bày nơi công cộng; phạm vi áp dụng với tác phẩm kiến trúc và tạo hình cần luật sư xác nhận)."
       },
       {
         "id": "vungtau_image_tuong_chua_2026",
@@ -1536,7 +1536,7 @@
         "publisher": "Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:%E1%BA%A2nh_ch%E1%BB%A5p_t%E1%BB%AB_tr%C3%AAn_cao_T%C6%B0%E1%BB%A3ng_Ch%C3%BAa_Kit%C3%B4_Vua_TPVT_05022026.jpg",
         "checkedOn": "2026-12-16",
-        "scope": "Giấy phép trên hồ sơ áp dụng cho ảnh; dùng để giới thiệu địa danh, không dùng cho quảng cáo hay thương mại."
+        "scope": "Giấy phép ảnh theo hồ sơ Wikimedia Commons. Giấy phép này không bao gồm quyền tác giả của công trình kiến trúc hoặc tác phẩm tạo hình xuất hiện trong ảnh; quyền đó chưa được xác minh riêng. Phạm vi nội bộ của Dạo Việt: giới thiệu địa danh trên website phi thương mại, ghi rõ tác giả và nguồn (căn cứ tham khảo: Điều 25 Luật Sở hữu trí tuệ, ngoại lệ chụp ảnh tác phẩm được trưng bày nơi công cộng; phạm vi áp dụng với tác phẩm kiến trúc và tạo hình cần luật sư xác nhận)."
       },
       {
         "id": "vungtau_image_bai_sau_2013_balou46",
