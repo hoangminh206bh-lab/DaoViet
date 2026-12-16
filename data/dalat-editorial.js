@@ -52,7 +52,7 @@
         {id:'nguon',title:'05 · Nguồn tham khảo',kind:'sources',sources:[
           {label:'Giới thiệu hình ảnh Nhà thờ Chính tòa Đà Lạt',publisher:'Giáo phận Đà Lạt',url:'https://giaophandalat.com/gioi-thieu-hinh-anh-nha-tho-chinh-toa-da-lat.html'},
           {label:'Nhà thờ Chính tòa',publisher:'Giáo phận Đà Lạt',url:'https://giaophandalat.com/nha-tho-chinh-toa.html'},
-          {label:'Cathedral of Da Lat Diocese',publisher:'Quang Minh · Pexels',url:'https://www.pexels.com/photo/cathedral-of-da-lat-diocese-11510641/',note:'Nguồn ảnh; trang ghi đăng 17/03/2022, ảnh chụp 13/03/2022.'}
+          {label:'Cathedral of Da Lat Diocese',publisher:'Quang Minh · Pexels',url:'https://www.pexels.com/photo/cathedral-of-da-lat-diocese-11510641/'}
         ]}
       ]
     },
@@ -88,7 +88,7 @@
         {id:'nguon',title:'05 · Nguồn tham khảo',kind:'sources',sources:[
           {label:'Nhà thờ Domaine de Marie',publisher:'Cổng thông tin du lịch Đà Lạt',url:'https://dalat.vn/vi/nhathodomainedem'},
           {label:'Nhà thờ Domaine de Marie',publisher:'Hoa Dalat Travel',url:'https://hoadalattravel.vn/dia-diem-du-lich/nha-tho-domaine-de-marie/',note:'Tư liệu bổ sung về quần thể và chi tiết kiến trúc.'},
-          {label:'The Domaine de Marie Convent in Lam Dong, Vietnam',publisher:'Red Nguyen · Pexels',url:'https://www.pexels.com/photo/the-domaine-de-marie-convent-in-lam-dong-vietnam-11408082/',license:'Pexels License',licenseUrl:'https://www.pexels.com/license/',note:'Nguồn ảnh ID 11408082; Pexels ghi đăng 08/03/2022.'}
+          {label:'The Domaine de Marie Convent in Lam Dong, Vietnam',publisher:'Red Nguyen · Pexels',url:'https://www.pexels.com/photo/the-domaine-de-marie-convent-in-lam-dong-vietnam-11408082/',license:'Pexels License',licenseUrl:'https://www.pexels.com/license/'}
         ]}
       ]
     },
@@ -99,18 +99,80 @@
       experienceNote: 'Đi bộ một vòng để xem khu chợ trước rồi mới chọn món; hỏi giá và khẩu phần trước khi gọi, giữ lối đi thông thoáng và cất đồ cá nhân ở nơi an toàn. Lượng quầy, mặt hàng và giờ hoạt động có thể thay đổi theo ngày, thời tiết và cách tổ chức của thành phố; kiểm tra thông tin tại chỗ, không coi giờ trên trang du lịch là bảo đảm cho mọi tối.',
       facts: ['Khu chợ trung tâm Đà Lạt', 'Không gian chợ hoạt động buổi tối', 'Ẩm thực đường phố và quầy hàng', 'Giá món ăn do từng quầy niêm yết'],
       sections: [
-        {id:'tong-quan',title:'01 · Không gian chợ về đêm',text:'Tên gọi “chợ đêm” thường chỉ hoạt động tối quanh Chợ Đà Lạt và các lối đi bộ lân cận, thay vì một khu chợ kín duy nhất. Cổng du lịch địa phương giới thiệu nơi đây như điểm dạo chơi và ăn uống; Pexels cũng định vị ảnh King Panther là lối vào Chợ Đà Lạt tại Đà Lạt.'},
+        {id:'tong-quan',title:'01 · Không gian chợ về đêm',text:'Tên gọi “chợ đêm” thường chỉ hoạt động tối quanh Chợ Đà Lạt và các lối đi bộ lân cận, thay vì một khu chợ kín duy nhất. Cổng du lịch địa phương giới thiệu nơi đây như điểm dạo chơi và ăn uống.'},
         {id:'am-thuc',title:'02 · Điều có thể khám phá',text:'Các mô tả du lịch địa phương nhắc đến món nóng, đồ ăn vặt và thức uống như sữa đậu nành; danh sách thực tế thay đổi theo quầy đang bán. Hãy xem cách chế biến, chọn nơi niêm yết giá rõ ràng và hỏi trước nếu có dị ứng hoặc yêu cầu ăn uống đặc biệt.'},
         {id:'khong-khi',title:'03 · Nhịp phố và ứng xử',text:'Đoạn phố có thể đông, đặc biệt vào cuối tuần hoặc kỳ nghỉ. Quan sát luồng người và phương tiện, không dừng giữa lối hẹp để chụp ảnh, không mặc định mọi tuyến đều là phố đi bộ và chú ý tài sản cá nhân.'},
         {id:'thuc-te',title:'04 · Thông tin thực tế',text:'Cổng du lịch Đà Lạt có đăng khung giờ tham khảo nhưng các nguồn mô tả khác nhau về thời gian chợ họp. Vì hoạt động có thể điều chỉnh, kiểm tra tình trạng tổ chức và giao thông trong ngày; giá món ăn cần hỏi trực tiếp từng quầy. Không có một mức giá chung cho toàn khu chợ.'},
         {id:'nguon',title:'05 · Nguồn tham khảo',kind:'sources',sources:[
           {label:'Chợ đêm Đà Lạt',publisher:'Cổng thông tin du lịch Đà Lạt',url:'https://dalat.vn/vi/chodemdalat',note:'Mô tả điểm đến và hoạt động; giờ có thể được cập nhật.'},
-          {label:'Cho Da Lat in Da Lat City in Vietnam at Night',publisher:'King Panther · Pexels',url:'https://www.pexels.com/photo/cho-da-lat-in-da-lat-city-in-vietnam-at-night-20411011/',license:'Pexels License',licenseUrl:'https://www.pexels.com/license/',note:'Tác giả định danh rõ địa điểm là Chợ Đà Lạt; ảnh đăng 26/02/2024.'}
+          {label:'Cho Da Lat in Da Lat City in Vietnam at Night',publisher:'King Panther · Pexels',url:'https://www.pexels.com/photo/cho-da-lat-in-da-lat-city-in-vietnam-at-night-20411011/',license:'Pexels License',licenseUrl:'https://www.pexels.com/license/'}
         ]}
       ]
     }
   };
   (window.DA_LAT_DETAILS || []).forEach(function (place) {
     if (copy[place.id]) Object.assign(place, copy[place.id]);
+  });
+}());
+
+/* Lớp hiển thị công khai: lead, ảnh, thông tin thực tế, lọc facts. Chạy sau copy biên tập ở trên. */
+(function () {
+  'use strict';
+  var leads = {
+    xuanhuong:'Mặt hồ hình lưỡi liềm nối những hàng cây, lối đi bộ và phố trung tâm Đà Lạt.',
+    lamvien:'Hai công trình kính lấy hình dáng hoa dã quỳ và nụ atisô nổi bật bên hồ Xuân Hương.',
+    langbiang:'Hai đỉnh K’Lang và H’Biang gắn với truyền thuyết địa phương, nhìn ra vùng cao nguyên từ Lạc Dương.',
+    caudat:'Những luống chè nối nhau trên triền đồi phía đông nam Đà Lạt, mở ra một cảnh quan nông nghiệp rộng lớn.',
+    ga:'Ba mái chóp, đầu máy và toa tàu cũ kể câu chuyện về đường sắt lên cao nguyên.',
+    dinh:'Từ phòng tiếp khách đến khu sinh hoạt gia đình, Dinh III lưu dấu đời sống của vua Bảo Đại.',
+    datanla:'Dòng nước đổ qua ghềnh đá trên đèo Prenn, với lối đi giữa rừng và các hoạt động ngoài trời.',
+    thunglungtinhyeu:'Từ sườn đồi thông, mặt hồ Đa Thiện và những lối dạo mở ra thành nhiều lớp cảnh quan.',
+    truclam:'Mái ngói và sân vườn thiền viện nằm trên núi Phụng Hoàng, cạnh hồ Tuyền Lâm.',
+    tuyenlam:'Những nhánh hồ uốn giữa rừng thông, triền đồi và đảo nhỏ ở phía nam Đà Lạt.',
+    vuonhoa:'Những luống hoa được phối màu dọc lối dạo, gần hồ Xuân Hương.',
+    nhathotho:'Hình con gà trên đỉnh tháp chuông tạo nên tên gọi quen thuộc của nhà thờ Chính tòa.',
+    linhphuoc:'Mảnh sành, sứ và thủy tinh ghép thành cột rồng, phù điêu và hoa văn ở Trại Mát.',
+    domainemarie:'Mặt đứng màu hồng, cửa sổ hoa hồng và mái ngói dốc nổi bật trên đồi Mai Anh.',
+    chodem:'Hàng ăn nóng, quầy hàng địa phương và dòng người qua lại quanh chợ trung tâm khi phố lên đèn.'
+  };
+  var practical = {"xuanhuong": "Dạo ven hồ không thu vé vào cửa theo cổng du lịch Đà Lạt. Thuê xe đạp, pedalo hoặc sử dụng dịch vụ quanh hồ tính riêng.", "lamvien": "Quảng trường được giới thiệu là không thu vé vào cửa; cổng du lịch ghi giờ 07:00–22:00. Các khu dịch vụ có giờ và chi phí riêng. Chưa xác nhận lại giờ hiện hành.", "langbiang": "Cổng du lịch Đà Lạt ghi giờ 07:00–17:00 và vé 30.000đ. Hỏi đơn vị quản lý về vé, xe và tuyến được phép đi trước chuyến đi.", "caudat": "Khu vực Xuân Trường, cách trung tâm khoảng 20 km theo bài VinWonders ngày 08/06/2025. Nguồn này ghi 07:00–17:00 và miễn phí vào đồi chè; cần hỏi về quyền vào khu canh tác, gửi xe và dịch vụ.", "ga": "Đường Quang Trung, Đà Lạt. Vé vào ga và vé tàu đi Trại Mát là hai khoản riêng. Bài VnExpress ngày 29/06/2024 ghi 07:00–17:00; chưa xác nhận giờ, lịch tàu và giá hiện hành.", "dinh": "Số 1 Triệu Việt Vương, khu đồi Ái Ân. Hỏi đơn vị quản lý trước chuyến đi về giờ mở cửa, vé và chi phí dịch vụ chụp ảnh nếu có.", "datanla": "Dalattourist niêm yết 07:30–16:30; vé Thác 1 là 80.000đ/người lớn và 50.000đ/trẻ em theo thông tin Dalattourist công bố. Xe trượt, zipline và các tuyến khác có giá riêng. Các nguồn khác nhau về giờ và giá; hãy xem bảng giá hiện hành tại đơn vị quản lý.", "thunglungtinhyeu": "Khu vực Mai Anh Đào. TTC Hospitality ghi 03–05–07 Mai Anh Đào. Cổng du lịch Đà Lạt ghi 07:00–17:00 và 250.000đ theo thông tin đã lưu; chưa xác nhận mức hiện hành.", "truclam": "Cổng du lịch Đà Lạt ghi 07:00–17:00, tham quan miễn phí và thời lượng tham khảo 90 phút. Cáp treo từ đồi Robin là dịch vụ riêng, cần kiểm tra lịch và vé với Dalattourist.", "tuyenlam": "Hồ rộng, các bến và dịch vụ phân tán. Chọn trước điểm dừng và gửi xe; tránh mép nước nguy hiểm, đập tràn và lối rừng đóng.", "vuonhoa": "Số 2 Trần Nhân Tông, gần hồ Xuân Hương. Hỏi giờ và giá vé hiện hành tại đơn vị quản lý, đặc biệt dịp lễ hội hoa.", "nhathotho": "Đây là nơi thờ tự đang hoạt động. Xem thông báo lịch lễ của Giáo phận, giữ yên lặng và ưu tiên người dự lễ.", "linhphuoc": "Khu vực Trại Mát. Có thể đi đường bộ hoặc kết hợp tàu Đà Lạt–Trại Mát nếu có chuyến. Tuân theo hướng dẫn tại chùa về khu vực vào tham quan.", "domainemarie": "Khu vực đồi Mai Anh. Xem mặt đứng, sân vườn ở lối mở cho khách; tránh khu nội bộ và hỏi trước khi chụp ảnh nghi lễ.", "chodem": "Khu vực chợ trung tâm và Hòa Bình. Giờ hoạt động thay đổi theo ngày; hỏi giá trước khi gọi món và lưu ý giao thông quanh chợ."};
+  function valid(c) {return c && c.author && c.sourceUrl && c.license && c.licenseUrl && !/chưa|pending|unverified/i.test(c.author+' '+c.license);}
+  function clear(p,suffix) { ['secondaryImage','secondaryImageWidth','secondaryImageHeight','secondaryImageAlt','secondaryImageCaption','secondaryImageCredit'].forEach(function(k){delete p[k+suffix];}); }
+  (window.DA_LAT_DETAILS || []).forEach(function(p){
+    p.lead = leads[p.id] || p.lead;
+    if(p.id==='thunglungtinhyeu'){
+      p.image='images/love-valley-sourced.webp';p.imageWidth=1400;p.imageHeight=1050;
+      p.imageAlt='Hồ Đa Thiện và rừng thông nhìn từ trên cao';p.imageCaption='Ảnh tư liệu năm 2009.';
+      p.imageCredit={author:'Banhtrung1',workTitle:'Thung lũng tình yêu.JPG',sourceLabel:'Wikimedia Commons',sourceUrl:'https://commons.wikimedia.org/wiki/File:Thung_l%C5%A9ng_t%C3%ACnh_y%C3%AAu.JPG',license:'Public Domain',licenseUrl:'https://commons.wikimedia.org/wiki/Template:PD-self',modification:'Đổi kích thước và chuyển WebP.'};
+      clear(p,'');
+    } else if(!valid(p.imageCredit)){
+      var suffix=valid(p.secondaryImageCredit2) && ['ga','lamvien'].includes(p.id)?'2':'';
+      if(valid(p['secondaryImageCredit'+suffix])){
+        ['Image','ImageWidth','ImageHeight','ImageAlt','ImageCaption','ImageCredit'].forEach(function(k){p[k.charAt(0).toLowerCase()+k.slice(1)]=p['secondary'+k+suffix];});
+        clear(p,suffix);
+      }
+    }
+    // Ảnh có cùng trang nguồn là cùng một ảnh, không dùng như một góc chụp khác.
+    ['','2'].forEach(function(suffix){
+      var c=p['secondaryImageCredit'+suffix];
+      if(!valid(c)|| (p.imageCredit && c.sourceUrl===p.imageCredit.sourceUrl) || (p.id==='datanla' && suffix==='2')) clear(p,suffix);
+    });
+    if(!p.secondaryImage && p.secondaryImage2){
+      ['secondaryImage','secondaryImageWidth','secondaryImageHeight','secondaryImageAlt','secondaryImageCaption','secondaryImageCredit'].forEach(function(k){p[k]=p[k+'2'];});clear(p,'2');
+    }
+    p.sections.forEach(function(s){if(s.id==='thuc-te' && practical[p.id])s.text=practical[p.id];});
+    p.facts=(p.facts||[]).filter(function(f){return !/00:00|23:59|giờ|giá|vé|kiểm tra|xác nhận/i.test(f);});
+  });
+}());
+
+/* Ghi chú xử lý ảnh bằng tiếng Anh hoặc kỹ thuật được đưa về một câu tiếng Việt ngắn. */
+(function () {
+  'use strict';
+  (window.DA_LAT_DETAILS || []).forEach(function (p) {
+    [p.imageCredit, p.secondaryImageCredit, p.secondaryImageCredit2].forEach(function (c) {
+      if (c && /WebP|resiz|upscal|crop/i.test(c.modification || '') && /(proportional|derivative|upscal|no crop)/i.test(c.modification)) {
+        c.modification = 'Đã chuyển sang WebP và thu nhỏ theo tỷ lệ; không cắt và không phóng to.';
+      }
+    });
   });
 }());

@@ -95,8 +95,8 @@
 
   if (!entry) {
     main.innerHTML = '<section class="not-found"><p class="eyebrow">ĐỊA DANH ĐÀ LẠT</p>' +
-      '<h1>' + (requestedId ? 'Nội dung đang được chuẩn bị' : 'Chọn một địa danh để bắt đầu') + '</h1>' +
-      '<p>' + (requestedId ? 'Địa danh này chưa có trang chi tiết .' : 'Trang này mở nội dung theo mã địa danh trong đường dẫn.') + '</p>' +
+      '<h1>' + (requestedId ? 'Địa danh này chưa có trong danh sách.' : 'Chọn một địa danh để bắt đầu') + '</h1>' +
+      '<p>' + (requestedId ? 'Hãy quay lại danh sách Đà Lạt để chọn một địa danh hợp lệ.' : 'Trang này mở nội dung theo mã địa danh trong đường dẫn.') + '</p>' +
       '<a href="dalat-3d.html">Trở lại hành trình 3D</a> · <a href="dalat.html">Xem danh sách Đà Lạt</a></section>';
     return;
   }
@@ -149,7 +149,7 @@
   main.innerHTML = '<article class="page-wrap">' +
     '<nav class="breadcrumbs" aria-label="Đường dẫn"><a href="index.html">Dạo Việt</a><span aria-hidden="true">›</span><a href="dalat.html">Đà Lạt</a><span aria-hidden="true">›</span><a href="dalat-3d.html#' + escapeHtml(entry.stop) + '">' + escapeHtml(entry.name) + '</a></nav>' +
     '<header class="detail-hero"><div class="hero-copy"><p class="eyebrow">' + escapeHtml(entry.category) + '</p><h1>' + escapeHtml(entry.name) + '</h1>' +
-    '<p class="lede">' + escapeHtml(entry.lead) + '</p><ul class="quick-facts" aria-label="Thông tin nhanh">' + facts + '</ul><div class="dv-action-row"><a href="https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(entry.name + ', Đà Lạt, Lâm Đồng') + '" target="_blank" rel="noopener">Tìm trên bản đồ ↗</a><a href="dalat-3d.html#' + entry.stop + '">Khám phá 3D →</a></div></div>' +
+    '<p class="lede">' + escapeHtml(entry.lead) + '</p><ul class="quick-facts" aria-label="Thông tin nhanh">' + facts + '</ul><div class="dv-action-row"><a href="https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(entry.name + ', Đà Lạt, Lâm Đồng') + '" target="_blank" rel="noopener">Tìm trên bản đồ ↗</a><a href="dalat-3d.html#' + entry.stop + '">Xem địa danh này trong 3D →</a></div></div>' +
     '<figure class="hero-image"><img src="' + escapeHtml(entry.image) + '" alt="' + escapeHtml(entry.imageAlt) + '" width="' + escapeHtml(entry.imageWidth || 1000) + '" height="' + escapeHtml(entry.imageHeight || 562) + '" fetchpriority="high">' + heroCaption + '</figure></header>' +
     (practical ? '<section class="dv-practical"><h2>Thông tin tham quan</h2><p>' + escapeHtml(practical.text) + '</p><p><small>Giờ và giá có thể thay đổi. Xem nguồn cuối trang.</small></p></section>' : '') +
     (entry.experienceNote ? '<aside class="experience-note"><h2>Gợi ý trải nghiệm của Dạo Việt</h2><p>' + escapeHtml(entry.experienceNote) + '</p></aside>' : '') +

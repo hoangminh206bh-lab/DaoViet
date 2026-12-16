@@ -45,7 +45,7 @@
         <p class="section-desc">Chọn cao nguyên hay thành phố biển, rồi tìm nơi hợp với chuyến đi của bạn.</p>
       </div>
       <div class="region-grid" id="region-grid" aria-live="polite">
-        <p class="home-fallback">Danh sách vùng đất đang tải. Nếu thông báo này còn hiện, hãy tải lại trang.</p>
+        <p class="home-fallback">Đang tải danh sách vùng đất…</p>
       </div>
       <ul class="region-upcoming-list" id="region-upcoming" aria-label="Vùng đất sắp có"></ul>
     </section>
@@ -66,9 +66,9 @@
   </main>
   <footer class="footer"><p class="footer-logo">DẠO VIỆT</p><p>Đi chậm, nhìn kỹ từng vùng đất.</p><details class="image-attributions-disclosure"><summary>Nguồn ảnh &amp; giấy phép</summary><div id="image-attributions-list"></div></details><p class="credit">Thiết kế &amp; thực hiện: <span class="author">Hoàng Văn Minh</span>.<br><a href="lienhe.html">Liên hệ Dạo Việt</a></p></footer>
   <script src="data/dalat.js?v=20261216-major1" onerror="console.error('[Dạo Việt] Không tải được data/dalat.js', this.src)"></script>
-  <script src="data/dalat-editorial.js?v=20261216-major1"></script>
-  <script src="data/dalat-public.js?v=20261216-major1"></script>
+  <script src="data/dalat-editorial.js?v=20261216-major2"></script>
   <script src="data/vung-tau.js?v=20261216-major1" onerror="console.error('[Dạo Việt] Không tải được data/vung-tau.js', this.src)"></script>
   <script src="js/home-regions.js?v=20261216-major1" onerror="console.error('[Dạo Việt] Không tải được js/home-regions.js', this.src)"></script>
+<script>setTimeout(function(){var f=document.querySelector('#region-grid .home-fallback');if(f&&/[Đđ]ang tải/.test(f.textContent))f.textContent='Chưa tải được danh sách vùng đất. Hãy tải lại trang.';},8000);</script>
 </body>
 </html>

@@ -59,10 +59,10 @@
         <p class="vt-eyebrow">Dạo Việt · Thành phố biển</p>
         <h1 id="page-title">Vũng Tàu</h1>
         <p class="vt-lead">Dạo từ bờ biển lên hải đăng, rồi ghé những dấu tích của phố biển.</p>
-        <div class="vt-count"><strong id="total-count">8</strong><span>địa danh để khám phá</span></div>
+        <div class="vt-count"><strong id="total-count">…</strong><span>địa danh để khám phá</span></div>
         <div class="vt-hero-actions">
           <a class="vt-cta" href="vung-tau-3d.html">Lướt 3D <span aria-hidden="true">→</span></a>
-          <a class="vt-cta vt-cta-alt" href="#dia-danh">Xem 8 địa danh <span aria-hidden="true">↓</span></a>
+          <a class="vt-cta vt-cta-alt" href="#dia-danh">Xem địa danh <span aria-hidden="true">↓</span></a>
         </div>
       </div>
       <figure class="vt-hero-art">
@@ -73,15 +73,15 @@
 
     <section id="dia-danh" class="vt-places" aria-labelledby="places-title" tabindex="-1">
       <div class="vt-section-head">
-        <div><p class="vt-eyebrow">Khám phá theo nhóm</p><h2 id="places-title">8 địa danh Vũng Tàu</h2></div>
+        <div><p class="vt-eyebrow">Khám phá theo nhóm</p><h2 id="places-title">Đang tải địa danh</h2></div>
         <p class="vt-section-note">Chọn nhóm để lọc. Một địa danh có thể thuộc nhiều nhóm.</p>
       </div>
       <div class="vt-filters" role="group" aria-label="Lọc địa danh theo nhóm">
-        <button type="button" class="vt-filter is-active" data-group="all" aria-pressed="true">Tất cả <span>8</span></button>
+        <button type="button" class="vt-filter is-active" data-group="all" aria-pressed="true">Tất cả <span>…</span></button>
         <div id="group-filters" class="vt-filter-list"></div>
       </div>
       <div class="dv-filter-tools"><label for="place-search">Tìm địa danh</label><input id="place-search" type="search" placeholder="Nhập tên địa danh…" autocomplete="off"><a id="group-tour" class="vt-cta vt-cta-alt" href="vung-tau-3d.html">Khám phá 3D →</a></div>
-      <p id="filter-status" class="vt-status" role="status" aria-live="polite">Đang xem tất cả 8 địa danh.</p>
+      <p id="filter-status" class="vt-status" role="status" aria-live="polite">Đang tải danh sách địa danh…</p>
       <div id="place-list" class="vt-grid" aria-label="Danh sách địa danh"></div>
     </section>
   </main>
@@ -97,5 +97,6 @@
   </footer>
   <script src="data/vung-tau.js?v=20261216-major1"></script>
   <script src="js/vung-tau-overview.js?v=20261216-major1"></script>
+<script>setTimeout(function(){var f=document.getElementById('filter-status');if(f&&/Đang tải/.test(f.textContent))f.textContent='Chưa tải được danh sách địa danh. Hãy tải lại trang.';},8000);</script>
 </body>
 </html>

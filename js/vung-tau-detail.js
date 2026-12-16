@@ -65,7 +65,7 @@
     } else {
       mapsSlot.innerHTML = `<a class="vtd-maps-link vtd-maps-search" href="${escapeHtml(searchUrl)}" target="_blank" rel="noopener noreferrer">Tìm trên Google Maps <span aria-hidden="true">→</span></a><span class="vtd-maps-hint">Tìm theo tên địa danh; kiểm tra đúng vị trí trước khi đi.</span>`;
     }
-    mapsSlot.insertAdjacentHTML("beforeend", `<div class="dv-action-row"><a href="vung-tau-3d.html#${encodeURIComponent(place.id)}">Khám phá 3D →</a></div>`);
+    mapsSlot.insertAdjacentHTML("beforeend", `<div class="dv-action-row"><a href="vung-tau-3d.html#${encodeURIComponent(place.id)}">Xem địa danh này trong 3D →</a></div>`);
     mapsSlot.hidden = false;
     if (coordinateUrl && place.location?.coordinates?.verification?.note) verificationNotes.push({ label: 'Vị trí trên bản đồ', note: place.location.coordinates.verification.note });
     if (directionsUrl && place.mapsDirections?.note) verificationNotes.push({ label: 'Chỉ đường', note: place.mapsDirections.note });
@@ -128,7 +128,7 @@
   }); });
   // Chưa có dữ liệu giờ/giá đã đối chiếu: nói rõ để người dùng không hiểu nhầm là không có giờ mở cửa.
   if (!practicalRows.length) {
-    practicalRows.push('<li class="vtd-practical-item"><span class="vtd-practical-label">Giờ và giá</span><div class="vtd-practical-body"><p>Chưa có giờ mở cửa và giá vé đã đối chiếu nguồn.</p><span class="vtd-pill vtd-pill-warn">Chưa xác nhận hiện hành</span><small class="vtd-practical-check">Kiểm tra với đơn vị quản lý hoặc nguồn chính thức trước khi đi.</small></div></li>');
+    practicalRows.push('<li class="vtd-practical-item"><span class="vtd-practical-label">Giờ và giá</span><div class="vtd-practical-body"><p>Chưa có giờ mở cửa và giá vé được xác nhận.</p><span class="vtd-pill vtd-pill-warn">Chưa xác nhận hiện hành</span><small class="vtd-practical-check">Hỏi đơn vị quản lý hoặc nguồn chính thức trước khi đi.</small></div></li>');
   }
   document.getElementById('detail-practical').innerHTML = practicalRows.join('');
   document.getElementById('practical-section').hidden = false;
