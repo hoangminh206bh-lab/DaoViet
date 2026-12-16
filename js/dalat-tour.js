@@ -22,6 +22,6 @@
     document.getElementById(picker.value).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
   });
   var credits=document.getElementById('tour-image-credits');
-  credits.innerHTML=ordered.flatMap(p=>[p.imageCredit,p.secondaryImageCredit].filter(c=>c&&c.author&&c.sourceUrl).map(c=>'<p>'+esc(p.name)+' — <a href="'+esc(c.sourceUrl)+'">'+esc(c.author)+'</a> · <a href="'+esc(c.licenseUrl)+'">'+esc(c.license)+'</a></p>')).join('');
+  credits.innerHTML=ordered.flatMap(p=>[p.imageCredit].filter(c=>c&&c.author&&c.sourceUrl).map(c=>'<p>'+esc(p.name)+' — <a href="'+esc(c.sourceUrl)+'">'+esc(c.author)+'</a> · <a href="'+esc(c.licenseUrl)+'">'+esc(c.license)+'</a></p>')).join('');
   if(!ordered.length){document.querySelector('.hero-desc').textContent='Chưa tải được dữ liệu. Hãy quay lại danh sách hoặc tải lại trang.';}
 }());

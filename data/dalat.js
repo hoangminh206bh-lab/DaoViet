@@ -606,7 +606,7 @@ window.DA_LAT_DETAILS = [
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
       "originalWidth": 1600,
       "originalHeight": 1168,
-      "modification": "Đã chuyển sang WebP, giữ tỷ lệ gốc; không cắt, không phóng to, không chỉnh sửa khác."
+      "modification": "Chuyển sang WebP từ bản 960 px (Commons), không dùng bản gốc 1.600 px; không cắt và không phóng to."
     }
   },
   {

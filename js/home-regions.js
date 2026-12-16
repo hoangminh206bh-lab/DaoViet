@@ -72,7 +72,7 @@
     place: 'Trang chủ · ảnh nền', file: 'images/dalat-dawn.webp', author: 'Quang Nguyen Vinh',
     title: 'Scenic view of mountains during dawn', source: 'https://www.pexels.com/photo/scenic-view-of-mountains-during-dawn-2582526/',
     license: 'Pexels License', licenseUrl: 'https://www.pexels.com/license/',
-    edit: 'Ảnh nền đã tối ưu cho web; cần đối chiếu thêm với bản gốc.'
+    edit: 'Đã chuyển sang WebP và thu nhỏ theo tỷ lệ; không cắt.'
   };
 
   var grid = document.getElementById('region-grid');
@@ -195,7 +195,7 @@
         lic.appendChild(document.createTextNode(record.license));
       }
       li.appendChild(lic);
-      li.appendChild(el('span', '', 'Chỉnh sửa / xác minh: ' + record.edit));
+      li.appendChild(el('span', '', 'Chỉnh sửa: ' + record.edit));
       list.appendChild(li);
     });
     attributionRoot.replaceChildren(list);

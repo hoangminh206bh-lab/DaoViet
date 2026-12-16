@@ -498,7 +498,7 @@
           {
             "role": "secondary",
             "file": "images/vung-tau/bach-dinh.webp",
-            "alt": "Bạch Dinh giữa tán cây trong khuôn viên, ảnh tư liệu năm 2014.",
+            "alt": "Bạch Dinh giữa tán cây trong khuôn viên, ảnh tư liệu.",
             "width": 898,
             "height": 1600,
             "originalWidth": 2048,
@@ -511,7 +511,7 @@
             "sourceIds": [
               "vungtau_image_bach_dinh"
             ],
-            "year": "2014",
+            "dateLabel": "ảnh tư liệu, ngày chụp chưa xác nhận",
             "note": "Ảnh tư liệu năm 2014; công trình nhìn qua tán cây.",
             "verification": {
               "status": "verified",
@@ -956,7 +956,7 @@
             "sourceIds": [
               "vungtau_image_nghinh_phong_2026"
             ],
-            "year": "2026",
+            "dateLabel": "ngày chụp chưa xác nhận",
             "note": "Ảnh chụp năm 2026.",
             "verification": {
               "status": "verified",
@@ -1224,7 +1224,7 @@
             "sourceIds": [
               "vungtau_image_tuong_chua_2026"
             ],
-            "year": "2026",
+            "dateLabel": "ngày chụp chưa xác nhận",
             "note": "Tượng Chúa Kitô Vua và khu vực Núi Nhỏ, ảnh từ trên cao năm 2026.",
             "verification": {
               "status": "verified",
