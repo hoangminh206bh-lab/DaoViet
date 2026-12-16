@@ -219,3 +219,8 @@
   .interest-chip,
   .personal-card-image-link img { transition: none; }
 }
+
+/* Compact, data-independent region links remain available before catalog scripts finish. */
+.home-static-region-card .region-body { padding: 18px; }
+.home-static-region-card .region-actions { padding-top: 14px; }
+.region-retry { margin-left: 6px; background: rgba(8,13,32,.44); font: inherit; cursor: pointer; }

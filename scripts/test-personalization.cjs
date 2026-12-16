@@ -99,6 +99,32 @@ assert.deepEqual(core.sanitizeState({ version: 99, selectedInterests: ['am-thuc'
 const serialized = core.serializeState(sanitized, options);
 assert.deepEqual(core.sanitizeState(serialized, options), sanitized, 'serialized IDs and region should survive a reload round-trip');
 assert.deepEqual(Object.keys(JSON.parse(serialized)).sort(), ['favorites', 'region', 'selectedInterests', 'version']);
+
+const historyEntry = core.makeHistoryEntry({ privateNote: 'must not enter browser history', favoriteKeys: ['dalat:ga'] }, 'results', {
+  selectedInterests: ['am-thuc', 'unknown-tag', 'thien-nhien', 'am-thuc'], region: 'dalat', favorites: ['dalat:ga']
+}, REGION_IDS);
+assert.deepEqual(Object.keys(historyEntry).sort(), [core.HISTORY_SNAPSHOT_KEY, core.HISTORY_VIEW_KEY].sort(), 'history entries must whitelist only view and sanitized filter snapshot');
+assert.deepEqual(historyEntry[core.HISTORY_SNAPSHOT_KEY], {
+  version: 1, selectedInterests: ['thien-nhien', 'am-thuc'], region: 'dalat'
+}, 'history snapshots should canonicalize known interest IDs and exclude favorites/other data');
+const detailFocusEntry = core.setHistoryReturnFocus(historyEntry, { placeKey: 'dalat:ga', target: 'image' }, REGION_IDS);
+assert.deepEqual(core.readHistoryEntry(detailFocusEntry, REGION_IDS), {
+  view: 'results',
+  snapshot: { version: 1, selectedInterests: ['thien-nhien', 'am-thuc'], region: 'dalat' },
+  returnFocus: { placeKey: 'dalat:ga', target: 'image' }
+});
+assert.equal(core.readHistoryEntry(core.setHistoryReturnFocus(historyEntry, { placeKey: 'other-region:ga', target: 'image' }, REGION_IDS), REGION_IDS).returnFocus, null);
+assert.deepEqual(core.readHistoryEntry(core.setHistoryReturnFocus(historyEntry, { target: 'results-favorites', email: 'not-stored' }, REGION_IDS), REGION_IDS).returnFocus, { target: 'results-favorites' });
+assert.equal(core.readHistoryEntry(core.setHistoryReturnFocus(historyEntry, { target: 'arbitrary-selector' }, REGION_IDS), REGION_IDS).returnFocus, null);
+assert.deepEqual(core.readHistoryEntry(core.clearHistoryReturnFocus(detailFocusEntry), REGION_IDS).returnFocus, null);
+const untrustedHistory = core.readHistoryEntry({
+  [core.HISTORY_VIEW_KEY]: 'results',
+  [core.HISTORY_SNAPSHOT_KEY]: { version: 1, selectedInterests: ['unknown-tag', 'am-thuc', 'am-thuc'], region: 'not-a-region', favorites: ['dalat:ga'], placeName: 'must not survive' },
+  [core.HISTORY_RETURN_FOCUS_KEY]: { placeKey: 'dalat:bad-id!', target: 'image' },
+  privateNote: 'must not survive'
+}, REGION_IDS);
+assert.deepEqual(untrustedHistory, { view: 'results', snapshot: { version: 1, selectedInterests: ['am-thuc'], region: 'all' }, returnFocus: null });
+
 const reset = core.sanitizeState({ ...sanitized, selectedInterests: [], region: 'all' }, options);
 assert.deepEqual(reset.favorites, sanitized.favorites, 'clearing preferences/region must not clear favorites');
 

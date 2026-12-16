@@ -7,6 +7,14 @@
 
   var VERSION = 1;
   var STORAGE_KEY = 'dao-viet.personalization.v1';
+  var HISTORY_VIEW_KEY = 'daoVietPersonalizationView';
+  var HISTORY_SNAPSHOT_KEY = 'daoVietPersonalizationSnapshot';
+  var HISTORY_RETURN_FOCUS_KEY = 'daoVietPersonalizationReturnFocus';
+  var HISTORY_VIEWS = ['form', 'results', 'favorites'];
+  var PLACE_FOCUS_TARGETS = ['image', 'title', 'details'];
+  var HISTORY_FOCUS_TARGETS = PLACE_FOCUS_TARGETS.concat([
+    'results-favorites', 'results-edit', 'form-favorites', 'form-submit', 'favorites-return'
+  ]);
   var INTEREST_IDS = ['thien-nhien', 'chup-anh', 'yen-tinh', 'phieu-luu', 'van-hoa', 'am-thuc'];
   var DEFAULT_REGIONS = ['dalat', 'vung-tau'];
   var idPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -14,6 +22,12 @@
   var nameCollator = typeof Intl !== 'undefined' && Intl.Collator
     ? new Intl.Collator('vi', { sensitivity: 'base', numeric: true })
     : null;
+
+  function validRegions(regionIds) {
+    return Array.isArray(regionIds)
+      ? regionIds.filter(function (id) { return typeof id === 'string' && idPattern.test(id); })
+      : DEFAULT_REGIONS.slice();
+  }
 
   function uniqueAllowed(values, allowed) {
     var seen = Object.create(null);
@@ -33,8 +47,8 @@
 
   function sanitizeState(input, options) {
     options = options || {};
-    var regions = Array.isArray(options.regionIds) ? options.regionIds.filter(function (id) { return typeof id === 'string' && idPattern.test(id); }) : DEFAULT_REGIONS;
-    var validRegions = ['all'].concat(regions);
+    var regions = validRegions(options.regionIds);
+    var validRegionsList = ['all'].concat(regions);
     var placeKeys = Array.isArray(options.placeKeys) ? new Set(options.placeKeys) : null;
     var parsed = parseInput(input);
     var empty = { version: VERSION, selectedInterests: [], region: 'all', favorites: [] };
@@ -43,7 +57,7 @@
     var selectedInterests = Array.isArray(parsed.selectedInterests)
       ? uniqueAllowed(parsed.selectedInterests, INTEREST_IDS)
       : [];
-    var region = typeof parsed.region === 'string' && validRegions.indexOf(parsed.region) !== -1 ? parsed.region : 'all';
+    var region = typeof parsed.region === 'string' && validRegionsList.indexOf(parsed.region) !== -1 ? parsed.region : 'all';
     var favorites = [];
     var seen = Object.create(null);
     if (Array.isArray(parsed.favorites)) {
@@ -61,6 +75,73 @@
 
   function serializeState(state, options) {
     return JSON.stringify(sanitizeState(state, options));
+  }
+
+  function historySnapshot(state, regionIds) {
+    var clean = sanitizeState({
+      version: VERSION,
+      selectedInterests: state && state.selectedInterests,
+      region: state && state.region,
+      favorites: []
+    }, { regionIds: regionIds });
+    return {
+      version: VERSION,
+      selectedInterests: INTEREST_IDS.filter(function (id) { return clean.selectedInterests.indexOf(id) !== -1; }),
+      region: clean.region
+    };
+  }
+
+  function sanitizeReturnFocus(rawFocus, regionIds) {
+    if (!rawFocus || typeof rawFocus !== 'object' || Array.isArray(rawFocus) ||
+        typeof rawFocus.target !== 'string' || HISTORY_FOCUS_TARGETS.indexOf(rawFocus.target) === -1) return null;
+    if (PLACE_FOCUS_TARGETS.indexOf(rawFocus.target) === -1) return { target: rawFocus.target };
+    if (typeof rawFocus.placeKey !== 'string') return null;
+    var match = favoritePattern.exec(rawFocus.placeKey);
+    if (!match || validRegions(regionIds).indexOf(match[1]) === -1) return null;
+    return { placeKey: rawFocus.placeKey, target: rawFocus.target };
+  }
+
+  function makeHistoryEntry(previous, view, state, regionIds) {
+    // Deliberately whitelist this page's history fields: never put form values,
+    // favorites, place names, or arbitrary caller data into a history entry.
+    var entry = {};
+    entry[HISTORY_VIEW_KEY] = HISTORY_VIEWS.indexOf(view) !== -1 ? view : 'form';
+    entry[HISTORY_SNAPSHOT_KEY] = historySnapshot(state, regionIds);
+    return entry;
+  }
+
+  function readHistoryEntry(entry, regionIds) {
+    var source = entry && typeof entry === 'object' && !Array.isArray(entry) ? entry : {};
+    var view = HISTORY_VIEWS.indexOf(source[HISTORY_VIEW_KEY]) !== -1 ? source[HISTORY_VIEW_KEY] : 'form';
+    var rawSnapshot = source[HISTORY_SNAPSHOT_KEY];
+    var snapshot = rawSnapshot && typeof rawSnapshot === 'object' && !Array.isArray(rawSnapshot) && rawSnapshot.version === VERSION
+      ? historySnapshot(rawSnapshot, regionIds)
+      : null;
+    return {
+      view: view,
+      snapshot: snapshot,
+      returnFocus: sanitizeReturnFocus(source[HISTORY_RETURN_FOCUS_KEY], regionIds)
+    };
+  }
+
+  function setHistoryReturnFocus(entry, focus, regionIds) {
+    var source = entry && typeof entry === 'object' && !Array.isArray(entry) ? entry : {};
+    var next = {};
+    var info = readHistoryEntry(source, regionIds);
+    next[HISTORY_VIEW_KEY] = info.view;
+    if (info.snapshot) next[HISTORY_SNAPSHOT_KEY] = info.snapshot;
+    var safeFocus = sanitizeReturnFocus(focus, regionIds);
+    if (safeFocus) next[HISTORY_RETURN_FOCUS_KEY] = safeFocus;
+    return next;
+  }
+
+  function clearHistoryReturnFocus(entry, regionIds) {
+    var source = entry && typeof entry === 'object' && !Array.isArray(entry) ? entry : {};
+    var info = readHistoryEntry(source, regionIds);
+    var next = {};
+    next[HISTORY_VIEW_KEY] = info.view;
+    if (info.snapshot) next[HISTORY_SNAPSHOT_KEY] = info.snapshot;
+    return next;
   }
 
   function compareNames(left, right) {
@@ -152,9 +233,18 @@
   return {
     VERSION: VERSION,
     STORAGE_KEY: STORAGE_KEY,
+    HISTORY_VIEW_KEY: HISTORY_VIEW_KEY,
+    HISTORY_SNAPSHOT_KEY: HISTORY_SNAPSHOT_KEY,
+    HISTORY_RETURN_FOCUS_KEY: HISTORY_RETURN_FOCUS_KEY,
+    HISTORY_FOCUS_TARGETS: HISTORY_FOCUS_TARGETS.slice(),
     INTEREST_IDS: INTEREST_IDS.slice(),
     sanitizeState: sanitizeState,
     serializeState: serializeState,
+    historySnapshot: historySnapshot,
+    makeHistoryEntry: makeHistoryEntry,
+    readHistoryEntry: readHistoryEntry,
+    setHistoryReturnFocus: setHistoryReturnFocus,
+    clearHistoryReturnFocus: clearHistoryReturnFocus,
     rankPlaces: rankPlaces,
     createStorage: createStorage
   };

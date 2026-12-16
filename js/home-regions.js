@@ -34,7 +34,6 @@
       showFailure();
       return;
     }
-    rendered = true;
     if (validRegions.length !== built.length) console.error('[Dạo Việt] Chưa nạp được một vùng đất.', built.map(function (item) { return [item.region.id, item.count]; }));
 
     var totalPlaces = validRegions.reduce(function (sum, item) { return sum + item.count; }, 0);
@@ -123,6 +122,7 @@
       return card;
     });
     grid.replaceChildren.apply(grid, cards);
+    rendered = true;
 
     if (upcomingRoot) {
       upcomingRoot.hidden = !UPCOMING.length;
@@ -171,14 +171,19 @@
 
   function showFailure() {
     if (rendered) return;
-    var message = el('p', 'home-fallback', 'Chưa tải được danh sách vùng đất. Hãy thử lại hoặc tải lại trang.');
-    var retry = el('button', 'region-retry', 'Thử tải lại');
+    var status = document.getElementById('region-fallback-status');
+    if (!status) return;
+    var retry = el('button', 'region-retry region-btn', 'Thử tải lại');
     retry.type = 'button';
     retry.addEventListener('click', function () {
       loadingRequested = false;
+      status.textContent = 'Đang thử tải danh sách vùng đất…';
       requestData();
     });
-    grid.replaceChildren(message, retry);
+    status.replaceChildren(
+      document.createTextNode('Chưa tải được dữ liệu. Các đường dẫn tổng quan và tour ở trên vẫn dùng được. '),
+      retry
+    );
   }
 
   function requestData() {

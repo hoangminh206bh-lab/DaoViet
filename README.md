@@ -49,6 +49,8 @@ node scripts/check-vung-tau-data.js       # kiểm dữ liệu Vũng Tàu (8 đ�
 node scripts/check-destinations-count.cjs # đếm 23 địa danh và nhóm từ dữ liệu thật
 node scripts/check-personalization-data.cjs # kiểm 23 lý do, ảnh và sáu ID sở thích chung
 node scripts/test-personalization.cjs    # oracle 189 tổ hợp + kiểm lưu trạng thái cục bộ
+node scripts/test-personalization-history.cjs # Back/Forward, reload, kết quả và focus theo từng entry
+node scripts/test-home-region-fallback.cjs # JS tắt + chặn riêng từng tệp dữ liệu vùng đất
 node scripts/build-destinations.cjs       # sinh lại 23 trang chi tiết sau khi đổi dữ liệu
 ```
 
