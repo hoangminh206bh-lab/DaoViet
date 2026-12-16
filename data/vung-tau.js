@@ -27,7 +27,6 @@
     places: [
       {
         id: 'bai-sau',
-        photoReferenceId: "vungtau_photo_ref_bai_sau",
         destinationId: 'vung-tau',
         name: 'Bãi Sau',
         mapsSearch: { query: 'Bãi Sau, Vũng Tàu', note: 'Kiểm tra 15/12/2026 qua Google Maps (xem hạn chế): kết quả tên Back beach, đánh giá 4,4. Đây là liên kết tìm theo tên, không phải vị trí đã xác minh.' },
@@ -66,7 +65,7 @@
             verification: { status: 'partial', checkedOn: '2026-12-15', note: 'Báo BR-VT (4/2025) trả lỗi khi mở lại ngày 15/12/2026; chưa xác nhận lại.' },
           },
         ],
-        media: [],
+        media: [{"role": "primary", "file": "images/vung-tau/bai-sau-2023.webp", "alt": "Bờ biển Bãi Sau gần Hòn Bà, Vũng Tàu.", "width": 1280, "height": 960, "author": "Willyvu", "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E1%BA%A2nh_%C4%91%E1%BA%B9p_V%C5%A9ng_T%C3%A0u_-_Bi%E1%BB%83n_b%C3%A3i_sau_-_G%E1%BA%A7n_H%C3%B2n_B%C3%A0.jpg", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "rightsStatus": "approved", "sourceIds": ["vungtau_image_bai_sau_2023"], "year": "2023", "note": "Ảnh tư liệu Bãi Sau gần Hòn Bà, tháng 4/2023, trước đợt chỉnh trang đường Thùy Vân.", "verification": {"status": "verified", "checkedOn": "2026-12-16", "note": "Đã mở ảnh, đối chiếu hồ sơ Wikimedia Commons và kích thước WebP. Ảnh tư liệu; ghi đúng năm chụp, không mô tả hiện trạng sau chỉnh trang."}}],
         sources: ['vnat_vung_tau_48h', 'bai_sau_safety_2025'],
         verification: {
           status: 'editorial_research',
@@ -76,7 +75,6 @@
       },
       {
         id: 'thap-quang-truong-tam-thang',
-        photoReferenceId: "vungtau_photo_ref_tam_thang",
         destinationId: 'vung-tau',
         name: 'Tháp và Quảng trường Tam Thắng',
         mapsSearch: { query: 'Quảng trường Tam Thắng, Vũng Tàu', note: 'Kiểm tra 15/12/2026 qua Google Maps (xem hạn chế): kết quả tên Tam Thang Square, đánh giá 4,8; khớp tên với quảng trường trong OSM. Đây là liên kết tìm theo tên, không phải vị trí đã xác minh.' },
@@ -115,7 +113,7 @@
             verification: { status: 'source_checked', checkedOn: '2026-12-15' },
           },
         ],
-        media: [],
+        media: [{"role": "primary", "file": "images/vung-tau/tam-thang-2026.webp", "alt": "Tháp Tam Thắng nhìn từ phía quảng trường Vũng Tàu.", "width": 1600, "height": 1200, "author": "Hoang1708", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Th%C3%A1p_Tam_Th%E1%BA%AFng,_chi%E1%BB%81u_17-01-2026.png", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "rightsStatus": "approved", "sourceIds": ["vungtau_image_tam_thang_2026"], "year": "2026", "note": "Tháp Tam Thắng nhìn từ quảng trường, ảnh năm 2026.", "verification": {"status": "verified", "checkedOn": "2026-12-16", "note": "Đã mở ảnh, đối chiếu hồ sơ Wikimedia Commons và kích thước WebP. Giấy phép trên hồ sơ áp dụng cho ảnh; dùng để giới thiệu địa danh, không dùng cho quảng cáo hay thương mại."}, "useContext": "noncommercial-editorial"}],
         sources: ['tamthang_sggp_2025', 'tamthang_tinnhanh_2025'],
         verification: {
           status: 'editorial_research',
@@ -198,7 +196,6 @@
 
       {
         id: 'bai-truoc',
-        photoReferenceId: "vungtau_photo_ref_bai_truoc",
         destinationId: 'vung-tau',
         name: 'Bãi Trước',
         mapsSearch: { query: 'Bãi Trước, Vũng Tàu', note: 'Kiểm tra 15/12/2026 qua Google Maps (xem hạn chế): kết quả tên Front Beach, đánh giá 4,5. Đây là liên kết tìm theo tên, không phải vị trí đã xác minh.' },
@@ -212,7 +209,7 @@
         },
         location: { address: { text: 'Dải bờ biển Bãi Trước; nguồn VNAT nhắc tuyến ven biển Trần Phú và Quang Trung.', sourceIds: ['vnat_vung_tau_48h', 'vnat_city_vung_tau_2021'], verification: { status: 'partial', checkedOn: '2026-12-12', note: 'Chưa xác định pin tuyến đi bộ/lối vào cụ thể.' } } },
         facts: [{ id: 'bai-truoc-urban-waterfront', text: "Phường Vũng Tàu đang chỉnh trang công viên Bãi Trước; Ban Quản lý dự án dự kiến đưa công trình vào phục vụ từ 1/1/2027. Đây là kế hoạch, chưa phải xác nhận đã mở lại.", kind: 'source_fact', sourceIds: ["ttbc_hcm_bai_truoc_2026"], verification: { status: 'source_checked', checkedOn: '2026-12-15' } }],
-        media: [], sources: ['vnat_vung_tau_48h', 'vnat_city_vung_tau_2021'],
+        media: [{"role": "primary", "file": "images/vung-tau/bai-truoc-2022.webp", "alt": "Vịnh Bãi Trước nhìn từ Núi Lớn, Vũng Tàu.", "width": 1280, "height": 853, "author": "NDTK08", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bai_Truoc_Vung_Tau.jpg", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0/", "rightsStatus": "approved", "sourceIds": ["vungtau_image_bai_truoc_2022"], "year": "2022", "note": "Ảnh tư liệu nhìn Bãi Trước từ Núi Lớn, tháng 5/2022; không phải hiện trạng sau chỉnh trang công viên.", "verification": {"status": "verified", "checkedOn": "2026-12-16", "note": "Đã mở ảnh, đối chiếu hồ sơ Wikimedia Commons và kích thước WebP. Ảnh tư liệu; ghi đúng năm chụp, không mô tả hiện trạng sau chỉnh trang."}}], sources: ['vnat_vung_tau_48h', 'vnat_city_vung_tau_2021'],
         verification: { status: 'editorial_research', checkedOn: '2026-12-12', note: 'Chưa khảo sát lối đi, pin tuyến, access, tiện ích hoặc ảnh/quyền.' },
       },
       {
@@ -284,7 +281,6 @@
       },
       {
         id: 'tuong-chua-kito-vua',
-        photoReferenceId: "vungtau_photo_ref_tuong_chua",
         destinationId: 'vung-tau',
         name: 'Tượng Chúa Kitô Vua',
         mapsSearch: { query: 'Tượng Chúa Kitô Vua, Vũng Tàu', note: 'Kiểm tra 15/12/2026 qua Google Maps (xem hạn chế): đánh giá 4,6. Đây là liên kết tìm theo tên.' },
@@ -314,7 +310,7 @@
           ],
           safetyNotes: [{ text: 'Đường đá trơn khi mưa; VUTAGO khuyên hạn chế đi vào mùa mưa.', kind: 'source_fact', sourceIds: ['vutago_tuong_chua_2026'], verification: { status: 'source_checked', checkedOn: '2026-12-15' } }],
         },
-        media: [], sources: ['vnat_vung_tau_48h'],
+        media: [{"role": "primary", "file": "images/vung-tau/tuong-chua-2026.webp", "alt": "Tượng Chúa Kitô Vua từ trên cao, phía sau là sườn núi và phố Vũng Tàu.", "width": 1600, "height": 900, "author": "Chuhai07", "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E1%BA%A2nh_ch%E1%BB%A5p_t%E1%BB%AB_tr%C3%AAn_cao_T%C6%B0%E1%BB%A3ng_Ch%C3%BAa_Kit%C3%B4_Vua_TPVT_05022026.jpg", "license": "CC0 1.0", "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/", "rightsStatus": "approved", "sourceIds": ["vungtau_image_tuong_chua_2026"], "year": "2026", "note": "Tượng Chúa Kitô Vua và khu vực Núi Nhỏ, ảnh từ trên cao năm 2026.", "verification": {"status": "verified", "checkedOn": "2026-12-16", "note": "Đã mở ảnh, đối chiếu hồ sơ Wikimedia Commons và kích thước WebP. Giấy phép trên hồ sơ áp dụng cho ảnh; dùng để giới thiệu địa danh, không dùng cho quảng cáo hay thương mại."}, "useContext": "noncommercial-editorial"}], sources: ['vnat_vung_tau_48h'],
         verification: { status: 'editorial_research', checkedOn: '2026-12-12', note: 'Giờ và quy định đã đối chiếu nguồn 2022–2026, chưa xác nhận với Ban quản lý. Nút chỉ đường là liên kết của Trung tâm; tọa độ tượng không dùng như lối vào. Ảnh/quyền chưa có (chờ Dot).' },
       },
       {
@@ -360,6 +356,10 @@
       },
     ],
     sources: [
+      {"id": "vungtau_image_bai_sau_2023", "title": "Bờ biển Bãi Sau gần Hòn Bà, Vũng Tàu.", "publisher": "Wikimedia Commons", "url": "https://commons.wikimedia.org/wiki/File:%E1%BA%A2nh_%C4%91%E1%BA%B9p_V%C5%A9ng_T%C3%A0u_-_Bi%E1%BB%83n_b%C3%A3i_sau_-_G%E1%BA%A7n_H%C3%B2n_B%C3%A0.jpg", "checkedOn": "2026-12-16", "scope": "Ảnh tư liệu; ghi đúng năm chụp, không mô tả hiện trạng sau chỉnh trang."},
+      {"id": "vungtau_image_bai_truoc_2022", "title": "Vịnh Bãi Trước nhìn từ Núi Lớn, Vũng Tàu.", "publisher": "Wikimedia Commons", "url": "https://commons.wikimedia.org/wiki/File:Bai_Truoc_Vung_Tau.jpg", "checkedOn": "2026-12-16", "scope": "Ảnh tư liệu; ghi đúng năm chụp, không mô tả hiện trạng sau chỉnh trang."},
+      {"id": "vungtau_image_tam_thang_2026", "title": "Tháp Tam Thắng nhìn từ phía quảng trường Vũng Tàu.", "publisher": "Wikimedia Commons", "url": "https://commons.wikimedia.org/wiki/File:Th%C3%A1p_Tam_Th%E1%BA%AFng,_chi%E1%BB%81u_17-01-2026.png", "checkedOn": "2026-12-16", "scope": "Giấy phép trên hồ sơ áp dụng cho ảnh; dùng để giới thiệu địa danh, không dùng cho quảng cáo hay thương mại."},
+      {"id": "vungtau_image_tuong_chua_2026", "title": "Tượng Chúa Kitô Vua từ trên cao, phía sau là sườn núi và phố Vũng Tàu.", "publisher": "Wikimedia Commons", "url": "https://commons.wikimedia.org/wiki/File:%E1%BA%A2nh_ch%E1%BB%A5p_t%E1%BB%AB_tr%C3%AAn_cao_T%C6%B0%E1%BB%A3ng_Ch%C3%BAa_Kit%C3%B4_Vua_TPVT_05022026.jpg", "checkedOn": "2026-12-16", "scope": "Giấy phép trên hồ sơ áp dụng cho ảnh; dùng để giới thiệu địa danh, không dùng cho quảng cáo hay thương mại."},
       {
         id: 'vnat_vung_tau_48h',
         title: 'What to do in Vung Tau in 48 hours?',
@@ -434,10 +434,6 @@
       },
       { id: 'vungtau_image_bach_dinh', title: 'Ảnh bach-dinh trên Wikimedia Commons', publisher: 'Wikimedia Commons', url: 'https://commons.wikimedia.org/wiki/File:Bach_dinh,_duong_Tran_phu,_tp_Vung_tau,_Vietnam_-_panoramio.jpg', publishedOn: '2014', checkedOn: '2026-12-15', scope: 'trungydang; CC BY 3.0; ảnh gốc được người dùng cung cấp và đối chiếu.' },
       { id: 'vungtau_image_hai_dang_2012', title: 'Vung Tau lighthouse.JPG', publisher: 'Wikimedia Commons', url: "https://commons.wikimedia.org/wiki/File:Vung_Tau_lighthouse.JPG", publishedOn: '2012-12-03', checkedOn: '2026-12-15', scope: 'BrightRaven; CC BY 3.0; ảnh tư liệu, đã giảm kích thước và chuyển WebP.' },
-      { id: "vungtau_photo_ref_bai_sau", title: "Toàn cảnh Bãi Sau sáng 1/9/2026", publisher: "Báo Nhân Dân", url: "https://nhandan.vn/bien-vung-tau-dong-kin-du-khach-post985798.html", publishedOn: "2026-09-01", checkedOn: '2026-12-15', scope: "Ảnh Lê Đình Thìn; chụp sau đợt chỉnh trang đường Thùy Vân, dẫn độc giả tới bài ảnh gốc." },
-      { id: "vungtau_photo_ref_bai_truoc", title: "Bãi Trước nhìn từ Núi Nhỏ", publisher: "Tuổi Trẻ", url: "https://tuoitre.vn/cai-tao-mo-rong-duong-len-ngon-hai-dang-co-o-vung-tau-100260707142336259.htm", publishedOn: "2026-07-07", checkedOn: '2026-12-15', scope: "Ảnh A Lộc đăng tháng 7/2026; không thể hiện công viên sau chỉnh trang cuối năm." },
-      { id: "vungtau_photo_ref_tam_thang", title: "Tháp Tam Thắng chiều 17/1/2026", publisher: "Wikimedia Commons", url: "https://commons.wikimedia.org/wiki/File:Th%C3%A1p_Tam_Th%E1%BA%AFng,_chi%E1%BB%81u_17-01-2026.png", publishedOn: "2026-12-08", checkedOn: '2026-12-15', scope: "Ảnh Hoang1708; xem tại nguồn. Không suy quyền công trình từ giấy phép của nhiếp ảnh gia." },
-      { id: "vungtau_photo_ref_tuong_chua", title: "Tượng Chúa Kitô Vua nhìn từ trên cao", publisher: "Hello HCM", url: "https://hello.hochiminhcity.gov.vn/vi/discover/tuong-chua-kito-vua", checkedOn: '2026-12-15', scope: "Ảnh Chuhai07 năm 2026 được ghi nguồn tại cổng du lịch; liên kết tới nguồn, không sao chép." },
       { id: 'vungtau_image_hai_dang', title: 'Ảnh hai-dang-vung-tau trên Wikimedia Commons', publisher: 'Wikimedia Commons', url: 'https://commons.wikimedia.org/wiki/File:H%E1%BA%A3i_%C4%91%C4%83ng_V%C5%A9ng_T%C3%A0u.JPG', publishedOn: '2010', checkedOn: '2026-12-15', scope: 'Hoangvantoanajc; CC BY-SA 3.0; ảnh gốc được người dùng cung cấp và đối chiếu.' },
       { id: 'vungtau_image_nghinh_phong', title: 'Ảnh mui-nghinh-phong trên Wikimedia Commons', publisher: 'Wikimedia Commons', url: 'https://commons.wikimedia.org/wiki/File:M%C5%A9i_Nghinh_Phong.JPG', publishedOn: '2010', checkedOn: '2026-12-15', scope: 'Hoangvantoanajc; CC BY-SA 3.0; ảnh gốc được người dùng cung cấp và đối chiếu.' },
       { id: 'vungtau_image_dinh_thang_tam', title: 'Ảnh dinh-than-thang-tam trên Wikimedia Commons', publisher: 'Wikimedia Commons', url: 'https://commons.wikimedia.org/wiki/File:%C4%90%C3%ACnh_Th%E1%BA%AFng_Tam_ng%C3%A0y_18_th%C3%A1ng_5_n%C4%83m_2014_(C%E1%BB%95ng_v%C3%A0o).jpg', publishedOn: '2014', checkedOn: '2026-12-15', scope: 'Phương Huy; CC BY-SA 4.0; ảnh gốc được người dùng cung cấp và đối chiếu.' },

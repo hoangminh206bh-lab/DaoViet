@@ -9,18 +9,20 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/vung-tau.css">
-  <link rel="stylesheet" href="css/vung-tau-detail.css">
+  <link rel="stylesheet" href="css/vung-tau.css?v=20261216-major1">
+  <link rel="stylesheet" href="css/vung-tau-detail.css?v=20261216-major1">
+  <link rel="stylesheet" href="css/navigation.css?v=20261216-major1">
+  <link rel="stylesheet" href="css/experience.css?v=20261216-major1">
 </head>
 <body class="vt-detail-page">
   <header class="vt-site-header">
+    <a id="detail-return" class="vt-header-return dv-return" href="vung-tau.html">← Các địa danh Vũng Tàu</a>
     <a class="vt-wordmark" href="index.html" aria-label="Dạo Việt — trang chủ">DẠO VIỆT</a>
-    <a id="detail-return" class="vt-header-return" href="vung-tau.html">← Các địa danh Vũng Tàu</a>
   </header>
   <main id="detail-main" class="vtd-main" tabindex="-1">
     <div id="detail-error" class="vtd-error" hidden role="alert">
       <p class="vt-eyebrow">Chưa tìm thấy điểm dừng</p>
-      <h1>Địa danh này chưa có trong danh sách.</h1>
+      <h2>Địa danh này chưa có trong danh sách.</h2>
       <p>Hãy quay lại danh sách Vũng Tàu để chọn một địa danh hợp lệ.</p>
       <a id="error-return" class="vtd-back" href="vung-tau.html">← Quay lại danh sách</a>
     </div>
@@ -33,14 +35,14 @@
         <div id="detail-groups" class="vt-tags" aria-label="Nhóm địa danh"></div>
         <div id="detail-maps" class="vtd-maps" hidden></div>
       </header>
-      <div id="detail-media"></div>
-      <p id="detail-photo-reference" hidden></p>
       <section id="practical-section" class="vtd-section vtd-practical" aria-labelledby="practical-heading" hidden>
-        <p class="vt-eyebrow">Đã đối chiếu nguồn</p>
-        <h2 id="practical-heading">Thông tin thực tế</h2>
-        <p class="vtd-practical-intro">Giờ và giá chưa xác nhận với đơn vị quản lý; kiểm tra lại trước khi đi. Nguồn và ghi chú ở cuối trang.</p>
+        
+        <h2 id="practical-heading">Thông tin tham quan</h2>
+        <p class="vtd-practical-intro">Giờ và chi phí có thể thay đổi. Xem nguồn tham khảo bên dưới.</p>
         <ul id="detail-practical" class="vtd-practical-list"></ul>
       </section>
+      <div id="detail-media"></div>
+      <p id="detail-photo-reference" hidden></p>
       <div class="vtd-columns">
         <section id="experience-section" class="vtd-section" aria-labelledby="experience-heading">
           <p class="vt-eyebrow">Một cách để khám phá</p>
@@ -61,10 +63,10 @@
       <section id="sources-section" class="vtd-sources" aria-labelledby="sources-heading" hidden>
         <h2 id="sources-heading">Nguồn tham khảo</h2>
         <ol id="detail-sources"></ol>
-        <div id="verification-notes" class="vtd-verification-notes" hidden>
-          <h3>Ghi chú xác minh</h3>
+        <details id="verification-notes" class="vtd-verification-notes" hidden>
+          <summary>Chi tiết đối chiếu nguồn</summary>
           <ul id="detail-verification-notes"></ul>
-        </div>
+        </details>
       </section>
       <section id="image-attributions" class="vtd-sources vtd-image-attributions" aria-labelledby="image-attributions-heading" hidden>
         <h2 id="image-attributions-heading">Ảnh và ghi công</h2>
@@ -77,7 +79,7 @@
     <a href="lienhe.html">Liên hệ</a>
     <span>Dạo Việt — Đi chậm, nhìn kỹ.</span>
   </footer>
-  <script src="data/vung-tau.js"></script>
-  <script src="js/vung-tau-detail.js"></script>
+  <script src="data/vung-tau.js?v=20261216-major1"></script>
+  <script src="js/vung-tau-detail.js?v=20261216-major1"></script>
 </body>
 </html>

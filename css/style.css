@@ -722,3 +722,11 @@ main { position: relative; z-index: 1; }
   .card-img img { height: auto; }
   .card h2 { font-size: 1.42rem; }
 }
+
+.dv-no-webgl .card{opacity:1!important;transform:none!important}
+.dv-tour-picker{display:flex;justify-content:center;gap:10px;align-items:center;flex-wrap:wrap;margin:16px auto;color:#e0e7fa}
+.dv-tour-picker select{max-width:90%;min-height:44px;padding:8px 12px;background:#17223c;color:#fff;border:1px solid #a88a54;border-radius:8px;font:inherit}
+.dv-tour-credits{margin:20px auto;text-align:left;max-width:800px;padding:12px;color:#dbe5fa;line-height:1.6}
+.dv-tour-credits summary{cursor:pointer}
+.dv-tour-credits a{color:#f6c453}
+.landmark{scroll-margin-top:58px}

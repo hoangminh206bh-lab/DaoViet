@@ -5,7 +5,7 @@
   var rawQuery = window.location.search;
   if (rawQuery.charAt(0) === '?') rawQuery = rawQuery.substring(1);
   var query = rawQuery.split('&');
-  var requestedId = '';
+  var requestedId = document.body.dataset.placeId || '';
   var from3d = false;
   var returnGroup = '';
   for (var q = 0; q < query.length; q += 1) {
@@ -43,7 +43,7 @@
         url: credit.sourceUrl,
         license: credit.license,
         licenseUrl: credit.licenseUrl,
-        note: credit.modification ? 'Bản hiển thị: ' + credit.modification : ''
+        note: 'Ảnh đã được tối ưu để hiển thị trên web.'
       };
     }
     return {
@@ -96,7 +96,7 @@
   if (!entry) {
     main.innerHTML = '<section class="not-found"><p class="eyebrow">ĐỊA DANH ĐÀ LẠT</p>' +
       '<h1>' + (requestedId ? 'Nội dung đang được chuẩn bị' : 'Chọn một địa danh để bắt đầu') + '</h1>' +
-      '<p>' + (requestedId ? 'Địa danh này chưa có trang chi tiết trong lượt bàn giao hiện tại.' : 'Trang này mở nội dung theo mã địa danh trong đường dẫn.') + '</p>' +
+      '<p>' + (requestedId ? 'Địa danh này chưa có trang chi tiết .' : 'Trang này mở nội dung theo mã địa danh trong đường dẫn.') + '</p>' +
       '<a href="dalat-3d.html">Trở lại hành trình 3D</a> · <a href="dalat.html">Xem danh sách Đà Lạt</a></section>';
     return;
   }
@@ -106,19 +106,28 @@
   if (from3d && returnGroup) {
     var tourGroup = (window.GROUPS || []).filter(function (group) { return group.id === returnGroup; })[0];
     var relativeIndex = tourGroup ? tourGroup.landmarks.indexOf(entry.id) : -1;
-    returnHref = 'dalat-3d.html?group=' + encodeURIComponent(returnGroup) + (relativeIndex >= 0 ? '#lm-' + (relativeIndex + 1) : '');
+    returnHref = 'dalat-3d.html?group=' + encodeURIComponent(returnGroup) + (relativeIndex >= 0 ? '#' + entry.stop : '');
   } else if (from3d) {
     returnHref = 'dalat-3d.html#' + entry.stop;
   } else {
-    returnHref = returnGroup ? 'dalat.html?group=' + encodeURIComponent(returnGroup) + '#group-results' : 'dalat.html';
+    returnHref = 'dalat.html' + (returnGroup ? '?group=' + encodeURIComponent(returnGroup) : '') + '#diem-' + entry.id;
   }
   if (returnLink) returnLink.href = returnHref;
   var topReturn = document.getElementById('top-return-link');
-  if (topReturn) topReturn.href = returnHref;
+  if (topReturn) {
+    topReturn.href = returnHref;
+    if (returnHref.indexOf('dalat-3d.html') === 0) {
+      topReturn.textContent = '← Quay lại hành trình 3D';
+      if (returnLink) returnLink.textContent = topReturn.textContent;
+    }
+  }
 
-  document.title = entry.name + ' | Dạo Việt';
+  document.title = entry.name + ' — Đà Lạt | Dạo Việt';
+  document.querySelector('meta[name=description]').content=entry.lead;
+  var canonical=document.querySelector('link[rel=canonical]')||document.createElement('link');
+  canonical.rel='canonical';canonical.href=new URL('dia-danh/dalat/'+entry.id+'.html',document.baseURI).href;document.head.appendChild(canonical);
   var facts = entry.facts.map(function (fact) { return '<li>' + escapeHtml(fact) + '</li>'; }).join('');
-  var contentSections = entry.sections.filter(function (section) { return section.kind !== 'sources'; });
+  var contentSections = entry.sections.filter(function (section) { return section.kind !== 'sources' && section.id !== 'thuc-te'; });
   var sourceSections = entry.sections.filter(function (section) { return section.kind === 'sources'; });
   var imageSources = buildImageSourceRows(entry);
   if (sourceSections.length) {
@@ -128,6 +137,7 @@
   }
   var cards = contentSections.map(sectionMarkup).join('');
   var sources = sourceSections.map(sectionMarkup).join('');
+  var practical=entry.sections.find(function(s){return s.id==='thuc-te';});
   // Keep descriptive captions under images; move all image attribution to the source section at page end.
   var publicImageCaption = /chưa xác minh|đang chờ xác minh/i.test(entry.imageCaption || '') ? '' : (entry.imageCaption || '');
   var heroCaption = publicImageCaption ? '<figcaption>' + escapeHtml(publicImageCaption) + '</figcaption>' : '';
@@ -143,10 +153,11 @@
   main.innerHTML = '<article class="page-wrap">' +
     '<nav class="breadcrumbs" aria-label="Đường dẫn"><a href="index.html">Dạo Việt</a><span aria-hidden="true">›</span><a href="dalat.html">Đà Lạt</a><span aria-hidden="true">›</span><a href="dalat-3d.html#' + escapeHtml(entry.stop) + '">' + escapeHtml(entry.name) + '</a></nav>' +
     '<header class="detail-hero"><div class="hero-copy"><p class="eyebrow">' + escapeHtml(entry.category) + '</p><h1>' + escapeHtml(entry.name) + '</h1>' +
-    '<p class="lede">' + escapeHtml(entry.lead) + '</p><ul class="quick-facts" aria-label="Thông tin nhanh">' + facts + '</ul></div>' +
+    '<p class="lede">' + escapeHtml(entry.lead) + '</p><ul class="quick-facts" aria-label="Thông tin nhanh">' + facts + '</ul><div class="dv-action-row"><a href="https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(entry.name + ', Đà Lạt, Lâm Đồng') + '" target="_blank" rel="noopener">Tìm trên bản đồ ↗</a><a href="dalat-3d.html#' + entry.stop + '">Khám phá 3D →</a></div></div>' +
     '<figure class="hero-image"><img src="' + escapeHtml(entry.image) + '" alt="' + escapeHtml(entry.imageAlt) + '" width="' + escapeHtml(entry.imageWidth || 1000) + '" height="' + escapeHtml(entry.imageHeight || 562) + '" fetchpriority="high">' + heroCaption + '</figure></header>' +
+    (practical ? '<section class="dv-practical"><h2>Thông tin tham quan</h2><p>' + escapeHtml(practical.text) + '</p><p><small>Giờ và giá có thể thay đổi. Xem nguồn cuối trang.</small></p></section>' : '') +
     (entry.experienceNote ? '<aside class="experience-note"><h2>Gợi ý trải nghiệm của Dạo Việt</h2><p>' + escapeHtml(entry.experienceNote) + '</p></aside>' : '') +
     secondaryGallery +
     '<div class="content-grid">' + cards + '</div>' +
-    '<div class="content-grid sources-grid">' + sources + '</div></article>';
+    '<details class="dv-credits"><summary>Nguồn tham khảo &amp; giấy phép ảnh</summary><div class="content-grid sources-grid">' + sources + '</div></details></article>';
 }());

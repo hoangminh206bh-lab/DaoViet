@@ -1,257 +1,102 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dạo Việt | Đà Lạt — Nhóm trải nghiệm</title>
-  <meta name="description" content="Khám phá Đà Lạt theo nhóm trải nghiệm: thiên nhiên, văn hóa và lịch sử, hoặc đi chậm thư giãn.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1026">
+  <meta name="description" content="Chọn một góc nhìn về Đà Lạt: hồ, rừng thông, kiến trúc và ẩm thực cùng Dạo Việt.">
+  <title>Đà Lạt — Đi chậm, nhìn kỹ | Dạo Việt</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/home.css?v=20261214b">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/vung-tau.css?v=20261216-major1">
   <style>
-    /* Dải breadcrumb: Dạo Việt › Đà Lạt */
-    .crumb-bar {
-      position: fixed;
-      top: 0; left: 0;
-      width: 100%;
-      height: 56px;
-      z-index: 40;
-      display: flex;
-      align-items: center;
-      padding: 0 14px;
-      background: rgba(8,12,28,.82);
-      -webkit-backdrop-filter: blur(10px);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(255,255,255,.07);
-    }
-    .btn-back {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      min-height: 44px;
-      padding: 0 16px;
-      border-radius: 999px;
-      border: 1px solid rgba(246,196,83,.5);
-      background: rgba(246,196,83,.1);
-      color: #f6c453;
-      font-size: .86rem;
-      font-weight: 600;
-      text-decoration: none;
-    }
-    .btn-back:hover, .btn-back:active { background: #f6c453; color: #0b1026; }
-    .crumbs {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      margin-left: 14px;
-      font-size: .84rem;
-      color: #8fa0d0;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .crumbs a { color: #c9d4f5; text-decoration: none; }
-    .crumbs a:hover { color: #f6c453; }
-    .crumb-sep { color: #5a6690; }
-    .crumb-cur { color: #f6c453; font-weight: 600; }
-    @media (max-width: 480px) { .crumbs { font-size: .78rem; margin-left: 10px; } }
-    [id] { scroll-margin-top: 66px; }
-    /* chừa chỗ cho thanh nút ở đầu trang */
-    .hero { padding-top: 74px; }
-    @media (max-width: 820px) {
-      .crumb-bar { height: 58px; }
-      .btn-back { font-size: .82rem; padding: 0 14px; }
-      .hero { padding-top: 70px; }
-    }
+    /* Layout specific to the Đà Lạt overview; detail pages share vung-tau.css. */
+    .vt-overview .vt-intro{width:min(1120px,100%);margin:auto;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);align-items:center;gap:clamp(20px,5vw,56px);padding:clamp(32px,5vw,65px) 24px 28px;text-align:left;background:none}
+    .vt-overview .vt-intro h1{font-size:clamp(2.8rem,6.8vw,5.75rem);margin:8px 0 14px}
+    .vt-overview .vt-lead{margin:0}
+    .vt-overview .vt-count{justify-content:flex-start;margin:18px 0 12px}
+    .vt-overview .vt-count strong{color:var(--vt-gold)}
+    .vt-hero-actions{display:flex;flex-wrap:wrap;gap:10px}
+    .vt-cta{display:inline-flex;justify-content:center;align-items:center;padding:10px 16px;min-height:44px;border:1px solid var(--vt-gold);border-radius:8px;background:var(--vt-gold);color:#241b10;text-decoration:none;font-size:.86rem;font-weight:700}
+    .vt-cta-alt{background:transparent;color:var(--vt-gold)}
+    .vt-cta:focus-visible,.vt-hero-art a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+    .vt-hero-art{margin:0;min-width:0}
+    .vt-hero-art img{display:block;width:100%;height:auto;max-height:315px;object-fit:cover;border-radius:14px}
+    .vt-hero-art figcaption{margin-top:6px;color:var(--vt-muted);font-size:.72rem;text-align:right}
+    .vt-overview .vt-places{padding-top:20px}
+    .vt-overview .vt-filters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+    .vt-overview .vt-filter{justify-content:space-between;min-width:0;border-radius:10px;text-align:left}
+    .vt-overview .vt-filter.is-active{border-color:var(--vt-gold);background:#332b24}
+    .vt-overview .vt-filter.is-active span,.vt-overview .vt-filter:hover{color:var(--vt-gold)}
+    .vt-overview .vt-filter span{flex:none}
+    .vt-overview .vt-card-open:focus-visible{outline-offset:-4px}
+    .vt-overview .vt-card{padding:0}
+    .vt-overview .vt-card:not(.vt-card-has-image){border-top:2px solid rgba(246,196,83,.5)}
+    .vt-overview .vt-card-image{height:auto;aspect-ratio:16/9}
+    .vt-overview .vt-card-image-portrait{object-fit:contain;background:#101935}
+    .vt-overview .vt-card-date{color:var(--vt-muted);font-size:.68rem;margin:6px 20px 0}
+    .vt-overview .vt-card-open,.vt-overview .vt-cta,#dia-danh{scroll-margin-top:72px}
+    @media(max-width:700px){.vt-overview .vt-intro{grid-template-columns:minmax(0,1fr);gap:14px;padding:25px 18px 15px}.vt-hero-art img{max-height:195px}.vt-overview .vt-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.vt-overview .vt-section-head{margin-bottom:12px}}
+    @media(max-width:360px){.vt-overview .vt-filter{font-size:.68rem;padding-inline:8px;gap:3px}}
   </style>
+  <link rel="stylesheet" href="css/navigation.css?v=20261216-major1">
+  <link rel="stylesheet" href="css/experience.css?v=20261216-major1">
 </head>
-<body>
-
-  <nav class="crumb-bar" aria-label="Điều hướng">
-    <a class="btn-back" href="index.html">← Trang chủ</a>
-    <span class="crumbs">
+<body class="vt-overview dv-dalat" data-region="dalat">
+  <nav class="vt-crumb-bar" aria-label="Điều hướng">
+    <a class="vt-btn-back dv-return" href="index.html">← Trang chủ</a>
+    <span class="vt-crumbs">
       <a href="index.html">Dạo Việt</a>
-      <span class="crumb-sep" aria-hidden="true">›</span>
-      <span class="crumb-cur">Đà Lạt</span>
+      <span class="vt-crumb-sep" aria-hidden="true">›</span>
+      <span class="vt-crumb-cur">Đà Lạt</span>
     </span>
   </nav>
-
-  <!-- ============ HERO ============ -->
-  <header class="hero" id="top">
-    <div class="hero-bg"></div>
-    <div class="hero-content">
-      <span class="badge">Du lịch ảo • Trải nghiệm 3D</span>
-      <h1>ĐÀ LẠT</h1>
-      <p class="hero-sub">Sáng săn mây, chiều dạo hồ, tối nghe phố thở</p>
-      <p class="hero-desc">
-        Chọn một nhịp khám phá hợp với mình: thiên nhiên ngoài trời, văn hóa và kiến trúc, hay đi chậm thư giãn. Từ mỗi nhóm, bạn có thể mở thông tin từng địa danh hoặc vào tour 3D tại điểm đầu hành trình.
-      </p>
-      <div class="hero-actions">
-        <a class="btn-primary" href="#experience-groups">Chọn nhóm trải nghiệm ↓</a>
-        <a class="btn-ghost" href="#all-destinations">Xem cả 15 điểm</a>
+  <main>
+    <section class="vt-intro" aria-labelledby="page-title">
+      <div class="vt-hero-copy">
+        <p class="vt-eyebrow">Dạo Việt · Cao nguyên</p>
+        <h1 id="page-title">Đà Lạt</h1>
+        <p class="vt-lead">Dạo quanh hồ, lên đồi chè, ghé ga tàu cổ và những công trình của phố núi.</p>
+        <div class="vt-count"><strong id="total-count">15</strong><span>địa danh để khám phá</span></div>
+        <div class="vt-hero-actions">
+          <a class="vt-cta" href="dalat-3d.html">Lướt 3D <span aria-hidden="true">→</span></a>
+          <a class="vt-cta vt-cta-alt" href="#dia-danh">Xem 15 địa danh <span aria-hidden="true">↓</span></a>
+        </div>
       </div>
-    </div>
-  </header>
-
-  <main class="experience-groups" id="experience-groups">
-    <section class="landmarks group-intro" id="group-results">
-      <h2>Đà Lạt theo nhịp trải nghiệm của bạn</h2>
-      <p class="section-desc">Chọn một nhóm để bắt đầu. Mỗi địa danh thuộc một nhóm trải nghiệm; mỗi thẻ mở trang thông tin riêng của điểm đến.</p>
-      <p class="all-points-entry"><a class="btn-ghost" href="#all-destinations">Xem cả 15 địa danh ↓</a></p>
-      <nav id="group-switcher" class="group-switcher" aria-label="Chọn một nhóm địa danh"></nav>
-      <div id="groups-list" class="groups-list" aria-live="polite" hidden></div>
-      <div id="groups-fallback" class="groups-fallback" hidden role="alert">
-        <h2>Chưa tải được danh sách địa danh</h2>
-        <p>Hãy thử tải lại trang hoặc tiếp tục từ các lối vào bên dưới.</p>
-        <p><a href="index.html">Về trang chủ</a> · <a href="dalat-3d.html">Mở hành trình 3D</a></p>
-      </div>
+      <figure class="vt-hero-art">
+        <img src="images/detail-secondary-2/langbiang.webp" width="1400" height="1050" alt="Đà Lạt nhìn từ Langbiang" fetchpriority="high" decoding="async">
+        <figcaption>Đà Lạt nhìn từ Langbiang</figcaption>
+      </figure>
     </section>
 
-    <section class="landmarks all-destinations" id="all-destinations">
-      <h2>Cả 15 địa danh ở Đà Lạt</h2>
-      <p class="section-desc">Mở trực tiếp trang chi tiết của bất kỳ điểm nào.</p>
-      <div id="all-points-list" class="grid"></div>
+    <span id="experience-groups"></span><span id="group-results"></span><span id="all-destinations"></span><section id="dia-danh" class="vt-places" aria-labelledby="places-title" tabindex="-1">
+      <div class="vt-section-head">
+        <div><p class="vt-eyebrow">Khám phá theo nhóm</p><h2 id="places-title">15 địa danh Đà Lạt</h2></div>
+        <p class="vt-section-note">Chọn nhóm để lọc, hoặc xem tất cả địa danh.</p>
+      </div>
+      <div class="vt-filters" role="group" aria-label="Lọc địa danh theo nhóm">
+        <button type="button" class="vt-filter is-active" data-group="all" aria-pressed="true">Tất cả <span>15</span></button>
+        <div id="group-filters" class="vt-filter-list"></div>
+      </div>
+      <div class="dv-filter-tools"><label for="place-search">Tìm địa danh</label><input id="place-search" type="search" placeholder="Nhập tên địa danh…" autocomplete="off"><a id="group-tour" class="vt-cta vt-cta-alt" href="dalat-3d.html">Khám phá 3D →</a></div>
+      <p id="filter-status" class="vt-status" role="status" aria-live="polite">Đang xem tất cả 15 địa danh.</p>
+      <div id="place-list" class="vt-grid" aria-label="Danh sách địa danh"></div>
     </section>
   </main>
-
-  <style>
-    .experience-groups { min-height: 55vh; padding-top: 74px; }
-    .group-intro { padding-bottom: 30px; }
-    .all-points-entry { text-align: center; margin: 0 0 32px; }
-    .groups-list { display: grid; gap: 24px; }
-    .group-switcher { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; max-width:1000px; margin:0 auto; }
-    .group-choice { min-width:0; }
-    .group-choice-button { display:flex; flex-direction:column; gap:10px; width:100%; height:100%; min-height:150px; padding:22px; text-align:left; border:1px solid rgba(246,196,83,.35); border-radius:18px; color:#fff; text-decoration:none; background:rgba(17,25,54,.74); cursor:pointer; font:inherit; }
-    .group-choice-button:hover,.group-choice-button:focus-visible { border-color:#f6c453; background:rgba(246,196,83,.1); }
-    .group-choice-button strong { font:700 clamp(1.2rem,2.5vw,1.55rem) 'Playfair Display',serif; }
-    .group-choice-button > span:not(.group-count) { color:#aebadd; line-height:1.6; }
-    .group-count { color:#f6c453; font-size:.88rem; font-weight:700; }
-    .back-to-groups { min-height:44px; margin-bottom:14px; padding:0 14px; border:1px solid rgba(246,196,83,.45); border-radius:999px; color:#f6c453; background:transparent; cursor:pointer; font:inherit; }
-    .back-to-groups:hover { background:rgba(246,196,83,.1); }
-    [hidden] { display: none !important; }
-    .experience-group { padding: 26px; border: 1px solid rgba(255,255,255,.13); border-radius: 20px; background: rgba(17,25,54,.74); }
-    .experience-group h3 { margin: 0 0 8px; color: #fff; font: 700 clamp(1.35rem,3vw,1.8rem) 'Playfair Display',serif; }
-    .experience-group > p { margin: 0 0 20px; color: #aebadd; line-height: 1.7; }
-    .group-places { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 20px; padding: 0; list-style: none; }
-    .group-places a { display: inline-flex; min-height: 44px; align-items: center; padding: 9px 14px; border-radius: 999px; border: 1px solid rgba(246,196,83,.35); color: #f6c453; text-decoration: none; }
-    .group-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-    .all-destinations { padding-top: 35px; }
-    .all-points-entry .btn-ghost { display: inline-flex; align-items: center; min-height: 44px; }
-    .groups-fallback { max-width: 760px; margin: 20px auto; padding: 24px; border: 1px solid rgba(246,196,83,.5); border-radius: 16px; color: #fff; }
-    .groups-fallback a { color: #f6c453; }
-    @media (max-width: 600px) { .group-switcher { grid-template-columns:1fr; } .experience-group { padding: 20px 16px; } .group-actions a { width: 100%; justify-content: center; } }
-  </style>
-
-  <script src="data/dalat.js?v=20261214a"></script>
-  <script src="data/dalat-editorial.js?v=20261215a"></script>
-  <script>
-    (function () {
-      var groupsRoot = document.getElementById('groups-list');
-      var switcher = document.getElementById('group-switcher');
-      var allRoot = document.getElementById('all-points-list');
-      var fallback = document.getElementById('groups-fallback');
-      var details = window.DA_LAT_DETAILS;
-      var groups = window.GROUPS;
-      if (!Array.isArray(details) || details.length !== 15 || !Array.isArray(groups) || groups.length !== 4) {
-        groupsRoot.hidden = true;
-        switcher.hidden = true;
-        allRoot.hidden = true;
-        fallback.hidden = false;
-        return;
-      }
-      var byId = {};
-      details.forEach(function (place) { byId[place.id] = place; });
-      function link(label, href, className) {
-        var a = document.createElement('a'); a.href = href; a.textContent = label;
-        if (className) a.className = className;
-        return a;
-      }
-      var params = new URLSearchParams(window.location.search);
-      var selectedGroup = params.get('group') || '';
-      var groupViews = {};
-      function chooseGroup(groupId, updateUrl) {
-        selectedGroup = groupId || '';
-        switcher.hidden = !!selectedGroup;
-        groupsRoot.hidden = !selectedGroup;
-        Object.keys(groupViews).forEach(function (id) { groupViews[id].hidden = id !== selectedGroup; });
-        if (updateUrl) {
-          var next = selectedGroup ? '?group=' + encodeURIComponent(selectedGroup) + '#group-results' : window.location.pathname + '#group-results';
-          window.history.replaceState(null, '', next);
-        }
-      }
-      groups.forEach(function (group) {
-        var card = document.createElement('article'); card.className = 'group-choice';
-        var button = document.createElement('a'); button.className = 'group-choice-button'; button.href = 'dalat-3d.html?group=' + encodeURIComponent(group.id);
-        var title = document.createElement('strong'); title.textContent = group.name; button.appendChild(title);
-        var desc = document.createElement('span'); desc.textContent = group.description; button.appendChild(desc);
-        var count = document.createElement('span'); count.className = 'group-count'; count.textContent = group.landmarks.length + ' địa danh'; button.appendChild(count);
-        card.appendChild(button); switcher.appendChild(card);
-
-        var section = document.createElement('section'); section.className = 'experience-group'; section.dataset.group = group.id; section.hidden = true;
-        var back = document.createElement('button'); back.type = 'button'; back.className = 'back-to-groups'; back.textContent = '← Tất cả nhóm';
-        back.addEventListener('click', function () { chooseGroup('', true); switcher.scrollIntoView({behavior:'smooth', block:'start'}); });
-        section.appendChild(back);
-        var h = document.createElement('h3'); h.textContent = group.name; section.appendChild(h);
-        var descText = document.createElement('p'); descText.textContent = group.description; section.appendChild(descText);
-        var list = document.createElement('ul'); list.className = 'group-places';
-        var firstPlace = null;
-        group.landmarks.forEach(function (id) {
-          var place = byId[id]; if (!place) return;
-          if (!firstPlace) firstPlace = place;
-          var li = document.createElement('li'); li.appendChild(link(place.name, 'diadanh.html?id=' + encodeURIComponent(place.id) + '&group=' + encodeURIComponent(group.id)));
-          list.appendChild(li);
-        });
-        section.appendChild(list);
-        var actions = document.createElement('div'); actions.className = 'group-actions';
-        if (firstPlace) actions.appendChild(link('Khám phá nhóm trong tour 3D →', 'dalat-3d.html#' + encodeURIComponent(firstPlace.stop), 'btn-primary small'));
-        section.appendChild(actions); groupsRoot.appendChild(section); groupViews[group.id] = section;
-      });
-      chooseGroup(groups.some(function (group) { return group.id === selectedGroup; }) ? selectedGroup : '', false);
-      details.forEach(function (place, index) {
-        var card = document.createElement('article'); card.className = 'place-card reveal';
-        var imageWrap = document.createElement('div'); imageWrap.className = 'place-img';
-        var image = document.createElement('img'); image.src = place.image; image.alt = place.imageAlt; image.width = place.imageWidth || 1000; image.height = place.imageHeight || 562; image.loading = 'lazy'; image.decoding = 'async';
-        if (place.imageFit === 'contain') imageWrap.classList.add('natural-image');
-        imageWrap.appendChild(image); card.appendChild(imageWrap);
-        if (place.id === 'thunglungtinhyeu' && place.imageCredit && place.imageCredit.sourceLabel) {
-          var noteText = place.imageCredit.sourceLabel;
-          var contactLabel = 'liên hệ Dạo Việt';
-          var contactIndex = noteText.lastIndexOf(contactLabel);
-          var imageNote = document.createElement('p');
-          imageNote.className = 'place-image-credit';
-          if (contactIndex >= 0) {
-            imageNote.appendChild(document.createTextNode(noteText.slice(0, contactIndex)));
-            imageNote.appendChild(link(contactLabel, 'lienhe.html#hinh-anh'));
-            imageNote.appendChild(document.createTextNode(noteText.slice(contactIndex + contactLabel.length)));
-          } else {
-            imageNote.appendChild(document.createTextNode(noteText + ' Nếu bạn là chủ ảnh và muốn ghi công hoặc yêu cầu gỡ ảnh, hãy '));
-            imageNote.appendChild(link(contactLabel, 'lienhe.html#hinh-anh'));
-            imageNote.appendChild(document.createTextNode('.'));
-          }
-          card.appendChild(imageNote);
-        }
-        var body = document.createElement('div'); body.className = 'place-body';
-        var num = document.createElement('span'); num.className = 'place-num'; num.textContent = String(index + 1).padStart(2, '0'); body.appendChild(num);
-        var title = document.createElement('h3'); title.textContent = place.name; body.appendChild(title);
-        var summary = document.createElement('p'); summary.className = 'place-text'; summary.textContent = place.lead; body.appendChild(summary);
-        body.appendChild(link('Đọc chi tiết →', 'diadanh.html?id=' + encodeURIComponent(place.id), 'place-cta'));
-        card.appendChild(body); allRoot.appendChild(card);
-      });
-    }());
-  </script>
-  <!-- ============ FOOTER ============ -->
-  <footer class="footer">
-    <p class="footer-logo">ĐÀ LẠT</p>
+  <footer class="vt-footer">
+    <p class="vt-footer-logo">ĐÀ LẠT</p>
     <p>Đà Lạt — đi chậm, nhìn kỹ.</p>
-    <a class="btn-primary small" href="dalat-3d.html">✈️ Vào hành trình 3D</a>
-    <p class="credit">
-      Ảnh nền đầu trang: <a href="https://commons.wikimedia.org/wiki/File:Langbiang_Mountain_(August_6,_2018)_(30157438818).jpg" target="_blank" rel="noopener">Damian Vo</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a> (Wikimedia Commons)<br>
-      Thiết kế &amp; thực hiện: <span class="author">Hoàng Văn Minh</span><br>
+    <a class="vt-footer-home" href="index.html">← Trang chủ Dạo Việt</a>
+    <details class="dv-credits"><summary>Nguồn ảnh &amp; giấy phép</summary><div id="region-image-credits"></div></details>
+    <p class="vt-credit">
+      Thiết kế &amp; thực hiện: <span class="vt-author">Hoàng Văn Minh</span><br>
       <a href="lienhe.html">Liên hệ Dạo Việt</a>
     </p>
   </footer>
-
-  <script src="js/home.js"></script>
+  <script src="data/dalat.js?v=20261216-major1"></script>
+  <script src="data/dalat-editorial.js?v=20261216-major1"></script>
+  <script src="data/dalat-public.js?v=20261216-major1"></script>
+  <script src="js/vung-tau-overview.js?v=20261216-major1"></script>
 </body>
 </html>

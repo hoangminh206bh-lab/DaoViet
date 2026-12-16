@@ -8,7 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261214a">
+  <link rel="stylesheet" href="css/style.css?v=20261216-major1">
+  <link rel="stylesheet" href="css/navigation.css?v=20261216-major1">
 </head>
 <body>
 
@@ -30,7 +31,7 @@
   <!-- Thanh điều hướng trên cùng -->
   <header class="topnav">
     <span class="nav-left">
-      <a class="navback" href="dalat.html" aria-label="Quay lại danh sách địa danh Đà Lạt">← Các địa danh Đà Lạt</a>
+      <a class="navback dv-return" href="dalat.html" aria-label="Tổng quan Đà Lạt">← Tổng quan Đà Lạt</a>
     </span>
 
   </header>
@@ -49,7 +50,7 @@
       <div class="hero-content">
         <span class="badge">Du lịch ảo • Trải nghiệm 3D</span>
         <h1>ĐÀ LẠT</h1>
-        <p class="hero-sub">Sáng săn mây, chiều dạo hồ, tối nghe phố thở</p>
+        <p class="hero-sub">Khám phá phố núi theo nhịp của bạn</p>
         <p class="hero-desc">
           Trang này đưa bạn đi qua <strong>15 điểm dừng</strong> ở Đà Lạt bằng camera 3D:
           mỗi lần cuộn, khung cảnh trượt sang nơi kế tiếp — kèm ảnh chụp thật, mô tả và
@@ -64,8 +65,8 @@
           </div>
           <div class="feature">
             <div class="feature-icon">📍</div>
-            <h4>15 điểm dừng có thật</h4>
-            <p>Hai ảnh chụp thật, mô tả và bốn con số cho mỗi nơi.</p>
+            <h4><span id="tour-stop-total">Các</span> điểm dừng</h4>
+            <p>Ảnh, câu chuyện và thông tin tham quan của từng nơi.</p>
           </div>
           <div class="feature">
             <div class="feature-icon">🧭</div>
@@ -79,260 +80,11 @@
           </div>
         </div>
 
-        <div class="scroll-hint">
+        <div class="dv-tour-picker"><label for="tour-stop">Chọn điểm dừng</label><select id="tour-stop"><option value="intro">Mở đầu</option></select></div><div class="scroll-hint">
           <span>Bắt đầu hành trình</span>
           <span class="arrow">↓</span>
         </div>
       </div>
-    </section>
-
-    <!-- ============ ĐỊA DANH 1: HỒ XUÂN HƯƠNG ============ -->
-    <section class="landmark" id="lm-1">
-      <article class="card left">
-        <div class="card-top"><span class="counter">Địa danh 1 / 9</span><span class="tag">TRUNG TÂM THÀNH PHỐ</span></div>
-        <h2>Hồ Xuân Hương</h2>
-        <p class="subtitle">Một vòng hồ giữa phố</p>
-        <p>
-          Hồ Xuân Hương là hồ nhân tạo hình lưỡi liềm ở trung tâm Đà Lạt, phía đông Quảng trường Lâm Viên. Lối ven hồ thích hợp cho một đoạn đi bộ hoặc đạp xe đôi; không nhất thiết phải đi hết một vòng.
-        </p>
-        <p>
-          Dọc bờ có lối dạo, cây xanh, vườn hoa và các điểm dịch vụ; lưu lượng xe ở một số đoạn có thể ảnh hưởng sự yên tĩnh. Có thể nối chuyến đi với Quảng trường Lâm Viên ngay cạnh hồ.
-        </p>
-        <div class="stats">
-          <div class="stat"><span class="stat-label">Vào cửa</span><span class="stat-value">Miễn phí*</span></div>
-          <div class="stat"><span class="stat-label">Giờ trên cổng du lịch</span><span class="stat-value">00:00–23:59*</span></div>
-          <div class="stat"><span class="stat-label">Hoạt động</span><span class="stat-value">Đi bộ · xe đạp đôi · pedalo*</span></div>
-          <div class="stat"><span class="stat-label">Gợi ý</span><span class="stat-value">Sáng hoặc chiều dịu</span></div>
-        </div>
-        <p class="stat-footnote">*Theo <a href="https://dalat.vn/vi/hoxuanhuong" target="_blank" rel="noopener noreferrer">Cổng thông tin du lịch Đà Lạt</a>. Phí thuê phương tiện/dịch vụ riêng; giờ và giá có thể thay đổi, nên kiểm tra lại trước chuyến đi.</p>
-        <figure class="card-img">
-          <a class="detail-image-link" href="diadanh.html?id=xuanhuong&amp;from=3d&amp;rev=20261212b" aria-label="Đọc chi tiết Hồ Xuân Hương">
-            <img src="images/xuanhuong-2.webp" alt="Hồ Xuân Hương" width="700" height="394" loading="lazy" decoding="async">
-          </a>
-          <figcaption>📷 Mặt hồ và hàng cây ven bờ · <a class="detail-cta" href="diadanh.html?id=xuanhuong&amp;from=3d&amp;rev=20261212b">Đọc chi tiết →</a></figcaption>
-        </figure>
-      </article>
-    </section>
-
-    <!-- ============ ĐỊA DANH 2: QUẢNG TRƯỜNG LÂM VIÊN ============ -->
-    <section class="landmark" id="lm-2">
-      <article class="card right">
-        <div class="card-top"><span class="counter">Địa danh 2 / 9</span><span class="tag">BIỂU TƯỢNG XỨ HOA</span></div>
-        <h2>Quảng trường Lâm Viên</h2>
-        <p class="subtitle">Mái kính hình bông dã quỳ</p>
-        <p>
-          Quảng trường Lâm Viên nằm sát bờ hồ Xuân Hương. Hai khối chính là mái kính uốn như bông dã quỳ và toà nhà hình nụ atisô — hai loài hoa gắn với Đà Lạt. Mặt sàn rộng, gần như không có cây cao nên rất thoáng.
-        </p>
-        <p>
-          Ban ngày có thể quan sát đường nét kính dưới ánh sáng tự nhiên; buổi tối, hệ thống chiếu sáng làm các khối kiến trúc nổi bật hơn. Lịch sự kiện và mức độ đông thay đổi theo ngày.
-        </p>
-        <div class="stats">
-          <div class="stat"><span class="stat-label">Diện tích</span><span class="stat-value">Hơn 72.000 m²*</span></div>
-          <div class="stat"><span class="stat-label">Biểu tượng</span><span class="stat-value">Dã quỳ &amp; nụ atisô</span></div>
-          <div class="stat"><span class="stat-label">Vào cửa</span><span class="stat-value">Miễn phí*</span></div>
-          <div class="stat"><span class="stat-label">Giờ trên cổng du lịch</span><span class="stat-value">07:00–22:00*</span></div>
-        </div>
-        <p class="stat-footnote">*Theo <a href="https://dalat.vn/vi/quangtruonglamvien" target="_blank" rel="noopener noreferrer">Cổng thông tin du lịch Đà Lạt</a>; thời gian hoạt động và giá có thể thay đổi, nên kiểm tra lại trước chuyến đi.</p>
-        <figure class="card-img">
-          <a class="detail-image-link" href="diadanh.html?id=lamvien&amp;from=3d&amp;rev=20261212b" aria-label="Đọc chi tiết Quảng trường Lâm Viên">
-            <img src="images/lamvien-2.webp" alt="Quảng trường Lâm Viên" width="700" height="394" loading="lazy" decoding="async">
-          </a>
-          <figcaption>📷 Mái kính hình bông dã quỳ · <a class="detail-cta" href="diadanh.html?id=lamvien&amp;from=3d&amp;rev=20261212b">Đọc chi tiết →</a></figcaption>
-        </figure>
-      </article>
-    </section>
-
-    <!-- ============ ĐỊA DANH 3: NÚI LANGBIANG ============ -->
-    <section class="landmark" id="lm-3">
-      <article class="card left">
-        <div class="card-top"><span class="counter">Địa danh 3 / 9</span><span class="tag">NÓC NHÀ ĐÀ LẠT</span></div>
-        <h2>Núi Langbiang</h2>
-        <p class="subtitle">Đường lên nóc nhà Đà Lạt</p>
-        <p>
-          Cụm núi Langbiang thuộc Lạc Dương, cách trung tâm Đà Lạt khoảng 12 km về phía bắc. Các tuyến tham quan và phương tiện đưa khách tới những điểm dừng khác nhau; hãy xác nhận tuyến đang hoạt động trước khi đi.
-        </p>
-        <p>
-          Từ những điểm dừng được phép, có thể quan sát sườn núi, rừng và thung lũng. Tầm nhìn phụ thuộc thời tiết; nếu chọn đi bộ, hỏi trước độ dài tuyến, điểm quay đầu và điều kiện đường.
-        </p>
-        <div class="stats">
-          <div class="stat"><span class="stat-label">Giờ trên cổng du lịch</span><span class="stat-value">07:00–17:00</span></div>
-          <div class="stat"><span class="stat-label">Cách trung tâm</span><span class="stat-value">≈ 12 km</span></div>
-          <div class="stat"><span class="stat-label">Vé tham quan</span><span class="stat-value">30.000đ*</span></div>
-          <div class="stat"><span class="stat-label">Khu vực</span><span class="stat-value">Huyện Lạc Dương</span></div>
-        </div>
-        <p class="stat-footnote">*Theo <a href="https://dalat.vn/vi/langbiang" target="_blank" rel="noopener noreferrer">Cổng thông tin du lịch Đà Lạt</a>; trang chưa nêu ngày cập nhật. Mức vé này không mặc nhiên gồm phương tiện/dịch vụ khác. Giá vé và thời gian hoạt động có thể thay đổi, nên kiểm tra lại trước chuyến đi.</p>
-        <figure class="card-img">
-          <a class="detail-image-link" href="diadanh.html?id=langbiang&amp;from=3d&amp;rev=20261212b" aria-label="Đọc chi tiết Núi Langbiang">
-            <img src="images/langbiang-2.webp" alt="Núi Langbiang" width="700" height="394" loading="lazy" decoding="async">
-          </a>
-          <figcaption>📷 Dãy Langbiang nhìn từ xa · <a class="detail-cta" href="diadanh.html?id=langbiang&amp;from=3d&amp;rev=20261212b">Đọc chi tiết →</a></figcaption>
-        </figure>
-      </article>
-    </section>
-
-    <!-- ============ ĐỊA DANH 4: ĐỒI CHÈ CẦU ĐẤT ============ -->
-    <section class="landmark" id="lm-4">
-      <article class="card right">
-        <div class="card-top"><span class="counter">Địa danh 4 / 9</span><span class="tag">SĂN MÂY</span></div>
-        <h2>Đồi chè Cầu Đất</h2>
-        <p class="subtitle">Luống chè chạy theo triền đồi</p>
-        <p>
-          Cầu Đất cách trung tâm khoảng 25 km về phía đông, là vùng trồng chè ở độ cao trên 1.500 m. Người Pháp khai phá vùng này từ đầu thế kỷ 20; những luống chè ấy vẫn được hái và chế biến tới nay.
-        </p>
-        <p>
-          Đường vào Cầu Đất có những đoạn đất đỏ, hai bên là đồi chè xếp theo đường đồng mức. Buổi sớm, mây thường tràn qua các triền đồi rồi tan dần khi mặt trời lên — đó là lý do nhiều người đi từ 4–5 giờ sáng.
-        </p>
-        <div class="stats">
-          <div class="stat"><span class="stat-label">Cách trung tâm</span><span class="stat-value">≈ 25 km</span></div>
-          <div class="stat"><span class="stat-label">Độ cao</span><span class="stat-value">&gt; 1.500 m</span></div>
-          <div class="stat"><span class="stat-label">Khai phá</span><span class="stat-value">Đầu thế kỷ 20</span></div>
-          <div class="stat"><span class="stat-label">Săn mây</span><span class="stat-value">Lúc rạng sáng</span></div>
-        </div>
-        <figure class="card-img">
-          <a class="detail-image-link" href="diadanh.html?id=caudat&amp;from=3d&amp;rev=20261212c" aria-label="Đọc chi tiết Đồi chè Cầu Đất">
-            <img src="images/caudat-2.webp" alt="Đồi chè Cầu Đất" width="700" height="394" loading="lazy" decoding="async">
-          </a>
-          <figcaption>📷 Đồi chè trải theo triền đồi · <a class="detail-cta" href="diadanh.html?id=caudat&amp;from=3d&amp;rev=20261212c">Đọc chi tiết →</a></figcaption>
-        </figure>
-      </article>
-    </section>
-
-    <!-- ============ ĐỊA DANH 5: GA ĐÀ LẠT ============ -->
-    <section class="landmark" id="lm-5">
-      <article class="card left">
-        <div class="card-top"><span class="counter">Địa danh 5 / 9</span><span class="tag">DI TÍCH QUỐC GIA</span></div>
-        <h2>Ga Đà Lạt</h2>
-        <p class="subtitle">Ba mái nhọn của ga cổ</p>
-        <p>
-          Ga Đà Lạt xây trong giai đoạn 1932–1938 theo phong cách Art Deco; ba mái nhọn trên đỉnh mô phỏng hình dáng núi Langbiang. Nhà ga từng là điểm cuối của tuyến đường sắt răng cưa từ Tháp Chàm lên cao nguyên.
-        </p>
-        <p>
-          Bên trong là sân ga rộng, quầy vé cũ và những toa tàu gỗ; phía ngoài có đầu máy hơi nước trưng bày. Hiện ga đón khách đi tuyến ngắn Đà Lạt – Trại Mát dài khoảng 7 km, qua vườn rau và nhà dân hai bên đường.
-        </p>
-        <div class="stats">
-          <div class="stat"><span class="stat-label">Xây dựng</span><span class="stat-value">1932 – 1938</span></div>
-          <div class="stat"><span class="stat-label">Phong cách</span><span class="stat-value">Art Deco</span></div>
-          <div class="stat"><span class="stat-label">Tuyến du lịch</span><span class="stat-value">Đà Lạt – Trại Mát</span></div>
-          <div class="stat"><span class="stat-label">Danh hiệu</span><span class="stat-value">Di tích quốc gia</span></div>
-        </div>
-        <figure class="card-img">
-          <a class="detail-image-link" href="diadanh.html?id=ga&amp;from=3d&amp;rev=20261212c" aria-label="Đọc chi tiết Ga Đà Lạt">
-            <img src="images/ga-2.webp" alt="Ga Đà Lạt" width="700" height="394" loading="lazy" decoding="async">
-          </a>
-          <figcaption>📷 Mặt tiền nhà ga với ba mái nhọn · <a class="detail-cta" href="diadanh.html?id=ga&amp;from=3d&amp;rev=20261212c">Đọc chi tiết →</a></figcaption>
-        </figure>
-      </article>
-    </section>
-
-    <!-- ============ ĐỊA DANH 6: DINH BẢO ĐẠI ============ -->
-    <section class="landmark" id="lm-6">
-      <article class="card right">
-        <div class="card-top"><span class="counter">Địa danh 6 / 9</span><span class="tag">DI SẢN HOÀNG GIA</span></div>
-        <h2>Dinh Bảo Đại</h2>
-        <p class="subtitle">Dinh thự trên đồi thông</p>
-        <p>
-          Dinh III được xây trong giai đoạn 1933–1937 trên một đồi thông, dùng làm nơi nghỉ và làm việc của vua Bảo Đại. Công trình mang nét kiến trúc hiện đại pha Pháp – Á, gồm phòng khánh tiết, phòng làm việc và các phòng ngủ của vua, hoàng hậu.
-        </p>
-        <p>
-          Nội thất và đồ dùng trong dinh phần lớn còn lại, trưng bày trong từng phòng theo lối giữ nguyên hiện trạng. Đường vào có vườn cây; từ hành lang nhìn ra là những tán thông khá dày.
-        </p>
-        <div class="stats">
-          <div class="stat"><span class="stat-label">Xây dựng</span><span class="stat-value">1933 – 1937</span></div>
-          <div class="stat"><span class="stat-label">Còn gọi</span><span class="stat-value">Dinh III</span></div>
-          <div class="stat"><span class="stat-label">Chủ nhân</span><span class="stat-value">Vua Bảo Đại</span></div>
-          <div class="stat"><span class="stat-label">Phong cách</span><span class="stat-value">Pháp – Á hiện đại</span></div>
-        </div>
-        <figure class="card-img">
-          <a class="detail-image-link" href="diadanh.html?id=dinh&amp;from=3d&amp;rev=20261212c" aria-label="Đọc chi tiết Dinh Bảo Đại">
-            <img src="images/dinh-2.webp" alt="Dinh Bảo Đại" width="700" height="394" loading="lazy" decoding="async">
-          </a>
-          <figcaption>📷 Dinh III trên đồi thông · <a class="detail-cta" href="diadanh.html?id=dinh&amp;from=3d&amp;rev=20261212c">Đọc chi tiết →</a></figcaption>
-        </figure>
-      </article>
-    </section>
-
-    <!-- ============ ĐỊA DANH 7: THÁC DATANLA ============ -->
-    <section class="landmark" id="lm-7">
-      <article class="card left">
-        <div class="card-top"><span class="counter">Địa danh 7 / 9</span><span class="tag">PHIÊU LƯU</span></div>
-        <h2>Thác Datanla</h2>
-        <p class="subtitle">Bậc đá dưới chân đèo Prenn</p>
-        <p>
-          Thác Datanla nằm trên đèo Prenn, cách trung tâm Đà Lạt khoảng 5 km theo cổng du lịch địa phương. Khu du lịch có thác, lối đi bộ qua rừng thông và các điểm tham quan được tổ chức.
-        </p>
-        <p>
-          Đơn vị quản lý giới thiệu xe trượt Thác 1 và Thác 3, hành trình trên cao, zipline và canyoning. Đây là các dịch vụ theo hạng mục riêng; kiểm tra vé, điều kiện tham gia và giờ hoạt động trước khi chọn.
-        </p>
-        <div class="stats">
-          <div class="stat"><span class="stat-label">Cách trung tâm</span><span class="stat-value">≈ 5 km</span></div>
-          <div class="stat"><span class="stat-label">Vị trí</span><span class="stat-value">Chân đèo Prenn</span></div>
-          <div class="stat"><span class="stat-label">Trải nghiệm</span><span class="stat-value">Máng trượt, canyoning</span></div>
-          <div class="stat"><span class="stat-label">Phù hợp</span><span class="stat-value">Nhóm bạn, gia đình</span></div>
-        </div>
-        <figure class="card-img">
-          <a class="detail-image-link" href="diadanh.html?id=datanla&amp;from=3d&amp;rev=20261213a" aria-label="Đọc chi tiết Thác Datanla">
-            <img src="images/datanla-2.webp" alt="Thác Datanla" width="700" height="394" loading="lazy" decoding="async">
-          </a>
-          <figcaption>📷 Nước đổ qua các bậc đá · <a class="detail-cta" href="diadanh.html?id=datanla&amp;from=3d&amp;rev=20261213a">Đọc chi tiết →</a></figcaption>
-        </figure>
-      </article>
-    </section>
-
-    <!-- ============ ĐỊA DANH 8: THUNG LŨNG TÌNH YÊU ============ -->
-    <section class="landmark" id="lm-8">
-      <article class="card right">
-        <div class="card-top"><span class="counter">Địa danh 8 / 9</span><span class="tag">HỒ ĐA THIỆN VÀ ĐỒI THÔNG</span></div>
-        <h2>Thung lũng Tình Yêu</h2>
-        <p class="subtitle">Hồ nước giữa thung lũng xanh</p>
-        <p>
-          Ở phía đông bắc Đà Lạt, hồ Đa Thiện nằm giữa những triền đồi thông. Nhìn từ trên cao, đường bờ hồ, vạt rừng và lối dạo nối thành một cảnh quan nhiều lớp.
-        </p>
-        <p>
-          Cổng du lịch Đà Lạt ghi địa điểm cách trung tâm khoảng 6 km, giờ 07:00–17:00 và giá vé 250.000đ tại trang được tra cứu; TTC Hospitality giới thiệu các phân khu và hoạt động riêng. Giờ, giá và dịch vụ có thể thay đổi, hãy kiểm tra trực tiếp trước khi đi.
-        </p>
-        <div class="stats">
-          <div class="stat"><span class="stat-label">Vị trí</span><span class="stat-value">Đông bắc Đà Lạt</span></div>
-          <div class="stat"><span class="stat-label">Cảnh quan</span><span class="stat-value">Hồ Đa Thiện · đồi thông</span></div>
-          <div class="stat"><span class="stat-label">Giờ trên cổng du lịch</span><span class="stat-value">07:00–17:00*</span></div>
-          <div class="stat"><span class="stat-label">Giá trên cổng du lịch</span><span class="stat-value">250.000đ*</span></div>
-        </div>
-        <p class="stat-footnote">*Thông tin hiển thị trên <a href="https://dalat.vn/vi/thunglungtinhyeu" target="_blank" rel="noopener noreferrer">Cổng thông tin du lịch Đà Lạt</a> khi tra cứu; xác nhận lại với đơn vị vận hành trước khi đi.</p>
-        <figure class="card-img">
-          <a class="detail-image-link" href="diadanh.html?id=thunglungtinhyeu&amp;from=3d&amp;rev=20261214a" aria-label="Đọc chi tiết Thung lũng Tình Yêu">
-            <img class="natural-image" src="images/thunglungtinhyeu.webp" alt="Hồ Đa Thiện giữa thung lũng và đồi thông, góc nhìn rộng" width="583" height="343" loading="lazy" decoding="async">
-          </a>
-          <figcaption>📷 Hồ Đa Thiện và các đồi thông · <a class="detail-cta" href="diadanh.html?id=thunglungtinhyeu&amp;from=3d&amp;rev=20261214a">Đọc chi tiết →</a><br>
-            <span class="lm8-image-credit" style="display:inline-block;margin-top:4px;color:#aebadd;font-size:.76rem;line-height:1.55;">Chưa xác định được nguồn ảnh. Nếu bạn là chủ ảnh và muốn ghi công hoặc gỡ ảnh, hãy <a href="lienhe.html#hinh-anh" style="color:#f6c453;">liên hệ Dạo Việt</a>.</span>
-          </figcaption>
-        </figure>
-      </article>
-    </section>
-
-    <!-- ============ ĐỊA DANH 9: THIỀN VIỆN TRÚC LÂM ============ -->
-    <section class="landmark" id="lm-9">
-      <article class="card left">
-        <div class="card-top"><span class="counter">Địa danh 9 / 9</span><span class="tag">TRÊN ĐỒI PHƯỢNG HOÀNG</span></div>
-        <h2>Thiền viện Trúc Lâm</h2>
-        <p class="subtitle">Bậc thang nhìn xuống hồ Tuyền Lâm</p>
-        <p>
-          Thiền viện Trúc Lâm nằm trên núi Phụng Hoàng, cạnh hồ Tuyền Lâm; được khởi lập năm 1993 và hoàn thành năm 1994. Đây là nơi tu tập đang hoạt động, kết hợp kiến trúc thiền viện với vườn cây và cảnh quan đồi thông.
-        </p>
-        <p>
-          Từ khuôn viên, quan sát đường nét mái và tìm các vị trí mở hướng về hồ Tuyền Lâm. Cáp treo là dịch vụ riêng nối đồi Robin với khu vực thiền viện; giá và giờ nhận khách không nằm trong vé tham quan miễn phí của thiền viện.
-        </p>
-        <div class="stats">
-          <div class="stat"><span class="stat-label">Xây dựng</span><span class="stat-value">1993 – 1994</span></div>
-          <div class="stat"><span class="stat-label">Cách trung tâm</span><span class="stat-value">≈ 5 km</span></div>
-          <div class="stat"><span class="stat-label">Tầm nhìn</span><span class="stat-value">Hồ Tuyền Lâm</span></div>
-          <div class="stat"><span class="stat-label">Di chuyển</span><span class="stat-value">Xe hoặc cáp treo</span></div>
-        </div>
-        <figure class="card-img">
-          <a class="detail-image-link" href="diadanh.html?id=truclam&amp;from=3d&amp;rev=20261213a" aria-label="Đọc chi tiết Thiền viện Trúc Lâm">
-            <img src="images/truclam-2.webp" alt="Thiền viện Trúc Lâm" width="700" height="394" loading="lazy" decoding="async">
-          </a>
-          <figcaption>📷 Chính điện giữa rừng thông · <a class="detail-cta" href="diadanh.html?id=truclam&amp;from=3d&amp;rev=20261213a">Đọc chi tiết →</a></figcaption>
-        </figure>
-      </article>
     </section>
 
     <!-- ============ MẸO DU LỊCH + KẾT THÚC ============ -->
@@ -362,7 +114,8 @@
             <p>Sân bay Liên Khương cách trung tâm ≈ 30 km; đi xe khách từ TP.HCM ≈ 300 km. Trong phố thuê xe máy hoặc taxi.</p>
           </div>
         </div>
-        <button class="btn-top" id="btnTop">↑ Về điểm xuất phát</button>
+        <button class="btn-top" id="btnTop">↑ Về điểm xuất phát</button> <a class="btn-top" href="dalat.html">Danh sách địa danh →</a>
+        <details class="dv-tour-credits"><summary>Nguồn ảnh địa danh &amp; giấy phép</summary><div id="tour-image-credits"></div></details>
         <p class="credit">
           Ảnh nền phong cảnh phía sau khung 3D (bình minh sương mù Đà Lạt): <a href="https://www.pexels.com/photo/misty-mountain-landscape-at-dawn-with-fog-37969397/" target="_blank" rel="noopener">Phi Long</a> · giấy phép <a href="https://www.pexels.com/license/" target="_blank" rel="noopener">Pexels</a> (dùng miễn phí, không bắt buộc ghi công).<br>
           Ảnh bìa đầu trang: <a href="https://commons.wikimedia.org/wiki/File:Langbiang_Mountain_(August_6,_2018)_(30157438818).jpg" target="_blank" rel="noopener">Damian Vo</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a> (Wikimedia Commons)<br>
@@ -374,53 +127,11 @@
 
   </main>
 
-  <script src="data/dalat.js?v=20261215a"></script>
-  <script>
-  (function(){
-    var root=document.querySelector('main');
-    var tips=document.getElementById('tips');
-    var allPlaces=window.DA_LAT_DETAILS||[];
-    var groups=window.GROUPS||[];
-    var params=new URLSearchParams(window.location.search);
-    var groupId=params.get('group')||'';
-    var selectedGroup=groups.find(function(g){return g.id===groupId;});
-    var places=allPlaces.filter(function(p){return Number(p.stop.slice(3))>9;});
-    var menu=document.querySelector('.topnav-links');
-    places.forEach(function(p){
-      if(menu){var a=document.createElement('a');a.href='#'+p.stop;a.textContent=p.name;menu.insertBefore(a,menu.querySelector('a[href="#tips"]'));}
-      var sec=document.createElement('section');sec.className='landmark';sec.id=p.stop;sec.setAttribute('data-stop',p.stop);
-      sec.innerHTML='<article class="card '+(Number(p.stop.slice(3))%2?'left':'right')+'"><div class="card-top"><span class="counter">'+p.stop.slice(3)+' / '+allPlaces.length+'</span><span class="tag">'+p.category+'</span></div><h2>'+p.name+'</h2><p class="subtitle">'+p.subtitle+'</p><p>'+p.lead+'</p><p>'+p.experienceNote+'</p><div class="stats">'+p.facts.slice(0,4).map(function(f){return '<div class="stat"><span class="stat-value">'+f+'</span></div>';}).join('')+'</div><figure class="card-img"><a class="detail-image-link" href="diadanh.html?id='+encodeURIComponent(p.id)+'&amp;from=3d'+(groupId?'&amp;group='+encodeURIComponent(groupId):'')+'" aria-label="Đọc chi tiết '+p.name+'"><img src="'+p.image+'" alt="'+p.imageAlt+'" width="'+(p.imageWidth||1000)+'" height="'+(p.imageHeight||700)+'" loading="lazy" decoding="async"></a><figcaption>'+p.imageCaption+' · <a class="detail-cta" href="diadanh.html?id='+encodeURIComponent(p.id)+'&amp;from=3d'+(groupId?'&amp;group='+encodeURIComponent(groupId):'')+'">Đọc chi tiết →</a></figcaption></figure></article></section>';
-      root.insertBefore(sec,tips);
-    });
-    var sections=Array.prototype.slice.call(document.querySelectorAll('.landmark'));
-    sections.forEach(function(sec){if(!sec.dataset.stop)sec.dataset.stop=sec.id;});
-    allPlaces.forEach(function(p,i){var sec=sections.find(function(item){return item.dataset.stop===p.stop;});var counter=sec&&sec.querySelector('.counter');if(counter)counter.textContent='Địa danh '+(i+1)+' / '+allPlaces.length;});
-    if(selectedGroup){
-      var byId={}; allPlaces.forEach(function(p){byId[p.id]=p;});
-      var ordered=selectedGroup.landmarks.map(function(id){return byId[id];}).filter(Boolean);
-      var byStop={}; sections.forEach(function(sec){byStop[sec.dataset.stop]=sec;});
-      sections.forEach(function(sec){if(ordered.every(function(p){return p.stop!==sec.dataset.stop;}))sec.remove();});
-      ordered.forEach(function(p,i){var sec=byStop[p.stop]; if(!sec)return; sec.id='lm-'+(i+1); var counter=sec.querySelector('.counter'); if(counter)counter.textContent=(i+1)+' / '+ordered.length;});
-      window.DA_LAT_TOUR_STOPS=ordered.map(function(p){return p.stop;});
-      var hero=document.querySelector('.hero-desc'); if(hero)hero.innerHTML='Hành trình 3D theo nhóm <strong>'+selectedGroup.name+'</strong>: '+ordered.length+' điểm dừng theo đúng thứ tự đã chọn.';
-      var hashStop=window.location.hash;
-      if(hashStop){var place=ordered.find(function(p){return '#'+p.stop===hashStop;});if(place)history.replaceState(null,'','#'+(ordered.indexOf(place)+1===0?'intro':'lm-'+(ordered.indexOf(place)+1)));}
-    } else {
-      window.DA_LAT_TOUR_STOPS=allPlaces.map(function(p){return p.stop;});
-      var hero=document.querySelector('.hero-desc'); if(hero)hero.innerHTML='Trang này đưa bạn đi qua <strong>15 điểm dừng</strong> ở Đà Lạt bằng camera 3D: mỗi lần cuộn, khung cảnh trượt sang nơi kế tiếp — kèm ảnh, mô tả và thông tin cần biết.';
-    }
-    var actualSections=Array.prototype.slice.call(document.querySelectorAll('.landmark'));
-    var placesByStop={}; allPlaces.forEach(function(p){placesByStop[p.stop]=p;});
-    actualSections.forEach(function(sec){
-      var place=placesByStop[sec.dataset.stop]; if(!place)return;
-      var figure=sec.querySelector('.card-img'); if(!figure)return;
-      var detailUrl='diadanh.html?id='+encodeURIComponent(place.id)+'&from=3d'+(selectedGroup?'&group='+encodeURIComponent(groupId):'');
-      var imageLink=figure.querySelector('.detail-image-link'); if(imageLink)imageLink.href=detailUrl;
-      var detailLink=figure.querySelector('.detail-cta'); if(detailLink)detailLink.href=detailUrl;
-    });
-  }());
-  </script>
+  <script src="data/dalat.js?v=20261216-major1"></script>
+  <script src="data/dalat-editorial.js?v=20261216-major1"></script>
+  <script src="data/dalat-public.js?v=20261216-major1"></script>
+  <script src="js/dalat-tour.js?v=20261216-major1"></script>
   <script src="libs/three.min.js"></script>
-  <script src="js/main.js?v=20261214a"></script>
+  <script src="js/main.js?v=20261216-major1"></script>
 </body>
 </html>

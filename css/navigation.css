@@ -1,0 +1,36 @@
+/* Shared top-level return control */
+body .site-header, body .vt-site-header, body .crumb-bar, body .vt-crumb-bar, body .topnav {
+  padding-inline: 14px;
+  box-sizing: border-box;
+}
+body .site-header, body .vt-site-header {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+body a.dv-return {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  box-sizing:border-box;
+  min-height:44px;
+  max-width:100%;
+  padding:6px 16px;
+  border:1px solid rgba(246,196,83,.5);
+  border-radius:999px;
+  background:rgba(246,196,83,.1);
+  color:#f6c453;
+  font:600 14px/1.35 'Be Vietnam Pro',sans-serif;
+  text-align:center;
+  text-decoration:none;
+  white-space:normal;
+  letter-spacing:normal;
+}
+body a.dv-return:hover, body a.dv-return:active { background:#f6c453; color:#0b1026; }
+body a.dv-return:focus-visible { outline:3px solid #f6c453; outline-offset:2px; }
+@media(max-width:600px) {
+  body a.dv-return { padding-inline:11px; font-size:13px; }
+  body .site-header .wordmark, body .vt-site-header .vt-wordmark { font-size:13px; letter-spacing:1px; }
+}

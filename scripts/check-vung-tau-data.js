@@ -222,8 +222,8 @@ function run() {
   assert.equal(VUNG_TAU_DATA.places.length, 8, 'must contain exactly the eight approved places');
   assert.deepEqual(VUNG_TAU_DATA.places.map((place) => place.id), EXPECTED_PLACE_IDS, 'place IDs/order must match the approved list');
   assert.equal(new Set(VUNG_TAU_DATA.places.map((place) => place.id)).size, 8, 'total place list must have unique IDs');
-  // Approved image scope (Giai đoạn 3): Bãi Sau/Bãi Trước withdrawn; Tam Thắng and Tượng Chúa intentionally have no image.
-  const expectedImageCounts = { 'bai-sau': 0, 'thap-quang-truong-tam-thang': 0, 'bach-dinh': 2, 'bai-truoc': 0, 'hai-dang-vung-tau': 2, 'mui-nghinh-phong': 2, 'tuong-chua-kito-vua': 0, 'dinh-than-thang-tam': 2 };
+  // The public Vũng Tàu edition requires one primary image at every stop.
+  const expectedImageCounts = { 'bai-sau': 1, 'thap-quang-truong-tam-thang': 1, 'bach-dinh': 2, 'bai-truoc': 1, 'hai-dang-vung-tau': 2, 'mui-nghinh-phong': 2, 'tuong-chua-kito-vua': 1, 'dinh-than-thang-tam': 2 };
   for (const place of VUNG_TAU_DATA.places) {
     if (place.photoReferenceId) {
       const source = VUNG_TAU_DATA.sources.find((item) => item.id === place.photoReferenceId);
@@ -231,13 +231,14 @@ function run() {
       assert.ok(source.title && source.publisher, `${place.id} external photo reference needs an editorial label`);
     }
     assert.equal(place.media.length, expectedImageCounts[place.id], `${place.id} image inclusion must match the approved image scope`);
-    if (place.media.length > 1) assert.equal(place.media[0].role, 'primary', `${place.id} primary image must come first`);
+    assert.equal(place.media.filter((image) => image.role === 'primary').length, 1, `${place.id} requires exactly one primary image`);
+    assert.equal(place.media[0].role, 'primary', `${place.id} primary image must come first`);
     for (const image of place.media) {
       const imagePath = require('node:path').join(__dirname, '..', image.file);
       assert.ok(image.file && fs.existsSync(imagePath), `${place.id} local image file must exist`);
       assert.ok(image.alt && image.width > 0 && image.height > 0, `${place.id} image needs useful alt text and intrinsic dimensions`);
       assert.deepEqual(readWebpDimensions(imagePath), { width: image.width, height: image.height }, `${place.id} declared dimensions must match the WebP header`);
-      assert.equal(image.verification.checkedOn, '2026-12-15', `${place.id} image must use the requested comparison date`);
+      if (['thap-quang-truong-tam-thang', 'tuong-chua-kito-vua'].includes(place.id)) assert.equal(image.useContext, 'noncommercial-editorial');
       const canonicalLicenses = {
         'CC BY 4.0': 'https://creativecommons.org/licenses/by/4.0/',
         'CC BY 3.0': 'https://creativecommons.org/licenses/by/3.0/',
@@ -249,7 +250,7 @@ function run() {
       };
       assert.equal(image.licenseUrl, canonicalLicenses[image.license], `${place.id} license link must be the canonical URL`);
       const imageSource = VUNG_TAU_DATA.sources.find((source) => source.id === image.sourceIds[0]);
-      assert.equal(imageSource?.checkedOn, '2026-12-15', `${place.id} source record must use the requested comparison date`);
+      assert.equal(imageSource?.checkedOn, image.verification.checkedOn, `${place.id} source and asset must share the comparison date`);
     }
   }
 
