@@ -31,6 +31,10 @@
   const canonical=document.querySelector('link[rel=canonical]')||document.createElement('link');
   canonical.rel='canonical';canonical.href=new URL('dia-danh/vung-tau/'+place.id+'.html',document.baseURI).href;document.head.appendChild(canonical);
   document.getElementById('detail-title').textContent = place.name;
+  const favoriteSlot = document.getElementById('detail-favorite-slot');
+  if (favoriteSlot && window.DAO_VIET_FAVORITES) {
+    favoriteSlot.appendChild(window.DAO_VIET_FAVORITES.createButton({ regionId: 'vung-tau', placeId: place.id, name: place.name }, 'dv-detail-favorite'));
+  }
   document.getElementById('detail-crumbs').innerHTML = `<a href="index.html">Dạo Việt</a><span aria-hidden="true">›</span><a href="vung-tau.html">Vũng Tàu</a><span aria-hidden="true">›</span><span aria-current="page">${escapeHtml(place.name)}</span>`;
 
   const sourcesById = new Map(data.sources.map((source) => [source.id, source]));

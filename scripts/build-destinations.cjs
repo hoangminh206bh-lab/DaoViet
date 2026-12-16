@@ -15,7 +15,8 @@ for(const [region,name,template,places] of [
   const route='dia-danh/'+region+'/'+p.id+'.html', url=base+route;
   const title=p.name+' — '+name+' | Dạo Việt', description=p.lead||p.content.introduction;
   const image=p.image||(p.media||[]).find(m=>m.rightsStatus==='approved')?.file;
-  const summary='<section class="page-wrap" id="static-intro"><h1>'+esc(p.name)+'</h1><p>'+esc(description)+'</p>'+(image?'<img src="'+esc(image)+'" alt="'+esc(p.name)+'" style="width:100%;max-width:720px;height:auto">':'')+'</section>';
+  const favorite='<button type="button" class="dv-favorite-button dv-detail-favorite" data-dv-favorite="" data-favorite-region="'+region+'" data-favorite-place-id="'+esc(p.id)+'" data-favorite-name="'+esc(p.name)+'" aria-pressed="false" aria-label="Lưu yêu thích: '+esc(p.name)+' · '+esc(name)+'">♡ Yêu thích</button>';
+  const summary='<section class="page-wrap" id="static-intro"><h1>'+esc(p.name)+'</h1>'+favorite+'<p>'+esc(description)+'</p>'+(image?'<img src="'+esc(image)+'" alt="'+esc(p.name)+'" style="width:100%;max-width:720px;height:auto">':'')+'</section>';
   let text=read(template).replace('<head>','<head>\n  <base href="../../">')
    .replace(/<title>[^<]+<\/title>/,'<title>'+esc(title)+'</title>')
    .replace(/<meta name="description" content="[^"]*">/,'<meta name="description" content="'+esc(description)+'">')

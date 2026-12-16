@@ -1,8 +1,8 @@
 /* Pure personalization ranking and local-only state helpers. No network or DOM access. */
 (function (root, factory) {
-  if (typeof module === 'object' && module.exports) module.exports = factory();
-  else root.DAO_VIET_PERSONALIZATION_CORE = factory();
-}(typeof window !== 'undefined' ? window : globalThis, function () {
+  if (typeof module === 'object' && module.exports) module.exports = factory(root);
+  else root.DAO_VIET_PERSONALIZATION_CORE = factory(root);
+}(typeof window !== 'undefined' ? window : globalThis, function (root) {
   'use strict';
 
   var VERSION = 1;
@@ -10,10 +10,11 @@
   var HISTORY_VIEW_KEY = 'daoVietPersonalizationView';
   var HISTORY_SNAPSHOT_KEY = 'daoVietPersonalizationSnapshot';
   var HISTORY_RETURN_FOCUS_KEY = 'daoVietPersonalizationReturnFocus';
+  var HISTORY_RETURN_VIEW_KEY = 'daoVietPersonalizationReturnView';
   var HISTORY_VIEWS = ['form', 'results', 'favorites'];
   var PLACE_FOCUS_TARGETS = ['image', 'title', 'details'];
   var HISTORY_FOCUS_TARGETS = PLACE_FOCUS_TARGETS.concat([
-    'results-favorites', 'results-edit', 'form-favorites', 'form-submit', 'favorites-return'
+    'results-favorites', 'results-edit', 'form-favorites', 'form-submit', 'favorites-return', 'nav-favorites'
   ]);
   var INTEREST_IDS = ['thien-nhien', 'chup-anh', 'yen-tinh', 'phieu-luu', 'van-hoa', 'am-thuc'];
   var DEFAULT_REGIONS = ['dalat', 'vung-tau'];
@@ -22,6 +23,7 @@
   var nameCollator = typeof Intl !== 'undefined' && Intl.Collator
     ? new Intl.Collator('vi', { sensitivity: 'base', numeric: true })
     : null;
+  var sharedStorage = null;
 
   function validRegions(regionIds) {
     return Array.isArray(regionIds)
@@ -101,12 +103,13 @@
     return { placeKey: rawFocus.placeKey, target: rawFocus.target };
   }
 
-  function makeHistoryEntry(previous, view, state, regionIds) {
+  function makeHistoryEntry(previous, view, state, regionIds, returnView) {
     // Deliberately whitelist this page's history fields: never put form values,
     // favorites, place names, or arbitrary caller data into a history entry.
     var entry = {};
     entry[HISTORY_VIEW_KEY] = HISTORY_VIEWS.indexOf(view) !== -1 ? view : 'form';
     entry[HISTORY_SNAPSHOT_KEY] = historySnapshot(state, regionIds);
+    if (returnView === 'form' || returnView === 'results') entry[HISTORY_RETURN_VIEW_KEY] = returnView;
     return entry;
   }
 
@@ -120,6 +123,7 @@
     return {
       view: view,
       snapshot: snapshot,
+      returnView: source[HISTORY_RETURN_VIEW_KEY] === 'form' || source[HISTORY_RETURN_VIEW_KEY] === 'results' ? source[HISTORY_RETURN_VIEW_KEY] : null,
       returnFocus: sanitizeReturnFocus(source[HISTORY_RETURN_FOCUS_KEY], regionIds)
     };
   }
@@ -130,6 +134,7 @@
     var info = readHistoryEntry(source, regionIds);
     next[HISTORY_VIEW_KEY] = info.view;
     if (info.snapshot) next[HISTORY_SNAPSHOT_KEY] = info.snapshot;
+    if (info.returnView) next[HISTORY_RETURN_VIEW_KEY] = info.returnView;
     var safeFocus = sanitizeReturnFocus(focus, regionIds);
     if (safeFocus) next[HISTORY_RETURN_FOCUS_KEY] = safeFocus;
     return next;
@@ -141,6 +146,7 @@
     var next = {};
     next[HISTORY_VIEW_KEY] = info.view;
     if (info.snapshot) next[HISTORY_SNAPSHOT_KEY] = info.snapshot;
+    if (info.returnView) next[HISTORY_RETURN_VIEW_KEY] = info.returnView;
     return next;
   }
 
@@ -172,6 +178,13 @@
       if (left.matchedCount !== right.matchedCount) return right.matchedCount - left.matchedCount;
       return compareNames(left, right);
     });
+  }
+
+  function getSharedStorage() {
+    if (!sharedStorage) {
+      sharedStorage = createStorage(function () { return root && root.localStorage; });
+    }
+    return sharedStorage;
   }
 
   function createStorage(storageAccessor) {
@@ -236,6 +249,7 @@
     HISTORY_VIEW_KEY: HISTORY_VIEW_KEY,
     HISTORY_SNAPSHOT_KEY: HISTORY_SNAPSHOT_KEY,
     HISTORY_RETURN_FOCUS_KEY: HISTORY_RETURN_FOCUS_KEY,
+    HISTORY_RETURN_VIEW_KEY: HISTORY_RETURN_VIEW_KEY,
     HISTORY_FOCUS_TARGETS: HISTORY_FOCUS_TARGETS.slice(),
     INTEREST_IDS: INTEREST_IDS.slice(),
     sanitizeState: sanitizeState,
@@ -246,6 +260,7 @@
     setHistoryReturnFocus: setHistoryReturnFocus,
     clearHistoryReturnFocus: clearHistoryReturnFocus,
     rankPlaces: rankPlaces,
-    createStorage: createStorage
+    createStorage: createStorage,
+    getSharedStorage: getSharedStorage
   };
 }));

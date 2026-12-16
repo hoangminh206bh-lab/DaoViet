@@ -111,19 +111,23 @@ const detailFocusEntry = core.setHistoryReturnFocus(historyEntry, { placeKey: 'd
 assert.deepEqual(core.readHistoryEntry(detailFocusEntry, REGION_IDS), {
   view: 'results',
   snapshot: { version: 1, selectedInterests: ['thien-nhien', 'am-thuc'], region: 'dalat' },
+  returnView: null,
   returnFocus: { placeKey: 'dalat:ga', target: 'image' }
 });
 assert.equal(core.readHistoryEntry(core.setHistoryReturnFocus(historyEntry, { placeKey: 'other-region:ga', target: 'image' }, REGION_IDS), REGION_IDS).returnFocus, null);
 assert.deepEqual(core.readHistoryEntry(core.setHistoryReturnFocus(historyEntry, { target: 'results-favorites', email: 'not-stored' }, REGION_IDS), REGION_IDS).returnFocus, { target: 'results-favorites' });
 assert.equal(core.readHistoryEntry(core.setHistoryReturnFocus(historyEntry, { target: 'arbitrary-selector' }, REGION_IDS), REGION_IDS).returnFocus, null);
 assert.deepEqual(core.readHistoryEntry(core.clearHistoryReturnFocus(detailFocusEntry), REGION_IDS).returnFocus, null);
+const favoritesHistoryEntry = core.makeHistoryEntry(null, 'favorites', sanitized, REGION_IDS, 'results');
+assert.equal(core.readHistoryEntry(favoritesHistoryEntry, REGION_IDS).returnView, 'results', 'a favorites deep link should know whether its in-page return target was results');
+assert.equal(core.readHistoryEntry(core.clearHistoryReturnFocus(favoritesHistoryEntry), REGION_IDS).returnView, 'results', 'clearing a focus marker must preserve a safe return-view marker');
 const untrustedHistory = core.readHistoryEntry({
   [core.HISTORY_VIEW_KEY]: 'results',
   [core.HISTORY_SNAPSHOT_KEY]: { version: 1, selectedInterests: ['unknown-tag', 'am-thuc', 'am-thuc'], region: 'not-a-region', favorites: ['dalat:ga'], placeName: 'must not survive' },
   [core.HISTORY_RETURN_FOCUS_KEY]: { placeKey: 'dalat:bad-id!', target: 'image' },
   privateNote: 'must not survive'
 }, REGION_IDS);
-assert.deepEqual(untrustedHistory, { view: 'results', snapshot: { version: 1, selectedInterests: ['am-thuc'], region: 'all' }, returnFocus: null });
+assert.deepEqual(untrustedHistory, { view: 'results', snapshot: { version: 1, selectedInterests: ['am-thuc'], region: 'all' }, returnView: null, returnFocus: null });
 
 const reset = core.sanitizeState({ ...sanitized, selectedInterests: [], region: 'all' }, options);
 assert.deepEqual(reset.favorites, sanitized.favorites, 'clearing preferences/region must not clear favorites');

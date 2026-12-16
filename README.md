@@ -51,6 +51,7 @@ node scripts/check-personalization-data.cjs # kiểm 23 lý do, ảnh và sáu I
 node scripts/test-personalization.cjs    # oracle 189 tổ hợp + kiểm lưu trạng thái cục bộ
 node scripts/test-personalization-history.cjs # Back/Forward, reload, kết quả và focus theo từng entry
 node scripts/test-home-region-fallback.cjs # JS tắt + chặn riêng từng tệp dữ liệu vùng đất
+node scripts/test-favorites-integration.cjs # đồng bộ yêu thích, dữ liệu cũ, storage bị chặn, 23 URL SEO
 node scripts/build-destinations.cjs       # sinh lại 23 trang chi tiết sau khi đổi dữ liệu
 ```
 
