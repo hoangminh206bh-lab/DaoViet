@@ -59,10 +59,10 @@
         <p class="vt-eyebrow">Dạo Việt · Cao nguyên</p>
         <h1 id="page-title">Đà Lạt</h1>
         <p class="vt-lead">Dạo quanh hồ, lên đồi chè, ghé ga tàu cổ và những công trình của phố núi.</p>
-        <div class="vt-count"><strong id="total-count">15</strong><span>địa danh để khám phá</span></div>
+        <div class="vt-count"><strong id="total-count">…</strong><span>địa danh để khám phá</span></div>
         <div class="vt-hero-actions">
           <a class="vt-cta" href="dalat-3d.html">Lướt 3D <span aria-hidden="true">→</span></a>
-          <a class="vt-cta vt-cta-alt" href="#dia-danh">Xem 15 địa danh <span aria-hidden="true">↓</span></a>
+          <a class="vt-cta vt-cta-alt" href="#dia-danh">Xem địa danh <span aria-hidden="true">↓</span></a>
         </div>
       </div>
       <figure class="vt-hero-art">
@@ -73,15 +73,15 @@
 
     <span id="experience-groups"></span><span id="group-results"></span><span id="all-destinations"></span><section id="dia-danh" class="vt-places" aria-labelledby="places-title" tabindex="-1">
       <div class="vt-section-head">
-        <div><p class="vt-eyebrow">Khám phá theo nhóm</p><h2 id="places-title">15 địa danh Đà Lạt</h2></div>
+        <div><p class="vt-eyebrow">Khám phá theo nhóm</p><h2 id="places-title">Đang tải địa danh</h2></div>
         <p class="vt-section-note">Chọn nhóm để lọc, hoặc xem tất cả địa danh.</p>
       </div>
       <div class="vt-filters" role="group" aria-label="Lọc địa danh theo nhóm">
-        <button type="button" class="vt-filter is-active" data-group="all" aria-pressed="true">Tất cả <span>15</span></button>
+        <button type="button" class="vt-filter is-active" data-group="all" aria-pressed="true">Tất cả <span>…</span></button>
         <div id="group-filters" class="vt-filter-list"></div>
       </div>
       <div class="dv-filter-tools"><label for="place-search">Tìm địa danh</label><input id="place-search" type="search" placeholder="Nhập tên địa danh…" autocomplete="off"><a id="group-tour" class="vt-cta vt-cta-alt" href="dalat-3d.html">Khám phá 3D →</a></div>
-      <p id="filter-status" class="vt-status" role="status" aria-live="polite">Đang xem tất cả 15 địa danh.</p>
+      <p id="filter-status" class="vt-status" role="status" aria-live="polite">Đang tải danh sách địa danh…</p>
       <div id="place-list" class="vt-grid" aria-label="Danh sách địa danh"></div>
     </section>
   </main>
@@ -96,8 +96,8 @@
     </p>
   </footer>
   <script src="data/dalat.js?v=20261216-major1"></script>
-  <script src="data/dalat-editorial.js?v=20261216-major1"></script>
-  <script src="data/dalat-public.js?v=20261216-major1"></script>
+  <script src="data/dalat-editorial.js?v=20261216-major2"></script>
   <script src="js/vung-tau-overview.js?v=20261216-major1"></script>
+<script>setTimeout(function(){var f=document.getElementById('filter-status');if(f&&/Đang tải/.test(f.textContent))f.textContent='Chưa tải được danh sách địa danh. Hãy tải lại trang.';},8000);</script>
 </body>
 </html>

@@ -74,7 +74,7 @@
       place: place.name + ' · ảnh thẻ trang chủ', file: src,
       author: credit.author, title: credit.workTitle, source: credit.sourceUrl,
       license: credit.license, licenseUrl: credit.licenseUrl,
-      edit: credit.modification || 'WebP derivative; ghi chú chỉnh sửa chưa có trong metadata.'
+      edit: credit.modification || 'Ảnh đã được xử lý để hiển thị trên web.'
     });
   });
 

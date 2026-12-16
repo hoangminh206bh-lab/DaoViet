@@ -54,7 +54,7 @@
     <a class="vt-btn-back dv-return" href="vung-tau.html">← Tổng quan Vũng Tàu</a>
   </nav>
   <main class="vt-tour">
-    <p class="vt-eyebrow">Dạo Việt · 8 điểm dừng</p>
+    <p class="vt-eyebrow" id="tour-eyebrow">Dạo Việt</p>
     <h1>Lướt 3D Vũng Tàu</h1>
     <p class="vt-tour-guide">Kéo hoặc vuốt ngang trên ảnh, lăn chuột hay dùng phím ← → để đổi điểm dừng.</p>
     <p id="tour-error" hidden>Không tải được hành trình. <a href="vung-tau.html#dia-danh">Xem các địa danh</a>.</p>
@@ -101,6 +101,7 @@
     return;
   }
   const places = data.places;
+  byId('tour-eyebrow').textContent = 'Dạo Việt · ' + places.length + ' điểm dừng';
   const groups = new Map(data.groups.map((group) => [group.id, group.name]));
   const sources = new Map(data.sources.map((source) => [source.id, source]));
   const picker = byId('tour-picker');

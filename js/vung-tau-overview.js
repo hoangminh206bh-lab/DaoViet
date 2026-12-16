@@ -28,6 +28,11 @@
     console.error('[Dạo Việt] Cấu trúc dữ liệu Vũng Tàu không hợp lệ.');
     return;
   }
+  if (data.places.length === 0) {
+    list.innerHTML = '<p class="vt-empty">Chưa tải được danh sách địa danh. Hãy tải lại trang.</p>';
+    status.textContent = 'Chưa tải được danh sách địa danh. Hãy tải lại trang.';
+    return;
+  }
   const validGroups = new Set(data.groups.map((group) => group.id));
   const requestedGroup = new URLSearchParams(window.location.search).get(groupParam);
   let activeGroup = validGroups.has(requestedGroup) ? requestedGroup : 'all';

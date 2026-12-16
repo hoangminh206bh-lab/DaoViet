@@ -95,8 +95,8 @@
 
   if (!entry) {
     main.innerHTML = '<section class="not-found"><p class="eyebrow">ĐỊA DANH ĐÀ LẠT</p>' +
-      '<h1>' + (requestedId ? 'Nội dung đang được chuẩn bị' : 'Chọn một địa danh để bắt đầu') + '</h1>' +
-      '<p>' + (requestedId ? 'Địa danh này chưa có trang chi tiết .' : 'Trang này mở nội dung theo mã địa danh trong đường dẫn.') + '</p>' +
+      '<h1>' + (requestedId ? 'Địa danh này chưa có trong danh sách.' : 'Chọn một địa danh để bắt đầu') + '</h1>' +
+      '<p>' + (requestedId ? 'Hãy quay lại danh sách Đà Lạt để chọn một địa danh hợp lệ.' : 'Trang này mở nội dung theo mã địa danh trong đường dẫn.') + '</p>' +
       '<a href="dalat-3d.html">Trở lại hành trình 3D</a> · <a href="dalat.html">Xem danh sách Đà Lạt</a></section>';
     return;
   }

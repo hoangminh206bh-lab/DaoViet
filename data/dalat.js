@@ -26,7 +26,7 @@ window.DA_LAT_DETAILS = [
       { id: 'nguon', title: '08 · Nguồn tham khảo', kind: 'sources', sources: [
         { label: 'Hồ Xuân Hương', publisher: 'Cổng thông tin du lịch Đà Lạt (dalat.vn)', url: 'https://dalat.vn/vi/hoxuanhuong' },
         { label: 'Đánh giá Hồ Xuân Hương', publisher: 'Tripadvisor', url: 'https://www.tripadvisor.com/Attraction_Review-g293922-d451022-Reviews-Xuan_Huong_Lake-Da_Lat_Lam_Dong_Province.html' },
-        { label: 'Xuan Huong Lake 14.jpg', publisher: 'Wikimedia Commons · Diane Selwyn · không xác minh khớp bản WebP', url: 'https://commons.wikimedia.org/wiki/File:Xuan_Huong_Lake_14.jpg' },
+        { label: 'Xuan Huong Lake 14.jpg', publisher: 'Wikimedia Commons · Diane Selwyn', url: 'https://commons.wikimedia.org/wiki/File:Xuan_Huong_Lake_14.jpg' },
       ] },
     ]
   },
