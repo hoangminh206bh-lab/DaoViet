@@ -1,7 +1,6 @@
 /*
- * Dữ liệu địa danh thử nghiệm Vũng Tàu — Giai đoạn 2, đợt 2.
- * Chưa được nạp vào website; không dùng chung globals/schema Đà Lạt.
- * Đúng 8 POI ưu tiên; không có POI dự phòng, ảnh hoặc tọa độ đã xác minh.
+ * Dữ liệu 8 địa danh Vũng Tàu. Trang chủ nạp module khi cần; giữ schema namespaced,
+ * không ghi đè global Đà Lạt. Ảnh, URL và nội dung đã duyệt được giữ nguyên.
  */
 (function registerVungTauModule(root, factory) {
   if (typeof module !== 'undefined' && module.exports) module.exports = factory();
@@ -172,9 +171,9 @@
         },
         "interests": [
           "thien-nhien",
-          "yen-tinh",
           "chup-anh"
-        ]
+        ],
+        "recommendationReason": "Bờ biển dọc Thùy Vân tạo góc nhìn hướng biển; ảnh và thông tin tiện ích là tư liệu, nên kiểm tra trước chuyến đi."
       },
       {
         "id": "thap-quang-truong-tam-thang",
@@ -275,9 +274,9 @@
           "note": "Tọa độ OpenStreetMap (10,34554; 107,09722) mới có một nguồn nên chưa xác minh; tiện ích/vận hành và ảnh đúng hiện trạng/quyền sử dụng chưa xác minh."
         },
         "interests": [
-          "chup-anh",
-          "yen-tinh"
-        ]
+          "chup-anh"
+        ],
+        "recommendationReason": "Các trụ cao dần hướng ra biển tạo đường nét có thể quan sát từ xa rồi lại gần."
       },
       {
         "id": "bach-dinh",
@@ -540,7 +539,8 @@
         "interests": [
           "van-hoa",
           "chup-anh"
-        ]
+        ],
+        "recommendationReason": "Mái ngói, tường trắng và cửa vòm cùng vị trí trên sườn Núi Lớn kể một phần lịch sử kiến trúc thành phố."
       },
       {
         "id": "bai-truoc",
@@ -659,7 +659,8 @@
           "thien-nhien",
           "yen-tinh",
           "chup-anh"
-        ]
+        ],
+        "recommendationReason": "Nếu muốn dạo yên hơn bên vịnh sát khu phố, hãy chọn giờ vắng; lối đi cần kiểm tra trước chuyến."
       },
       {
         "id": "hai-dang-vung-tau",
@@ -866,8 +867,10 @@
         "interests": [
           "thien-nhien",
           "chup-anh",
-          "phieu-luu"
-        ]
+          "phieu-luu",
+          "van-hoa"
+        ],
+        "recommendationReason": "Ngọn tháp trắng trên Núi Nhỏ gắn với lịch sử hàng hải, còn đường lên mở ra góc nhìn xuống phố biển."
       },
       {
         "id": "mui-nghinh-phong",
@@ -1016,7 +1019,8 @@
           "thien-nhien",
           "chup-anh",
           "phieu-luu"
-        ]
+        ],
+        "recommendationReason": "Mũi đá nhô ra giữa biển và sườn núi cho góc nhìn hai phía; chỉ đứng ở lối được phép."
       },
       {
         "id": "tuong-chua-kito-vua",
@@ -1283,9 +1287,9 @@
         "interests": [
           "van-hoa",
           "phieu-luu",
-          "chup-anh",
-          "thien-nhien"
-        ]
+          "chup-anh"
+        ],
+        "recommendationReason": "Tượng trên Núi Nhỏ kết hợp dấu mốc kiến trúc tôn giáo với hành trình bậc đá; khu vực bên trong có thể không mở."
       },
       {
         "id": "dinh-than-thang-tam",
@@ -1517,7 +1521,8 @@
         "interests": [
           "van-hoa",
           "yen-tinh"
-        ]
+        ],
+        "recommendationReason": "Đình, Lăng Ông Nam Hải và Miếu Bà Ngũ Hành cho thấy tín ngưỡng làng biển; đây là không gian thờ tự."
       }
     ],
     "sources": [

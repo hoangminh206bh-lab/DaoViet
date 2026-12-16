@@ -24,8 +24,8 @@ lienhe-thanhcong.html    Trang cảm ơn sau khi gửi
 
 data/dalat.js            Dữ liệu 15 địa danh Đà Lạt, ảnh và ghi công
 data/vung-tau.js         Dữ liệu 8 địa danh Vũng Tàu (VUNG_TAU_DATA), ảnh và nguồn
-js/                      Logic giao diện, tour 3D (main.js, dalat-tour.js), trang tổng quan
-css/                     Giao diện: brand, typography, navigation, experience, vung-tau, diadanh, style
+js/                      Logic giao diện, tour 3D, trang tổng quan và catalog/gợi ý trang chủ
+css/                     Giao diện: brand, typography, navigation, experience, personalization, vung-tau, diadanh, style
 libs/three.min.js        Three.js bản local (chạy không cần mạng)
 images/                  Ảnh WebP đã tối ưu, nền 3D, ảnh chính/phụ, ảnh Vũng Tàu
 scripts/                 Script sinh trang và kiểm tra dữ liệu
@@ -47,6 +47,10 @@ vì tour 3D và dữ liệu được tải bằng JavaScript.
 ```bash
 node scripts/check-vung-tau-data.js       # kiểm dữ liệu Vũng Tàu (8 địa danh, nguồn, ghi công)
 node scripts/check-destinations-count.cjs # đếm 23 địa danh và nhóm từ dữ liệu thật
+node scripts/check-personalization-data.cjs # kiểm 23 lý do, ảnh và sáu ID sở thích chung
+node scripts/test-personalization.cjs    # oracle 189 tổ hợp + kiểm lưu trạng thái cục bộ
+node scripts/test-personalization-history.cjs # Back/Forward, reload, kết quả và focus theo từng entry
+node scripts/test-home-region-fallback.cjs # JS tắt + chặn riêng từng tệp dữ liệu vùng đất
 node scripts/build-destinations.cjs       # sinh lại 23 trang chi tiết sau khi đổi dữ liệu
 ```
 

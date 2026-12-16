@@ -16,6 +16,7 @@ window.DA_LAT_DETAILS = [
       "chup-anh",
       "van-hoa"
     ],
+    "recommendationReason": "Mặt hồ hình lưỡi liềm và đường bờ ngay trung tâm tạo một quãng dạo giữa nhịp phố.",
     "experienceNote": "Đi bộ một đoạn bờ rồi quay lại Quảng trường Lâm Viên ở cạnh hồ. Nếu thuê xe ngựa hay thuyền, hỏi giá trước khi đi.",
     "facts": [
       "Hồ nhân tạo, chu vi khoảng 5 km theo Art Travel",
@@ -111,6 +112,7 @@ window.DA_LAT_DETAILS = [
       "chup-anh",
       "van-hoa"
     ],
+    "recommendationReason": "Hai công trình kính hình dã quỳ và atisô tạo hình khối dễ ngắm, dễ chụp cạnh hồ.",
     "experienceNote": "Gợi ý biên tập: ghé buổi sớm hoặc chiều muộn để đi bộ thong thả quanh quảng trường. Kiểm tra lịch sự kiện trước khi đi, vì mái dã quỳ có thể được dùng cho sự kiện.",
     "facts": [
       "Diện tích khoảng 72.405 m² (Wikipedia tiếng Việt)",
@@ -201,6 +203,7 @@ window.DA_LAT_DETAILS = [
       "phieu-luu",
       "chup-anh"
     ],
+    "recommendationReason": "Tầm nhìn từ đồi Radar xuống thung lũng đi cùng câu chuyện K’Lang và H’Biang gắn với ngọn núi.",
     "experienceNote": "Khu này lạnh và có sương vào buổi sáng, nên mang áo ấm và kiểm tra thời tiết trước. Hỏi giờ chạy jeep trong ngày trước khi đi.",
     "facts": [
       "Cách trung tâm Đà Lạt khoảng 12 km về phía bắc",
@@ -291,6 +294,7 @@ window.DA_LAT_DETAILS = [
       "chup-anh",
       "yen-tinh"
     ],
+    "recommendationReason": "Những luống chè xếp lớp trên triền cao nguyên kết hợp cảnh quan với lịch sử trồng chè lâu năm.",
     "experienceNote": "Đi theo lối khách giữa các luống chè và không vào khu canh tác khi chưa được phép. Chính quyền địa phương định hướng phát triển các trải nghiệm thu hái và thưởng trà; hỏi trước xem có tổ chức nào đang mở không.",
     "facts": [
       "Cách trung tâm Đà Lạt khoảng 20 km về phía đông nam",
@@ -374,6 +378,7 @@ window.DA_LAT_DETAILS = [
       "van-hoa",
       "chup-anh"
     ],
+    "recommendationReason": "Mặt tiền ba chóp nhọn gợi dáng núi Langbiang hoặc nhà rông, bên cạnh câu chuyện tuyến đường sắt xưa.",
     "experienceNote": "Đứng ở sân trước để nhìn mặt tiền và ba chóp mái. Nếu đi tàu lên Trại Mát, hỏi quầy về chuyến và giá trong ngày.",
     "facts": [
       "Xây dựng từ 1932 đến 1938",
@@ -457,6 +462,7 @@ window.DA_LAT_DETAILS = [
       "van-hoa",
       "chup-anh"
     ],
+    "recommendationReason": "Kiến trúc và các không gian trong Dinh III giúp hình dung đời sống hoàng tộc trên cao nguyên.",
     "experienceNote": "Dành đủ thời gian cho cả trong dinh và khuôn viên. Nếu chụp ảnh với đồ hóa trang, hỏi giá trước khi chọn bộ.",
     "facts": [
       "Số 1 Triệu Việt Vương, cách trung tâm khoảng 2 km",
@@ -540,6 +546,7 @@ window.DA_LAT_DETAILS = [
       "thien-nhien",
       "phieu-luu"
     ],
+    "recommendationReason": "Mặt thác cao giữa rừng thông tạo điểm dừng cảnh quan cho người muốn ngắm thiên nhiên.",
     "experienceNote": "Nếu chỉ muốn xem thác, đi bộ là đủ. Nếu muốn ngồi xe trượt, cần mua thêm vé xe trượt ngoài vé tham quan Thác 1.",
     "facts": [
       "Thác 1 đổ từ ghềnh cao hơn 20 m",
@@ -624,6 +631,7 @@ window.DA_LAT_DETAILS = [
       "chup-anh",
       "yen-tinh"
     ],
+    "recommendationReason": "Hồ Đa Thiện, rừng thông và vườn hoa tạo nhiều cảnh để đi dạo hoặc chụp ảnh.",
     "experienceNote": "Gợi ý biên tập: đi khu xa trước bằng xe điện, sau đó quay về hồ và cổng. Dành khoảng 20 phút cuối để về cổng thay vì đợi sát giờ mới tìm xe điện.",
     "facts": [
       "Hồ Đa Thiện, rừng thông, vườn hoa và xe điện nối các khu",
@@ -705,6 +713,7 @@ window.DA_LAT_DETAILS = [
       "yen-tinh",
       "van-hoa"
     ],
+    "recommendationReason": "Thiền viện trên núi Phụng Hoàng gắn với Thiền phái Trúc Lâm và nhịp tham quan tĩnh lặng.",
     "experienceNote": "Ăn mặc kín đáo, giữ yên lặng và đi theo lối khách. Đường bậc đá khá dốc, nên nghỉ ở các điểm dừng hoặc sân ngoài để nhìn về hồ Tuyền Lâm. Khu nội viện là nơi tu học của chư Tăng, Ni.",
     "facts": [
       "Xây dựng năm 1993, hoàn thành năm 1994",
@@ -789,6 +798,7 @@ window.DA_LAT_DETAILS = [
       "yen-tinh",
       "phieu-luu"
     ],
+    "recommendationReason": "Mặt hồ rộng dưới núi Phụng Hoàng gợi một điểm dừng ngắm cảnh giữa không gian ngoài trời.",
     "experienceNote": "Gợi ý biên tập: chọn một điểm công cộng để ngắm hồ, sau đó hỏi tại chỗ về tuyến thuyền, giá và thời lượng.",
     "facts": [
       "Nằm dưới Thiền viện Trúc Lâm trên núi Phụng Hoàng",
@@ -869,6 +879,7 @@ window.DA_LAT_DETAILS = [
       "chup-anh",
       "yen-tinh"
     ],
+    "recommendationReason": "Các khu trưng bày hoa và cây cảnh cho thấy một lát cắt đời sống làm vườn của Đà Lạt.",
     "experienceNote": "Đi một vòng ngắn nếu chỉ muốn ngắm hoa. Có thể ghép với một buổi đi dạo trong trung tâm thành phố.",
     "facts": [
       "Số 2 Trần Nhân Tông, Phường 8",
@@ -948,6 +959,7 @@ window.DA_LAT_DETAILS = [
       "van-hoa",
       "yen-tinh"
     ],
+    "recommendationReason": "Tháp chuông và cột thu lôi hình con gà tạo dấu mốc kiến trúc gắn với lịch sử giáo phận.",
     "experienceNote": "Đứng ở sân trước để nhìn mặt đứng và tháp chuông. Nếu nhà thờ đang mở và không có nghi lễ, có thể vào trong; giữ yên lặng và không chắn lối người đi lễ.",
     "facts": [
       "Khởi công năm 1931, hoàn thành năm 1942",
@@ -1027,6 +1039,7 @@ window.DA_LAT_DETAILS = [
       "van-hoa",
       "chup-anh"
     ],
+    "recommendationReason": "Rồng, cột và tháp ghép từ sành sứ tạo nhiều chi tiết thủ công để quan sát ở Trại Mát.",
     "experienceNote": "Xem chính điện trước rồi mới đi quanh vườn. Đi giày ở nơi có biển hướng dẫn và không dùng đèn flash gần người đang lễ. Tháp chuông có cầu thang hẹp và dốc, có thể bị hạn chế khi có nghi lễ.",
     "facts": [
       "120 Tự Phước, Trại Mát, khoảng 8 km về phía đông trung tâm",
@@ -1106,6 +1119,7 @@ window.DA_LAT_DETAILS = [
       "chup-anh",
       "yen-tinh"
     ],
+    "recommendationReason": "Mặt tiền tường hồng, cửa sổ tròn và mái dốc là những chi tiết kiến trúc dễ quan sát.",
     "experienceNote": "Gợi ý biên tập: buổi sáng có ánh sáng dịu, hợp để chụp mặt tiền. Giữ yên lặng, không đứng chắn lối và tránh chụp ảnh tạo dáng trong thánh đường.",
     "facts": [
       "Số 1 Ngô Quyền, đồi Mai Anh, phường Cam Ly",
@@ -1185,6 +1199,7 @@ window.DA_LAT_DETAILS = [
       "am-thuc",
       "van-hoa"
     ],
+    "recommendationReason": "Khu chợ gần Chợ Đà Lạt gắn với nhịp sinh hoạt tối và đời sống ẩm thực trong phố.",
     "experienceNote": "Gợi ý biên tập: đi trước khoảng 19 giờ để dễ tìm chỗ gửi xe và chỗ đứng. Nếu đi nhóm lớn hay có người lớn tuổi, nên đi sớm.",
     "facts": [
       "Gần Chợ Đà Lạt, dọc đường Nguyễn Thị Minh Khai",
