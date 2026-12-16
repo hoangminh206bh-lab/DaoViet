@@ -66,12 +66,11 @@ Sau khi sửa `data/*.js`, chạy `build-destinations.cjs` rồi kiểm tra lạ
 `docs/handover/`, `images/originals/` và `images/source-attributions/` là hồ sơ bàn giao nội bộ (báo cáo, bảng nguồn và giấy phép, ảnh gốc, bằng chứng ghi công).
 Các thư mục này vẫn nằm trong repo vì chủ dự án chưa có bản lưu riêng để truy cập; kế hoạch chuyển sang kho lưu trữ riêng được ghi trong báo cáo bàn giao.
 
-## Đã gỡ khỏi phiên bản hiện tại
+## Dung lượng
 
-Các tệp sau không còn được trang nào tham chiếu và đã được gỡ khỏi phiên bản hiện tại:
-bản sao ảnh và CSS/JS ở thư mục gốc (`main.js`, `style.css`, `brand.css`, `home.css`, `home.js`,
-`dao-viet.js`, `three.min.js`), thư mục `UPLOAD/`, các thư mục ảnh cũ `images/sub/` và `images/tex/`, cùng các ảnh trùng hoặc không dùng ở thư mục gốc và `images/`.
-Lịch sử vẫn còn trong Git; tag `backup-main-7fb9842-dot-h` giữ bản trước khi dọn.
+- Tệp Git theo dõi: 172 tệp, khoảng 77,8 MB (`images/` 47,6 MB, `docs/` 29,1 MB, `libs/` 0,6 MB, phần còn lại dưới 1 MB).
+- Tài nguyên tải xuống theo trang (đo cục bộ, không tính cache): trang chủ khoảng 1,9 MB; tổng quan Đà Lạt khoảng 3,7 MB; tổng quan Vũng Tàu khoảng 2,3 MB; tour 3D Đà Lạt khoảng 7,3 MB; tour 3D Vũng Tàu khoảng 0,4 MB; trang chi tiết khoảng 0,5–0,7 MB.
+- Bản sao lưu cục bộ không nằm trong repo và không được tính ở đây.
 
 ## Giấy phép
 
