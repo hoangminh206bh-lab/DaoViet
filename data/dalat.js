@@ -10,13 +10,13 @@ window.DA_LAT_DETAILS = [
     "name": "Hồ Xuân Hương",
     "category": "MẶT NƯỚC GIỮA LÒNG ĐÀ LẠT",
     "subtitle": "Mặt hồ hình lưỡi liềm giữa phố núi",
-    "lead": "Hồ Xuân Hương là hồ nhân tạo ở trung tâm Đà Lạt, hình thành từ một con đập ngăn dòng Cam Ly năm 1919. Đi vòng quanh bờ là cách nhanh nhất để thấy nhịp sống của thành phố.",
+    "lead": "Hồ Xuân Hương là hồ nhân tạo ở trung tâm Đà Lạt, hình thành khi người Pháp ngăn một dòng suối năm 1919. Đi vòng quanh bờ là cách nhanh nhất để thấy nhịp sống của thành phố.",
     "interests": [
       "yen-tinh",
       "chup-anh",
       "van-hoa"
     ],
-    "experienceNote": "Đi bộ một đoạn bờ, rồi nối sang Quảng trường Lâm Viên ở phía đông hồ. Nếu thuê xe hay thuyền, hỏi giá trước. Các quán bên bờ thường đông hơn vào cuối tuần.",
+    "experienceNote": "Đi bộ một đoạn bờ rồi quay lại Quảng trường Lâm Viên ở cạnh hồ. Nếu thuê xe ngựa hay thuyền, hỏi giá trước khi đi.",
     "facts": [
       "Hồ nhân tạo, chu vi khoảng 5 km theo Art Travel",
       "Danh thắng cấp quốc gia từ năm 1988",
@@ -26,12 +26,12 @@ window.DA_LAT_DETAILS = [
       {
         "id": "kham-pha",
         "title": "Mặt nước và đường bờ",
-        "text": "Hồ có dáng lưỡi liềm, kéo dài hơn 2 km và đi qua nhiều điểm du lịch. Ngoài đi bộ, khách có thể đi xe ngựa hoặc thuê thuyền đạp ở các bến. Đoạn gần Quảng trường Lâm Viên đông khách hơn; đoạn về phía Cầu Ông Đạo yên hơn."
+        "text": "Hồ có dáng lưỡi liềm, kéo dài hơn 2 km và đi qua nhiều điểm du lịch. Ngoài đi bộ, khách có thể đi xe ngựa (Art Travel). Vòng quanh hồ dài khoảng 5 km theo VNAT, nên có thể đi một đoạn rồi quay lại."
       },
       {
         "id": "lich-su",
         "title": "Từ con suối đến cái tên hiện nay",
-        "text": "Năm 1919, theo sáng kiến của công sứ Cunhac, kỹ sư Labbé ngăn suối và tạo nên hồ mà người Pháp gọi là Grand Lac, tức Hồ Lớn. Năm 1921–1922 đập được nâng lên, năm 1923 có thêm một đập phía dưới. Bão năm 1932 làm vỡ các đập; đập đá xây năm 1934–1935 gắn với tên Cầu Ông Đạo. Năm 1953 hồ đổi tên thành Xuân Hương; truyền miệng cho rằng nhà văn Nguyễn Vỹ đề xuất, nhưng chưa có bằng chứng xác nhận."
+        "text": "Năm 1919, theo sáng kiến của công sứ Cunhac, kỹ sư Labbé ngăn suối và tạo nên hồ mà người Pháp gọi là Grand Lac (Hồ Lớn). Năm 1921–1922 đập được nâng lên, năm 1923 có thêm một đập phía dưới. Cơn bão năm 1932 làm vỡ hai đập; Art Travel ghi tháng 3, còn Đáng Nhớ ghi tháng 5, nên chưa thống nhất. Đập đá xây năm 1934–1935 gắn với tên Cầu Ông Đạo. Năm 1953 hồ đổi tên thành Xuân Hương: Art Travel nêu Nguyễn Vỹ, chủ tịch hội đồng thị xã, đề nghị đổi tên, còn Đáng Nhớ ghi chi tiết này là truyền miệng, chưa có bằng chứng."
       },
       {
         "id": "thuc-te",
@@ -111,7 +111,7 @@ window.DA_LAT_DETAILS = [
       "chup-anh",
       "van-hoa"
     ],
-    "experienceNote": "Ghé buổi sớm để ngắm hồ khi ít người. Theo Tour Trips, khoảng 16–18 giờ nắng chiếu vào lớp kính là lúc đẹp để chụp. Kiểm tra lịch sự kiện trước khi đi, vì một số khu có thể bị rào chắn.",
+    "experienceNote": "Ghé buổi sớm hoặc chiều muộn, theo gợi ý của VNAT. Kiểm tra lịch sự kiện trước khi đi, vì mái dã quỳ có thể được dùng cho sự kiện.",
     "facts": [
       "Diện tích khoảng 72.405 m² (Wikipedia tiếng Việt)",
       "Hoàn thành ngày 10/10/2015 theo Wikipedia; một nguồn ghi 2016",
@@ -121,17 +121,17 @@ window.DA_LAT_DETAILS = [
       {
         "id": "kien-truc",
         "title": "Hai công trình kính",
-        "text": "Mái dã quỳ cao khoảng 18 m, sàn khoảng 1.200 m², phủ kính vàng. Búp atisô cao khoảng 15 m, phủ kính xanh, bên trong có quán cà phê. Kính phản chiếu mặt hồ nên màu công trình đổi theo giờ trong ngày. Nguồn ghi sức chứa của mái dã quỳ là 1.000 hoặc 1.500 người; con số này chưa thống nhất."
+        "text": "Mái dã quỳ cao khoảng 18 m, sàn khoảng 1.200 m², dùng cho biểu diễn, triển lãm và họp; khách vào tham quan bên trong bị hạn chế ngoài các sự kiện. Búp atisô cao khoảng 15 m, bên trong có quán cà phê. Sức chứa mái dã quỳ được nguồn ghi 1.000 hoặc 1.500 người, con số chưa thống nhất."
       },
       {
         "id": "lich-su",
         "title": "Từ thao trường đến quảng trường",
-        "text": "Năm 2009 khởi công quảng trường theo thiết kế của kiến trúc sư Trần Văn Dũng. Trước đó, vị trí này từng là Thao trường Lâm Viên, xây giữa thập niên 1950 ở bờ nam hồ (Wikipedia tiếng Việt). Quảng trường là nơi tổ chức Festival Hoa và nhiều sự kiện lớn của thành phố."
+        "text": "Năm 2009 khởi công quảng trường theo thiết kế của kiến trúc sư Trần Văn Dũng, hoàn thành năm 2015 (Wikipedia tiếng Việt). Quảng trường là nơi tổ chức Festival Hoa, Tết và các buổi chiếu bóng đá lớn. Ngoài sự kiện, khu này dùng cho trượt patin, thả diều và quầy đồ ăn buổi tối (VNAT)."
       },
       {
         "id": "thuc-te",
         "title": "Thông tin thực tế",
-        "text": "Khu ngoài trời không thu vé theo VNAT và Tour Trips. Giờ mở cửa các nguồn ghi khác nhau (từ 5 hoặc 7 giờ đến 22 giờ). Tham quan bên trong các công trình kính và gửi xe tính phí riêng. Đối chiếu nguồn ngày 15/12/2026."
+        "text": "Quảng trường và bờ hồ miễn phí theo VNAT. Vào bên trong hai công trình kính và các dịch vụ khác cần hỏi giá tại chỗ. Các nguồn ghi giờ mở cửa khác nhau nên chưa xác nhận. Đối chiếu nguồn ngày 15/12/2026."
       },
       {
         "id": "nguon",
@@ -149,12 +149,6 @@ window.DA_LAT_DETAILS = [
             "publisher": "Vietnam National Authority of Tourism",
             "url": "https://www.vietnamtourism.com/en/lam-vien-square-and-xuan-huong-lake-in-da-lat-the-complete",
             "note": "Khu ngoài trời và bờ hồ miễn phí; công trình dã quỳ 18 m, sàn khoảng 1.200 m²."
-          },
-          {
-            "label": "Quảng Trường Lâm Viên Đà Lạt: Atisô, Dã Quỳ, Check-in, Đường Đi",
-            "publisher": "Tour Trips",
-            "url": "https://tourtrips.org/blogs/local/quang-truong-lam-vien-da-lat",
-            "note": "Nguồn tham khảo trải nghiệm (đăng 06/2026)."
           }
         ]
       }
@@ -207,7 +201,7 @@ window.DA_LAT_DETAILS = [
       "phieu-luu",
       "chup-anh"
     ],
-    "experienceNote": "Theo Hoa Dalat Travel, khung 8h30–10h30 thường xếp hàng đông ở quầy vé jeep, nên có thể đến trước hoặc sau khung này. Đường lên đỉnh có sương và gió lạnh, nên mang áo ấm và kiểm tra thời tiết trước.",
+    "experienceNote": "Khu này lạnh và có sương vào buổi sáng, nên mang áo ấm và kiểm tra thời tiết trước. Hỏi giờ chạy jeep trong ngày trước khi đi.",
     "facts": [
       "Cách trung tâm Đà Lạt khoảng 12 km về phía bắc",
       "Đồi Radar cao khoảng 1.929 m",
@@ -217,12 +211,12 @@ window.DA_LAT_DETAILS = [
       {
         "id": "kham-pha",
         "title": "Các cách lên đỉnh",
-        "text": "Xe jeep đưa khách lên đồi Radar, còn đi xe máy từ trung tâm mất khoảng 25–30 phút (HoaBinh Tourist). Từ đỉnh có thể ngắm thung lũng Suối Vàng và biển mây vào một số buổi sáng. Dù lượn, cưỡi ngựa, cồng chiêng và cắm trại là hoạt động có giá riêng. Quần thể gồm đỉnh Bà (khoảng 2.167 m) và đỉnh Ông (khoảng 2.124 m) theo Hoa Dalat Travel."
+        "text": "Xe jeep đưa khách lên đỉnh Radar, cao khoảng 1.929 m. Đi xe máy từ trung tâm mất khoảng 25–30 phút (HoaBinh Tourist). Từ đỉnh có thể ngắm hồ Suối Vàng, rừng thông và biển mây vào buổi sáng. Ngoài ngắm cảnh, khu này có các hoạt động như giao lưu cồng chiêng và dù lượn, mỗi hoạt động có giá riêng."
       },
       {
         "id": "lich-su",
         "title": "Một truyền thuyết nhiều phiên bản",
-        "text": "Tên Langbiang gắn với câu chuyện tình của K’Lang và H’Biang trong truyền thuyết người K’Ho. Các nguồn kể lại với chi tiết khác nhau, nên nên xem đây là truyền thuyết địa phương chứ không phải biên niên sử. Trong khu du lịch có tượng đôi K’Lang và H’Biang."
+        "text": "Tên Langbiang gắn với câu chuyện tình của K’Lang và H’Biang, được HoaBinh Tourist kể như truyền thuyết của đồng bào Tây Nguyên. Các nguồn kể lại với chi tiết khác nhau, nên xem đây là truyền thuyết chứ không phải lịch sử."
       },
       {
         "id": "thuc-te",
@@ -297,7 +291,7 @@ window.DA_LAT_DETAILS = [
       "chup-anh",
       "yen-tinh"
     ],
-    "experienceNote": "Đi theo lối khách giữa các luống chè và không vào khu canh tác khi chưa được phép. Đất đỏ có thể trơn sau mưa. Nếu muốn thu hái hay thưởng trà, hỏi trước vì đó là dịch vụ riêng.",
+    "experienceNote": "Đi theo lối khách giữa các luống chè và không vào khu canh tác khi chưa được phép. Chính quyền địa phương định hướng phát triển các trải nghiệm thu hái và thưởng trà; hỏi trước xem có tổ chức nào đang mở không.",
     "facts": [
       "Cách trung tâm Đà Lạt khoảng 20 km về phía đông nam",
       "Sở trà Cầu Đất thành lập năm 1927",
@@ -307,12 +301,12 @@ window.DA_LAT_DETAILS = [
       {
         "id": "kham-pha",
         "title": "Những luống chè trên cao",
-        "text": "Đồi ở độ cao khoảng 1.600 m, ban ngày khoảng 20–24°C. Chè xanh TB14 là giống chính, khoảng 30 ha là ô long Đài Loan. Buổi sáng sương phủ thung lũng và các đồi chè nhô lên như những hòn đảo xanh là lúc cảnh đẹp nhất theo Báo Văn Hóa. Đây là điểm tham quan tự phát, nên giữ lối khách và không vào khu canh tác."
+        "text": "Đồi ở độ cao khoảng 1.600 m, ban ngày khoảng 20–24°C. Chè xanh TB14 là giống chính, khoảng 30 ha là ô long Đài Loan. Khi biển mây phủ thung lũng vào buổi sáng, các đồi chè nhô lên như những hòn đảo xanh; Báo Văn Hóa nhắc tới hình ảnh này nhiều nhất. Đây là điểm tham quan tự phát, nên giữ lối khách và không vào khu canh tác."
       },
       {
         "id": "lich-su",
         "title": "Từ sở trà thuộc địa đến nông trường",
-        "text": "Năm 1927 người Pháp lập Sở trà Cầu Đất với diện tích trên 600 ha, và năm 1931 bắt đầu xuất khẩu chè đen sang Đức, Pháp và Hà Lan. Từ 1960 đến 1975, các thương gia người Hoa quản lý sở trà; sau 1975 nông trường giao cho Công ty Chè Lâm Đồng; tháng 2/2005 chuyển thành Công ty cổ phần Chè Cầu Đất – Đà Lạt. Diện tích hiện giảm còn khoảng 230 ha."
+        "text": "Năm 1927 người Pháp lập Sở trà Cầu Đất với diện tích trên 600 ha, và năm 1931 trà đen Cầu Đất chính thức được xuất khẩu sang Đức, Pháp và Hà Lan. Từ 1960 đến 1975, các thương gia người Hoa quản lý sở trà; sau 1975 nông trường giao cho Công ty Chè Lâm Đồng; tháng 2/2005 chuyển thành Công ty cổ phần Chè Cầu Đất – Đà Lạt. Diện tích hiện giảm còn khoảng 230 ha."
       },
       {
         "id": "thuc-te",
@@ -380,7 +374,7 @@ window.DA_LAT_DETAILS = [
       "van-hoa",
       "chup-anh"
     ],
-    "experienceNote": "Đứng ở sân trước để nhìn mặt tiền và ba chóp mái. Nếu đi tàu lên Trại Mát, hỏi quầy về chuyến và giá trong ngày. Vé vào ga và vé tàu là hai khoản khác nhau nên hỏi rõ.",
+    "experienceNote": "Đứng ở sân trước để nhìn mặt tiền và ba chóp mái. Nếu đi tàu lên Trại Mát, hỏi quầy về chuyến và giá trong ngày. Hỏi quầy về chuyến tàu và giá vé trong ngày.",
     "facts": [
       "Xây dựng từ 1932 đến 1938",
       "Di tích lịch sử – văn hóa quốc gia",
@@ -463,7 +457,7 @@ window.DA_LAT_DETAILS = [
       "van-hoa",
       "chup-anh"
     ],
-    "experienceNote": "Dành khoảng một giờ cho trong dinh và khuôn viên. Nên đến buổi sáng hoặc đầu chiều để tránh đông. Nếu chụp ảnh với đồ hóa trang, hỏi giá trước.",
+    "experienceNote": "Dành đủ thời gian cho cả trong dinh và khuôn viên. Nếu chụp ảnh với đồ hóa trang, hỏi giá trước khi chọn bộ.",
     "facts": [
       "Số 1 Triệu Việt Vương, cách trung tâm khoảng 2 km",
       "Mở cửa 7:30–17:30 các ngày trong tuần (bài báo 2025)",
@@ -473,7 +467,7 @@ window.DA_LAT_DETAILS = [
       {
         "id": "kien-truc",
         "title": "Kiến trúc Pháp giữa rừng thông",
-        "text": "Theo Dulichvietnam, dinh mang lối kiến trúc Pháp đặc trưng và nằm giữa khuôn viên rừng thông xanh. Dinh còn được gọi là cung điện Mùa Hè, và thường được chọn làm nền cho ảnh cổ điển. Các dịch vụ như thuê đồ hóa trang, cưỡi ngựa hay xe ngựa có phí riêng."
+        "text": "Theo Dulichvietnam, dinh nằm trong khuôn viên rừng thông và còn được gọi là cung điện Mùa Hè. Nhiều không gian trong dinh có vẻ cổ điển, xưa cũ, thường được chọn làm nền cho ảnh. Các dịch vụ như thuê đồ hóa trang, cưỡi ngựa hay xe ngựa có phí riêng."
       },
       {
         "id": "tham-quan",
@@ -556,7 +550,7 @@ window.DA_LAT_DETAILS = [
       {
         "id": "kham-pha",
         "title": "Thác và lối xuống",
-        "text": "Đường đi bộ xuống Thác 1 đi qua rừng thông và có khoảng 200 bậc thang. Bậc đá có thể trơn khi ẩm, nên mang giày đế bám. Đơn vị vận hành nêu hai cách xuống Thác 1: đi bộ (đã gồm vé tham quan) hoặc ngồi xe trượt (mua thêm vé)."
+        "text": "Đường đi bộ xuống Thác 1 đi qua rừng thông, dài khoảng 1 km với khoảng 200 bậc thang. Đơn vị vận hành nêu hai cách xuống Thác 1: đi bộ (đã gồm vé tham quan) hoặc ngồi xe trượt (mua thêm vé)."
       },
       {
         "id": "tro-choi",
@@ -624,7 +618,7 @@ window.DA_LAT_DETAILS = [
       {
         "id": "ho-doi-thong",
         "title": "Hồ Đa Thiện và các khu xa",
-        "text": "Trọng tâm là hồ Đa Thiện, nơi có pedalo và chỗ nghỉ. Một số khu xa đi bằng xe điện, sau đó đi bộ thêm từ trạm vào. Nên hỏi từ trạm có dốc hay bậc thang không, nhất là khi đi cùng người lớn tuổi hoặc người đau gối."
+        "text": "Trọng tâm là hồ Đa Thiện, nơi có thuyền pedalo. Một số khu xa đi bằng xe điện, sau đó đi bộ thêm từ trạm vào. Nên hỏi từ trạm có dốc hay bậc thang không, nhất là khi đi cùng người lớn tuổi hoặc người đau gối."
       },
       {
         "id": "dich-vu",
@@ -772,16 +766,16 @@ window.DA_LAT_DETAILS = [
     ],
     "name": "Hồ Tuyền Lâm",
     "category": "HỒ NƯỚC VÀ KHU DU LỊCH QUỐC GIA",
-    "subtitle": "Mặt hồ rộng ở phía nam Đà Lạt",
-    "lead": "Hồ Tuyền Lâm nằm khoảng 6 km về phía nam Đà Lạt, mặt nước khoảng 350 ha. Từ năm 2017, khu du lịch quanh hồ được Thủ tướng công nhận là khu du lịch quốc gia.",
+    "subtitle": "Mặt hồ rộng dưới núi Phụng Hoàng",
+    "lead": "Hồ Tuyền Lâm nằm dưới Thiền viện Trúc Lâm trên núi Phụng Hoàng, mặt nước khoảng 350 ha. Từ năm 2017, khu du lịch quanh hồ được công nhận là khu du lịch quốc gia.",
     "interests": [
       "thien-nhien",
       "yen-tinh",
       "phieu-luu"
     ],
-    "experienceNote": "Gợi ý biên tập: chọn một điểm bến hoặc điểm công cộng để ngắm hồ, sau đó hỏi tại chỗ về tuyến thuyền, giá và thời lượng. Tránh mép nước khi đất trơn.",
+    "experienceNote": "Gợi ý biên tập: chọn một điểm công cộng để ngắm hồ, sau đó hỏi tại chỗ về tuyến thuyền, giá và thời lượng.",
     "facts": [
-      "Cách trung tâm Đà Lạt khoảng 6 km về phía nam",
+      "Nằm dưới Thiền viện Trúc Lâm trên núi Phụng Hoàng",
       "Mặt nước khoảng 350 ha",
       "Khu du lịch quốc gia từ năm 2017, diện tích 2.900 ha"
     ],
@@ -789,12 +783,12 @@ window.DA_LAT_DETAILS = [
       {
         "id": "mat-ho",
         "title": "Hồ và khu du lịch",
-        "text": "Theo Viet Nam News, khu du lịch quốc gia rộng 2.900 ha có nhiều hoạt động: tham quan, cắm trại, lễ hội văn hóa, golf, thể thao mạo hiểm và du lịch sinh thái. Mặt hồ là trung tâm của khu vực này."
+        "text": "Theo Viet Nam News (bài năm 2017), khu du lịch quốc gia rộng 2.900 ha, trong đó mặt nước hồ khoảng 350 ha."
       },
       {
-        "id": "quan-ly",
-        "title": "Đơn vị quản lý",
-        "text": "Theo quyết định của Thủ tướng nêu trong bài báo năm 2017, Ủy ban nhân dân tỉnh Lâm Đồng chịu trách nhiệm tổ chức, quản lý, khai thác và phát triển khu du lịch hồ Tuyền Lâm."
+        "id": "dich-vu",
+        "title": "Dịch vụ tại chỗ",
+        "text": "Các hoạt động và giá dịch vụ do từng đơn vị vận hành quyết định; hỏi tại chỗ trước khi đi thuyền hay thuê dịch vụ."
       },
       {
         "id": "thuc-te",
@@ -852,16 +846,16 @@ window.DA_LAT_DETAILS = [
     ],
     "name": "Vườn hoa thành phố Đà Lạt",
     "category": "VƯỜN HOA VÀ CẢNH QUAN",
-    "subtitle": "Vườn hoa thành phố bên bờ bắc Hồ Xuân Hương",
-    "lead": "Vườn hoa thành phố ở số 2 Trần Nhân Tông, bên bờ bắc Hồ Xuân Hương. Đây là khu trồng và trưng bày hoa, cây cảnh do Công ty Cổ phần Dịch vụ Đô thị Đà Lạt quản lý.",
+    "subtitle": "Vườn hoa thành phố ở số 2 Trần Nhân Tông",
+    "lead": "Vườn hoa thành phố ở số 2 Trần Nhân Tông, Phường 8, do Công ty Cổ phần Dịch vụ Đô thị Đà Lạt quản lý. Đây là nơi trưng bày hoa và cây cảnh của thành phố.",
     "interests": [
       "thien-nhien",
       "chup-anh",
       "yen-tinh"
     ],
-    "experienceNote": "Đi một vòng ngắn nếu chỉ muốn ngắm hoa. Có thể ghép với đi dạo quanh Hồ Xuân Hương ngay bên cạnh.",
+    "experienceNote": "Đi một vòng ngắn nếu chỉ muốn ngắm hoa. Có thể ghép với một buổi đi dạo trong trung tâm thành phố.",
     "facts": [
-      "Số 2 Trần Nhân Tông, bên bờ bắc Hồ Xuân Hương",
+      "Số 2 Trần Nhân Tông, Phường 8",
       "Đơn vị quản lý: Công ty CP Dịch vụ Đô thị Đà Lạt",
       "Vé người lớn 100.000 đồng theo thông báo có hiệu lực từ 10/4/2023"
     ],
@@ -869,7 +863,7 @@ window.DA_LAT_DETAILS = [
       {
         "id": "luong-hoa",
         "title": "Luống hoa và lối đi",
-        "text": "Vườn được chia thành luống hoa và lối đi, có khu trưng bày hoa và cây cảnh. Dạo qua các luống là cách đơn giản để xem cách phối màu và cây cảnh. Nên đi trên lối và không bước vào luống hoa."
+        "text": "Vườn có các luống hoa và lối đi bố trí sẵn. Đi theo lối là cách xem hết các khu mà không bước vào luống hoa."
       },
       {
         "id": "don-vi",
@@ -891,12 +885,6 @@ window.DA_LAT_DETAILS = [
             "publisher": "Công ty CP Dịch vụ Đô thị Đà Lạt",
             "url": "http://dothidalat.com.vn/activity/thong-bao-thay-doi-gia-ve-vao-cong-tham-quan-vuon-hoa-thanh-pho",
             "note": "Thông báo có hiệu lực từ 10/04/2023; cần kiểm lại giá mới."
-          },
-          {
-            "label": "Quảng trường Lâm Viên – Wikipedia tiếng Việt",
-            "publisher": "Wikipedia",
-            "url": "https://vi.wikipedia.org/wiki/Qu%E1%BA%A3ng_tr%C6%B0%E1%BB%9Dng_L%C3%A2m_Vi%C3%AAn",
-            "note": "Diện tích 72.405 m², khởi công 2009, hoàn thành 10/10/2015, KTS Trần Văn Dũng."
           }
         ]
       }
@@ -939,7 +927,7 @@ window.DA_LAT_DETAILS = [
     "name": "Nhà thờ Chính tòa Đà Lạt",
     "category": "KIẾN TRÚC TÔN GIÁO",
     "subtitle": "Nhà thờ chính tòa mái tháp có hình con gà",
-    "lead": "Nhà thờ Chính tòa Đà Lạt, dân địa phương gọi là nhà thờ Con Gà, là nhà thờ chính tòa của Giáo phận Đà Lạt. Tháp chuông cao 47 m và hình con gà trên đỉnh tháp là dấu hiệu dễ nhận trong khu trung tâm.",
+    "lead": "Nhà thờ Chính tòa Đà Lạt, dân địa phương gọi là nhà thờ Con Gà, là nhà thờ chính tòa của Giáo phận Đà Lạt. Tháp chuông cao 47 m là dấu hiệu dễ nhận trong khu trung tâm; cột thu lôi trên tháp đúc hình con gà.",
     "interests": [
       "van-hoa",
       "yen-tinh"
@@ -1176,14 +1164,14 @@ window.DA_LAT_DETAILS = [
     "name": "Chợ đêm Đà Lạt",
     "category": "ẨM THỰC VÀ CHỢ ĐÊM",
     "subtitle": "Quầy ăn và nhịp phố quanh chợ trung tâm",
-    "lead": "Chợ đêm Đà Lạt, còn gọi là Chợ Âm Phủ, họp quanh Chợ Đà Lạt trên đường Nguyễn Thị Minh Khai, khu Hòa Bình. Quầy hàng nhộn nhịp từ khoảng 17 giờ và đông nhất khoảng 19–21 giờ 30.",
+    "lead": "Chợ đêm Đà Lạt họp gần Chợ Đà Lạt, dọc đường Nguyễn Thị Minh Khai. Khu này đông nhất khoảng 19 đến 21 giờ 30.",
     "interests": [
       "am-thuc",
       "van-hoa"
     ],
-    "experienceNote": "Gợi ý biên tập: đi từ khoảng 17 giờ 30 đến 19 giờ để dễ tìm chỗ gửi xe và chỗ đứng. Cuối tuần đông và khó di chuyển hơn; nếu đi nhóm lớn hay có người lớn tuổi, nên đi sớm.",
+    "experienceNote": "Gợi ý biên tập: đi trước khoảng 19 giờ để dễ tìm chỗ gửi xe và chỗ đứng. Nếu đi nhóm lớn hay có người lớn tuổi, nên đi sớm.",
     "facts": [
-      "Đường Nguyễn Thị Minh Khai, khu Hòa Bình, phường Xuân Hương",
+      "Gần Chợ Đà Lạt, dọc đường Nguyễn Thị Minh Khai",
       "Đông nhất khoảng 19–21 giờ 30",
       "Gửi xe máy khoảng 10.000 đồng mỗi lượt"
     ],
@@ -1191,17 +1179,17 @@ window.DA_LAT_DETAILS = [
       {
         "id": "quay-hang",
         "title": "Quầy hàng và món ăn",
-        "text": "Bánh tráng nướng, sữa đậu nành nóng, khoai bắp nướng và đồ ăn vặt nằm rải rác quanh chợ. Nên đi một vòng xem trước rồi mới chọn, và hỏi giá trước khi gọi món. Đặc sản làm quà có nhiều loại, nên chọn nơi có giá niêm yết."
+        "text": "Đồ ăn vặt và đồ uống nóng nằm rải rác quanh chợ. Nên đi một vòng xem trước rồi mới chọn, và hỏi giá trước khi gọi món."
       },
       {
         "id": "ban-dem",
         "title": "Chợ và phố quanh đó",
-        "text": "Khu này nằm gần Chợ Đà Lạt, Hồ Xuân Hương và khu Hòa Bình, nên có thể đi bộ từ các điểm trung tâm. Một số hàng ăn khuya và quầy nước nóng hoạt động đến khoảng 4–5 giờ sáng tùy ngày."
+        "text": "Khu này gần Chợ Đà Lạt, có thể đi bộ từ các điểm trung tâm. Một số quầy hoạt động đến khoảng 4–5 giờ sáng, tùy quầy và tùy ngày."
       },
       {
         "id": "thuc-te",
         "title": "Thông tin thực tế",
-        "text": "Giờ hoạt động từng quầy khác nhau; giá món do từng quầy niêm yết. Gửi xe khoảng 10.000 đồng mỗi lượt (Lâm Đồng Tours, 07/2026), có thể tăng vào cuối tuần, lễ, Tết. Đối chiếu nguồn ngày 15/12/2026."
+        "text": "Giờ hoạt động từng quầy khác nhau; giá món do từng quầy niêm yết. Gửi xe khoảng 10.000 đồng mỗi lượt (Lâm Đồng Tours, 07/2026). Đối chiếu nguồn ngày 15/12/2026."
       },
       {
         "id": "nguon",
