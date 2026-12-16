@@ -38,7 +38,7 @@
         hasPublicCreditValue(credit.sourceLabel) && hasPublicUrl(credit.sourceUrl) &&
         hasPublicCreditValue(credit.license) && hasPublicUrl(credit.licenseUrl)) {
       return {
-        label: label + ' — ' + credit.workTitle,
+        label: (label && label !== credit.workTitle) ? label + ' — ' + credit.workTitle : credit.workTitle,
         publisher: credit.author + ' · ' + credit.sourceLabel,
         url: credit.sourceUrl,
         license: credit.license,

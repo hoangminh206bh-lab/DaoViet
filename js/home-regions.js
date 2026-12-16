@@ -69,10 +69,10 @@
   var UPCOMING = []; // Hà Giang chưa công bố: ẩn khỏi trang chủ đến khi có quyết định vùng đất thứ ba.
 
   var HERO_CREDIT = {
-    place: 'Trang chủ · ảnh nền', file: 'images/dalat-dawn.webp', author: 'Quang Nguyen Vinh',
-    title: 'Scenic view of mountains during dawn', source: 'https://www.pexels.com/photo/scenic-view-of-mountains-during-dawn-2582526/',
-    license: 'Pexels License', licenseUrl: 'https://www.pexels.com/license/',
-    edit: 'Ảnh nền đã tối ưu cho web; cần đối chiếu thêm với bản gốc.'
+    place: 'Trang chủ · ảnh nền', file: 'images/detail-secondary-2/xuanhuong.webp', author: "P. Hughes",
+    title: "Da Lat - Xuan Huong Lake.jpg", source: "https://commons.wikimedia.org/wiki/File:Da_Lat_-_Xuan_Huong_Lake.jpg",
+    license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+    edit: "Đã chuyển sang WebP và thu nhỏ theo tỷ lệ; không cắt và không phóng to."
   };
 
   var grid = document.getElementById('region-grid');
@@ -195,7 +195,7 @@
         lic.appendChild(document.createTextNode(record.license));
       }
       li.appendChild(lic);
-      li.appendChild(el('span', '', 'Chỉnh sửa / xác minh: ' + record.edit));
+      li.appendChild(el('span', '', 'Chỉnh sửa: ' + record.edit));
       list.appendChild(li);
     });
     attributionRoot.replaceChildren(list);

@@ -81,3 +81,13 @@ Như vậy, ảnh chính là cùng một tệp ở cả ba nơi. Thẻ `dalat.ht
 - Không thay đổi ảnh chính, ảnh phụ thứ nhất/thứ hai, caption, nội dung địa danh, `js/main.js` hoặc camera 3D.
 - Ảnh phụ thứ nhất `images/thunglungtinhyeu-2.jpg` vẫn chưa có nguồn riêng được xác nhận; không gán credit.
 - Trang liên hệ và các liên kết LM-8 đã được hợp nhất vào `main` qua PR #5 ngày 14/12/2026. Merge commit: `557a50bdfce51db9fe8720bd3f2afa19fdc75c99`.
+
+## Cập nhật Đợt H — thay thế phương án C
+
+Phương án C (credit "Chưa xác định") đã được thay thế. Trạng thái hiện hành:
+
+- Ảnh chính LM-8 trong `data/dalat.js` (`images/love-valley-sourced.webp`): tác giả `Banhtrung1`; giấy phép `Public Domain` (PD-self); nguồn `https://commons.wikimedia.org/wiki/File:Thung_l%C5%A9ng_t%C3%ACnh_y%C3%AAu.JPG`.
+- Căn cứ: trang Commons ghi tác giả Banhtrung1, PD-self, kích thước 2.048×1.536 (tỉ lệ 4:3 khớp tệp 1.400×1.050 đang dùng), EXIF 2009. Nội dung ảnh (hồ, rừng thông, thuyền đạp, đường ven hồ) khớp địa danh.
+- Mức xác minh còn lại: chưa so sánh từng điểm ảnh với tệp Commons gốc, vì môi trường sandbox không tải được tệp gốc từ upload.wikimedia.org.
+- Các trạng thái "Chưa xác định" và liên kết liên hệ cũ không còn áp dụng.
+- Tệp `images/thunglungtinhyeu.webp` và `images/thunglungtinhyeu-2.jpg` không còn được trang nào tham chiếu và đã được chuyển khỏi phiên bản công khai (xem hồ sơ lưu trữ Đợt H).

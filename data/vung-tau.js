@@ -120,6 +120,7 @@
             "height": 960,
             "author": "Willyvu",
             "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E1%BA%A2nh_%C4%91%E1%BA%B9p_V%C5%A9ng_T%C3%A0u_-_Bi%E1%BB%83n_b%C3%A3i_sau_-_G%E1%BA%A7n_H%C3%B2n_B%C3%A0.jpg",
+            "workTitle": "Ảnh đẹp Vũng Tàu - Biển bãi sau - Gần Hòn Bà.jpg",
             "license": "CC BY-SA 4.0",
             "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
             "rightsStatus": "approved",
@@ -142,6 +143,7 @@
             "height": 800,
             "author": "Balou46",
             "sourceUrl": "https://commons.wikimedia.org/wiki/File:VN-vungtau-bai-sau-1.jpg",
+            "workTitle": "VN-vungtau-bai-sau-1.jpg",
             "license": "CC BY-SA 3.0",
             "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
             "rightsStatus": "approved",
@@ -246,6 +248,7 @@
             "height": 1200,
             "author": "Hoang1708",
             "sourceUrl": "https://commons.wikimedia.org/wiki/File:Th%C3%A1p_Tam_Th%E1%BA%AFng,_chi%E1%BB%81u_17-01-2026.png",
+            "workTitle": "Tháp Tam Thắng, chiều 17-01-2026.png",
             "license": "CC BY-SA 4.0",
             "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
             "rightsStatus": "approved",
@@ -257,7 +260,7 @@
             "verification": {
               "status": "verified",
               "checkedOn": "2026-12-16",
-              "note": "Đã mở ảnh, đối chiếu hồ sơ Wikimedia Commons và kích thước WebP. Giấy phép trên hồ sơ áp dụng cho ảnh; dùng để giới thiệu địa danh, không dùng cho quảng cáo hay thương mại."
+              "note": "Đã mở ảnh, đối chiếu hồ sơ Wikimedia Commons và kích thước WebP. Giấy phép ảnh theo hồ sơ Wikimedia Commons. Giấy phép này không bao gồm quyền tác giả của công trình kiến trúc hoặc tác phẩm tạo hình xuất hiện trong ảnh; quyền đó chưa được xác minh riêng. Phạm vi nội bộ của Dạo Việt: giới thiệu địa danh trên website phi thương mại, ghi rõ tác giả và nguồn (căn cứ tham khảo: Điều 25 Luật Sở hữu trí tuệ, ngoại lệ chụp ảnh tác phẩm được trưng bày nơi công cộng; phạm vi áp dụng với tác phẩm kiến trúc và tạo hình cần luật sư xác nhận)."
             },
             "useContext": "noncommercial-editorial"
           }
@@ -481,6 +484,7 @@
             "originalHeight": 2978,
             "author": "Balou46",
             "sourceUrl": "https://commons.wikimedia.org/wiki/File:VN-vungtau-bach-dinh-1.jpg",
+            "workTitle": "VN-vungtau-bach-dinh-1.jpg",
             "license": "CC BY-SA 3.0",
             "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
             "rightsStatus": "approved",
@@ -498,20 +502,21 @@
           {
             "role": "secondary",
             "file": "images/vung-tau/bach-dinh.webp",
-            "alt": "Bạch Dinh giữa tán cây trong khuôn viên, ảnh tư liệu năm 2014.",
+            "alt": "Bạch Dinh giữa tán cây trong khuôn viên, ảnh tư liệu.",
             "width": 898,
             "height": 1600,
             "originalWidth": 2048,
             "originalHeight": 3648,
             "author": "trungydang",
             "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bach_dinh,_duong_Tran_phu,_tp_Vung_tau,_Vietnam_-_panoramio.jpg",
+            "workTitle": "Bach dinh, duong Tran phu, tp Vung tau, Vietnam - panoramio.jpg",
             "license": "CC BY 3.0",
             "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
             "rightsStatus": "approved",
             "sourceIds": [
               "vungtau_image_bach_dinh"
             ],
-            "year": "2014",
+            "dateLabel": "ảnh tư liệu, ngày chụp chưa xác nhận",
             "note": "Ảnh tư liệu năm 2014; công trình nhìn qua tán cây.",
             "verification": {
               "status": "verified",
@@ -600,6 +605,7 @@
             "height": 853,
             "author": "NDTK08",
             "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bai_Truoc_Vung_Tau.jpg",
+            "workTitle": "Bai Truoc Vung Tau.jpg",
             "license": "CC BY 4.0",
             "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
             "rightsStatus": "approved",
@@ -622,6 +628,7 @@
             "height": 900,
             "author": "Hữu Sơn",
             "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bai_Truoc,_Vung_Tau.jpg",
+            "workTitle": "Bai Truoc, Vung Tau.jpg",
             "license": "Public domain",
             "licenseUrl": "https://commons.wikimedia.org/wiki/File:Bai_Truoc,_Vung_Tau.jpg",
             "rightsStatus": "approved",
@@ -805,6 +812,7 @@
             "originalHeight": 3648,
             "author": "BrightRaven",
             "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vung_Tau_lighthouse.JPG",
+            "workTitle": "Vung Tau lighthouse.JPG",
             "license": "CC BY 3.0",
             "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
             "rightsStatus": "approved",
@@ -829,6 +837,7 @@
             "originalHeight": 4592,
             "author": "Hoangvantoanajc",
             "sourceUrl": "https://commons.wikimedia.org/wiki/File:H%E1%BA%A3i_%C4%91%C4%83ng_V%C5%A9ng_T%C3%A0u.JPG",
+            "workTitle": "Hải đăng Vũng Tàu.JPG",
             "license": "CC BY-SA 3.0",
             "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
             "rightsStatus": "approved",
@@ -950,13 +959,14 @@
             "originalHeight": 1152,
             "author": "Chuhai07",
             "sourceUrl": "https://commons.wikimedia.org/wiki/File:M%C5%A9i_Nghinh_Phong_05022026.jpg",
+            "workTitle": "Mũi Nghinh Phong 05022026.jpg",
             "license": "CC0 1.0",
             "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
             "rightsStatus": "approved",
             "sourceIds": [
               "vungtau_image_nghinh_phong_2026"
             ],
-            "year": "2026",
+            "dateLabel": "ngày chụp chưa xác nhận",
             "note": "Ảnh chụp năm 2026.",
             "verification": {
               "status": "verified",
@@ -974,6 +984,7 @@
             "originalHeight": 3056,
             "author": "Hoangvantoanajc",
             "sourceUrl": "https://commons.wikimedia.org/wiki/File:M%C5%A9i_Nghinh_Phong.JPG",
+            "workTitle": "Mũi Nghinh Phong.JPG",
             "license": "CC BY-SA 3.0",
             "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
             "rightsStatus": "approved",
@@ -1218,18 +1229,19 @@
             "height": 900,
             "author": "Chuhai07",
             "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E1%BA%A2nh_ch%E1%BB%A5p_t%E1%BB%AB_tr%C3%AAn_cao_T%C6%B0%E1%BB%A3ng_Ch%C3%BAa_Kit%C3%B4_Vua_TPVT_05022026.jpg",
+            "workTitle": "Ảnh chụp từ trên cao Tượng Chúa Kitô Vua TPVT 05022026.jpg",
             "license": "CC0 1.0",
             "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
             "rightsStatus": "approved",
             "sourceIds": [
               "vungtau_image_tuong_chua_2026"
             ],
-            "year": "2026",
+            "dateLabel": "ngày chụp chưa xác nhận",
             "note": "Tượng Chúa Kitô Vua và khu vực Núi Nhỏ, ảnh từ trên cao năm 2026.",
             "verification": {
               "status": "verified",
               "checkedOn": "2026-12-16",
-              "note": "Đã mở ảnh, đối chiếu hồ sơ Wikimedia Commons và kích thước WebP. Giấy phép trên hồ sơ áp dụng cho ảnh; dùng để giới thiệu địa danh, không dùng cho quảng cáo hay thương mại."
+              "note": "Đã mở ảnh, đối chiếu hồ sơ Wikimedia Commons và kích thước WebP. Giấy phép ảnh theo hồ sơ Wikimedia Commons. Giấy phép này không bao gồm quyền tác giả của công trình kiến trúc hoặc tác phẩm tạo hình xuất hiện trong ảnh; quyền đó chưa được xác minh riêng. Phạm vi nội bộ của Dạo Việt: giới thiệu địa danh trên website phi thương mại, ghi rõ tác giả và nguồn (căn cứ tham khảo: Điều 25 Luật Sở hữu trí tuệ, ngoại lệ chụp ảnh tác phẩm được trưng bày nơi công cộng; phạm vi áp dụng với tác phẩm kiến trúc và tạo hình cần luật sư xác nhận)."
             },
             "useContext": "noncommercial-editorial"
           },
@@ -1241,6 +1253,7 @@
             "height": 1200,
             "author": "Balou46",
             "sourceUrl": "https://commons.wikimedia.org/wiki/File:VN-vungtau-christus-statue.jpg",
+            "workTitle": "VN-vungtau-christus-statue.jpg",
             "license": "CC BY-SA 3.0",
             "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
             "rightsStatus": "approved",
@@ -1451,6 +1464,7 @@
             "originalHeight": 3080,
             "author": "ixmatex wu",
             "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thang_Tam_communal_house,_Vung_Tau_(31601786266).jpg",
+            "workTitle": "Thang Tam communal house, Vung Tau (31601786266).jpg",
             "license": "CC BY 2.0",
             "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
             "rightsStatus": "approved",
@@ -1475,6 +1489,7 @@
             "originalHeight": 1536,
             "author": "Phương Huy",
             "sourceUrl": "https://commons.wikimedia.org/wiki/File:%C4%90%C3%ACnh_Th%E1%BA%AFng_Tam_ng%C3%A0y_18_th%C3%A1ng_5_n%C4%83m_2014_(C%E1%BB%95ng_v%C3%A0o).jpg",
+            "workTitle": "Đình Thắng Tam ngày 18 tháng 5 năm 2014 (Cổng vào).jpg",
             "license": "CC BY-SA 4.0",
             "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
             "rightsStatus": "approved",
@@ -1528,7 +1543,7 @@
         "publisher": "Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:Th%C3%A1p_Tam_Th%E1%BA%AFng,_chi%E1%BB%81u_17-01-2026.png",
         "checkedOn": "2026-12-16",
-        "scope": "Giấy phép trên hồ sơ áp dụng cho ảnh; dùng để giới thiệu địa danh, không dùng cho quảng cáo hay thương mại."
+        "scope": "Giấy phép ảnh theo hồ sơ Wikimedia Commons. Giấy phép này không bao gồm quyền tác giả của công trình kiến trúc hoặc tác phẩm tạo hình xuất hiện trong ảnh; quyền đó chưa được xác minh riêng. Phạm vi nội bộ của Dạo Việt: giới thiệu địa danh trên website phi thương mại, ghi rõ tác giả và nguồn (căn cứ tham khảo: Điều 25 Luật Sở hữu trí tuệ, ngoại lệ chụp ảnh tác phẩm được trưng bày nơi công cộng; phạm vi áp dụng với tác phẩm kiến trúc và tạo hình cần luật sư xác nhận)."
       },
       {
         "id": "vungtau_image_tuong_chua_2026",
@@ -1536,7 +1551,7 @@
         "publisher": "Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:%E1%BA%A2nh_ch%E1%BB%A5p_t%E1%BB%AB_tr%C3%AAn_cao_T%C6%B0%E1%BB%A3ng_Ch%C3%BAa_Kit%C3%B4_Vua_TPVT_05022026.jpg",
         "checkedOn": "2026-12-16",
-        "scope": "Giấy phép trên hồ sơ áp dụng cho ảnh; dùng để giới thiệu địa danh, không dùng cho quảng cáo hay thương mại."
+        "scope": "Giấy phép ảnh theo hồ sơ Wikimedia Commons. Giấy phép này không bao gồm quyền tác giả của công trình kiến trúc hoặc tác phẩm tạo hình xuất hiện trong ảnh; quyền đó chưa được xác minh riêng. Phạm vi nội bộ của Dạo Việt: giới thiệu địa danh trên website phi thương mại, ghi rõ tác giả và nguồn (căn cứ tham khảo: Điều 25 Luật Sở hữu trí tuệ, ngoại lệ chụp ảnh tác phẩm được trưng bày nơi công cộng; phạm vi áp dụng với tác phẩm kiến trúc và tạo hình cần luật sư xác nhận)."
       },
       {
         "id": "vungtau_image_bai_sau_2013_balou46",

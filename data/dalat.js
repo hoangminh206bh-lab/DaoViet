@@ -591,7 +591,23 @@ window.DA_LAT_DETAILS = [
       "modification": "Đã chuyển sang WebP và thu nhỏ theo tỷ lệ; không cắt và không phóng to."
     },
     "imageWidth": 1400,
-    "imageHeight": 1050
+    "imageHeight": 1050,
+    "secondaryImage": "images/detail-secondary-2/datanla.webp",
+    "secondaryImageWidth": 960,
+    "secondaryImageHeight": 701,
+    "secondaryImageAlt": "Dòng thác Datanla đổ thành nhiều bậc đá giữa rừng",
+    "secondaryImageCaption": "Góc nhìn khác, dòng thác đổ qua các bậc đá.",
+    "secondaryImageCredit": {
+      "author": "Du Tran",
+      "workTitle": "Datanla Waterfall 1.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Datanla_Waterfall_1.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "originalWidth": 1600,
+      "originalHeight": 1168,
+      "modification": "Chuyển sang WebP từ bản 960 px (Commons), không dùng bản gốc 1.600 px; không cắt và không phóng to."
+    }
   },
   {
     "id": "thunglungtinhyeu",

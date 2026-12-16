@@ -257,7 +257,7 @@
       render(target, true);
     }
   }, {passive:false});
-  byId('tour-credits').replaceChildren(...places.flatMap(place=>(place.media||[]).filter(m=>m.rightsStatus==='approved').map(m=>{
+  byId('tour-credits').replaceChildren(...places.flatMap(place=>(place.media||[]).filter(m=>m.role==='primary'&&m.rightsStatus==='approved').map(m=>{
     const p=document.createElement('p'),a=document.createElement('a'),l=document.createElement('a');a.href=m.sourceUrl;a.textContent=m.author;l.href=m.licenseUrl;l.textContent=m.license;p.append(place.name+' — ',a,' · ',l);return p;
   })));
   byId('tour').hidden = false;

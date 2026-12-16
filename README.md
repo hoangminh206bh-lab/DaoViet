@@ -1,118 +1,78 @@
 # Dạo Việt — Đi chậm, nhìn kỹ từng vùng đất
 
-Website giới thiệu các vùng đất Việt Nam theo dạng **hành trình 3D**.
-Hiện chỉ **Đà Lạt** đang mở; Vũng Tàu và Hà Giang hiển thị "Sắp ra mắt".
+Website giới thiệu các vùng đất Việt Nam qua trang tổng quan, trang chi tiết và tour 3D.
+Hiện có hai vùng đất: **Đà Lạt** (15 địa danh, 4 nhóm) và **Vũng Tàu** (8 địa danh, 3 nhóm).
+Tổng cộng 23 địa danh. Hà Giang chưa mở.
 
-- **Thiết kế & thực hiện:** Hoàng Văn Minh
-- **Cấu trúc:** 3 trang HTML tĩnh + CSS/JS thuần, không cần build.
-- **Ảnh:** ảnh thật, mỗi ảnh đều ghi công nguồn ở chân trang (Wikimedia Commons, Pexels).
+Website là trang tĩnh HTML/CSS/JavaScript thuần, không có bước đóng gói. Các trang chi tiết
+được sinh từ dữ liệu bằng script; khi đổi dữ liệu cần chạy lại script (xem bên dưới).
 
-## Cấu trúc dự án
+## Cấu trúc
 
 ```
-da-lat-website/
-├── index.html          ← TRANG CHỦ Dạo Việt: hero + giới thiệu + thẻ điểm đến
-├── dalat.html          ← TRANG ĐÀ LẠT: hero, "Trang web này có gì?", 9 địa danh
-├── dalat-3d.html       ← TOUR 3D: camera bay qua từng khung ảnh địa danh
-├── css/
-│   ├── brand.css       ← style trang chủ Dạo Việt
-│   ├── home.css        ← style trang Đà Lạt
-│   └── style.css       ← style tour 3D
-├── js/
-│   ├── dao-viet.js     ← MỘT mảng DESTINATIONS + vẽ thẻ điểm đến ở trang chủ
-│   ├── home.js         ← hiệu ứng hiện dần thẻ trên trang Đà Lạt
-│   └── main.js         ← camera bay 3D (Three.js)
-├── libs/three.min.js   ← Three.js r128, bản local, chạy offline
-├── images/             ← ảnh WebP đã tối ưu (mỗi địa danh 2 ảnh + ảnh nền)
-└── README.md
+index.html               Trang chủ Dạo Việt
+dalat.html               Tổng quan Đà Lạt (nhóm và thẻ địa danh)
+vung-tau.html            Tổng quan Vũng Tàu
+diadanh.html             Khung trang chi tiết dùng chung (đọc ID từ URL)
+dia-danh/dalat/*.html    15 trang chi tiết Đà Lạt (sinh tự động)
+dia-danh/vung-tau/*.html 8 trang chi tiết Vũng Tàu (sinh tự động)
+dalat-3d.html            Tour 3D Đà Lạt (15 điểm)
+vung-tau-3d.html         Tour 3D Vũng Tàu (8 điểm)
+vung-tau-diem-den.html   Trang điểm đến Vũng Tàu
+lienhe.html              Liên hệ (form gửi qua dịch vụ bên thứ ba)
+lienhe-thanhcong.html    Trang cảm ơn sau khi gửi
+
+data/dalat.js            Dữ liệu 15 địa danh Đà Lạt, ảnh và ghi công
+data/vung-tau.js         Dữ liệu 8 địa danh Vũng Tàu (VUNG_TAU_DATA), ảnh và nguồn
+js/                      Logic giao diện, tour 3D (main.js, dalat-tour.js), trang tổng quan
+css/                     Giao diện: brand, typography, navigation, experience, vung-tau, diadanh, style
+libs/three.min.js        Three.js bản local (chạy không cần mạng)
+images/                  Ảnh WebP đã tối ưu, nền 3D, ảnh chính/phụ, ảnh Vũng Tàu
+scripts/                 Script sinh trang và kiểm tra dữ liệu
+robots.txt, sitemap.xml  Cấu hình tìm kiếm
+docs/                    Hồ sơ bàn giao (xem mục Hồ sơ)
 ```
 
-## Cách chạy
-
-Mở terminal tại thư mục `da-lat-website`:
+## Chạy cục bộ
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Sau đó mở trình duyệt: <http://localhost:8000>
+Mở <http://localhost:8000>. Cần chạy qua máy chủ, không mở bằng `file://`,
+vì tour 3D và dữ liệu được tải bằng JavaScript.
 
-> Cần chạy qua server vì phần tour 3D tải texture bằng JavaScript;
-> mở trực tiếp bằng `file://` sẽ bị trình duyệt chặn ảnh.
+## Kiểm tra và sinh trang
 
-## Ba trang trong website
+```bash
+node scripts/check-vung-tau-data.js       # kiểm dữ liệu Vũng Tàu (8 địa danh, nguồn, ghi công)
+node scripts/check-destinations-count.cjs # đếm 23 địa danh và nhóm từ dữ liệu thật
+node scripts/build-destinations.cjs       # sinh lại 23 trang chi tiết sau khi đổi dữ liệu
+```
 
-### 1. Trang chủ — `index.html`
-- Hero thương hiệu Dạo Việt, giới thiệu ngắn và khu vực thẻ điểm đến.
-- Toàn bộ thẻ do **một mảng JavaScript** trong `js/dao-viet.js` vẽ ra:
-  thêm vùng đất mới chỉ cần thêm một phần tử vào mảng `DESTINATIONS`.
-- Đà Lạt bấm được → `dalat.html`. Vũng Tàu, Hà Giang ở trạng thái "Sắp ra mắt"
-  (`aria-disabled`, không có liên kết nên không bấm được).
+Sau khi sửa `data/*.js`, chạy `build-destinations.cjs` rồi kiểm tra lại hai script kiểm dữ liệu.
 
-### 2. Trang Đà Lạt — `dalat.html`
-- Hero với ảnh bình minh Đà Lạt, breadcrumb **Dạo Việt › Đà Lạt**.
-- Mục "Trang web này có gì?" gồm 4 điểm, dùng chung từ **"hành trình"**.
-- Lưới 9 thẻ địa danh; mỗi thẻ có nút mang **tên riêng địa danh**
-  (ví dụ "Ga Đà Lạt →") dẫn thẳng tới `dalat-3d.html#lm-5`.
+## Ảnh và ghi công
 
-### 3. Tour 3D — `dalat-3d.html`
-- Nền là **ảnh phong cảnh Đà Lạt thật** (bình minh, sương mỏng) phủ toàn màn hình,
-  có lớp phủ tối để khung ảnh địa danh luôn nổi bật.
-- 9 địa danh, mỗi địa danh: 2 ảnh thật + bảng số liệu + mô tả.
-- Camera bay xuyên sương, mỗi khung ảnh 3D ứng với một địa danh.
-- Điều hướng: breadcrumb **Dạo Việt** (→ `index.html`) và nút **← Trang chủ** (→ `dalat.html`).
+- Mỗi ảnh có tác giả, nguồn, giấy phép và điều kiện chỉnh sửa trong dữ liệu; trang chi tiết và
+  chân trang chỉ hiện nguồn của ảnh dùng trên trang đó.
+- Ảnh tìm thấy trên Google hoặc mạng xã hội không được dùng nếu chưa xác định được giấy phép.
+- Trường `useContext` trong dữ liệu Vũng Tàu là quy định nội bộ của Dạo Việt về phạm vi sử dụng,
+  không phải điều kiện của giấy phép ảnh.
+- Quyền tác giả của công trình kiến trúc và tác phẩm tạo hình xuất hiện trong ảnh được ghi chú riêng.
 
-## Cảm giác bay (camera)
+## Hồ sơ
 
-Camera hoạt động theo **từng chặng bay**, không trượt đều:
+`docs/handover/`, `images/originals/` và `images/source-attributions/` là hồ sơ bàn giao nội bộ (báo cáo, bảng nguồn và giấy phép, ảnh gốc, bằng chứng ghi công).
+Các thư mục này vẫn nằm trong repo vì chủ dự án chưa có bản lưu riêng để truy cập; kế hoạch chuyển sang kho lưu trữ riêng được ghi trong báo cáo bàn giao.
 
-1. **Cất cánh** – khi cuộn sang khung cảnh mới, camera nhấc lên theo vòng cung.
-2. **Bay xuyên sương** – sương trôi lơ lửng ngay hành lang bay, camera lao qua.
-3. **Nghiêng khi rẽ** – camera bank nhẹ theo hướng rẽ sang trái/phải.
-4. **Giãn góc nhìn** – FOV nới ra lúc bay nhanh rồi thu lại, tạo cảm giác tốc độ.
-5. **Đáp xuống & lơ lửng** – dừng lại thì camera lắc lư rất nhẹ và xoay chậm để ngắm cảnh.
-6. **Mở trang bằng cú cất cánh** – lần đầu vào trang, camera lao từ xa xuyên sương về điểm đầu.
-7. **Mỗi địa danh = một màn hình** – cuộn một nhịp là bay đúng một chặng.
+## Dung lượng
 
-## Điều khiển
+- Tệp Git theo dõi: 172 tệp, khoảng 77,8 MB (`images/` 47,6 MB, `docs/` 29,1 MB, `libs/` 0,6 MB, phần còn lại dưới 1 MB).
+- Tài nguyên tải xuống theo trang (đo cục bộ, không tính cache): trang chủ khoảng 1,9 MB; tổng quan Đà Lạt khoảng 3,7 MB; tổng quan Vũng Tàu khoảng 2,3 MB; tour 3D Đà Lạt khoảng 7,3 MB; tour 3D Vũng Tàu khoảng 0,4 MB; trang chi tiết khoảng 0,5–0,7 MB.
+- Bản sao lưu cục bộ không nằm trong repo và không được tính ở đây.
 
-| Thao tác | Tác dụng |
-| --- | --- |
-| Cuộn chuột / trackpad | Bay tới khung cảnh tiếp theo hoặc trước đó |
-| `↓` `↑` `PageUp` `PageDown` `Space` | Chuyển từng địa danh |
-| `Home` | Bay về điểm xuất phát |
-| Vuốt nhanh trên điện thoại | Chuyển địa danh |
-| Chấm tròn bên phải | Nhảy tới địa danh bất kỳ |
-| Nút "← Trang chủ" (thanh trên) | Về trang Đà Lạt |
+## Giấy phép
 
-## 9 địa danh
-
-1. Hồ Xuân Hương
-2. Quảng trường Lâm Viên
-3. Núi Langbiang
-4. Đồi chè Cầu Đất
-5. Ga Đà Lạt
-6. Dinh Bảo Đại
-7. Thác Datanla
-8. Thung lũng Tình Yêu
-9. Thiền viện Trúc Lâm
-
-## Ghi chú kỹ thuật
-
-- Three.js r128 bản local (`libs/three.min.js`) → không cần internet khi chạy.
-- Ảnh trong `images/` là WebP đã tối ưu, mỗi địa danh 2 ảnh: `ten.webp` và `ten-2.webp`.
-- **Nền cảnh 3D:** `images/dalat-dawn-3d.webp` (1920×1080) và bản nhẹ
-  `images/dalat-dawn-3d-sm.webp` (960×540) cho điện thoại; canvas Three.js vẽ trong suốt
-  (`alpha: true`) để ảnh nền CSS hiện ra phía sau.
-- **Màn hình thấp:** có media query riêng cho desktop ≤ 830 px chiều cao
-  (1366×768, 1280×800) để thẻ nội dung vừa trọn một màn hình ở zoom 100%.
-- **Ảnh 3D hiện theo địa danh:** chỉ khung ảnh của địa danh đang xem là hiện rõ,
-  các khung khác mờ hẳn nên nền thật không bị chồng chéo.
-- **Tối ưu cho điện thoại:** tự nhận diện màn hình nhỏ để giảm sương/sao,
-  dùng vật liệu nhẹ (Lambert), bỏ blur nền của thẻ, giới hạn vẽ 3D ~30 khung/giây.
-- **Đồng bộ camera – nội dung:** camera chỉ bay sang cảnh mới khi thẻ nội dung của địa danh
-  hiện tại đã đi qua tâm màn hình.
-- Muốn thêm địa danh mới: thêm 2 ảnh vào `images/`, thêm một `<section class="landmark" id="lm-10">`
-  trong `dalat-3d.html`, thêm dòng vào mảng `LANDMARKS` và `dotTitles` trong `js/main.js`,
-  thêm một thẻ vào `dalat.html`.
-- Muốn thêm vùng đất mới: thêm một phần tử vào mảng `DESTINATIONS` trong `js/dao-viet.js`.
+Mã nguồn do Hoàng Văn Minh thực hiện. Ảnh theo giấy phép ghi trên từng ảnh và trong chân trang
+của từng trang.
