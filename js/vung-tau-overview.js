@@ -33,6 +33,8 @@
   let activeGroup = validGroups.has(requestedGroup) ? requestedGroup : 'all';
   const allButton = document.querySelector('.vt-filter[data-group="all"]');
   document.getElementById('total-count').textContent = String(data.places.length);
+  document.querySelectorAll('a.vt-cta-alt[href="#dia-danh"]').forEach((a) => { a.innerHTML = 'Xem ' + data.places.length + ' địa danh <span aria-hidden="true">↓</span>'; });
+  var placesTitle = document.getElementById('places-title'); if (placesTitle) placesTitle.textContent = data.places.length + ' địa danh ' + (dalat ? 'Đà Lạt' : 'Vũng Tàu');
   allButton.querySelector('span').textContent = String(data.places.length);
   data.groups.forEach((group) => {
     const count = data.places.filter((place) => place.groupIds.includes(group.id)).length;
@@ -58,7 +60,7 @@
     }).join('');
     if (!uniquePlaces.length) list.innerHTML = '<p class="vt-empty">Không tìm thấy địa danh phù hợp. Thử tên khác hoặc chọn Tất cả.</p>';
     groupTour.href = (dalat ? 'dalat-3d.html' : 'vung-tau-3d.html') + (dalat && activeGroup !== 'all' ? '?group='+encodeURIComponent(activeGroup):'');
-    groupTour.textContent = dalat && activeGroup !== 'all' ? 'Khám phá nhóm trong 3D →':'Khám phá toàn bộ 3D →';
+    groupTour.textContent = 'Khám phá 3D — ' + (dalat && activeGroup !== 'all' ? data.places.filter((place) => place.groupIds.includes(activeGroup)).length : data.places.length) + ' địa danh';
     status.textContent = activeGroup === 'all'
       ? `Đang xem tất cả ${uniquePlaces.length} địa danh.`
       : `Nhóm “${group ? group.name : ''}” · ${uniquePlaces.length} địa danh. Chọn “Tất cả” để xem lại đầy đủ.`;

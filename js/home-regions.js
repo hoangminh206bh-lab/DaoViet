@@ -66,7 +66,7 @@
     }
   ];
 
-  var UPCOMING = [{ name: 'Hà Giang', status: 'Đang chuẩn bị' }];
+  var UPCOMING = []; // Hà Giang chưa công bố: ẩn khỏi trang chủ đến khi có quyết định vùng đất thứ ba.
 
   var HERO_CREDIT = {
     place: 'Trang chủ · ảnh nền', file: 'images/dalat-dawn.webp', author: 'Quang Nguyen Vinh',
@@ -164,6 +164,7 @@
   grid.replaceChildren.apply(grid, cards);
 
   if (upcomingRoot) {
+    upcomingRoot.hidden = !UPCOMING.length;
     upcomingRoot.replaceChildren.apply(upcomingRoot, UPCOMING.map(function (item) {
       var li = el('li', 'region-upcoming-item');
       li.appendChild(el('span', 'region-upcoming-name', item.name));

@@ -14,13 +14,13 @@
   ];
   var byId = {};
   if (Array.isArray(places)) places.forEach(function (place) { byId[place.id] = place; });
-  var validPlaces = Array.isArray(places) && places.length === 15;
-  var validGroups = Array.isArray(groups) && groups.length === 4;
+  var validPlaces = Array.isArray(places) && places.length > 0 && places.every(function (p) { return p && p.id; });
+  var validGroups = Array.isArray(groups) && groups.length > 0;
   if (!validPlaces || !validGroups) {
     console.error('[Dạo Việt] Không thể dựng trang chủ từ data/dalat.js', {
-      file: 'data/dalat.js?v=20261212-homefix1', expectedPlaces: 15,
+      file: 'data/dalat.js?v=20261216-major1',
       actualPlaces: Array.isArray(places) ? places.length : 0,
-      expectedGroups: 4, actualGroups: Array.isArray(groups) ? groups.length : 0
+      actualGroups: Array.isArray(groups) ? groups.length : 0
     });
     grid.innerHTML = '<p class="home-fallback">Danh sách địa danh đang gặp sự cố tải. Hãy thử tải lại trang hoặc <a href="dalat.html">mở hành trình Đà Lạt</a>.</p>';
     return;

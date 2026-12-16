@@ -43,8 +43,6 @@
     if(!p.secondaryImage && p.secondaryImage2){
       ['secondaryImage','secondaryImageWidth','secondaryImageHeight','secondaryImageAlt','secondaryImageCaption','secondaryImageCredit'].forEach(function(k){p[k]=p[k+'2'];});clear(p,'2');
     }
-    if(p.id==='domainemarie')p.imageCaption='Mặt đứng nhà thờ Domaine de Marie.';
-    p.sections=p.sections.filter(function(s){return s.kind!=='feedback';});
     p.sections.forEach(function(s){if(s.id==='thuc-te' && practical[p.id])s.text=practical[p.id];});
     p.facts=(p.facts||[]).filter(function(f){return !/00:00|23:59|giờ|giá|vé|kiểm tra|xác nhận/i.test(f);});
   });

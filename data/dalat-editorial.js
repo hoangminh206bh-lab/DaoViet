@@ -52,7 +52,7 @@
         {id:'nguon',title:'05 · Nguồn tham khảo',kind:'sources',sources:[
           {label:'Giới thiệu hình ảnh Nhà thờ Chính tòa Đà Lạt',publisher:'Giáo phận Đà Lạt',url:'https://giaophandalat.com/gioi-thieu-hinh-anh-nha-tho-chinh-toa-da-lat.html'},
           {label:'Nhà thờ Chính tòa',publisher:'Giáo phận Đà Lạt',url:'https://giaophandalat.com/nha-tho-chinh-toa.html'},
-          {label:'Cathedral of Da Lat Diocese',publisher:'Quang Minh · Pexels',url:'https://www.pexels.com/photo/cathedral-of-da-lat-diocese-11510641/',note:'Nguồn ảnh; trang ghi đăng 17/03/2022, ảnh chụp 13/03/2022.'}
+          {label:'Cathedral of Da Lat Diocese',publisher:'Quang Minh · Pexels',url:'https://www.pexels.com/photo/cathedral-of-da-lat-diocese-11510641/'}
         ]}
       ]
     },
@@ -88,7 +88,7 @@
         {id:'nguon',title:'05 · Nguồn tham khảo',kind:'sources',sources:[
           {label:'Nhà thờ Domaine de Marie',publisher:'Cổng thông tin du lịch Đà Lạt',url:'https://dalat.vn/vi/nhathodomainedem'},
           {label:'Nhà thờ Domaine de Marie',publisher:'Hoa Dalat Travel',url:'https://hoadalattravel.vn/dia-diem-du-lich/nha-tho-domaine-de-marie/',note:'Tư liệu bổ sung về quần thể và chi tiết kiến trúc.'},
-          {label:'The Domaine de Marie Convent in Lam Dong, Vietnam',publisher:'Red Nguyen · Pexels',url:'https://www.pexels.com/photo/the-domaine-de-marie-convent-in-lam-dong-vietnam-11408082/',license:'Pexels License',licenseUrl:'https://www.pexels.com/license/',note:'Nguồn ảnh ID 11408082; Pexels ghi đăng 08/03/2022.'}
+          {label:'The Domaine de Marie Convent in Lam Dong, Vietnam',publisher:'Red Nguyen · Pexels',url:'https://www.pexels.com/photo/the-domaine-de-marie-convent-in-lam-dong-vietnam-11408082/',license:'Pexels License',licenseUrl:'https://www.pexels.com/license/'}
         ]}
       ]
     },
@@ -99,13 +99,13 @@
       experienceNote: 'Đi bộ một vòng để xem khu chợ trước rồi mới chọn món; hỏi giá và khẩu phần trước khi gọi, giữ lối đi thông thoáng và cất đồ cá nhân ở nơi an toàn. Lượng quầy, mặt hàng và giờ hoạt động có thể thay đổi theo ngày, thời tiết và cách tổ chức của thành phố; kiểm tra thông tin tại chỗ, không coi giờ trên trang du lịch là bảo đảm cho mọi tối.',
       facts: ['Khu chợ trung tâm Đà Lạt', 'Không gian chợ hoạt động buổi tối', 'Ẩm thực đường phố và quầy hàng', 'Giá món ăn do từng quầy niêm yết'],
       sections: [
-        {id:'tong-quan',title:'01 · Không gian chợ về đêm',text:'Tên gọi “chợ đêm” thường chỉ hoạt động tối quanh Chợ Đà Lạt và các lối đi bộ lân cận, thay vì một khu chợ kín duy nhất. Cổng du lịch địa phương giới thiệu nơi đây như điểm dạo chơi và ăn uống; Pexels cũng định vị ảnh King Panther là lối vào Chợ Đà Lạt tại Đà Lạt.'},
+        {id:'tong-quan',title:'01 · Không gian chợ về đêm',text:'Tên gọi “chợ đêm” thường chỉ hoạt động tối quanh Chợ Đà Lạt và các lối đi bộ lân cận, thay vì một khu chợ kín duy nhất. Cổng du lịch địa phương giới thiệu nơi đây như điểm dạo chơi và ăn uống.'},
         {id:'am-thuc',title:'02 · Điều có thể khám phá',text:'Các mô tả du lịch địa phương nhắc đến món nóng, đồ ăn vặt và thức uống như sữa đậu nành; danh sách thực tế thay đổi theo quầy đang bán. Hãy xem cách chế biến, chọn nơi niêm yết giá rõ ràng và hỏi trước nếu có dị ứng hoặc yêu cầu ăn uống đặc biệt.'},
         {id:'khong-khi',title:'03 · Nhịp phố và ứng xử',text:'Đoạn phố có thể đông, đặc biệt vào cuối tuần hoặc kỳ nghỉ. Quan sát luồng người và phương tiện, không dừng giữa lối hẹp để chụp ảnh, không mặc định mọi tuyến đều là phố đi bộ và chú ý tài sản cá nhân.'},
         {id:'thuc-te',title:'04 · Thông tin thực tế',text:'Cổng du lịch Đà Lạt có đăng khung giờ tham khảo nhưng các nguồn mô tả khác nhau về thời gian chợ họp. Vì hoạt động có thể điều chỉnh, kiểm tra tình trạng tổ chức và giao thông trong ngày; giá món ăn cần hỏi trực tiếp từng quầy. Không có một mức giá chung cho toàn khu chợ.'},
         {id:'nguon',title:'05 · Nguồn tham khảo',kind:'sources',sources:[
           {label:'Chợ đêm Đà Lạt',publisher:'Cổng thông tin du lịch Đà Lạt',url:'https://dalat.vn/vi/chodemdalat',note:'Mô tả điểm đến và hoạt động; giờ có thể được cập nhật.'},
-          {label:'Cho Da Lat in Da Lat City in Vietnam at Night',publisher:'King Panther · Pexels',url:'https://www.pexels.com/photo/cho-da-lat-in-da-lat-city-in-vietnam-at-night-20411011/',license:'Pexels License',licenseUrl:'https://www.pexels.com/license/',note:'Tác giả định danh rõ địa điểm là Chợ Đà Lạt; ảnh đăng 26/02/2024.'}
+          {label:'Cho Da Lat in Da Lat City in Vietnam at Night',publisher:'King Panther · Pexels',url:'https://www.pexels.com/photo/cho-da-lat-in-da-lat-city-in-vietnam-at-night-20411011/',license:'Pexels License',licenseUrl:'https://www.pexels.com/license/'}
         ]}
       ]
     }
