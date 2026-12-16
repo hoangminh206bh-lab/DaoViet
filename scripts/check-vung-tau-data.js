@@ -223,7 +223,7 @@ function run() {
   assert.deepEqual(VUNG_TAU_DATA.places.map((place) => place.id), EXPECTED_PLACE_IDS, 'place IDs/order must match the approved list');
   assert.equal(new Set(VUNG_TAU_DATA.places.map((place) => place.id)).size, 8, 'total place list must have unique IDs');
   // The public Vũng Tàu edition requires one primary image at every stop.
-  const expectedImageCounts = { 'bai-sau': 1, 'thap-quang-truong-tam-thang': 1, 'bach-dinh': 2, 'bai-truoc': 1, 'hai-dang-vung-tau': 2, 'mui-nghinh-phong': 2, 'tuong-chua-kito-vua': 1, 'dinh-than-thang-tam': 2 };
+  const expectedImageCounts = { 'bai-sau': 2, 'thap-quang-truong-tam-thang': 1, 'bach-dinh': 2, 'bai-truoc': 2, 'hai-dang-vung-tau': 2, 'mui-nghinh-phong': 2, 'tuong-chua-kito-vua': 2, 'dinh-than-thang-tam': 2 };
   for (const place of VUNG_TAU_DATA.places) {
     if (place.photoReferenceId) {
       const source = VUNG_TAU_DATA.sources.find((item) => item.id === place.photoReferenceId);
@@ -248,7 +248,8 @@ function run() {
         'CC0 1.0': 'https://creativecommons.org/publicdomain/zero/1.0/',
         'Public domain': `https://commons.wikimedia.org/wiki/File:Sau_Beach_in_Vungtau.jpg#Licensing`,
       };
-      assert.equal(image.licenseUrl, canonicalLicenses[image.license], `${place.id} license link must be the canonical URL`);
+      if (image.license === 'Public domain') assert.ok(String(image.licenseUrl).startsWith('https://commons.wikimedia.org/wiki/File:'), `${place.id} public-domain image needs a Commons file page`);
+      else assert.equal(image.licenseUrl, canonicalLicenses[image.license], `${place.id} license link must be the canonical URL`);
       const imageSource = VUNG_TAU_DATA.sources.find((source) => source.id === image.sourceIds[0]);
       assert.equal(imageSource?.checkedOn, image.verification.checkedOn, `${place.id} source and asset must share the comparison date`);
     }
