@@ -137,6 +137,9 @@
   // Keep descriptive captions under images; move all image attribution to the source section at page end.
   var publicImageCaption = /chưa xác minh|đang chờ xác minh/i.test(entry.imageCaption || '') ? '' : (entry.imageCaption || '');
   var heroCaption = publicImageCaption ? '<figcaption>' + escapeHtml(publicImageCaption) + '</figcaption>' : '';
+  var favoriteMarkup = window.DAO_VIET_FAVORITES
+    ? window.DAO_VIET_FAVORITES.buttonMarkup({ regionId: 'dalat', placeId: entry.id, name: entry.name }, 'dv-detail-favorite')
+    : '';
   var secondaryImages = [1, 2].map(function (number) {
     var suffix = number === 1 ? '' : '2';
     var imagePath = entry['secondaryImage' + suffix];
@@ -148,7 +151,7 @@
   var secondaryGallery = secondaryImages ? '<div class="secondary-gallery">' + secondaryImages + '</div>' : '';
   main.innerHTML = '<article class="page-wrap">' +
     '<nav class="breadcrumbs" aria-label="Đường dẫn"><a href="index.html">Dạo Việt</a><span aria-hidden="true">›</span><a href="dalat.html">Đà Lạt</a><span aria-hidden="true">›</span><a href="dalat-3d.html#' + escapeHtml(entry.stop) + '">' + escapeHtml(entry.name) + '</a></nav>' +
-    '<header class="detail-hero"><div class="hero-copy"><p class="eyebrow">' + escapeHtml(entry.category) + '</p><h1>' + escapeHtml(entry.name) + '</h1>' +
+    '<header class="detail-hero"><div class="hero-copy"><p class="eyebrow">' + escapeHtml(entry.category) + '</p><div class="dv-detail-title-row"><h1>' + escapeHtml(entry.name) + '</h1>' + favoriteMarkup + '</div>' +
     '<p class="lede">' + escapeHtml(entry.lead) + '</p><ul class="quick-facts" aria-label="Thông tin nhanh">' + facts + '</ul><div class="dv-action-row"><a href="https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(entry.name + ', Đà Lạt, Lâm Đồng') + '" target="_blank" rel="noopener">Tìm trên bản đồ ↗</a><a href="dalat-3d.html#' + entry.stop + '">Xem địa danh này trong 3D →</a></div></div>' +
     '<figure class="hero-image"><img src="' + escapeHtml(entry.image) + '" alt="' + escapeHtml(entry.imageAlt) + '" width="' + escapeHtml(entry.imageWidth || 1000) + '" height="' + escapeHtml(entry.imageHeight || 562) + '" fetchpriority="high">' + heroCaption + '</figure></header>' +
     (practical ? '<section class="dv-practical"><h2>Thông tin tham quan</h2><p>' + escapeHtml(practical.text) + '</p><p><small>Giờ và giá có thể thay đổi. Xem nguồn cuối trang.</small></p></section>' : '') +
@@ -156,6 +159,7 @@
     secondaryGallery +
     '<div class="content-grid">' + cards + '</div>' +
     (sources ? '<details class="dv-credits"><summary>Nguồn tham khảo</summary><div class="content-grid sources-grid">' + sources + '</div></details>' : '') + '</article>';
+  if (window.DAO_VIET_FAVORITES) window.DAO_VIET_FAVORITES.refresh();
   var siteFooter = document.querySelector('footer.site-footer');
   if (siteFooter && imageSources.length) {
     var creditBox = document.createElement('details');

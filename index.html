@@ -12,12 +12,13 @@
     <link rel="stylesheet" href="css/brand.css?v=20261216-doti">
   <link rel="stylesheet" href="css/typography.css?v=20261216-major1">
   <link rel="stylesheet" href="css/personalization.css?v=20261216-j2">
+  <link rel="stylesheet" href="css/favorites.css?v=20261216-j3">
 </head>
 <body>
   <header class="bar">
     <a class="bar-logo" href="index.html">DẠO VIỆT</a>
     <span class="bar-note">Đi chậm, nhìn kỹ</span>
-    <nav class="bar-nav" aria-label="Điều hướng chính"><a href="#goi-y">Gợi ý</a><a href="#vung-dat">Vùng đất</a><a href="#gioi-thieu">Giới thiệu</a></nav>
+    <nav class="bar-nav" aria-label="Điều hướng chính"><a href="#goi-y">Gợi ý</a><a href="#vung-dat">Vùng đất</a><a href="index.html#favorites-panel" id="nav-favorites-link">♡ Yêu thích<span id="home-favorite-count" aria-live="polite"></span></a><a href="#gioi-thieu">Giới thiệu</a></nav>
   </header>
   <main>
     <section class="hero" aria-labelledby="hero-title">
@@ -64,7 +65,7 @@
           <p class="personalization-form-message" id="personalization-form-message" role="status" aria-live="polite"></p>
           <div class="personalization-actions">
             <button class="personal-main-action" id="personalization-submit" type="submit">Xem gợi ý</button>
-            <button type="button" id="view-favorites">Danh sách yêu thích<span id="favorite-count"></span></button>
+            <button type="button" id="view-favorites">Danh sách yêu thích<span id="favorite-count" aria-live="polite"></span></button>
             <button type="button" id="clear-preferences">Xóa sở thích</button>
             <button type="button" id="reset-filters">Đặt lại bộ lọc</button>
           </div>
@@ -151,8 +152,9 @@
   </main>
   <footer class="footer"><p class="footer-logo">DẠO VIỆT</p><p>Đi chậm, nhìn kỹ từng vùng đất.</p><details class="image-attributions-disclosure"><summary>Nguồn ảnh &amp; giấy phép</summary><div id="image-attributions-list"></div></details><p class="credit">Thiết kế &amp; thực hiện: <span class="author">Hoàng Văn Minh</span>.<br><a href="lienhe.html">Liên hệ Dạo Việt</a></p></footer>
   <script defer src="js/home-catalog.js?v=20261216-j1" onerror="console.error('[Dạo Việt] Không tải được js/home-catalog.js', this.src)"></script>
-  <script defer src="js/home-regions.js?v=20261216-j2" onerror="console.error('[Dạo Việt] Không tải được js/home-regions.js', this.src)"></script>
-  <script defer src="js/personalization-core.js?v=20261216-j2" onerror="console.error('[Dạo Việt] Không tải được js/personalization-core.js', this.src)"></script>
-  <script defer src="js/home-personalization.js?v=20261216-j2" onerror="console.error('[Dạo Việt] Không tải được js/home-personalization.js', this.src)"></script>
+  <script defer src="js/personalization-core.js?v=20261216-j3" onerror="console.error('[Dạo Việt] Không tải được js/personalization-core.js', this.src)"></script>
+  <script defer src="js/favorites.js?v=20261216-j3" onerror="console.error('[Dạo Việt] Không tải được js/favorites.js', this.src)"></script>
+  <script defer src="js/home-regions.js?v=20261216-j3" onerror="console.error('[Dạo Việt] Không tải được js/home-regions.js', this.src)"></script>
+  <script defer src="js/home-personalization.js?v=20261216-j3" onerror="console.error('[Dạo Việt] Không tải được js/home-personalization.js', this.src)"></script>
 </body>
 </html>

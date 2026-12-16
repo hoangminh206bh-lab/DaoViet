@@ -21,6 +21,8 @@
   var favoritesHeading = document.getElementById('favorites-title');
   var favoritesGrid = document.getElementById('favorite-grid');
   var favoriteCount = document.getElementById('favorite-count');
+  var homeFavoriteCount = document.getElementById('home-favorite-count');
+  var favoritesNavLink = document.getElementById('nav-favorites-link');
   var view = 'form';
   var lastNonFavoritesView = 'form';
   var lastSubmitted = null;
@@ -30,7 +32,8 @@
   var validPlaceKeys = null;
   var regionIds = catalog.regionIds.slice();
   var storageOptions = { regionIds: regionIds };
-  var store = core.createStorage(function () { return window.localStorage; });
+  var favoritesApi = window.DAO_VIET_FAVORITES;
+  var store = core.getSharedStorage();
   var rawStoredState = store.read(core.STORAGE_KEY);
   var state = core.sanitizeState(rawStoredState, storageOptions);
   var pendingReturnFocus = null;
@@ -52,8 +55,8 @@
     return snapshot();
   }
 
-  function makeCurrentHistoryEntry(viewName, selection, returnFocus) {
-    var entry = core.makeHistoryEntry(window.history && window.history.state, viewName, selection, regionIds);
+  function makeCurrentHistoryEntry(viewName, selection, returnFocus, returnView) {
+    var entry = core.makeHistoryEntry(window.history && window.history.state, viewName, selection, regionIds, returnView);
     return returnFocus ? core.setHistoryReturnFocus(entry, returnFocus, regionIds) : entry;
   }
 
@@ -61,7 +64,7 @@
     if (!window.history || typeof window.history.replaceState !== 'function') return;
     var previous = core.readHistoryEntry(window.history.state, regionIds);
     var selection = historySelectionFor(view, previous.snapshot);
-    var entry = makeCurrentHistoryEntry(view, selection, returnFocus || null);
+    var entry = makeCurrentHistoryEntry(view, selection, returnFocus || null, previous.returnView);
     window.history.replaceState(entry, '', window.location.href);
   }
 
@@ -143,7 +146,10 @@
       button.classList.toggle('is-selected', selected);
     });
     regionSelect.value = state.region;
-    favoriteCount.textContent = state.favorites.length ? ' (' + state.favorites.length + ')' : '';
+    var count = state.favorites.length ? ' (' + state.favorites.length + ')' : '';
+    favoriteCount.textContent = count;
+    if (homeFavoriteCount) homeFavoriteCount.textContent = count;
+    if (favoritesApi && typeof favoritesApi.refresh === 'function') favoritesApi.refresh(state);
   }
 
   function selectedLabels(ids) {
@@ -282,14 +288,7 @@
     details.textContent = 'Xem địa danh';
     actions.appendChild(details);
 
-    var saved = state.favorites.indexOf(place.key) !== -1;
-    var favorite = document.createElement('button');
-    favorite.type = 'button';
-    favorite.className = 'personal-favorite-button';
-    favorite.setAttribute('aria-pressed', saved ? 'true' : 'false');
-    favorite.setAttribute('aria-label', (saved ? 'Bỏ lưu yêu thích: ' : 'Lưu yêu thích: ') + place.name + ' · ' + place.regionName);
-    favorite.textContent = saved ? 'Bỏ lưu' : 'Lưu yêu thích';
-    favorite.addEventListener('click', function () { toggleFavorite(place.key, favorite); });
+    var favorite = favoritesApi.createButton({ regionId: place.regionId, placeId: place.id, name: place.name }, 'personal-favorite-button');
     actions.appendChild(favorite);
     body.appendChild(actions);
     card.appendChild(body);
@@ -416,23 +415,34 @@
     restorePendingReturnFocus(true);
   }
 
-  function toggleFavorite(key, control) {
-    var index = state.favorites.indexOf(key);
-    if (index === -1) state.favorites.push(key);
-    else state.favorites.splice(index, 1);
-    persistState();
+  function favoriteButtonFor(cardRoot, key) {
+    if (!cardRoot) return null;
+    var cards = cardRoot.querySelectorAll('[data-place-key]');
+    for (var i = 0; i < cards.length; i++) {
+      if (cards[i].dataset.placeKey === key) return cards[i].querySelector('[data-dv-favorite]');
+    }
+    return null;
+  }
+
+  function handleFavoritesChange(event) {
+    var detail = event && event.detail;
+    if (!detail || !detail.state) return;
+    state.favorites = core.sanitizeState(detail.state, optionsWithAllowlist()).favorites;
+    var prefix = detail.saved === true ? 'Đã lưu yêu thích.'
+      : detail.saved === false ? 'Đã bỏ lưu yêu thích.'
+        : 'Danh sách yêu thích đã được đồng bộ.';
+    updateSaveStatus(prefix, !isDefaultState());
+    syncControls();
     if (view === 'results') renderResults();
     if (view === 'favorites') renderFavorites();
-    var cardRoot = view === 'favorites' ? favoritesGrid : view === 'results' ? resultsGrid : null;
-    var replacement = null;
-    if (cardRoot) {
-      Array.prototype.forEach.call(cardRoot.querySelectorAll('[data-place-key]'), function (card) {
-        if (card.dataset.placeKey === key) replacement = card.querySelector('.personal-favorite-button');
-      });
+
+    if (detail.control && document.activeElement === detail.control) {
+      var rootForFocus = view === 'results' ? resultsGrid : view === 'favorites' ? favoritesGrid : null;
+      var replacement = favoriteButtonFor(rootForFocus, detail.key);
+      if (replacement && typeof replacement.focus === 'function') replacement.focus();
+      else if (view === 'favorites' && detail.saved === false) document.getElementById('return-to-suggestions').focus();
+      else if (detail.control && typeof detail.control.focus === 'function') detail.control.focus();
     }
-    if (replacement && typeof replacement.focus === 'function') replacement.focus();
-    else if (view === 'favorites') document.getElementById('return-to-suggestions').focus();
-    else if (control && typeof control.focus === 'function') control.focus();
   }
 
   function focusView(viewName) {
@@ -457,7 +467,8 @@
       'results-edit': 'edit-preferences',
       'form-favorites': 'view-favorites',
       'form-submit': 'personalization-submit',
-      'favorites-return': 'return-to-suggestions'
+      'favorites-return': 'return-to-suggestions',
+      'nav-favorites': 'nav-favorites-link'
     };
     return focusIds[focus.target] ? document.getElementById(focusIds[focus.target]) : null;
   }
@@ -488,13 +499,14 @@
     if (options.push && window.history && typeof window.history.pushState === 'function') {
       var previous = core.readHistoryEntry(window.history.state, regionIds);
       var previousSelection = historySelectionFor(view, previous.snapshot);
-      var previousEntry = core.makeHistoryEntry(window.history.state, view, previousSelection, regionIds);
+      var previousEntry = core.makeHistoryEntry(window.history.state, view, previousSelection, regionIds, previous.returnView);
       if (options.returnFocus) previousEntry = core.setHistoryReturnFocus(previousEntry, options.returnFocus, regionIds);
       window.history.replaceState(previousEntry, '', window.location.href);
 
       var nextSelection = historySelectionFor(next, null);
-      var nextEntry = core.makeHistoryEntry(null, next, nextSelection, regionIds);
-      window.history.pushState(nextEntry, '', window.location.href);
+      var returnView = next === 'favorites' && (view === 'form' || view === 'results') ? view : null;
+      var nextEntry = core.makeHistoryEntry(null, next, nextSelection, regionIds, returnView);
+      window.history.pushState(nextEntry, '', options.url || window.location.href);
     }
     view = next;
     form.hidden = view !== 'form';
@@ -517,6 +529,7 @@
     else syncControls();
   }
 
+  document.addEventListener('dao-viet:favorites-change', handleFavoritesChange);
   buildControls();
   syncControls();
   if (rawStoredState !== null) {
@@ -566,6 +579,14 @@
   document.getElementById('edit-preferences').addEventListener('click', function () {
     setView('form', { push: true, focus: true, returnFocus: { target: 'results-edit' } });
   });
+  if (favoritesNavLink) favoritesNavLink.addEventListener('click', function (event) {
+    event.preventDefault();
+    setView('favorites', {
+      push: true, focus: true, url: favoritesNavLink.href,
+      returnFocus: { target: 'nav-favorites' }
+    });
+    if (favoritesPanel && typeof favoritesPanel.scrollIntoView === 'function') favoritesPanel.scrollIntoView({ block: 'start' });
+  });
   document.getElementById('view-favorites').addEventListener('click', function () {
     setView('favorites', { push: true, focus: true, returnFocus: { target: 'form-favorites' } });
   });
@@ -573,7 +594,8 @@
     setView('favorites', { push: true, focus: true, returnFocus: { target: 'results-favorites' } });
   });
   document.getElementById('return-to-suggestions').addEventListener('click', function () {
-    if (window.history && window.history.state && window.history.state[HISTORY_KEY] === 'favorites' && window.history.length > 1) {
+    var current = core.readHistoryEntry(window.history && window.history.state, regionIds);
+    if (current.returnView && window.history && window.history.length > 1) {
       window.history.back();
     } else {
       setView(lastNonFavoritesView, { push: true, focus: true, returnFocus: { target: 'favorites-return' } });
@@ -595,7 +617,7 @@
   function normalizeCurrentHistoryEntry(info, viewName) {
     if (!window.history || typeof window.history.replaceState !== 'function') return;
     var selection = info.snapshot || historySelectionFor(viewName, null);
-    var entry = core.makeHistoryEntry(window.history.state, viewName, selection, regionIds);
+    var entry = core.makeHistoryEntry(window.history.state, viewName, selection, regionIds, info.returnView);
     if (info.returnFocus) entry = core.setHistoryReturnFocus(entry, info.returnFocus, regionIds);
     window.history.replaceState(entry, '', window.location.href);
   }
@@ -603,6 +625,7 @@
   function activateHistoryEntry(info, focusDefault) {
     var next = info.view;
     if (next === 'results') applyResultsHistorySnapshot(info.snapshot || snapshot());
+    if (next === 'favorites') lastNonFavoritesView = info.returnView || 'form';
     pendingReturnFocus = info.returnFocus;
     normalizeCurrentHistoryEntry(info, next);
     setView(next, { focus: Boolean(focusDefault && !pendingReturnFocus) });
@@ -610,11 +633,18 @@
   }
 
   var initialHistoryInfo = core.readHistoryEntry(window.history && window.history.state, regionIds);
-  var initialView = initialHistoryInfo.view;
+  var hasInitialHistoryView = Boolean(window.history && window.history.state &&
+    ['form', 'results', 'favorites'].indexOf(window.history.state[HISTORY_KEY]) !== -1);
+  var initialView = window.location.hash === '#favorites-panel' && !hasInitialHistoryView
+    ? 'favorites' : initialHistoryInfo.view;
+  if (initialView === 'favorites') lastNonFavoritesView = initialHistoryInfo.returnView || 'form';
   if (initialView === 'results') applyResultsHistorySnapshot(initialHistoryInfo.snapshot || snapshot());
   pendingReturnFocus = initialHistoryInfo.returnFocus;
   normalizeCurrentHistoryEntry(initialHistoryInfo, initialView);
   setView(initialView);
+  if (initialView === 'favorites' && window.location.hash === '#favorites-panel' && favoritesPanel && typeof favoritesPanel.scrollIntoView === 'function') {
+    favoritesPanel.scrollIntoView({ block: 'start' });
+  }
   if (initialView === 'form' && pendingReturnFocus) restorePendingReturnFocus(true);
   window.addEventListener('popstate', function (event) {
     activateHistoryEntry(core.readHistoryEntry(event.state, regionIds), true);

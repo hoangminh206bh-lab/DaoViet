@@ -49,7 +49,8 @@
         var place = catalog.getPlace(pair[0], pair[1]);
         if (!place || !place.image) return;
         var region = catalog.regions.find(function (item) { return item.id === pair[0]; });
-        var link = el('a', 'featured-card dv-featured-link');
+        var card = el('article', 'featured-card dv-featured-card');
+        var link = el('a', 'dv-featured-link');
         link.href = place.detailUrl;
         link.setAttribute('aria-label', 'Xem chi tiết ' + place.name + ' · ' + place.regionName);
         var img = el('img', 'featured-image');
@@ -63,7 +64,13 @@
         body.appendChild(el('h3', '', place.name));
         body.appendChild(el('span', 'region-stats', 'Khám phá →'));
         link.appendChild(body);
-        featuredCards.push(link);
+        card.appendChild(link);
+        if (window.DAO_VIET_FAVORITES) {
+          card.appendChild(window.DAO_VIET_FAVORITES.createButton({
+            regionId: place.regionId, placeId: place.id, name: place.name
+          }, 'featured-favorite-button'));
+        }
+        featuredCards.push(card);
         records.push({
           place: place.name, file: place.image.file, author: place.image.author,
           title: place.image.title, source: place.image.sourceUrl, license: place.image.license,
