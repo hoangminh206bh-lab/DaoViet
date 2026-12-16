@@ -144,3 +144,22 @@ a.next-place-link:focus-visible { outline:2px solid var(--gold); outline-offset:
 
 .how-grid a{color:#e8d9a8;text-underline-offset:3px}
 .image-attributions-disclosure li span{display:block;margin-top:4px}
+
+/* Giới thiệu ngắn, căn giữa (trang chủ). */
+.intro { width:min(760px,100%); margin:0 auto; padding:clamp(48px,6vw,72px) 24px clamp(40px,5vw,60px); text-align:center; }
+.intro h2 { margin:8px 0 14px; color:#fff; font:700 clamp(1.7rem,3.6vw,2.4rem)/1.22 'Playfair Display',Georgia,serif; text-wrap:balance; }
+.intro p:not(.eyebrow) { color:#cdd6ef; font-size:1rem; font-weight:400; line-height:1.75; }
+
+/* Footer: nút nguồn ảnh căn giữa, nội dung bên trong căn trái, mặc định đóng. */
+.image-attributions-disclosure { width:min(680px,100%); margin:22px auto 0; text-align:center; }
+.image-attributions-disclosure > summary { display:flex; align-items:center; justify-content:center; gap:8px; min-height:44px; list-style:none; cursor:pointer; color:#dfe6fb; font-size:.85rem; font-weight:600; letter-spacing:.02em; }
+.image-attributions-disclosure > summary::-webkit-details-marker { display:none; }
+.image-attributions-disclosure > summary::after { content:'▾'; font-size:.8rem; transition:transform .2s; }
+.image-attributions-disclosure[open] > summary::after { transform:rotate(180deg); }
+.image-attributions-disclosure > div { text-align:left; }
+.image-attributions-disclosure > summary:focus-visible { outline:2px solid var(--gold); outline-offset:3px; border-radius:8px; }
+
+/* Chữ phụ dễ đọc hơn. */
+:root { --muted:#c6cfea; }
+.region-stats, .section-desc, .region-lead { color:#cdd6ef; }
+@media (max-width:480px) { .intro { padding-inline:20px; } .image-attributions-disclosure { width:100%; } }

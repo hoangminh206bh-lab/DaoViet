@@ -17,15 +17,26 @@
         return { places: places, groupCount: groups.length };
       },
       getImage: function (places, preferredId) {
-        var pick = places.find(function (p) { return p.id === preferredId && p.secondaryImage2 && p.secondaryImageCredit2; }) ||
-          places.find(function (p) { return p.secondaryImage2 && p.secondaryImageCredit2; });
-        if (!pick) return null;
-        var c = pick.secondaryImageCredit2;
-        return {
-          file: pick.secondaryImage2, width: pick.secondaryImageWidth2, height: pick.secondaryImageHeight2,
-          alt: pick.secondaryImageAlt2 || pick.name, placeName: pick.name,
-          credit: { author: c.author, title: c.workTitle, source: c.sourceUrl, license: c.license, licenseUrl: c.licenseUrl, edit: 'Ảnh đã tối ưu kích thước.' }
-        };
+        // Thử lần lượt các trường ảnh có ghi nguồn; dữ liệu hiện tại dùng secondaryImage/secondaryImageCredit.
+        var slots = [
+          { f: 'secondaryImage2', w: 'secondaryImageWidth2', h: 'secondaryImageHeight2', a: 'secondaryImageAlt2', c: 'secondaryImageCredit2' },
+          { f: 'secondaryImage', w: 'secondaryImageWidth', h: 'secondaryImageHeight', a: 'secondaryImageAlt', c: 'secondaryImageCredit' },
+          { f: 'image', w: 'imageWidth', h: 'imageHeight', a: 'imageAlt', c: 'imageCredit' }
+        ];
+        var ordered = places.filter(function (p) { return p.id === preferredId; }).concat(places.filter(function (p) { return p.id !== preferredId; }));
+        for (var i = 0; i < ordered.length; i++) {
+          for (var s = 0; s < slots.length; s++) {
+            var p = ordered[i], slot = slots[s], c = p[slot.c];
+            if (p[slot.f] && c && c.author && c.sourceUrl && c.license) {
+              return {
+                file: p[slot.f], width: p[slot.w] || 1400, height: p[slot.h] || 1050,
+                alt: p[slot.a] || p.name, placeName: p.name,
+                credit: { author: c.author, title: c.workTitle, source: c.sourceUrl, license: c.license, licenseUrl: c.licenseUrl, edit: 'Ảnh đã tối ưu kích thước.' }
+              };
+            }
+          }
+        }
+        return null;
       }
     },
     {
@@ -55,7 +66,7 @@
     }
   ];
 
-  var UPCOMING = [];
+  var UPCOMING = [{ name: 'Hà Giang', status: 'Đang chuẩn bị' }];
 
   var HERO_CREDIT = {
     place: 'Trang chủ · ảnh nền', file: 'images/dalat-dawn.webp', author: 'Quang Nguyen Vinh',

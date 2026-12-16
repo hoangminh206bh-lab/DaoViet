@@ -60,22 +60,24 @@
         <h2 id="facts-heading">Tìm hiểu thêm</h2>
         <ul id="detail-facts"></ul>
       </section>
-      <section id="sources-section" class="vtd-sources" aria-labelledby="sources-heading" hidden>
-        <h2 id="sources-heading">Nguồn tham khảo</h2>
-        <ol id="detail-sources"></ol>
-        <details id="verification-notes" class="vtd-verification-notes" hidden>
-          <summary>Chi tiết đối chiếu nguồn</summary>
-          <ul id="detail-verification-notes"></ul>
-        </details>
-      </section>
-      <section id="image-attributions" class="vtd-sources vtd-image-attributions" aria-labelledby="image-attributions-heading" hidden>
-        <h2 id="image-attributions-heading">Ảnh và ghi công</h2>
-        <ol id="detail-image-attributions"></ol>
-      </section>
+      <details id="sources-section" class="vtd-sources vtd-collapsible" hidden>
+        <summary>Nguồn tham khảo</summary>
+        <div class="vtd-collapsible-body">
+          <ol id="detail-sources"></ol>
+          <div id="verification-notes" class="vtd-verification-notes" hidden>
+            <p class="vtd-verification-title">Chi tiết đối chiếu nguồn</p>
+            <ul id="detail-verification-notes"></ul>
+          </div>
+        </div>
+      </details>
     </article>
   </main>
   <footer class="vt-site-footer">
     <a id="footer-return" href="vung-tau.html">← Các địa danh Vũng Tàu</a>
+    <details id="image-attributions" class="image-attributions-disclosure" hidden>
+      <summary>Nguồn ảnh &amp; giấy phép</summary>
+      <ol id="detail-image-attributions"></ol>
+    </details>
     <a href="lienhe.html">Liên hệ</a>
     <span>Dạo Việt — Đi chậm, nhìn kỹ.</span>
   </footer>

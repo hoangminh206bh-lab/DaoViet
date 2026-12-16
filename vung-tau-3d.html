@@ -19,9 +19,10 @@
     .vt-tour .vt-tour-source{background:none;border:0;color:#f6c453;padding-inline:0;text-decoration:underline;line-height:1.45}
     .vt-tour-empty{padding:16px;text-align:center;color:#dfe7fa;font-size:.85rem}
     .vt-tour-empty b{display:block;font:700 clamp(1.25rem,5vw,2.5rem)/1.15 Georgia,serif;margin-bottom:10px;color:#ffe1a2}
-    .vt-tour-side{grid-area:1/1;width:41%;aspect-ratio:16/9;padding:18px;display:grid;align-items:center;border-radius:12px;border:1px solid #526183;background:#182b48;color:#9eafcd;font-size:.85rem;overflow:hidden}
+    .vt-tour-side{grid-area:1/1;width:41%;aspect-ratio:16/9;padding:18px 16px;display:grid;align-items:center;justify-items:center;text-align:center;border-radius:12px;border:1px solid #526183;background:#182b48;color:#9eafcd;font-size:.85rem;line-height:1.45;overflow:hidden;overflow-wrap:anywhere}
     .vt-tour-side.prev{transform:translateX(-86%) rotateY(36deg) translateZ(-60px)}
-    .vt-tour-side.next{transform:translateX(86%) rotateY(-36deg) translateZ(-60px);text-align:right}
+    .vt-tour-side.prev{padding-right:44px}
+    .vt-tour-side.next{transform:translateX(86%) rotateY(-36deg) translateZ(-60px);padding-left:44px}
     .vt-tour-side[hidden],.vt-tour [hidden]{display:none}
     .vt-tour-count{position:absolute;z-index:3;top:10px;right:10px;margin:0;border-radius:7px;background:#0b1026;color:#ffe1a2;padding:6px 9px;font-size:.85rem}
     .vt-tour-meta{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px;margin:16px 0}
@@ -35,6 +36,7 @@
     .vt-tour-picker{min-width:0;flex:1;display:grid;gap:4px;color:#c4cce2;font-size:.78rem}
     .vt-tour select{min-height:44px;min-width:0;width:100%;max-width:100%;padding:5px 7px;border-radius:8px;border:1px solid #65718d;background:#172342;color:#eef2ff;font:inherit}
     @media(max-width:650px){.vt-tour{padding:20px 14px 30px}.vt-tour-stage{aspect-ratio:1.44}.vt-tour-frame{width:88%;min-height:150px}.vt-tour-side{width:62%}.vt-tour-meta{grid-template-columns:minmax(0,1fr);gap:8px}.vt-tour-meta a{justify-self:start}.vt-tour-picker{order:-1;flex:1 1 100%}}
+    @media(max-width:650px){.vt-tour-side{color:transparent}}
     @media(prefers-reduced-motion:reduce){.vt-tour-stage{perspective:none}.vt-tour-frame{transform:none}.vt-tour-side{display:none}}
     .vt-tour-stage{cursor:grab}
     .vt-tour-stage.dragging{cursor:grabbing}

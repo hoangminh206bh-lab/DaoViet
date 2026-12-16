@@ -49,3 +49,22 @@
 .vtd-verification-notes ul{margin:0;padding-left:20px;color:var(--vt-muted);font-size:.92rem;line-height:1.6}
 .vtd-verification-notes li{margin-bottom:6px}
 @media(max-width:640px){.vtd-practical-item{grid-template-columns:1fr;gap:2px}}
+
+/* Nguồn tham khảo: khối đóng/mở một cấp, mặc định đóng. */
+.vtd-collapsible { margin-top:22px; border:1px solid rgba(238,242,255,.13); border-radius:14px; background:rgba(18,26,56,.55); }
+.vtd-collapsible > summary { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:48px; padding:12px 18px; cursor:pointer; list-style:none; color:#fff; font-weight:600; font-size:.98rem; }
+.vtd-collapsible > summary::-webkit-details-marker { display:none; }
+.vtd-collapsible > summary::after { content:'▾'; color:#f6c453; transition:transform .2s; }
+.vtd-collapsible[open] > summary::after { transform:rotate(180deg); }
+.vtd-collapsible > summary:focus-visible { outline:2px solid #f6c453; outline-offset:-2px; border-radius:14px; }
+.vtd-collapsible-body { padding:0 18px 16px; color:#cdd6ef; font-size:.9rem; line-height:1.7; }
+.vtd-collapsible-body ol { padding-left:20px; }
+.vtd-verification-notes { margin-top:14px; padding-top:12px; border-top:1px solid rgba(238,242,255,.13); }
+.vtd-verification-title { color:#f6c453; font-size:.78rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase; }
+/* Nút ghi công ảnh trong footer, căn giữa; nội dung căn trái. */
+.image-attributions-disclosure { display:block; width:min(680px,100%); margin:18px auto; text-align:center; }
+.image-attributions-disclosure > summary { display:flex; align-items:center; justify-content:center; gap:8px; min-height:44px; list-style:none; cursor:pointer; color:#dfe6fb; font-size:.85rem; font-weight:600; }
+.image-attributions-disclosure > summary::-webkit-details-marker { display:none; }
+.image-attributions-disclosure > summary::after { content:'▾'; font-size:.8rem; }
+.image-attributions-disclosure[open] > summary::after { transform:rotate(180deg); }
+.image-attributions-disclosure > ol { text-align:left; padding-left:20px; color:#b5c0df; font-size:.76rem; line-height:1.65; overflow-wrap:anywhere; }
