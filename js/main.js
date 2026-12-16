@@ -10,23 +10,9 @@
   'use strict';
 
   /* ---------- Danh sách địa danh (khớp thứ tự với dalat-3d.html) ---------- */
-  var ALL_LANDMARKS = [
-    { main: 'images/tex/xuanhuong.webp', sub: 'images/xuanhuong-2.webp' }, // 1. Hồ Xuân Hương
-    { main: 'images/tex/lamvien.webp',   sub: 'images/lamvien-2.webp' },   // 2. Quảng trường Lâm Viên
-    { main: 'images/tex/langbiang.webp', sub: 'images/langbiang-2.webp' }, // 3. Núi Langbiang
-    { main: 'images/tex/caudat.webp',    sub: 'images/caudat-2.webp' },    // 4. Đồi chè Cầu Đất
-    { main: 'images/tex/ga.webp',        sub: 'images/ga-2.webp' },        // 5. Ga Đà Lạt
-    { main: 'images/tex/dinh.webp',      sub: 'images/dinh-2.webp' },      // 6. Dinh Bảo Đại
-    { main: 'images/tex/datanla.webp',   sub: 'images/datanla-2.webp' },   // 7. Thác Datanla
-    { main: 'images/thunglungtinhyeu.webp', sub: 'images/thunglungtinhyeu-2.jpg' }, // 8. Thung lũng Tình Yêu
-    { main: 'images/tex/truclam.webp',   sub: 'images/truclam-2.webp' },   // 9. Thiền viện Trúc Lâm
-    { main: 'images/tex/1000007599.webp', sub: 'images/sub/1000007599.webp' },
-    { main: 'images/tex/1000007600.webp', sub: 'images/sub/1000007600.webp' },
-    { main: 'images/tex/1000007605.webp', sub: 'images/sub/1000007605.webp' },
-    { main: 'images/tex/1000007602.webp', sub: 'images/sub/1000007602.webp' },
-    { main: 'images/tex/1000007601.webp', sub: 'images/sub/1000007601.webp' },
-    { main: 'images/tex/1000007604.webp', sub: 'images/sub/1000007604.webp' }
-  ];
+  var ALL_LANDMARKS = (window.DA_LAT_DETAILS || []).map(function(p){
+    return {main:p.image,sub:p.secondaryImage};
+  });
   var tourStops = window.DA_LAT_TOUR_STOPS || [];
   var LANDMARKS = tourStops.length
     ? tourStops.map(function (stop) { var item = ALL_LANDMARKS[Number(stop.slice(3)) - 1]; return item && Object.assign({ sourceStop: Number(stop.slice(3)) }, item); }).filter(Boolean)
@@ -44,6 +30,8 @@
     renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: !IS_LOW, alpha: true, powerPreference: 'high-performance' });
   } catch (e) {
     canvas.style.display = 'none';
+    document.body.classList.add('dv-no-webgl');
+    document.getElementById('btnTop').addEventListener('click', function(){window.scrollTo({top:0,behavior:'smooth'});});
     document.getElementById('loader').classList.add('done');
     return;
   }
@@ -132,8 +120,8 @@
   scene.add(stars);
 
   /* ---------- Cánh hoa rơi ---------- */
-  var PETAL_COUNT = IS_LOW ? 80 : 380;
-  var petals = makePoints(PETAL_COUNT, { x: 32, yMin: 0, yMax: 15, zMin: -165, zMax: 10 }, 0xffb3c6, 0.3, 0.9);
+  var PETAL_COUNT = IS_LOW ? 35 : 140;
+  var petals = makePoints(PETAL_COUNT, { x: 32, yMin: 0, yMax: 15, zMin: -165, zMax: 10 }, 0xffb3c6, 0.22, 0.55);
   scene.add(petals);
   var petalSpeeds = new Float32Array(PETAL_COUNT);
   for (var p = 0; p < PETAL_COUNT; p++) petalSpeeds[p] = 0.008 + Math.random() * 0.02;
@@ -228,7 +216,7 @@
     loaderText.textContent = 'Đang chuẩn bị hành trình… ' + pct + '%';
   };
   manager.onLoad = function () {
-    setTimeout(function () { loaderEl.classList.add('done'); }, 350);
+    loaderEl.classList.add('done');
   };
 
   var loader = new THREE.TextureLoader(manager);
@@ -236,6 +224,12 @@
   function prepareFrameTexture(tex) {
     // The image planes are viewed obliquely while scrolling; modest anisotropy
     // keeps detail sharper without changing camera motion or mipmap defaults.
+    if (IS_LOW && tex.image && Math.max(tex.image.width,tex.image.height)>768) {
+      var im=tex.image, ratio=768/Math.max(im.width,im.height), reduced=document.createElement('canvas');
+      reduced.width=Math.round(im.width*ratio); reduced.height=Math.round(im.height*ratio);
+      reduced.getContext('2d').drawImage(im,0,0,reduced.width,reduced.height);
+      tex.image=reduced;tex.needsUpdate=true;
+    }
     tex.anisotropy = frameAnisotropy;
     return tex;
   }
@@ -253,7 +247,7 @@
       f.userData.lmIndex = i + 1;          // khung chính của địa danh thứ i+1
       scene.add(f);
     });
-    loader.load(lm.sub, function (tex) {
+    if (lm.sub) loader.load(lm.sub, function (tex) {
       prepareFrameTexture(tex);
       var subMaxW = isLoveValley ? 3.4 : 5.5;
       var subMaxH = isLoveValley ? 2.6 : 3.6;
@@ -267,7 +261,7 @@
 
   /* Khung ảnh lớn ở cuối hành trình (nền cho phần mẹo du lịch) */
   var lastZ = frameZ(LANDMARKS.length - 1);
-  loader.load('images/langbiang.webp', function (tex) {
+  loader.load('images/detail-secondary-2/langbiang.webp', function (tex) {
     prepareFrameTexture(tex);
     var f = makeFrame(tex, 14, 8, 0xf6c453);
     f.position.set(0, 3.4, lastZ - 24);
@@ -439,6 +433,7 @@
   sections.forEach(function (sec, i) {
     var b = document.createElement('button');
     b.title = dotTitles[i] || ('Mục ' + (i + 1));
+    b.setAttribute('aria-label',b.title);
     b.addEventListener('click', function () { goTo(i); });
     dotsNav.appendChild(b);
   });
@@ -464,6 +459,7 @@
 
   /* ---------- Điều hướng bằng phím mũi tên ---------- */
   window.addEventListener('keydown', function (e) {
+    if(e.target.closest('a,button,select,input,textarea,[contenteditable]')||e.ctrlKey||e.metaKey||e.altKey) return;
     if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') {
       e.preventDefault(); goTo(currentIndex() + 1);
     } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
@@ -518,7 +514,7 @@
     computeAnchors();
     var idx = 0;
     if (location.hash) {
-      var el = document.querySelector(location.hash);
+      var el = document.getElementById(location.hash.slice(1));
       if (el) {
         var found = sections.indexOf(el);
         if (found >= 0) idx = found;
