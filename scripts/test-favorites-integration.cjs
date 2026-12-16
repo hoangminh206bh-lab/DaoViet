@@ -176,8 +176,15 @@ function verifyBlockedStorageFallback() {
 
 function verifyAllSurfacesAndSeo() {
   const homepage = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-  assert.match(homepage, /id="nav-favorites-link"[^>]*>♡ Yêu thích/);
-  assert.match(homepage, /id="home-favorite-count"/);
+  assert.match(homepage, /<header class="bar" id="home-header">/);
+  assert.match(homepage, /css\/brand\.css\?v=20261216-header1/);
+  assert.match(homepage, /css\/favorites\.css\?v=20261216-header1/);
+  assert.match(homepage, /js\/home-personalization\.js\?v=20261216-header1/);
+  assert.match(homepage, /<nav class="bar-nav" id="main-navigation" aria-label="Điều hướng chính">[\s\S]*?<a href="#goi-y">Gợi ý<\/a>[\s\S]*?<a href="#vung-dat">Vùng đất<\/a>[\s\S]*?<a href="#gioi-thieu">Giới thiệu<\/a>[\s\S]*?<\/nav>/);
+  assert.match(homepage, /id="nav-favorites-link"[^>]*aria-label="Mở danh sách yêu thích"/);
+  assert.match(homepage, /class="bar-favorites-heart" aria-hidden="true">♥<\/span>/);
+  assert.match(homepage, /id="home-favorite-count" aria-live="polite">0<\/span>/);
+  assert.match(homepage, /id="mobile-menu-toggle"[^>]*aria-controls="main-navigation"[^>]*aria-expanded="false"/);
   assert.match(homepage, /id="favorites-panel"/);
   assert.match(homepage, /src="js\/favorites\.js\?v=20261216-j3"/);
 
@@ -222,9 +229,16 @@ function verifyAllSurfacesAndSeo() {
   }
   const styles = fs.readFileSync(path.join(ROOT, 'css/favorites.css'), 'utf8');
   assert.match(styles, /@media \(max-width: 600px\)/, 'favorite controls should retain touch-friendly sizing on mobile');
-  assert.match(styles, /@media \(max-width: 380px\)[\s\S]*?#home-favorite-count\s*\{\s*display: none;/, 'narrow phones hide the duplicate nav count to preserve room for its four links; the in-form list control keeps the count');
   assert.match(styles, /\.dv-favorite-button\s*\{\s*min-height: 46px;/);
   assert.match(styles, /\.dv-favorite-button\s*\{\s*min-height: 48px; padding: 11px 15px;/, 'touch controls should keep a 48px minimum height on mobile');
+
+  const homeStyles = fs.readFileSync(path.join(ROOT, 'css/brand.css'), 'utf8');
+  assert.match(homeStyles, /@media \(max-width:900px\)[\s\S]*?\.bar-nav \{[^}]*display:none;[\s\S]*?\.bar\.is-menu-open \.bar-nav \{ display:flex; \}/, 'the responsive header menu should be collapsed by default and shown on activation');
+  assert.match(homeStyles, /\.bar-favorites-link \{[^}]*min-height:44px;[^}]*white-space:nowrap;/, 'the heart and its count should stay together with a touch target');
+  assert.match(homeStyles, /\.bar-favorites-link \{ min-width:50px; min-height:48px; gap:6px; padding:0 7px; \}/);
+  assert.match(homeStyles, /\.bar-menu-toggle \{ display:inline-flex;[^}]*width:48px; min-width:48px; min-height:48px;/, 'hamburger must have a 48px touch area');
+  assert.match(homeStyles, /\.bar-nav a \{ width:100%; min-height:48px;/, 'collapsed menu links should have touch-friendly rows');
+  assert.match(homeStyles, /@media \(min-width:901px\)[\s\S]*?\.bar-nav \{ display:flex; \}[\s\S]*?\.bar-menu-toggle \{ display:none; \}/, 'desktop should retain the full navigation and hide the hamburger');
   console.log('PASS: featured, overview, dynamic details, all 23 SEO detail pages, shared scripts, and responsive favorite styles are wired.');
 }
 

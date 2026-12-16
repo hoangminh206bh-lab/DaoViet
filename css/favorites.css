@@ -47,13 +47,6 @@
   .dv-detail-title-row { align-items: flex-start; gap: 10px; }
   .dv-detail-title-row h1 { flex-basis: 100%; }
 }
-@media (max-width: 380px) {
-  .bar { padding-inline: 12px; }
-  .bar-logo { margin-right: 8px; font-size: .9rem; letter-spacing: 2px; }
-  .bar-nav { gap: 6px; }
-  .bar-nav a { font-size: .68rem; letter-spacing: 0; }
-  #home-favorite-count { display: none; }
-}
 @media (prefers-reduced-motion: reduce) {
   .dv-favorite-button { transition: none; }
 }

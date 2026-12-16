@@ -23,6 +23,9 @@
   var favoriteCount = document.getElementById('favorite-count');
   var homeFavoriteCount = document.getElementById('home-favorite-count');
   var favoritesNavLink = document.getElementById('nav-favorites-link');
+  var homeHeader = document.getElementById('home-header');
+  var mainNavigation = document.getElementById('main-navigation');
+  var menuToggle = document.getElementById('mobile-menu-toggle');
   var view = 'form';
   var lastNonFavoritesView = 'form';
   var lastSubmitted = null;
@@ -148,7 +151,7 @@
     regionSelect.value = state.region;
     var count = state.favorites.length ? ' (' + state.favorites.length + ')' : '';
     favoriteCount.textContent = count;
-    if (homeFavoriteCount) homeFavoriteCount.textContent = count;
+    if (homeFavoriteCount) homeFavoriteCount.textContent = String(state.favorites.length);
     if (favoritesApi && typeof favoritesApi.refresh === 'function') favoritesApi.refresh(state);
   }
 
@@ -579,7 +582,40 @@
   document.getElementById('edit-preferences').addEventListener('click', function () {
     setView('form', { push: true, focus: true, returnFocus: { target: 'results-edit' } });
   });
+
+  function setNavigationMenuOpen(open) {
+    if (!homeHeader || !menuToggle) return;
+    open = Boolean(open);
+    homeHeader.classList.toggle('is-menu-open', open);
+    menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuToggle.setAttribute('aria-label', open ? 'Đóng menu điều hướng' : 'Mở menu điều hướng');
+  }
+
+  if (menuToggle && homeHeader) {
+    menuToggle.addEventListener('click', function () {
+      setNavigationMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true');
+    });
+    if (mainNavigation) mainNavigation.addEventListener('click', function (event) {
+      var target = event.target;
+      if (target && typeof target.closest === 'function' && target.closest('a')) setNavigationMenuOpen(false);
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+        setNavigationMenuOpen(false);
+        menuToggle.focus();
+      }
+    });
+    document.addEventListener('click', function (event) {
+      if (menuToggle.getAttribute('aria-expanded') !== 'true' || typeof homeHeader.contains !== 'function') return;
+      if (!homeHeader.contains(event.target)) setNavigationMenuOpen(false);
+    });
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 900) setNavigationMenuOpen(false);
+    });
+  }
+
   if (favoritesNavLink) favoritesNavLink.addEventListener('click', function (event) {
+    setNavigationMenuOpen(false);
     event.preventDefault();
     setView('favorites', {
       push: true, focus: true, url: favoritesNavLink.href,
