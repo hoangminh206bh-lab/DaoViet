@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/vung-tau.css">
+  <link rel="stylesheet" href="css/vung-tau.css?v=20261216-major1">
   <style>
     /* Layout specific to the Vũng Tàu overview; detail pages share vung-tau.css. */
     .vt-overview .vt-intro{width:min(1120px,100%);margin:auto;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);align-items:center;gap:clamp(20px,5vw,56px);padding:clamp(32px,5vw,65px) 24px 28px;text-align:left;background:none}
@@ -40,9 +40,10 @@
     @media(max-width:700px){.vt-overview .vt-intro{grid-template-columns:minmax(0,1fr);gap:14px;padding:25px 18px 15px}.vt-hero-art img{max-height:195px}.vt-overview .vt-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.vt-overview .vt-section-head{margin-bottom:12px}}
     @media(max-width:360px){.vt-overview .vt-filter{font-size:.68rem;padding-inline:8px;gap:3px}}
   </style>
-  <link rel="stylesheet" href="css/navigation.css?v=1">
+  <link rel="stylesheet" href="css/navigation.css?v=20261216-major1">
+  <link rel="stylesheet" href="css/experience.css?v=20261216-major1">
 </head>
-<body class="vt-overview">
+<body class="vt-overview" data-region="vung-tau">
   <nav class="vt-crumb-bar" aria-label="Điều hướng">
     <a class="vt-btn-back dv-return" href="index.html">← Trang chủ</a>
     <span class="vt-crumbs">
@@ -65,19 +66,20 @@
       </div>
       <figure class="vt-hero-art">
         <img src="images/vung-tau/mui-nghinh-phong-2026.webp" width="1600" height="900" alt="Đường bờ đá và bãi cát ở Mũi Nghinh Phong nhìn từ trên cao" fetchpriority="high" decoding="async">
-        <figcaption>Mũi Nghinh Phong, 2026 · <a href="https://commons.wikimedia.org/wiki/File:M%C5%A9i_Nghinh_Phong_05022026.jpg">Chuhai07 / Wikimedia Commons</a></figcaption>
+        <figcaption>Mũi Nghinh Phong, ảnh năm 2026</figcaption>
       </figure>
     </section>
 
     <section id="dia-danh" class="vt-places" aria-labelledby="places-title" tabindex="-1">
       <div class="vt-section-head">
         <div><p class="vt-eyebrow">Khám phá theo nhóm</p><h2 id="places-title">8 địa danh Vũng Tàu</h2></div>
-        <p class="vt-section-note">Chọn nhóm để lọc, hoặc xem tất cả địa danh.</p>
+        <p class="vt-section-note">Chọn nhóm để lọc. Một địa danh có thể thuộc nhiều nhóm.</p>
       </div>
       <div class="vt-filters" role="group" aria-label="Lọc địa danh theo nhóm">
         <button type="button" class="vt-filter is-active" data-group="all" aria-pressed="true">Tất cả <span>8</span></button>
         <div id="group-filters" class="vt-filter-list"></div>
       </div>
+      <div class="dv-filter-tools"><label for="place-search">Tìm địa danh</label><input id="place-search" type="search" placeholder="Nhập tên địa danh…" autocomplete="off"><a id="group-tour" class="vt-cta vt-cta-alt" href="vung-tau-3d.html">Khám phá 3D →</a></div>
       <p id="filter-status" class="vt-status" role="status" aria-live="polite">Đang xem tất cả 8 địa danh.</p>
       <div id="place-list" class="vt-grid" aria-label="Danh sách địa danh"></div>
     </section>
@@ -86,12 +88,13 @@
     <p class="vt-footer-logo">VŨNG TÀU</p>
     <p>Vũng Tàu — đi chậm, nhìn kỹ.</p>
     <a class="vt-footer-home" href="index.html">← Trang chủ Dạo Việt</a>
+    <details class="dv-credits"><summary>Nguồn ảnh &amp; giấy phép</summary><div id="region-image-credits"></div></details>
     <p class="vt-credit">
       Thiết kế &amp; thực hiện: <span class="vt-author">Hoàng Văn Minh</span><br>
       <a href="lienhe.html">Liên hệ Dạo Việt</a>
     </p>
   </footer>
-  <script src="data/vung-tau.js?v=20261216-release8"></script>
-  <script src="js/vung-tau-overview.js"></script>
+  <script src="data/vung-tau.js?v=20261216-major1"></script>
+  <script src="js/vung-tau-overview.js?v=20261216-major1"></script>
 </body>
 </html>

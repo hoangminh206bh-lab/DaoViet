@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="images/dalat-dawn.webp" type="image/webp" media="(min-aspect-ratio: 3/4)">
   <link rel="preload" as="image" href="images/dalat-dawn-tall.webp" type="image/webp" media="(max-aspect-ratio: 3/4)">
-  <link rel="stylesheet" href="css/brand.css?v=20261216-about">
+  <link rel="stylesheet" href="css/brand.css?v=20261216-major1">
 </head>
 <body>
   <header class="bar">
@@ -22,9 +22,9 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-bg" role="img" aria-label="Sương sớm phủ trên rặng thông, ảnh nền trang chủ Dạo Việt"></div>
       <div class="hero-inner">
-        <p class="eyebrow">Một cách chậm rãi để hiểu nơi mình đến</p>
+        <p class="eyebrow">Từ cao nguyên đến thành phố biển</p>
         <h1 id="hero-title">Đi chậm một chút, <span class="nw">Việt Nam</span> đẹp hơn bạn tưởng.</h1>
-        <p class="hero-desc">Dạo Việt là điểm bắt đầu để khám phá các vùng đất Việt Nam qua địa danh, nhóm trải nghiệm và hành trình 3D. Hiện có <strong><span id="hero-place-count">23</span> địa danh</strong> ở <strong><span id="hero-region-count">2</span> vùng đất</strong>.</p>
+        <p class="hero-desc">Dạo giữa rừng thông Đà Lạt, ngắm biển Vũng Tàu và khám phá từng điểm dừng qua ảnh thật, câu chuyện và hành trình 3D. Hiện có <strong><span id="hero-place-count">23</span> địa danh</strong> ở <strong><span id="hero-region-count">2</span> vùng đất</strong>.</p>
         <div class="hero-actions">
           <a class="btn-primary" href="#vung-dat">Chọn vùng đất khám phá <span aria-hidden="true">↓</span></a>
         </div>
@@ -35,7 +35,7 @@
       <div class="section-heading">
         <p class="eyebrow">Khám phá các vùng đất</p>
         <h2 id="regions-title">Chọn một vùng đất để bắt đầu</h2>
-        <p class="section-desc">Mỗi vùng đất có danh sách địa danh, nhóm trải nghiệm và hành trình 3D riêng.</p>
+        <p class="section-desc">Chọn cao nguyên hay thành phố biển, rồi tìm nơi hợp với chuyến đi của bạn.</p>
       </div>
       <div class="region-grid" id="region-grid" aria-live="polite">
         <p class="home-fallback">Danh sách vùng đất đang tải. Nếu thông báo này còn hiện, hãy tải lại trang.</p>
@@ -43,22 +43,28 @@
       <ul class="region-upcoming-list" id="region-upcoming" aria-label="Vùng đất sắp có"></ul>
     </section>
 
-    <section class="how" aria-labelledby="how-title">
-      <div class="section-heading"><p class="eyebrow">Cách khám phá</p><h2 id="how-title">Ba bước để bắt đầu</h2></div>
-      <div class="how-grid">
-        <article><span class="how-index">01</span><h3>Chọn một vùng đất</h3><p>Đà Lạt hoặc Vũng Tàu, mỗi nơi có nhóm trải nghiệm riêng.</p></article>
-        <article><span class="how-index">02</span><h3>Đọc từng địa danh</h3><p>Câu chuyện, ảnh và thông tin thực tế, có ghi rõ nguồn.</p></article>
-        <article><span class="how-index">03</span><h3>Đi theo hành trình 3D</h3><p>Lướt qua các điểm dừng để hình dung không gian trước chuyến đi.</p></article>
-      </div>
+    <section class="featured" aria-labelledby="featured-title">
+      <div class="section-heading"><h2 id="featured-title">Gợi ý điểm dừng</h2><p class="section-desc">Bốn nơi để bắt đầu khám phá.</p></div>
+      <div id="featured-grid" class="featured-grid"></div>
     </section>
 
+    <section class="how" aria-labelledby="trip-title">
+      <div class="section-heading"><h2 id="trip-title">Gợi ý chuyến đi</h2><p class="section-desc">Các điểm để ghép thành một buổi hoặc một ngày; điều chỉnh theo giờ mở cửa và thời tiết.</p></div>
+      <div class="how-grid">
+        <article><h3>Dạo trung tâm Đà Lạt</h3><p><a href="diadanh.html?id=xuanhuong">Hồ Xuân Hương</a> → <a href="diadanh.html?id=lamvien">Quảng trường Lâm Viên</a> → <a href="diadanh.html?id=ga">Ga Đà Lạt</a> → <a href="diadanh.html?id=chodem">Chợ đêm</a></p></article>
+        <article><h3>Hồ và rừng thông</h3><p><a href="diadanh.html?id=truclam">Thiền viện Trúc Lâm</a> → <a href="diadanh.html?id=tuyenlam">Hồ Tuyền Lâm</a>. Chọn điểm dừng ven hồ phù hợp.</p></article>
+        <article><h3>Một buổi ở phố biển</h3><p><a href="vung-tau-diem-den.html?id=bach-dinh">Bạch Dinh</a> → <a href="vung-tau-diem-den.html?id=bai-truoc">Bãi Trước</a>. Kiểm tra giờ di tích và tình trạng lối đi.</p></article>
+      </div>
+    </section>
     <section class="about" id="gioi-thieu" aria-labelledby="about-title">
-      <div class="about-copy"><p class="eyebrow">Về dự án</p><h2 id="about-title">Một lời mời nhìn kỹ hơn</h2><p>Dạo Việt là dự án khám phá các địa danh Việt Nam qua trang thông tin và hành trình tương tác. Mỗi nội dung hướng tới sự rõ ràng, hữu ích và có căn cứ; thông tin có thể thay đổi được trình bày thận trọng thay vì đoán thay người đi.</p><p>Dự án do <strong>Hoàng Văn Minh</strong> thiết kế và thực hiện.</p></div>
+      <div class="about-copy"><p class="eyebrow">Về dự án</p><h2 id="about-title">Vài nét về Dạo Việt</h2><p>Dạo Việt giúp bạn tìm hiểu các điểm đến qua ảnh, câu chuyện và thông tin tham quan. Giờ mở cửa và giá vé có thể thay đổi; nguồn tham khảo được ghi ở cuối mỗi bài.</p><p>Dự án do <strong>Hoàng Văn Minh</strong> thiết kế và thực hiện.</p></div>
     </section>
   </main>
   <footer class="footer"><p class="footer-logo">DẠO VIỆT</p><p>Đi chậm, nhìn kỹ từng vùng đất.</p><details class="image-attributions-disclosure"><summary>Nguồn ảnh &amp; giấy phép</summary><div id="image-attributions-list"></div></details><p class="credit">Thiết kế &amp; thực hiện: <span class="author">Hoàng Văn Minh</span>.<br><a href="lienhe.html">Liên hệ Dạo Việt</a></p></footer>
-  <script src="data/dalat.js?v=20261212-homefix1" onerror="console.error('[Dạo Việt] Không tải được data/dalat.js', this.src)"></script>
-  <script src="data/vung-tau.js" onerror="console.error('[Dạo Việt] Không tải được data/vung-tau.js', this.src)"></script>
-  <script src="js/home-regions.js?v=20261215-multiregion-home" onerror="console.error('[Dạo Việt] Không tải được js/home-regions.js', this.src)"></script>
+  <script src="data/dalat.js?v=20261216-major1" onerror="console.error('[Dạo Việt] Không tải được data/dalat.js', this.src)"></script>
+  <script src="data/dalat-editorial.js?v=20261216-major1"></script>
+  <script src="data/dalat-public.js?v=20261216-major1"></script>
+  <script src="data/vung-tau.js?v=20261216-major1" onerror="console.error('[Dạo Việt] Không tải được data/vung-tau.js', this.src)"></script>
+  <script src="js/home-regions.js?v=20261216-major1" onerror="console.error('[Dạo Việt] Không tải được js/home-regions.js', this.src)"></script>
 </body>
 </html>

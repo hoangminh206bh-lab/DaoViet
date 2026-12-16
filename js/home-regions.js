@@ -7,10 +7,10 @@
     {
       id: 'dalat',
       name: 'Đà Lạt',
-      lead: 'Cao nguyên với hồ, rừng thông và những địa danh để đi chậm.',
+      lead: 'Đồi chè, hồ giữa phố, ga tàu cổ và những rặng thông.',
       pageUrl: 'dalat.html',
       threeDUrl: 'dalat-3d.html',
-      preferredPlaceId: 'langbiang',
+      preferredPlaceId: 'xuanhuong',
       getData: function () {
         var places = Array.isArray(window.DA_LAT_DETAILS) ? window.DA_LAT_DETAILS : [];
         var groups = Array.isArray(window.GROUPS) ? window.GROUPS : [];
@@ -24,7 +24,7 @@
         return {
           file: pick.secondaryImage2, width: pick.secondaryImageWidth2, height: pick.secondaryImageHeight2,
           alt: pick.secondaryImageAlt2 || pick.name, placeName: pick.name,
-          credit: { author: c.author, title: c.workTitle, source: c.sourceUrl, license: c.license, licenseUrl: c.licenseUrl, edit: 'Không có ghi chú chỉnh sửa riêng trong dữ liệu.' }
+          credit: { author: c.author, title: c.workTitle, source: c.sourceUrl, license: c.license, licenseUrl: c.licenseUrl, edit: 'Ảnh đã tối ưu kích thước.' }
         };
       }
     },
@@ -49,19 +49,19 @@
         return {
           file: media.file, width: media.width, height: media.height,
           alt: media.alt || pick.name, placeName: pick.name,
-          credit: { author: media.author, title: decodeURIComponent(String(media.sourceUrl).split('File:')[1] || media.sourceUrl), source: media.sourceUrl, license: media.license, licenseUrl: media.licenseUrl, edit: (media.verification && media.verification.note) || media.note || 'Không có ghi chú chỉnh sửa riêng trong dữ liệu.' }
+          credit: { author: media.author, title: decodeURIComponent(String(media.sourceUrl).split('File:')[1] || media.sourceUrl), source: media.sourceUrl, license: media.license, licenseUrl: media.licenseUrl, edit: (media.verification && media.verification.note) || media.note || 'Ảnh đã tối ưu kích thước.' }
         };
       }
     }
   ];
 
-  var UPCOMING = [{ name: 'Hà Giang', status: 'Đang chuẩn bị' }];
+  var UPCOMING = [];
 
   var HERO_CREDIT = {
     place: 'Trang chủ · ảnh nền', file: 'images/dalat-dawn.webp', author: 'Quang Nguyen Vinh',
     title: 'Scenic view of mountains during dawn', source: 'https://www.pexels.com/photo/scenic-view-of-mountains-during-dawn-2582526/',
     license: 'Pexels License', licenseUrl: 'https://www.pexels.com/license/',
-    edit: 'Bản WebP ngang. Hồ sơ nguồn hiện có gán ảnh này cho Pexels 2582526; chưa có đối chiếu độc lập giữa binary và ảnh gốc.'
+    edit: 'Ảnh nền đã tối ưu cho web; cần đối chiếu thêm với bản gốc.'
   };
 
   var grid = document.getElementById('region-grid');
@@ -90,11 +90,26 @@
     return;
   }
 
+  if(validRegions.length!==REGIONS.length) console.error('[Dạo Việt] Chưa nạp được một vùng đất.', built.map(b=>[b.region.id,b.count]));
   var totalPlaces = validRegions.reduce(function (sum, b) { return sum + b.count; }, 0);
   if (heroPlaces) heroPlaces.textContent = totalPlaces;
   if (heroRegions) heroRegions.textContent = validRegions.length;
 
   var records = [HERO_CREDIT];
+  var featured=document.getElementById('featured-grid');
+  if(featured){
+    var picks=[['dalat','ga'],['dalat','caudat'],['vung-tau','bach-dinh'],['vung-tau','mui-nghinh-phong']];
+    picks.forEach(function(pair){
+      var b=REGIONS.find(r=>r.id===pair[0]),p=b.getData().places.find(p=>p.id===pair[1]);if(!p)return;
+      var c=pair[0]==='dalat'?p.imageCredit:(p.media||[]).find(m=>m.role==='primary'&&m.rightsStatus==='approved');
+      var file=pair[0]==='dalat'?p.image:c&&c.file;
+      if(!c||!file)return;
+      var a=el('a','featured-card dv-featured-link');a.href=(pair[0]==='dalat'?'diadanh.html':'vung-tau-diem-den.html')+'?id='+encodeURIComponent(p.id);
+      var img=el('img','featured-image');img.src=file;img.alt=p.name;img.loading='lazy';img.decoding='async';a.appendChild(img);
+      var body=el('div','featured-body');body.appendChild(el('p','eyebrow',b.name));body.appendChild(el('h3','',p.name));body.appendChild(el('span','region-stats','Khám phá →'));a.appendChild(body);featured.appendChild(a);
+      records.push({place:p.name,file:file,author:c.author,title:c.workTitle||p.name,source:c.sourceUrl,license:c.license,licenseUrl:c.licenseUrl,edit:'Ảnh đã tối ưu kích thước.'});
+    });
+  }
   var cards = validRegions.map(function (b) {
     var r = b.region;
     var card = el('article', 'region-card');

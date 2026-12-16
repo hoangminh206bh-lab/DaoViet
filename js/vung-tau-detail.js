@@ -3,7 +3,7 @@
   const moduleData = window.DAO_VIET_VUNG_TAU;
   const data = moduleData && moduleData.VUNG_TAU_DATA;
   const params = new URLSearchParams(window.location.search);
-  const requestedId = params.get('id');
+  const requestedId = params.get('id') || document.body.dataset.placeId;
   const place = data && data.places.find((item) => item.id === requestedId);
   const content = document.getElementById('detail-content');
   const error = document.getElementById('detail-error');
@@ -26,8 +26,12 @@
     document.getElementById('detail-main').focus();
     return;
   }
+  document.getElementById('static-intro')?.remove();
   content.hidden = false;
   document.title = `${place.name} — Vũng Tàu | Dạo Việt`;
+  document.querySelector('meta[name=description]').content=place.content.introduction;
+  const canonical=document.querySelector('link[rel=canonical]')||document.createElement('link');
+  canonical.rel='canonical';canonical.href=new URL('dia-danh/vung-tau/'+place.id+'.html',document.baseURI).href;document.head.appendChild(canonical);
   document.getElementById('detail-title').textContent = place.name;
   document.getElementById('detail-crumbs').innerHTML = `<a href="index.html">Dạo Việt</a><span aria-hidden="true">›</span><a href="vung-tau.html">Vũng Tàu</a><span aria-hidden="true">›</span><span aria-current="page">${escapeHtml(place.name)}</span>`;
 
@@ -45,6 +49,7 @@
 
   const introCitations = citeAll(place.sources);
   document.getElementById('detail-intro').innerHTML = `${escapeHtml(place.content.introduction)} ${introCitations}`;
+  if(place.id==='bach-dinh') document.getElementById('detail-intro').insertAdjacentHTML('afterend','<p class="vtd-maps-hint">4–6 Trần Phú (theo Donatourist, 10/02/2026).</p>');
   document.getElementById('detail-groups').innerHTML = place.groupIds.map((id) => data.groups.find((group) => group.id === id)).filter(Boolean).map((group) => `<span class="vt-tag">${escapeHtml(group.name)}</span>`).join('');
 
   // Google Maps: tọa độ đã xác minh thì mở đúng vị trí; chưa có thì dùng chỉ đường do nguồn đặt, hoặc tìm kiếm theo tên.
@@ -58,8 +63,9 @@
     } else if (directionsUrl) {
       mapsSlot.innerHTML = `<a class="vtd-maps-link" href="${escapeHtml(directionsUrl)}" target="_blank" rel="noopener noreferrer">Chỉ đường trên Google Maps <span aria-hidden="true">→</span></a><span class="vtd-maps-hint">${escapeHtml(place.mapsDirections.hint)}</span>`;
     } else {
-      mapsSlot.innerHTML = `<a class="vtd-maps-link vtd-maps-search" href="${escapeHtml(searchUrl)}" target="_blank" rel="noopener noreferrer">Tìm trên Google Maps <span aria-hidden="true">→</span></a><span class="vtd-maps-hint">Kết quả tìm theo tên và khu vực, chưa phải vị trí đã xác minh. Kiểm tra đúng địa điểm trước khi đi.</span>`;
+      mapsSlot.innerHTML = `<a class="vtd-maps-link vtd-maps-search" href="${escapeHtml(searchUrl)}" target="_blank" rel="noopener noreferrer">Tìm trên Google Maps <span aria-hidden="true">→</span></a><span class="vtd-maps-hint">Tìm theo tên địa danh; kiểm tra đúng vị trí trước khi đi.</span>`;
     }
+    mapsSlot.insertAdjacentHTML("beforeend", `<div class="dv-action-row"><a href="vung-tau-3d.html#${encodeURIComponent(place.id)}">Khám phá 3D →</a></div>`);
     mapsSlot.hidden = false;
     if (coordinateUrl && place.location?.coordinates?.verification?.note) verificationNotes.push({ label: 'Vị trí trên bản đồ', note: place.location.coordinates.verification.note });
     if (directionsUrl && place.mapsDirections?.note) verificationNotes.push({ label: 'Chỉ đường', note: place.mapsDirections.note });
@@ -113,13 +119,13 @@
     ['Lưu ý an toàn', practical.safetyNotes || []],
     ['Thời gian tham quan', practical.suggestedDuration ? [practical.suggestedDuration] : []]
   ];
-  const practicalRows = practicalGroups.flatMap(([label, items]) => items.filter((item) => item && item.text).map((item) => {
+  const practicalRows = practicalGroups.flatMap(([label, items]) => { const rows=items.filter(item=>item && item.text); return rows.map((item,index) => {
     const [statusText, statusClass] = statusFor(item, label);
     const needsCheck = label === 'Giờ mở cửa' || label === 'Vé và giá';
-    const check = needsCheck ? '<small class="vtd-practical-check">Kiểm tra lại trước khi đi.</small>' : '';
+    const check = '';
     if (item.verification?.note) verificationNotes.push({ label, note: item.verification.note });
-    return `<li class="vtd-practical-item"><span class="vtd-practical-label">${escapeHtml(label)}</span><div class="vtd-practical-body"><p>${escapeHtml(item.text)}${citeAll(item.sourceIds)}</p><span class="vtd-pill ${statusClass}">${escapeHtml(statusText)}</span>${check}</div></li>`;
-  }));
+    return `<li class="vtd-practical-item"><span class="vtd-practical-label">${escapeHtml(index ? (label==='Vé và giá'?'Ưu đãi và mức vé khác':label):label)}</span><div class="vtd-practical-body"><p>${escapeHtml(item.text)}${citeAll(item.sourceIds)}</p><span class="vtd-pill ${statusClass}">${escapeHtml(statusText)}</span>${check}</div></li>`;
+  }); });
   // Chưa có dữ liệu giờ/giá đã đối chiếu: nói rõ để người dùng không hiểu nhầm là không có giờ mở cửa.
   if (!practicalRows.length) {
     practicalRows.push('<li class="vtd-practical-item"><span class="vtd-practical-label">Giờ và giá</span><div class="vtd-practical-body"><p>Chưa có giờ mở cửa và giá vé đã đối chiếu nguồn.</p><span class="vtd-pill vtd-pill-warn">Chưa xác nhận hiện hành</span><small class="vtd-practical-check">Kiểm tra với đơn vị quản lý hoặc nguồn chính thức trước khi đi.</small></div></li>');

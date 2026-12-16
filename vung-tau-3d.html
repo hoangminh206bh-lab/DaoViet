@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1026">
   <title>Lướt 3D Vũng Tàu · Dạo Việt</title>
-  <link rel="stylesheet" href="css/vung-tau.css">
+  <link rel="stylesheet" href="css/vung-tau.css?v=20261216-major1">
   <style>
     .vt-tour{margin:auto;max-width:1120px;padding:26px 20px 40px}
     .vt-tour h1,.vt-tour h2{font-family:Georgia,serif;color:#fff;line-height:1.12}
@@ -41,7 +41,8 @@
     .vt-tour-stage img{pointer-events:none}
     @media(prefers-reduced-motion:no-preference){.vt-tour-stage:not(.dragging) .vt-tour-frame{transition:translate .16s ease-out}}
   </style>
-  <link rel="stylesheet" href="css/navigation.css?v=1">
+  <link rel="stylesheet" href="css/navigation.css?v=20261216-major1">
+  <link rel="stylesheet" href="css/experience.css?v=20261216-major1">
 </head>
 <body>
   <nav class="vt-crumb-bar" aria-label="Điều hướng">
@@ -77,8 +78,8 @@
         <button type="button" id="tour-next">Sau →</button>
       </div>
     </section>
-  </main>
-  <script src="data/vung-tau.js?v=20261216-release8"></script>
+  <details class="dv-credits"><summary>Nguồn ảnh &amp; giấy phép</summary><div id="tour-credits"></div></details></main>
+  <script src="data/vung-tau.js?v=20261216-major1"></script>
   <script>
 (function () {
   'use strict';
@@ -138,7 +139,7 @@
       node.textContent = places[index]?.name || '';
     });
     const image = (place.media || []).find((item) => item.role === 'primary' && item.rightsStatus === 'approved');
-    byId('tour-caption').textContent = image ? ('Ảnh: ' + image.author + (image.year ? ' · ' + image.year : '') + ' · Nguồn và giấy phép trong trang chi tiết.') : 'Ảnh chính chưa chốt.';
+    byId('tour-caption').textContent = image ? (image.year ? 'Ảnh tư liệu năm '+image.year : place.name) : 'Ảnh đang được chuẩn bị.';
     const linkedPhoto = sources.get(place.photoReferenceId);
     const ref = byId('tour-photo-ref');
     ref.hidden = !linkedPhoto;
@@ -244,6 +245,9 @@
       render(target, true);
     }
   }, {passive:false});
+  byId('tour-credits').replaceChildren(...places.flatMap(place=>(place.media||[]).filter(m=>m.rightsStatus==='approved').map(m=>{
+    const p=document.createElement('p'),a=document.createElement('a'),l=document.createElement('a');a.href=m.sourceUrl;a.textContent=m.author;l.href=m.licenseUrl;l.textContent=m.license;p.append(place.name+' — ',a,' · ',l);return p;
+  })));
   byId('tour').hidden = false;
   render(indexFromHash(), false);
 })();
