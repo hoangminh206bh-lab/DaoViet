@@ -36,7 +36,7 @@ window.DA_LAT_DETAILS = [
       {
         "id": "thuc-te",
         "title": "Thông tin thực tế",
-        "text": "Đi bộ quanh hồ không thu vé theo Vietnam National Authority of Tourism. Giá xe ngựa, thuyền đạp và các dịch vụ khác do từng đơn vị niêm yết. Đối chiếu nguồn ngày 15/12/2026."
+        "text": "Đi bộ quanh hồ không thu vé theo Vietnam National Authority of Tourism. Giá xe ngựa, thuyền đạp và các dịch vụ khác do từng đơn vị niêm yết. Cập nhật đối chiếu: 15/12/2026."
       },
       {
         "id": "nguon",
@@ -131,7 +131,7 @@ window.DA_LAT_DETAILS = [
       {
         "id": "thuc-te",
         "title": "Thông tin thực tế",
-        "text": "Quảng trường và bờ hồ miễn phí theo VNAT. Vào bên trong hai công trình kính và các dịch vụ khác cần hỏi giá tại chỗ. Các nguồn ghi giờ mở cửa khác nhau nên chưa xác nhận. Đối chiếu nguồn ngày 15/12/2026."
+        "text": "Quảng trường và bờ hồ miễn phí theo VNAT. Vào bên trong hai công trình kính và các dịch vụ khác cần hỏi giá tại chỗ. Các nguồn ghi giờ mở cửa khác nhau nên chưa xác nhận. Cập nhật đối chiếu: 15/12/2026."
       },
       {
         "id": "nguon",
@@ -221,7 +221,7 @@ window.DA_LAT_DETAILS = [
       {
         "id": "thuc-te",
         "title": "Thông tin thực tế",
-        "text": "Giờ mở cửa khác nhau: 07:00–17:00 (Hoa Dalat Travel) và 07:00–20:00 (HoaBinh Tourist). Xe jeep lên đỉnh khoảng 100.000–150.000 đồng mỗi người (HoaBinh Tourist), nguồn khác ghi 120.000 đồng. Chưa xác nhận với đơn vị quản lý; hỏi tại quầy trước khi đi. Đối chiếu nguồn ngày 15/12/2026."
+        "text": "Giờ mở cửa khác nhau: 07:00–17:00 (Hoa Dalat Travel) và 07:00–20:00 (HoaBinh Tourist). Xe jeep lên đỉnh khoảng 100.000–150.000 đồng mỗi người (HoaBinh Tourist), nguồn khác ghi 120.000 đồng. Chưa xác nhận với đơn vị quản lý; hỏi tại quầy trước khi đi. Cập nhật đối chiếu: 15/12/2026."
       },
       {
         "id": "nguon",
@@ -311,7 +311,7 @@ window.DA_LAT_DETAILS = [
       {
         "id": "thuc-te",
         "title": "Thông tin thực tế",
-        "text": "Chưa tìm thấy thông báo chính thức về giờ mở cửa và giá vào đồi trong lần đối chiếu này. Hỏi tại chỗ về gửi xe và các hoạt động trải nghiệm. Đối chiếu nguồn ngày 15/12/2026."
+        "text": "Chưa có thông báo chính thức về giờ mở cửa và giá vào đồi. Hỏi tại chỗ về gửi xe và các hoạt động trải nghiệm. Cập nhật đối chiếu: 15/12/2026."
       },
       {
         "id": "nguon",
@@ -394,7 +394,7 @@ window.DA_LAT_DETAILS = [
       {
         "id": "thuc-te",
         "title": "Thông tin thực tế",
-        "text": "Nhà ga ở đường Quang Trung. Giờ mở cửa, vé vào ga và lịch tàu chưa được xác nhận từ nguồn chính thức trong lần đối chiếu này; hỏi trực tiếp tại ga. Đối chiếu nguồn ngày 15/12/2026."
+        "text": "Nhà ga ở đường Quang Trung. Giờ mở cửa, vé vào ga và lịch tàu chưa có nguồn chính thức xác nhận; hỏi trực tiếp tại ga. Cập nhật đối chiếu: 15/12/2026."
       },
       {
         "id": "nguon",
@@ -477,7 +477,7 @@ window.DA_LAT_DETAILS = [
       {
         "id": "thuc-te",
         "title": "Thông tin thực tế",
-        "text": "Bài Dulichvietnam (13/04/2025) ghi vé 40.000 đồng người lớn, 20.000 đồng trẻ từ 1 m đến 1,2 m, dưới 1 m miễn phí; thuê đồ 20.000 đồng/bộ; gửi xe 5.000 đồng. Giá mới nhất chưa được xác nhận; hỏi tại quầy trước khi đi. Đối chiếu nguồn ngày 15/12/2026."
+        "text": "Bài Dulichvietnam (13/04/2025) ghi vé 40.000 đồng người lớn, 20.000 đồng trẻ từ 1 m đến 1,2 m, dưới 1 m miễn phí; thuê đồ 20.000 đồng/bộ; gửi xe 5.000 đồng. Giá mới nhất chưa được xác nhận; hỏi tại quầy trước khi đi. Cập nhật đối chiếu: 15/12/2026."
       },
       {
         "id": "nguon",
@@ -560,7 +560,7 @@ window.DA_LAT_DETAILS = [
       {
         "id": "thuc-te",
         "title": "Thông tin thực tế",
-        "text": "Vé tham quan Thác 1: 80.000 đồng người lớn, 50.000 đồng trẻ em; giờ nhận khách 7:15–16:30 (Dalattourist). Xe trượt Thác 1: 130.000 đồng người lớn, 90.000 đồng trẻ em, chưa gồm vé tham quan. Xe trượt Thác 3 là 250.000 đồng người lớn, đã gồm vé tham quan. Trang đơn vị vận hành cũng ghi giờ mở cửa 7:30–16:30, nên xác nhận khi đặt vé. Đối chiếu nguồn ngày 15/12/2026."
+        "text": "Vé tham quan Thác 1: 80.000 đồng người lớn, 50.000 đồng trẻ em; giờ nhận khách 7:15–16:30 (Dalattourist). Xe trượt Thác 1: 130.000 đồng người lớn, 90.000 đồng trẻ em, chưa gồm vé tham quan. Xe trượt Thác 3 là 250.000 đồng người lớn, đã gồm vé tham quan. Trang đơn vị vận hành cũng ghi giờ mở cửa 7:30–16:30, nên xác nhận khi đặt vé. Cập nhật đối chiếu: 15/12/2026."
       },
       {
         "id": "nguon",
@@ -628,7 +628,7 @@ window.DA_LAT_DETAILS = [
       {
         "id": "thuc-te",
         "title": "Thông tin thực tế",
-        "text": "Mức vé ghi nhận tháng 3/2026: 250.000 đồng người lớn, 150.000 đồng trẻ em; trẻ dưới 1 m miễn vé. Giá dịch vụ thêm và giờ mở cửa cần xác nhận tại cổng. Đối chiếu nguồn ngày 15/12/2026."
+        "text": "Mức vé ghi nhận tháng 3/2026: 250.000 đồng người lớn, 150.000 đồng trẻ em; trẻ dưới 1 m miễn vé. Giá dịch vụ thêm và giờ mở cửa cần xác nhận tại cổng. Cập nhật đối chiếu: 15/12/2026."
       },
       {
         "id": "nguon",
@@ -709,7 +709,7 @@ window.DA_LAT_DETAILS = [
       {
         "id": "thuc-te",
         "title": "Thông tin thực tế",
-        "text": "Giờ mở cửa tham quan và lịch lễ chưa được xác nhận từ nguồn chính thức trong lần đối chiếu này; hỏi trực tiếp hoặc theo thông báo tại chỗ. Đối chiếu nguồn ngày 15/12/2026."
+        "text": "Giờ mở cửa tham quan và lịch lễ chưa có nguồn chính thức xác nhận; hỏi trực tiếp hoặc theo thông báo tại chỗ. Cập nhật đối chiếu: 15/12/2026."
       },
       {
         "id": "nguon",
@@ -793,7 +793,7 @@ window.DA_LAT_DETAILS = [
       {
         "id": "thuc-te",
         "title": "Thông tin thực tế",
-        "text": "Nguồn chính là bài báo năm 2017, nên giá thuyền, giờ hoạt động và các dịch vụ cần xác nhận tại chỗ. Chưa có giá đã kiểm trong lần đối chiếu này. Đối chiếu nguồn ngày 15/12/2026."
+        "text": "Nguồn chính là bài báo năm 2017, nên giá thuyền, giờ hoạt động và các dịch vụ cần xác nhận tại chỗ. Chưa có giá cập nhật. Cập nhật đối chiếu: 15/12/2026."
       },
       {
         "id": "nguon",
@@ -873,7 +873,7 @@ window.DA_LAT_DETAILS = [
       {
         "id": "thuc-te",
         "title": "Thông tin thực tế",
-        "text": "Thông báo của đơn vị quản lý (có hiệu lực từ 10/4/2023): người lớn 100.000 đồng, trẻ em dưới 1,2 m 50.000 đồng, đã gồm thuế GTGT. Chưa tìm thấy thông báo mới hơn, nên hỏi tại quầy trước khi đi; giờ mở cửa cũng cần xác nhận. Đối chiếu nguồn ngày 15/12/2026."
+        "text": "Thông báo của đơn vị quản lý (có hiệu lực từ 10/4/2023): người lớn 100.000 đồng, trẻ em dưới 1,2 m 50.000 đồng, đã gồm thuế GTGT. Chưa thấy thông báo mới hơn, nên hỏi tại quầy trước khi đi; giờ mở cửa cũng cần xác nhận. Cập nhật đối chiếu: 15/12/2026."
       },
       {
         "id": "nguon",
@@ -952,7 +952,7 @@ window.DA_LAT_DETAILS = [
       {
         "id": "thuc-te",
         "title": "Thông tin thực tế",
-        "text": "Đây là nơi thờ tự đang hoạt động. Lịch lễ và giờ mở cửa theo thông báo của Giáo phận; trong dịp lễ, ưu tiên người dự lễ. Đối chiếu nguồn ngày 15/12/2026."
+        "text": "Đây là nơi thờ tự đang hoạt động. Lịch lễ và giờ mở cửa theo thông báo của Giáo phận; trong dịp lễ, ưu tiên người dự lễ. Cập nhật đối chiếu: 15/12/2026."
       },
       {
         "id": "nguon",
@@ -1031,7 +1031,7 @@ window.DA_LAT_DETAILS = [
       {
         "id": "thuc-te",
         "title": "Thông tin thực tế",
-        "text": "Vé vào cổng miễn phí (VNAT, 10/2026). Giờ mở cửa các nguồn ghi khác nhau (8:00–17:00 hoặc 7:00–18:00), nên đến trước 16:30. Có thể đi tàu Đà Lạt – Trại Mát hoặc taxi, xe công nghệ. Đối chiếu nguồn ngày 15/12/2026."
+        "text": "Vé vào cổng miễn phí (VNAT, 10/2026). Giờ mở cửa các nguồn ghi khác nhau (8:00–17:00 hoặc 7:00–18:00), nên đến trước 16:30. Có thể đi tàu Đà Lạt – Trại Mát hoặc taxi, xe công nghệ. Cập nhật đối chiếu: 15/12/2026."
       },
       {
         "id": "nguon",
@@ -1110,7 +1110,7 @@ window.DA_LAT_DETAILS = [
       {
         "id": "thuc-te",
         "title": "Thông tin thực tế",
-        "text": "Khung giờ tham quan ghi nhận 07:00–17:00; phòng khách tu viện 08:00–11:00 và 14:00–16:00 (Hoa Dalat Travel, 05/10/2026). Lịch Thánh lễ khác giờ tham quan; khảo sát ghi ngày thường và thứ Bảy 17:00, Chủ Nhật 05:45, 08:00 và 16:30. Nên xác nhận với giáo xứ, đặc biệt dịp lễ. Đối chiếu nguồn ngày 15/12/2026."
+        "text": "Khung giờ tham quan ghi nhận 07:00–17:00; phòng khách tu viện 08:00–11:00 và 14:00–16:00 (Hoa Dalat Travel, 05/10/2026). Lịch Thánh lễ khác giờ tham quan; khảo sát ghi ngày thường và thứ Bảy 17:00, Chủ Nhật 05:45, 08:00 và 16:30. Nên xác nhận với giáo xứ, đặc biệt dịp lễ. Cập nhật đối chiếu: 15/12/2026."
       },
       {
         "id": "nguon",
@@ -1189,7 +1189,7 @@ window.DA_LAT_DETAILS = [
       {
         "id": "thuc-te",
         "title": "Thông tin thực tế",
-        "text": "Giờ hoạt động từng quầy khác nhau; giá món do từng quầy niêm yết. Gửi xe khoảng 10.000 đồng mỗi lượt (Lâm Đồng Tours, 07/2026). Đối chiếu nguồn ngày 15/12/2026."
+        "text": "Giờ hoạt động từng quầy khác nhau; giá món do từng quầy niêm yết. Gửi xe khoảng 10.000 đồng mỗi lượt (Lâm Đồng Tours, 07/2026). Cập nhật đối chiếu: 15/12/2026."
       },
       {
         "id": "nguon",
