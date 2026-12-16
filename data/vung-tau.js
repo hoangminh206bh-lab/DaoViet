@@ -13,466 +13,1845 @@
   const VUNG_TAU_POINT_TYPES = Object.freeze(['entrance', 'attraction', 'public_access']);
 
   const VUNG_TAU_DATA = {
-    destination: {
-      id: 'vung-tau',
-      name: 'Vũng Tàu',
-      countryCode: 'VN',
-      language: 'vi',
+    "destination": {
+      "id": "vung-tau",
+      "name": "Vũng Tàu",
+      "countryCode": "VN",
+      "language": "vi"
     },
-    groups: [
-      { id: 'bien-do-pho', name: 'Biển và dạo phố' },
-      { id: 'canh-quan-kham-pha', name: 'Cảnh quan và khám phá' },
-      { id: 'van-hoa-di-san', name: 'Văn hóa và di sản' },
+    "groups": [
+      {
+        "id": "bien-do-pho",
+        "name": "Biển và dạo phố"
+      },
+      {
+        "id": "canh-quan-kham-pha",
+        "name": "Cảnh quan và khám phá"
+      },
+      {
+        "id": "van-hoa-di-san",
+        "name": "Văn hóa và di sản"
+      }
     ],
-    places: [
+    "places": [
       {
-        id: 'bai-sau',
-        destinationId: 'vung-tau',
-        name: 'Bãi Sau',
-        mapsSearch: { query: 'Bãi Sau, Vũng Tàu', note: 'Liên kết tìm theo tên, không phải vị trí đã xác minh; kiểm tra đúng điểm trước khi đi.' },
-        groupIds: ['bien-do-pho'],
-        content: {
-          copyType: 'editorial_draft',
-          introduction: "Dọc đường Thùy Vân, Bãi Sau cho bạn hai nhịp nghỉ: xuống bãi cát nghe sóng hoặc dạo công viên ven biển. Ghé buổi sớm nếu muốn ngắm bình minh, rồi đi bộ về phía quảng trường Tam Thắng.",
-          distinctiveness: "Một dải bãi tắm hướng ra biển Đông, thích hợp dành thời gian bên cát và sóng.",
-          experiences: ["Dạo công viên ven biển rồi dừng ở đoạn bãi có cứu hộ nếu muốn tắm.", "Từ bãi cát, đi bộ đến quảng trường Tam Thắng để đổi góc nhìn về phía thành phố."],
-          preparation: ["Quan sát cờ cảnh báo và hỏi nhân viên cứu hộ trước khi xuống nước.", "Mang nước, chống nắng và chọn lối công cộng đang mở."],
+        "id": "bai-sau",
+        "destinationId": "vung-tau",
+        "name": "Bãi Sau",
+        "mapsSearch": {
+          "query": "Bãi Sau, Vũng Tàu",
+          "note": "Liên kết tìm theo tên, không phải vị trí đã xác minh; kiểm tra đúng điểm trước khi đi."
         },
-        location: {
-          address: {
-            text: 'Khu vực Bãi Sau dọc trục Thùy Vân; cần chọn và xác minh lối vào cụ thể trước khi định vị.',
-            sourceIds: ['vnat_vung_tau_48h', 'bai_sau_safety_2025'],
-            verification: {
-              status: 'partial',
-              checkedOn: '2026-12-12',
-              note: 'Tên khu vực và trục đường có nguồn; visitor pin/lối vào cụ thể chưa xác minh.',
-            },
-          },
-        },
-        facts: [
-          {
-            id: 'bai-sau-short-break-context',
-            text: "Dự án chỉnh trang đường Thùy Vân khánh thành ngày 19/12/2025. Công viên ven biển kéo dài khoảng 3,2 km dọc Bãi Sau.",
-            kind: 'source_fact',
-            sourceIds: ["baovanhoa_thuy_van_2025"],
-            verification: { status: 'source_checked', checkedOn: '2026-12-15' },
-          },
-          {
-            id: 'bai-sau-safety-context',
-            text: 'Một bài báo địa phương năm 2025 đề cập cứu hộ và nguy cơ dòng rip/ao xoáy ở Bãi Sau; đây không phải cảnh báo hiện hành cho ngày tham quan.',
-            kind: 'source_fact',
-            sourceIds: ['bai_sau_safety_2025'],
-            verification: { status: 'partial', checkedOn: '2026-12-15', note: 'Chưa xác nhận lại với nguồn này; không dùng làm căn cứ.' },
-          },
+        "groupIds": [
+          "bien-do-pho"
         ],
-        media: [{"role": "primary", "file": "images/vung-tau/bai-sau-2023.webp", "alt": "Bờ biển Bãi Sau gần Hòn Bà, Vũng Tàu.", "width": 1280, "height": 960, "author": "Willyvu", "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E1%BA%A2nh_%C4%91%E1%BA%B9p_V%C5%A9ng_T%C3%A0u_-_Bi%E1%BB%83n_b%C3%A3i_sau_-_G%E1%BA%A7n_H%C3%B2n_B%C3%A0.jpg", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "rightsStatus": "approved", "sourceIds": ["vungtau_image_bai_sau_2023"], "year": "2023", "note": "Ảnh tư liệu Bãi Sau gần Hòn Bà, tháng 4/2023, trước đợt chỉnh trang đường Thùy Vân.", "verification": {"status": "verified", "checkedOn": "2026-12-16", "note": "Đã mở ảnh, đối chiếu hồ sơ Wikimedia Commons và kích thước WebP. Ảnh tư liệu; ghi đúng năm chụp, không mô tả hiện trạng sau chỉnh trang."}}, {"role":"secondary","file":"images/vung-tau/bai-sau-tu-lieu.webp","alt":"Bãi cát Bãi Sau có người chơi thả diều và mũi đất xa","width":1200,"height":800,"author":"Balou46","sourceUrl":"https://commons.wikimedia.org/wiki/File:VN-vungtau-bai-sau-1.jpg","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/","rightsStatus":"approved","sourceIds":["vungtau_image_bai_sau_2013_balou46"],"year":"2013","note":"Ảnh tư liệu Bãi Sau, chụp năm 2013; không mô tả hiện trạng sau chỉnh trang.","verification":{"status":"verified","checkedOn":"2026-12-15","note":"Đã mở ảnh, đối chiếu hồ sơ Wikimedia Commons và kích thước WebP. Ảnh tư liệu; không mô tả hiện trạng."}}],
-        sources: ['vnat_vung_tau_48h', 'bai_sau_safety_2025'],
-        verification: {
-          status: 'editorial_research',
-          checkedOn: '2026-12-12',
-          note: 'Chưa khảo sát thực địa; ảnh hiện trạng, visitor pin, tiện ích và safety hiện thời chưa xác minh.',
-        },
-      },
-      {
-        id: 'thap-quang-truong-tam-thang',
-        destinationId: 'vung-tau',
-        name: 'Tháp và Quảng trường Tam Thắng',
-        mapsSearch: { query: 'Quảng trường Tam Thắng, Vũng Tàu', note: 'Liên kết tìm theo tên, không phải vị trí đã xác minh; kiểm tra đúng điểm trước khi đi.' },
-        groupIds: ['bien-do-pho'],
-        content: {
-          copyType: 'editorial_draft',
-          introduction: "Giữa tuyến dạo Thùy Vân, những hàng trụ cao dần của tháp Tam Thắng hướng ra Bãi Sau. Đứng xa để thấy dáng tháp và cả quảng trường; đi lại gần để nhìn màu gốm thay đổi theo ánh sáng.",
-          distinctiveness: "Một quảng trường mở ra biển, nơi có thể nhìn công trình từ cả phía phố lẫn bờ cát.",
-          experiences: ["Thử nhìn tháp từ hai phía: dọc đường Thùy Vân và từ lối đi ven biển.", "Nếu ghé lúc chạng vạng, dành thời gian ngắm quảng trường lên đèn; đừng lên lịch dựa vào một suất nhạc nước chưa xác nhận."],
-          preparation: ["Đi theo lối mở cho khách; kiểm tra thông báo tại chỗ nếu ghé đúng dịp sự kiện."],
-        },
-        location: {
-          address: {
-            text: 'Khu vực trục Thùy Vân, phường Vũng Tàu, TP. Hồ Chí Minh (theo nguồn báo chí năm 2025).',
-            sourceIds: ['tamthang_sggp_2025'],
-            verification: {
-              status: 'source_checked',
-              checkedOn: '2026-12-12',
-              note: 'Địa chỉ khu vực theo nguồn; pin/lối vào cụ thể chưa xác minh.',
-            },
-          },
-        },
-        facts: [
-          {
-            id: 'tam-thang-opening-date',
-            text: "Quảng trường Tam Thắng khánh thành ngày 2/9/2025; dự án chỉnh trang trục Thùy Vân (gồm khu tháp và công viên ven biển) khánh thành ngày 19/12/2025.",
-            kind: 'source_fact',
-            sourceIds: ["baovanhoa_tam_thang_quoc_khanh", "baovanhoa_thuy_van_2025"],
-            verification: { status: 'source_checked', checkedOn: '2026-12-15' },
-          },
-          {
-            id: 'tam-thang-pillar-count-height',
-            text: "Tháp có 143 trụ với độ cao tăng dần, gợi hình ba mũi thuyền hướng ra biển.",
-            kind: 'source_fact',
-            sourceIds: ["baovanhoa_tam_thang_quoc_khanh"],
-            verification: { status: 'source_checked', checkedOn: '2026-12-15' },
-          },
-        ],
-        media: [{"role": "primary", "file": "images/vung-tau/tam-thang-2026.webp", "alt": "Tháp Tam Thắng nhìn từ phía quảng trường Vũng Tàu.", "width": 1600, "height": 1200, "author": "Hoang1708", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Th%C3%A1p_Tam_Th%E1%BA%AFng,_chi%E1%BB%81u_17-01-2026.png", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "rightsStatus": "approved", "sourceIds": ["vungtau_image_tam_thang_2026"], "year": "2026", "note": "Tháp Tam Thắng nhìn từ quảng trường, ảnh năm 2026.", "verification": {"status": "verified", "checkedOn": "2026-12-16", "note": "Đã mở ảnh, đối chiếu hồ sơ Wikimedia Commons và kích thước WebP. Giấy phép trên hồ sơ áp dụng cho ảnh; dùng để giới thiệu địa danh, không dùng cho quảng cáo hay thương mại."}, "useContext": "noncommercial-editorial"}],
-        sources: ['tamthang_sggp_2025', 'tamthang_tinnhanh_2025'],
-        verification: {
-          status: 'editorial_research',
-          checkedOn: '2026-12-12',
-          note: 'Tọa độ OpenStreetMap (10,34554; 107,09722) mới có một nguồn nên chưa xác minh; tiện ích/vận hành và ảnh đúng hiện trạng/quyền sử dụng chưa xác minh.',
-        },
-      },
-      {
-        id: 'bach-dinh',
-        destinationId: 'vung-tau',
-        name: 'Bạch Dinh',
-        mapsSearch: { query: 'Bạch Dinh, Vũng Tàu', note: 'Liên kết tìm theo tên. Giờ hiển thị trên bản đồ có thể khác nguồn; xem mục Thông tin thực tế.' },
-        practicalInfo: {
-          openingHours: { text: 'Các nguồn ghi khác nhau: 7:00–17:00 mỗi ngày, hoặc nghỉ trưa 11:30–13:30. Nên hỏi đơn vị quản lý trước khi đi.', kind: 'source_fact', sourceIds: ['donatourist_bach_dinh_2026', 'ghienvungtau_bach_dinh_2025', 'google_maps_bach_dinh_2026'], verification: { status: 'partial', checkedOn: '2026-12-15', note: 'Các nguồn ghi giờ khác nhau; chưa xác nhận với đơn vị quản lý. Hỏi trước khi đi.' } },
-          ticketPrices: [
-            { label: 'Vé vào cổng', amount: 30000, currency: 'VND', text: '30.000 đồng/người/lượt, áp dụng từ 01/10/2026 (Nghị quyết 29/2026/NQ-HĐND, Điều 2.2).', kind: 'source_fact', sourceIds: ['nq_29_2026_hdnd', 'nq_29_2026_trang_van_ban'], verification: { status: 'source_checked', checkedOn: '2026-12-15', note: 'Phí vé theo văn bản đã ban hành; không gồm phí gửi xe. Mức 15.000 đồng trong bài du lịch 2025–2026 không còn dùng làm giá hiện hành. Chưa xác nhận tại chỗ với đơn vị quản lý.' } },
-            { label: 'Miễn phí', amount: 0, currency: 'VND', text: 'Trẻ em, học sinh và sinh viên được miễn phí (Nghị quyết 29/2026/NQ-HĐND, Điều 3.1 a và b).', kind: 'source_fact', sourceIds: ['nq_29_2026_hdnd'], verification: { status: 'source_checked', checkedOn: '2026-12-15', note: 'Theo văn bản; chưa xác nhận cách kiểm tra giấy tờ tại chỗ.' } },
+        "content": {
+          "copyType": "editorial_draft",
+          "introduction": "Bãi Sau nằm dọc đường Thùy Vân, nơi công viên ven biển mới được chỉnh trang. Buổi sáng sớm là lúc bãi thoáng nhất; từ đây có thể đi bộ tới quảng trường Tam Thắng.",
+          "distinctiveness": "Một dải bờ biển phục vụ cả người đi dạo lẫn người xuống bãi, với đoạn có cứu hộ và đoạn chỉ để ngắm.",
+          "experiences": [
+            "Đi dọc công viên ven biển từ đầu tuyến Thùy Vân, rồi dừng ở đoạn bãi cát để nghe sóng.",
+            "Đi bộ về phía quảng trường Tam Thắng để nhìn lại dải bờ từ phía thành phố.",
+            "Ghé buổi sớm nếu muốn ngắm bình minh trên mặt biển trước khi đông khách."
           ],
-          rules: [{ text: 'Gửi xe (không thuộc phí vé): khoảng 10.000 đồng/xe máy, 30.000–50.000 đồng/ô tô theo Donatourist (2/2026).', kind: 'source_fact', sourceIds: ['donatourist_bach_dinh_2026'], verification: { status: 'partial', checkedOn: '2026-12-15', note: 'Không thuộc Nghị quyết 29/2026; mức giá lấy từ bài du lịch cũ, chưa xác nhận hiện hành với đơn vị quản lý.' } }],
-          accessibility: [{ text: 'Có đường xe lên tới tiền sảnh và lối đi bộ 146 bậc tam cấp.', kind: 'source_fact', sourceIds: ['vi_wiki_bach_dinh', 'donatourist_bach_dinh_2026'], verification: { status: 'source_checked', checkedOn: '2026-12-15' } }],
+          "preparation": [
+            "Xem cờ cảnh báo và hỏi nhân viên cứu hộ trước khi xuống nước. Một bài báo năm 2025 nhắc đến dòng rip ở đây, nhưng đó không phải cảnh báo hiện hành.",
+            "Mang nước và đồ chống nắng."
+          ]
         },
-        groupIds: ['van-hoa-di-san'],
-        content: {
-          copyType: 'editorial_draft',
-          introduction: "Nằm trên sườn Núi Lớn, Bạch Dinh nổi lên với tường trắng, mái ngói và hàng cửa vòm. Đây là điểm dừng để xem kiến trúc dinh thự và tìm hiểu một lát cắt lịch sử của Vũng Tàu.",
-          distinctiveness: "Một di tích trên sườn núi nhìn về phía Bãi Trước, phù hợp cho chuyến đi chậm.",
-          experiences: ["Dành một vòng quan sát mặt tiền và cửa vòm trước khi vào khu trưng bày mở cho khách.", "Có thể ghép Bạch Dinh với một đoạn dạo Bãi Trước trong cùng buổi."],
-          preparation: ["Kiểm tra giờ mở cửa và quy định chụp ảnh tại di tích.", "Lối đi có dốc và bậc; chọn giày bám tốt, nhất là sau mưa."],
+        "location": {
+          "address": {
+            "text": "Khu vực Bãi Sau dọc trục Thùy Vân; cần chọn và xác minh lối vào cụ thể trước khi định vị.",
+            "sourceIds": [
+              "vnat_vung_tau_48h",
+              "bai_sau_safety_2025"
+            ],
+            "verification": {
+              "status": "partial",
+              "checkedOn": "2026-12-12",
+              "note": "Tên khu vực và trục đường có nguồn; visitor pin/lối vào cụ thể chưa xác minh."
+            }
+          }
         },
-        location: {
-          address: {
-            text: 'Trần Phú, phường Vũng Tàu, TP. Hồ Chí Minh. Số nhà chưa thống nhất: 6 (Ghiền Vũng Tàu 5/2025) hoặc 4–6 (Donatourist 2/2026).',
-            sourceIds: ['ghienvungtau_bach_dinh_2025', 'donatourist_bach_dinh_2026', 'vi_wiki_bach_dinh'],
-            verification: {
-              status: 'partial',
-              checkedOn: '2026-12-15',
-              note: 'Số nhà khác nhau giữa nguồn; chưa xác nhận với đơn vị quản lý. Không đặt tọa độ.',
-            },
-          },
-        },
-        facts: [
-          { id: 'bach-dinh-build-years', text: 'Wikipedia tiếng Việt ghi Bạch Dinh khởi công năm 1898 và hoàn thành năm 1902; tên Villa Blanche theo tên vợ Toàn quyền Paul Doumer.', kind: 'source_fact', sourceIds: ['vi_wiki_bach_dinh'], verification: { status: 'source_checked', checkedOn: '2026-12-15' } },
-          { id: 'bach-dinh-heritage-status', text: 'Bạch Dinh được Bộ Văn hóa – Thông tin công nhận là di tích lịch sử – văn hóa quốc gia ngày 4/8/1992.', kind: 'source_fact', sourceIds: ['vi_wiki_bach_dinh'], verification: { status: 'source_checked', checkedOn: '2026-12-15' } },
-          { id: 'bach-dinh-thanh-thai', text: 'Từ tháng 9/1907 đến năm 1916, cựu hoàng Thành Thái bị chính quyền thuộc địa giam lỏng tại đây.', kind: 'source_fact', sourceIds: ['vi_wiki_bach_dinh'], verification: { status: 'source_checked', checkedOn: '2026-12-15' } },
+        "facts": [
           {
-            id: 'bach-dinh-construction-period',
-            text: 'Donatourist (2/2026) mô tả Bạch Dinh theo phong cách châu Âu cổ điển; Wikipedia tiếng Việt ghi khởi công 1898, hoàn thành 1902.',
-            kind: 'source_fact',
-            sourceIds: ['donatourist_bach_dinh_2026', 'vi_wiki_bach_dinh'],
-            verification: { status: 'source_checked', checkedOn: '2026-12-15', note: 'Theo Donatourist (2/2026) và Wikipedia tiếng Việt; cần đối chiếu hồ sơ di tích cho nghiên cứu chuyên sâu.' },
+            "id": "bai-sau-short-break-context",
+            "text": "Dự án chỉnh trang đường Thùy Vân khánh thành ngày 19/12/2025. Công viên ven biển kéo dài khoảng 3,2 km dọc Bãi Sau.",
+            "kind": "source_fact",
+            "sourceIds": [
+              "baovanhoa_thuy_van_2025"
+            ],
+            "verification": {
+              "status": "source_checked",
+              "checkedOn": "2026-12-15"
+            }
           },
           {
-            id: 'bach-dinh-architecture-dimensions',
-            text: 'Donatourist (2/2026) ghi công trình cao khoảng 19 m, dài 28 m, rộng 15 m, ba tầng.',
-            kind: 'source_fact',
-            sourceIds: ['donatourist_bach_dinh_2026'],
-            verification: { status: 'source_checked', checkedOn: '2026-12-15', note: 'Theo Donatourist (2/2026); số liệu chưa đo đạc độc lập. VNAT (2024) ghi dài khoảng 25 m, nhưng chưa mở lại được nên không dùng.' },
+            "id": "bai-sau-safety-context",
+            "text": "Một bài báo địa phương năm 2025 đề cập cứu hộ và nguy cơ dòng rip/ao xoáy ở Bãi Sau; đây không phải cảnh báo hiện hành cho ngày tham quan.",
+            "kind": "source_fact",
+            "sourceIds": [
+              "bai_sau_safety_2025"
+            ],
+            "verification": {
+              "status": "partial",
+              "checkedOn": "2026-12-15",
+              "note": "Chưa xác nhận lại với nguồn này; không dùng làm căn cứ."
+            }
+          }
+        ],
+        "media": [
+          {
+            "role": "primary",
+            "file": "images/vung-tau/bai-sau-2023.webp",
+            "alt": "Bờ biển Bãi Sau gần Hòn Bà, Vũng Tàu.",
+            "width": 1280,
+            "height": 960,
+            "author": "Willyvu",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E1%BA%A2nh_%C4%91%E1%BA%B9p_V%C5%A9ng_T%C3%A0u_-_Bi%E1%BB%83n_b%C3%A3i_sau_-_G%E1%BA%A7n_H%C3%B2n_B%C3%A0.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "rightsStatus": "approved",
+            "sourceIds": [
+              "vungtau_image_bai_sau_2023"
+            ],
+            "year": "2023",
+            "note": "Ảnh tư liệu Bãi Sau gần Hòn Bà, tháng 4/2023, trước đợt chỉnh trang đường Thùy Vân.",
+            "verification": {
+              "status": "verified",
+              "checkedOn": "2026-12-16",
+              "note": "Đã mở ảnh, đối chiếu hồ sơ Wikimedia Commons và kích thước WebP. Ảnh tư liệu; ghi đúng năm chụp, không mô tả hiện trạng sau chỉnh trang."
+            }
           },
+          {
+            "role": "secondary",
+            "file": "images/vung-tau/bai-sau-tu-lieu.webp",
+            "alt": "Bãi cát Bãi Sau có người chơi thả diều và mũi đất xa",
+            "width": 1200,
+            "height": 800,
+            "author": "Balou46",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:VN-vungtau-bai-sau-1.jpg",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "rightsStatus": "approved",
+            "sourceIds": [
+              "vungtau_image_bai_sau_2013_balou46"
+            ],
+            "year": "2013",
+            "note": "Ảnh tư liệu Bãi Sau, chụp năm 2013; không mô tả hiện trạng sau chỉnh trang.",
+            "verification": {
+              "status": "verified",
+              "checkedOn": "2026-12-15",
+              "note": "Đã mở ảnh, đối chiếu hồ sơ Wikimedia Commons và kích thước WebP. Ảnh tư liệu; không mô tả hiện trạng."
+            }
+          }
         ],
-        media: [{
-          role: 'primary',
-          file: 'images/vung-tau/bach-dinh-2013.webp', alt: 'Mặt tiền Bạch Dinh ba tầng với cửa vòm và lan can, ảnh chụp năm 2013.', width: 1600, height: 1116,
-          originalWidth: 4268, originalHeight: 2978, author: 'Balou46', sourceUrl: 'https://commons.wikimedia.org/wiki/File:VN-vungtau-bach-dinh-1.jpg', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
-          rightsStatus: 'approved', sourceIds: ['vungtau_image_bach_dinh_2013'], year: '2013', note: 'Ảnh chụp năm 2013; không khẳng định hiện trạng hôm nay.',
-          verification: { status: 'verified', checkedOn: '2026-12-15', note: 'Đã đối chiếu với trang hồ sơ ảnh trên Wikimedia Commons; ảnh được tối ưu WebP, không cắt.' },
-        }, {
-          role: 'secondary',
-          file: 'images/vung-tau/bach-dinh.webp', alt: 'Bạch Dinh giữa tán cây trong khuôn viên, ảnh tư liệu năm 2014.', width: 898, height: 1600,
-          originalWidth: 2048, originalHeight: 3648, author: 'trungydang', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Bach_dinh,_duong_Tran_phu,_tp_Vung_tau,_Vietnam_-_panoramio.jpg', license: 'CC BY 3.0', licenseUrl: 'https://creativecommons.org/licenses/by/3.0/',
-          rightsStatus: 'approved', sourceIds: ['vungtau_image_bach_dinh'], year: '2014', note: 'Ảnh tư liệu năm 2014; công trình nhìn qua tán cây, không khẳng định hiện trạng.',
-          verification: { status: 'verified', checkedOn: '2026-12-15', note: 'Đã đối chiếu với trang hồ sơ ảnh trên Wikimedia Commons; ảnh được tối ưu WebP, không cắt.' },
-        }],
-        sources: ['vnat_vung_tau_48h'],
-        verification: {
-          status: 'editorial_research',
-          checkedOn: '2026-12-12',
-          note: 'Phí vé theo Nghị quyết 29/2026 (hiệu lực 01/10/2026); giờ mở cửa còn mâu thuẫn giữa nguồn và chưa xác nhận với đơn vị quản lý; nội quy và pin chưa xác minh; ảnh đã duyệt ở media. Chưa có tọa độ đủ điều kiện nên chưa hiện nút Maps.',
-        },
-      },
-
-      {
-        id: 'bai-truoc',
-        destinationId: 'vung-tau',
-        name: 'Bãi Trước',
-        mapsSearch: { query: 'Bãi Trước, Vũng Tàu', note: 'Liên kết tìm theo tên, không phải vị trí đã xác minh; kiểm tra đúng điểm trước khi đi.' },
-        groupIds: ['bien-do-pho'],
-        content: {
-          copyType: 'editorial_draft',
-          introduction: "Bãi Trước ôm một vịnh nhỏ giữa Núi Lớn và Núi Nhỏ. Đi dọc đường Quang Trung để nhìn thuyền neo trong vịnh; cuối buổi chiều, tìm một chỗ thoáng để ngắm mặt trời lặn.",
-          distinctiveness: "Bờ vịnh và phố nằm sát nhau; đây là điểm đi bộ ngắm biển, không phải lựa chọn mặc định để tắm.",
-          experiences: ["Dạo một đoạn ven biển, rồi ghé quán nước nếu muốn ngồi nhìn vịnh lâu hơn.", "Có thể nối chuyến dạo với Bạch Dinh nếu đi theo hướng đường Trần Phú."],
-          preparation: ["Công viên đang được chỉnh trang; chọn lối đi mở và tránh đoạn rào chắn.", "Nếu muốn tắm biển, chọn bãi tắm có cứu hộ và làm theo chỉ dẫn tại chỗ."],
-        },
-        location: { address: { text: 'Dải bờ biển Bãi Trước; nguồn VNAT nhắc tuyến ven biển Trần Phú và Quang Trung.', sourceIds: ['vnat_vung_tau_48h', 'vnat_city_vung_tau_2021'], verification: { status: 'partial', checkedOn: '2026-12-12', note: 'Chưa xác định pin tuyến đi bộ/lối vào cụ thể.' } } },
-        facts: [{ id: 'bai-truoc-urban-waterfront', text: "Phường Vũng Tàu đang chỉnh trang công viên Bãi Trước; Ban Quản lý dự án dự kiến đưa công trình vào phục vụ từ 1/1/2027. Đây là kế hoạch, chưa phải xác nhận đã mở lại.", kind: 'source_fact', sourceIds: ["ttbc_hcm_bai_truoc_2026"], verification: { status: 'source_checked', checkedOn: '2026-12-15' } }],
-        media: [{"role": "primary", "file": "images/vung-tau/bai-truoc-2022.webp", "alt": "Vịnh Bãi Trước nhìn từ Núi Lớn, Vũng Tàu.", "width": 1280, "height": 853, "author": "NDTK08", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bai_Truoc_Vung_Tau.jpg", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0/", "rightsStatus": "approved", "sourceIds": ["vungtau_image_bai_truoc_2022"], "year": "2022", "note": "Ảnh tư liệu nhìn Bãi Trước từ Núi Lớn, tháng 5/2022; không phải hiện trạng sau chỉnh trang công viên.", "verification": {"status": "verified", "checkedOn": "2026-12-16", "note": "Đã mở ảnh, đối chiếu hồ sơ Wikimedia Commons và kích thước WebP. Ảnh tư liệu; ghi đúng năm chụp, không mô tả hiện trạng sau chỉnh trang."}}, {"role":"secondary","file":"images/vung-tau/bai-truoc-tu-lieu.webp","alt":"Bãi biển Bãi Trước với dãy nhà cao tầng và sườn đồi xanh","width":1200,"height":900,"author":"Hữu Sơn","sourceUrl":"https://commons.wikimedia.org/wiki/File:Bai_Truoc,_Vung_Tau.jpg","license":"Public domain","licenseUrl":"https://commons.wikimedia.org/wiki/File:Bai_Truoc,_Vung_Tau.jpg","rightsStatus":"approved","sourceIds":["vungtau_image_bai_truoc_2011_huu_son"],"dateLabel":"ảnh tư liệu, ngày chụp chưa xác nhận","note":"Ảnh tư liệu Bãi Trước; ngày chụp chưa xác nhận, không mô tả hiện trạng sau chỉnh trang.","verification":{"status":"verified","checkedOn":"2026-12-15","note":"Đã mở ảnh, đối chiếu hồ sơ Wikimedia Commons và kích thước WebP. Ảnh tư liệu; không mô tả hiện trạng."}}], sources: ['vnat_vung_tau_48h', 'vnat_city_vung_tau_2021'],
-        verification: { status: 'editorial_research', checkedOn: '2026-12-12', note: 'Chưa khảo sát lối đi, pin tuyến, access, tiện ích hoặc ảnh/quyền.' },
-      },
-      {
-        id: 'hai-dang-vung-tau',
-        destinationId: 'vung-tau',
-        name: 'Hải đăng Vũng Tàu',
-        mapsSearch: { query: 'Hải đăng Vũng Tàu', note: 'Liên kết tìm theo tên, không phải vị trí đã xác minh; kiểm tra đúng điểm trước khi đi.' },
-        practicalInfo: {
-          openingHours: { text: 'Khuôn viên 7:00–22:00. Leo tháp đèn 7:30–17:00; nên đến trước 16:30.', kind: 'source_fact', sourceIds: ['vungtau_travel_hai_dang_2026', 'vesun_tuong_chua_2026'], verification: { status: 'partial', checkedOn: '2026-12-15', note: 'Chưa xác nhận với đơn vị quản lý; giờ có thể thay đổi. Hỏi trước khi đi.' } },
-          ticketPrices: [{ label: 'Vào cổng', amount: 0, currency: 'VND', text: 'Vào cổng miễn phí.', kind: 'source_fact', sourceIds: ['vungtau_travel_hai_dang_2026'], verification: { status: 'source_checked', checkedOn: '2026-12-15', note: 'vungtau.travel (5/2026). Chưa xác nhận với đơn vị quản lý.' } }],
-          rules: [{ text: 'Có thu phí gửi xe (mức giá chưa xác nhận); cuối tuần đông khách.', kind: 'source_fact', sourceIds: ['vungtau_travel_hai_dang_2026'], verification: { status: 'partial', checkedOn: '2026-12-15', note: 'vungtau.travel (5/2026) ghi cuối tuần đông khách và có thu phí gửi xe; mức giá không có trong phần đã mở lại. INTOUR (1/2026) ghi 5.000–10.000 đồng/xe máy nhưng phần này chưa mở lại được.' } }],
-          accessibility: [{ text: 'Đường lên núi dốc, nhiều khúc cua; trong tháp có 55 bậc xoắn ốc.', kind: 'source_fact', sourceIds: ['vungtau_travel_hai_dang_2026', 'intour_hai_dang_2026'], verification: { status: 'source_checked', checkedOn: '2026-12-15' } }],
-          safetyNotes: [{ text: 'Đường dốc, nhiều cua gắt: nên chạy chậm và cẩn thận, đặc biệt khi trời mưa.', kind: 'source_fact', sourceIds: ['vungtau_travel_hai_dang_2026'], verification: { status: 'source_checked', checkedOn: '2026-12-15' } }],
-        },
-        groupIds: ['canh-quan-kham-pha'],
-        content: {
-          copyType: 'editorial_draft',
-          introduction: "Ngọn tháp trắng đứng trên Núi Nhỏ, cuối một đoạn đường dốc uốn qua sườn cây. Lên đây để nhìn từ cao xuống phố biển và tìm hiểu công trình từng dẫn đường cho tàu thuyền.",
-          distinctiveness: "Một điểm ngắm thành phố từ trên cao, với dấu ấn hàng hải thay vì không gian bãi tắm.",
-          experiences: ["Quan sát tháp từ khu vực mở cho khách, rồi tìm một góc nhìn về phố biển.", "Nếu đi bộ lên, dành thời gian nghỉ dọc đường; không cần vào trong tháp để ngắm cảnh."],
-          preparation: ["Đường có dốc, cua và có thể trơn khi mưa. Kiểm tra thông báo giao thông trước khi lên.", "Không mặc định khách được leo vào bên trong ngọn tháp."],
-        },
-        location: { address: { text: '40 Hải Đăng, Phường Vũng Tàu, TP. Hồ Chí Minh (vungtau.travel, 5/2026); lối lên từ đường Hạ Long, rẽ vào đường Hải Đăng.', sourceIds: ['vungtau_travel_hai_dang_2026', 'vi_wiki_hai_dang'], verification: { status: 'source_checked', checkedOn: '2026-12-15', note: 'Một số nguồn chỉ ghi đỉnh Núi Nhỏ; cổng vào và bãi gửi xe chưa khảo sát.' } } },
-        facts: [{ id: 'hai-dang-built-1862', text: 'Wikipedia tiếng Việt ghi hải đăng do người Pháp khánh thành ngày 15/8/1862; tháp hình trụ cao 18 m. Sau lần xây lại năm 1913, độ cao công trình so với mặt biển là 170 m.', kind: 'source_fact', sourceIds: ['vi_wiki_hai_dang'], verification: { status: 'source_checked', checkedOn: '2026-12-15' } }, { id: 'lighthouse-listed-attraction', text: 'VNAT liệt kê Hải đăng trong nhóm điểm tham quan ở Vũng Tàu; bài VNAT về Đồi Con Heo mô tả đây là một biểu tượng của thành phố biển.', kind: 'source_fact', sourceIds: ['vnat_vung_tau_48h', 'vnat_doi_con_heo_2019'], verification: { status: 'partial', checkedOn: '2026-12-15', note: 'Chưa xác nhận lại với nguồn này; không dùng làm căn cứ.' } }],
-        media: [{
-          role: 'primary',
-          file: 'images/vung-tau/hai-dang-2012.webp', alt: 'Tháp trắng Hải đăng Vũng Tàu nhìn từ chân tháp; ảnh tư liệu năm 2012.', width: 1200, height: 1600,
-          originalWidth: 2736, originalHeight: 3648, author: 'BrightRaven', sourceUrl: "https://commons.wikimedia.org/wiki/File:Vung_Tau_lighthouse.JPG", license: 'CC BY 3.0', licenseUrl: 'https://creativecommons.org/licenses/by/3.0/',
-          rightsStatus: 'approved', sourceIds: ['vungtau_image_hai_dang_2012'], year: '2012', note: 'Ảnh tư liệu năm 2012; không dùng để mô tả tình trạng đường lên hay lối vào hiện nay.',
-          verification: { status: 'verified', checkedOn: '2026-12-15', note: 'Mở tệp gốc trên Wikimedia Commons, xác nhận đúng tháp, năm, tác giả và giấy phép; giảm kích thước và chuyển WebP, không cắt ảnh.' },
-        }, {
-          role: 'secondary',
-          file: 'images/vung-tau/hai-dang.webp', alt: 'Hải đăng Vũng Tàu, thân tháp trắng và đèn trên đỉnh, ảnh tư liệu năm 2010.', width: 1065, height: 1600,
-          originalWidth: 3056, originalHeight: 4592, author: 'Hoangvantoanajc', sourceUrl: 'https://commons.wikimedia.org/wiki/File:H%E1%BA%A3i_%C4%91%C4%83ng_V%C5%A9ng_T%C3%A0u.JPG', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
-          rightsStatus: 'approved', sourceIds: ['vungtau_image_hai_dang'], year: '2010', note: 'Ảnh tư liệu chụp năm 2010; không khẳng định hiện trạng hôm nay.',
-          verification: { status: 'verified', checkedOn: '2026-12-15', note: 'Đã đối chiếu với trang hồ sơ ảnh trên Wikimedia Commons; ảnh được tối ưu WebP, không cắt.' },
-        }], sources: ['vnat_vung_tau_48h', 'vnat_doi_con_heo_2019'],
-        verification: { status: 'editorial_research', checkedOn: '2026-12-12', note: 'Giờ và giá đã đối chiếu nguồn 2025–2026, chưa xác nhận với đơn vị quản lý; quyền vào trong tháp chưa xác minh. Tọa độ OSM và Wikidata khớp nhưng Wikidata lấy từ vi.wiki nên chưa đủ độc lập, chưa đặt coordinates; ảnh đã duyệt ở media.' },
-      },
-      {
-        id: 'mui-nghinh-phong',
-        destinationId: 'vung-tau',
-        name: 'Mũi Nghinh Phong',
-        mapsSearch: { query: 'Mũi Nghinh Phong, Vũng Tàu', note: 'Liên kết tìm theo tên, không phải vị trí đã xác minh; kiểm tra đúng điểm trước khi đi.' },
-        groupIds: ['canh-quan-kham-pha'],
-        content: {
-          copyType: 'editorial_draft',
-          introduction: "Ở Mũi Nghinh Phong, đường bờ đá nhô ra phía biển, mở góc nhìn rộng về sóng và sườn núi. Trải nghiệm đáng nhất là dừng lại ở một chỗ an toàn, nhìn đường viền bờ biển và nghe gió.",
-          distinctiveness: "Mũi đất nhiều gió, hợp ngắm cảnh từ bờ hơn là xuống nước hay leo mép đá.",
-          experiences: ["Ngắm biển từ lối đi được phép, giữ khoảng cách với mép đá.", "Nếu đi cùng Tượng Chúa trên Núi Nhỏ, dành riêng thời gian cho đoạn leo bậc."],
-          preparation: ["Tránh lối đá ướt và dừng lại nếu gió mạnh hoặc mưa.", "Không vượt rào, xuống bãi vắng hoặc xuống nước ở khu vực không có chỉ dẫn."],
-        },
-        location: { address: { text: 'Khu đường Hạ Long/Núi Nhỏ theo nguồn du lịch; pin và lối vào hiện hành chưa xác minh.', sourceIds: ['vnat_vung_tau_48h', 'ba_vung_tau_hai_ngay_2024'], verification: { status: 'partial', checkedOn: '2026-12-12', note: 'Không dùng geotag ảnh làm pin mũi hoặc cổng.' } } },
-        facts: [{ id: 'nghinh-phong-near-christ-statue', text: 'VNAT mô tả Mũi Nghinh Phong ở gần Tượng Chúa và thường được du khách kết hợp trong cùng chuyến tham quan.', kind: 'source_fact', sourceIds: ['vnat_vung_tau_48h'], verification: { status: 'partial', checkedOn: '2026-12-15', note: 'Chưa xác nhận lại với nguồn này; không dùng làm căn cứ.' } }],
-        media: [{
-          role: 'primary',
-          file: 'images/vung-tau/mui-nghinh-phong-2026.webp', alt: 'Đường bờ đá và bãi cát dưới chân Mũi Nghinh Phong, nhìn từ trên cao, ảnh chụp năm 2026.', width: 1600, height: 900,
-          originalWidth: 2048, originalHeight: 1152, author: 'Chuhai07', sourceUrl: 'https://commons.wikimedia.org/wiki/File:M%C5%A9i_Nghinh_Phong_05022026.jpg', license: 'CC0 1.0', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
-          rightsStatus: 'approved', sourceIds: ['vungtau_image_nghinh_phong_2026'], year: '2026', note: 'Ảnh chụp năm 2026; không khẳng định vận hành hay tình trạng lối lên tại thời điểm xem.',
-          verification: { status: 'verified', checkedOn: '2026-12-15', note: 'Đã đối chiếu với trang hồ sơ ảnh trên Wikimedia Commons; ảnh được tối ưu WebP, không cắt.' },
-        }, {
-          role: 'secondary',
-          file: 'images/vung-tau/nghinh-phong.webp', alt: 'Mũi Nghinh Phong nhìn từ khu vực Tượng Chúa Kitô Vua, ảnh tư liệu năm 2010.', width: 1600, height: 1065,
-          originalWidth: 4592, originalHeight: 3056, author: 'Hoangvantoanajc', sourceUrl: 'https://commons.wikimedia.org/wiki/File:M%C5%A9i_Nghinh_Phong.JPG', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
-          rightsStatus: 'approved', sourceIds: ['vungtau_image_nghinh_phong'], year: '2010', note: 'Ảnh tư liệu chụp năm 2010; góc nhìn từ Tượng Chúa, không khẳng định hiện trạng.',
-          verification: { status: 'verified', checkedOn: '2026-12-15', note: 'Đã đối chiếu với trang hồ sơ ảnh trên Wikimedia Commons; ảnh được tối ưu WebP, không cắt.' },
-        }], sources: ['vnat_vung_tau_48h', 'ba_vung_tau_hai_ngay_2024'],
-        verification: { status: 'editorial_research', checkedOn: '2026-12-12', note: 'Tọa độ OpenStreetMap (10,32047; 107,08372) mới có một nguồn nên chưa xác minh; tuyến hiện hành, access, cảnh báo và ảnh/quyền chưa xác minh.' },
-      },
-      {
-        id: 'tuong-chua-kito-vua',
-        destinationId: 'vung-tau',
-        name: 'Tượng Chúa Kitô Vua',
-        mapsSearch: { query: 'Tượng Chúa Kitô Vua, Vũng Tàu', note: 'Liên kết tìm theo tên, không phải vị trí đã xác minh; kiểm tra đúng điểm trước khi đi.' },
-        mapsDirections: { url: 'https://www.google.com/maps/dir/?api=1&destination=T%C6%B0%E1%BB%A3ng+%C4%91%C3%A0i+Ch%C3%BAa+Kit%C3%B4', hint: 'Liên kết chỉ đường do Trung tâm Hành hương Chúa Kitô Vua đặt trên trang của Trung tâm; không phải tọa độ lối vào đã xác minh.', note: 'Liên kết chỉ đường do Trung tâm Hành hương Chúa Kitô Vua cung cấp; điểm đến theo tên.', sourceId: 'kitovungtau_noi_quy' },
-        groupIds: ['canh-quan-kham-pha', 'van-hoa-di-san'],
-        content: {
-          copyType: 'editorial_draft',
-          introduction: "Tượng Chúa Kitô Vua đứng trên Núi Nhỏ. Lối bậc đá đi qua Trung tâm Hành hương; khi khu vực bên trong mở cho khách, cầu thang xoắn dẫn lên phần vai tượng nhìn ra biển.",
-          distinctiveness: "Đây vừa là chuyến leo bậc ngắm cảnh, vừa là nơi hành hương cần giữ sự yên tĩnh.",
-          experiences: ["Đi chậm, dành thời gian nghỉ ở các điểm dừng dọc lối lên.", "Nếu vào bên trong tượng, làm theo hướng dẫn của Trung tâm; không cần leo tiếp nếu không thoải mái."],
-          preparation: ["Chọn giày bám tốt, mang nước và mặc trang phục kín đáo.", "Xem nội quy trước chuyến đi; giờ tham quan không đồng nhất với giờ Thánh lễ."],
-        },
-        location: { address: { text: 'Núi Nhỏ, phường Vũng Tàu, TP. Hồ Chí Minh; cổng leo từ phía Bãi Sau theo đường Thùy Vân hoặc từ Bãi Trước theo đường Hạ Long (Wikipedia tiếng Việt, VnGuide).', sourceIds: ['vi_wiki_tuong_chua', 'vnguide_tuong_chua', 'vutago_tuong_chua_2026'], verification: { status: 'source_checked', checkedOn: '2026-12-15', note: 'Một số nguồn ghi phường 2 thay vì phường Vũng Tàu.' } }, coordinateEvidence: { status: 'not_verified', latitude: 10.3265017, longitude: 107.0845208, pointType: 'attraction', sourceIds: ['osm_tuong_chua', 'vi_wiki_tuong_chua'], verifiedOn: '2026-12-15', verification: { status: 'partial', checkedOn: '2026-12-15', note: 'Không hiển thị như vị trí đã xác minh và không phải lối vào. OpenStreetMap (way 235008112) và Wikipedia tiếng Việt lệch khoảng 60 m. VnGuide dùng một điểm khác (10,3309; 107,0851), cách khoảng 500 m; chưa giải thích được. Điểm này là vị trí công trình, không phải cổng leo. Chưa khảo sát thực địa.' } } },
-        facts: [
-          { id: 'christ-statue-build-start', text: 'Theo Trung tâm Hành hương, tượng chính thức khởi công năm 1974 và được làm phép khánh thành ngày 24/11/1994.', kind: 'source_fact', sourceIds: ['kitovungtau_lich_su'], verification: { status: 'source_checked', checkedOn: '2026-12-15' } },
-          { id: 'christ-statue-height', text: 'VUTAGO và Vesun (2026) cùng ghi tượng cao 32 m, sải tay 18,4 m; bên trong có 133 bậc xoắn ốc.', kind: 'source_fact', sourceIds: ['vutago_tuong_chua_2026', 'vesun_tuong_chua_2026'], verification: { status: 'source_checked', checkedOn: '2026-12-15', note: 'Thông số theo bài du lịch 2026; chưa đối chiếu hồ sơ quản lý.' } },
-          { id: 'christ-statue-outdoor-steps', text: 'Các bài du lịch ghi khoảng 800 bậc ngoài trời (VnGuide, VUTAGO), đến 811 bậc (Vesun, 2026).', kind: 'source_fact', sourceIds: ['vnguide_tuong_chua', 'vutago_tuong_chua_2026', 'vesun_tuong_chua_2026'], verification: { status: 'source_checked', checkedOn: '2026-12-15' } },
+        "sources": [
+          "vnat_vung_tau_48h",
+          "bai_sau_safety_2025"
         ],
-        practicalInfo: {
-          openingHours: { text: '7:00–17:00 hằng ngày; có nghỉ trưa.', kind: 'source_fact', sourceIds: ['vutago_tuong_chua_2026', 'vesun_tuong_chua_2026', 'vnguide_tuong_chua'], verification: { status: 'partial', checkedOn: '2026-12-15', note: 'Chưa xác nhận với đơn vị quản lý; giờ có thể thay đổi. Hỏi trước khi đi.' } },
-          ticketPrices: [{ label: 'Vào cổng', amount: 0, currency: 'VND', text: 'Miễn phí vào cổng.', kind: 'source_fact', sourceIds: ['vutago_tuong_chua_2026'], verification: { status: 'source_checked', checkedOn: '2026-12-15', note: 'VUTAGO (7/2026). Thông tin thùng quyên góp tự nguyện chưa có nguồn đã mở lại nên không ghi.' } }],
-          suggestedDuration: { value: 1.5, unit: 'giờ', text: 'Khoảng 1–2 giờ để leo bộ và tham quan.', kind: 'editorial_hint', sourceIds: [], verification: { status: 'editorial_research', checkedOn: '2026-12-15' } },
-          accessibility: [{ text: 'Khoảng 800 bậc đá ngoài trời; bên trong tượng có 133 bậc xoắn ốc hẹp, một chiều.', kind: 'source_fact', sourceIds: ['vnat_vung_tau_48h', 'vnguide_tuong_chua'], verification: { status: 'source_checked', checkedOn: '2026-12-15' } }],
-          rules: [
-            { text: 'Mặc trang phục lịch sự, kín đáo khi vào Trung tâm; trang phục vào tượng có hướng dẫn riêng trên trang nội quy của Trung tâm.', kind: 'source_fact', sourceIds: ['kitovungtau_noi_quy'], verification: { status: 'source_checked', checkedOn: '2026-12-15' } },
-            { text: 'Các bài du lịch ghi vào trong tượng bỏ giày dép, nón và túi xách bên ngoài; nội quy của Trung tâm không nêu điều này.', kind: 'source_fact', sourceIds: ['vnguide_tuong_chua', 'vutago_tuong_chua_2026', 'vesun_tuong_chua_2026'], verification: { status: 'partial', checkedOn: '2026-12-15', note: 'Theo bài du lịch; chưa có văn bản của đơn vị quản lý.' } },
+        "verification": {
+          "status": "editorial_research",
+          "checkedOn": "2026-12-12",
+          "note": "Chưa khảo sát thực địa; ảnh hiện trạng, visitor pin, tiện ích và safety hiện thời chưa xác minh."
+        }
+      },
+      {
+        "id": "thap-quang-truong-tam-thang",
+        "destinationId": "vung-tau",
+        "name": "Tháp và Quảng trường Tam Thắng",
+        "mapsSearch": {
+          "query": "Quảng trường Tam Thắng, Vũng Tàu",
+          "note": "Liên kết tìm theo tên, không phải vị trí đã xác minh; kiểm tra đúng điểm trước khi đi."
+        },
+        "groupIds": [
+          "bien-do-pho"
+        ],
+        "content": {
+          "copyType": "editorial_draft",
+          "introduction": "Tháp Tam Thắng gồm nhiều trụ cao dần, hướng ra Bãi Sau và biển. Đứng xa để thấy dáng tháp cùng quảng trường, rồi đi lại gần để xem màu gốm đổi theo ánh sáng.",
+          "distinctiveness": "Công trình vừa là điểm nhìn ra biển, vừa là điểm hẹn của tuyến dạo Thùy Vân.",
+          "experiences": [
+            "Nhìn tháp từ đường Thùy Vân và từ lối đi ven biển để so sánh hai góc nhìn.",
+            "Ghé lúc chạng vạng để xem quảng trường lên đèn; lịch trình nên dựa vào thông báo tại chỗ, không dựa vào suất biểu diễn chưa xác nhận."
           ],
-          safetyNotes: [{ text: 'Đường đá trơn khi mưa; VUTAGO khuyên hạn chế đi vào mùa mưa.', kind: 'source_fact', sourceIds: ['vutago_tuong_chua_2026'], verification: { status: 'source_checked', checkedOn: '2026-12-15' } }],
+          "preparation": [
+            "Đi theo lối mở cho khách và tôn trọng khu vực có rào chắn hoặc sự kiện.",
+            "Nếu ghé đúng dịp lễ, hỏi lịch hoạt động tại chỗ trước khi đến."
+          ]
         },
-        media: [{"role": "primary", "file": "images/vung-tau/tuong-chua-2026.webp", "alt": "Tượng Chúa Kitô Vua từ trên cao, phía sau là sườn núi và phố Vũng Tàu.", "width": 1600, "height": 900, "author": "Chuhai07", "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E1%BA%A2nh_ch%E1%BB%A5p_t%E1%BB%AB_tr%C3%AAn_cao_T%C6%B0%E1%BB%A3ng_Ch%C3%BAa_Kit%C3%B4_Vua_TPVT_05022026.jpg", "license": "CC0 1.0", "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/", "rightsStatus": "approved", "sourceIds": ["vungtau_image_tuong_chua_2026"], "year": "2026", "note": "Tượng Chúa Kitô Vua và khu vực Núi Nhỏ, ảnh từ trên cao năm 2026.", "verification": {"status": "verified", "checkedOn": "2026-12-16", "note": "Đã mở ảnh, đối chiếu hồ sơ Wikimedia Commons và kích thước WebP. Giấy phép trên hồ sơ áp dụng cho ảnh; dùng để giới thiệu địa danh, không dùng cho quảng cáo hay thương mại."}, "useContext": "noncommercial-editorial"}, {"role":"secondary","file":"images/vung-tau/tuong-chua-tu-lieu.webp","alt":"Tượng Chúa Kitô Vua giữa cây cỏ trên đồi","width":800,"height":1200,"author":"Balou46","sourceUrl":"https://commons.wikimedia.org/wiki/File:VN-vungtau-christus-statue.jpg","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/","rightsStatus":"approved","sourceIds":["vungtau_image_tuong_chua_2013_balou46"],"year":"2013","note":"Ảnh tư liệu Tượng Chúa Kitô Vua, chụp năm 2013; không mô tả hiện trạng hiện nay.","verification":{"status":"verified","checkedOn":"2026-12-15","note":"Đã mở ảnh, đối chiếu hồ sơ Wikimedia Commons và kích thước WebP. Ảnh tư liệu; không mô tả hiện trạng."},"useContext":"noncommercial-editorial"}], sources: ['vnat_vung_tau_48h'],
-        verification: { status: 'editorial_research', checkedOn: '2026-12-12', note: 'Giờ và quy định đã đối chiếu nguồn 2022–2026, chưa xác nhận với Ban quản lý. Nút chỉ đường là liên kết của Trung tâm; tọa độ tượng không dùng như lối vào. Ảnh/quyền chưa có (chờ Dot).' },
-      },
-      {
-        id: 'dinh-than-thang-tam',
-        destinationId: 'vung-tau',
-        name: 'Đình thần Thắng Tam',
-        mapsSearch: { query: 'Đình thần Thắng Tam, Vũng Tàu', note: 'Liên kết tìm theo tên. Giờ hiển thị trên bản đồ có thể khác nguồn; xem mục Thông tin thực tế.' },
-        practicalInfo: {
-          openingHours: { text: 'Các nguồn ghi khác nhau: 7:00–17:00 mỗi ngày, hoặc nghỉ trưa 11:30–13:30. Nên hỏi đơn vị quản lý trước khi đi.', kind: 'source_fact', sourceIds: ['lalago_dinh_thang_tam_2025', 'crystalbay_dinh_2024', 'google_maps_dinh_thang_tam_2026'], verification: { status: 'partial', checkedOn: '2026-12-15', note: 'Các nguồn ghi giờ khác nhau; chưa xác nhận với đơn vị quản lý. Hỏi trước khi đi.' } },
-          ticketPrices: [{ label: 'Vào cổng', amount: 0, currency: 'VND', text: 'Miễn phí vào cổng.', kind: 'source_fact', sourceIds: ['lalago_dinh_thang_tam_2025', 'crystalbay_dinh_2024'], verification: { status: 'source_checked', checkedOn: '2026-12-15', note: 'Lalago (5/2025); Crystal Bay (9/2024). Thông tin công đức tự nguyện chưa có nguồn đã mở lại nên không ghi.' } }],
-          rules: [{ text: 'Ăn mặc lịch sự, kín đáo khi vào khu thờ tự.', kind: 'source_fact', sourceIds: ['crystalbay_dinh_2024'], verification: { status: 'source_checked', checkedOn: '2026-12-15', note: 'Crystal Bay (9/2024). Quy định chụp ảnh chưa xác nhận nên không ghi.' } }],
+        "location": {
+          "address": {
+            "text": "Khu vực trục Thùy Vân, phường Vũng Tàu, TP. Hồ Chí Minh (theo nguồn báo chí năm 2025).",
+            "sourceIds": [
+              "tamthang_sggp_2025"
+            ],
+            "verification": {
+              "status": "source_checked",
+              "checkedOn": "2026-12-12",
+              "note": "Địa chỉ khu vực theo nguồn; pin/lối vào cụ thể chưa xác minh."
+            }
+          }
         },
-        groupIds: ['van-hoa-di-san'],
-        content: {
-          copyType: 'editorial_draft',
-          introduction: "Đình thần Thắng Tam, Lăng Ông Nam Hải và Miếu Bà Ngũ Hành cùng kể câu chuyện tín ngưỡng của cư dân Vũng Tàu. Dành thời gian phân biệt ba không gian thờ tự thay vì chỉ ghé qua cổng đình.",
-          distinctiveness: "Một quần thể tín ngưỡng của làng biển, không phải không gian trưng bày thông thường.",
-          experiences: ["Quan sát mái ngói, sân đình và biển giới thiệu ở những khu mở cho khách.", "Nếu đến đúng dịp lễ, giữ khoảng cách và làm theo hướng dẫn của người phụ trách."],
-          preparation: ["Ăn mặc lịch sự, nói khẽ và hỏi trước khi chụp ảnh ở khu thờ tự.", "Kiểm tra lịch nghi lễ nếu muốn ghé vào dịp lễ hội."],
-        },
-        location: { address: { text: '77A Hoàng Hoa Thám, phường Vũng Tàu, TP. Hồ Chí Minh (Wikipedia tiếng Việt; Lalago, 5/2025; Crystal Bay, 9/2024).', sourceIds: ['vi_wiki_dinh_thang_tam', 'lalago_dinh_thang_tam_2025', 'crystalbay_dinh_2024'], verification: { status: 'source_checked', checkedOn: '2026-12-15', note: 'Một blog 8/2024 ghi số 3 Hoàng Hoa Thám và giờ 6:00–18:00, không dùng. Nguồn cũ ghi phường Thắng Tam.' } }, coordinateEvidence: { status: 'not_verified', latitude: 10.340239, longitude: 107.083051, pointType: 'attraction', sourceIds: ['wikidata_dinh_thang_tam', 'osm_dinh_thang_tam'], verifiedOn: '2026-12-15', verification: { status: 'partial', checkedOn: '2026-12-15', note: 'Không hiển thị như vị trí đã xác minh; chưa đủ hai nguồn độc lập. Wikidata Q138466306 (không có tham chiếu) và OpenStreetMap (way 221463920) lệch khoảng 10 m. Kiểm tra trên bản đồ; chưa khảo sát thực địa. Wikidata không có tham chiếu, nên chưa đạt hai nguồn độc lập; cần quyết định trước khi giữ verified.' } } },
-        facts: [
-          { id: 'thang-tam-heritage-status', text: 'Đình thần Thắng Tam được công nhận là di tích lịch sử – văn hóa quốc gia ngày 25/3/1991 theo Quyết định 457 của Bộ Văn hóa – Thông tin.', kind: 'source_fact', sourceIds: ['vi_wiki_dinh_thang_tam'], verification: { status: 'source_checked', checkedOn: '2026-12-15' } },
-          { id: 'thang-tam-founding', text: 'Wikipedia tiếng Việt ghi đình được khởi dựng đầu triều Minh Mạng, năm Canh Thìn (1820); tôn tạo năm 1835 và trùng tu năm 1965.', kind: 'source_fact', sourceIds: ['vi_wiki_dinh_thang_tam'], verification: { status: 'source_checked', checkedOn: '2026-12-15' } },
-          { id: 'thang-tam-festivals', text: 'Wikipedia tiếng Việt liệt kê ba lễ hội Cầu An, Nghinh Ông và Miếu Bà (tính theo âm lịch). Blog ghi ngày cụ thể khác nhau, ví dụ Nghinh Ông 16–18 tháng 8 âm lịch; cần xác nhận lịch năm.', kind: 'source_fact', sourceIds: ['vi_wiki_dinh_thang_tam', 'crystalbay_dinh_2024', 'lalago_dinh_thang_tam_2025'], verification: { status: 'source_checked', checkedOn: '2026-12-15', note: 'Ngày lễ thay đổi theo lịch âm mỗi năm.' } },
-          { id: 'thang-tam-compound', text: 'Nguồn VietnamNet dẫn Ban quản lý mô tả quần thể gồm Đình thần Thắng Tam, Miếu Bà Ngũ Hành và Lăng Cá Ông.', kind: 'source_fact', sourceIds: ['vietnamnet_thangtam_2025'], verification: { status: 'partial', checkedOn: '2026-12-15', note: 'Chưa xác nhận lại với nguồn này; không dùng làm căn cứ.' } },
-          { id: 'thang-tam-architecture', text: 'Nguồn này mô tả bốn khu nối tiếp và mái ngói âm dương; thông tin niên đại/lịch lễ cần đối chiếu hồ sơ di tích và Ban quản lý.', kind: 'source_fact', sourceIds: ['vietnamnet_thangtam_2025'], verification: { status: 'partial', checkedOn: '2026-12-15', note: 'Chưa xác nhận lại với nguồn này; không dùng làm căn cứ.' } },
+        "facts": [
+          {
+            "id": "tam-thang-opening-date",
+            "text": "Quảng trường Tam Thắng khánh thành ngày 2/9/2025; dự án chỉnh trang trục Thùy Vân (gồm khu tháp và công viên ven biển) khánh thành ngày 19/12/2025.",
+            "kind": "source_fact",
+            "sourceIds": [
+              "baovanhoa_tam_thang_quoc_khanh",
+              "baovanhoa_thuy_van_2025"
+            ],
+            "verification": {
+              "status": "source_checked",
+              "checkedOn": "2026-12-15"
+            }
+          },
+          {
+            "id": "tam-thang-pillar-count-height",
+            "text": "Tháp có 143 trụ với độ cao tăng dần, gợi hình ba mũi thuyền hướng ra biển.",
+            "kind": "source_fact",
+            "sourceIds": [
+              "baovanhoa_tam_thang_quoc_khanh"
+            ],
+            "verification": {
+              "status": "source_checked",
+              "checkedOn": "2026-12-15"
+            }
+          }
         ],
-        media: [{
-          role: 'primary',
-          file: 'images/vung-tau/dinh-thang-tam-2016.webp', alt: 'Sân và ngôi Tiền Hiền của Đình Thắng Tam, mái ngói đỏ và tượng sư đá, ảnh chụp năm 2016.', width: 1600, height: 901,
-          originalWidth: 5472, originalHeight: 3080, author: 'ixmatex wu', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Thang_Tam_communal_house,_Vung_Tau_(31601786266).jpg', license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0/',
-          rightsStatus: 'approved', sourceIds: ['vungtau_image_dinh_thang_tam_2016'], year: '2016', note: 'Ảnh chụp năm 2016; không khẳng định hiện trạng hôm nay.',
-          verification: { status: 'verified', checkedOn: '2026-12-15', note: 'Đã đối chiếu với trang hồ sơ ảnh trên Wikimedia Commons; ảnh được tối ưu WebP, không cắt.' },
-        }, {
-          role: 'secondary',
-          file: 'images/vung-tau/dinh-thang-tam.webp', alt: 'Cổng vào Đình Thắng Tam, ảnh tư liệu ngày 18 tháng 5 năm 2014.', width: 1600, height: 1200,
-          originalWidth: 2048, originalHeight: 1536, author: 'Phương Huy', sourceUrl: 'https://commons.wikimedia.org/wiki/File:%C4%90%C3%ACnh_Th%E1%BA%AFng_Tam_ng%C3%A0y_18_th%C3%A1ng_5_n%C4%83m_2014_(C%E1%BB%95ng_v%C3%A0o).jpg', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
-          rightsStatus: 'approved', sourceIds: ['vungtau_image_dinh_thang_tam'], year: '2014', note: 'Ảnh tư liệu năm 2014; đây là cổng vào đình, không khẳng định hiện trạng.',
-          verification: { status: 'verified', checkedOn: '2026-12-15', note: 'Đã đối chiếu với trang hồ sơ ảnh trên Wikimedia Commons; ảnh được tối ưu WebP, không cắt.' },
-        }], sources: ['vietnamnet_thangtam_2025'],
-        verification: { status: 'editorial_research', checkedOn: '2026-12-12', note: 'Giờ và giá đã đối chiếu nguồn 2024–2025 (chủ yếu blog), chưa xác nhận với Ban quản lý; chưa đủ nguồn độc lập để coi là vị trí đã xác minh, nên chỉ hiện liên kết tìm theo tên; ảnh đã duyệt ở media.' },
+        "media": [
+          {
+            "role": "primary",
+            "file": "images/vung-tau/tam-thang-2026.webp",
+            "alt": "Tháp Tam Thắng nhìn từ phía quảng trường Vũng Tàu.",
+            "width": 1600,
+            "height": 1200,
+            "author": "Hoang1708",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Th%C3%A1p_Tam_Th%E1%BA%AFng,_chi%E1%BB%81u_17-01-2026.png",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "rightsStatus": "approved",
+            "sourceIds": [
+              "vungtau_image_tam_thang_2026"
+            ],
+            "year": "2026",
+            "note": "Tháp Tam Thắng nhìn từ quảng trường, ảnh năm 2026.",
+            "verification": {
+              "status": "verified",
+              "checkedOn": "2026-12-16",
+              "note": "Đã mở ảnh, đối chiếu hồ sơ Wikimedia Commons và kích thước WebP. Giấy phép trên hồ sơ áp dụng cho ảnh; dùng để giới thiệu địa danh, không dùng cho quảng cáo hay thương mại."
+            },
+            "useContext": "noncommercial-editorial"
+          }
+        ],
+        "sources": [
+          "tamthang_sggp_2025",
+          "tamthang_tinnhanh_2025"
+        ],
+        "verification": {
+          "status": "editorial_research",
+          "checkedOn": "2026-12-12",
+          "note": "Tọa độ OpenStreetMap (10,34554; 107,09722) mới có một nguồn nên chưa xác minh; tiện ích/vận hành và ảnh đúng hiện trạng/quyền sử dụng chưa xác minh."
+        }
       },
+      {
+        "id": "bach-dinh",
+        "destinationId": "vung-tau",
+        "name": "Bạch Dinh",
+        "mapsSearch": {
+          "query": "Bạch Dinh, Vũng Tàu",
+          "note": "Liên kết tìm theo tên. Giờ hiển thị trên bản đồ có thể khác nguồn; xem mục Thông tin thực tế."
+        },
+        "practicalInfo": {
+          "openingHours": {
+            "text": "Các nguồn ghi khác nhau: 7:00–17:00 mỗi ngày, hoặc nghỉ trưa 11:30–13:30. Nên hỏi đơn vị quản lý trước khi đi.",
+            "kind": "source_fact",
+            "sourceIds": [
+              "donatourist_bach_dinh_2026",
+              "ghienvungtau_bach_dinh_2025",
+              "google_maps_bach_dinh_2026"
+            ],
+            "verification": {
+              "status": "partial",
+              "checkedOn": "2026-12-15",
+              "note": "Các nguồn ghi giờ khác nhau; chưa xác nhận với đơn vị quản lý. Hỏi trước khi đi."
+            }
+          },
+          "ticketPrices": [
+            {
+              "label": "Vé vào cổng",
+              "amount": 30000,
+              "currency": "VND",
+              "text": "30.000 đồng/người/lượt, áp dụng từ 01/10/2026 (Nghị quyết 29/2026/NQ-HĐND, Điều 2.2).",
+              "kind": "source_fact",
+              "sourceIds": [
+                "nq_29_2026_hdnd",
+                "nq_29_2026_trang_van_ban"
+              ],
+              "verification": {
+                "status": "source_checked",
+                "checkedOn": "2026-12-15",
+                "note": "Phí vé theo văn bản đã ban hành; không gồm phí gửi xe. Mức 15.000 đồng trong bài du lịch 2025–2026 không còn dùng làm giá hiện hành. Chưa xác nhận tại chỗ với đơn vị quản lý."
+              }
+            },
+            {
+              "label": "Miễn phí",
+              "amount": 0,
+              "currency": "VND",
+              "text": "Trẻ em, học sinh và sinh viên được miễn phí (Nghị quyết 29/2026/NQ-HĐND, Điều 3.1 a và b).",
+              "kind": "source_fact",
+              "sourceIds": [
+                "nq_29_2026_hdnd"
+              ],
+              "verification": {
+                "status": "source_checked",
+                "checkedOn": "2026-12-15",
+                "note": "Theo văn bản; chưa xác nhận cách kiểm tra giấy tờ tại chỗ."
+              }
+            }
+          ],
+          "rules": [
+            {
+              "text": "Gửi xe (không thuộc phí vé): khoảng 10.000 đồng/xe máy, 30.000–50.000 đồng/ô tô theo Donatourist (2/2026).",
+              "kind": "source_fact",
+              "sourceIds": [
+                "donatourist_bach_dinh_2026"
+              ],
+              "verification": {
+                "status": "partial",
+                "checkedOn": "2026-12-15",
+                "note": "Không thuộc Nghị quyết 29/2026; mức giá lấy từ bài du lịch cũ, chưa xác nhận hiện hành với đơn vị quản lý."
+              }
+            }
+          ],
+          "accessibility": [
+            {
+              "text": "Có đường xe lên tới tiền sảnh và lối đi bộ 146 bậc tam cấp.",
+              "kind": "source_fact",
+              "sourceIds": [
+                "vi_wiki_bach_dinh",
+                "donatourist_bach_dinh_2026"
+              ],
+              "verification": {
+                "status": "source_checked",
+                "checkedOn": "2026-12-15"
+              }
+            }
+          ]
+        },
+        "groupIds": [
+          "van-hoa-di-san"
+        ],
+        "content": {
+          "copyType": "editorial_draft",
+          "introduction": "Bạch Dinh là dinh thự kiểu Pháp trên sườn Núi Lớn, còn gọi là Villa Blanche. Tường trắng, mái ngói và hàng cửa vòm giúp người xem hình dung một khúc lịch sử của thành phố biển.",
+          "distinctiveness": "Di tích kiến trúc nằm trên sườn đồi, nhìn về phía Bãi Trước; phù hợp cho chuyến đi chậm nửa buổi.",
+          "experiences": [
+            "Xem mặt tiền và hàng cửa vòm từ sân trước, rồi đi vòng quanh để so sánh các mặt.",
+            "Vào khu trưng bày mở cho khách để xem hiện vật và cách bố trí không gian bên trong.",
+            "Kết hợp với đoạn dạo Bãi Trước trong cùng buổi."
+          ],
+          "preparation": [
+            "Kiểm tra giờ mở cửa và quy định chụp ảnh tại di tích; các nguồn ghi giờ khác nhau.",
+            "Lối lên có dốc và bậc, nên mang giày bám tốt, nhất là sau mưa."
+          ]
+        },
+        "location": {
+          "address": {
+            "text": "Trần Phú, phường Vũng Tàu, TP. Hồ Chí Minh. Số nhà chưa thống nhất: 6 (Ghiền Vũng Tàu 5/2025) hoặc 4–6 (Donatourist 2/2026).",
+            "sourceIds": [
+              "ghienvungtau_bach_dinh_2025",
+              "donatourist_bach_dinh_2026",
+              "vi_wiki_bach_dinh"
+            ],
+            "verification": {
+              "status": "partial",
+              "checkedOn": "2026-12-15",
+              "note": "Số nhà khác nhau giữa nguồn; chưa xác nhận với đơn vị quản lý. Không đặt tọa độ."
+            }
+          }
+        },
+        "facts": [
+          {
+            "id": "bach-dinh-build-years",
+            "text": "Wikipedia tiếng Việt ghi Bạch Dinh khởi công năm 1898 và hoàn thành năm 1902; tên Villa Blanche theo tên vợ Toàn quyền Paul Doumer.",
+            "kind": "source_fact",
+            "sourceIds": [
+              "vi_wiki_bach_dinh"
+            ],
+            "verification": {
+              "status": "source_checked",
+              "checkedOn": "2026-12-15"
+            }
+          },
+          {
+            "id": "bach-dinh-heritage-status",
+            "text": "Bạch Dinh được Bộ Văn hóa – Thông tin công nhận là di tích lịch sử – văn hóa quốc gia ngày 4/8/1992.",
+            "kind": "source_fact",
+            "sourceIds": [
+              "vi_wiki_bach_dinh"
+            ],
+            "verification": {
+              "status": "source_checked",
+              "checkedOn": "2026-12-15"
+            }
+          },
+          {
+            "id": "bach-dinh-thanh-thai",
+            "text": "Từ tháng 9/1907 đến năm 1916, cựu hoàng Thành Thái bị chính quyền thuộc địa giam lỏng tại đây.",
+            "kind": "source_fact",
+            "sourceIds": [
+              "vi_wiki_bach_dinh"
+            ],
+            "verification": {
+              "status": "source_checked",
+              "checkedOn": "2026-12-15"
+            }
+          },
+          {
+            "id": "bach-dinh-construction-period",
+            "text": "Donatourist (2/2026) mô tả Bạch Dinh theo phong cách châu Âu cổ điển; Wikipedia tiếng Việt ghi khởi công 1898, hoàn thành 1902.",
+            "kind": "source_fact",
+            "sourceIds": [
+              "donatourist_bach_dinh_2026",
+              "vi_wiki_bach_dinh"
+            ],
+            "verification": {
+              "status": "source_checked",
+              "checkedOn": "2026-12-15",
+              "note": "Theo Donatourist (2/2026) và Wikipedia tiếng Việt; cần đối chiếu hồ sơ di tích cho nghiên cứu chuyên sâu."
+            }
+          },
+          {
+            "id": "bach-dinh-architecture-dimensions",
+            "text": "Donatourist (2/2026) ghi công trình cao khoảng 19 m, dài 28 m, rộng 15 m, ba tầng.",
+            "kind": "source_fact",
+            "sourceIds": [
+              "donatourist_bach_dinh_2026"
+            ],
+            "verification": {
+              "status": "source_checked",
+              "checkedOn": "2026-12-15",
+              "note": "Theo Donatourist (2/2026); số liệu chưa đo đạc độc lập. VNAT (2024) ghi dài khoảng 25 m, nhưng chưa mở lại được nên không dùng."
+            }
+          }
+        ],
+        "media": [
+          {
+            "role": "primary",
+            "file": "images/vung-tau/bach-dinh-2013.webp",
+            "alt": "Mặt tiền Bạch Dinh ba tầng với cửa vòm và lan can, ảnh chụp năm 2013.",
+            "width": 1600,
+            "height": 1116,
+            "originalWidth": 4268,
+            "originalHeight": 2978,
+            "author": "Balou46",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:VN-vungtau-bach-dinh-1.jpg",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "rightsStatus": "approved",
+            "sourceIds": [
+              "vungtau_image_bach_dinh_2013"
+            ],
+            "year": "2013",
+            "note": "Ảnh chụp năm 2013; không khẳng định hiện trạng hôm nay.",
+            "verification": {
+              "status": "verified",
+              "checkedOn": "2026-12-15",
+              "note": "Đã đối chiếu với trang hồ sơ ảnh trên Wikimedia Commons; ảnh được tối ưu WebP, không cắt."
+            }
+          },
+          {
+            "role": "secondary",
+            "file": "images/vung-tau/bach-dinh.webp",
+            "alt": "Bạch Dinh giữa tán cây trong khuôn viên, ảnh tư liệu năm 2014.",
+            "width": 898,
+            "height": 1600,
+            "originalWidth": 2048,
+            "originalHeight": 3648,
+            "author": "trungydang",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bach_dinh,_duong_Tran_phu,_tp_Vung_tau,_Vietnam_-_panoramio.jpg",
+            "license": "CC BY 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+            "rightsStatus": "approved",
+            "sourceIds": [
+              "vungtau_image_bach_dinh"
+            ],
+            "year": "2014",
+            "note": "Ảnh tư liệu năm 2014; công trình nhìn qua tán cây, không khẳng định hiện trạng.",
+            "verification": {
+              "status": "verified",
+              "checkedOn": "2026-12-15",
+              "note": "Đã đối chiếu với trang hồ sơ ảnh trên Wikimedia Commons; ảnh được tối ưu WebP, không cắt."
+            }
+          }
+        ],
+        "sources": [
+          "vnat_vung_tau_48h"
+        ],
+        "verification": {
+          "status": "editorial_research",
+          "checkedOn": "2026-12-12",
+          "note": "Phí vé theo Nghị quyết 29/2026 (hiệu lực 01/10/2026); giờ mở cửa còn mâu thuẫn giữa nguồn và chưa xác nhận với đơn vị quản lý; nội quy và pin chưa xác minh; ảnh đã duyệt ở media. Chưa có tọa độ đủ điều kiện nên chưa hiện nút Maps."
+        }
+      },
+      {
+        "id": "bai-truoc",
+        "destinationId": "vung-tau",
+        "name": "Bãi Trước",
+        "mapsSearch": {
+          "query": "Bãi Trước, Vũng Tàu",
+          "note": "Liên kết tìm theo tên, không phải vị trí đã xác minh; kiểm tra đúng điểm trước khi đi."
+        },
+        "groupIds": [
+          "bien-do-pho"
+        ],
+        "content": {
+          "copyType": "editorial_draft",
+          "introduction": "Bãi Trước nằm trong một vịnh nhỏ giữa Núi Lớn và Núi Nhỏ, sát khu phố. Thuyền neo trong vịnh và đường Quang Trung chạy dọc bờ, nên đi dạo ở đây dễ hơn là tìm một bãi tắm.",
+          "distinctiveness": "Bờ vịnh và phố nằm sát nhau, nên đây là nơi đi bộ ngắm biển và ngắm hoàng hôn hơn là điểm tắm.",
+          "experiences": [
+            "Đi dọc đường Quang Trung để nhìn thuyền trong vịnh.",
+            "Tìm một chỗ thoáng cuối buổi chiều để ngắm mặt trời lặn trên vịnh.",
+            "Nối với Bạch Dinh nếu đi theo hướng đường Trần Phú."
+          ],
+          "preparation": [
+            "Công viên Bãi Trước đang được chỉnh trang; chọn lối đi đang mở và tránh đoạn có rào chắn.",
+            "Nếu muốn tắm, chọn bãi có cứu hộ và làm theo hướng dẫn tại chỗ."
+          ]
+        },
+        "location": {
+          "address": {
+            "text": "Dải bờ biển Bãi Trước; nguồn VNAT nhắc tuyến ven biển Trần Phú và Quang Trung.",
+            "sourceIds": [
+              "vnat_vung_tau_48h",
+              "vnat_city_vung_tau_2021"
+            ],
+            "verification": {
+              "status": "partial",
+              "checkedOn": "2026-12-12",
+              "note": "Chưa xác định pin tuyến đi bộ/lối vào cụ thể."
+            }
+          }
+        },
+        "facts": [
+          {
+            "id": "bai-truoc-urban-waterfront",
+            "text": "Phường Vũng Tàu đang chỉnh trang công viên Bãi Trước; Ban Quản lý dự án dự kiến đưa công trình vào phục vụ từ 1/1/2027. Đây là kế hoạch, chưa phải xác nhận đã mở lại.",
+            "kind": "source_fact",
+            "sourceIds": [
+              "ttbc_hcm_bai_truoc_2026"
+            ],
+            "verification": {
+              "status": "source_checked",
+              "checkedOn": "2026-12-15"
+            }
+          }
+        ],
+        "media": [
+          {
+            "role": "primary",
+            "file": "images/vung-tau/bai-truoc-2022.webp",
+            "alt": "Vịnh Bãi Trước nhìn từ Núi Lớn, Vũng Tàu.",
+            "width": 1280,
+            "height": 853,
+            "author": "NDTK08",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bai_Truoc_Vung_Tau.jpg",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+            "rightsStatus": "approved",
+            "sourceIds": [
+              "vungtau_image_bai_truoc_2022"
+            ],
+            "year": "2022",
+            "note": "Ảnh tư liệu nhìn Bãi Trước từ Núi Lớn, tháng 5/2022; không phải hiện trạng sau chỉnh trang công viên.",
+            "verification": {
+              "status": "verified",
+              "checkedOn": "2026-12-16",
+              "note": "Đã mở ảnh, đối chiếu hồ sơ Wikimedia Commons và kích thước WebP. Ảnh tư liệu; ghi đúng năm chụp, không mô tả hiện trạng sau chỉnh trang."
+            }
+          },
+          {
+            "role": "secondary",
+            "file": "images/vung-tau/bai-truoc-tu-lieu.webp",
+            "alt": "Bãi biển Bãi Trước với dãy nhà cao tầng và sườn đồi xanh",
+            "width": 1200,
+            "height": 900,
+            "author": "Hữu Sơn",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bai_Truoc,_Vung_Tau.jpg",
+            "license": "Public domain",
+            "licenseUrl": "https://commons.wikimedia.org/wiki/File:Bai_Truoc,_Vung_Tau.jpg",
+            "rightsStatus": "approved",
+            "sourceIds": [
+              "vungtau_image_bai_truoc_2011_huu_son"
+            ],
+            "dateLabel": "ảnh tư liệu, ngày chụp chưa xác nhận",
+            "note": "Ảnh tư liệu Bãi Trước; ngày chụp chưa xác nhận, không mô tả hiện trạng sau chỉnh trang.",
+            "verification": {
+              "status": "verified",
+              "checkedOn": "2026-12-15",
+              "note": "Đã mở ảnh, đối chiếu hồ sơ Wikimedia Commons và kích thước WebP. Ảnh tư liệu; không mô tả hiện trạng."
+            }
+          }
+        ],
+        "sources": [
+          "vnat_vung_tau_48h",
+          "vnat_city_vung_tau_2021"
+        ],
+        "verification": {
+          "status": "editorial_research",
+          "checkedOn": "2026-12-12",
+          "note": "Chưa khảo sát lối đi, pin tuyến, access, tiện ích hoặc ảnh/quyền."
+        }
+      },
+      {
+        "id": "hai-dang-vung-tau",
+        "destinationId": "vung-tau",
+        "name": "Hải đăng Vũng Tàu",
+        "mapsSearch": {
+          "query": "Hải đăng Vũng Tàu",
+          "note": "Liên kết tìm theo tên, không phải vị trí đã xác minh; kiểm tra đúng điểm trước khi đi."
+        },
+        "practicalInfo": {
+          "openingHours": {
+            "text": "Khuôn viên 7:00–22:00. Leo tháp đèn 7:30–17:00; nên đến trước 16:30.",
+            "kind": "source_fact",
+            "sourceIds": [
+              "vungtau_travel_hai_dang_2026",
+              "vesun_tuong_chua_2026"
+            ],
+            "verification": {
+              "status": "partial",
+              "checkedOn": "2026-12-15",
+              "note": "Chưa xác nhận với đơn vị quản lý; giờ có thể thay đổi. Hỏi trước khi đi."
+            }
+          },
+          "ticketPrices": [
+            {
+              "label": "Vào cổng",
+              "amount": 0,
+              "currency": "VND",
+              "text": "Vào cổng miễn phí.",
+              "kind": "source_fact",
+              "sourceIds": [
+                "vungtau_travel_hai_dang_2026"
+              ],
+              "verification": {
+                "status": "source_checked",
+                "checkedOn": "2026-12-15",
+                "note": "vungtau.travel (5/2026). Chưa xác nhận với đơn vị quản lý."
+              }
+            }
+          ],
+          "rules": [
+            {
+              "text": "Có thu phí gửi xe (mức giá chưa xác nhận); cuối tuần đông khách.",
+              "kind": "source_fact",
+              "sourceIds": [
+                "vungtau_travel_hai_dang_2026"
+              ],
+              "verification": {
+                "status": "partial",
+                "checkedOn": "2026-12-15",
+                "note": "vungtau.travel (5/2026) ghi cuối tuần đông khách và có thu phí gửi xe; mức giá không có trong phần đã mở lại. INTOUR (1/2026) ghi 5.000–10.000 đồng/xe máy nhưng phần này chưa mở lại được."
+              }
+            }
+          ],
+          "accessibility": [
+            {
+              "text": "Đường lên núi dốc, nhiều khúc cua; trong tháp có 55 bậc xoắn ốc.",
+              "kind": "source_fact",
+              "sourceIds": [
+                "vungtau_travel_hai_dang_2026",
+                "intour_hai_dang_2026"
+              ],
+              "verification": {
+                "status": "source_checked",
+                "checkedOn": "2026-12-15"
+              }
+            }
+          ],
+          "safetyNotes": [
+            {
+              "text": "Đường dốc, nhiều cua gắt: nên chạy chậm và cẩn thận, đặc biệt khi trời mưa.",
+              "kind": "source_fact",
+              "sourceIds": [
+                "vungtau_travel_hai_dang_2026"
+              ],
+              "verification": {
+                "status": "source_checked",
+                "checkedOn": "2026-12-15"
+              }
+            }
+          ]
+        },
+        "groupIds": [
+          "canh-quan-kham-pha"
+        ],
+        "content": {
+          "copyType": "editorial_draft",
+          "introduction": "Hải đăng Vũng Tàu là ngọn tháp trắng trên đỉnh Núi Nhỏ, là ngọn đèn dẫn đường cho tàu thuyền trên biển Vũng Tàu. Từ đường lên, người đi nhìn xuống phố biển và các mái nhà, và câu chuyện về ngọn hải đăng thường gắn với cảnh nhìn đó.",
+          "distinctiveness": "Điểm ngắm thành phố từ trên cao, gắn với lịch sử hàng hải thay vì không gian bãi tắm.",
+          "experiences": [
+            "Đi bộ hoặc đi xe lên, dừng ở các khúc cua để nhìn xuống phố biển.",
+            "Quan sát tháp từ khu vực mở cho khách; giờ leo tháp đèn theo quy định riêng."
+          ],
+          "preparation": [
+            "Đường có dốc và nhiều khúc cua; người chưa quen lái xe địa hình nên đi chậm.",
+            "Không mặc định được leo vào tháp; kiểm tra giờ leo tháp đèn trước khi đến."
+          ]
+        },
+        "location": {
+          "address": {
+            "text": "40 Hải Đăng, Phường Vũng Tàu, TP. Hồ Chí Minh (vungtau.travel, 5/2026); lối lên từ đường Hạ Long, rẽ vào đường Hải Đăng.",
+            "sourceIds": [
+              "vungtau_travel_hai_dang_2026",
+              "vi_wiki_hai_dang"
+            ],
+            "verification": {
+              "status": "source_checked",
+              "checkedOn": "2026-12-15",
+              "note": "Một số nguồn chỉ ghi đỉnh Núi Nhỏ; cổng vào và bãi gửi xe chưa khảo sát."
+            }
+          }
+        },
+        "facts": [
+          {
+            "id": "hai-dang-built-1862",
+            "text": "Wikipedia tiếng Việt ghi hải đăng do người Pháp khánh thành ngày 15/8/1862; tháp hình trụ cao 18 m. Nguồn về việc dời lên đỉnh Núi Nhỏ không thống nhất: Bảo tàng tỉnh Bà Rịa – Vũng Tàu ghi dời năm 1910, còn Wikipedia tiếng Việt ghi xây lại năm 1913.",
+            "kind": "source_fact",
+            "sourceIds": [
+              "vi_wiki_hai_dang"
+            ],
+            "verification": {
+              "status": "source_checked",
+              "checkedOn": "2026-12-15"
+            }
+          },
+          {
+            "id": "lighthouse-listed-attraction",
+            "text": "VNAT liệt kê Hải đăng trong nhóm điểm tham quan ở Vũng Tàu; bài VNAT về Đồi Con Heo mô tả đây là một biểu tượng của thành phố biển.",
+            "kind": "source_fact",
+            "sourceIds": [
+              "vnat_vung_tau_48h",
+              "vnat_doi_con_heo_2019"
+            ],
+            "verification": {
+              "status": "partial",
+              "checkedOn": "2026-12-15",
+              "note": "Chưa xác nhận lại với nguồn này; không dùng làm căn cứ."
+            }
+          }
+        ],
+        "media": [
+          {
+            "role": "primary",
+            "file": "images/vung-tau/hai-dang-2012.webp",
+            "alt": "Tháp trắng Hải đăng Vũng Tàu nhìn từ chân tháp; ảnh tư liệu năm 2012.",
+            "width": 1200,
+            "height": 1600,
+            "originalWidth": 2736,
+            "originalHeight": 3648,
+            "author": "BrightRaven",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vung_Tau_lighthouse.JPG",
+            "license": "CC BY 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+            "rightsStatus": "approved",
+            "sourceIds": [
+              "vungtau_image_hai_dang_2012"
+            ],
+            "year": "2012",
+            "note": "Ảnh tư liệu năm 2012; không dùng để mô tả tình trạng đường lên hay lối vào hiện nay.",
+            "verification": {
+              "status": "verified",
+              "checkedOn": "2026-12-15",
+              "note": "Mở tệp gốc trên Wikimedia Commons, xác nhận đúng tháp, năm, tác giả và giấy phép; giảm kích thước và chuyển WebP, không cắt ảnh."
+            }
+          },
+          {
+            "role": "secondary",
+            "file": "images/vung-tau/hai-dang.webp",
+            "alt": "Hải đăng Vũng Tàu, thân tháp trắng và đèn trên đỉnh, ảnh tư liệu năm 2010.",
+            "width": 1065,
+            "height": 1600,
+            "originalWidth": 3056,
+            "originalHeight": 4592,
+            "author": "Hoangvantoanajc",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:H%E1%BA%A3i_%C4%91%C4%83ng_V%C5%A9ng_T%C3%A0u.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "rightsStatus": "approved",
+            "sourceIds": [
+              "vungtau_image_hai_dang"
+            ],
+            "year": "2010",
+            "note": "Ảnh tư liệu chụp năm 2010; không khẳng định hiện trạng hôm nay.",
+            "verification": {
+              "status": "verified",
+              "checkedOn": "2026-12-15",
+              "note": "Đã đối chiếu với trang hồ sơ ảnh trên Wikimedia Commons; ảnh được tối ưu WebP, không cắt."
+            }
+          }
+        ],
+        "sources": [
+          "vnat_vung_tau_48h",
+          "vnat_doi_con_heo_2019"
+        ],
+        "verification": {
+          "status": "editorial_research",
+          "checkedOn": "2026-12-12",
+          "note": "Giờ và giá đã đối chiếu nguồn 2025–2026, chưa xác nhận với đơn vị quản lý; quyền vào trong tháp chưa xác minh. Tọa độ OSM và Wikidata khớp nhưng Wikidata lấy từ vi.wiki nên chưa đủ độc lập, chưa đặt coordinates; ảnh đã duyệt ở media."
+        }
+      },
+      {
+        "id": "mui-nghinh-phong",
+        "destinationId": "vung-tau",
+        "name": "Mũi Nghinh Phong",
+        "mapsSearch": {
+          "query": "Mũi Nghinh Phong, Vũng Tàu",
+          "note": "Liên kết tìm theo tên, không phải vị trí đã xác minh; kiểm tra đúng điểm trước khi đi."
+        },
+        "groupIds": [
+          "canh-quan-kham-pha"
+        ],
+        "content": {
+          "copyType": "editorial_draft",
+          "introduction": "Mũi Nghinh Phong là một mũi đá nhô ra biển gần Tượng Chúa Kitô Vua. Đứng ở lối được phép, bạn thấy đường bờ, sóng và sườn núi ở hai phía.",
+          "distinctiveness": "Mũi đất nhiều gió, hợp để ngắm cảnh từ bờ hơn là xuống nước hay leo mép đá.",
+          "experiences": [
+            "Ngắm đường bờ từ lối đi được phép và giữ khoảng cách với mép đá.",
+            "Nếu đi cùng chuyến lên Tượng Chúa, dành riêng một khoảng thời gian cho mũi đất vì phần leo bậc đã tốn sức."
+          ],
+          "preparation": [
+            "Tránh các lối đá ướt; dừng lại nếu gió mạnh hoặc trời mưa.",
+            "Không vượt rào, không xuống bãi vắng và không xuống nước ở nơi không có chỉ dẫn."
+          ]
+        },
+        "location": {
+          "address": {
+            "text": "Khu đường Hạ Long/Núi Nhỏ theo nguồn du lịch; pin và lối vào hiện hành chưa xác minh.",
+            "sourceIds": [
+              "vnat_vung_tau_48h",
+              "ba_vung_tau_hai_ngay_2024"
+            ],
+            "verification": {
+              "status": "partial",
+              "checkedOn": "2026-12-12",
+              "note": "Không dùng geotag ảnh làm pin mũi hoặc cổng."
+            }
+          }
+        },
+        "facts": [
+          {
+            "id": "nghinh-phong-near-christ-statue",
+            "text": "VNAT mô tả Mũi Nghinh Phong ở gần Tượng Chúa và thường được du khách kết hợp trong cùng chuyến tham quan.",
+            "kind": "source_fact",
+            "sourceIds": [
+              "vnat_vung_tau_48h"
+            ],
+            "verification": {
+              "status": "partial",
+              "checkedOn": "2026-12-15",
+              "note": "Chưa xác nhận lại với nguồn này; không dùng làm căn cứ."
+            }
+          }
+        ],
+        "media": [
+          {
+            "role": "primary",
+            "file": "images/vung-tau/mui-nghinh-phong-2026.webp",
+            "alt": "Đường bờ đá và bãi cát dưới chân Mũi Nghinh Phong, nhìn từ trên cao, ảnh chụp năm 2026.",
+            "width": 1600,
+            "height": 900,
+            "originalWidth": 2048,
+            "originalHeight": 1152,
+            "author": "Chuhai07",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:M%C5%A9i_Nghinh_Phong_05022026.jpg",
+            "license": "CC0 1.0",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "rightsStatus": "approved",
+            "sourceIds": [
+              "vungtau_image_nghinh_phong_2026"
+            ],
+            "year": "2026",
+            "note": "Ảnh chụp năm 2026; không khẳng định vận hành hay tình trạng lối lên tại thời điểm xem.",
+            "verification": {
+              "status": "verified",
+              "checkedOn": "2026-12-15",
+              "note": "Đã đối chiếu với trang hồ sơ ảnh trên Wikimedia Commons; ảnh được tối ưu WebP, không cắt."
+            }
+          },
+          {
+            "role": "secondary",
+            "file": "images/vung-tau/nghinh-phong.webp",
+            "alt": "Mũi Nghinh Phong nhìn từ khu vực Tượng Chúa Kitô Vua, ảnh tư liệu năm 2010.",
+            "width": 1600,
+            "height": 1065,
+            "originalWidth": 4592,
+            "originalHeight": 3056,
+            "author": "Hoangvantoanajc",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:M%C5%A9i_Nghinh_Phong.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "rightsStatus": "approved",
+            "sourceIds": [
+              "vungtau_image_nghinh_phong"
+            ],
+            "year": "2010",
+            "note": "Ảnh tư liệu chụp năm 2010; góc nhìn từ Tượng Chúa, không khẳng định hiện trạng.",
+            "verification": {
+              "status": "verified",
+              "checkedOn": "2026-12-15",
+              "note": "Đã đối chiếu với trang hồ sơ ảnh trên Wikimedia Commons; ảnh được tối ưu WebP, không cắt."
+            }
+          }
+        ],
+        "sources": [
+          "vnat_vung_tau_48h",
+          "ba_vung_tau_hai_ngay_2024"
+        ],
+        "verification": {
+          "status": "editorial_research",
+          "checkedOn": "2026-12-12",
+          "note": "Tọa độ OpenStreetMap (10,32047; 107,08372) mới có một nguồn nên chưa xác minh; tuyến hiện hành, access, cảnh báo và ảnh/quyền chưa xác minh."
+        }
+      },
+      {
+        "id": "tuong-chua-kito-vua",
+        "destinationId": "vung-tau",
+        "name": "Tượng Chúa Kitô Vua",
+        "mapsSearch": {
+          "query": "Tượng Chúa Kitô Vua, Vũng Tàu",
+          "note": "Liên kết tìm theo tên, không phải vị trí đã xác minh; kiểm tra đúng điểm trước khi đi."
+        },
+        "mapsDirections": {
+          "url": "https://www.google.com/maps/dir/?api=1&destination=T%C6%B0%E1%BB%A3ng+%C4%91%C3%A0i+Ch%C3%BAa+Kit%C3%B4",
+          "hint": "Liên kết chỉ đường do Trung tâm Hành hương Chúa Kitô Vua đặt trên trang của Trung tâm; không phải tọa độ lối vào đã xác minh.",
+          "note": "Liên kết chỉ đường do Trung tâm Hành hương Chúa Kitô Vua cung cấp; điểm đến theo tên.",
+          "sourceId": "kitovungtau_noi_quy"
+        },
+        "groupIds": [
+          "canh-quan-kham-pha",
+          "van-hoa-di-san"
+        ],
+        "content": {
+          "copyType": "editorial_draft",
+          "introduction": "Tượng Chúa Kitô Vua đứng trên Núi Nhỏ, cao 32 m. Lối lên đi qua các bậc đá và Trung tâm Hành hương; khi khu vực bên trong mở, cầu thang xoắn dẫn lên phần vai tượng nhìn ra biển.",
+          "distinctiveness": "Vừa là điểm leo bậc ngắm cảnh, vừa là nơi hành hương cần giữ yên tĩnh.",
+          "experiences": [
+            "Đi chậm và nghỉ ở các điểm dọc lối lên, nơi có thể nhìn xuống phố.",
+            "Nếu vào bên trong tượng, làm theo hướng dẫn của Trung tâm; không cần leo tiếp nếu thấy không thoải mái."
+          ],
+          "preparation": [
+            "Chọn giày bám tốt, mang nước và mặc trang phục kín đáo khi vào khu thờ tự.",
+            "Giờ tham quan không trùng với lịch Thánh lễ; kiểm tra nội quy trước chuyến đi."
+          ]
+        },
+        "location": {
+          "address": {
+            "text": "Núi Nhỏ, phường Vũng Tàu, TP. Hồ Chí Minh; cổng leo từ phía Bãi Sau theo đường Thùy Vân hoặc từ Bãi Trước theo đường Hạ Long (Wikipedia tiếng Việt, VnGuide).",
+            "sourceIds": [
+              "vi_wiki_tuong_chua",
+              "vnguide_tuong_chua",
+              "vutago_tuong_chua_2026"
+            ],
+            "verification": {
+              "status": "source_checked",
+              "checkedOn": "2026-12-15",
+              "note": "Một số nguồn ghi phường 2 thay vì phường Vũng Tàu."
+            }
+          },
+          "coordinateEvidence": {
+            "status": "not_verified",
+            "latitude": 10.3265017,
+            "longitude": 107.0845208,
+            "pointType": "attraction",
+            "sourceIds": [
+              "osm_tuong_chua",
+              "vi_wiki_tuong_chua"
+            ],
+            "verifiedOn": "2026-12-15",
+            "verification": {
+              "status": "partial",
+              "checkedOn": "2026-12-15",
+              "note": "Không hiển thị như vị trí đã xác minh và không phải lối vào. OpenStreetMap (way 235008112) và Wikipedia tiếng Việt lệch khoảng 60 m. VnGuide dùng một điểm khác (10,3309; 107,0851), cách khoảng 500 m; chưa giải thích được. Điểm này là vị trí công trình, không phải cổng leo. Chưa khảo sát thực địa."
+            }
+          }
+        },
+        "facts": [
+          {
+            "id": "christ-statue-build-start",
+            "text": "Theo Trung tâm Hành hương, tượng chính thức khởi công năm 1974 và được làm phép khánh thành ngày 24/11/1994. Một nguồn du lịch 2026 ghi công trình hoàn thành năm 1993.",
+            "kind": "source_fact",
+            "sourceIds": [
+              "kitovungtau_lich_su"
+            ],
+            "verification": {
+              "status": "source_checked",
+              "checkedOn": "2026-12-15"
+            }
+          },
+          {
+            "id": "christ-statue-height",
+            "text": "VUTAGO và Vesun (2026) cùng ghi tượng cao 32 m, sải tay 18,4 m; bên trong có 133 bậc xoắn ốc.",
+            "kind": "source_fact",
+            "sourceIds": [
+              "vutago_tuong_chua_2026",
+              "vesun_tuong_chua_2026"
+            ],
+            "verification": {
+              "status": "source_checked",
+              "checkedOn": "2026-12-15",
+              "note": "Thông số theo bài du lịch 2026; chưa đối chiếu hồ sơ quản lý."
+            }
+          },
+          {
+            "id": "christ-statue-outdoor-steps",
+            "text": "Các bài du lịch ghi khoảng 800 bậc ngoài trời (VnGuide, VUTAGO), đến 811 bậc (Vesun, 2026).",
+            "kind": "source_fact",
+            "sourceIds": [
+              "vnguide_tuong_chua",
+              "vutago_tuong_chua_2026",
+              "vesun_tuong_chua_2026"
+            ],
+            "verification": {
+              "status": "source_checked",
+              "checkedOn": "2026-12-15"
+            }
+          }
+        ],
+        "practicalInfo": {
+          "openingHours": {
+            "text": "7:00–17:00 hằng ngày; có nghỉ trưa.",
+            "kind": "source_fact",
+            "sourceIds": [
+              "vutago_tuong_chua_2026",
+              "vesun_tuong_chua_2026",
+              "vnguide_tuong_chua"
+            ],
+            "verification": {
+              "status": "partial",
+              "checkedOn": "2026-12-15",
+              "note": "Chưa xác nhận với đơn vị quản lý; giờ có thể thay đổi. Hỏi trước khi đi."
+            }
+          },
+          "ticketPrices": [
+            {
+              "label": "Vào cổng",
+              "amount": 0,
+              "currency": "VND",
+              "text": "Miễn phí vào cổng.",
+              "kind": "source_fact",
+              "sourceIds": [
+                "vutago_tuong_chua_2026"
+              ],
+              "verification": {
+                "status": "source_checked",
+                "checkedOn": "2026-12-15",
+                "note": "VUTAGO (7/2026). Thông tin thùng quyên góp tự nguyện chưa có nguồn đã mở lại nên không ghi."
+              }
+            }
+          ],
+          "suggestedDuration": {
+            "value": 1.5,
+            "unit": "giờ",
+            "text": "Khoảng 1–2 giờ để leo bộ và tham quan.",
+            "kind": "editorial_hint",
+            "sourceIds": [],
+            "verification": {
+              "status": "editorial_research",
+              "checkedOn": "2026-12-15"
+            }
+          },
+          "accessibility": [
+            {
+              "text": "Khoảng 800 bậc đá ngoài trời; bên trong tượng có 133 bậc xoắn ốc hẹp, một chiều.",
+              "kind": "source_fact",
+              "sourceIds": [
+                "vnat_vung_tau_48h",
+                "vnguide_tuong_chua"
+              ],
+              "verification": {
+                "status": "source_checked",
+                "checkedOn": "2026-12-15"
+              }
+            }
+          ],
+          "rules": [
+            {
+              "text": "Mặc trang phục lịch sự, kín đáo khi vào Trung tâm; trang phục vào tượng có hướng dẫn riêng trên trang nội quy của Trung tâm.",
+              "kind": "source_fact",
+              "sourceIds": [
+                "kitovungtau_noi_quy"
+              ],
+              "verification": {
+                "status": "source_checked",
+                "checkedOn": "2026-12-15"
+              }
+            },
+            {
+              "text": "Các bài du lịch ghi vào trong tượng bỏ giày dép, nón và túi xách bên ngoài; nội quy của Trung tâm không nêu điều này.",
+              "kind": "source_fact",
+              "sourceIds": [
+                "vnguide_tuong_chua",
+                "vutago_tuong_chua_2026",
+                "vesun_tuong_chua_2026"
+              ],
+              "verification": {
+                "status": "partial",
+                "checkedOn": "2026-12-15",
+                "note": "Theo bài du lịch; chưa có văn bản của đơn vị quản lý."
+              }
+            }
+          ],
+          "safetyNotes": [
+            {
+              "text": "Đường đá trơn khi mưa; VUTAGO khuyên hạn chế đi vào mùa mưa.",
+              "kind": "source_fact",
+              "sourceIds": [
+                "vutago_tuong_chua_2026"
+              ],
+              "verification": {
+                "status": "source_checked",
+                "checkedOn": "2026-12-15"
+              }
+            }
+          ]
+        },
+        "media": [
+          {
+            "role": "primary",
+            "file": "images/vung-tau/tuong-chua-2026.webp",
+            "alt": "Tượng Chúa Kitô Vua từ trên cao, phía sau là sườn núi và phố Vũng Tàu.",
+            "width": 1600,
+            "height": 900,
+            "author": "Chuhai07",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E1%BA%A2nh_ch%E1%BB%A5p_t%E1%BB%AB_tr%C3%AAn_cao_T%C6%B0%E1%BB%A3ng_Ch%C3%BAa_Kit%C3%B4_Vua_TPVT_05022026.jpg",
+            "license": "CC0 1.0",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "rightsStatus": "approved",
+            "sourceIds": [
+              "vungtau_image_tuong_chua_2026"
+            ],
+            "year": "2026",
+            "note": "Tượng Chúa Kitô Vua và khu vực Núi Nhỏ, ảnh từ trên cao năm 2026.",
+            "verification": {
+              "status": "verified",
+              "checkedOn": "2026-12-16",
+              "note": "Đã mở ảnh, đối chiếu hồ sơ Wikimedia Commons và kích thước WebP. Giấy phép trên hồ sơ áp dụng cho ảnh; dùng để giới thiệu địa danh, không dùng cho quảng cáo hay thương mại."
+            },
+            "useContext": "noncommercial-editorial"
+          },
+          {
+            "role": "secondary",
+            "file": "images/vung-tau/tuong-chua-tu-lieu.webp",
+            "alt": "Tượng Chúa Kitô Vua giữa cây cỏ trên đồi",
+            "width": 800,
+            "height": 1200,
+            "author": "Balou46",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:VN-vungtau-christus-statue.jpg",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "rightsStatus": "approved",
+            "sourceIds": [
+              "vungtau_image_tuong_chua_2013_balou46"
+            ],
+            "year": "2013",
+            "note": "Ảnh tư liệu Tượng Chúa Kitô Vua, chụp năm 2013; không mô tả hiện trạng hiện nay.",
+            "verification": {
+              "status": "verified",
+              "checkedOn": "2026-12-15",
+              "note": "Đã mở ảnh, đối chiếu hồ sơ Wikimedia Commons và kích thước WebP. Ảnh tư liệu; không mô tả hiện trạng."
+            },
+            "useContext": "noncommercial-editorial"
+          }
+        ],
+        "sources": [
+          "vnat_vung_tau_48h"
+        ],
+        "verification": {
+          "status": "editorial_research",
+          "checkedOn": "2026-12-12",
+          "note": "Giờ và quy định đã đối chiếu nguồn 2022–2026, chưa xác nhận với Ban quản lý. Nút chỉ đường là liên kết của Trung tâm; tọa độ tượng không dùng như lối vào. Ảnh/quyền chưa có (chờ Dot)."
+        }
+      },
+      {
+        "id": "dinh-than-thang-tam",
+        "destinationId": "vung-tau",
+        "name": "Đình thần Thắng Tam",
+        "mapsSearch": {
+          "query": "Đình thần Thắng Tam, Vũng Tàu",
+          "note": "Liên kết tìm theo tên. Giờ hiển thị trên bản đồ có thể khác nguồn; xem mục Thông tin thực tế."
+        },
+        "practicalInfo": {
+          "openingHours": {
+            "text": "Các nguồn ghi khác nhau: 7:00–17:00 mỗi ngày, hoặc nghỉ trưa 11:30–13:30. Nên hỏi đơn vị quản lý trước khi đi.",
+            "kind": "source_fact",
+            "sourceIds": [
+              "lalago_dinh_thang_tam_2025",
+              "crystalbay_dinh_2024",
+              "google_maps_dinh_thang_tam_2026"
+            ],
+            "verification": {
+              "status": "partial",
+              "checkedOn": "2026-12-15",
+              "note": "Các nguồn ghi giờ khác nhau; chưa xác nhận với đơn vị quản lý. Hỏi trước khi đi."
+            }
+          },
+          "ticketPrices": [
+            {
+              "label": "Vào cổng",
+              "amount": 0,
+              "currency": "VND",
+              "text": "Miễn phí vào cổng.",
+              "kind": "source_fact",
+              "sourceIds": [
+                "lalago_dinh_thang_tam_2025",
+                "crystalbay_dinh_2024"
+              ],
+              "verification": {
+                "status": "source_checked",
+                "checkedOn": "2026-12-15",
+                "note": "Lalago (5/2025); Crystal Bay (9/2024). Thông tin công đức tự nguyện chưa có nguồn đã mở lại nên không ghi."
+              }
+            }
+          ],
+          "rules": [
+            {
+              "text": "Ăn mặc lịch sự, kín đáo khi vào khu thờ tự.",
+              "kind": "source_fact",
+              "sourceIds": [
+                "crystalbay_dinh_2024"
+              ],
+              "verification": {
+                "status": "source_checked",
+                "checkedOn": "2026-12-15",
+                "note": "Crystal Bay (9/2024). Quy định chụp ảnh chưa xác nhận nên không ghi."
+              }
+            }
+          ]
+        },
+        "groupIds": [
+          "van-hoa-di-san"
+        ],
+        "content": {
+          "copyType": "editorial_draft",
+          "introduction": "Đình thần Thắng Tam nằm cùng các không gian thờ tự khác của làng biển, gồm Lăng Ông Nam Hải và Miếu Bà Ngũ Hành. Người đến xem nên phân biệt ba không gian này, thay vì chỉ ghé qua cổng đình.",
+          "distinctiveness": "Một quần thể tín ngưỡng của cư dân làng biển, không phải không gian trưng bày thông thường.",
+          "experiences": [
+            "Quan sát mái ngói, sân đình và các khu mở cho khách; đọc biển giới thiệu nếu có.",
+            "Ghé vào dịp lễ hội để thấy sinh hoạt tín ngưỡng, nhưng giữ khoảng cách với người đang cúng lễ."
+          ],
+          "preparation": [
+            "Ăn mặc lịch sự, nói khẽ và hỏi trước khi chụp ảnh tại khu thờ tự.",
+            "Lịch lễ tính theo âm lịch và được ghi khác nhau giữa các nguồn; kiểm tra với Ban quản lý trước khi đến dự."
+          ]
+        },
+        "location": {
+          "address": {
+            "text": "77A Hoàng Hoa Thám, phường Vũng Tàu, TP. Hồ Chí Minh (Wikipedia tiếng Việt; Lalago, 5/2025; Crystal Bay, 9/2024).",
+            "sourceIds": [
+              "vi_wiki_dinh_thang_tam",
+              "lalago_dinh_thang_tam_2025",
+              "crystalbay_dinh_2024"
+            ],
+            "verification": {
+              "status": "source_checked",
+              "checkedOn": "2026-12-15",
+              "note": "Một blog 8/2024 ghi số 3 Hoàng Hoa Thám và giờ 6:00–18:00, không dùng. Nguồn cũ ghi phường Thắng Tam."
+            }
+          },
+          "coordinateEvidence": {
+            "status": "not_verified",
+            "latitude": 10.340239,
+            "longitude": 107.083051,
+            "pointType": "attraction",
+            "sourceIds": [
+              "wikidata_dinh_thang_tam",
+              "osm_dinh_thang_tam"
+            ],
+            "verifiedOn": "2026-12-15",
+            "verification": {
+              "status": "partial",
+              "checkedOn": "2026-12-15",
+              "note": "Không hiển thị như vị trí đã xác minh; chưa đủ hai nguồn độc lập. Wikidata Q138466306 (không có tham chiếu) và OpenStreetMap (way 221463920) lệch khoảng 10 m. Kiểm tra trên bản đồ; chưa khảo sát thực địa. Wikidata không có tham chiếu, nên chưa đạt hai nguồn độc lập; cần quyết định trước khi giữ verified."
+            }
+          }
+        },
+        "facts": [
+          {
+            "id": "thang-tam-heritage-status",
+            "text": "Đình thần Thắng Tam được công nhận là di tích lịch sử – văn hóa quốc gia ngày 25/3/1991 theo Quyết định 457 của Bộ Văn hóa – Thông tin.",
+            "kind": "source_fact",
+            "sourceIds": [
+              "vi_wiki_dinh_thang_tam"
+            ],
+            "verification": {
+              "status": "source_checked",
+              "checkedOn": "2026-12-15"
+            }
+          },
+          {
+            "id": "thang-tam-founding",
+            "text": "Wikipedia tiếng Việt ghi đình được khởi dựng đầu triều Minh Mạng, năm Canh Thìn (1820); tôn tạo năm 1835 và trùng tu năm 1965.",
+            "kind": "source_fact",
+            "sourceIds": [
+              "vi_wiki_dinh_thang_tam"
+            ],
+            "verification": {
+              "status": "source_checked",
+              "checkedOn": "2026-12-15"
+            }
+          },
+          {
+            "id": "thang-tam-festivals",
+            "text": "Wikipedia tiếng Việt liệt kê ba lễ hội Cầu An, Nghinh Ông và Miếu Bà (tính theo âm lịch). Blog ghi ngày cụ thể khác nhau, ví dụ Nghinh Ông 16–18 tháng 8 âm lịch; cần xác nhận lịch năm.",
+            "kind": "source_fact",
+            "sourceIds": [
+              "vi_wiki_dinh_thang_tam",
+              "crystalbay_dinh_2024",
+              "lalago_dinh_thang_tam_2025"
+            ],
+            "verification": {
+              "status": "source_checked",
+              "checkedOn": "2026-12-15",
+              "note": "Ngày lễ thay đổi theo lịch âm mỗi năm."
+            }
+          },
+          {
+            "id": "thang-tam-compound",
+            "text": "Nguồn VietnamNet dẫn Ban quản lý mô tả quần thể gồm Đình thần Thắng Tam, Miếu Bà Ngũ Hành và Lăng Cá Ông.",
+            "kind": "source_fact",
+            "sourceIds": [
+              "vietnamnet_thangtam_2025"
+            ],
+            "verification": {
+              "status": "partial",
+              "checkedOn": "2026-12-15",
+              "note": "Chưa xác nhận lại với nguồn này; không dùng làm căn cứ."
+            }
+          },
+          {
+            "id": "thang-tam-architecture",
+            "text": "Nguồn này mô tả bốn khu nối tiếp và mái ngói âm dương; thông tin niên đại/lịch lễ cần đối chiếu hồ sơ di tích và Ban quản lý.",
+            "kind": "source_fact",
+            "sourceIds": [
+              "vietnamnet_thangtam_2025"
+            ],
+            "verification": {
+              "status": "partial",
+              "checkedOn": "2026-12-15",
+              "note": "Chưa xác nhận lại với nguồn này; không dùng làm căn cứ."
+            }
+          }
+        ],
+        "media": [
+          {
+            "role": "primary",
+            "file": "images/vung-tau/dinh-thang-tam-2016.webp",
+            "alt": "Sân và ngôi Tiền Hiền của Đình Thắng Tam, mái ngói đỏ và tượng sư đá, ảnh chụp năm 2016.",
+            "width": 1600,
+            "height": 901,
+            "originalWidth": 5472,
+            "originalHeight": 3080,
+            "author": "ixmatex wu",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thang_Tam_communal_house,_Vung_Tau_(31601786266).jpg",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+            "rightsStatus": "approved",
+            "sourceIds": [
+              "vungtau_image_dinh_thang_tam_2016"
+            ],
+            "year": "2016",
+            "note": "Ảnh chụp năm 2016; không khẳng định hiện trạng hôm nay.",
+            "verification": {
+              "status": "verified",
+              "checkedOn": "2026-12-15",
+              "note": "Đã đối chiếu với trang hồ sơ ảnh trên Wikimedia Commons; ảnh được tối ưu WebP, không cắt."
+            }
+          },
+          {
+            "role": "secondary",
+            "file": "images/vung-tau/dinh-thang-tam.webp",
+            "alt": "Cổng vào Đình Thắng Tam, ảnh tư liệu ngày 18 tháng 5 năm 2014.",
+            "width": 1600,
+            "height": 1200,
+            "originalWidth": 2048,
+            "originalHeight": 1536,
+            "author": "Phương Huy",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:%C4%90%C3%ACnh_Th%E1%BA%AFng_Tam_ng%C3%A0y_18_th%C3%A1ng_5_n%C4%83m_2014_(C%E1%BB%95ng_v%C3%A0o).jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "rightsStatus": "approved",
+            "sourceIds": [
+              "vungtau_image_dinh_thang_tam"
+            ],
+            "year": "2014",
+            "note": "Ảnh tư liệu năm 2014; đây là cổng vào đình, không khẳng định hiện trạng.",
+            "verification": {
+              "status": "verified",
+              "checkedOn": "2026-12-15",
+              "note": "Đã đối chiếu với trang hồ sơ ảnh trên Wikimedia Commons; ảnh được tối ưu WebP, không cắt."
+            }
+          }
+        ],
+        "sources": [
+          "vietnamnet_thangtam_2025"
+        ],
+        "verification": {
+          "status": "editorial_research",
+          "checkedOn": "2026-12-12",
+          "note": "Giờ và giá đã đối chiếu nguồn 2024–2025 (chủ yếu blog), chưa xác nhận với Ban quản lý; chưa đủ nguồn độc lập để coi là vị trí đã xác minh, nên chỉ hiện liên kết tìm theo tên; ảnh đã duyệt ở media."
+        }
+      }
     ],
-    sources: [
-      {"id": "vungtau_image_bai_sau_2023", "title": "Bờ biển Bãi Sau gần Hòn Bà, Vũng Tàu.", "publisher": "Wikimedia Commons", "url": "https://commons.wikimedia.org/wiki/File:%E1%BA%A2nh_%C4%91%E1%BA%B9p_V%C5%A9ng_T%C3%A0u_-_Bi%E1%BB%83n_b%C3%A3i_sau_-_G%E1%BA%A7n_H%C3%B2n_B%C3%A0.jpg", "checkedOn": "2026-12-16", "scope": "Ảnh tư liệu; ghi đúng năm chụp, không mô tả hiện trạng sau chỉnh trang."},
-      {"id": "vungtau_image_bai_truoc_2022", "title": "Vịnh Bãi Trước nhìn từ Núi Lớn, Vũng Tàu.", "publisher": "Wikimedia Commons", "url": "https://commons.wikimedia.org/wiki/File:Bai_Truoc_Vung_Tau.jpg", "checkedOn": "2026-12-16", "scope": "Ảnh tư liệu; ghi đúng năm chụp, không mô tả hiện trạng sau chỉnh trang."},
-      {"id": "vungtau_image_tam_thang_2026", "title": "Tháp Tam Thắng nhìn từ phía quảng trường Vũng Tàu.", "publisher": "Wikimedia Commons", "url": "https://commons.wikimedia.org/wiki/File:Th%C3%A1p_Tam_Th%E1%BA%AFng,_chi%E1%BB%81u_17-01-2026.png", "checkedOn": "2026-12-16", "scope": "Giấy phép trên hồ sơ áp dụng cho ảnh; dùng để giới thiệu địa danh, không dùng cho quảng cáo hay thương mại."},
-      {"id": "vungtau_image_tuong_chua_2026", "title": "Tượng Chúa Kitô Vua từ trên cao, phía sau là sườn núi và phố Vũng Tàu.", "publisher": "Wikimedia Commons", "url": "https://commons.wikimedia.org/wiki/File:%E1%BA%A2nh_ch%E1%BB%A5p_t%E1%BB%AB_tr%C3%AAn_cao_T%C6%B0%E1%BB%A3ng_Ch%C3%BAa_Kit%C3%B4_Vua_TPVT_05022026.jpg", "checkedOn": "2026-12-16", "scope": "Giấy phép trên hồ sơ áp dụng cho ảnh; dùng để giới thiệu địa danh, không dùng cho quảng cáo hay thương mại."},
-      {"id":"vungtau_image_bai_sau_2013_balou46","title":"VN-vungtau-bai-sau-1.jpg (Strand Vung Tau)","publisher":"Wikimedia Commons","url":"https://commons.wikimedia.org/wiki/File:VN-vungtau-bai-sau-1.jpg","checkedOn":"2026-12-15","scope":"Ảnh tư liệu Bãi Sau, chụp năm 2013 (Commons ghi ngày 2/3/2013); tác giả Balou46, CC BY-SA 3.0; đã giảm kích thước và chuyển WebP."},
-      {"id":"vungtau_image_bai_truoc_2011_huu_son","title":"Bai Truoc, Vung Tau.jpg (Bãi Trước)","publisher":"Wikimedia Commons","url":"https://commons.wikimedia.org/wiki/File:Bai_Truoc,_Vung_Tau.jpg","checkedOn":"2026-12-15","scope":"Ảnh tư liệu Bãi Trước; năm 2011 là năm đăng ảnh gốc lên Wikipedia tiếng Việt, chưa xác nhận là năm chụp; tác giả Hữu Sơn, public domain; đã giảm kích thước và chuyển WebP."},
-      {"id":"vungtau_image_tuong_chua_2013_balou46","title":"VN-vungtau-christus-statue.jpg (Christus-Statue, Vung Tau)","publisher":"Wikimedia Commons","url":"https://commons.wikimedia.org/wiki/File:VN-vungtau-christus-statue.jpg","checkedOn":"2026-12-15","scope":"Ảnh tư liệu Tượng Chúa Kitô Vua, chụp năm 2013 (Commons ghi ngày 2/3/2013); tác giả Balou46, CC BY-SA 3.0; đã giảm kích thước và chuyển WebP."},
+    "sources": [
       {
-        id: 'vnat_vung_tau_48h',
-        title: 'What to do in Vung Tau in 48 hours?',
-        publisher: 'Vietnam National Authority of Tourism',
-        url: 'https://vietnamtourism.gov.vn/en/post/19933',
-        publishedOn: '2024-05-05',
-        checkedOn: '2026-12-12',
-        scope: 'Chưa xác nhận lại thông tin hiện hành. Bãi biển, Bạch Dinh và gợi ý chuyến ngắn ngày; thông tin vận hành trong bài không được coi là hiện hành.',
+        "id": "vungtau_image_bai_sau_2023",
+        "title": "Bờ biển Bãi Sau gần Hòn Bà, Vũng Tàu.",
+        "publisher": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:%E1%BA%A2nh_%C4%91%E1%BA%B9p_V%C5%A9ng_T%C3%A0u_-_Bi%E1%BB%83n_b%C3%A3i_sau_-_G%E1%BA%A7n_H%C3%B2n_B%C3%A0.jpg",
+        "checkedOn": "2026-12-16",
+        "scope": "Ảnh tư liệu; ghi đúng năm chụp, không mô tả hiện trạng sau chỉnh trang."
       },
       {
-        id: 'bai_sau_safety_2025',
-        title: 'Bãi Sau sẵn sàng đón khách dịp lễ 30/4',
-        publisher: 'Báo Bà Rịa–Vũng Tàu',
-        url: 'https://baobariavungtau.com.vn/du-lich/202504/bai-sau-san-sang-don-khach-dip-le-304-15-1040134/index.htm',
-        publishedOn: '2025-04',
-        checkedOn: '2026-12-12',
-        scope: 'Chưa xác nhận lại thông tin hiện hành. Tường thuật an toàn/cứu hộ theo thời điểm bài viết; không phải hướng dẫn hiện thời.',
+        "id": "vungtau_image_bai_truoc_2022",
+        "title": "Vịnh Bãi Trước nhìn từ Núi Lớn, Vũng Tàu.",
+        "publisher": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:Bai_Truoc_Vung_Tau.jpg",
+        "checkedOn": "2026-12-16",
+        "scope": "Ảnh tư liệu; ghi đúng năm chụp, không mô tả hiện trạng sau chỉnh trang."
       },
       {
-        id: 'tamthang_sggp_2025',
-        title: 'Tháp Tam Thắng Vũng Tàu – kỷ lục thần tốc trong 75 ngày',
-        publisher: 'Báo Sài Gòn Giải Phóng',
-        url: 'https://www.sggp.org.vn/thap-tam-thang-vung-tau-ky-luc-than-toc-trong-75-ngay-post811202.html',
-        publishedOn: '2025-09-01',
-        checkedOn: '2026-12-12',
-        scope: 'Ngày khánh thành, mô tả tháp và số liệu kiến trúc được báo chí nêu.',
+        "id": "vungtau_image_tam_thang_2026",
+        "title": "Tháp Tam Thắng nhìn từ phía quảng trường Vũng Tàu.",
+        "publisher": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:Th%C3%A1p_Tam_Th%E1%BA%AFng,_chi%E1%BB%81u_17-01-2026.png",
+        "checkedOn": "2026-12-16",
+        "scope": "Giấy phép trên hồ sơ áp dụng cho ảnh; dùng để giới thiệu địa danh, không dùng cho quảng cáo hay thương mại."
       },
       {
-        id: 'tamthang_tinnhanh_2025',
-        title: 'Biểu tượng mới của Vũng Tàu được kiến tạo bởi Sun Group và nhân tài kiến trúc châu Âu',
-        publisher: 'Tin nhanh Chứng khoán',
-        url: 'https://www.tinnhanhchungkhoan.vn/bieu-tuong-moi-cua-vung-tau-duoc-kien-tao-boi-sun-group-va-nhan-tai-kien-truc-chau-au-post376061.html',
-        publishedOn: '2025-09-05',
-        checkedOn: '2026-12-12',
-        scope: 'Mô tả công trình/tiện ích khi khánh thành; không xác nhận tình trạng vận hành hiện nay.',
+        "id": "vungtau_image_tuong_chua_2026",
+        "title": "Tượng Chúa Kitô Vua từ trên cao, phía sau là sườn núi và phố Vũng Tàu.",
+        "publisher": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:%E1%BA%A2nh_ch%E1%BB%A5p_t%E1%BB%AB_tr%C3%AAn_cao_T%C6%B0%E1%BB%A3ng_Ch%C3%BAa_Kit%C3%B4_Vua_TPVT_05022026.jpg",
+        "checkedOn": "2026-12-16",
+        "scope": "Giấy phép trên hồ sơ áp dụng cho ảnh; dùng để giới thiệu địa danh, không dùng cho quảng cáo hay thương mại."
       },
       {
-        id: 'vnat_city_vung_tau_2021',
-        title: 'Thành phố Vũng Tàu (Bà Rịa - Vũng Tàu) hướng đến đô thị du lịch của cả nước',
-        publisher: 'Vietnam National Authority of Tourism',
-        url: 'https://vietnamtourism.gov.vn/post/36929',
-        publishedOn: '2021-06-20',
-        checkedOn: '2026-12-12',
-        scope: 'Chưa xác nhận lại thông tin hiện hành. Mô tả Bãi Trước/Bãi Sau và một số di tích; dữ kiện hành chính/vận hành cũ không được coi là hiện hành.',
+        "id": "vungtau_image_bai_sau_2013_balou46",
+        "title": "VN-vungtau-bai-sau-1.jpg (Strand Vung Tau)",
+        "publisher": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:VN-vungtau-bai-sau-1.jpg",
+        "checkedOn": "2026-12-15",
+        "scope": "Ảnh tư liệu Bãi Sau, chụp năm 2013 (Commons ghi ngày 2/3/2013); tác giả Balou46, CC BY-SA 3.0; đã giảm kích thước và chuyển WebP."
       },
       {
-        id: 'vnat_doi_con_heo_2019',
-        title: 'Ba Ria-Vung Tau: New destination for visitors',
-        publisher: 'Vietnam National Authority of Tourism',
-        url: 'https://vietnamtourism.gov.vn/en/post/13849',
-        publishedOn: '2019-05-12',
-        checkedOn: '2026-12-12',
-        scope: 'Chưa xác nhận lại thông tin hiện hành. VNAT nhắc Hải đăng như biểu tượng và điểm nhìn; không dùng như xác nhận mở cửa hoặc access hiện tại.',
+        "id": "vungtau_image_bai_truoc_2011_huu_son",
+        "title": "Bai Truoc, Vung Tau.jpg (Bãi Trước)",
+        "publisher": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:Bai_Truoc,_Vung_Tau.jpg",
+        "checkedOn": "2026-12-15",
+        "scope": "Ảnh tư liệu Bãi Trước; năm 2011 là năm đăng ảnh gốc lên Wikipedia tiếng Việt, chưa xác nhận là năm chụp; tác giả Hữu Sơn, public domain; đã giảm kích thước và chuyển WebP."
       },
       {
-        id: 'ba_vung_tau_hai_ngay_2024',
-        title: 'Hai ngày rong ruổi ở Vũng Tàu',
-        publisher: 'Báo Bà Rịa–Vũng Tàu',
-        url: 'https://www.baobariavungtau.com.vn/du-lich/202407/hai-ngay-rong-ruoi-o-vung-tau-1016664/index.htm',
-        publishedOn: '2024-07',
-        checkedOn: '2026-12-12',
-        scope: 'Chưa xác nhận lại thông tin hiện hành. Nguồn phát hiện/ghép hành trình và điểm đến; không thay xác minh thực tế.',
+        "id": "vungtau_image_tuong_chua_2013_balou46",
+        "title": "VN-vungtau-christus-statue.jpg (Christus-Statue, Vung Tau)",
+        "publisher": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:VN-vungtau-christus-statue.jpg",
+        "checkedOn": "2026-12-15",
+        "scope": "Ảnh tư liệu Tượng Chúa Kitô Vua, chụp năm 2013 (Commons ghi ngày 2/3/2013); tác giả Balou46, CC BY-SA 3.0; đã giảm kích thước và chuyển WebP."
       },
       {
-        id: 'vietnamnet_thangtam_2025',
-        title: 'Ngôi đình hơn 200 tuổi gắn với lịch sử khai phá vùng biển nổi tiếng Việt Nam',
-        publisher: 'VietnamNet',
-        url: 'https://vietnamnet.vn/ngoi-dinh-hon-200-tuoi-gan-voi-lich-su-khai-pha-vung-bien-noi-tieng-viet-nam-2430305.html',
-        publishedOn: '2025-08-11',
-        checkedOn: '2026-12-12',
-        scope: 'Chưa xác nhận lại thông tin hiện hành. Thông tin lịch sử/kiến trúc có dẫn Ban quản lý; chưa thay hồ sơ di tích/trao đổi trực tiếp.',
+        "id": "vnat_vung_tau_48h",
+        "title": "What to do in Vung Tau in 48 hours?",
+        "publisher": "Vietnam National Authority of Tourism",
+        "url": "https://vietnamtourism.gov.vn/en/post/19933",
+        "publishedOn": "2024-05-05",
+        "checkedOn": "2026-12-12",
+        "scope": "Chưa xác nhận lại thông tin hiện hành. Bãi biển, Bạch Dinh và gợi ý chuyến ngắn ngày; thông tin vận hành trong bài không được coi là hiện hành."
       },
-      { id: 'vungtau_image_bach_dinh', title: 'Ảnh bach-dinh trên Wikimedia Commons', publisher: 'Wikimedia Commons', url: 'https://commons.wikimedia.org/wiki/File:Bach_dinh,_duong_Tran_phu,_tp_Vung_tau,_Vietnam_-_panoramio.jpg', publishedOn: '2014', checkedOn: '2026-12-15', scope: 'trungydang; CC BY 3.0; đối chiếu với trang hồ sơ ảnh trên Wikimedia Commons.' },
-      { id: 'vungtau_image_hai_dang_2012', title: 'Vung Tau lighthouse.JPG', publisher: 'Wikimedia Commons', url: "https://commons.wikimedia.org/wiki/File:Vung_Tau_lighthouse.JPG", publishedOn: '2012-12-03', checkedOn: '2026-12-15', scope: 'BrightRaven; CC BY 3.0; ảnh tư liệu, đã giảm kích thước và chuyển WebP.' },
-      { id: 'vungtau_image_hai_dang', title: 'Ảnh hai-dang-vung-tau trên Wikimedia Commons', publisher: 'Wikimedia Commons', url: 'https://commons.wikimedia.org/wiki/File:H%E1%BA%A3i_%C4%91%C4%83ng_V%C5%A9ng_T%C3%A0u.JPG', publishedOn: '2010', checkedOn: '2026-12-15', scope: 'Hoangvantoanajc; CC BY-SA 3.0; đối chiếu với trang hồ sơ ảnh trên Wikimedia Commons.' },
-      { id: 'vungtau_image_nghinh_phong', title: 'Ảnh mui-nghinh-phong trên Wikimedia Commons', publisher: 'Wikimedia Commons', url: 'https://commons.wikimedia.org/wiki/File:M%C5%A9i_Nghinh_Phong.JPG', publishedOn: '2010', checkedOn: '2026-12-15', scope: 'Hoangvantoanajc; CC BY-SA 3.0; đối chiếu với trang hồ sơ ảnh trên Wikimedia Commons.' },
-      { id: 'vungtau_image_dinh_thang_tam', title: 'Ảnh dinh-than-thang-tam trên Wikimedia Commons', publisher: 'Wikimedia Commons', url: 'https://commons.wikimedia.org/wiki/File:%C4%90%C3%ACnh_Th%E1%BA%AFng_Tam_ng%C3%A0y_18_th%C3%A1ng_5_n%C4%83m_2014_(C%E1%BB%95ng_v%C3%A0o).jpg', publishedOn: '2014', checkedOn: '2026-12-15', scope: 'Phương Huy; CC BY-SA 4.0; đối chiếu với trang hồ sơ ảnh trên Wikimedia Commons.' },
-      { id: 'vungtau_image_bach_dinh_2013', title: 'File:VN-vungtau-bach-dinh-1.jpg trên Wikimedia Commons', publisher: 'Wikimedia Commons', url: 'https://commons.wikimedia.org/wiki/File:VN-vungtau-bach-dinh-1.jpg', publishedOn: '2013-03-02', checkedOn: '2026-12-15', scope: 'Balou46; CC BY-SA 3.0; đối chiếu với trang hồ sơ ảnh trên Wikimedia Commons.' },
-      { id: 'vungtau_image_dinh_thang_tam_2016', title: 'File:Thang Tam communal house, Vung Tau (31601786266).jpg trên Wikimedia Commons', publisher: 'Wikimedia Commons', url: 'https://commons.wikimedia.org/wiki/File:Thang_Tam_communal_house,_Vung_Tau_(31601786266).jpg', publishedOn: '2016-12-03', checkedOn: '2026-12-15', scope: 'ixmatex wu (Flickr); CC BY 2.0; đối chiếu với trang hồ sơ ảnh trên Wikimedia Commons.' },
-      { id: 'vungtau_image_nghinh_phong_2026', title: 'File:Mũi Nghinh Phong 05022026.jpg trên Wikimedia Commons', publisher: 'Wikimedia Commons', url: 'https://commons.wikimedia.org/wiki/File:M%C5%A9i_Nghinh_Phong_05022026.jpg', publishedOn: '2026-05-02', checkedOn: '2026-12-15', scope: 'Chuhai07; CC0 1.0; đối chiếu với trang hồ sơ ảnh trên Wikimedia Commons.' },
-      { id: 'donatourist_bach_dinh_2026', title: 'Bạch Dinh – Ngôi biệt thự tráng lệ, biểu tượng của lịch sử', publisher: 'Donatourist', url: 'https://donatourist.com/bach-dinh-ngoi-biet-thu-trang-le-bieu-tuong-cua-lich-su', publishedOn: '2026-02-10', checkedOn: '2026-12-15', scope: 'Số 4–6 Trần Phú; giờ 7:00–17:00; giá gửi xe. Bài tự nêu có thể thay đổi.' },
-      { id: 'ghienvungtau_bach_dinh_2025', title: 'Review Bạch Dinh Vũng Tàu – Biệt thự Pháp cổ giữa lòng phố biển', publisher: 'Ghiền Vũng Tàu', url: 'https://ghienvungtau.com/bach-dinh-vung-tau/', publishedOn: '2025-05-23', checkedOn: '2026-12-15', scope: 'Giờ mở cửa có nghỉ trưa 11:30–13:30 (khác với Donatourist); chỉ là blog.' },
-      { id: 'vi_wiki_bach_dinh', title: 'Bạch Dinh – Wikipedia tiếng Việt', publisher: 'Wikipedia tiếng Việt', url: 'https://vi.wikipedia.org/wiki/B%E1%BA%A1ch_Dinh', checkedOn: '2026-12-15', scope: 'Lịch sử xây dựng 1898–1902, xếp hạng di tích 4/8/1992, 146 bậc, 3 tầng. Không dùng cho giờ/giá hiện hành.' },
-      { id: 'vi_wiki_tuong_chua', title: 'Tượng Chúa Kitô Vua (Vũng Tàu) – Wikipedia tiếng Việt', publisher: 'Wikipedia tiếng Việt', url: 'https://vi.wikipedia.org/wiki/T%C6%B0%E1%BB%A3ng_Ch%C3%BAa_Kit%C3%B4_Vua_(V%C5%A9ng_T%C3%A0u)', checkedOn: '2026-12-15', scope: 'Lịch sử khởi công 1972–1974, khánh thành 1/12/1995, tọa độ 10°19′35″B 107°05′02″Đ.' },
-      { id: 'vi_wiki_hai_dang', title: 'Hải đăng Vũng Tàu – Wikipedia tiếng Việt', publisher: 'Wikipedia tiếng Việt', url: 'https://vi.wikipedia.org/wiki/H%E1%BA%A3i_%C4%91%C4%83ng_V%C5%A9ng_T%C3%A0u', checkedOn: '2026-12-15', scope: 'Khánh thành 15/8/1862; tháp 18 m. Tọa độ trong hộp thông tin ghi sai vị trí nên không dùng.' },
-      { id: 'vi_wiki_dinh_thang_tam', title: 'Đình thần Thắng Tam – Wikipedia tiếng Việt', publisher: 'Wikipedia tiếng Việt', url: 'https://vi.wikipedia.org/wiki/%C4%90%C3%ACnh_th%E1%BA%A7n_Th%E1%BA%AFng_Tam', checkedOn: '2026-12-15', scope: 'Địa chỉ 77A Hoàng Hoa Thám; xếp hạng 25/3/1991 (QĐ 457); khởi dựng 1820; trùng tu 1965; lễ hội chính.' },
-      { id: 'wikidata_hai_dang', title: 'Vũng Tàu Lighthouse (Q16480605) – Wikidata', publisher: 'Wikidata', url: 'https://www.wikidata.org/wiki/Q16480605', checkedOn: '2026-12-15', scope: 'Tọa độ hải đăng; tham chiếu ghi nhập từ Wikipedia tiếng Việt, chưa đủ độc lập.' },
-      { id: 'wikidata_dinh_thang_tam', title: 'Thắng Tam communal house (Q138466306) – Wikidata', publisher: 'Wikidata', url: 'https://www.wikidata.org/wiki/Q138466306', checkedOn: '2026-12-15', scope: 'Tọa độ 10,340239; 107,083051. Không có tham chiếu; dùng cùng OpenStreetMap để đối chiếu.' },
-      { id: 'osm_tuong_chua', title: 'Christ of Vung Tau – OpenStreetMap (way 235008112)', publisher: 'OpenStreetMap', url: 'https://www.openstreetmap.org/way/235008112', checkedOn: '2026-12-15', scope: 'Tọa độ điểm tượng 10,3265017; 107,0845208; đối chiếu với Wikipedia tiếng Việt.' },
-      { id: 'osm_hai_dang', title: 'Vung Tau Lighthouse – OpenStreetMap (way 229301316)', publisher: 'OpenStreetMap', url: 'https://www.openstreetmap.org/way/229301316', checkedOn: '2026-12-15', scope: 'Tọa độ 10,3341077; 107,0776554; khớp Wikidata trong khoảng 1 m nhưng chưa đủ nguồn độc lập.' },
-      { id: 'osm_dinh_thang_tam', title: 'Thang Tam communal house – OpenStreetMap (way 221463920)', publisher: 'OpenStreetMap', url: 'https://www.openstreetmap.org/way/221463920', checkedOn: '2026-12-15', scope: 'Tọa độ 10,3403396; 107,0831087; lệch khoảng 10 m so với Wikidata.' },
-      { id: 'google_maps_bach_dinh_2026', title: 'Bạch Dinh – Google Maps (kết quả tìm kiếm)', publisher: 'Google Maps', url: 'https://www.google.com/maps/search/?api=1&query=B%E1%BA%A1ch%20Dinh%2C%20V%C5%A9ng%20T%C3%A0u', checkedOn: '2026-12-15', scope: 'Hồ sơ bản đồ ghi giờ khác các nguồn khác; không dùng làm giờ chính thức.' },
-      { id: 'google_maps_dinh_thang_tam_2026', title: 'Đình Thắng Tam – Google Maps (kết quả tìm kiếm)', publisher: 'Google Maps', url: 'https://www.google.com/maps/search/?api=1&query=%C4%90%C3%ACnh%20th%E1%BA%A7n%20Th%E1%BA%AFng%20Tam%2C%20V%C5%A9ng%20T%C3%A0u', checkedOn: '2026-12-15', scope: 'Hồ sơ bản đồ ghi giờ khác các nguồn khác; không dùng làm giờ chính thức.' },
-      { id: 'vinwonders_tuong_chua_2025', title: 'Tượng đài Chúa Kito – Điểm đến không thể bỏ qua tại Vũng Tàu', publisher: 'VinWonders', url: 'https://vinwonders.com/vi/wonderpedia/news/tuong-dai-chua-kito-vung-tau/', publishedOn: '2025-08-05', checkedOn: '2026-12-15', scope: 'Chưa xác nhận lại thông tin hiện hành. Chỉ nêu trong ghi chú mâu thuẫn về năm khánh thành; không dùng làm căn cứ giờ/giá.' },
-      { id: 'vnguide_tuong_chua', title: 'Tượng Chúa Kitô Vua Vũng Tàu – leo Núi Nhỏ ngắm biển từ vai Chúa', publisher: 'VnGuide', url: 'https://vnguide.vn/entertainment/jesus-christ-statue-vung-tau-11950036', checkedOn: '2026-12-15', scope: 'Quy định trang phục, 133 bậc trong tượng, khu leo có thể đóng khi mưa lớn. Ngày đăng không rõ.' },
-      { id: 'vutago_tuong_chua_2026', title: 'Tượng chúa Kito Vũng Tàu: Kinh nghiệm đi và lưu ý gì?', publisher: 'VUTAGO', url: 'https://vutago.vn/tuong-chua-kito-vung-tau/', publishedOn: '2026-07-22', checkedOn: '2026-12-15', scope: 'Giờ 7:00–17:00 có nghỉ trưa; bỏ giày dép và túi xách bên ngoài. Bài tự nêu có thể thay đổi.' },
-      { id: 'vesun_tuong_chua_2026', title: 'Chinh Phục Tượng Chúa Kito Vua & Hải Đăng Vũng Tàu 2026', publisher: 'Vesun World Vũng Tàu', url: 'https://vesunworldvungtau.com/chinh-phuc-tuong-chua-kito-vua-va-ngon-hai-dang-vung-tau/', publishedOn: '2026-01-20', checkedOn: '2026-12-15', scope: 'Giờ 7:00–11:30 và 13:30–17:00; bỏ giày và nón khi vào trong tượng.' },
-      { id: 'vungtau_travel_hai_dang_2026', title: 'Hải Đăng Vũng Tàu: Tham Quan, Check-In & Kinh Nghiệm A-Z', publisher: 'vungtau.travel', url: 'https://vungtau.travel/dia-diem-du-lich/hai-dang', publishedOn: '2026-05-19', checkedOn: '2026-12-15', scope: 'Địa chỉ 40 Hải Đăng; khuôn viên 7:00–22:00; tháp 7:30–17:00; miễn phí vào cổng; đường dốc và cua gắt.' },
-      { id: 'intour_hai_dang_2026', title: 'Hải Đăng Vũng Tàu: Kinh Nghiệm Du Lịch, Đường Đi & Lưu Ý Tham Quan', publisher: 'INTOUR', url: 'https://intour.com.vn/cam-nang-du-lich/hai-dang-vung-tau.html', publishedOn: '2026-01-06', checkedOn: '2026-12-15', scope: 'Nguồn mô tả lịch sử, kiến trúc và 55 bậc xoắn ốc. Phí gửi xe và giờ mở cửa chưa được xác nhận.' },
-      { id: 'lalago_dinh_thang_tam_2025', title: 'Viếng Đình Thần Thắng Tam Vũng Tàu: Cầu bình an, tài lộc cho năm mới', publisher: 'Lalago', url: 'https://lalago.vn/dinh-than-thang-tam/', publishedOn: '2025-05-12', checkedOn: '2026-12-15', scope: 'Địa chỉ 77A Hoàng Hoa Thám; giờ 7:00–11:30 và 13:30–17:00; miễn phí; quy định chụp ảnh.' },
-      { id: 'crystalbay_dinh_2024', title: 'Đình thần Thắng Tam (Vũng Tàu): Hơn cả một điểm đến tâm linh', publisher: 'Crystal Bay', url: 'https://crystalbay.com/dinh-than-thang-tam-vung-tau-hon-ca-mot-diem-den-tam-linh-n51215.html', publishedOn: '2024-09-13', checkedOn: '2026-12-15', scope: 'Giờ 7:00–11:30 và 13:30–17:00; lễ hội Nghinh Ông 16–18 tháng 8 âm lịch; quy định trang phục và chụp ảnh.' },
-      { id: 'crystalbay_top10_2024', title: 'Top 10 điểm đến tâm linh nổi tiếng ở thành phố Vũng Tàu', publisher: 'Crystal Bay', url: 'https://crystalbay.com/top-10-diem-den-tam-linh-noi-tieng-o-thanh-pho-vung-tau-n51007.html', publishedOn: '2024-08-27', checkedOn: '2026-12-15', scope: 'Chưa xác nhận lại thông tin hiện hành. Ghi giờ 6:00–18:00 và địa chỉ số 3 Hoàng Hoa Thám, khác các nguồn khác; chỉ dùng để ghi nhận mâu thuẫn.' },
-      { id: 'nq_29_2026_hdnd', title: 'Nghị quyết 29/2026/NQ-HĐND quy định phí tham quan di tích lịch sử và các bảo tàng do Sở Văn hóa và Thể thao TP. Hồ Chí Minh quản lý (PDF, Công báo 303+304)', publisher: 'HĐND TP. Hồ Chí Minh', url: 'https://tphcm.cdnchinhphu.vn/document/2026/10/8/292026nq-hdnd-17914300272591444856588.pdf#page=2', publishedOn: '2026-08-27', checkedOn: '2026-12-15', scope: 'Điều 2.2: Bạch Dinh 30.000 đồng/người/lượt. Điều 3.1 a, b: miễn phí trẻ em, học sinh, sinh viên. Điều 6.1: hiệu lực từ 01/10/2026. Chỉ là phí vé, không gồm gửi xe.' },
-      { id: 'nq_29_2026_trang_van_ban', title: 'Văn bản số 29/2026/NQ-HĐND – Cổng văn bản điều hành TP. Hồ Chí Minh', publisher: 'Văn phòng UBND TP. Hồ Chí Minh', url: 'https://tphcm.chinhphu.vn/van-ban-dieu-hanh/5285.htm', publishedOn: '2026-08-27', checkedOn: '2026-12-15', scope: 'Xác nhận số ký hiệu, ngày ban hành 27/08/2026 và ngày có hiệu lực 01/10/2026.' },
-      { id: "baovanhoa_thuy_van_2025", title: "Tháp Tam Thắng chính thức mở cửa, đánh thức không gian biển Thùy Vân", publisher: "Báo Văn Hóa", url: "https://baovanhoa.vn/du-lich/thap-tam-thang-chinh-thuc-mo-cua-danh-thuc-khong-gian-bien-thuy-van-190046.html", checkedOn: '2026-12-15', scope: "Khánh thành dự án chỉnh trang Thùy Vân ngày 19/12/2025." },
-      { id: "baovanhoa_tam_thang_quoc_khanh", title: "Tháp Tam Thắng Vũng Tàu: những cột trụ hướng ra biển", publisher: "Báo Văn Hóa", url: "https://baovanhoa.vn/thap-tam-thang-vung-tau-ky-luc-than-toc-trong-75-ngay-165344.html", checkedOn: '2026-12-15', scope: "Mốc khánh thành quảng trường ngày 2/9/2025 và kiến trúc 143 trụ." },
-      { id: "ttbc_hcm_bai_truoc_2026", title: "Vũng Tàu chỉnh trang công viên Bãi Trước", publisher: "Trung tâm Báo chí TP.HCM", url: "https://ttbc-hcm.gov.vn/vung-tau-chinh-trang-cong-vien-bai-truoc-lam-moi-quang-truong-trung-tam-1022650.html", checkedOn: '2026-12-15', scope: "Kế hoạch chỉnh trang, dự kiến đưa công viên vào phục vụ từ 1/1/2027." },
-      { id: "kitovungtau_lich_su", title: "Lịch sử hình thành, phát triển", publisher: "Trung tâm Hành hương Chúa Kitô Vua", url: "https://kitovungtau.com/page/lich-su-hinh-thanh-phat-trien.html", checkedOn: '2026-12-15', scope: "Trang chính thức của đơn vị quản lý về quá trình khởi công và làm phép khánh thành tượng." },
-      { id: 'kitovungtau_noi_quy', title: 'Nội quy Khách tham quan – Trung tâm Hành hương Chúa Kitô Vua', publisher: 'Trung tâm Hành hương Chúa Kitô Vua', url: 'https://kitovungtau.com/page/noi-quy-khach-tham-quan.html', checkedOn: '2026-12-15', scope: 'Trang phục lịch sự, kín đáo; có hướng dẫn trang phục vào tượng; có nút Chỉ Đường đến tượng. Trang không ghi giờ tham quan; lịch Thánh lễ và chầu không dùng để suy giờ.' },
-    ],
+      {
+        "id": "bai_sau_safety_2025",
+        "title": "Bãi Sau sẵn sàng đón khách dịp lễ 30/4",
+        "publisher": "Báo Bà Rịa–Vũng Tàu",
+        "url": "https://baobariavungtau.com.vn/du-lich/202504/bai-sau-san-sang-don-khach-dip-le-304-15-1040134/index.htm",
+        "publishedOn": "2025-04",
+        "checkedOn": "2026-12-12",
+        "scope": "Chưa xác nhận lại thông tin hiện hành. Tường thuật an toàn/cứu hộ theo thời điểm bài viết; không phải hướng dẫn hiện thời."
+      },
+      {
+        "id": "tamthang_sggp_2025",
+        "title": "Tháp Tam Thắng Vũng Tàu – kỷ lục thần tốc trong 75 ngày",
+        "publisher": "Báo Sài Gòn Giải Phóng",
+        "url": "https://www.sggp.org.vn/thap-tam-thang-vung-tau-ky-luc-than-toc-trong-75-ngay-post811202.html",
+        "publishedOn": "2025-09-01",
+        "checkedOn": "2026-12-12",
+        "scope": "Ngày khánh thành, mô tả tháp và số liệu kiến trúc được báo chí nêu."
+      },
+      {
+        "id": "tamthang_tinnhanh_2025",
+        "title": "Biểu tượng mới của Vũng Tàu được kiến tạo bởi Sun Group và nhân tài kiến trúc châu Âu",
+        "publisher": "Tin nhanh Chứng khoán",
+        "url": "https://www.tinnhanhchungkhoan.vn/bieu-tuong-moi-cua-vung-tau-duoc-kien-tao-boi-sun-group-va-nhan-tai-kien-truc-chau-au-post376061.html",
+        "publishedOn": "2025-09-05",
+        "checkedOn": "2026-12-12",
+        "scope": "Mô tả công trình/tiện ích khi khánh thành; không xác nhận tình trạng vận hành hiện nay."
+      },
+      {
+        "id": "vnat_city_vung_tau_2021",
+        "title": "Thành phố Vũng Tàu (Bà Rịa - Vũng Tàu) hướng đến đô thị du lịch của cả nước",
+        "publisher": "Vietnam National Authority of Tourism",
+        "url": "https://vietnamtourism.gov.vn/post/36929",
+        "publishedOn": "2021-06-20",
+        "checkedOn": "2026-12-12",
+        "scope": "Chưa xác nhận lại thông tin hiện hành. Mô tả Bãi Trước/Bãi Sau và một số di tích; dữ kiện hành chính/vận hành cũ không được coi là hiện hành."
+      },
+      {
+        "id": "vnat_doi_con_heo_2019",
+        "title": "Ba Ria-Vung Tau: New destination for visitors",
+        "publisher": "Vietnam National Authority of Tourism",
+        "url": "https://vietnamtourism.gov.vn/en/post/13849",
+        "publishedOn": "2019-05-12",
+        "checkedOn": "2026-12-12",
+        "scope": "Chưa xác nhận lại thông tin hiện hành. VNAT nhắc Hải đăng như biểu tượng và điểm nhìn; không dùng như xác nhận mở cửa hoặc access hiện tại."
+      },
+      {
+        "id": "ba_vung_tau_hai_ngay_2024",
+        "title": "Hai ngày rong ruổi ở Vũng Tàu",
+        "publisher": "Báo Bà Rịa–Vũng Tàu",
+        "url": "https://www.baobariavungtau.com.vn/du-lich/202407/hai-ngay-rong-ruoi-o-vung-tau-1016664/index.htm",
+        "publishedOn": "2024-07",
+        "checkedOn": "2026-12-12",
+        "scope": "Chưa xác nhận lại thông tin hiện hành. Nguồn phát hiện/ghép hành trình và điểm đến; không thay xác minh thực tế."
+      },
+      {
+        "id": "vietnamnet_thangtam_2025",
+        "title": "Ngôi đình hơn 200 tuổi gắn với lịch sử khai phá vùng biển nổi tiếng Việt Nam",
+        "publisher": "VietnamNet",
+        "url": "https://vietnamnet.vn/ngoi-dinh-hon-200-tuoi-gan-voi-lich-su-khai-pha-vung-bien-noi-tieng-viet-nam-2430305.html",
+        "publishedOn": "2025-08-11",
+        "checkedOn": "2026-12-12",
+        "scope": "Chưa xác nhận lại thông tin hiện hành. Thông tin lịch sử/kiến trúc có dẫn Ban quản lý; chưa thay hồ sơ di tích/trao đổi trực tiếp."
+      },
+      {
+        "id": "vungtau_image_bach_dinh",
+        "title": "Ảnh bach-dinh trên Wikimedia Commons",
+        "publisher": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:Bach_dinh,_duong_Tran_phu,_tp_Vung_tau,_Vietnam_-_panoramio.jpg",
+        "publishedOn": "2014",
+        "checkedOn": "2026-12-15",
+        "scope": "trungydang; CC BY 3.0; đối chiếu với trang hồ sơ ảnh trên Wikimedia Commons."
+      },
+      {
+        "id": "vungtau_image_hai_dang_2012",
+        "title": "Vung Tau lighthouse.JPG",
+        "publisher": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:Vung_Tau_lighthouse.JPG",
+        "publishedOn": "2012-12-03",
+        "checkedOn": "2026-12-15",
+        "scope": "BrightRaven; CC BY 3.0; ảnh tư liệu, đã giảm kích thước và chuyển WebP."
+      },
+      {
+        "id": "vungtau_image_hai_dang",
+        "title": "Ảnh hai-dang-vung-tau trên Wikimedia Commons",
+        "publisher": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:H%E1%BA%A3i_%C4%91%C4%83ng_V%C5%A9ng_T%C3%A0u.JPG",
+        "publishedOn": "2010",
+        "checkedOn": "2026-12-15",
+        "scope": "Hoangvantoanajc; CC BY-SA 3.0; đối chiếu với trang hồ sơ ảnh trên Wikimedia Commons."
+      },
+      {
+        "id": "vungtau_image_nghinh_phong",
+        "title": "Ảnh mui-nghinh-phong trên Wikimedia Commons",
+        "publisher": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:M%C5%A9i_Nghinh_Phong.JPG",
+        "publishedOn": "2010",
+        "checkedOn": "2026-12-15",
+        "scope": "Hoangvantoanajc; CC BY-SA 3.0; đối chiếu với trang hồ sơ ảnh trên Wikimedia Commons."
+      },
+      {
+        "id": "vungtau_image_dinh_thang_tam",
+        "title": "Ảnh dinh-than-thang-tam trên Wikimedia Commons",
+        "publisher": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:%C4%90%C3%ACnh_Th%E1%BA%AFng_Tam_ng%C3%A0y_18_th%C3%A1ng_5_n%C4%83m_2014_(C%E1%BB%95ng_v%C3%A0o).jpg",
+        "publishedOn": "2014",
+        "checkedOn": "2026-12-15",
+        "scope": "Phương Huy; CC BY-SA 4.0; đối chiếu với trang hồ sơ ảnh trên Wikimedia Commons."
+      },
+      {
+        "id": "vungtau_image_bach_dinh_2013",
+        "title": "File:VN-vungtau-bach-dinh-1.jpg trên Wikimedia Commons",
+        "publisher": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:VN-vungtau-bach-dinh-1.jpg",
+        "publishedOn": "2013-03-02",
+        "checkedOn": "2026-12-15",
+        "scope": "Balou46; CC BY-SA 3.0; đối chiếu với trang hồ sơ ảnh trên Wikimedia Commons."
+      },
+      {
+        "id": "vungtau_image_dinh_thang_tam_2016",
+        "title": "File:Thang Tam communal house, Vung Tau (31601786266).jpg trên Wikimedia Commons",
+        "publisher": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:Thang_Tam_communal_house,_Vung_Tau_(31601786266).jpg",
+        "publishedOn": "2016-12-03",
+        "checkedOn": "2026-12-15",
+        "scope": "ixmatex wu (Flickr); CC BY 2.0; đối chiếu với trang hồ sơ ảnh trên Wikimedia Commons."
+      },
+      {
+        "id": "vungtau_image_nghinh_phong_2026",
+        "title": "File:Mũi Nghinh Phong 05022026.jpg trên Wikimedia Commons",
+        "publisher": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:M%C5%A9i_Nghinh_Phong_05022026.jpg",
+        "publishedOn": "2026-05-02",
+        "checkedOn": "2026-12-15",
+        "scope": "Chuhai07; CC0 1.0; đối chiếu với trang hồ sơ ảnh trên Wikimedia Commons."
+      },
+      {
+        "id": "donatourist_bach_dinh_2026",
+        "title": "Bạch Dinh – Ngôi biệt thự tráng lệ, biểu tượng của lịch sử",
+        "publisher": "Donatourist",
+        "url": "https://donatourist.com/bach-dinh-ngoi-biet-thu-trang-le-bieu-tuong-cua-lich-su",
+        "publishedOn": "2026-02-10",
+        "checkedOn": "2026-12-15",
+        "scope": "Số 4–6 Trần Phú; giờ 7:00–17:00; giá gửi xe. Bài tự nêu có thể thay đổi."
+      },
+      {
+        "id": "ghienvungtau_bach_dinh_2025",
+        "title": "Review Bạch Dinh Vũng Tàu – Biệt thự Pháp cổ giữa lòng phố biển",
+        "publisher": "Ghiền Vũng Tàu",
+        "url": "https://ghienvungtau.com/bach-dinh-vung-tau/",
+        "publishedOn": "2025-05-23",
+        "checkedOn": "2026-12-15",
+        "scope": "Giờ mở cửa có nghỉ trưa 11:30–13:30 (khác với Donatourist); chỉ là blog."
+      },
+      {
+        "id": "vi_wiki_bach_dinh",
+        "title": "Bạch Dinh – Wikipedia tiếng Việt",
+        "publisher": "Wikipedia tiếng Việt",
+        "url": "https://vi.wikipedia.org/wiki/B%E1%BA%A1ch_Dinh",
+        "checkedOn": "2026-12-15",
+        "scope": "Lịch sử xây dựng 1898–1902, xếp hạng di tích 4/8/1992, 146 bậc, 3 tầng. Không dùng cho giờ/giá hiện hành."
+      },
+      {
+        "id": "vi_wiki_tuong_chua",
+        "title": "Tượng Chúa Kitô Vua (Vũng Tàu) – Wikipedia tiếng Việt",
+        "publisher": "Wikipedia tiếng Việt",
+        "url": "https://vi.wikipedia.org/wiki/T%C6%B0%E1%BB%A3ng_Ch%C3%BAa_Kit%C3%B4_Vua_(V%C5%A9ng_T%C3%A0u)",
+        "checkedOn": "2026-12-15",
+        "scope": "Lịch sử khởi công 1972–1974, khánh thành 1/12/1995, tọa độ 10°19′35″B 107°05′02″Đ."
+      },
+      {
+        "id": "vi_wiki_hai_dang",
+        "title": "Hải đăng Vũng Tàu – Wikipedia tiếng Việt",
+        "publisher": "Wikipedia tiếng Việt",
+        "url": "https://vi.wikipedia.org/wiki/H%E1%BA%A3i_%C4%91%C4%83ng_V%C5%A9ng_T%C3%A0u",
+        "checkedOn": "2026-12-15",
+        "scope": "Khánh thành 15/8/1862; tháp 18 m. Tọa độ trong hộp thông tin ghi sai vị trí nên không dùng."
+      },
+      {
+        "id": "vi_wiki_dinh_thang_tam",
+        "title": "Đình thần Thắng Tam – Wikipedia tiếng Việt",
+        "publisher": "Wikipedia tiếng Việt",
+        "url": "https://vi.wikipedia.org/wiki/%C4%90%C3%ACnh_th%E1%BA%A7n_Th%E1%BA%AFng_Tam",
+        "checkedOn": "2026-12-15",
+        "scope": "Địa chỉ 77A Hoàng Hoa Thám; xếp hạng 25/3/1991 (QĐ 457); khởi dựng 1820; trùng tu 1965; lễ hội chính."
+      },
+      {
+        "id": "wikidata_hai_dang",
+        "title": "Vũng Tàu Lighthouse (Q16480605) – Wikidata",
+        "publisher": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q16480605",
+        "checkedOn": "2026-12-15",
+        "scope": "Tọa độ hải đăng; tham chiếu ghi nhập từ Wikipedia tiếng Việt, chưa đủ độc lập."
+      },
+      {
+        "id": "wikidata_dinh_thang_tam",
+        "title": "Thắng Tam communal house (Q138466306) – Wikidata",
+        "publisher": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q138466306",
+        "checkedOn": "2026-12-15",
+        "scope": "Tọa độ 10,340239; 107,083051. Không có tham chiếu; dùng cùng OpenStreetMap để đối chiếu."
+      },
+      {
+        "id": "osm_tuong_chua",
+        "title": "Christ of Vung Tau – OpenStreetMap (way 235008112)",
+        "publisher": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/235008112",
+        "checkedOn": "2026-12-15",
+        "scope": "Tọa độ điểm tượng 10,3265017; 107,0845208; đối chiếu với Wikipedia tiếng Việt."
+      },
+      {
+        "id": "osm_hai_dang",
+        "title": "Vung Tau Lighthouse – OpenStreetMap (way 229301316)",
+        "publisher": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/229301316",
+        "checkedOn": "2026-12-15",
+        "scope": "Tọa độ 10,3341077; 107,0776554; khớp Wikidata trong khoảng 1 m nhưng chưa đủ nguồn độc lập."
+      },
+      {
+        "id": "osm_dinh_thang_tam",
+        "title": "Thang Tam communal house – OpenStreetMap (way 221463920)",
+        "publisher": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/221463920",
+        "checkedOn": "2026-12-15",
+        "scope": "Tọa độ 10,3403396; 107,0831087; lệch khoảng 10 m so với Wikidata."
+      },
+      {
+        "id": "google_maps_bach_dinh_2026",
+        "title": "Bạch Dinh – Google Maps (kết quả tìm kiếm)",
+        "publisher": "Google Maps",
+        "url": "https://www.google.com/maps/search/?api=1&query=B%E1%BA%A1ch%20Dinh%2C%20V%C5%A9ng%20T%C3%A0u",
+        "checkedOn": "2026-12-15",
+        "scope": "Hồ sơ bản đồ ghi giờ khác các nguồn khác; không dùng làm giờ chính thức."
+      },
+      {
+        "id": "google_maps_dinh_thang_tam_2026",
+        "title": "Đình Thắng Tam – Google Maps (kết quả tìm kiếm)",
+        "publisher": "Google Maps",
+        "url": "https://www.google.com/maps/search/?api=1&query=%C4%90%C3%ACnh%20th%E1%BA%A7n%20Th%E1%BA%AFng%20Tam%2C%20V%C5%A9ng%20T%C3%A0u",
+        "checkedOn": "2026-12-15",
+        "scope": "Hồ sơ bản đồ ghi giờ khác các nguồn khác; không dùng làm giờ chính thức."
+      },
+      {
+        "id": "vinwonders_tuong_chua_2025",
+        "title": "Tượng đài Chúa Kito – Điểm đến không thể bỏ qua tại Vũng Tàu",
+        "publisher": "VinWonders",
+        "url": "https://vinwonders.com/vi/wonderpedia/news/tuong-dai-chua-kito-vung-tau/",
+        "publishedOn": "2025-08-05",
+        "checkedOn": "2026-12-15",
+        "scope": "Chưa xác nhận lại thông tin hiện hành. Chỉ nêu trong ghi chú mâu thuẫn về năm khánh thành; không dùng làm căn cứ giờ/giá."
+      },
+      {
+        "id": "vnguide_tuong_chua",
+        "title": "Tượng Chúa Kitô Vua Vũng Tàu – leo Núi Nhỏ ngắm biển từ vai Chúa",
+        "publisher": "VnGuide",
+        "url": "https://vnguide.vn/entertainment/jesus-christ-statue-vung-tau-11950036",
+        "checkedOn": "2026-12-15",
+        "scope": "Quy định trang phục, 133 bậc trong tượng, khu leo có thể đóng khi mưa lớn. Ngày đăng không rõ."
+      },
+      {
+        "id": "vutago_tuong_chua_2026",
+        "title": "Tượng chúa Kito Vũng Tàu: Kinh nghiệm đi và lưu ý gì?",
+        "publisher": "VUTAGO",
+        "url": "https://vutago.vn/tuong-chua-kito-vung-tau/",
+        "publishedOn": "2026-07-22",
+        "checkedOn": "2026-12-15",
+        "scope": "Giờ 7:00–17:00 có nghỉ trưa; bỏ giày dép và túi xách bên ngoài. Bài tự nêu có thể thay đổi."
+      },
+      {
+        "id": "vesun_tuong_chua_2026",
+        "title": "Chinh Phục Tượng Chúa Kito Vua & Hải Đăng Vũng Tàu 2026",
+        "publisher": "Vesun World Vũng Tàu",
+        "url": "https://vesunworldvungtau.com/chinh-phuc-tuong-chua-kito-vua-va-ngon-hai-dang-vung-tau/",
+        "publishedOn": "2026-01-20",
+        "checkedOn": "2026-12-15",
+        "scope": "Giờ 7:00–11:30 và 13:30–17:00; bỏ giày và nón khi vào trong tượng."
+      },
+      {
+        "id": "vungtau_travel_hai_dang_2026",
+        "title": "Hải Đăng Vũng Tàu: Tham Quan, Check-In & Kinh Nghiệm A-Z",
+        "publisher": "vungtau.travel",
+        "url": "https://vungtau.travel/dia-diem-du-lich/hai-dang",
+        "publishedOn": "2026-05-19",
+        "checkedOn": "2026-12-15",
+        "scope": "Địa chỉ 40 Hải Đăng; khuôn viên 7:00–22:00; tháp 7:30–17:00; miễn phí vào cổng; đường dốc và cua gắt."
+      },
+      {
+        "id": "intour_hai_dang_2026",
+        "title": "Hải Đăng Vũng Tàu: Kinh Nghiệm Du Lịch, Đường Đi & Lưu Ý Tham Quan",
+        "publisher": "INTOUR",
+        "url": "https://intour.com.vn/cam-nang-du-lich/hai-dang-vung-tau.html",
+        "publishedOn": "2026-01-06",
+        "checkedOn": "2026-12-15",
+        "scope": "Nguồn mô tả lịch sử, kiến trúc và 55 bậc xoắn ốc. Phí gửi xe và giờ mở cửa chưa được xác nhận."
+      },
+      {
+        "id": "lalago_dinh_thang_tam_2025",
+        "title": "Viếng Đình Thần Thắng Tam Vũng Tàu: Cầu bình an, tài lộc cho năm mới",
+        "publisher": "Lalago",
+        "url": "https://lalago.vn/dinh-than-thang-tam/",
+        "publishedOn": "2025-05-12",
+        "checkedOn": "2026-12-15",
+        "scope": "Địa chỉ 77A Hoàng Hoa Thám; giờ 7:00–11:30 và 13:30–17:00; miễn phí; quy định chụp ảnh."
+      },
+      {
+        "id": "crystalbay_dinh_2024",
+        "title": "Đình thần Thắng Tam (Vũng Tàu): Hơn cả một điểm đến tâm linh",
+        "publisher": "Crystal Bay",
+        "url": "https://crystalbay.com/dinh-than-thang-tam-vung-tau-hon-ca-mot-diem-den-tam-linh-n51215.html",
+        "publishedOn": "2024-09-13",
+        "checkedOn": "2026-12-15",
+        "scope": "Giờ 7:00–11:30 và 13:30–17:00; lễ hội Nghinh Ông 16–18 tháng 8 âm lịch; quy định trang phục và chụp ảnh."
+      },
+      {
+        "id": "crystalbay_top10_2024",
+        "title": "Top 10 điểm đến tâm linh nổi tiếng ở thành phố Vũng Tàu",
+        "publisher": "Crystal Bay",
+        "url": "https://crystalbay.com/top-10-diem-den-tam-linh-noi-tieng-o-thanh-pho-vung-tau-n51007.html",
+        "publishedOn": "2024-08-27",
+        "checkedOn": "2026-12-15",
+        "scope": "Chưa xác nhận lại thông tin hiện hành. Ghi giờ 6:00–18:00 và địa chỉ số 3 Hoàng Hoa Thám, khác các nguồn khác; chỉ dùng để ghi nhận mâu thuẫn."
+      },
+      {
+        "id": "nq_29_2026_hdnd",
+        "title": "Nghị quyết 29/2026/NQ-HĐND quy định phí tham quan di tích lịch sử và các bảo tàng do Sở Văn hóa và Thể thao TP. Hồ Chí Minh quản lý (PDF, Công báo 303+304)",
+        "publisher": "HĐND TP. Hồ Chí Minh",
+        "url": "https://tphcm.cdnchinhphu.vn/document/2026/10/8/292026nq-hdnd-17914300272591444856588.pdf#page=2",
+        "publishedOn": "2026-08-27",
+        "checkedOn": "2026-12-15",
+        "scope": "Điều 2.2: Bạch Dinh 30.000 đồng/người/lượt. Điều 3.1 a, b: miễn phí trẻ em, học sinh, sinh viên. Điều 6.1: hiệu lực từ 01/10/2026. Chỉ là phí vé, không gồm gửi xe."
+      },
+      {
+        "id": "nq_29_2026_trang_van_ban",
+        "title": "Văn bản số 29/2026/NQ-HĐND – Cổng văn bản điều hành TP. Hồ Chí Minh",
+        "publisher": "Văn phòng UBND TP. Hồ Chí Minh",
+        "url": "https://tphcm.chinhphu.vn/van-ban-dieu-hanh/5285.htm",
+        "publishedOn": "2026-08-27",
+        "checkedOn": "2026-12-15",
+        "scope": "Xác nhận số ký hiệu, ngày ban hành 27/08/2026 và ngày có hiệu lực 01/10/2026."
+      },
+      {
+        "id": "baovanhoa_thuy_van_2025",
+        "title": "Tháp Tam Thắng chính thức mở cửa, đánh thức không gian biển Thùy Vân",
+        "publisher": "Báo Văn Hóa",
+        "url": "https://baovanhoa.vn/du-lich/thap-tam-thang-chinh-thuc-mo-cua-danh-thuc-khong-gian-bien-thuy-van-190046.html",
+        "checkedOn": "2026-12-15",
+        "scope": "Khánh thành dự án chỉnh trang Thùy Vân ngày 19/12/2025."
+      },
+      {
+        "id": "baovanhoa_tam_thang_quoc_khanh",
+        "title": "Tháp Tam Thắng Vũng Tàu: những cột trụ hướng ra biển",
+        "publisher": "Báo Văn Hóa",
+        "url": "https://baovanhoa.vn/thap-tam-thang-vung-tau-ky-luc-than-toc-trong-75-ngay-165344.html",
+        "checkedOn": "2026-12-15",
+        "scope": "Mốc khánh thành quảng trường ngày 2/9/2025 và kiến trúc 143 trụ."
+      },
+      {
+        "id": "ttbc_hcm_bai_truoc_2026",
+        "title": "Vũng Tàu chỉnh trang công viên Bãi Trước",
+        "publisher": "Trung tâm Báo chí TP.HCM",
+        "url": "https://ttbc-hcm.gov.vn/vung-tau-chinh-trang-cong-vien-bai-truoc-lam-moi-quang-truong-trung-tam-1022650.html",
+        "checkedOn": "2026-12-15",
+        "scope": "Kế hoạch chỉnh trang, dự kiến đưa công viên vào phục vụ từ 1/1/2027."
+      },
+      {
+        "id": "kitovungtau_lich_su",
+        "title": "Lịch sử hình thành, phát triển",
+        "publisher": "Trung tâm Hành hương Chúa Kitô Vua",
+        "url": "https://kitovungtau.com/page/lich-su-hinh-thanh-phat-trien.html",
+        "checkedOn": "2026-12-15",
+        "scope": "Trang chính thức của đơn vị quản lý về quá trình khởi công và làm phép khánh thành tượng."
+      },
+      {
+        "id": "kitovungtau_noi_quy",
+        "title": "Nội quy Khách tham quan – Trung tâm Hành hương Chúa Kitô Vua",
+        "publisher": "Trung tâm Hành hương Chúa Kitô Vua",
+        "url": "https://kitovungtau.com/page/noi-quy-khach-tham-quan.html",
+        "checkedOn": "2026-12-15",
+        "scope": "Trang phục lịch sự, kín đáo; có hướng dẫn trang phục vào tượng; có nút Chỉ Đường đến tượng. Trang không ghi giờ tham quan; lịch Thánh lễ và chầu không dùng để suy giờ."
+      }
+    ]
   };
 
   function buildGoogleMapsUrl(place, sourceRecords = VUNG_TAU_DATA.sources) {

@@ -4,7 +4,7 @@ const root=path.resolve(__dirname,'..'),base='https://hoangminh206bh-lab.github.
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const write=(p,s)=>{const file=path.join(root,p);fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,s);};
 const ctx=vm.createContext({});ctx.window=ctx;
-for(const p of ['data/dalat.js','data/dalat-editorial.js','data/vung-tau.js'])vm.runInContext(read(p),ctx);
+for(const p of ['data/dalat.js','data/vung-tau.js'])vm.runInContext(read(p),ctx);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const urls=['','dalat.html','dalat-3d.html','vung-tau.html','vung-tau-3d.html','lienhe.html'];
 for(const [region,name,template,places] of [

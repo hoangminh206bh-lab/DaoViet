@@ -18,7 +18,7 @@
   var validGroups = Array.isArray(groups) && groups.length > 0;
   if (!validPlaces || !validGroups) {
     console.error('[Dạo Việt] Không thể dựng trang chủ từ data/dalat.js', {
-      file: 'data/dalat.js?v=20261216-major1',
+      file: 'data/dalat.js?v=20261216-major3',
       actualPlaces: Array.isArray(places) ? places.length : 0,
       actualGroups: Array.isArray(groups) ? groups.length : 0
     });
