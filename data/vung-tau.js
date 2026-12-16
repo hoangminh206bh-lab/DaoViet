@@ -191,11 +191,10 @@
           "distinctiveness": "Công trình vừa là điểm nhìn ra biển, vừa là điểm hẹn của tuyến dạo Thùy Vân.",
           "experiences": [
             "Nhìn tháp từ đường Thùy Vân và từ lối đi ven biển để so sánh hai góc nhìn.",
-            "Ghé lúc chạng vạng để xem quảng trường lên đèn. Riêng tối 20/12/2026 có chương trình lớn tại quảng trường; nên xem lịch trước khi đi."
+            "Ghé lúc chạng vạng để xem quảng trường lên đèn."
           ],
           "preparation": [
-            "Đi theo lối mở cho khách và tôn trọng khu vực có rào chắn hoặc sự kiện.",
-            "Nếu ghé tối 20/12/2026, nên đến sớm để tránh khu vực đông người."
+            "Đi theo lối mở cho khách và tôn trọng khu vực có rào chắn hoặc sự kiện."
           ]
         },
         "location": {
@@ -236,18 +235,6 @@
               "status": "source_checked",
               "checkedOn": "2026-12-15"
             }
-          },
-          {
-            "id": "tam-thang-vconcert-2026",
-            "text": "Tối 20/12/2026, Quảng trường Tam Thắng tổ chức chương trình V Concert 2026 từ 19:00 đến 22:30; vé do ban tổ chức phát miễn phí.",
-            "kind": "source_fact",
-            "sourceIds": [
-              "baovanhoa_vconcert_2026"
-            ],
-            "verification": {
-              "status": "source_checked",
-              "checkedOn": "2026-12-15"
-            }
           }
         ],
         "media": [
@@ -277,8 +264,7 @@
         ],
         "sources": [
           "tamthang_sggp_2025",
-          "tamthang_tinnhanh_2025",
-          "baovanhoa_vconcert_2026"
+          "tamthang_tinnhanh_2025"
         ],
         "verification": {
           "status": "editorial_research",
@@ -328,7 +314,7 @@
               "verification": {
                 "status": "source_checked",
                 "checkedOn": "2026-12-15",
-                "note": "Phí vé theo văn bản đã ban hành; không gồm phí gửi xe. Mức 15.000 đồng trong bài du lịch 2025–2026 không còn dùng làm giá hiện hành. Chưa xác nhận tại chỗ với đơn vị quản lý."
+                "note": "Phí vé theo văn bản gốc đã đọc (Nghị quyết 29/2026/NQ-HĐND, Điều 2.2); không gồm phí gửi xe. Mức 15.000 đồng trong bài du lịch 2025–2026 không còn dùng làm giá hiện hành. Chưa xác nhận tại chỗ với đơn vị quản lý."
               }
             }
           ],
@@ -346,16 +332,16 @@
               }
             },
             {
-              "text": "Miễn hoặc giảm phí cho nhiều nhóm, gồm trẻ em, học sinh, sinh viên, người cao tuổi và người khuyết tật. Mức cụ thể theo quy định khi mua vé.",
+              "text": "Miễn phí cho trẻ em; học sinh, sinh viên; người khuyết tật đặc biệt nặng; người thuộc hộ nghèo, hộ cận nghèo. Giảm 50% cho một số nhóm, gồm người có công, người cao tuổi và người khuyết tật. Hỏi quầy vé về giấy tờ cần mang theo.",
               "kind": "source_fact",
               "sourceIds": [
                 "nq_29_2026_hdnd",
                 "baotintuc_nq29_2026"
               ],
               "verification": {
-                "status": "partial",
+                "status": "source_checked",
                 "checkedOn": "2026-12-15",
-                "note": "Đối chiếu tóm tắt kỳ họp 27/8/2026; bản văn bản cuối chưa mở được; dự thảo ghi khác về học sinh, sinh viên."
+                "note": "Đối chiếu văn bản gốc: Nghị quyết 29/2026/NQ-HĐND, Điều 3 (Công báo TP.HCM số 303+304, 01/10/2026). Bản PDF là chữ quét nhận dạng, nên đối chiếu lại số điều khi cần. Tóm tắt báo chí 27/8/2026 chỉ dùng để đối chiếu. Cách áp dụng tại quầy chưa xác nhận."
               }
             }
           ],
@@ -1913,7 +1899,7 @@
         "url": "https://tphcm.cdnchinhphu.vn/document/2026/10/8/292026nq-hdnd-17914300272591444856588.pdf#page=2",
         "publishedOn": "2026-08-27",
         "checkedOn": "2026-12-15",
-        "scope": "Điều 2.2: Bạch Dinh 30.000 đồng/người/lượt. Điều 3.1 a, b: miễn phí trẻ em, học sinh, sinh viên. Điều 6.1: hiệu lực từ 01/10/2026. Chỉ là phí vé, không gồm gửi xe."
+        "scope": "Văn bản gốc (PDF, Công báo TP.HCM số 303+304, 01/10/2026; bản quét nhận dạng chữ, đối chiếu lại số điều khi cần). Điều 2.2: Bạch Dinh 30.000 đồng/người/lượt. Điều 3.1: miễn cho trẻ em; học sinh, sinh viên; người khuyết tật đặc biệt nặng; hộ nghèo và hộ cận nghèo. Điều 3.2: giảm 50% cho nhóm ưu đãi, người cao tuổi, người khuyết tật và nhóm khác. Điều 6.1: hiệu lực từ 01/10/2026. Chỉ là phí vé, không gồm gửi xe."
       },
       {
         "id": "nq_29_2026_trang_van_ban",
@@ -1989,14 +1975,6 @@
         "scope": "Ngày 5/11/2026: UBND phường Vũng Tàu phê duyệt chỉnh trang đô thị 2026 (4 địa điểm, 31,8 tỷ đồng); Công viên Bãi Trước khoảng 12,3 tỷ đồng, thực hiện 2026–2027."
       },
       {
-        "id": "baovanhoa_vconcert_2026",
-        "title": "Hướng dẫn đăng ký nhận hơn 30.000 vé miễn phí V Concert 2026",
-        "publisher": "Báo Văn Hóa",
-        "url": "https://baovanhoa.vn/huong-dan-dang-ky-nhan-hon-30-000-ve-mien-phi-v-concert-2026.html",
-        "checkedOn": "2026-12-15",
-        "scope": "Ngày 11/12/2026: chương trình tối 20/12/2026, 19:00–22:30, tại Quảng trường Tam Thắng. Vé do ban tổ chức phát miễn phí."
-      },
-      {
         "id": "sodl_nghinh_phong_2024",
         "title": "Vũng Tàu: Khu 'Đất vàng' Mũi Nghinh Phong được quy hoạch khu du lịch chất lượng cao",
         "publisher": "Sở Du lịch Bà Rịa–Vũng Tàu (trang thông tin)",
@@ -2066,7 +2044,7 @@
         "publisher": "Báo Tin tức",
         "url": "https://baotintuc.vn/tp-ho-chi-minh-thong-qua-gia-ve-tham-quan-bao-tang-di-tich-cao-nhat-60000-dong-post1034695.html",
         "checkedOn": "2026-12-15",
-        "scope": "Tóm tắt kỳ họp HĐND ngày 27/8/2026: Bạch Dinh 30.000 đồng/người/lượt. Nhóm miễn và giảm đối chiếu được ở mức tóm tắt; bản văn bản cuối chưa mở được."
+        "scope": "Báo chí: tóm tắt kỳ họp HĐND ngày 27/8/2026 (không phải văn bản gốc). Bạch Dinh 30.000 đồng/người/lượt; nhóm miễn và giảm chỉ ở mức tóm tắt. Đối chiếu với văn bản gốc tại nq_29_2026_hdnd."
       }
     ]
   };
