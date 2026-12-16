@@ -61,7 +61,7 @@ body {
   height: 100%;
   z-index: 0;
   display: block;
-  /* Nền thật: bình minh sương mỏng trên đồi thông Đà Lạt (Phi Long / Pexels).
+  /* Nền thật: ảnh trên không Quảng trường Lâm Viên (Phi Long / Pexels 21250288).
      Canvas vẽ trong suốt (alpha) nên ảnh này phủ toàn bộ phía sau cảnh 3D,
      kèm lớp phủ tối nhẹ + tối dần ở đáy để khung ảnh địa danh vẫn nổi nhất. */
   background-color: #0b1026;
