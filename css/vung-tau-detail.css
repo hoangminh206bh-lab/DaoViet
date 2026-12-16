@@ -40,7 +40,7 @@
 .vtd-pill-warn{border-color:rgba(255,143,171,.55);color:var(--vt-pink)}
 .vtd-pill-hint{border-style:dashed}
 .vtd-practical-check{display:block;margin-top:4px;font-size:.84rem;color:var(--vt-muted)}
-.vtd-cite{font-size:.7em;line-height:0;margin-left:2px}
+.vtd-cite{font-size:.85em;line-height:0;margin-left:2px}
 .vtd-cite a{color:var(--vt-gold);text-decoration:none;padding:0 2px}
 .vtd-cite a:hover{text-decoration:underline}
 .vtd-source-scope{display:block;margin-top:2px;font-size:.88rem;color:var(--vt-muted)}

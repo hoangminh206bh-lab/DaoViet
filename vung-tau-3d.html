@@ -9,7 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/vung-tau.css?v=20261216-major1">
   <style>
-    .vt-tour{margin:auto;max-width:1120px;padding:26px 20px 40px}
+    .vt-tour{margin:auto;max-width:1120px;padding:calc(56px + 22px) 20px 40px}
     .vt-tour h1,.vt-tour h2{font-family:Georgia,serif;color:#fff;line-height:1.12}
     .vt-tour h1{font-size:clamp(2rem,5vw,3.1rem);margin:8px 0}
     .vt-tour h2{font-size:clamp(1.55rem,4vw,2.6rem);margin:7px 0}
@@ -26,6 +26,9 @@
     .vt-tour-side.prev{padding-right:44px}
     .vt-tour-side.next{transform:translateX(86%) rotateY(-36deg) translateZ(-60px);padding-left:44px}
     .vt-tour-side[hidden],.vt-tour [hidden]{display:none}
+    /* Đợt I: giữ chỗ khối hành trình trước khi dữ liệu nạp (không hiển thị), tránh đẩy footer; ẩn hẳn nếu lỗi tải */
+    #tour[hidden]{display:block;visibility:hidden}
+    main:has(#tour-error:not([hidden])) #tour[hidden]{display:none}
     .vt-tour-count{position:absolute;z-index:3;top:10px;right:10px;margin:0;border-radius:7px;background:#0b1026;color:#ffe1a2;padding:6px 9px;font-size:.85rem}
     .vt-tour-meta{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px;margin:16px 0}
     .vt-tour-meta p{font-size:.8rem;color:#c4cce2;margin:4px 0;line-height:1.5}

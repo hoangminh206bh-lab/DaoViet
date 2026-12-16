@@ -423,7 +423,8 @@
   /* ---------- Thanh tiến trình + chấm điều hướng + gợi ý cuộn ---------- */
   var progressFill = document.getElementById('progressFill');
   var flyHint = document.getElementById('flyHint');
-  var lastPct = -1, hintHidden = null;
+  var lastPct = -1, hintHidden = null, hintTimedOut = false;
+  setTimeout(function () { hintTimedOut = true; if (flyHint) { flyHint.classList.add('hide'); } hintHidden = true; }, 4500);
   function updateProgress() {
     var doc = document.documentElement;
     var max = doc.scrollHeight - window.innerHeight;
@@ -434,7 +435,7 @@
       // scaleX chạy trên GPU, không bắt trình duyệt dàn trang lại như đổi width
       progressFill.style.transform = 'scaleX(' + (pct / 100) + ')';
     }
-    var hide = window.scrollY > 120;
+    var hide = window.scrollY > 120 || hintTimedOut;
     if (hide !== hintHidden) {
       hintHidden = hide;
       flyHint.classList.toggle('hide', hide);

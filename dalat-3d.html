@@ -41,9 +41,6 @@
   <!-- Chấm điều hướng bên phải -->
   <nav class="dots" id="dotsNav" aria-label="Điều hướng địa danh"></nav>
 
-  <!-- Gợi ý cuộn -->
-  <div class="fly-hint" id="flyHint">Cuộn để đi tiếp ↓</div>
-
   <main>
 
     <!-- ============ PHẦN MỞ ĐẦU ============ -->
@@ -58,22 +55,25 @@
           mỗi lần cuộn, khung cảnh trượt sang nơi kế tiếp — kèm ảnh có nguồn ghi rõ, mô tả và
           những con số cần biết trước khi đi.
         </p>
+        <!-- Gợi ý cuộn: nằm trong luồng hero, không đè thẻ nội dung -->
+        <div class="fly-hint" id="flyHint">Cuộn để đi tiếp ↓</div>
 
+        <h2 class="sr-only">Cách khám phá và thông tin trước khi đi</h2>
         <div class="features">
           <div class="feature">
-            <h4>Camera theo nhịp cuộn</h4>
+            <h3>Camera theo nhịp cuộn</h3>
             <p>Mỗi lần cuộn, khung cảnh trượt sang nơi kế tiếp; dừng lại thì khung hình đứng yên.</p>
           </div>
           <div class="feature">
-            <h4><span id="tour-stop-total">Các</span> điểm dừng</h4>
+            <h3><span id="tour-stop-total">Các</span> điểm dừng</h3>
             <p>Ảnh, câu chuyện và thông tin tham quan của từng nơi.</p>
           </div>
           <div class="feature">
-            <h4>Điều hướng linh hoạt</h4>
+            <h3>Điều hướng linh hoạt</h3>
             <p>Cuộn chuột, vuốt màn hình, phím mũi tên hoặc bấm các chấm bên phải.</p>
           </div>
           <div class="feature">
-            <h4>Mẹo trước khi đi</h4>
+            <h3>Mẹo trước khi đi</h3>
             <p>Thời tiết, mùa hoa, món ăn và đường lên phố núi.</p>
           </div>
         </div>
@@ -92,19 +92,19 @@
         <h2>Hẹn bạn trên <em>phố núi</em></h2>
         <div class="tips-grid">
           <div class="tip">
-            <h4>Thời điểm đẹp</h4>
+            <h3>Thời điểm đẹp</h3>
             <p>Mùa khô khoảng tháng 11 – 3. Cuối năm dã quỳ nở vàng; đầu năm có mai anh đào.</p>
           </div>
           <div class="tip">
-            <h4>Thời tiết</h4>
+            <h3>Thời tiết</h3>
             <p>Mát quanh năm, khoảng 15 – 25°C. Sáng sớm và tối khá lạnh, nhớ mang áo khoác.</p>
           </div>
           <div class="tip">
-            <h4>Ăn gì</h4>
+            <h3>Ăn gì</h3>
             <p>Bánh tráng nướng, lẩu gà lá é, bánh căn, sữa đậu nành nóng, dâu tây, atisô và cà phê.</p>
           </div>
           <div class="tip">
-            <h4>Di chuyển</h4>
+            <h3>Di chuyển</h3>
             <p>Sân bay Liên Khương cách trung tâm ≈ 30 km; đi xe khách từ TP.HCM ≈ 300 km. Trong phố thuê xe máy hoặc taxi.</p>
           </div>
         </div>
@@ -126,9 +126,9 @@
     <p>Dạo Việt — Đi chậm, nhìn kỹ.</p>
   </footer>
 
-  <script src="data/dalat.js?v=20261216-major5"></script>
-  <script src="js/dalat-tour.js?v=20261216-major1"></script>
-  <script src="libs/three.min.js"></script>
-  <script src="js/main.js?v=20261216-major1"></script>
+  <script defer src="data/dalat.js?v=20261216-major5"></script>
+  <script defer src="js/dalat-tour.js?v=20261216-major1"></script>
+  <script defer src="libs/three.min.js"></script>
+  <script defer src="js/main.js?v=20261216-major1"></script>
 </body>
 </html>

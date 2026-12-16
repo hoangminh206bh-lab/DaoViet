@@ -256,10 +256,11 @@ main { position: relative; z-index: 1; }
 
 /* ---------- Gợi ý cuộn ---------- */
 .fly-hint {
-  position: fixed;
-  bottom: 22px;
-  left: 50%;
-  transform: translateX(-50%);
+  position: relative;
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  margin: 18px auto 0;
   z-index: 50;
   padding: 9px 20px;
   border-radius: 999px;
@@ -271,7 +272,7 @@ main { position: relative; z-index: 1; }
   transition: opacity .5s, transform .5s;
   pointer-events: none;
 }
-.fly-hint.hide { opacity: 0; transform: translateX(-50%) translateY(14px); }
+.fly-hint.hide { opacity: 0; transform: translateY(8px); }
 
 /* ---------- Nút về trang chủ ---------- */
 
@@ -293,6 +294,9 @@ main { position: relative; z-index: 1; }
 }
 @media (max-width: 760px) {
   .hero-bg { background-image: url('../images/detail-secondary-2/langbiang.webp'); }
+}
+@media (max-width: 760px) {
+  .hero-bg::after { background: linear-gradient(180deg, rgba(11,16,38,.78), rgba(11,16,38,.86) 60%, #0b1026); }
 }
 .hero-bg::after {
   content: '';
@@ -350,6 +354,7 @@ main { position: relative; z-index: 1; }
   font-size: clamp(1.1rem, 3vw, 1.6rem);
   color: #ff8fab;
   margin-bottom: 20px;
+  text-shadow: 0 1px 2px rgba(8,12,28,.85), 0 0 14px rgba(8,12,28,.7);
 }
 .hero-desc {
   font-size: clamp(1rem, 2.2vw, 1.12rem);
@@ -378,7 +383,7 @@ main { position: relative; z-index: 1; }
 }
 .feature:hover { transform: translateY(-4px); border-color: rgba(255,143,171,.55); }
 .feature-icon { font-size: 26px; margin-bottom: 8px; }
-.feature h4 { font-size: 1rem; margin-bottom: 6px; color: #fff; }
+.feature h3 { font-size: 1rem; margin: 1.33em 0 6px; color: #fff; }
 .feature p { font-size: .88rem; line-height: 1.6; color: #aebadd; font-weight: 300; }
 
 .scroll-hint {
@@ -478,7 +483,7 @@ main { position: relative; z-index: 1; }
 }
 .stat-label {
   display: block;
-  font-size: .68rem;
+  font-size: .75rem;
   font-weight: 600;
   letter-spacing: 1.2px;
   text-transform: uppercase;
@@ -519,7 +524,7 @@ main { position: relative; z-index: 1; }
   .stats { gap: 8px; margin: 12px 0 14px; }
   .stat { padding: 8px 12px; }
   .card-img img { height: auto; }
-  .card-img figcaption { margin-top: 6px; font-size: .74rem; }
+  .card-img figcaption { margin-top: 6px; font-size: .76rem; }
 }
 
 /* ---------- Phần mẹo du lịch + kết thúc ---------- */
@@ -573,7 +578,7 @@ main { position: relative; z-index: 1; }
 }
 .tip:hover { transform: translateY(-4px); border-color: rgba(246,196,83,.55); }
 .tip-icon { font-size: 28px; margin-bottom: 8px; }
-.tip h4 { font-size: 1.02rem; margin-bottom: 6px; color: #fff; }
+.tip h3 { font-size: 1.02rem; margin: 1.33em 0 6px; color: #fff; }
 .tip p { font-size: .9rem; line-height: 1.65; color: #aebadd; font-weight: 300; }
 .btn-top {
   margin-top: 32px;
@@ -648,7 +653,7 @@ main { position: relative; z-index: 1; }
   .stat-label { font-size: .6rem; margin-bottom: 2px; }
   .stat-value { font-size: .8rem; }
   .card-img img { height: auto; }
-  .card-img figcaption { font-size: .7rem; margin-top: 6px; }
+  .card-img figcaption { font-size: .76rem; margin-top: 6px; }
 
   /* đầu trang (.feature) và CUỐI trang (.tip) vẫn còn blur -> phải vẽ lại mỗi khung
      khi nền 3D chuyển động. Bỏ hẳn, thay bằng nền đặc. */
@@ -668,9 +673,6 @@ main { position: relative; z-index: 1; }
   .topnav .navroot { min-height: 44px; padding: 0 10px; font-size: .74rem; }
 
   .fly-hint {
-    bottom: 14px;
-    left: 14px;
-    transform: none;
     padding: 8px 14px;
     font-size: .75rem;
     backdrop-filter: none;
@@ -709,7 +711,7 @@ main { position: relative; z-index: 1; }
   .tips { padding: 76px 14px 90px; }
   .tips h2 { font-size: 1.9rem; }
   .btn-top { margin-top: 6px; }
-  .credit { font-size: .72rem; line-height: 1.6; }
+  .credit { font-size: .78rem; line-height: 1.6; }
 }
 
 /* Máy rất nhỏ */
