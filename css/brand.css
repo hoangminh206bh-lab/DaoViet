@@ -58,6 +58,10 @@ a { color:inherit; }
 .next-place { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:13px 0; border-top:1px solid var(--line); }
 .next-place h3 { font:600 1rem 'Playfair Display',Georgia,serif; }
 .next-place span { color:#c0c8df; font-size:.72rem; }
+a.next-place-link { text-decoration:none; min-height:44px; border-radius:6px; }
+a.next-place-link span { color:var(--gold); font-size:.78rem; font-weight:600; }
+a.next-place-link:hover h3,a.next-place-link:hover span { color:#fff; }
+a.next-place-link:focus-visible { outline:2px solid var(--gold); outline-offset:4px; }
 .home-fallback { grid-column:1/-1; padding:22px; border:1px solid var(--line); border-radius:14px; color:var(--muted); text-align:center; line-height:1.7; }
 .home-fallback a { color:var(--gold); }
 .footer { width:min(1120px,100%); margin:0 auto; padding:32px 24px 46px; border-top:1px solid var(--line); text-align:center; }

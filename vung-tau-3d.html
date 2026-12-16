@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1026">
+  <title>Lướt 3D Vũng Tàu · Dạo Việt</title>
+  <link rel="stylesheet" href="css/vung-tau.css">
+  <style>
+    .vt-tour{margin:auto;max-width:1120px;padding:26px 20px 40px}
+    .vt-tour h1,.vt-tour h2{font-family:Georgia,serif;color:#fff;line-height:1.12}
+    .vt-tour h1{font-size:clamp(2rem,5vw,3.1rem);margin:8px 0}
+    .vt-tour h2{font-size:clamp(1.55rem,4vw,2.6rem);margin:7px 0}
+    .vt-tour-guide{margin:8px 0 18px;color:#c4cce2;line-height:1.5;font-size:.85rem}
+    .vt-tour-stage{position:relative;isolation:isolate;display:grid;place-items:center;min-height:235px;aspect-ratio:2.16;overflow:hidden;perspective:820px;touch-action:pan-y pinch-zoom;border:1px solid #465170;border-radius:16px;background:radial-gradient(ellipse at 50% 90%,#304974,#0e162e 64%);user-select:none}
+    .vt-tour-frame{grid-area:1/1;display:grid;place-items:center;position:relative;overflow:hidden;width:min(68%,680px);height:auto;aspect-ratio:16/9;min-height:200px;max-height:calc(100% - 28px);border:1px solid #ad9870;border-radius:13px;background:#15223d;transform:translateZ(22px);box-shadow:0 18px 45px #060913b3;z-index:2}
+    .vt-tour-frame img{display:block;width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+    .vt-tour-frame img.vt-tour-portrait{object-fit:contain}
+    .vt-tour .vt-tour-source{background:none;border:0;color:#f6c453;padding-inline:0;text-decoration:underline;line-height:1.45}
+    .vt-tour-empty{padding:16px;text-align:center;color:#dfe7fa;font-size:.85rem}
+    .vt-tour-empty b{display:block;font:700 clamp(1.25rem,5vw,2.5rem)/1.15 Georgia,serif;margin-bottom:10px;color:#ffe1a2}
+    .vt-tour-side{grid-area:1/1;width:41%;aspect-ratio:16/9;padding:18px;display:grid;align-items:center;border-radius:12px;border:1px solid #526183;background:#182b48;color:#9eafcd;font-size:.85rem;overflow:hidden}
+    .vt-tour-side.prev{transform:translateX(-86%) rotateY(36deg) translateZ(-60px)}
+    .vt-tour-side.next{transform:translateX(86%) rotateY(-36deg) translateZ(-60px);text-align:right}
+    .vt-tour-side[hidden],.vt-tour [hidden]{display:none}
+    .vt-tour-count{position:absolute;z-index:3;top:10px;right:10px;margin:0;border-radius:7px;background:#0b1026;color:#ffe1a2;padding:6px 9px;font-size:.85rem}
+    .vt-tour-meta{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px;margin:16px 0}
+    .vt-tour-meta p{font-size:.8rem;color:#c4cce2;margin:4px 0;line-height:1.5}
+    .vt-tour-meta a,.vt-tour button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:7px 14px;font:600 .83rem 'Segoe UI',Arial,sans-serif;border-radius:9px;border:1px solid #65718d;background:#172342;color:#eef2ff}
+    .vt-tour-meta a{background:#f6c453;color:#251b0e;border-color:#f6c453;text-decoration:none}
+    .vt-tour button{cursor:pointer}
+    .vt-tour :is(a,button,select):focus-visible{outline:3px solid #f6c453;outline-offset:3px}
+    .vt-tour button:disabled{opacity:.45;cursor:default}
+    .vt-tour-control{display:flex;align-items:end;gap:10px;flex-wrap:wrap}
+    .vt-tour-picker{min-width:0;flex:1;display:grid;gap:4px;color:#c4cce2;font-size:.78rem}
+    .vt-tour select{min-height:44px;min-width:0;width:100%;max-width:100%;padding:5px 7px;border-radius:8px;border:1px solid #65718d;background:#172342;color:#eef2ff;font:inherit}
+    @media(max-width:650px){.vt-tour{padding:20px 14px 30px}.vt-tour-stage{aspect-ratio:1.44}.vt-tour-frame{width:88%;min-height:150px}.vt-tour-side{width:62%}.vt-tour-meta{grid-template-columns:minmax(0,1fr);gap:8px}.vt-tour-meta a{justify-self:start}.vt-tour-picker{order:-1;flex:1 1 100%}}
+    @media(prefers-reduced-motion:reduce){.vt-tour-stage{perspective:none}.vt-tour-frame{transform:none}.vt-tour-side{display:none}}
+  </style>
+</head>
+<body>
+  <nav class="vt-crumb-bar" aria-label="Điều hướng">
+    <a class="vt-btn-back" href="vung-tau.html">← Tổng quan Vũng Tàu</a>
+  </nav>
+  <main class="vt-tour">
+    <p class="vt-eyebrow">Dạo Việt · 8 điểm dừng</p>
+    <h1>Lướt 3D Vũng Tàu</h1>
+    <p class="vt-tour-guide">Vuốt ngang trên khung, dùng phím mũi tên hoặc chọn điểm dừng bên dưới.</p>
+    <p id="tour-error" hidden>Không tải được hành trình. <a href="vung-tau.html#dia-danh">Xem các địa danh</a>.</p>
+    <noscript><p>Bật JavaScript để lướt hành trình, hoặc <a href="vung-tau.html#dia-danh">xem các địa danh</a>.</p></noscript>
+    <section id="tour" aria-label="Hành trình Vũng Tàu" hidden>
+      <div class="vt-tour-stage" id="tour-stage">
+        <div class="vt-tour-side prev" id="side-prev" aria-hidden="true"></div>
+        <div class="vt-tour-frame" id="tour-frame"></div>
+        <div class="vt-tour-side next" id="side-next" aria-hidden="true"></div>
+        <p class="vt-tour-count" id="tour-count" aria-hidden="true"></p>
+      </div>
+      <div class="vt-tour-meta">
+        <div>
+          <div aria-live="polite" aria-atomic="true">
+          <p id="tour-groups"></p>
+          <h2 id="tour-title"></h2>
+          <p id="tour-caption"></p>
+          </div>
+          <a id="tour-photo-ref" class="vt-tour-source" target="_blank" rel="noopener noreferrer" hidden></a>
+        </div>
+        <a id="tour-detail" href="vung-tau.html#dia-danh">Xem chi tiết →</a>
+      </div>
+      <div class="vt-tour-control">
+        <button type="button" id="tour-prev">← Trước</button>
+        <label class="vt-tour-picker" for="tour-picker">Chọn điểm dừng<select id="tour-picker"></select></label>
+        <button type="button" id="tour-next">Sau →</button>
+      </div>
+    </section>
+  </main>
+  <script src="data/vung-tau.js?v=20261216-release8"></script>
+  <script>
+(function () {
+  'use strict';
+  const byId = (id) => document.getElementById(id);
+  const data = window.DAO_VIET_VUNG_TAU && window.DAO_VIET_VUNG_TAU.VUNG_TAU_DATA;
+  if (!data || !Array.isArray(data.places) || !data.places.length) {
+    byId('tour-error').hidden = false;
+    return;
+  }
+  const places = data.places;
+  const groups = new Map(data.groups.map((group) => [group.id, group.name]));
+  const sources = new Map(data.sources.map((source) => [source.id, source]));
+  const picker = byId('tour-picker');
+  const stage = byId('tour-stage');
+  const prev = byId('tour-prev');
+  const next = byId('tour-next');
+  const frame = byId('tour-frame');
+  const detail = byId('tour-detail');
+  const placeholder = (place, note) => {
+    const box = document.createElement('div');
+    const name = document.createElement('b');
+    box.className = 'vt-tour-empty';
+    name.textContent = place.name;
+    box.append(name, note);
+    frame.replaceChildren(box);
+  };
+  let current = 0;
+  function indexFromHash() {
+    try { return Math.max(0, places.findIndex((place) => place.id === decodeURIComponent(location.hash.slice(1)))); }
+    catch (_) { return 0; }
+  }
+  function render(i, setHash) {
+    const previous = current;
+    current = Math.min(places.length - 1, Math.max(0, i));
+    if (previous !== current && frame.animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const dir = current > previous ? 1 : -1;
+      frame.getAnimations().forEach((animation) => animation.cancel());
+      frame.animate([{transform:'translateZ(-35px) translateX(' + (dir * 30) + 'px) rotateY(' + (dir * -22) + 'deg)',opacity:.45},{transform:'translateZ(22px) translateX(0) rotateY(0deg)',opacity:1}],{duration:310,easing:'ease-out'});
+    }
+    const place = places[current];
+    const hash = '#' + encodeURIComponent(place.id);
+    if (setHash && location.hash !== hash) history.replaceState(null, '', hash);
+    byId('tour-count').textContent = (current + 1) + '/' + places.length;
+    byId('tour-title').textContent = place.name;
+    byId('tour-groups').textContent = 'Điểm ' + (current + 1) + '/' + places.length + ' · ' + place.groupIds.map((id) => groups.get(id)).filter(Boolean).join(' · ');
+    detail.href = 'vung-tau-diem-den.html?id=' + encodeURIComponent(place.id) + '&from=tour';
+    picker.value = place.id;
+    const hadPrevFocus = document.activeElement === prev;
+    const hadNextFocus = document.activeElement === next;
+    prev.disabled = current === 0;
+    next.disabled = current === places.length - 1;
+    if (hadPrevFocus && prev.disabled) next.focus({preventScroll:true});
+    if (hadNextFocus && next.disabled) prev.focus({preventScroll:true});
+    [['side-prev',current-1],['side-next',current+1]].forEach(([id, index]) => {
+      const node = byId(id);
+      node.hidden = !places[index];
+      node.textContent = places[index]?.name || '';
+    });
+    const image = (place.media || []).find((item) => item.role === 'primary' && item.rightsStatus === 'approved');
+    byId('tour-caption').textContent = image ? ('Ảnh: ' + image.author + (image.year ? ' · ' + image.year : '') + ' · Nguồn và giấy phép trong trang chi tiết.') : 'Ảnh chính chưa chốt.';
+    const linkedPhoto = sources.get(place.photoReferenceId);
+    const ref = byId('tour-photo-ref');
+    ref.hidden = !linkedPhoto;
+    if (linkedPhoto) {
+      ref.href = linkedPhoto.url;
+      ref.textContent = 'Xem ảnh tại ' + linkedPhoto.publisher + ' ↗';
+    } else {
+      ref.removeAttribute('href');
+      ref.textContent = '';
+    }
+    if (!image) {
+      placeholder(place, linkedPhoto ? 'Có ảnh tại nguồn tham khảo bên dưới' : 'Đang bổ sung ảnh chính');
+      return;
+    }
+    const img = document.createElement('img');
+    img.alt = image.alt;
+    if (image.height > image.width) img.className = 'vt-tour-portrait';
+    img.width = image.width;
+    img.height = image.height;
+    img.decoding = 'async';
+    img.addEventListener('error', () => {
+      if (frame.contains(img)) {
+        placeholder(place, 'Không tải được ảnh');
+        byId('tour-caption').textContent = 'Không tải được ảnh ở điểm này.';
+      }
+    });
+    frame.replaceChildren(img);
+    img.src = image.file;
+  }
+  places.forEach((place, index) => {
+    const item = document.createElement('option');
+    item.value = place.id;
+    item.textContent = (index+1) + '. ' + place.name;
+    picker.append(item);
+  });
+  prev.addEventListener('click', () => render(current - 1, true));
+  next.addEventListener('click', () => render(current + 1, true));
+  picker.addEventListener('change', () => {
+    const index = places.findIndex((place) => place.id === picker.value);
+    if (index !== -1) render(index, true);
+  });
+  window.addEventListener('hashchange', () => render(indexFromHash(), false));
+  document.addEventListener('keydown', (event) => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.defaultPrevented ||
+        event.target.closest('select,input,textarea,[contenteditable]')) return;
+    const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+    if (!step) return;
+    event.preventDefault();
+    render(current + step, true);
+  });
+  let swipe = null;
+  stage.addEventListener('pointerdown', (event) => {
+    if (!event.isPrimary || event.pointerType !== 'touch') return;
+    swipe = {id:event.pointerId,x:event.clientX,y:event.clientY};
+    stage.setPointerCapture(event.pointerId);
+  });
+  stage.addEventListener('pointercancel', () => { swipe = null; });
+  stage.addEventListener('pointerup', (event) => {
+    if (!swipe || swipe.id !== event.pointerId) return;
+    const dx = event.clientX - swipe.x;
+    const dy = event.clientY - swipe.y;
+    swipe = null;
+    if (Math.abs(dx) > 44 && Math.abs(dx) > 1.25 * Math.abs(dy)) render(current + (dx < 0 ? 1 : -1), true);
+  });
+  byId('tour').hidden = false;
+  render(indexFromHash(), false);
+})();
+  </script>
+</body>
+</html>

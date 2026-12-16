@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1026">
+  <meta name="description" content="Chọn một góc nhìn về Vũng Tàu: biển, cảnh quan, kiến trúc và di sản cùng Dạo Việt.">
+  <title>Vũng Tàu — Đi chậm, nhìn kỹ | Dạo Việt</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/vung-tau.css">
+  <style>
+    /* Layout specific to the Vũng Tàu overview; detail pages share vung-tau.css. */
+    .vt-overview .vt-intro{width:min(1120px,100%);margin:auto;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);align-items:center;gap:clamp(20px,5vw,56px);padding:clamp(32px,5vw,65px) 24px 28px;text-align:left;background:none}
+    .vt-overview .vt-intro h1{font-size:clamp(2.8rem,6.8vw,5.75rem);margin:8px 0 14px}
+    .vt-overview .vt-lead{margin:0}
+    .vt-overview .vt-count{justify-content:flex-start;margin:18px 0 12px}
+    .vt-overview .vt-count strong{color:var(--vt-gold)}
+    .vt-hero-actions{display:flex;flex-wrap:wrap;gap:10px}
+    .vt-cta{display:inline-flex;justify-content:center;align-items:center;padding:10px 16px;min-height:44px;border:1px solid var(--vt-gold);border-radius:8px;background:var(--vt-gold);color:#241b10;text-decoration:none;font-size:.86rem;font-weight:700}
+    .vt-cta-alt{background:transparent;color:var(--vt-gold)}
+    .vt-cta:focus-visible,.vt-hero-art a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+    .vt-hero-art{margin:0;min-width:0}
+    .vt-hero-art img{display:block;width:100%;height:auto;max-height:315px;object-fit:cover;border-radius:14px}
+    .vt-hero-art figcaption{margin-top:6px;color:var(--vt-muted);font-size:.72rem;text-align:right}
+    .vt-overview .vt-places{padding-top:20px}
+    .vt-overview .vt-filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+    .vt-overview .vt-filter{justify-content:space-between;min-width:0;border-radius:10px;text-align:left}
+    .vt-overview .vt-filter.is-active{border-color:var(--vt-gold);background:#332b24}
+    .vt-overview .vt-filter.is-active span,.vt-overview .vt-filter:hover{color:var(--vt-gold)}
+    .vt-overview .vt-filter span{flex:none}
+    .vt-overview .vt-card-open:focus-visible{outline-offset:-4px}
+    .vt-overview .vt-card{padding:0}
+    .vt-overview .vt-card:not(.vt-card-has-image){border-top:2px solid rgba(246,196,83,.5)}
+    .vt-overview .vt-card-image{height:auto;aspect-ratio:16/9}
+    .vt-overview .vt-card-image-portrait{object-fit:contain;background:#101935}
+    .vt-overview .vt-card-date{color:var(--vt-muted);font-size:.68rem;margin:6px 20px 0}
+    .vt-overview .vt-card-open,.vt-overview .vt-cta,#dia-danh{scroll-margin-top:72px}
+    @media(max-width:700px){.vt-overview .vt-intro{grid-template-columns:minmax(0,1fr);gap:14px;padding:25px 18px 15px}.vt-hero-art img{max-height:195px}.vt-overview .vt-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.vt-overview .vt-section-head{margin-bottom:12px}}
+    @media(max-width:360px){.vt-overview .vt-filter{font-size:.68rem;padding-inline:8px;gap:3px}}
+  </style>
+</head>
+<body class="vt-overview">
+  <nav class="vt-crumb-bar" aria-label="Điều hướng">
+    <a class="vt-btn-back" href="index.html">← Trang chủ</a>
+    <span class="vt-crumbs">
+      <a href="index.html">Dạo Việt</a>
+      <span class="vt-crumb-sep" aria-hidden="true">›</span>
+      <span class="vt-crumb-cur">Vũng Tàu</span>
+    </span>
+  </nav>
+  <main>
+    <section class="vt-intro" aria-labelledby="page-title">
+      <div class="vt-hero-copy">
+        <p class="vt-eyebrow">Dạo Việt · Thành phố biển</p>
+        <h1 id="page-title">Vũng Tàu</h1>
+        <p class="vt-lead">Dạo từ bờ biển lên hải đăng, rồi ghé những dấu tích của phố biển.</p>
+        <div class="vt-count"><strong id="total-count">8</strong><span>địa danh để khám phá</span></div>
+        <div class="vt-hero-actions">
+          <a class="vt-cta" href="vung-tau-3d.html">Lướt 3D <span aria-hidden="true">→</span></a>
+          <a class="vt-cta vt-cta-alt" href="#dia-danh">Xem 8 địa danh <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <figure class="vt-hero-art">
+        <img src="images/vung-tau/mui-nghinh-phong-2026.webp" width="1600" height="900" alt="Đường bờ đá và bãi cát ở Mũi Nghinh Phong nhìn từ trên cao" fetchpriority="high" decoding="async">
+        <figcaption>Mũi Nghinh Phong, 2026 · <a href="https://commons.wikimedia.org/wiki/File:M%C5%A9i_Nghinh_Phong_05022026.jpg">Chuhai07 / Wikimedia Commons</a></figcaption>
+      </figure>
+    </section>
+
+    <section id="dia-danh" class="vt-places" aria-labelledby="places-title" tabindex="-1">
+      <div class="vt-section-head">
+        <div><p class="vt-eyebrow">Khám phá theo nhóm</p><h2 id="places-title">8 địa danh Vũng Tàu</h2></div>
+        <p class="vt-section-note">Chọn nhóm để lọc, hoặc xem tất cả địa danh.</p>
+      </div>
+      <div class="vt-filters" role="group" aria-label="Lọc địa danh theo nhóm">
+        <button type="button" class="vt-filter is-active" data-group="all" aria-pressed="true">Tất cả <span>8</span></button>
+        <div id="group-filters" class="vt-filter-list"></div>
+      </div>
+      <p id="filter-status" class="vt-status" role="status" aria-live="polite">Đang xem tất cả 8 địa danh.</p>
+      <div id="place-list" class="vt-grid" aria-label="Danh sách địa danh"></div>
+    </section>
+  </main>
+  <footer class="vt-footer">
+    <p class="vt-footer-logo">VŨNG TÀU</p>
+    <p>Vũng Tàu — đi chậm, nhìn kỹ.</p>
+    <a class="vt-footer-home" href="index.html">← Trang chủ Dạo Việt</a>
+    <p class="vt-credit">
+      Thiết kế &amp; thực hiện: <span class="vt-author">Hoàng Văn Minh</span><br>
+      <a href="lienhe.html">Liên hệ Dạo Việt</a>
+    </p>
+  </footer>
+  <script src="data/vung-tau.js?v=20261216-release8"></script>
+  <script src="js/vung-tau-overview.js"></script>
+</body>
+</html>
