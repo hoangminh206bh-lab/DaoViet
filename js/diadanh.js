@@ -114,7 +114,13 @@
   }
   if (returnLink) returnLink.href = returnHref;
   var topReturn = document.getElementById('top-return-link');
-  if (topReturn) topReturn.href = returnHref;
+  if (topReturn) {
+    topReturn.href = returnHref;
+    if (returnHref.indexOf('dalat-3d.html') === 0) {
+      topReturn.textContent = '← Quay lại hành trình 3D';
+      if (returnLink) returnLink.textContent = topReturn.textContent;
+    }
+  }
 
   document.title = entry.name + ' | Dạo Việt';
   var facts = entry.facts.map(function (fact) { return '<li>' + escapeHtml(fact) + '</li>'; }).join('');
