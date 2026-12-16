@@ -297,6 +297,8 @@ main { position: relative; z-index: 1; }
 }
 @media (max-width: 760px) {
   .hero-bg::after { background: linear-gradient(180deg, rgba(11,16,38,.78), rgba(11,16,38,.86) 60%, #0b1026); }
+  /* Lớp phủ sau khối chữ: hero-bg có opacity .3 nên lớp phủ ở trên chỉ tối được ~1/4; canvas 3D nằm dưới */
+  #intro .hero-content { background: linear-gradient(180deg, rgba(8,12,28,0), rgba(8,12,28,.7) 18%, rgba(8,12,28,.7) 82%, rgba(8,12,28,0)); }
 }
 .hero-bg::after {
   content: '';
@@ -383,7 +385,7 @@ main { position: relative; z-index: 1; }
 }
 .feature:hover { transform: translateY(-4px); border-color: rgba(255,143,171,.55); }
 .feature-icon { font-size: 26px; margin-bottom: 8px; }
-.feature h3 { font-size: 1rem; margin: 1.33em 0 6px; color: #fff; }
+.feature h3 { font-size: 1rem; margin: 0 0 6px; color: #fff; }
 .feature p { font-size: .88rem; line-height: 1.6; color: #aebadd; font-weight: 300; }
 
 .scroll-hint {
@@ -441,7 +443,7 @@ main { position: relative; z-index: 1; }
   text-transform: uppercase;
 }
 .tag {
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 1.8px;
   color: #ff8fab;
@@ -578,7 +580,7 @@ main { position: relative; z-index: 1; }
 }
 .tip:hover { transform: translateY(-4px); border-color: rgba(246,196,83,.55); }
 .tip-icon { font-size: 28px; margin-bottom: 8px; }
-.tip h3 { font-size: 1.02rem; margin: 1.33em 0 6px; color: #fff; }
+.tip h3 { font-size: 1.02rem; margin: 0 0 6px; color: #fff; }
 .tip p { font-size: .9rem; line-height: 1.65; color: #aebadd; font-weight: 300; }
 .btn-top {
   margin-top: 32px;
@@ -670,7 +672,7 @@ main { position: relative; z-index: 1; }
   .topnav { padding: 0 10px; background: rgba(8,12,28,.82); }
   .topnav .nav-left { gap: 6px; }
   .topnav .navback,
-  .topnav .navroot { min-height: 44px; padding: 0 10px; font-size: .74rem; }
+  .topnav .navroot { min-height: 44px; padding: 0 10px; font-size: .75rem; }
 
   .fly-hint {
     padding: 8px 14px;

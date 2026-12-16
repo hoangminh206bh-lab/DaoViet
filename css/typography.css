@@ -20,3 +20,11 @@ p,li,figcaption{text-wrap:pretty}
 /* Đợt I: liên kết điều hướng đạt vùng chạm tối thiểu 24×24 px (WCAG 2.2 AA 2.5.8) */
 .topnav a,a.wordmark,a.vt-wordmark,.vtd-crumbs a,#detail-crumbs a{min-height:24px;display:inline-flex;align-items:center}
 .topnav .nav-left{font-size:.78rem}
+
+/* Đợt I: vùng chạm mobile 44x44 CSS px cho điều khiển độc lập (logo, quay lại, Liên hệ). Liên kết nằm trong câu không áp dụng. */
+.wordmark,.bar-logo,.vt-wordmark,.footer-logo{display:inline-flex;align-items:center;min-height:44px}
+.breadcrumbs a{display:inline-block;min-height:24px;line-height:24px}
+@media (max-width:760px){
+  .vt-crumbs a{display:inline-flex;align-items:center;min-height:44px}
+  #return-link,#footer-return,a[href="lienhe.html"]{display:inline-flex;align-items:center;min-height:44px}
+}
