@@ -36,16 +36,21 @@
     .vt-tour select{min-height:44px;min-width:0;width:100%;max-width:100%;padding:5px 7px;border-radius:8px;border:1px solid #65718d;background:#172342;color:#eef2ff;font:inherit}
     @media(max-width:650px){.vt-tour{padding:20px 14px 30px}.vt-tour-stage{aspect-ratio:1.44}.vt-tour-frame{width:88%;min-height:150px}.vt-tour-side{width:62%}.vt-tour-meta{grid-template-columns:minmax(0,1fr);gap:8px}.vt-tour-meta a{justify-self:start}.vt-tour-picker{order:-1;flex:1 1 100%}}
     @media(prefers-reduced-motion:reduce){.vt-tour-stage{perspective:none}.vt-tour-frame{transform:none}.vt-tour-side{display:none}}
+    .vt-tour-stage{cursor:grab}
+    .vt-tour-stage.dragging{cursor:grabbing}
+    .vt-tour-stage img{pointer-events:none}
+    @media(prefers-reduced-motion:no-preference){.vt-tour-stage:not(.dragging) .vt-tour-frame{transition:translate .16s ease-out}}
   </style>
+  <link rel="stylesheet" href="css/navigation.css?v=1">
 </head>
 <body>
   <nav class="vt-crumb-bar" aria-label="Điều hướng">
-    <a class="vt-btn-back" href="vung-tau.html">← Tổng quan Vũng Tàu</a>
+    <a class="vt-btn-back dv-return" href="vung-tau.html">← Tổng quan Vũng Tàu</a>
   </nav>
   <main class="vt-tour">
     <p class="vt-eyebrow">Dạo Việt · 8 điểm dừng</p>
     <h1>Lướt 3D Vũng Tàu</h1>
-    <p class="vt-tour-guide">Vuốt ngang trên khung, dùng phím mũi tên hoặc chọn điểm dừng bên dưới.</p>
+    <p class="vt-tour-guide">Kéo hoặc vuốt ngang trên ảnh, lăn chuột hay dùng phím ← → để đổi điểm dừng.</p>
     <p id="tour-error" hidden>Không tải được hành trình. <a href="vung-tau.html#dia-danh">Xem các địa danh</a>.</p>
     <noscript><p>Bật JavaScript để lướt hành trình, hoặc <a href="vung-tau.html#dia-danh">xem các địa danh</a>.</p></noscript>
     <section id="tour" aria-label="Hành trình Vũng Tàu" hidden>
@@ -184,20 +189,61 @@
     event.preventDefault();
     render(current + step, true);
   });
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   let swipe = null;
-  stage.addEventListener('pointerdown', (event) => {
-    if (!event.isPrimary || event.pointerType !== 'touch') return;
-    swipe = {id:event.pointerId,x:event.clientX,y:event.clientY};
-    stage.setPointerCapture(event.pointerId);
-  });
-  stage.addEventListener('pointercancel', () => { swipe = null; });
-  stage.addEventListener('pointerup', (event) => {
-    if (!swipe || swipe.id !== event.pointerId) return;
-    const dx = event.clientX - swipe.x;
-    const dy = event.clientY - swipe.y;
+  function resetDrag() {
     swipe = null;
-    if (Math.abs(dx) > 44 && Math.abs(dx) > 1.25 * Math.abs(dy)) render(current + (dx < 0 ? 1 : -1), true);
+    stage.classList.remove('dragging');
+    frame.style.translate = '';
+  }
+  stage.addEventListener('dragstart', event => event.preventDefault());
+  stage.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0 || swipe) return;
+    swipe = {id:event.pointerId, x:event.clientX, y:event.clientY};
+    stage.setPointerCapture(event.pointerId);
+    stage.classList.add('dragging');
   });
+  stage.addEventListener('pointermove', event => {
+    if (!swipe || swipe.id !== event.pointerId || reduced.matches) return;
+    const dx = event.clientX - swipe.x;
+    if (Math.abs(dx) > Math.abs(event.clientY - swipe.y)) {
+      frame.style.translate = Math.max(-80, Math.min(80, dx * .55)) + 'px';
+    }
+  });
+  for (const type of ['pointercancel','lostpointercapture','pointerup']) {
+    stage.addEventListener(type, event => {
+      if (!swipe || swipe.id !== event.pointerId) return;
+      const dx = event.clientX - swipe.x;
+      const dy = event.clientY - swipe.y;
+      resetDrag();
+      if (type === 'pointerup' && Math.abs(dx) > 44 && Math.abs(dx) > 1.25 * Math.abs(dy)) {
+        const target = current + (dx < 0 ? 1 : -1);
+        if (places[target]) render(target, true);
+      }
+    });
+  }
+
+  // Accumulate small trackpad deltas, ignoring momentum until the gesture ends.
+  let distance = 0, lastWheel = -Infinity, locked = false;
+  stage.addEventListener('wheel', event => {
+    if (event.ctrlKey || event.metaKey || event.defaultPrevented || swipe) return;
+    const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+    if (!delta) return;
+    if (event.timeStamp - lastWheel > 180 || delta * distance < 0) {
+      distance = 0;
+      locked = false;
+    }
+    lastWheel = event.timeStamp;
+    const target = current + Math.sign(delta);
+    if (!locked && !places[target]) return;
+    event.preventDefault();
+    if (locked) return;
+    distance += delta * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? stage.clientHeight : 1);
+    if (Math.abs(distance) >= 40) {
+      locked = true;
+      render(target, true);
+    }
+  }, {passive:false});
   byId('tour').hidden = false;
   render(indexFromHash(), false);
 })();
