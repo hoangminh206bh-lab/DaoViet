@@ -9,16 +9,30 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="images/detail-secondary-2/xuanhuong.webp" type="image/webp">
-    <link rel="stylesheet" href="css/brand.css?v=20261216-doti">
+    <link rel="stylesheet" href="css/brand.css?v=20261216-header1">
   <link rel="stylesheet" href="css/typography.css?v=20261216-major1">
   <link rel="stylesheet" href="css/personalization.css?v=20261216-j2">
-  <link rel="stylesheet" href="css/favorites.css?v=20261216-j3">
+  <link rel="stylesheet" href="css/favorites.css?v=20261216-header1">
 </head>
 <body>
-  <header class="bar">
+  <header class="bar" id="home-header">
     <a class="bar-logo" href="index.html">DẠO VIỆT</a>
     <span class="bar-note">Đi chậm, nhìn kỹ</span>
-    <nav class="bar-nav" aria-label="Điều hướng chính"><a href="#goi-y">Gợi ý</a><a href="#vung-dat">Vùng đất</a><a href="index.html#favorites-panel" id="nav-favorites-link">♡ Yêu thích<span id="home-favorite-count" aria-live="polite"></span></a><a href="#gioi-thieu">Giới thiệu</a></nav>
+    <nav class="bar-nav" id="main-navigation" aria-label="Điều hướng chính">
+      <a href="#goi-y">Gợi ý</a>
+      <a href="#vung-dat">Vùng đất</a>
+      <a href="#gioi-thieu">Giới thiệu</a>
+    </nav>
+    <div class="bar-actions">
+      <a href="index.html#favorites-panel" class="bar-favorites-link" id="nav-favorites-link" aria-label="Mở danh sách yêu thích">
+        <span class="bar-favorites-heart" aria-hidden="true">♥</span>
+        <span class="bar-favorites-label">Yêu thích</span>
+        <span class="bar-favorite-count" id="home-favorite-count" aria-live="polite">0</span>
+      </a>
+      <button type="button" class="bar-menu-toggle" id="mobile-menu-toggle" aria-controls="main-navigation" aria-expanded="false" aria-label="Mở menu điều hướng">
+        <span class="bar-menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+    </div>
   </header>
   <main>
     <section class="hero" aria-labelledby="hero-title">
@@ -155,6 +169,6 @@
   <script defer src="js/personalization-core.js?v=20261216-j3" onerror="console.error('[Dạo Việt] Không tải được js/personalization-core.js', this.src)"></script>
   <script defer src="js/favorites.js?v=20261216-j3" onerror="console.error('[Dạo Việt] Không tải được js/favorites.js', this.src)"></script>
   <script defer src="js/home-regions.js?v=20261216-j3" onerror="console.error('[Dạo Việt] Không tải được js/home-regions.js', this.src)"></script>
-  <script defer src="js/home-personalization.js?v=20261216-j3" onerror="console.error('[Dạo Việt] Không tải được js/home-personalization.js', this.src)"></script>
+  <script defer src="js/home-personalization.js?v=20261216-header1" onerror="console.error('[Dạo Việt] Không tải được js/home-personalization.js', this.src)"></script>
 </body>
 </html>
