@@ -1,86 +1,23 @@
-/* Trang chủ Dạo Việt đa vùng đất.
- * Số địa danh, nhóm và ảnh đại diện đọc từ dữ liệu có sẵn; thêm vùng mới bằng cách thêm một mục vào REGIONS. */
+/* Trang chủ Dạo Việt đa vùng đất. Dữ liệu chỉ nạp khi vùng đất sắp vào khung nhìn hoặc có yêu cầu gợi ý. */
 (function () {
   'use strict';
 
-  var REGIONS = [
-    {
-      id: 'dalat',
-      name: 'Đà Lạt',
-      lead: 'Đồi chè, hồ giữa phố, ga tàu cổ và những rặng thông.',
-      pageUrl: 'dalat.html',
-      threeDUrl: 'dalat-3d.html',
-      preferredPlaceId: 'xuanhuong',
-      getData: function () {
-        var places = Array.isArray(window.DA_LAT_DETAILS) ? window.DA_LAT_DETAILS : [];
-        var groups = Array.isArray(window.GROUPS) ? window.GROUPS : [];
-        return { places: places, groupCount: groups.length };
-      },
-      getImage: function (places, preferredId) {
-        // Thử lần lượt các trường ảnh có ghi nguồn; dữ liệu hiện tại dùng secondaryImage/secondaryImageCredit.
-        var slots = [
-          { f: 'secondaryImage2', w: 'secondaryImageWidth2', h: 'secondaryImageHeight2', a: 'secondaryImageAlt2', c: 'secondaryImageCredit2' },
-          { f: 'secondaryImage', w: 'secondaryImageWidth', h: 'secondaryImageHeight', a: 'secondaryImageAlt', c: 'secondaryImageCredit' },
-          { f: 'image', w: 'imageWidth', h: 'imageHeight', a: 'imageAlt', c: 'imageCredit' }
-        ];
-        var ordered = places.filter(function (p) { return p.id === preferredId; }).concat(places.filter(function (p) { return p.id !== preferredId; }));
-        for (var i = 0; i < ordered.length; i++) {
-          for (var s = 0; s < slots.length; s++) {
-            var p = ordered[i], slot = slots[s], c = p[slot.c];
-            if (p[slot.f] && c && c.author && c.sourceUrl && c.license) {
-              return {
-                file: p[slot.f], width: p[slot.w] || 1400, height: p[slot.h] || 1050,
-                alt: p[slot.a] || p.name, placeName: p.name,
-                credit: { author: c.author, title: c.workTitle, source: c.sourceUrl, license: c.license, licenseUrl: c.licenseUrl, edit: 'Ảnh đã tối ưu kích thước.' }
-              };
-            }
-          }
-        }
-        return null;
-      }
-    },
-    {
-      id: 'vung-tau',
-      name: 'Vũng Tàu',
-      lead: 'Biển, mũi đá và di tích, từ Bãi Sau đến Đình Thắng Tam.',
-      pageUrl: 'vung-tau.html',
-      threeDUrl: 'vung-tau-3d.html',
-      preferredPlaceId: 'mui-nghinh-phong',
-      getData: function () {
-        var data = window.DAO_VIET_VUNG_TAU && window.DAO_VIET_VUNG_TAU.VUNG_TAU_DATA;
-        var places = data && Array.isArray(data.places) ? data.places : [];
-        var groups = data && Array.isArray(data.groups) ? data.groups : [];
-        var used = groups.filter(function (g) { return places.some(function (p) { return (p.groupIds || []).indexOf(g.id) !== -1; }); });
-        return { places: places, groupCount: used.length };
-      },
-      getImage: function (places, preferredId) {
-        var pick = places.find(function (p) { return p.id === preferredId; });
-        var media = pick && (pick.media || []).find(function (m) { return m.role === 'primary' && m.rightsStatus === 'approved'; });
-        if (!media) return null;
-        return {
-          file: media.file, width: media.width, height: media.height,
-          alt: media.alt || pick.name, placeName: pick.name,
-          credit: { author: media.author, title: decodeURIComponent(String(media.sourceUrl).split('File:')[1] || media.sourceUrl), source: media.sourceUrl, license: media.license, licenseUrl: media.licenseUrl, edit: (media.verification && media.verification.note) || media.note || 'Ảnh đã tối ưu kích thước.' }
-        };
-      }
-    }
-  ];
-
+  var catalog = window.DAO_VIET_HOME_CATALOG;
   var UPCOMING = []; // Hà Giang chưa công bố: ẩn khỏi trang chủ đến khi có quyết định vùng đất thứ ba.
-
   var HERO_CREDIT = {
-    place: 'Trang chủ · ảnh nền', file: 'images/detail-secondary-2/xuanhuong.webp', author: "P. Hughes",
-    title: "Da Lat - Xuan Huong Lake.jpg", source: "https://commons.wikimedia.org/wiki/File:Da_Lat_-_Xuan_Huong_Lake.jpg",
-    license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
-    edit: "Đã chuyển sang WebP và thu nhỏ theo tỷ lệ; không cắt và không phóng to."
+    place: 'Trang chủ · ảnh nền', file: 'images/detail-secondary-2/xuanhuong.webp', author: 'P. Hughes',
+    title: 'Da Lat - Xuan Huong Lake.jpg', source: 'https://commons.wikimedia.org/wiki/File:Da_Lat_-_Xuan_Huong_Lake.jpg',
+    license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+    edit: 'Đã chuyển sang WebP và thu nhỏ theo tỷ lệ; không cắt và không phóng to.'
   };
-
   var grid = document.getElementById('region-grid');
   var upcomingRoot = document.getElementById('region-upcoming');
   var attributionRoot = document.getElementById('image-attributions-list');
   var heroPlaces = document.getElementById('hero-place-count');
   var heroRegions = document.getElementById('hero-region-count');
-  if (!grid) return;
+  var loadingRequested = false;
+  var rendered = false;
+  if (!grid || !catalog) return;
 
   function el(tag, cls, text) {
     var node = document.createElement(tag);
@@ -89,115 +26,178 @@
     return node;
   }
 
-  var built = REGIONS.map(function (region) {
-    var data = region.getData();
-    var image = region.getImage(data.places, region.preferredPlaceId);
-    return { region: region, count: data.places.length, groups: data.groupCount, image: image };
-  });
+  function render() {
+    if (rendered || !catalog.isReady()) return;
+    var built = catalog.getRegionSummaries();
+    var validRegions = built.filter(function (item) { return item.count > 0 && item.groups > 0; });
+    if (!validRegions.length) {
+      showFailure();
+      return;
+    }
+    rendered = true;
+    if (validRegions.length !== built.length) console.error('[Dạo Việt] Chưa nạp được một vùng đất.', built.map(function (item) { return [item.region.id, item.count]; }));
 
-  var validRegions = built.filter(function (b) { return b.count > 0 && b.groups > 0; });
-  if (!validRegions.length) {
-    grid.replaceChildren(el('p', 'home-fallback', 'Danh sách vùng đất đang gặp sự cố tải. Hãy thử tải lại trang.'));
-    return;
-  }
+    var totalPlaces = validRegions.reduce(function (sum, item) { return sum + item.count; }, 0);
+    if (heroPlaces) heroPlaces.textContent = totalPlaces;
+    if (heroRegions) heroRegions.textContent = validRegions.length;
 
-  if(validRegions.length!==REGIONS.length) console.error('[Dạo Việt] Chưa nạp được một vùng đất.', built.map(b=>[b.region.id,b.count]));
-  var totalPlaces = validRegions.reduce(function (sum, b) { return sum + b.count; }, 0);
-  if (heroPlaces) heroPlaces.textContent = totalPlaces;
-  if (heroRegions) heroRegions.textContent = validRegions.length;
-
-  var records = [HERO_CREDIT];
-  var featured=document.getElementById('featured-grid');
-  if(featured){
-    var picks=[['dalat','ga'],['dalat','caudat'],['vung-tau','bach-dinh'],['vung-tau','mui-nghinh-phong']];
-    picks.forEach(function(pair){
-      var b=REGIONS.find(r=>r.id===pair[0]),p=b.getData().places.find(p=>p.id===pair[1]);if(!p)return;
-      var c=pair[0]==='dalat'?p.imageCredit:(p.media||[]).find(m=>m.role==='primary'&&m.rightsStatus==='approved');
-      var file=pair[0]==='dalat'?p.image:c&&c.file;
-      if(!c||!file)return;
-      var a=el('a','featured-card dv-featured-link');a.href=(pair[0]==='dalat'?'diadanh.html':'vung-tau-diem-den.html')+'?id='+encodeURIComponent(p.id);
-      var img=el('img','featured-image');img.src=file;img.alt=p.name;img.loading='lazy';img.decoding='async';a.appendChild(img);
-      var body=el('div','featured-body');body.appendChild(el('p','eyebrow',b.name));body.appendChild(el('h3','',p.name));body.appendChild(el('span','region-stats','Khám phá →'));a.appendChild(body);featured.appendChild(a);
-      records.push({place:p.name,file:file,author:c.author,title:c.workTitle||p.name,source:c.sourceUrl,license:c.license,licenseUrl:c.licenseUrl,edit:'Ảnh đã tối ưu kích thước.'});
-    });
-  }
-  var cards = validRegions.map(function (b) {
-    var r = b.region;
-    var card = el('article', 'region-card');
-    card.setAttribute('data-region', r.id);
-
-    var mediaLink = el('a', 'region-media');
-    mediaLink.href = r.pageUrl;
-    mediaLink.setAttribute('aria-label', 'Khám phá ' + r.name);
-    if (b.image) {
-      var img = document.createElement('img');
-      img.src = b.image.file;
-      img.alt = b.image.alt;
-      img.width = b.image.width || 1400;
-      img.height = b.image.height || 900;
-      img.loading = 'lazy';
-      img.decoding = 'async';
-      img.onerror = function () { console.error('[Dạo Việt] Không tải được ảnh vùng đất', { file: b.image.file, region: r.id }); card.classList.add('image-unavailable'); img.remove(); };
-      mediaLink.appendChild(img);
-      records.push({ place: r.name + ' · ảnh đại diện', file: b.image.file, author: b.image.credit.author, title: b.image.credit.title, source: b.image.credit.source, license: b.image.credit.license, licenseUrl: b.image.credit.licenseUrl, edit: b.image.credit.edit });
+    var records = [HERO_CREDIT];
+    var featured = document.getElementById('featured-grid');
+    if (featured) {
+      var picks = [['dalat', 'ga'], ['dalat', 'caudat'], ['vung-tau', 'bach-dinh'], ['vung-tau', 'mui-nghinh-phong']];
+      var featuredCards = [];
+      picks.forEach(function (pair) {
+        var place = catalog.getPlace(pair[0], pair[1]);
+        if (!place || !place.image) return;
+        var region = catalog.regions.find(function (item) { return item.id === pair[0]; });
+        var link = el('a', 'featured-card dv-featured-link');
+        link.href = place.detailUrl;
+        link.setAttribute('aria-label', 'Xem chi tiết ' + place.name + ' · ' + place.regionName);
+        var img = el('img', 'featured-image');
+        img.src = place.image.file;
+        img.alt = place.image.alt || place.name;
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        link.appendChild(img);
+        var body = el('div', 'featured-body');
+        body.appendChild(el('p', 'eyebrow', region ? region.name : place.regionName));
+        body.appendChild(el('h3', '', place.name));
+        body.appendChild(el('span', 'region-stats', 'Khám phá →'));
+        link.appendChild(body);
+        featuredCards.push(link);
+        records.push({
+          place: place.name, file: place.image.file, author: place.image.author,
+          title: place.image.title, source: place.image.sourceUrl, license: place.image.license,
+          licenseUrl: place.image.licenseUrl, edit: 'Ảnh đã tối ưu kích thước.'
+        });
+      });
+      featured.replaceChildren.apply(featured, featuredCards);
     }
 
-    var body = el('div', 'region-body');
-    body.appendChild(el('p', 'eyebrow', 'Vùng đất'));
-    body.appendChild(el('h3', '', r.name));
-    body.appendChild(el('p', 'region-lead', r.lead));
-    body.appendChild(el('p', 'region-stats', b.count + ' địa danh · ' + b.groups + ' nhóm trải nghiệm'));
+    var cards = validRegions.map(function (item) {
+      var region = item.region;
+      var card = el('article', 'region-card');
+      card.setAttribute('data-region', region.id);
 
-    var actions = el('div', 'region-actions');
-    var explore = el('a', 'region-btn primary', 'Khám phá địa danh →');
-    explore.href = r.pageUrl;
-    var threeD = el('a', 'region-btn', 'Khám phá 3D');
-    threeD.href = r.threeDUrl;
-    actions.appendChild(explore);
-    actions.appendChild(threeD);
-    body.appendChild(actions);
+      var mediaLink = el('a', 'region-media');
+      mediaLink.href = region.pageUrl;
+      mediaLink.setAttribute('aria-label', 'Khám phá ' + region.name);
+      if (item.image) {
+        var img = document.createElement('img');
+        img.src = item.image.file;
+        img.alt = item.image.alt;
+        img.width = item.image.width || 1400;
+        img.height = item.image.height || 900;
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.onerror = function () {
+          console.error('[Dạo Việt] Không tải được ảnh vùng đất', { file: item.image.file, region: region.id });
+          card.classList.add('image-unavailable');
+          img.remove();
+        };
+        mediaLink.appendChild(img);
+        records.push({
+          place: region.name + ' · ảnh đại diện', file: item.image.file,
+          author: item.image.credit.author, title: item.image.credit.title,
+          source: item.image.credit.source, license: item.image.credit.license,
+          licenseUrl: item.image.credit.licenseUrl, edit: item.image.credit.edit
+        });
+      }
 
-    card.appendChild(mediaLink);
-    card.appendChild(body);
-    return card;
-  });
-  grid.replaceChildren.apply(grid, cards);
+      var body = el('div', 'region-body');
+      body.appendChild(el('p', 'eyebrow', 'Vùng đất'));
+      body.appendChild(el('h3', '', region.name));
+      body.appendChild(el('p', 'region-lead', region.lead));
+      body.appendChild(el('p', 'region-stats', item.count + ' địa danh · ' + item.groups + ' nhóm trải nghiệm'));
 
-  if (upcomingRoot) {
-    upcomingRoot.hidden = !UPCOMING.length;
-    upcomingRoot.replaceChildren.apply(upcomingRoot, UPCOMING.map(function (item) {
-      var li = el('li', 'region-upcoming-item');
-      li.appendChild(el('span', 'region-upcoming-name', item.name));
-      li.appendChild(el('span', 'region-upcoming-status', item.status));
-      return li;
-    }));
+      var actions = el('div', 'region-actions');
+      var explore = el('a', 'region-btn primary', 'Khám phá địa danh →');
+      explore.href = region.pageUrl;
+      var threeD = el('a', 'region-btn', 'Khám phá 3D');
+      threeD.href = region.threeDUrl;
+      actions.appendChild(explore);
+      actions.appendChild(threeD);
+      body.appendChild(actions);
+      card.appendChild(mediaLink);
+      card.appendChild(body);
+      return card;
+    });
+    grid.replaceChildren.apply(grid, cards);
+
+    if (upcomingRoot) {
+      upcomingRoot.hidden = !UPCOMING.length;
+      upcomingRoot.replaceChildren.apply(upcomingRoot, UPCOMING.map(function (item) {
+        var li = document.createElement('li');
+        li.className = 'region-upcoming-item';
+        li.appendChild(el('span', 'region-upcoming-name', item.name));
+        li.appendChild(el('span', 'region-upcoming-status', item.status));
+        return li;
+      }));
+    }
+
+    if (attributionRoot) {
+      var list = el('ul', 'attribution-list home-attribution-list');
+      var seen = Object.create(null);
+      records.forEach(function (record) {
+        if (!record.file || seen[record.file]) return;
+        seen[record.file] = true;
+        var li = document.createElement('li');
+        li.appendChild(el('span', 'attribution-place', record.place));
+        li.appendChild(el('code', '', record.file));
+        var src = el('span', '', 'Tác giả: ' + record.author + ' · Tác phẩm: ');
+        var sourceLink = el('a', '', record.title);
+        sourceLink.href = record.source;
+        sourceLink.target = '_blank';
+        sourceLink.rel = 'noopener noreferrer';
+        src.appendChild(sourceLink);
+        li.appendChild(src);
+        var license = el('span', '', 'Giấy phép: ');
+        if (record.licenseUrl) {
+          var licenseLink = el('a', '', record.license);
+          licenseLink.href = record.licenseUrl;
+          licenseLink.target = '_blank';
+          licenseLink.rel = 'noopener noreferrer';
+          license.appendChild(licenseLink);
+        } else {
+          license.appendChild(document.createTextNode(record.license || ''));
+        }
+        li.appendChild(license);
+        li.appendChild(el('span', '', 'Chỉnh sửa: ' + record.edit));
+        list.appendChild(li);
+      });
+      attributionRoot.replaceChildren(list);
+    }
   }
 
-  if (attributionRoot) {
-    var list = el('ul', 'attribution-list home-attribution-list');
-    var seen = Object.create(null);
-    records.forEach(function (record) {
-      if (seen[record.file]) return;
-      seen[record.file] = true;
-      var li = document.createElement('li');
-      li.appendChild(el('span', 'attribution-place', record.place));
-      li.appendChild(el('code', '', record.file));
-      var src = el('span', '', 'Tác giả: ' + record.author + ' · Tác phẩm: ');
-      var a = el('a', '', record.title);
-      a.href = record.source; a.target = '_blank'; a.rel = 'noopener noreferrer';
-      src.appendChild(a); li.appendChild(src);
-      var lic = el('span', '', 'Giấy phép: ');
-      if (record.licenseUrl) {
-        var la = el('a', '', record.license);
-        la.href = record.licenseUrl; la.target = '_blank'; la.rel = 'noopener noreferrer';
-        lic.appendChild(la);
-      } else {
-        lic.appendChild(document.createTextNode(record.license));
-      }
-      li.appendChild(lic);
-      li.appendChild(el('span', '', 'Chỉnh sửa: ' + record.edit));
-      list.appendChild(li);
+  function showFailure() {
+    if (rendered) return;
+    var message = el('p', 'home-fallback', 'Chưa tải được danh sách vùng đất. Hãy thử lại hoặc tải lại trang.');
+    var retry = el('button', 'region-retry', 'Thử tải lại');
+    retry.type = 'button';
+    retry.addEventListener('click', function () {
+      loadingRequested = false;
+      requestData();
     });
-    attributionRoot.replaceChildren(list);
+    grid.replaceChildren(message, retry);
+  }
+
+  function requestData() {
+    if (loadingRequested || rendered) return;
+    loadingRequested = true;
+    catalog.load().then(render).catch(showFailure);
+  }
+
+  document.addEventListener('dao-viet:catalog-ready', render);
+  document.addEventListener('dao-viet:catalog-error', showFailure);
+  if (catalog.isReady()) render();
+  else if ('IntersectionObserver' in window) {
+    var observer = new IntersectionObserver(function (entries) {
+      if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
+      observer.disconnect();
+      requestData();
+    }, { rootMargin: '480px 0px' });
+    observer.observe(document.getElementById('vung-dat') || grid);
+  } else {
+    requestData();
   }
 }());

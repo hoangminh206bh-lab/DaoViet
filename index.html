@@ -11,12 +11,13 @@
   <link rel="preload" as="image" href="images/detail-secondary-2/xuanhuong.webp" type="image/webp">
     <link rel="stylesheet" href="css/brand.css?v=20261216-doti">
   <link rel="stylesheet" href="css/typography.css?v=20261216-major1">
+  <link rel="stylesheet" href="css/personalization.css?v=20261216-j1">
 </head>
 <body>
   <header class="bar">
     <a class="bar-logo" href="index.html">DẠO VIỆT</a>
     <span class="bar-note">Đi chậm, nhìn kỹ</span>
-    <nav class="bar-nav" aria-label="Điều hướng chính"><a href="#vung-dat">Vùng đất</a><a href="#gioi-thieu">Giới thiệu</a></nav>
+    <nav class="bar-nav" aria-label="Điều hướng chính"><a href="#goi-y">Gợi ý</a><a href="#vung-dat">Vùng đất</a><a href="#gioi-thieu">Giới thiệu</a></nav>
   </header>
   <main>
     <section class="hero" aria-labelledby="hero-title">
@@ -37,6 +38,69 @@
       <p>Mỗi địa danh có câu chuyện, ảnh có nguồn ghi rõ, thông tin tham quan và nguồn tham khảo. Xem trước điểm dừng trong hành trình 3D, rồi chọn nơi bạn muốn đi.</p>
     </section>
 
+    <section class="personalization" id="goi-y" aria-labelledby="personalization-title">
+      <div class="section-heading">
+        <p class="eyebrow">Gợi ý theo sở thích</p>
+        <h2 id="personalization-title">Khám phá theo cách của bạn</h2>
+        <p class="section-desc">Chọn một hoặc nhiều điều bạn muốn trải nghiệm, rồi lọc theo vùng đất. Luồng chọn vùng hiện có vẫn ở bên dưới.</p>
+      </div>
+      <div class="personalization-shell">
+        <form id="personalization-form" class="personalization-form">
+          <fieldset aria-describedby="personalization-help personalization-privacy">
+            <legend>Sở thích của bạn</legend>
+            <p class="personalization-help" id="personalization-help">Có thể chọn nhiều mục hoặc bỏ chọn bất cứ lúc nào.</p>
+            <div class="interest-options" id="interest-choices" role="group" aria-label="Chọn một hoặc nhiều sở thích">
+              <p class="personal-empty-state">Đang mở các lựa chọn…</p>
+            </div>
+          </fieldset>
+          <div class="personal-region-control">
+            <label class="personal-region-label" for="region-filter">Vùng đất</label>
+            <select id="region-filter" name="region" aria-describedby="personalization-help">
+              <option value="all">Tất cả vùng đất</option>
+            </select>
+          </div>
+          <p class="personalization-privacy" id="personalization-privacy">Lựa chọn chỉ lưu trên trình duyệt của bạn; Dạo Việt không gửi sở thích hay yêu thích đi nơi khác.</p>
+          <p class="personalization-save-status" id="personalization-save-status" role="status" aria-live="polite"></p>
+          <p class="personalization-form-message" id="personalization-form-message" role="status" aria-live="polite"></p>
+          <div class="personalization-actions">
+            <button class="personal-main-action" type="submit">Xem gợi ý</button>
+            <button type="button" id="view-favorites">Danh sách yêu thích<span id="favorite-count"></span></button>
+            <button type="button" id="clear-preferences">Xóa sở thích</button>
+            <button type="button" id="reset-filters">Đặt lại bộ lọc</button>
+          </div>
+        </form>
+
+        <section class="personalization-results" id="personalization-results" aria-labelledby="results-title" hidden>
+          <div class="personal-view-heading">
+            <div>
+              <p class="eyebrow">Theo lựa chọn đã gửi</p>
+              <h3 id="results-title" tabindex="-1">Các địa danh được gợi ý</h3>
+            </div>
+            <div class="personal-view-actions">
+              <button type="button" id="edit-preferences">Chỉnh lựa chọn</button>
+              <button type="button" id="view-favorites-from-results">Danh sách yêu thích</button>
+            </div>
+          </div>
+          <p class="personalization-dirty-note" id="results-dirty-note" hidden>Biểu mẫu đã thay đổi nhưng kết quả này được giữ nguyên. Chọn “Xem gợi ý” để cập nhật.</p>
+          <p class="personal-results-summary" id="results-message" role="status" aria-live="polite"></p>
+          <div class="recommendation-grid" id="recommendation-grid"></div>
+        </section>
+
+        <section class="personalization-favorites" id="favorites-panel" aria-labelledby="favorites-title" hidden>
+          <div class="personal-view-heading">
+            <div>
+              <p class="eyebrow">Đã lưu trên trình duyệt này</p>
+              <h3 id="favorites-title" tabindex="-1">Địa danh yêu thích</h3>
+            </div>
+            <div class="personal-view-actions">
+              <button type="button" id="return-to-suggestions">Quay lại gợi ý</button>
+            </div>
+          </div>
+          <div class="favorite-grid" id="favorite-grid" aria-live="polite"></div>
+        </section>
+      </div>
+    </section>
+
     <section class="regions" id="vung-dat" aria-labelledby="regions-title">
       <div class="section-heading">
         <p class="eyebrow">Khám phá các vùng đất</p>
@@ -44,7 +108,7 @@
         <p class="section-desc">Chọn cao nguyên hay thành phố biển, rồi tìm nơi hợp với chuyến đi của bạn.</p>
       </div>
       <div class="region-grid" id="region-grid" aria-live="polite">
-        <p class="home-fallback">Đang tải danh sách vùng đất…</p>
+        <p class="home-fallback">Danh sách vùng đất sẽ tải khi bạn đến phần này…</p>
       </div>
       <ul class="region-upcoming-list" id="region-upcoming" aria-label="Vùng đất sắp có"></ul>
     </section>
@@ -64,9 +128,9 @@
     </section>
   </main>
   <footer class="footer"><p class="footer-logo">DẠO VIỆT</p><p>Đi chậm, nhìn kỹ từng vùng đất.</p><details class="image-attributions-disclosure"><summary>Nguồn ảnh &amp; giấy phép</summary><div id="image-attributions-list"></div></details><p class="credit">Thiết kế &amp; thực hiện: <span class="author">Hoàng Văn Minh</span>.<br><a href="lienhe.html">Liên hệ Dạo Việt</a></p></footer>
-  <script defer src="data/dalat.js?v=20261216-major5" onerror="console.error('[Dạo Việt] Không tải được data/dalat.js', this.src)"></script>
-  <script defer src="data/vung-tau.js?v=20261216-major5" onerror="console.error('[Dạo Việt] Không tải được data/vung-tau.js', this.src)"></script>
-  <script defer src="js/home-regions.js?v=20261216-major1" onerror="console.error('[Dạo Việt] Không tải được js/home-regions.js', this.src)"></script>
-<script>setTimeout(function(){var f=document.querySelector('#region-grid .home-fallback');if(f&&/[Đđ]ang tải/.test(f.textContent))f.textContent='Chưa tải được danh sách vùng đất. Hãy tải lại trang.';},8000);</script>
+  <script defer src="js/home-catalog.js?v=20261216-j1" onerror="console.error('[Dạo Việt] Không tải được js/home-catalog.js', this.src)"></script>
+  <script defer src="js/home-regions.js?v=20261216-j1" onerror="console.error('[Dạo Việt] Không tải được js/home-regions.js', this.src)"></script>
+  <script defer src="js/personalization-core.js?v=20261216-j1" onerror="console.error('[Dạo Việt] Không tải được js/personalization-core.js', this.src)"></script>
+  <script defer src="js/home-personalization.js?v=20261216-j1" onerror="console.error('[Dạo Việt] Không tải được js/home-personalization.js', this.src)"></script>
 </body>
 </html>

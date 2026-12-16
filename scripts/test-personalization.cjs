@@ -1,0 +1,143 @@
+/* J7 oracle and state tests for the personalized homepage; no browser or third-party dependency required. */
+'use strict';
+
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const core = require('../js/personalization-core.js');
+const EXPECTED_INTERESTS = ['thien-nhien', 'chup-anh', 'yen-tinh', 'phieu-luu', 'van-hoa', 'am-thuc'];
+const REGION_IDS = ['dalat', 'vung-tau'];
+const ROOT = path.resolve(__dirname, '..');
+
+const browserDocument = { dispatchEvent() {} };
+const context = { document: browserDocument, console, CustomEvent: function (name, options) { this.type = name; this.detail = options?.detail; } };
+context.window = context; // In a browser, window and globalThis are the same object.
+const browserWindow = context;
+vm.createContext(context);
+for (const file of ['data/dalat.js', 'data/vung-tau.js', 'js/home-catalog.js']) {
+  vm.runInContext(fs.readFileSync(path.join(ROOT, file), 'utf8'), context, { filename: file });
+}
+const catalog = browserWindow.DAO_VIET_HOME_CATALOG;
+assert.ok(catalog.isReady(), 'existing region scripts should satisfy the catalog without reloading');
+const places = Array.from(catalog.getPlaces());
+assert.equal(places.length, 23);
+assert.deepEqual(Array.from(catalog.regionIds), REGION_IDS);
+assert.equal(places.filter((place) => place.regionId === 'dalat').length, 15);
+assert.equal(places.filter((place) => place.regionId === 'vung-tau').length, 8);
+for (const place of places) {
+  assert.ok(place.recommendationReason, `${place.key} should expose its own reason`);
+  assert.ok(place.image?.file && place.image?.sourceUrl, `${place.key} should use a credited approved image`);
+  assert.ok(fs.existsSync(path.join(ROOT, place.image.file)), `${place.key} image file should exist`);
+  const detailPage = place.regionId === 'dalat' ? 'diadanh.html' : 'vung-tau-diem-den.html';
+  assert.equal(place.detailUrl, `${detailPage}?id=${encodeURIComponent(place.id)}`);
+  assert.ok(fs.existsSync(path.join(ROOT, detailPage)), `${place.key} detail link target page should exist`);
+}
+
+const viCollator = new Intl.Collator('vi', { sensitivity: 'base', numeric: true });
+function independentOracle(data, selected, regionId) {
+  const interestSet = new Set(selected);
+  const rows = [];
+  for (const place of data) {
+    if (regionId !== 'all' && place.regionId !== regionId) continue;
+    const matched = EXPECTED_INTERESTS.filter((id) => interestSet.has(id) && place.interests.includes(id));
+    if (matched.length) rows.push({ key: place.key, id: place.id, regionId: place.regionId, name: place.name, matched });
+  }
+  rows.sort((a, b) => {
+    if (a.matched.length !== b.matched.length) return b.matched.length - a.matched.length;
+    const nameOrder = viCollator.compare(a.name, b.name);
+    if (nameOrder) return nameOrder;
+    const regionOrder = a.regionId < b.regionId ? -1 : a.regionId > b.regionId ? 1 : 0;
+    if (regionOrder) return regionOrder;
+    return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
+  });
+  return rows;
+}
+
+let oracleCases = 0;
+for (let mask = 1; mask < (1 << EXPECTED_INTERESTS.length); mask++) {
+  const selected = EXPECTED_INTERESTS.filter((_, bit) => mask & (1 << bit));
+  for (const regionId of ['all', ...REGION_IDS]) {
+    const actual = core.rankPlaces(places, selected, regionId).map((place) => ({
+      key: place.key, id: place.id, regionId: place.regionId, name: place.name, matched: place.matchedInterests
+    }));
+    assert.deepEqual(actual, independentOracle(places, selected, regionId), `oracle mismatch for mask ${mask}, region ${regionId}`);
+    oracleCases += 1;
+  }
+}
+assert.equal(oracleCases, 189, 'must test all 63 non-empty interest combinations against all 3 region filters');
+assert.deepEqual(core.rankPlaces(places, [], 'all'), [], 'no selected interests should return no results');
+assert.deepEqual(core.rankPlaces(places, ['unknown-tag'], 'all'), [], 'unknown tags should not match');
+assert.deepEqual(core.rankPlaces(places, ['am-thuc'], 'vung-tau'), [], 'Vung Tau + food legitimately has no tagged destinations');
+
+const sameIdDifferentRegion = [
+  { key: 'dalat:shared-stop', id: 'shared-stop', regionId: 'dalat', name: 'Biển Xanh', interests: ['chup-anh'] },
+  { key: 'vung-tau:shared-stop', id: 'shared-stop', regionId: 'vung-tau', name: 'Biển Xanh', interests: ['chup-anh'] }
+];
+assert.deepEqual(core.rankPlaces(sameIdDifferentRegion, ['chup-anh'], 'all').map((item) => item.key), ['dalat:shared-stop', 'vung-tau:shared-stop']);
+const duplicateIdFavorites = core.sanitizeState({ version: 1, selectedInterests: [], region: 'all', favorites: ['dalat:shared-stop', 'vung-tau:shared-stop'] }, {
+  regionIds: REGION_IDS, placeKeys: ['dalat:shared-stop', 'vung-tau:shared-stop']
+});
+assert.deepEqual(duplicateIdFavorites.favorites, ['dalat:shared-stop', 'vung-tau:shared-stop'], 'same place ID in two regions must remain independently addressable');
+
+const knownKeys = places.map((place) => place.key);
+const options = { regionIds: REGION_IDS, placeKeys: knownKeys };
+const sanitized = core.sanitizeState({
+  version: 1,
+  selectedInterests: ['am-thuc', 'unknown-tag', 'am-thuc', 'chup-anh'],
+  region: 'not-a-region',
+  favorites: ['dalat:xuanhuong', 'dalat:xuanhuong', 'vung-tau:xuanhuong', 'xuanhuong', 'vung-tau:bai-sau', 2]
+}, options);
+assert.deepEqual(sanitized, {
+  version: 1,
+  selectedInterests: ['am-thuc', 'chup-anh'],
+  region: 'all',
+  favorites: ['dalat:xuanhuong', 'vung-tau:bai-sau']
+});
+assert.deepEqual(core.sanitizeState('{broken', options), { version: 1, selectedInterests: [], region: 'all', favorites: [] });
+assert.deepEqual(core.sanitizeState({ version: 99, selectedInterests: ['am-thuc'], region: 'dalat', favorites: [] }, options), { version: 1, selectedInterests: [], region: 'all', favorites: [] });
+const serialized = core.serializeState(sanitized, options);
+assert.deepEqual(core.sanitizeState(serialized, options), sanitized, 'serialized IDs and region should survive a reload round-trip');
+assert.deepEqual(Object.keys(JSON.parse(serialized)).sort(), ['favorites', 'region', 'selectedInterests', 'version']);
+const reset = core.sanitizeState({ ...sanitized, selectedInterests: [], region: 'all' }, options);
+assert.deepEqual(reset.favorites, sanitized.favorites, 'clearing preferences/region must not clear favorites');
+
+function makeMockStorage({ failGet = false, failSet = false, failRemove = false } = {}) {
+  const values = new Map();
+  return {
+    values,
+    getItem(key) { if (failGet) throw new Error('get blocked'); return values.has(key) ? values.get(key) : null; },
+    setItem(key, value) { if (failSet) throw new Error('set blocked'); values.set(key, String(value)); },
+    removeItem(key) { if (failRemove) throw new Error('remove blocked'); values.delete(key); }
+  };
+}
+const persistent = makeMockStorage();
+const normalStore = core.createStorage(() => persistent);
+assert.equal(normalStore.read(core.STORAGE_KEY), null);
+assert.equal(normalStore.write(core.STORAGE_KEY, serialized), true);
+assert.equal(normalStore.read(core.STORAGE_KEY), serialized);
+assert.equal(normalStore.isPersistent(), true);
+assert.equal(normalStore.remove(core.STORAGE_KEY), true);
+assert.equal(normalStore.read(core.STORAGE_KEY), null);
+
+const fullyBlockedStore = core.createStorage(() => { throw new Error('storage access blocked'); });
+assert.equal(fullyBlockedStore.read(core.STORAGE_KEY), null);
+assert.equal(fullyBlockedStore.isPersistent(), false);
+assert.equal(fullyBlockedStore.write(core.STORAGE_KEY, serialized), false);
+assert.equal(fullyBlockedStore.read(core.STORAGE_KEY), serialized, 'blocked storage should fall back to in-page memory');
+assert.equal(fullyBlockedStore.remove(core.STORAGE_KEY), false);
+assert.equal(fullyBlockedStore.read(core.STORAGE_KEY), null);
+
+const setBlockedStore = core.createStorage(() => makeMockStorage({ failSet: true }));
+assert.equal(setBlockedStore.write(core.STORAGE_KEY, serialized), false);
+assert.equal(setBlockedStore.read(core.STORAGE_KEY), serialized);
+assert.equal(setBlockedStore.isPersistent(), false);
+
+const removeBlockedStorage = makeMockStorage({ failRemove: true });
+removeBlockedStorage.values.set(core.STORAGE_KEY, serialized);
+const removeBlockedStore = core.createStorage(() => removeBlockedStorage);
+assert.equal(removeBlockedStore.read(core.STORAGE_KEY), serialized);
+assert.equal(removeBlockedStore.remove(core.STORAGE_KEY), false);
+assert.equal(removeBlockedStore.read(core.STORAGE_KEY), null, 'a blocked remove must be safely shadowed in memory');
+
+console.log(`PASS: ${oracleCases}/189 ranked combinations, empty/no-match, stable tie and cross-region IDs, local-only state validation, and storage get/set/remove fallbacks.`);
