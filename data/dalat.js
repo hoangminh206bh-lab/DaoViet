@@ -591,7 +591,23 @@ window.DA_LAT_DETAILS = [
       "modification": "Đã chuyển sang WebP và thu nhỏ theo tỷ lệ; không cắt và không phóng to."
     },
     "imageWidth": 1400,
-    "imageHeight": 1050
+    "imageHeight": 1050,
+    "secondaryImage": "images/detail-secondary-2/datanla.webp",
+    "secondaryImageWidth": 1400,
+    "secondaryImageHeight": 933,
+    "secondaryImageAlt": "Thác Datanla nhìn từ xa, nhiều dòng nước đổ giữa rừng xanh và tảng đá lớn ở chân thác",
+    "secondaryImageCaption": "Góc nhìn rộng hơn, thác đổ thành nhiều dòng giữa rừng.",
+    "secondaryImageCredit": {
+      "author": "Serg Alesenko",
+      "workTitle": "Serene view of Datanla Waterfall cascading amidst lush greenery in Lâm Đồng, Vietnam",
+      "sourceLabel": "Pexels",
+      "sourceUrl": "https://www.pexels.com/photo/waterfall-bao-dai-lam-dong-vietnam-15388109/",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "originalWidth": 6240,
+      "originalHeight": 4160,
+      "modification": "Đã chuyển sang WebP và thu nhỏ theo tỷ lệ; không cắt và không phóng to."
+    }
   },
   {
     "id": "thunglungtinhyeu",
