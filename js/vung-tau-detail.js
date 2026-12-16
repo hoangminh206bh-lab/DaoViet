@@ -95,7 +95,7 @@
       const licenseCredit = item.license === 'Public domain'
         ? `<a href="${escapeHtml(item.licenseUrl)}" target="_blank" rel="noopener noreferrer">Tình trạng bản quyền: phạm vi công cộng</a>`
         : `giấy phép <a href="${escapeHtml(item.licenseUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.license)}</a>`;
-      return `<li><strong>${escapeHtml(item.author)}</strong>, ảnh tư liệu năm ${escapeHtml(item.year)}. <a href="${escapeHtml(item.sourceUrl)}" target="_blank" rel="noopener noreferrer">Trang hồ sơ ảnh trên Wikimedia Commons</a>; ${licenseCredit}. Ảnh đã đổi kích thước và chuyển sang WebP.</li>`;
+      return `<li><strong>${escapeHtml(item.author)}</strong>, ${item.dateLabel ? escapeHtml(item.dateLabel) : 'ảnh tư liệu năm ' + escapeHtml(item.year)}. <a href="${escapeHtml(item.sourceUrl)}" target="_blank" rel="noopener noreferrer">Trang hồ sơ ảnh trên Wikimedia Commons</a>; ${licenseCredit}. Ảnh đã đổi kích thước và chuyển sang WebP.</li>`;
     }).join('');
   }
 
