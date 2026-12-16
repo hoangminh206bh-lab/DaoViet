@@ -105,10 +105,10 @@
     if (item.kind === 'editorial_hint') return ['Gợi ý của Dạo Việt', 'vtd-pill-hint'];
     if (label === 'Giờ mở cửa' || label === 'Vé và giá') {
       return item.verification?.status === 'partial'
-        ? ['Nguồn khác nhau', 'vtd-pill-warn']
+        ? ['Cần kiểm tra', 'vtd-pill-warn']
         : ['Tham khảo trước chuyến đi', 'vtd-pill-warn'];
     }
-    if (item.verification?.status === 'partial') return ['Nguồn khác nhau', 'vtd-pill-warn'];
+    if (item.verification?.status === 'partial') return ['Cần kiểm tra', 'vtd-pill-warn'];
     return ['Đã đối chiếu nguồn', 'vtd-pill-ok'];
   };
   const practicalGroups = [

@@ -47,7 +47,7 @@
         ],
         "content": {
           "copyType": "editorial_draft",
-          "introduction": "Bãi Sau nằm dọc đường Thùy Vân, nơi công viên ven biển mới được chỉnh trang. Buổi sáng sớm là lúc bãi thoáng nhất; từ đây có thể đi bộ tới quảng trường Tam Thắng.",
+          "introduction": "Bãi Sau nằm dọc đường Thùy Vân, nơi công viên ven biển mới được chỉnh trang. Từ đây có thể đi bộ tới quảng trường Tam Thắng.",
           "distinctiveness": "Một dải bờ biển phục vụ cả người đi dạo lẫn người xuống bãi, với đoạn có cứu hộ và đoạn chỉ để ngắm.",
           "experiences": [
             "Đi dọc công viên ven biển từ đầu tuyến Thùy Vân, rồi dừng ở đoạn bãi cát để nghe sóng.",
@@ -149,7 +149,7 @@
               "vungtau_image_bai_sau_2013_balou46"
             ],
             "year": "2013",
-            "note": "Ảnh tư liệu Bãi Sau, chụp năm 2013; không mô tả hiện trạng sau chỉnh trang.",
+            "note": "Ảnh tư liệu Bãi Sau, chụp năm 2013.",
             "verification": {
               "status": "verified",
               "checkedOn": "2026-12-15",
@@ -187,7 +187,7 @@
         ],
         "content": {
           "copyType": "editorial_draft",
-          "introduction": "Tháp Tam Thắng gồm nhiều trụ cao dần, hướng ra Bãi Sau và biển. Đứng xa để thấy dáng tháp cùng quảng trường, rồi đi lại gần để xem màu gốm đổi theo ánh sáng.",
+          "introduction": "Tháp Tam Thắng gồm nhiều trụ cao dần, hướng ra Bãi Sau và biển. Đứng xa để thấy dáng tháp cùng quảng trường, rồi đi lại gần để xem từng trụ.",
           "distinctiveness": "Công trình vừa là điểm nhìn ra biển, vừa là điểm hẹn của tuyến dạo Thùy Vân.",
           "experiences": [
             "Nhìn tháp từ đường Thùy Vân và từ lối đi ven biển để so sánh hai góc nhìn.",
@@ -300,7 +300,7 @@
         },
         "practicalInfo": {
           "openingHours": {
-            "text": "Các nguồn ghi khác nhau: 7:00–17:00 mỗi ngày, hoặc nghỉ trưa 11:30–13:30. Trang Bảo tàng – Thư viện BR–VT (nội dung cũ) ghi 8:00–17:00 từ thứ 3 đến Chủ nhật. Nên hỏi đơn vị quản lý trước khi đi.",
+            "text": "Chưa xác nhận giờ hiện hành. Một nguồn ghi 7:00–17:00 mỗi ngày, có nghỉ trưa. Trang Bảo tàng – Thư viện BR–VT (nội dung cũ) ghi 8:00–17:00 từ thứ 3 đến Chủ nhật. Nên hỏi đơn vị quản lý trước khi đi.",
             "kind": "source_fact",
             "sourceIds": [
               "donatourist_bach_dinh_2026",
@@ -311,7 +311,7 @@
             "verification": {
               "status": "partial",
               "checkedOn": "2026-12-15",
-              "note": "Các nguồn ghi giờ khác nhau; chưa xác nhận với đơn vị quản lý. Hỏi trước khi đi."
+              "note": "Chưa xác nhận với đơn vị quản lý. Hỏi trước khi đi."
             }
           },
           "ticketPrices": [
@@ -387,7 +387,7 @@
             "Kết hợp với đoạn dạo Bãi Trước trong cùng buổi."
           ],
           "preparation": [
-            "Kiểm tra giờ mở cửa và quy định chụp ảnh tại di tích; các nguồn ghi giờ khác nhau.",
+            "Kiểm tra giờ mở cửa và quy định chụp ảnh tại di tích trước khi đi.",
             "Lối lên có dốc và bậc, nên mang giày bám tốt, nhất là sau mưa."
           ]
         },
@@ -433,7 +433,7 @@
           },
           {
             "id": "bach-dinh-thanh-thai",
-            "text": "Vua Thành Thái từng bị chính quyền thuộc địa giam lỏng tại Bạch Dinh đầu thế kỷ 20. Các nguồn ghi thời gian khác nhau nên chỉ nêu chung.",
+            "text": "Vua Thành Thái từng bị chính quyền thuộc địa giam lỏng tại Bạch Dinh đầu thế kỷ 20.",
             "kind": "source_fact",
             "sourceIds": [
               "vi_wiki_bach_dinh",
@@ -446,7 +446,7 @@
           },
           {
             "id": "bach-dinh-construction-period",
-            "text": "Donatourist (2/2026) mô tả Bạch Dinh theo phong cách châu Âu cổ điển; Wikipedia tiếng Việt ghi khởi công 1898, hoàn thành 1902.",
+            "text": "Donatourist (2/2026) mô tả Bạch Dinh theo phong cách châu Âu cổ điển.",
             "kind": "source_fact",
             "sourceIds": [
               "donatourist_bach_dinh_2026",
@@ -473,7 +473,7 @@
           },
           {
             "id": "bach-dinh-bao-tang",
-            "text": "Từ năm 1991, một phần Bạch Dinh được dùng làm bảo tàng, trưng bày cổ vật gốm sứ từ vùng biển Hòn Cau.",
+            "text": "Từ năm 1991, một phần Bạch Dinh được dùng làm bảo tàng.",
             "kind": "source_fact",
             "sourceIds": [
               "brvt_portal_bach_dinh"
@@ -502,7 +502,7 @@
               "vungtau_image_bach_dinh_2013"
             ],
             "year": "2013",
-            "note": "Ảnh chụp năm 2013; không khẳng định hiện trạng hôm nay.",
+            "note": "Ảnh chụp năm 2013.",
             "verification": {
               "status": "verified",
               "checkedOn": "2026-12-15",
@@ -526,7 +526,7 @@
               "vungtau_image_bach_dinh"
             ],
             "year": "2014",
-            "note": "Ảnh tư liệu năm 2014; công trình nhìn qua tán cây, không khẳng định hiện trạng.",
+            "note": "Ảnh tư liệu năm 2014; công trình nhìn qua tán cây.",
             "verification": {
               "status": "verified",
               "checkedOn": "2026-12-15",
@@ -621,7 +621,7 @@
               "vungtau_image_bai_truoc_2022"
             ],
             "year": "2022",
-            "note": "Ảnh tư liệu nhìn Bãi Trước từ Núi Lớn, tháng 5/2022; không phải hiện trạng sau chỉnh trang công viên.",
+            "note": "Ảnh tư liệu nhìn Bãi Trước từ Núi Lớn, tháng 5/2022.",
             "verification": {
               "status": "verified",
               "checkedOn": "2026-12-16",
@@ -782,7 +782,7 @@
         "facts": [
           {
             "id": "hai-dang-lich-su",
-            "text": "Người Pháp xây hải đăng năm 1862 trên Núi Nhỏ. Tháp được xây lại và dời lên vị trí hiện nay vào đầu thế kỷ 20; các nguồn ghi năm 1910 hoặc 1913.",
+            "text": "Người Pháp xây hải đăng năm 1862 trên Núi Nhỏ. Tháp được xây lại và dời lên vị trí hiện nay vào đầu thế kỷ 20.",
             "kind": "source_fact",
             "sourceIds": [
               "vi_wiki_hai_dang",
@@ -826,7 +826,7 @@
               "vungtau_image_hai_dang_2012"
             ],
             "year": "2012",
-            "note": "Ảnh tư liệu năm 2012; không dùng để mô tả tình trạng đường lên hay lối vào hiện nay.",
+            "note": "Ảnh tư liệu năm 2012.",
             "verification": {
               "status": "verified",
               "checkedOn": "2026-12-15",
@@ -850,7 +850,7 @@
               "vungtau_image_hai_dang"
             ],
             "year": "2010",
-            "note": "Ảnh tư liệu chụp năm 2010; không khẳng định hiện trạng hôm nay.",
+            "note": "Ảnh tư liệu chụp năm 2010.",
             "verification": {
               "status": "verified",
               "checkedOn": "2026-12-15",
@@ -971,7 +971,7 @@
               "vungtau_image_nghinh_phong_2026"
             ],
             "year": "2026",
-            "note": "Ảnh chụp năm 2026; không khẳng định vận hành hay tình trạng lối lên tại thời điểm xem.",
+            "note": "Ảnh chụp năm 2026.",
             "verification": {
               "status": "verified",
               "checkedOn": "2026-12-15",
@@ -995,7 +995,7 @@
               "vungtau_image_nghinh_phong"
             ],
             "year": "2010",
-            "note": "Ảnh tư liệu chụp năm 2010; góc nhìn từ Tượng Chúa, không khẳng định hiện trạng.",
+            "note": "Ảnh tư liệu chụp năm 2010; góc nhìn từ Tượng Chúa.",
             "verification": {
               "status": "verified",
               "checkedOn": "2026-12-15",
@@ -1031,7 +1031,7 @@
         },
         "mapsDirections": {
           "url": "https://www.google.com/maps/dir/?api=1&destination=T%C6%B0%E1%BB%A3ng+%C4%91%C3%A0i+Ch%C3%BAa+Kit%C3%B4",
-          "hint": "Liên kết chỉ đường do Trung tâm Hành hương Chúa Kitô Vua đặt trên trang của Trung tâm; không phải tọa độ lối vào đã xác minh.",
+          "hint": "Liên kết chỉ đường do Trung tâm Hành hương Chúa Kitô Vua đặt trên trang của Trung tâm.",
           "note": "Liên kết chỉ đường do Trung tâm Hành hương Chúa Kitô Vua cung cấp; điểm đến theo tên.",
           "sourceId": "kitovungtau_noi_quy"
         },
@@ -1112,7 +1112,7 @@
           },
           {
             "id": "tuong-chua-buoc",
-            "text": "Trung tâm ghi gần 900 bậc từ chân núi tới khu tượng; các bài du lịch ghi khoảng 800 đến 811 bậc, nên coi đây là con số ước chừng.",
+            "text": "Trung tâm Hành hương ghi gần 900 bậc từ chân núi tới khu tượng; một số bài du lịch ghi ít hơn.",
             "kind": "source_fact",
             "sourceIds": [
               "kitovungtau_lich_su",
@@ -1195,7 +1195,7 @@
               }
             },
             {
-              "text": "Một số bài du lịch khuyên bỏ giày dép, nón và túi xách khi vào trong tượng. Nội quy chính thức của Trung tâm chưa nêu điều này, nên làm theo hướng dẫn tại chỗ.",
+              "text": "Một số bài du lịch khuyên bỏ giày dép, nón và túi xách khi vào trong tượng. Khi đến, làm theo hướng dẫn tại chỗ.",
               "kind": "source_fact",
               "sourceIds": [
                 "vnguide_tuong_chua",
@@ -1262,7 +1262,7 @@
               "vungtau_image_tuong_chua_2013_balou46"
             ],
             "year": "2013",
-            "note": "Ảnh tư liệu Tượng Chúa Kitô Vua, chụp năm 2013; không mô tả hiện trạng hiện nay.",
+            "note": "Ảnh tư liệu Tượng Chúa Kitô Vua, chụp năm 2013.",
             "verification": {
               "status": "verified",
               "checkedOn": "2026-12-15",
@@ -1298,7 +1298,7 @@
         },
         "practicalInfo": {
           "openingHours": {
-            "text": "Các nguồn ghi khác nhau: 7:00–17:00 mỗi ngày, hoặc nghỉ trưa 11:30–13:30. Nên hỏi đơn vị quản lý trước khi đi.",
+            "text": "Chưa xác nhận giờ hiện hành. Nên hỏi đơn vị quản lý trước khi đi.",
             "kind": "source_fact",
             "sourceIds": [
               "lalago_dinh_thang_tam_2025",
@@ -1308,7 +1308,7 @@
             "verification": {
               "status": "partial",
               "checkedOn": "2026-12-15",
-              "note": "Các nguồn ghi giờ khác nhau; chưa xác nhận với đơn vị quản lý. Hỏi trước khi đi."
+              "note": "Chưa xác nhận với đơn vị quản lý. Hỏi trước khi đi."
             }
           },
           "ticketPrices": [
@@ -1357,7 +1357,7 @@
           ],
           "preparation": [
             "Ăn mặc lịch sự, nói khẽ và hỏi trước khi chụp ảnh tại khu thờ tự.",
-            "Lịch lễ tính theo âm lịch và được ghi khác nhau giữa các nguồn; kiểm tra với Ban quản lý trước khi đến dự."
+            "Lịch lễ tính theo âm lịch; kiểm tra với Ban quản lý trước khi đến dự."
           ]
         },
         "location": {
@@ -1417,7 +1417,7 @@
           },
           {
             "id": "thang-tam-le-hoi",
-            "text": "Các lễ hội theo lịch âm: Cầu An (17–19 tháng 2), Nghinh Ông (16–18 tháng 8) và Miếu Bà (16–18 tháng 10). Ngày cụ thể từng năm nên hỏi Ban quản lý.",
+            "text": "Lễ Nghinh Ông theo lịch âm, khoảng 16–18 tháng 8 hằng năm. Ngày cụ thể từng năm nên hỏi Ban quản lý.",
             "kind": "source_fact",
             "sourceIds": [
               "vi_wiki_dinh_thang_tam",
@@ -1430,7 +1430,7 @@
           },
           {
             "id": "thang-tam-lang-ong",
-            "text": "Lăng Ông Nam Hải tạo lập năm 1824, thờ bộ ngọc cốt cá Ông dài khoảng 18 m. Theo ghi chép của làng, cá Ông lụy năm 1831 ở Bãi Sau.",
+            "text": "Lăng Ông Nam Hải tạo lập năm 1824, thờ bộ ngọc cốt cá Ông dài khoảng 18 m.",
             "kind": "source_fact",
             "sourceIds": [
               "baotangbrvt_dinh_thang_tam"
@@ -1472,7 +1472,7 @@
               "vungtau_image_dinh_thang_tam_2016"
             ],
             "year": "2016",
-            "note": "Ảnh chụp năm 2016; không khẳng định hiện trạng hôm nay.",
+            "note": "Ảnh chụp năm 2016.",
             "verification": {
               "status": "verified",
               "checkedOn": "2026-12-15",
@@ -1496,7 +1496,7 @@
               "vungtau_image_dinh_thang_tam"
             ],
             "year": "2014",
-            "note": "Ảnh tư liệu năm 2014; đây là cổng vào đình, không khẳng định hiện trạng.",
+            "note": "Ảnh tư liệu năm 2014; đây là cổng vào đình.",
             "verification": {
               "status": "verified",
               "checkedOn": "2026-12-15",

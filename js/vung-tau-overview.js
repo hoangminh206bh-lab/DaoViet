@@ -14,14 +14,14 @@
     return;
   }
   const shortDescriptions = {
-    'bai-sau': 'Dạo bờ biển phía đông, ngắm sóng và không gian ven Bãi Sau.',
-    'thap-quang-truong-tam-thang': 'Không gian công cộng và điểm nhấn kiến trúc đương đại bên Bãi Sau.',
-    'bach-dinh': 'Dấu ấn kiến trúc và lịch sử trong câu chuyện của thành phố biển.',
-    'bai-truoc': 'Một nhịp dạo ven biển đô thị, nơi phố và mặt nước gặp nhau.',
-    'hai-dang-vung-tau': 'Công trình dẫn đường hàng hải giữa địa hình cao của thành phố.',
-    'mui-nghinh-phong': 'Mũi đất ven biển để ngắm đường bờ và cảm nhận không gian mở.',
-    'tuong-chua-kito-vua': 'Công trình tôn giáo trên Núi Nhỏ, gắn với hành trình đi bộ lên cao.',
-    'dinh-than-thang-tam': 'Không gian tín ngưỡng của cộng đồng làng biển và di sản địa phương.'
+    'bai-sau': 'Dải bờ biển dọc đường Thùy Vân, có đoạn cứu hộ và đoạn chỉ để ngắm.',
+    'thap-quang-truong-tam-thang': 'Tháp gồm nhiều trụ cao dần, hướng ra biển, cạnh quảng trường Tam Thắng.',
+    'bach-dinh': 'Dinh thự kiểu Pháp trên sườn Núi Lớn, nhìn về Bãi Trước.',
+    'bai-truoc': 'Vịnh nhỏ giữa Núi Lớn và Núi Nhỏ, thuyền neo và đường Quang Trung dọc bờ.',
+    'hai-dang-vung-tau': 'Ngọn tháp trắng trên Núi Nhỏ, nhìn xuống phố biển.',
+    'mui-nghinh-phong': 'Mũi đá nhô ra biển gần Tượng Chúa, để ngắm đường bờ và sóng.',
+    'tuong-chua-kito-vua': 'Tượng cao 32 m trên Núi Nhỏ, lên bằng các bậc đá từ chân núi.',
+    'dinh-than-thang-tam': 'Đình, Lăng Ông và Miếu Bà của làng biển, cùng một cụm thờ tự.'
   };
   const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
   if (!Array.isArray(data.places) || !Array.isArray(data.groups)) {

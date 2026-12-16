@@ -26,17 +26,17 @@ window.DA_LAT_DETAILS = [
       {
         "id": "kham-pha",
         "title": "Mặt nước và đường bờ",
-        "text": "Hồ có dáng lưỡi liềm, kéo dài hơn 2 km và đi qua nhiều điểm du lịch. Ngoài đi bộ, khách có thể đi xe ngựa (Art Travel). Vòng quanh hồ dài khoảng 5 km theo VNAT, nên có thể đi một đoạn rồi quay lại."
+        "text": "Hồ có dáng lưỡi liềm và đi qua nhiều điểm du lịch. Ngoài đi bộ, khách có thể đi xe ngựa. Vòng quanh hồ khoảng 5 km, nên có thể đi một đoạn rồi quay lại."
       },
       {
         "id": "lich-su",
         "title": "Từ con suối đến cái tên hiện nay",
-        "text": "Năm 1919, theo sáng kiến của công sứ Cunhac, kỹ sư Labbé ngăn suối và tạo nên hồ mà người Pháp gọi là Grand Lac (Hồ Lớn). Năm 1921–1922 đập được nâng lên, năm 1923 có thêm một đập phía dưới. Cơn bão năm 1932 làm vỡ hai đập; Art Travel ghi tháng 3, còn Đáng Nhớ ghi tháng 5, nên chưa thống nhất. Đập đá xây năm 1934–1935 gắn với tên Cầu Ông Đạo. Năm 1953 hồ đổi tên thành Xuân Hương: Art Travel nêu Nguyễn Vỹ, chủ tịch hội đồng thị xã, đề nghị đổi tên, còn Đáng Nhớ ghi chi tiết này là truyền miệng, chưa có bằng chứng."
+        "text": "Năm 1919, theo sáng kiến của công sứ Cunhac, kỹ sư Labbé ngăn suối và tạo nên hồ mà người Pháp gọi là Grand Lac (Hồ Lớn). Năm 1921–1922 đập được nâng lên, năm 1923 có thêm một đập phía dưới. Một trận bão lớn đầu những năm 1930 làm vỡ hai đập. Đập đá xây năm 1934–1935 gắn với tên Cầu Ông Đạo. Sau đó hồ được đặt tên Xuân Hương."
       },
       {
         "id": "thuc-te",
         "title": "Thông tin thực tế",
-        "text": "Đi bộ quanh hồ không thu vé theo Vietnam National Authority of Tourism. Giá xe ngựa, thuyền đạp và các dịch vụ khác do từng đơn vị niêm yết. Cập nhật đối chiếu: 15/12/2026."
+        "text": "Đi bộ quanh hồ không thu vé theo Tổng cục Du lịch Việt Nam (VNAT). Giá xe ngựa, thuyền đạp và các dịch vụ khác do từng đơn vị niêm yết. Cập nhật đối chiếu: 15/12/2026."
       },
       {
         "id": "nguon",
@@ -111,27 +111,27 @@ window.DA_LAT_DETAILS = [
       "chup-anh",
       "van-hoa"
     ],
-    "experienceNote": "Ghé buổi sớm hoặc chiều muộn, theo gợi ý của VNAT. Kiểm tra lịch sự kiện trước khi đi, vì mái dã quỳ có thể được dùng cho sự kiện.",
+    "experienceNote": "Gợi ý biên tập: ghé buổi sớm hoặc chiều muộn để đi bộ thong thả quanh quảng trường. Kiểm tra lịch sự kiện trước khi đi, vì mái dã quỳ có thể được dùng cho sự kiện.",
     "facts": [
       "Diện tích khoảng 72.405 m² (Wikipedia tiếng Việt)",
-      "Hoàn thành ngày 10/10/2015 theo Wikipedia; một nguồn ghi 2016",
+      "Hoàn thành giai đoạn 2015–2016",
       "Mái dã quỳ cao khoảng 18 m, búp atisô cao khoảng 15 m"
     ],
     "sections": [
       {
         "id": "kien-truc",
         "title": "Hai công trình kính",
-        "text": "Mái dã quỳ cao khoảng 18 m, sàn khoảng 1.200 m², dùng cho biểu diễn, triển lãm và họp; khách vào tham quan bên trong bị hạn chế ngoài các sự kiện. Búp atisô cao khoảng 15 m, bên trong có quán cà phê. Sức chứa mái dã quỳ được nguồn ghi 1.000 hoặc 1.500 người, con số chưa thống nhất."
+        "text": "Mái dã quỳ cao khoảng 18 m, sàn khoảng 1.200 m², dùng cho biểu diễn, triển lãm và họp; khách vào tham quan bên trong bị hạn chế ngoài các sự kiện. Búp atisô cao khoảng 15 m, bên trong có quán cà phê. Mái dã quỳ có sức chứa khoảng một nghìn người trở lên khi dùng cho sự kiện."
       },
       {
         "id": "lich-su",
         "title": "Từ thao trường đến quảng trường",
-        "text": "Năm 2009 khởi công quảng trường theo thiết kế của kiến trúc sư Trần Văn Dũng, hoàn thành năm 2015 (Wikipedia tiếng Việt). Quảng trường là nơi tổ chức Festival Hoa, Tết và các buổi chiếu bóng đá lớn. Ngoài sự kiện, khu này dùng cho trượt patin, thả diều và quầy đồ ăn buổi tối (VNAT)."
+        "text": "Năm 2009 khởi công quảng trường theo thiết kế của kiến trúc sư Trần Văn Dũng (Wikipedia tiếng Việt). Quảng trường là nơi tổ chức Festival Hoa, Tết và các buổi chiếu bóng đá lớn. Ngoài sự kiện, khu này dùng cho trượt patin, thả diều và quầy đồ ăn buổi tối (VNAT)."
       },
       {
         "id": "thuc-te",
         "title": "Thông tin thực tế",
-        "text": "Quảng trường và bờ hồ miễn phí theo VNAT. Vào bên trong hai công trình kính và các dịch vụ khác cần hỏi giá tại chỗ. Các nguồn ghi giờ mở cửa khác nhau nên chưa xác nhận. Cập nhật đối chiếu: 15/12/2026."
+        "text": "Quảng trường và bờ hồ miễn phí theo VNAT. Vào bên trong hai công trình kính và các dịch vụ khác cần hỏi giá và giờ tại chỗ. Cập nhật đối chiếu: 15/12/2026."
       },
       {
         "id": "nguon",
@@ -204,24 +204,24 @@ window.DA_LAT_DETAILS = [
     "experienceNote": "Khu này lạnh và có sương vào buổi sáng, nên mang áo ấm và kiểm tra thời tiết trước. Hỏi giờ chạy jeep trong ngày trước khi đi.",
     "facts": [
       "Cách trung tâm Đà Lạt khoảng 12 km về phía bắc",
-      "Đồi Radar cao khoảng 1.929 m",
-      "Vé vào cổng 50.000 đồng người lớn, 25.000 đồng trẻ em"
+      "Đỉnh Radar là điểm ngắm chính của khu",
+      "Vé vào cổng theo nguồn lữ hành: 50.000 đồng người lớn (chưa xác nhận hiện hành)"
     ],
     "sections": [
       {
         "id": "kham-pha",
         "title": "Các cách lên đỉnh",
-        "text": "Xe jeep đưa khách lên đỉnh Radar, cao khoảng 1.929 m. Đi xe máy từ trung tâm mất khoảng 25–30 phút (HoaBinh Tourist). Từ đỉnh có thể ngắm hồ Suối Vàng, rừng thông và biển mây vào buổi sáng. Ngoài ngắm cảnh, khu này có các hoạt động như giao lưu cồng chiêng và dù lượn, mỗi hoạt động có giá riêng."
+        "text": "Xe jeep đưa khách lên đỉnh Radar. Đi xe máy từ trung tâm mất khoảng 25–30 phút (HoaBinh Tourist). Từ đỉnh có thể ngắm hồ Suối Vàng, rừng thông và biển mây vào buổi sáng. Ngoài ngắm cảnh, khu này có các hoạt động như giao lưu cồng chiêng và dù lượn, mỗi hoạt động có giá riêng."
       },
       {
         "id": "lich-su",
         "title": "Một truyền thuyết nhiều phiên bản",
-        "text": "Tên Langbiang gắn với câu chuyện tình của K’Lang và H’Biang, được HoaBinh Tourist kể như truyền thuyết của đồng bào Tây Nguyên. Các nguồn kể lại với chi tiết khác nhau, nên xem đây là truyền thuyết chứ không phải lịch sử."
+        "text": "Tên Langbiang gắn với câu chuyện tình của K’Lang và H’Biang, một truyện kể dân gian của đồng bào Tây Nguyên. Chi tiết được kể khác nhau tùy bản, nên đây là truyền thuyết chứ không phải lịch sử."
       },
       {
         "id": "thuc-te",
         "title": "Thông tin thực tế",
-        "text": "Giờ mở cửa khác nhau: 07:00–17:00 (Hoa Dalat Travel) và 07:00–20:00 (HoaBinh Tourist). Xe jeep lên đỉnh khoảng 100.000–150.000 đồng mỗi người (HoaBinh Tourist), nguồn khác ghi 120.000 đồng. Chưa xác nhận với đơn vị quản lý; hỏi tại quầy trước khi đi. Cập nhật đối chiếu: 15/12/2026."
+        "text": "Theo các nguồn lữ hành, giờ mở cửa và giờ chạy jeep chưa được đơn vị quản lý xác nhận; hỏi tại quầy trước khi đi. Giá jeep lên đỉnh theo nguồn lữ hành khoảng 100.000–150.000 đồng mỗi người, chưa xác nhận hiện hành. Cập nhật đối chiếu: 15/12/2026."
       },
       {
         "id": "nguon",
@@ -295,18 +295,18 @@ window.DA_LAT_DETAILS = [
     "facts": [
       "Cách trung tâm Đà Lạt khoảng 20 km về phía đông nam",
       "Sở trà Cầu Đất thành lập năm 1927",
-      "Diện tích trồng chè hiện khoảng 230 ha"
+      "Diện tích trồng chè khoảng 230 ha, theo nguồn đã đối chiếu"
     ],
     "sections": [
       {
         "id": "kham-pha",
         "title": "Những luống chè trên cao",
-        "text": "Đồi ở độ cao khoảng 1.600 m, ban ngày khoảng 20–24°C. Chè xanh TB14 là giống chính, khoảng 30 ha là ô long Đài Loan. Khi biển mây phủ thung lũng vào buổi sáng, các đồi chè nhô lên như những hòn đảo xanh; Báo Văn Hóa nhắc tới hình ảnh này nhiều nhất. Đây là điểm tham quan tự phát, nên giữ lối khách và không vào khu canh tác."
+        "text": "Đồi ở độ cao khoảng 1.600 m, ban ngày khoảng 20–24°C. Khi biển mây phủ thung lũng vào buổi sáng, các đồi chè nhô lên như những hòn đảo xanh. Đây là điểm tham quan tự phát, nên giữ lối khách và không vào khu canh tác."
       },
       {
         "id": "lich-su",
         "title": "Từ sở trà thuộc địa đến nông trường",
-        "text": "Năm 1927 người Pháp lập Sở trà Cầu Đất với diện tích trên 600 ha, và năm 1931 trà đen Cầu Đất chính thức được xuất khẩu sang Đức, Pháp và Hà Lan. Từ 1960 đến 1975, các thương gia người Hoa quản lý sở trà; sau 1975 nông trường giao cho Công ty Chè Lâm Đồng; tháng 2/2005 chuyển thành Công ty cổ phần Chè Cầu Đất – Đà Lạt. Diện tích hiện giảm còn khoảng 230 ha."
+        "text": "Năm 1927 người Pháp lập Sở trà Cầu Đất với diện tích trên 600 ha; đầu những năm 1930, trà đen Cầu Đất được xuất khẩu sang Đức, Pháp và Hà Lan. Từ 1960 đến 1975, các thương gia người Hoa quản lý sở trà; sau 1975 nông trường giao cho Công ty Chè Lâm Đồng."
       },
       {
         "id": "thuc-te",
@@ -374,7 +374,7 @@ window.DA_LAT_DETAILS = [
       "van-hoa",
       "chup-anh"
     ],
-    "experienceNote": "Đứng ở sân trước để nhìn mặt tiền và ba chóp mái. Nếu đi tàu lên Trại Mát, hỏi quầy về chuyến và giá trong ngày. Hỏi quầy về chuyến tàu và giá vé trong ngày.",
+    "experienceNote": "Đứng ở sân trước để nhìn mặt tiền và ba chóp mái. Nếu đi tàu lên Trại Mát, hỏi quầy về chuyến và giá trong ngày.",
     "facts": [
       "Xây dựng từ 1932 đến 1938",
       "Di tích lịch sử – văn hóa quốc gia",
@@ -389,7 +389,7 @@ window.DA_LAT_DETAILS = [
       {
         "id": "duong-sat",
         "title": "Tuyến dài 84 km và đoạn còn lại",
-        "text": "Tuyến Tháp Chàm – Đà Lạt dài 84 km, có đoạn đường ray răng cưa leo đèo. Nhà ga ngừng hoạt động năm 1972 khi tuyến bị cắt đứt; sau giải phóng, tàu chạy lại từ ngày 19/5/1975. Hiện nay tàu chỉ chạy đoạn Đà Lạt – Trại Mát dài 7 km, đi qua chùa Linh Phước."
+        "text": "Tuyến Tháp Chàm – Đà Lạt dài 84 km, có đoạn đường ray răng cưa leo đèo. Nhà ga ngừng hoạt động năm 1972 khi tuyến bị cắt đứt; sau giải phóng, tàu chạy lại từ ngày 19/5/1975. Hiện nay tàu chỉ chạy đoạn Đà Lạt – Trại Mát, đi qua chùa Linh Phước."
       },
       {
         "id": "thuc-te",
@@ -460,14 +460,14 @@ window.DA_LAT_DETAILS = [
     "experienceNote": "Dành đủ thời gian cho cả trong dinh và khuôn viên. Nếu chụp ảnh với đồ hóa trang, hỏi giá trước khi chọn bộ.",
     "facts": [
       "Số 1 Triệu Việt Vương, cách trung tâm khoảng 2 km",
-      "Mở cửa 7:30–17:30 các ngày trong tuần (bài báo 2025)",
-      "Vé người lớn 40.000 đồng; trẻ từ 1 m đến 1,2 m 20.000 đồng (bài báo 2025)"
+      "Có không gian trưng bày bên trong và khuôn viên rừng thông",
+      "Giờ mở cửa và giá vé cần xác nhận trước khi đi (xem Thông tin thực tế)"
     ],
     "sections": [
       {
         "id": "kien-truc",
         "title": "Kiến trúc Pháp giữa rừng thông",
-        "text": "Theo Dulichvietnam, dinh nằm trong khuôn viên rừng thông và còn được gọi là cung điện Mùa Hè. Nhiều không gian trong dinh có vẻ cổ điển, xưa cũ, thường được chọn làm nền cho ảnh. Các dịch vụ như thuê đồ hóa trang, cưỡi ngựa hay xe ngựa có phí riêng."
+        "text": "Dinh nằm trong khuôn viên rừng thông và còn được gọi là cung điện Mùa Hè. Nhiều không gian trong dinh có vẻ cổ điển, xưa cũ, thường được chọn làm nền cho ảnh. Các dịch vụ như thuê đồ hóa trang, cưỡi ngựa hay xe ngựa có phí riêng."
       },
       {
         "id": "tham-quan",
@@ -477,7 +477,7 @@ window.DA_LAT_DETAILS = [
       {
         "id": "thuc-te",
         "title": "Thông tin thực tế",
-        "text": "Bài Dulichvietnam (13/04/2025) ghi vé 40.000 đồng người lớn, 20.000 đồng trẻ từ 1 m đến 1,2 m, dưới 1 m miễn phí; thuê đồ 20.000 đồng/bộ; gửi xe 5.000 đồng. Giá mới nhất chưa được xác nhận; hỏi tại quầy trước khi đi. Cập nhật đối chiếu: 15/12/2026."
+        "text": "Theo bài Dulichvietnam đăng ngày 13/04/2025: vé 40.000 đồng người lớn, 20.000 đồng trẻ từ 1 m đến 1,2 m, dưới 1 m miễn phí; thuê đồ 20.000 đồng mỗi bộ; gửi xe 5.000 đồng; giờ mở cửa 7:30–17:30 các ngày trong tuần. Đây là thông tin thời điểm đăng bài, chưa xác nhận hiện hành; hỏi tại quầy trước khi đi. Cập nhật đối chiếu: 15/12/2026."
       },
       {
         "id": "nguon",
@@ -550,17 +550,17 @@ window.DA_LAT_DETAILS = [
       {
         "id": "kham-pha",
         "title": "Thác và lối xuống",
-        "text": "Đường đi bộ xuống Thác 1 đi qua rừng thông, dài khoảng 1 km với khoảng 200 bậc thang. Đơn vị vận hành nêu hai cách xuống Thác 1: đi bộ (đã gồm vé tham quan) hoặc ngồi xe trượt (mua thêm vé)."
+        "text": "Đường đi bộ xuống Thác 1 đi qua rừng thông và có nhiều bậc thang; nên nghỉ dọc đường khi cần. Có thể đi bộ (đã gồm vé tham quan) hoặc ngồi xe trượt (mua thêm vé)."
       },
       {
         "id": "tro-choi",
         "title": "Trò chơi trên cao và trên nước",
-        "text": "Khu Datanla có xe trượt Thác 1 và Thác 3, hành trình trên cao, zipline 1.500 m và canyoning. Mỗi trò có điều kiện riêng về chiều cao, cân nặng và sức khỏe. Ví dụ xe trượt Thác 1 cần trẻ cao từ 90 cm, tối đa 120 kg mỗi xe."
+        "text": "Khu Datanla có xe trượt Thác 1 và Thác 3, hành trình trên cao, zipline 1.500 m và canyoning. Mỗi trò có điều kiện riêng về chiều cao, cân nặng và sức khỏe. Hỏi nhân viên về điều kiện trước khi lên xe."
       },
       {
         "id": "thuc-te",
         "title": "Thông tin thực tế",
-        "text": "Vé tham quan Thác 1: 80.000 đồng người lớn, 50.000 đồng trẻ em; giờ nhận khách 7:15–16:30 (Dalattourist). Xe trượt Thác 1: 130.000 đồng người lớn, 90.000 đồng trẻ em, chưa gồm vé tham quan. Xe trượt Thác 3 là 250.000 đồng người lớn, đã gồm vé tham quan. Trang đơn vị vận hành cũng ghi giờ mở cửa 7:30–16:30, nên xác nhận khi đặt vé. Cập nhật đối chiếu: 15/12/2026."
+        "text": "Theo đơn vị vận hành (Dalattourist): vé tham quan Thác 1 80.000 đồng người lớn, 50.000 đồng trẻ em; xe trượt Thác 1 130.000 đồng người lớn, 90.000 đồng trẻ em, chưa gồm vé tham quan; xe trượt Thác 3 250.000 đồng người lớn, đã gồm vé tham quan. Giờ mở cửa và giờ nhận khách chưa được xác nhận hiện hành; hỏi trước khi đặt vé. Cập nhật đối chiếu: 15/12/2026."
       },
       {
         "id": "nguon",
@@ -612,7 +612,7 @@ window.DA_LAT_DETAILS = [
     "facts": [
       "Hồ Đa Thiện, rừng thông, vườn hoa và xe điện nối các khu",
       "Khoảng 3–4 giờ cho phần tham quan chính (Hoa Dalat Travel)",
-      "Vé người lớn 250.000 đồng, trẻ em 150.000 đồng (ghi nhận tháng 3/2026)"
+      "Giá vé theo nguồn lữ hành, chưa xác nhận hiện hành (xem Thông tin thực tế)"
     ],
     "sections": [
       {
@@ -628,7 +628,7 @@ window.DA_LAT_DETAILS = [
       {
         "id": "thuc-te",
         "title": "Thông tin thực tế",
-        "text": "Mức vé ghi nhận tháng 3/2026: 250.000 đồng người lớn, 150.000 đồng trẻ em; trẻ dưới 1 m miễn vé. Giá dịch vụ thêm và giờ mở cửa cần xác nhận tại cổng. Cập nhật đối chiếu: 15/12/2026."
+        "text": "Theo nguồn lữ hành, vé ghi nhận tháng 3/2026 là 250.000 đồng người lớn, 150.000 đồng trẻ em; trẻ dưới 1 m miễn vé. Chưa xác nhận hiện hành; giá dịch vụ thêm và giờ mở cửa hỏi tại cổng. Cập nhật đối chiếu: 15/12/2026."
       },
       {
         "id": "nguon",
@@ -704,7 +704,7 @@ window.DA_LAT_DETAILS = [
       {
         "id": "noi-vien",
         "title": "Các khu trong thiền viện",
-        "text": "Thiền viện chia thành nhiều khu: ngoại viện, tịnh thất của Hòa thượng, khu của Hòa thượng viện trưởng và các khu nội viện dành cho chư Tăng, chư Ni. Thiết kế có sự tham gia của kiến trúc sư Vũ Xuân Hùng, Trần Đức Lộc và Ngô Viết Thụ, theo ý tưởng của Thiền sư Thích Thanh Từ."
+        "text": "Thiền viện chia thành nhiều khu: ngoại viện, tịnh thất của Hòa thượng, khu của Hòa thượng viện trưởng và các khu nội viện. Công trình gắn với tên tuổi Thiền sư Thích Thanh Từ."
       },
       {
         "id": "thuc-te",
@@ -777,23 +777,23 @@ window.DA_LAT_DETAILS = [
     "facts": [
       "Nằm dưới Thiền viện Trúc Lâm trên núi Phụng Hoàng",
       "Mặt nước khoảng 350 ha",
-      "Khu du lịch quốc gia từ năm 2017, diện tích 2.900 ha"
+      "Khu du lịch quốc gia (công nhận năm 2017), rộng khoảng 2.900 ha"
     ],
     "sections": [
       {
         "id": "mat-ho",
         "title": "Hồ và khu du lịch",
-        "text": "Theo Viet Nam News (bài năm 2017), khu du lịch quốc gia rộng 2.900 ha, trong đó mặt nước hồ khoảng 350 ha."
+        "text": "Khu du lịch quốc gia rộng khoảng 2.900 ha, trong đó mặt nước hồ khoảng 350 ha, theo Viet Nam News."
       },
       {
         "id": "dich-vu",
         "title": "Dịch vụ tại chỗ",
-        "text": "Các hoạt động và giá dịch vụ do từng đơn vị vận hành quyết định; hỏi tại chỗ trước khi đi thuyền hay thuê dịch vụ."
+        "text": "Hoạt động và giá dịch vụ do từng đơn vị vận hành quyết định."
       },
       {
         "id": "thuc-te",
         "title": "Thông tin thực tế",
-        "text": "Nguồn chính là bài báo năm 2017, nên giá thuyền, giờ hoạt động và các dịch vụ cần xác nhận tại chỗ. Chưa có giá cập nhật. Cập nhật đối chiếu: 15/12/2026."
+        "text": "Giờ hoạt động và giá thuyền chưa có nguồn cập nhật; hỏi tại chỗ trước khi đi. Cập nhật đối chiếu: 15/12/2026."
       },
       {
         "id": "nguon",
@@ -868,7 +868,7 @@ window.DA_LAT_DETAILS = [
       {
         "id": "don-vi",
         "title": "Thông tin đơn vị quản lý",
-        "text": "Khu vườn do Công ty Cổ phần Dịch vụ Đô thị Đà Lạt quản lý và đăng thông báo giá vé trên kênh riêng. Thông báo gần nhất đọc được có hiệu lực từ 10/4/2023, nên giá cần kiểm lại."
+        "text": "Đơn vị quản lý đăng thông báo giá vé trên kênh riêng của mình."
       },
       {
         "id": "thuc-te",
@@ -927,7 +927,7 @@ window.DA_LAT_DETAILS = [
     "name": "Nhà thờ Chính tòa Đà Lạt",
     "category": "KIẾN TRÚC TÔN GIÁO",
     "subtitle": "Nhà thờ chính tòa mái tháp có hình con gà",
-    "lead": "Nhà thờ Chính tòa Đà Lạt, dân địa phương gọi là nhà thờ Con Gà, là nhà thờ chính tòa của Giáo phận Đà Lạt. Tháp chuông cao 47 m là dấu hiệu dễ nhận trong khu trung tâm; cột thu lôi trên tháp đúc hình con gà.",
+    "lead": "Nhà thờ Chính tòa Đà Lạt, dân địa phương gọi là nhà thờ Con Gà, là nhà thờ chính tòa của Giáo phận Đà Lạt. Tháp chuông là dấu hiệu dễ nhận trong khu trung tâm; cột thu lôi trên đỉnh tháp đúc hình con gà.",
     "interests": [
       "van-hoa",
       "yen-tinh"
@@ -1021,17 +1021,17 @@ window.DA_LAT_DETAILS = [
       {
         "id": "kham-sanh",
         "title": "Khảm sành trong chính điện và vườn",
-        "text": "Rồng khảm chạy qua khu vườn Long Hoa, đầu rồng cao khoảng 7 m. Trong chính điện có cột rồng khảm và phù điêu về cuộc đời Đức Thích Ca. Phía sau chính điện là tượng 18 vị La Hán và tranh Thập mục ngưu. Tượng Quan Âm bằng hoa bất tử cao khoảng 15–17 m, tùy nguồn."
+        "text": "Rồng khảm chạy qua khu vườn Long Hoa, đầu rồng cao khoảng 7 m. Trong chính điện có cột rồng khảm và phù điêu về cuộc đời Đức Thích Ca. Phía sau chính điện là tượng 18 vị La Hán và tranh Thập mục ngưu. Tượng Quan Âm bằng hoa bất tử cao khoảng 15 m trở lên."
       },
       {
         "id": "lich-su",
         "title": "Từ ngôi chùa làng đến công trình khảm sành",
-        "text": "Chùa được xây từ 1949 đến 1952 bằng công đức của người dân. Từ năm 1990, Thượng tọa Thích Tâm Vị khởi xướng đợt xây dựng lớn, định hình diện mạo hiện nay. Kỹ thuật khảm sành sứ gắn với truyền thống Huế. Các số liệu kỷ lục và kích thước được nguồn ghi khác nhau, nên bài này không dựa vào danh hiệu kỷ lục."
+        "text": "Chùa được xây từ 1949 đến 1952 bằng công đức của người dân. Từ năm 1990, Thượng tọa Thích Tâm Vị khởi xướng đợt xây dựng lớn, định hình diện mạo hiện nay. Kỹ thuật khảm sành sứ gắn với truyền thống Huế."
       },
       {
         "id": "thuc-te",
         "title": "Thông tin thực tế",
-        "text": "Vé vào cổng miễn phí (VNAT, 10/2026). Giờ mở cửa các nguồn ghi khác nhau (8:00–17:00 hoặc 7:00–18:00), nên đến trước 16:30. Có thể đi tàu Đà Lạt – Trại Mát hoặc taxi, xe công nghệ. Cập nhật đối chiếu: 15/12/2026."
+        "text": "Vé vào cổng miễn phí (VNAT, 10/2026). Giờ mở cửa chưa xác nhận từ đơn vị quản lý; nên đến trước 16:30. Có thể đi tàu Đà Lạt – Trại Mát hoặc taxi, xe công nghệ. Cập nhật đối chiếu: 15/12/2026."
       },
       {
         "id": "nguon",
@@ -1090,7 +1090,7 @@ window.DA_LAT_DETAILS = [
       "chup-anh",
       "yen-tinh"
     ],
-    "experienceNote": "Gợi ý biên tập: buổi sáng có ánh sáng dịu, hợp để chụp mặt tiền. Giữ yên lặng, không đứng chắn lối và không chụp ảnh tạo dáng trong thánh đường, theo nội quy niêm yết.",
+    "experienceNote": "Gợi ý biên tập: buổi sáng có ánh sáng dịu, hợp để chụp mặt tiền. Giữ yên lặng, không đứng chắn lối và tránh chụp ảnh tạo dáng trong thánh đường.",
     "facts": [
       "Số 1 Ngô Quyền, đồi Mai Anh, phường Cam Ly",
       "Tham quan thông thường miễn phí trong phạm vi cho phép",
@@ -1100,7 +1100,7 @@ window.DA_LAT_DETAILS = [
       {
         "id": "mat-tien",
         "title": "Mặt tiền và hai nhánh cầu thang",
-        "text": "Mặt tiền có khối tường hồng, cửa sổ tròn, mái ngói dốc và hai nhánh cầu thang đối xứng. Đứng lùi ra sân sẽ thấy đủ hình khối mà không cần lên bậc thang, theo khảo sát của Hoa Dalat Travel ngày 05/10/2026."
+        "text": "Mặt tiền có khối tường hồng, cửa sổ tròn, mái ngói dốc và hai nhánh cầu thang đối xứng. Đứng lùi ra sân sẽ thấy đủ hình khối mà không cần lên bậc thang."
       },
       {
         "id": "quan-the",
@@ -1110,7 +1110,7 @@ window.DA_LAT_DETAILS = [
       {
         "id": "thuc-te",
         "title": "Thông tin thực tế",
-        "text": "Khung giờ tham quan ghi nhận 07:00–17:00; phòng khách tu viện 08:00–11:00 và 14:00–16:00 (Hoa Dalat Travel, 05/10/2026). Lịch Thánh lễ khác giờ tham quan; khảo sát ghi ngày thường và thứ Bảy 17:00, Chủ Nhật 05:45, 08:00 và 16:30. Nên xác nhận với giáo xứ, đặc biệt dịp lễ. Cập nhật đối chiếu: 15/12/2026."
+        "text": "Khung giờ tham quan ghi nhận 07:00–17:00; phòng khách tu viện 08:00–11:00 và 14:00–16:00 (Hoa Dalat Travel, 05/10/2026). Lịch Thánh lễ khác giờ tham quan: ngày thường và thứ Bảy 17:00, Chủ Nhật 05:45, 08:00 và 16:30 (theo nguồn đã đối chiếu). Nên xác nhận với giáo xứ, đặc biệt dịp lễ. Cập nhật đối chiếu: 15/12/2026."
       },
       {
         "id": "nguon",
@@ -1184,7 +1184,7 @@ window.DA_LAT_DETAILS = [
       {
         "id": "ban-dem",
         "title": "Chợ và phố quanh đó",
-        "text": "Khu này gần Chợ Đà Lạt, có thể đi bộ từ các điểm trung tâm. Một số quầy hoạt động đến khoảng 4–5 giờ sáng, tùy quầy và tùy ngày."
+        "text": "Khu này gần Chợ Đà Lạt, có thể đi bộ từ các điểm trung tâm."
       },
       {
         "id": "thuc-te",
