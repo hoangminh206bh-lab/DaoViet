@@ -72,7 +72,7 @@ body {
       rgba(11, 16, 38, .42) 62%,
       rgba(11, 16, 38, .78) 88%,
       rgba(11, 16, 38, .92) 100%),
-    url('../images/dalat-dawn-3d.webp');
+    url('../images/detail-secondary/lamvien.webp');
   background-position: center center, center 42%;
   background-size: cover, cover;
   background-repeat: no-repeat, no-repeat;
@@ -85,7 +85,7 @@ body {
         rgba(11, 16, 38, .24) 34%,
         rgba(11, 16, 38, .55) 70%,
         rgba(11, 16, 38, .92) 100%),
-      url('../images/dalat-dawn-3d-sm.webp');
+      url('../images/detail-secondary/lamvien.webp');
     background-position: center center, center 38%;
   }
 }
@@ -288,11 +288,11 @@ main { position: relative; z-index: 1; }
 .hero-bg {
   position: absolute;
   inset: 0;
-  background: url('../images/langbiang-hero.webp') center/cover no-repeat;
+  background: url('../images/detail-secondary-2/langbiang.webp') center/cover no-repeat;
   opacity: .3;
 }
 @media (max-width: 760px) {
-  .hero-bg { background-image: url('../images/langbiang-hero-sm.webp'); }
+  .hero-bg { background-image: url('../images/detail-secondary-2/langbiang.webp'); }
 }
 .hero-bg::after {
   content: '';
