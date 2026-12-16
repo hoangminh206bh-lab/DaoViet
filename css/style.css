@@ -710,7 +710,7 @@ main { position: relative; z-index: 1; }
     background: linear-gradient(180deg, #080c1c 0%, rgba(8,12,28,.75) 45%, rgba(8,12,28,0) 100%);
   }
 
-  .tips { padding: 76px 14px 90px; }
+  .tips { padding: 76px 14px 48px; }
   .tips h2 { font-size: 1.9rem; }
   .btn-top { margin-top: 6px; }
   .credit { font-size: .78rem; line-height: 1.6; }
