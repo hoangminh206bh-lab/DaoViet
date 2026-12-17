@@ -17,7 +17,7 @@ diadanh.html             Khung trang chi tiết dùng chung (đọc ID từ URL)
 dia-danh/dalat/*.html    15 trang chi tiết Đà Lạt (sinh tự động)
 dia-danh/vung-tau/*.html 8 trang chi tiết Vũng Tàu (sinh tự động)
 dalat-3d.html            Tour 3D Đà Lạt (15 điểm)
-vung-tau-3d.html         Tour 3D Vũng Tàu (8 điểm)
+vung-tau-3d.html         Tour 3D Vũng Tàu (8 điểm; đường dẫn trực tiếp, không còn CTA điều hướng chính)
 vung-tau-diem-den.html   Trang điểm đến Vũng Tàu
 lienhe.html              Liên hệ (form gửi qua dịch vụ bên thứ ba)
 lienhe-thanhcong.html    Trang cảm ơn sau khi gửi

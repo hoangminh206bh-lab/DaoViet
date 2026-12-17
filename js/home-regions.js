@@ -44,7 +44,6 @@
       name: 'Vũng Tàu',
       lead: 'Biển, mũi đá và di tích, từ Bãi Sau đến Đình Thắng Tam.',
       pageUrl: 'vung-tau.html',
-      threeDUrl: 'vung-tau-3d.html',
       preferredPlaceId: 'mui-nghinh-phong',
       getData: function () {
         var data = window.DAO_VIET_VUNG_TAU && window.DAO_VIET_VUNG_TAU.VUNG_TAU_DATA;
@@ -151,10 +150,12 @@
     var actions = el('div', 'region-actions');
     var explore = el('a', 'region-btn primary', 'Khám phá địa danh →');
     explore.href = r.pageUrl;
-    var threeD = el('a', 'region-btn', 'Khám phá 3D');
-    threeD.href = r.threeDUrl;
     actions.appendChild(explore);
-    actions.appendChild(threeD);
+    if (r.threeDUrl) {
+      var threeD = el('a', 'region-btn', 'Khám phá 3D');
+      threeD.href = r.threeDUrl;
+      actions.appendChild(threeD);
+    }
     body.appendChild(actions);
 
     card.appendChild(mediaLink);

@@ -6,7 +6,7 @@ const write=(p,s)=>{const file=path.join(root,p);fs.mkdirSync(path.dirname(file)
 const ctx=vm.createContext({});ctx.window=ctx;
 for(const p of ['data/dalat.js','data/vung-tau.js'])vm.runInContext(read(p),ctx);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const urls=['','dalat.html','dalat-3d.html','vung-tau.html','vung-tau-3d.html','lienhe.html'];
+const urls=['','dalat.html','dalat-3d.html','vung-tau.html','lienhe.html'];
 for(const [region,name,template,places] of [
  ['dalat','Đà Lạt','diadanh.html',ctx.DA_LAT_DETAILS],
  ['vung-tau','Vũng Tàu','vung-tau-diem-den.html',ctx.DAO_VIET_VUNG_TAU.VUNG_TAU_DATA.places]

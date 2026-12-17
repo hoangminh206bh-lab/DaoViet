@@ -64,8 +64,10 @@
       return `<article class="vt-card${image ? ' vt-card-has-image' : ''}" id="diem-${escapeHtml(place.id)}"><a class="vt-card-open" href="${detailUrl}" data-place-id="${escapeHtml(place.id)}">${imageMarkup}<span class="vt-card-index">ĐIỂM DỪNG ${String(data.places.indexOf(place) + 1).padStart(2, '0')}</span>${image && image.year ? `<span class="vt-card-date">Ảnh năm ${escapeHtml(image.year)}</span>` : ''}<h3>${escapeHtml(place.name)}</h3><p>${escapeHtml(place.lead || shortDescriptions[place.id] || 'Một điểm dừng để khám phá Vũng Tàu theo nhịp riêng.')}</p><span class="vt-card-action">Khám phá địa danh <span aria-hidden="true">→</span></span><div class="vt-tags" aria-label="Nhóm địa danh">${tags.map((tag) => `<span class="vt-tag">${escapeHtml(tag.name)}</span>`).join('')}</div></a></article>`;
     }).join('');
     if (!uniquePlaces.length) list.innerHTML = '<p class="vt-empty">Không tìm thấy địa danh phù hợp. Thử tên khác hoặc chọn Tất cả.</p>';
-    groupTour.href = (dalat ? 'dalat-3d.html' : 'vung-tau-3d.html') + (dalat && activeGroup !== 'all' ? '?group='+encodeURIComponent(activeGroup):'');
-    groupTour.textContent = 'Khám phá 3D — ' + (dalat && activeGroup !== 'all' ? data.places.filter((place) => place.groupIds.includes(activeGroup)).length : data.places.length) + ' địa danh';
+    if (groupTour) {
+      groupTour.href = 'dalat-3d.html' + (activeGroup !== 'all' ? '?group='+encodeURIComponent(activeGroup):'');
+      groupTour.textContent = 'Khám phá 3D — ' + (activeGroup !== 'all' ? data.places.filter((place) => place.groupIds.includes(activeGroup)).length : data.places.length) + ' địa danh';
+    }
     status.textContent = activeGroup === 'all'
       ? `Đang xem tất cả ${uniquePlaces.length} địa danh.`
       : `Nhóm “${group ? group.name : ''}” · ${uniquePlaces.length} địa danh. Chọn “Tất cả” để xem lại đầy đủ.`;
