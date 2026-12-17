@@ -157,15 +157,21 @@
     (practical ? '<section class="dv-practical"><h2>Thông tin tham quan</h2><p>' + escapeHtml(practical.text) + '</p><p><small>Giờ và giá có thể thay đổi. Xem nguồn cuối trang.</small></p></section>' : '') +
     (entry.experienceNote ? '<aside class="experience-note"><h2>Gợi ý trải nghiệm của Dạo Việt</h2><p>' + escapeHtml(entry.experienceNote) + '</p></aside>' : '') +
     secondaryGallery +
-    '<div class="content-grid">' + cards + '</div>' +
-    (sources ? '<details class="dv-credits"><summary>Nguồn tham khảo</summary><div class="content-grid sources-grid">' + sources + '</div></details>' : '') + '</article>';
+    '<div class="content-grid">' + cards + '</div></article>';
   if (window.DAO_VIET_FAVORITES) window.DAO_VIET_FAVORITES.refresh();
   var siteFooter = document.querySelector('footer.site-footer');
-  if (siteFooter && imageSources.length) {
+  var footerDivider = siteFooter && siteFooter.querySelector('.dv-detail-footer-divider');
+  if (siteFooter && footerDivider && sources) {
+    var sourceBox = document.createElement('details');
+    sourceBox.className = 'dv-credits dv-footer-sources';
+    sourceBox.innerHTML = '<summary>Nguồn tham khảo</summary><div class="content-grid sources-grid">' + sources + '</div>';
+    siteFooter.insertBefore(sourceBox, footerDivider);
+  }
+  if (siteFooter && footerDivider && imageSources.length) {
     var creditBox = document.createElement('details');
     creditBox.className = 'dv-credits dv-footer-credits';
     var creditList = sectionMarkup({ id: 'nguon-anh', title: '', kind: 'sources', sources: imageSources }).replace(/<h2>[\s\S]*?<\/h2>/, '');
     creditBox.innerHTML = '<summary>Nguồn ảnh &amp; giấy phép</summary><div class="dv-credit-list">' + creditList + '</div>';
-    siteFooter.insertBefore(creditBox, siteFooter.firstChild);
+    siteFooter.insertBefore(creditBox, footerDivider);
   }
 }());
