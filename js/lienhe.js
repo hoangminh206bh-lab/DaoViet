@@ -65,7 +65,7 @@
 
   function errorMessage(error) {
     if (!navigator.onLine) {
-      return 'Thiết bị đang mất kết nối mạng. Nội dung vẫn được giữ trong biểu mẫu; hãy kết nối lại rồi chủ động gửi lại. Dạo Việt không tự gửi lại yêu cầu.';
+      return 'Thiết bị đang mất kết nối mạng. Nội dung vẫn được giữ. Hãy kết nối lại rồi thử gửi.';
     }
 
     const code = Number(error && error.status);
@@ -73,16 +73,16 @@
       return 'Bạn vừa gửi hoặc thử gửi quá nhanh. Vui lòng chờ vài giây rồi thử lại; nội dung vẫn được giữ.';
     }
     if (code === 451) {
-      return 'EmailJS đã chặn yêu cầu từ trình duyệt này. Hãy mở trang bằng trình duyệt thông thường; nội dung vẫn được giữ.';
+      return 'Không thể gửi từ trình duyệt này. Hãy mở trang bằng trình duyệt thông thường; nội dung vẫn được giữ.';
     }
     if (code >= 400 && code < 500) {
-      return `EmailJS từ chối yêu cầu (mã ${code}). Nội dung vẫn được giữ để thử lại; nếu lỗi tiếp diễn, hãy báo Dạo Việt.`;
+      return 'Không thể gửi phản hồi. Nội dung vẫn được giữ để bạn thử lại. Nếu lỗi tiếp diễn, hãy báo cho Dạo Việt.';
     }
     if (code >= 500) {
-      return `Dịch vụ EmailJS đang gặp lỗi (mã ${code}). Nội dung vẫn được giữ để bạn chủ động thử lại sau.`;
+      return 'Tạm thời không thể gửi phản hồi. Nội dung vẫn được giữ. Vui lòng thử lại sau.';
     }
 
-    return 'Chưa nhận được xác nhận từ EmailJS. Nội dung vẫn được giữ. Nếu kết nối bị ngắt sau khi bấm gửi, hãy kiểm tra hộp thư trước khi gửi lại để tránh trùng thư.';
+    return 'Chưa thể xác nhận phản hồi đã được gửi. Nội dung vẫn được giữ. Hãy chờ một lúc trước khi thử lại để tránh gửi trùng.';
   }
 
   form.addEventListener('submit', async (event) => {
@@ -111,7 +111,7 @@
     }
 
     if (!window.emailjs || typeof window.emailjs.send !== 'function') {
-      setStatus('Không tải được EmailJS Browser SDK. Chưa có yêu cầu nào được gửi; nội dung vẫn được giữ. Vui lòng tải lại trang rồi thử lại.', 'error');
+      setStatus('Chưa thể gửi phản hồi. Hãy sao chép nội dung trước khi tải lại trang rồi thử lại.', 'error');
       return;
     }
 
@@ -119,7 +119,7 @@
     submitButton.disabled = true;
     submitLabel.textContent = 'Đang gửi…';
     form.setAttribute('aria-busy', 'true');
-    setStatus('Đang gửi phản hồi an toàn qua EmailJS…', 'pending');
+    setStatus('Đang gửi phản hồi…', 'pending');
 
     try {
       const response = await window.emailjs.send(
@@ -145,7 +145,7 @@
       }
 
       form.reset();
-      setStatus('EmailJS đã xác nhận yêu cầu gửi thành công. Điều này chưa xác nhận thư đã xuất hiện trong Gmail.', 'success');
+      setStatus('Gửi phản hồi thành công! Cảm ơn bạn đã đóng góp ý kiến giúp Dạo Việt ngày càng hoàn thiện.', 'success');
     } catch (error) {
       setStatus(errorMessage(error), 'error');
     } finally {
