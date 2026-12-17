@@ -83,10 +83,37 @@
   font: 700 .9rem 'Be Vietnam Pro', sans-serif;
   cursor: pointer;
 }
-.contact-submit:hover { background: #ffda7c; }
+.contact-submit:hover:not(:disabled) { background: #ffda7c; }
+.contact-submit:disabled {
+  opacity: .7;
+  cursor: wait;
+}
 .contact-submit:focus-visible {
   outline: 3px solid var(--pink);
   outline-offset: 4px;
+}
+.contact-status {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 10px;
+  color: #d7dced;
+  background: rgba(8,13,31,.48);
+  font-size: .84rem;
+  line-height: 1.55;
+}
+.contact-status:empty { display: none; }
+.contact-status[data-state="pending"] {
+  border-color: rgba(246,196,83,.32);
+  color: #ffe1a2;
+}
+.contact-status[data-state="success"] {
+  border-color: rgba(119,202,155,.34);
+  color: #a8e2bd;
+}
+.contact-status[data-state="error"] {
+  border-color: rgba(240,136,136,.38);
+  color: #ffb5b5;
 }
 .contact-note {
   margin: 18px 0 0;
