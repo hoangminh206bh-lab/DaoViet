@@ -226,7 +226,42 @@ function verifyAllSurfacesAndSeo() {
     assert.match(item.html, /rel="canonical"/);
     assert.match(item.html, /property="og:title"/);
     assert.match(item.html, /js\/favorites\.js\?v=20261216-j3/);
+
+    const footerMatch = item.html.match(/<footer[^>]*class="[^"]*dv-detail-footer[^"]*"[\s\S]*?<\/footer>/);
+    assert.ok(footerMatch, `${item.region}/${item.file} should include the shared detail footer`);
+    const footer = footerMatch[0];
+    const dividerAt = footer.indexOf('class="dv-detail-footer-divider"');
+    const contactAt = footer.indexOf('href="lienhe.html"');
+    const brandAt = footer.indexOf('class="dv-footer-brand"');
+    const sloganAt = footer.indexOf('class="dv-footer-slogan"');
+    assert.ok(dividerAt >= 0 && contactAt > dividerAt && brandAt > contactAt && sloganAt > brandAt,
+      `${item.region}/${item.file} should keep the divider before contact, brand, and slogan`);
+    assert.match(item.html, /css\/experience\.css\?v=20261216-footer1/);
+    if (item.region === 'vung-tau') {
+      const sourcesAt = footer.indexOf('id="sources-section"');
+      const imagesAt = footer.indexOf('id="image-attributions"');
+      assert.ok(sourcesAt >= 0 && sourcesAt < imagesAt && imagesAt < dividerAt,
+        `${item.file} should keep both independent disclosures above the divider in the requested order`);
+      assert.match(item.html, /css\/vung-tau-detail\.css\?v=20261216-footer1/);
+    } else {
+      assert.ok(footer.indexOf('id="sources-section"') < 0 && footer.indexOf('Nguồn ảnh &amp; giấy phép') < 0,
+        `${item.file} should use the shared Dalat runtime to insert source disclosures before the footer divider`);
+      assert.match(item.html, /css\/diadanh\.css\?v=20261216-footer1/);
+      assert.match(item.html, /js\/diadanh\.js\?v=20261216-footer1/);
+    }
   }
+  assert.match(dalatRuntime, /sourceBox\.className = 'dv-credits dv-footer-sources'/);
+  assert.match(dalatRuntime, /siteFooter\.insertBefore\(sourceBox, footerDivider\)[\s\S]*?siteFooter\.insertBefore\(creditBox, footerDivider\)/,
+    'Dalat should insert the two independent source disclosures together before the divider');
+
+  const footerStyles = fs.readFileSync(path.join(ROOT, 'css/experience.css'), 'utf8');
+  assert.match(footerStyles, /\.dv-detail-footer\{[^}]*padding:0 0 22px;[^}]*border-top:0;/,
+    'the detail footer should not put a separator above the source disclosures');
+  assert.match(footerStyles, /\.dv-detail-footer>details\{[^}]*margin:0 auto/,
+    'closed source disclosures should not create extra vertical margins');
+  assert.match(footerStyles, /\.dv-detail-footer>\.dv-detail-footer-divider\{[^}]*border-top:1px solid #34415f/,
+    'the shared divider should appear after the source disclosures');
+
   const styles = fs.readFileSync(path.join(ROOT, 'css/favorites.css'), 'utf8');
   assert.match(styles, /@media \(max-width: 600px\)/, 'favorite controls should retain touch-friendly sizing on mobile');
   assert.match(styles, /\.dv-favorite-button\s*\{\s*min-height: 46px;/);
@@ -239,7 +274,7 @@ function verifyAllSurfacesAndSeo() {
   assert.match(homeStyles, /\.bar-menu-toggle \{ display:inline-flex;[^}]*width:48px; min-width:48px; min-height:48px;/, 'hamburger must have a 48px touch area');
   assert.match(homeStyles, /\.bar-nav a \{ width:100%; min-height:48px;/, 'collapsed menu links should have touch-friendly rows');
   assert.match(homeStyles, /@media \(min-width:901px\)[\s\S]*?\.bar-nav \{ display:flex; \}[\s\S]*?\.bar-menu-toggle \{ display:none; \}/, 'desktop should retain the full navigation and hide the hamburger');
-  console.log('PASS: featured, overview, dynamic details, all 23 SEO detail pages, shared scripts, and responsive favorite styles are wired.');
+  console.log('PASS: featured, overview, dynamic details, all 23 SEO pages, footer disclosure order/divider, shared scripts, and responsive favorite styles are wired.');
 }
 
 verifyMigrationAndNoDuplicates();

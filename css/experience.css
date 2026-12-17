@@ -40,13 +40,14 @@
 .vt-site-footer{flex-wrap:wrap}
 .vt-site-footer>.image-attributions-disclosure{flex:0 0 100%;width:min(680px,100%);margin:0 auto}
 
-/* Hotfix mobile (sau Đợt I): footer trang chi tiết Đà Lạt và Vũng Tàu — một bố cục, căn giữa, thứ tự thống nhất:
-   Nguồn ảnh & giấy phép (thu gọn) → Liên hệ Dạo Việt → DẠO VIỆT → Đi chậm, nhìn kỹ. Nội dung giấy phép vẫn căn trái. */
-.dv-detail-footer{box-sizing:border-box;width:min(980px,calc(100% - 32px));margin:0 auto;padding:20px 0 22px;border-top:1px solid #34415f;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:0;text-align:center;color:#b5c0df;font-size:.85rem;line-height:1.6}
+/* Footer trang chi tiết: nguồn tham khảo → nguồn ảnh (hai mục độc lập) → đường phân cách → liên hệ → thương hiệu → slogan. */
+.dv-detail-footer{box-sizing:border-box;width:min(980px,calc(100% - 32px));margin:0 auto;padding:0 0 22px;border-top:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:0;text-align:center;color:#b5c0df;font-size:.85rem;line-height:1.6}
 .dv-detail-footer>*{margin:0;max-width:100%}
-.dv-detail-footer>details{width:min(680px,100%);margin:0 auto;text-align:left}
+.dv-detail-footer>details{flex:0 1 auto;width:min(680px,100%);margin:0 auto;text-align:left}
+.dv-detail-footer>.dv-footer-credits{flex:0 1 auto}
 .dv-detail-footer>details[hidden]{display:none}
 .dv-detail-footer>details>summary{text-align:center}
+.dv-detail-footer>.dv-detail-footer-divider{display:block;box-sizing:border-box;flex:0 0 auto;width:100%;height:0;margin:0;padding:0;border:0;border-top:1px solid #34415f}
 .dv-detail-footer>a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;color:#dfe6fb;text-decoration-thickness:1px;text-underline-offset:4px}
 .dv-detail-footer .dv-footer-brand{margin-top:2px;color:#f6c453;font-size:1.05rem;font-weight:700;letter-spacing:.14em}
 .dv-detail-footer .dv-footer-slogan{color:#b5c0df;font-size:.85rem}
