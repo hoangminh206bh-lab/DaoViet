@@ -11,9 +11,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/vung-tau.css?v=20261216-major1">
-  <link rel="stylesheet" href="css/vung-tau-detail.css?v=20261216-doti">
+  <link rel="stylesheet" href="css/vung-tau-detail.css?v=20261216-footer1">
+  <link rel="stylesheet" href="css/favorites.css?v=20261216-j3">
   <link rel="stylesheet" href="css/navigation.css?v=20261216-major1">
-  <link rel="stylesheet" href="css/experience.css?v=20261216-hf2">
+  <link rel="stylesheet" href="css/experience.css?v=20261216-footer1">
   <link rel="stylesheet" href="css/typography.css?v=20261216-major1">
   <link rel="canonical" href="https://hoangminh206bh-lab.github.io/DaoViet/dia-danh/vung-tau/mui-nghinh-phong.html">
   <meta property="og:type" content="website">
@@ -28,7 +29,7 @@
     <a class="vt-wordmark" href="index.html" aria-label="Dạo Việt — trang chủ">DẠO VIỆT</a>
   </header>
   <main id="detail-main" class="vtd-main" tabindex="-1">
-    <section class="page-wrap" id="static-intro"><h1>Mũi Nghinh Phong</h1><p>Mũi Nghinh Phong là một mũi đá nhô ra biển gần Tượng Chúa Kitô Vua. Đứng ở lối được phép, bạn thấy đường bờ, sóng và sườn núi ở hai phía.</p><img src="images/vung-tau/mui-nghinh-phong-2026.webp" alt="Mũi Nghinh Phong" style="width:100%;max-width:720px;height:auto"></section>
+    <section class="page-wrap" id="static-intro"><h1>Mũi Nghinh Phong</h1><button type="button" class="dv-favorite-button dv-detail-favorite" data-dv-favorite="" data-favorite-region="vung-tau" data-favorite-place-id="mui-nghinh-phong" data-favorite-name="Mũi Nghinh Phong" aria-pressed="false" aria-label="Lưu yêu thích: Mũi Nghinh Phong · Vũng Tàu">♡ Yêu thích</button><p>Mũi Nghinh Phong là một mũi đá nhô ra biển gần Tượng Chúa Kitô Vua. Đứng ở lối được phép, bạn thấy đường bờ, sóng và sườn núi ở hai phía.</p><div class="dv-action-row"><a href="lap-ke-hoach.html?add=vung-tau%3Amui-nghinh-phong">Lên kế hoạch chuyến đi · Thêm địa danh này</a></div><img src="images/vung-tau/mui-nghinh-phong-2026.webp" alt="Mũi Nghinh Phong" style="width:100%;max-width:720px;height:auto"></section>
     <div id="detail-error" class="vtd-error" hidden role="alert">
       <p class="vt-eyebrow">Chưa tìm thấy điểm dừng</p>
       <h1>Địa danh này chưa có trong danh sách.</h1>
@@ -39,7 +40,7 @@
       <nav id="detail-crumbs" class="vtd-crumbs" aria-label="Đường dẫn"></nav>
       <header class="vtd-hero">
         <p class="vt-eyebrow">Vũng Tàu · Đi chậm, nhìn kỹ</p>
-        <h1 id="detail-title"></h1>
+        <div class="dv-detail-title-row"><h1 id="detail-title"></h1><span id="detail-favorite-slot"></span></div>
         <p id="detail-intro" class="vtd-intro"></p>
         <div id="detail-groups" class="vt-tags" aria-label="Nhóm địa danh"></div>
         <div id="detail-maps" class="vtd-maps" hidden></div>
@@ -47,7 +48,6 @@
       <section id="practical-section" class="vtd-section vtd-practical" aria-labelledby="practical-heading" hidden>
         
         <h2 id="practical-heading">Thông tin tham quan</h2>
-        <p class="vtd-practical-intro">Giờ và chi phí có thể thay đổi. Xem nguồn tham khảo bên dưới.</p>
         <ul id="detail-practical" class="vtd-practical-list"></ul>
       </section>
       <div id="detail-media"></div>
@@ -65,32 +65,31 @@
         </section>
       </div>
       <section id="facts-section" class="vtd-facts" aria-labelledby="facts-heading" hidden>
-        <p class="vt-eyebrow">Thông tin có nguồn</p>
+        <p class="vt-eyebrow">Điều đáng chú ý</p>
         <h2 id="facts-heading">Tìm hiểu thêm</h2>
         <ul id="detail-facts"></ul>
       </section>
-      <details id="sources-section" class="vtd-sources vtd-collapsible" hidden>
-        <summary>Nguồn tham khảo</summary>
-        <div class="vtd-collapsible-body">
-          <ol id="detail-sources"></ol>
-          <div id="verification-notes" class="vtd-verification-notes" hidden>
-            <p class="vtd-verification-title">Chi tiết đối chiếu nguồn</p>
-            <ul id="detail-verification-notes"></ul>
-          </div>
-        </div>
-      </details>
     </article>
   </main>
   <footer class="vt-site-footer dv-detail-footer">
+    <details id="sources-section" class="vtd-sources vtd-collapsible" hidden>
+      <summary>Nguồn tham khảo</summary>
+      <div class="vtd-collapsible-body">
+        <ol id="detail-sources"></ol>
+      </div>
+    </details>
     <details id="image-attributions" class="image-attributions-disclosure" hidden>
       <summary>Nguồn ảnh &amp; giấy phép</summary>
       <ol id="detail-image-attributions"></ol>
     </details>
+    <hr class="dv-detail-footer-divider" aria-hidden="true">
     <a href="lienhe.html">Liên hệ Dạo Việt</a>
     <p class="dv-footer-brand">DẠO VIỆT</p>
     <p class="dv-footer-slogan">Đi chậm, nhìn kỹ.</p>
   </footer>
-  <script src="data/vung-tau.js?v=20261216-major5"></script>
-  <script src="js/vung-tau-detail.js?v=20261217-vt-flow1"></script>
+  <script src="data/vung-tau.js?v=20261216-k0"></script>
+  <script src="js/personalization-core.js?v=20261216-j3"></script>
+  <script src="js/favorites.js?v=20261216-j3"></script>
+  <script src="js/vung-tau-detail.js?v=20261217-vt-flow2"></script>
 </body>
 </html>

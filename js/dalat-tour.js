@@ -13,7 +13,8 @@
   ordered.forEach(function(p,i){
     var sec=document.createElement('section');sec.className='landmark';sec.id=p.stop;sec.dataset.stop=p.stop;
     var url='diadanh.html?id='+encodeURIComponent(p.id)+'&from=3d'+(selected?'&group='+encodeURIComponent(group):'');
-    sec.innerHTML='<article class="card '+(i%2?'right':'left')+'"><div class="card-top"><span class="counter">Địa danh '+(i+1)+' / '+ordered.length+'</span><span class="tag">'+esc(p.category)+'</span></div><h2>'+esc(p.name)+'</h2><p>'+esc(p.lead)+'</p><p>'+esc(p.experienceNote||'')+'</p><figure class="card-img"><a class="detail-image-link" href="'+esc(url)+'"><img src="'+esc(p.image)+'" alt="'+esc(p.imageAlt)+'" width="'+(p.imageWidth||1000)+'" height="'+(p.imageHeight||700)+'" loading="lazy" decoding="async"></a><figcaption>'+esc(p.imageCaption||p.name)+' · <a class="detail-cta" href="'+esc(url)+'">Đọc chi tiết →</a></figcaption></figure></article>';
+    var experience=p.experienceNote&&p.experienceNote.trim()?'<p>'+esc(p.experienceNote)+'</p>':'';
+    sec.innerHTML='<article class="card '+(i%2?'right':'left')+'"><div class="card-top"><span class="counter">Địa danh '+(i+1)+' / '+ordered.length+'</span><span class="tag">'+esc(p.category)+'</span></div><h2>'+esc(p.name)+'</h2><p>'+esc(p.lead)+'</p>'+experience+'<figure class="card-img"><a class="detail-image-link" href="'+esc(url)+'"><img src="'+esc(p.image)+'" alt="'+esc(p.imageAlt) + '" width="'+(p.imageWidth||1000)+'" height="'+(p.imageHeight||700)+'" loading="lazy" decoding="async"></a><figcaption>'+esc(p.imageCaption||p.name)+' · <a class="detail-cta" href="'+esc(url)+'">Đọc chi tiết →</a></figcaption></figure></article>';
     root.insertBefore(sec,tips);
     var opt=document.createElement('option');opt.value=p.stop;opt.textContent=(i+1)+'. '+p.name;picker.appendChild(opt);
   });

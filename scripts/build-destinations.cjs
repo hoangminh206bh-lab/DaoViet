@@ -6,7 +6,27 @@ const write=(p,s)=>{const file=path.join(root,p);fs.mkdirSync(path.dirname(file)
 const ctx=vm.createContext({});ctx.window=ctx;
 for(const p of ['data/dalat.js','data/vung-tau.js'])vm.runInContext(read(p),ctx);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const urls=['','dalat.html','dalat-3d.html','vung-tau.html','lienhe.html'];
+const urls=['','dalat.html','dalat-3d.html','vung-tau.html','lap-ke-hoach.html','lienhe.html'];
+let plannerPage=read('prototype-trip-planner/index.html');
+for(const [from,to] of [
+ ['content="../"','content="./"'],
+ ['href="../libs/leaflet/leaflet.css?v=20261216-stage5"','href="libs/leaflet/leaflet.css?v=20261216-stage5"'],
+ ['href="planner.css?v=20261216-stage5-cost-review"','href="prototype-trip-planner/planner.css?v=20261216-stage5-cost-review"'],
+ ['href="../index.html#vung-dat"','href="index.html#vung-dat"'],
+ ['href="../index.html"','href="index.html"'],
+ ['src="../js/personalization-core.js?v=20261216-j3"','src="js/personalization-core.js?v=20261216-j3"'],
+ ['src="../data/dalat.js?v=20261216-k0"','src="data/dalat.js?v=20261216-k0"'],
+ ['src="../data/vung-tau.js?v=20261216-k0"','src="data/vung-tau.js?v=20261216-k0"'],
+ ['src="../libs/leaflet/leaflet.js?v=20261216-stage5"','src="libs/leaflet/leaflet.js?v=20261216-stage5"'],
+ ['src="coordinate-utils.js?v=20261216-stage5"','src="prototype-trip-planner/coordinate-utils.js?v=20261216-stage5"'],
+ ['src="stage3-utils.js?v=20261216-stage5"','src="prototype-trip-planner/stage3-utils.js?v=20261216-stage5"'],
+ ['src="stage4-utils.js?v=20261216-stage5"','src="prototype-trip-planner/stage4-utils.js?v=20261216-stage5"'],
+ ['src="planner.js?v=20261217-generated-focus1"','src="prototype-trip-planner/planner.js?v=20261217-generated-focus1"']
+]){
+ if(!plannerPage.includes(from)) throw new Error('Trip planner root-route rewrite is out of date: '+from);
+ plannerPage=plannerPage.split(from).join(to);
+}
+write('lap-ke-hoach.html',plannerPage);
 for(const [region,name,template,places] of [
  ['dalat','Đà Lạt','diadanh.html',ctx.DA_LAT_DETAILS],
  ['vung-tau','Vũng Tàu','vung-tau-diem-den.html',ctx.DAO_VIET_VUNG_TAU.VUNG_TAU_DATA.places]
@@ -15,7 +35,10 @@ for(const [region,name,template,places] of [
   const route='dia-danh/'+region+'/'+p.id+'.html', url=base+route;
   const title=p.name+' — '+name+' | Dạo Việt', description=p.lead||p.content.introduction;
   const image=p.image||(p.media||[]).find(m=>m.rightsStatus==='approved')?.file;
-  const summary='<section class="page-wrap" id="static-intro"><h1>'+esc(p.name)+'</h1><p>'+esc(description)+'</p>'+(image?'<img src="'+esc(image)+'" alt="'+esc(p.name)+'" style="width:100%;max-width:720px;height:auto">':'')+'</section>';
+  const favorite='<button type="button" class="dv-favorite-button dv-detail-favorite" data-dv-favorite="" data-favorite-region="'+region+'" data-favorite-place-id="'+esc(p.id)+'" data-favorite-name="'+esc(p.name)+'" aria-pressed="false" aria-label="Lưu yêu thích: '+esc(p.name)+' · '+esc(name)+'">♡ Yêu thích</button>';
+  const plannerHref='lap-ke-hoach.html?add='+encodeURIComponent(region+':'+p.id);
+  const plannerAction='<div class="dv-action-row"><a href="'+esc(plannerHref)+'">Lên kế hoạch chuyến đi · Thêm địa danh này</a></div>';
+  const summary='<section class="page-wrap" id="static-intro"><h1>'+esc(p.name)+'</h1>'+favorite+'<p>'+esc(description)+'</p>'+plannerAction+(image?'<img src="'+esc(image)+'" alt="'+esc(p.name)+'" style="width:100%;max-width:720px;height:auto">':'')+'</section>';
   let text=read(template).replace('<head>','<head>\n  <base href="../../">')
    .replace(/<title>[^<]+<\/title>/,'<title>'+esc(title)+'</title>')
    .replace(/<meta name="description" content="[^"]*">/,'<meta name="description" content="'+esc(description)+'">')

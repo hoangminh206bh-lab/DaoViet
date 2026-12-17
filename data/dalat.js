@@ -10,23 +10,23 @@ window.DA_LAT_DETAILS = [
     "name": "Hồ Xuân Hương",
     "category": "MẶT NƯỚC GIỮA LÒNG ĐÀ LẠT",
     "subtitle": "Mặt hồ hình lưỡi liềm giữa phố núi",
-    "lead": "Hồ Xuân Hương là hồ nhân tạo ở trung tâm Đà Lạt, hình thành khi người Pháp ngăn một dòng suối năm 1919. Đi vòng quanh bờ là cách nhanh nhất để thấy nhịp sống của thành phố.",
+    "lead": "Hồ Xuân Hương nằm giữa trung tâm Đà Lạt; dáng lưỡi liềm và đường bờ tạo nên một quãng dạo ngay trong thành phố.",
     "interests": [
       "yen-tinh",
       "chup-anh",
       "van-hoa"
     ],
+    "recommendationReason": "Mặt hồ hình lưỡi liềm và đường bờ ngay trung tâm tạo một quãng dạo giữa nhịp phố.",
     "experienceNote": "Đi bộ một đoạn bờ rồi quay lại Quảng trường Lâm Viên ở cạnh hồ. Nếu thuê xe ngựa hay thuyền, hỏi giá trước khi đi.",
     "facts": [
-      "Hồ nhân tạo, chu vi khoảng 5 km theo Art Travel",
-      "Danh thắng cấp quốc gia từ năm 1988",
-      "Đi bộ quanh bờ hồ không thu vé vào cửa"
+      "Hồ nhân tạo, chu vi khoảng 5 km",
+      "Danh thắng cấp quốc gia từ năm 1988"
     ],
     "sections": [
       {
         "id": "kham-pha",
         "title": "Mặt nước và đường bờ",
-        "text": "Hồ có dáng lưỡi liềm và đi qua nhiều điểm du lịch. Ngoài đi bộ, khách có thể đi xe ngựa. Vòng quanh hồ khoảng 5 km, nên có thể đi một đoạn rồi quay lại."
+        "text": "Hồ có dáng lưỡi liềm giữa trung tâm thành phố. Đường ven bờ nối nhiều điểm dạo; có thể đi một đoạn thay vì trọn vòng. Xe ngựa và thuyền đạp là dịch vụ riêng."
       },
       {
         "id": "lich-su",
@@ -36,7 +36,7 @@ window.DA_LAT_DETAILS = [
       {
         "id": "thuc-te",
         "title": "Thông tin thực tế",
-        "text": "Đi bộ quanh hồ không thu vé theo Tổng cục Du lịch Việt Nam (VNAT). Giá xe ngựa, thuyền đạp và các dịch vụ khác do từng đơn vị niêm yết. Cập nhật đối chiếu: 15/12/2026."
+        "text": "Lối đi bộ ven hồ không thu vé. Xe ngựa, thuyền đạp và dịch vụ khác do từng đơn vị vận hành niêm yết giá."
       },
       {
         "id": "nguon",
@@ -106,14 +106,15 @@ window.DA_LAT_DETAILS = [
     "name": "Quảng trường Lâm Viên",
     "category": "KIẾN TRÚC BÊN HỒ",
     "subtitle": "Hai công trình kính hình dã quỳ và atisô",
-    "lead": "Quảng trường Lâm Viên nằm bên Hồ Xuân Hương, nổi bật với hai công trình kính hình dã quỳ và atisô. Khu ngoài trời không thu vé, nên đây là điểm dừng dễ ghé nhất khi đi dọc hồ.",
+    "lead": "Quảng trường Lâm Viên nằm bên Hồ Xuân Hương, nổi bật với hai công trình kính hình dã quỳ và atisô. Khoảng sân ngoài trời là điểm dừng thuận tiện khi đi dọc hồ.",
     "interests": [
       "chup-anh",
       "van-hoa"
     ],
-    "experienceNote": "Gợi ý biên tập: ghé buổi sớm hoặc chiều muộn để đi bộ thong thả quanh quảng trường. Kiểm tra lịch sự kiện trước khi đi, vì mái dã quỳ có thể được dùng cho sự kiện.",
+    "recommendationReason": "Hai công trình kính hình dã quỳ và atisô tạo hình khối dễ ngắm, dễ chụp cạnh hồ.",
+    "experienceNote": "Ghé vào buổi sáng hoặc chiều muộn để dạo quanh quảng trường. Trước chuyến đi, xem lịch sự kiện vì mái dã quỳ có thể được dùng cho chương trình riêng.",
     "facts": [
-      "Diện tích khoảng 72.405 m² (Wikipedia tiếng Việt)",
+      "Diện tích khoảng 72.405 m²",
       "Hoàn thành giai đoạn 2015–2016",
       "Mái dã quỳ cao khoảng 18 m, búp atisô cao khoảng 15 m"
     ],
@@ -121,17 +122,17 @@ window.DA_LAT_DETAILS = [
       {
         "id": "kien-truc",
         "title": "Hai công trình kính",
-        "text": "Mái dã quỳ cao khoảng 18 m, sàn khoảng 1.200 m², dùng cho biểu diễn, triển lãm và họp; khách vào tham quan bên trong bị hạn chế ngoài các sự kiện. Búp atisô cao khoảng 15 m, bên trong có quán cà phê. Mái dã quỳ có sức chứa khoảng một nghìn người trở lên khi dùng cho sự kiện."
+        "text": "Mái dã quỳ có sàn khoảng 1.200 m², từng phục vụ biểu diễn, triển lãm và họp; lối vào bên trong có thể bị hạn chế ngoài sự kiện. Búp atisô có quán cà phê bên trong."
       },
       {
         "id": "lich-su",
         "title": "Từ thao trường đến quảng trường",
-        "text": "Năm 2009 khởi công quảng trường theo thiết kế của kiến trúc sư Trần Văn Dũng (Wikipedia tiếng Việt). Quảng trường là nơi tổ chức Festival Hoa, Tết và các buổi chiếu bóng đá lớn. Ngoài sự kiện, khu này dùng cho trượt patin, thả diều và quầy đồ ăn buổi tối (VNAT)."
+        "text": "Quảng trường khởi công năm 2009 theo thiết kế của kiến trúc sư Trần Văn Dũng. Nơi đây thường diễn ra Festival Hoa và các sự kiện lớn của thành phố."
       },
       {
         "id": "thuc-te",
         "title": "Thông tin thực tế",
-        "text": "Quảng trường và bờ hồ miễn phí theo VNAT. Vào bên trong hai công trình kính và các dịch vụ khác cần hỏi giá và giờ tại chỗ. Cập nhật đối chiếu: 15/12/2026."
+        "text": "Khu quảng trường ngoài trời và bờ hồ không thu vé theo VNAT. Việc vào bên trong hai công trình kính, quán cà phê và các dịch vụ riêng có thể có điều kiện, giá và giờ khác nhau; hỏi đơn vị vận hành."
       },
       {
         "id": "nguon",
@@ -201,17 +202,16 @@ window.DA_LAT_DETAILS = [
       "phieu-luu",
       "chup-anh"
     ],
+    "recommendationReason": "Tầm nhìn từ đồi Radar xuống thung lũng đi cùng câu chuyện K’Lang và H’Biang gắn với ngọn núi.",
     "experienceNote": "Khu này lạnh và có sương vào buổi sáng, nên mang áo ấm và kiểm tra thời tiết trước. Hỏi giờ chạy jeep trong ngày trước khi đi.",
     "facts": [
-      "Cách trung tâm Đà Lạt khoảng 12 km về phía bắc",
-      "Đỉnh Radar là điểm ngắm chính của khu",
-      "Vé vào cổng theo nguồn lữ hành: 50.000 đồng người lớn (chưa xác nhận hiện hành)"
+      "Đồi Radar là một trong các điểm ngắm chính của khu"
     ],
     "sections": [
       {
         "id": "kham-pha",
         "title": "Các cách lên đỉnh",
-        "text": "Xe jeep đưa khách lên đỉnh Radar. Đi xe máy từ trung tâm mất khoảng 25–30 phút (HoaBinh Tourist). Từ đỉnh có thể ngắm hồ Suối Vàng, rừng thông và biển mây vào buổi sáng. Ngoài ngắm cảnh, khu này có các hoạt động như giao lưu cồng chiêng và dù lượn, mỗi hoạt động có giá riêng."
+        "text": "Xe jeep đưa khách lên đỉnh Radar. Đi xe máy từ trung tâm mất khoảng 25–30 phút. Từ đỉnh có thể ngắm hồ Suối Vàng, rừng thông và biển mây vào buổi sáng. Ngoài ngắm cảnh, khu này có các hoạt động như giao lưu cồng chiêng và dù lượn, mỗi hoạt động có giá riêng."
       },
       {
         "id": "lich-su",
@@ -221,7 +221,7 @@ window.DA_LAT_DETAILS = [
       {
         "id": "thuc-te",
         "title": "Thông tin thực tế",
-        "text": "Theo các nguồn lữ hành, giờ mở cửa và giờ chạy jeep chưa được đơn vị quản lý xác nhận; hỏi tại quầy trước khi đi. Giá jeep lên đỉnh theo nguồn lữ hành khoảng 100.000–150.000 đồng mỗi người, chưa xác nhận hiện hành. Cập nhật đối chiếu: 15/12/2026."
+        "text": "Giờ hoạt động và lịch xe jeep có thể thay đổi; hỏi tại quầy trước khi đi. Các bài lữ hành đăng tháng 02–05/2026 ghi vé vào cổng người lớn 50.000 đồng và xe jeep lên đỉnh khoảng 100.000–150.000 đồng/người; đây là mức tại thời điểm đăng, chưa được đơn vị quản lý xác nhận hiện hành. Cồng chiêng, dù lượn và dịch vụ khác tính riêng; hỏi giá trước khi tham gia."
       },
       {
         "id": "nguon",
@@ -285,33 +285,28 @@ window.DA_LAT_DETAILS = [
     "name": "Đồi chè Cầu Đất",
     "category": "ĐỒI CHÈ NGOẠI Ô",
     "subtitle": "Đồi chè trăm tuổi phía đông nam Đà Lạt",
-    "lead": "Đồi chè Cầu Đất thuộc xã Xuân Trường, cách trung tâm Đà Lạt khoảng 20 km về phía đông nam. Những luống chè xếp lớp trên triền cao nguyên gắn với lịch sử trồng chè gần một thế kỷ.",
+    "lead": "Đồi chè Cầu Đất thuộc phường Xuân Trường – Đà Lạt, cách trung tâm Đà Lạt khoảng 20 km về phía đông nam. Những hàng chè chạy theo triền cao nguyên tạo nên cảnh quan nông nghiệp rộng mở.",
     "interests": [
       "thien-nhien",
       "chup-anh",
       "yen-tinh"
     ],
-    "experienceNote": "Đi theo lối khách giữa các luống chè và không vào khu canh tác khi chưa được phép. Chính quyền địa phương định hướng phát triển các trải nghiệm thu hái và thưởng trà; hỏi trước xem có tổ chức nào đang mở không.",
+    "recommendationReason": "Những luống chè xếp lớp trên triền cao nguyên kết hợp cảnh quan với lịch sử trồng chè lâu năm.",
+    "experienceNote": "Cầu Đất là vùng canh tác; đi theo lối dành cho khách và không vào khu sản xuất nếu chưa được phép. Hỏi cơ sở mình định ghé về lối vào, chỗ gửi xe và hoạt động đang tổ chức.",
     "facts": [
-      "Cách trung tâm Đà Lạt khoảng 20 km về phía đông nam",
       "Sở trà Cầu Đất thành lập năm 1927",
-      "Diện tích trồng chè khoảng 230 ha, theo nguồn đã đối chiếu"
+      "Diện tích trồng chè khoảng 230 ha"
     ],
     "sections": [
       {
         "id": "kham-pha",
         "title": "Những luống chè trên cao",
-        "text": "Đồi ở độ cao khoảng 1.600 m, ban ngày khoảng 20–24°C. Khi biển mây phủ thung lũng vào buổi sáng, các đồi chè nhô lên như những hòn đảo xanh. Đây là điểm tham quan tự phát, nên giữ lối khách và không vào khu canh tác."
+        "text": "Đồi ở độ cao khoảng 1.600 m. Vào buổi sáng, tùy thời tiết, mây có thể phủ thung lũng; đi theo lối dành cho khách và không bước vào luống chè."
       },
       {
         "id": "lich-su",
         "title": "Từ sở trà thuộc địa đến nông trường",
-        "text": "Năm 1927 người Pháp lập Sở trà Cầu Đất với diện tích trên 600 ha; đầu những năm 1930, trà đen Cầu Đất được xuất khẩu sang Đức, Pháp và Hà Lan. Từ 1960 đến 1975, các thương gia người Hoa quản lý sở trà; sau 1975 nông trường giao cho Công ty Chè Lâm Đồng."
-      },
-      {
-        "id": "thuc-te",
-        "title": "Thông tin thực tế",
-        "text": "Chưa có thông báo chính thức về giờ mở cửa và giá vào đồi. Hỏi tại chỗ về gửi xe và các hoạt động trải nghiệm. Cập nhật đối chiếu: 15/12/2026."
+        "text": "Đầu những năm 1930, trà đen Cầu Đất được xuất khẩu sang Đức, Pháp và Hà Lan. Từ 1960 đến 1975, sở trà do các thương gia người Hoa quản lý; sau năm 1975, nông trường được giao cho Công ty Chè Lâm Đồng."
       },
       {
         "id": "nguon",
@@ -323,6 +318,12 @@ window.DA_LAT_DETAILS = [
             "publisher": "Báo Văn Hóa",
             "url": "https://baovanhoa.vn/doi-che-cau-dat-tu-nong-truong-che-cua-nguoi-phap-den-diem-check-in-sieu-hot-tai-da-lat-216551.html",
             "note": "Mốc 1927, 1931, 1960–1975, 2005; diện tích 230 ha (đăng 03/04/2026)."
+          },
+          {
+            "label": "Cổng thông tin điện tử phường Xuân Trường – Đà Lạt",
+            "publisher": "UBND phường Xuân Trường – Đà Lạt",
+            "url": "https://xuantruong.lamdong.gov.vn/",
+            "note": "Nguồn hành chính hiện hành; thông tin địa bàn Cầu Đất."
           }
         ]
       }
@@ -374,11 +375,10 @@ window.DA_LAT_DETAILS = [
       "van-hoa",
       "chup-anh"
     ],
+    "recommendationReason": "Mặt tiền ba chóp nhọn gợi dáng núi Langbiang hoặc nhà rông, bên cạnh câu chuyện tuyến đường sắt xưa.",
     "experienceNote": "Đứng ở sân trước để nhìn mặt tiền và ba chóp mái. Nếu đi tàu lên Trại Mát, hỏi quầy về chuyến và giá trong ngày.",
     "facts": [
-      "Xây dựng từ 1932 đến 1938",
-      "Di tích lịch sử – văn hóa quốc gia",
-      "Tàu hiện chạy đoạn Đà Lạt – Trại Mát dài 7 km"
+      "Di tích lịch sử – văn hóa quốc gia"
     ],
     "sections": [
       {
@@ -394,7 +394,7 @@ window.DA_LAT_DETAILS = [
       {
         "id": "thuc-te",
         "title": "Thông tin thực tế",
-        "text": "Nhà ga ở đường Quang Trung. Giờ mở cửa, vé vào ga và lịch tàu chưa có nguồn chính thức xác nhận; hỏi trực tiếp tại ga. Cập nhật đối chiếu: 15/12/2026."
+        "text": "Nếu muốn vào khu vực bên trong nhà ga, hỏi quầy về giờ tham quan. Nếu đi tàu Đà Lạt – Trại Mát, kiểm tra lịch chạy và giá vé trong ngày."
       },
       {
         "id": "nguon",
@@ -452,32 +452,27 @@ window.DA_LAT_DETAILS = [
     "name": "Dinh Bảo Đại (Dinh III)",
     "category": "BIỆT ĐIỆN LỊCH SỬ",
     "subtitle": "Biệt điện giữa rừng thông, từng gọi là cung điện Mùa Hè",
-    "lead": "Dinh III, còn gọi là Dinh Bảo Đại III, là biệt điện của vua Bảo Đại nằm giữa rừng thông ở số 1 Triệu Việt Vương, cách trung tâm khoảng 2 km. Các không gian trong dinh giúp người xem hình dung cuộc sống hoàng tộc trên cao nguyên.",
+    "lead": "Dinh III, còn gọi là Dinh Bảo Đại, là dinh thự nằm trong khuôn viên rừng thông ở Đà Lạt. Các phòng trưng bày giúp hình dung đời sống hoàng gia trên cao nguyên.",
     "interests": [
       "van-hoa",
       "chup-anh"
     ],
+    "recommendationReason": "Kiến trúc và các không gian trong Dinh III giúp hình dung đời sống hoàng tộc trên cao nguyên.",
     "experienceNote": "Dành đủ thời gian cho cả trong dinh và khuôn viên. Nếu chụp ảnh với đồ hóa trang, hỏi giá trước khi chọn bộ.",
     "facts": [
       "Số 1 Triệu Việt Vương, cách trung tâm khoảng 2 km",
-      "Có không gian trưng bày bên trong và khuôn viên rừng thông",
-      "Giờ mở cửa và giá vé cần xác nhận trước khi đi (xem Thông tin thực tế)"
+      "Không gian tham quan gồm bên trong dinh và khuôn viên rừng thông"
     ],
     "sections": [
       {
         "id": "kien-truc",
         "title": "Kiến trúc Pháp giữa rừng thông",
-        "text": "Dinh nằm trong khuôn viên rừng thông và còn được gọi là cung điện Mùa Hè. Nhiều không gian trong dinh có vẻ cổ điển, xưa cũ, thường được chọn làm nền cho ảnh. Các dịch vụ như thuê đồ hóa trang, cưỡi ngựa hay xe ngựa có phí riêng."
-      },
-      {
-        "id": "tham-quan",
-        "title": "Thời điểm và cách đi",
-        "text": "Theo Dulichvietnam, từ tháng 11 đến tháng 4 là thời gian ít mưa và dễ tham quan cả trong dinh lẫn khuôn viên bên ngoài. Từ chợ Đà Lạt có thể đi theo đường Nguyễn Thị Minh Khai rồi đường Bà Triệu, Trần Phú, Lê Hồng Phong để tới đường Triệu Việt Vương."
+        "text": "Nhiều phòng lưu giữ cách bài trí của dinh thự; khuôn viên rừng thông tạo thêm quãng đi bộ ngoài trời. Thuê trang phục hoặc dùng các dịch vụ cưỡi ngựa, xe ngựa là khoản riêng; hỏi giá trước khi chọn."
       },
       {
         "id": "thuc-te",
         "title": "Thông tin thực tế",
-        "text": "Theo bài Dulichvietnam đăng ngày 13/04/2025: vé 40.000 đồng người lớn, 20.000 đồng trẻ từ 1 m đến 1,2 m, dưới 1 m miễn phí; thuê đồ 20.000 đồng mỗi bộ; gửi xe 5.000 đồng; giờ mở cửa 7:30–17:30 các ngày trong tuần. Đây là thông tin thời điểm đăng bài, chưa xác nhận hiện hành; hỏi tại quầy trước khi đi. Cập nhật đối chiếu: 15/12/2026."
+        "text": "Mức tham khảo ghi ngày 13/04/2025: vé vào cổng 40.000 đồng/người lớn, 20.000 đồng/trẻ cao 1–1,2 m và miễn vé cho trẻ dưới 1 m; thuê đồ 20.000 đồng/bộ, gửi xe 5.000 đồng, giờ tham quan 7:30–17:30. Đây là thông tin của năm 2025, chưa xác nhận hiện hành; hỏi tại quầy về giá và giờ trong ngày. Vé, gửi xe và thuê đồ là các khoản riêng."
       },
       {
         "id": "nguon",
@@ -535,32 +530,33 @@ window.DA_LAT_DETAILS = [
     "name": "Thác Datanla",
     "category": "THÁC NƯỚC VÀ TRẢI NGHIỆM NGOÀI TRỜI",
     "subtitle": "Ghềnh thác giữa rừng thông trên đèo Prenn",
-    "lead": "Thác Datanla nằm trên đèo Prenn, dọc Quốc lộ 20. Nước đổ từ ghềnh cao hơn 20 m giữa rừng thông. Khu du lịch quanh thác có xe trượt, zipline và canyoning cho người muốn vận động.",
+    "lead": "Thác Datanla nằm trên đèo Prenn, dọc Quốc lộ 20. Lối đi giữa rừng thông dẫn xuống khu vực thác; khu du lịch còn có các trò vận động riêng.",
     "interests": [
       "thien-nhien",
       "phieu-luu"
     ],
+    "recommendationReason": "Mặt thác cao giữa rừng thông tạo điểm dừng cảnh quan cho người muốn ngắm thiên nhiên.",
     "experienceNote": "Nếu chỉ muốn xem thác, đi bộ là đủ. Nếu muốn ngồi xe trượt, cần mua thêm vé xe trượt ngoài vé tham quan Thác 1.",
     "facts": [
       "Thác 1 đổ từ ghềnh cao hơn 20 m",
       "Đường đi bộ xuống Thác 1 khoảng 1 km với 200 bậc thang",
-      "Có xe trượt, zipline 1.500 m và hành trình trên cao"
+      "Có xe trượt, zipline 1.500 m và canyoning"
     ],
     "sections": [
       {
         "id": "kham-pha",
         "title": "Thác và lối xuống",
-        "text": "Đường đi bộ xuống Thác 1 đi qua rừng thông và có nhiều bậc thang; nên nghỉ dọc đường khi cần. Có thể đi bộ (đã gồm vé tham quan) hoặc ngồi xe trượt (mua thêm vé)."
+        "text": "Lối đi xuống Thác 1 xuyên rừng thông và có nhiều bậc; nghỉ dọc đường khi cần. Khách có thể đi bộ hoặc hỏi tại quầy về xe trượt."
       },
       {
         "id": "tro-choi",
         "title": "Trò chơi trên cao và trên nước",
-        "text": "Khu Datanla có xe trượt Thác 1 và Thác 3, hành trình trên cao, zipline 1.500 m và canyoning. Mỗi trò có điều kiện riêng về chiều cao, cân nặng và sức khỏe. Hỏi nhân viên về điều kiện trước khi lên xe."
+        "text": "Xe trượt Thác 1, Thác 3, hành trình trên cao, zipline và canyoning có điều kiện riêng về chiều cao, cân nặng hoặc sức khỏe. Hỏi nhân viên trước khi mua vé và bắt đầu hoạt động."
       },
       {
         "id": "thuc-te",
         "title": "Thông tin thực tế",
-        "text": "Theo đơn vị vận hành (Dalattourist): vé tham quan Thác 1 80.000 đồng người lớn, 50.000 đồng trẻ em; xe trượt Thác 1 130.000 đồng người lớn, 90.000 đồng trẻ em, chưa gồm vé tham quan; xe trượt Thác 3 250.000 đồng người lớn, đã gồm vé tham quan. Giờ mở cửa và giờ nhận khách chưa được xác nhận hiện hành; hỏi trước khi đặt vé. Cập nhật đối chiếu: 15/12/2026."
+        "text": "Theo bảng giá của đơn vị vận hành Dalattourist: vé tham quan Thác 1 là 80.000 đồng/người lớn và 50.000 đồng/trẻ em; xe trượt Thác 1 là 130.000 đồng/người lớn và 90.000 đồng/trẻ em, chưa gồm vé tham quan; xe trượt Thác 3 là 250.000 đồng/người lớn, đã gồm vé tham quan. Giá và giờ nhận khách có thể thay đổi; kiểm tra với đơn vị vận hành trước khi đặt."
       },
       {
         "id": "nguon",
@@ -624,11 +620,10 @@ window.DA_LAT_DETAILS = [
       "chup-anh",
       "yen-tinh"
     ],
-    "experienceNote": "Gợi ý biên tập: đi khu xa trước bằng xe điện, sau đó quay về hồ và cổng. Dành khoảng 20 phút cuối để về cổng thay vì đợi sát giờ mới tìm xe điện.",
+    "recommendationReason": "Hồ Đa Thiện, rừng thông và vườn hoa tạo nhiều cảnh để đi dạo hoặc chụp ảnh.",
+    "experienceNote": "Đi xe điện đến khu xa trước; dành thời gian quay lại cổng thay vì đợi sát giờ mới tìm chuyến. Kiểm tra lịch xe tại khu khi đến.",
     "facts": [
-      "Hồ Đa Thiện, rừng thông, vườn hoa và xe điện nối các khu",
-      "Khoảng 3–4 giờ cho phần tham quan chính (Hoa Dalat Travel)",
-      "Giá vé theo nguồn lữ hành, chưa xác nhận hiện hành (xem Thông tin thực tế)"
+      "Dự trù khoảng 3–4 giờ cho phần tham quan chính"
     ],
     "sections": [
       {
@@ -644,7 +639,7 @@ window.DA_LAT_DETAILS = [
       {
         "id": "thuc-te",
         "title": "Thông tin thực tế",
-        "text": "Theo nguồn lữ hành, vé ghi nhận tháng 3/2026 là 250.000 đồng người lớn, 150.000 đồng trẻ em; trẻ dưới 1 m miễn vé. Chưa xác nhận hiện hành; giá dịch vụ thêm và giờ mở cửa hỏi tại cổng. Cập nhật đối chiếu: 15/12/2026."
+        "text": "Mức vé tham khảo tháng 03/2026: 250.000 đồng/người lớn, 150.000 đồng/trẻ em; trẻ dưới 1 m được miễn. Mức này chưa xác nhận hiện hành. Cầu kính, buffet và trò chơi có thể tính riêng; hỏi giá và giờ mở cửa tại cổng."
       },
       {
         "id": "nguon",
@@ -700,11 +695,12 @@ window.DA_LAT_DETAILS = [
     "name": "Thiền viện Trúc Lâm",
     "category": "KHÔNG GIAN THIỀN BÊN HỒ TUYỀN LÂM",
     "subtitle": "Thiền viện trên núi Phụng Hoàng cạnh hồ Tuyền Lâm",
-    "lead": "Thiền viện Trúc Lâm nằm trên núi Phụng Hoàng, phía trên hồ Tuyền Lâm, cách trung tâm tỉnh Lâm Đồng khoảng 5 km. Đây là thiền viện thuộc thiền phái Trúc Lâm Yên Tử và vẫn là nơi tu tập đang hoạt động.",
+    "lead": "Thiền viện Trúc Lâm nằm trên núi Phụng Hoàng, phía trên hồ Tuyền Lâm, cách trung tâm Đà Lạt khoảng 5 km. Đây là thiền viện thuộc thiền phái Trúc Lâm Yên Tử và vẫn là nơi tu tập đang hoạt động.",
     "interests": [
       "yen-tinh",
       "van-hoa"
     ],
+    "recommendationReason": "Thiền viện trên núi Phụng Hoàng gắn với Thiền phái Trúc Lâm và nhịp tham quan tĩnh lặng.",
     "experienceNote": "Ăn mặc kín đáo, giữ yên lặng và đi theo lối khách. Đường bậc đá khá dốc, nên nghỉ ở các điểm dừng hoặc sân ngoài để nhìn về hồ Tuyền Lâm. Khu nội viện là nơi tu học của chư Tăng, Ni.",
     "facts": [
       "Xây dựng năm 1993, hoàn thành năm 1994",
@@ -715,7 +711,7 @@ window.DA_LAT_DETAILS = [
       {
         "id": "len-chanh-dien",
         "title": "Con đường lên chính điện",
-        "text": "Từ hồ Tuyền Lâm, con đường dốc có 140 bậc đá, hai bên là rặng thông, dẫn qua ba cổng tam quan tới chính điện. Trong chính điện, tượng Phật Thích Ca cao khoảng 2 m cầm cành hoa sen, theo điển tích Niêm hoa vi tiếu."
+        "text": "Từ hồ Tuyền Lâm, lối dốc qua ba cổng tam quan dẫn lên chính điện. Trong chính điện, tượng Phật Thích Ca cao khoảng 2 m cầm cành hoa sen, theo điển tích Niêm hoa vi tiếu."
       },
       {
         "id": "noi-vien",
@@ -725,7 +721,7 @@ window.DA_LAT_DETAILS = [
       {
         "id": "thuc-te",
         "title": "Thông tin thực tế",
-        "text": "Giờ mở cửa tham quan và lịch lễ chưa có nguồn chính thức xác nhận; hỏi trực tiếp hoặc theo thông báo tại chỗ. Cập nhật đối chiếu: 15/12/2026."
+        "text": "Giờ đón khách và lịch sinh hoạt có thể thay đổi; hỏi tại thiền viện trước khi đến. Giữ yên lặng và chỉ vào những khu vực được mở cho khách."
       },
       {
         "id": "nguon",
@@ -789,27 +785,17 @@ window.DA_LAT_DETAILS = [
       "yen-tinh",
       "phieu-luu"
     ],
-    "experienceNote": "Gợi ý biên tập: chọn một điểm công cộng để ngắm hồ, sau đó hỏi tại chỗ về tuyến thuyền, giá và thời lượng.",
+    "recommendationReason": "Mặt hồ rộng dưới núi Phụng Hoàng gợi một điểm dừng ngắm cảnh giữa không gian ngoài trời.",
+    "experienceNote": "Chọn một điểm dừng được phép tiếp cận để ngắm hồ; tuyến thuyền, thời lượng và giá tùy đơn vị vận hành. Hỏi giá trước khi lên thuyền.",
     "facts": [
-      "Nằm dưới Thiền viện Trúc Lâm trên núi Phụng Hoàng",
-      "Mặt nước khoảng 350 ha",
-      "Khu du lịch quốc gia (công nhận năm 2017), rộng khoảng 2.900 ha"
+      "Mặt nước hồ khoảng 350 ha",
+      "Khu du lịch quốc gia quanh hồ rộng khoảng 2.900 ha, được công nhận năm 2017"
     ],
     "sections": [
       {
-        "id": "mat-ho",
-        "title": "Hồ và khu du lịch",
-        "text": "Khu du lịch quốc gia rộng khoảng 2.900 ha, trong đó mặt nước hồ khoảng 350 ha, theo Viet Nam News."
-      },
-      {
         "id": "dich-vu",
         "title": "Dịch vụ tại chỗ",
-        "text": "Hoạt động và giá dịch vụ do từng đơn vị vận hành quyết định."
-      },
-      {
-        "id": "thuc-te",
-        "title": "Thông tin thực tế",
-        "text": "Giờ hoạt động và giá thuyền chưa có nguồn cập nhật; hỏi tại chỗ trước khi đi. Cập nhật đối chiếu: 15/12/2026."
+        "text": "Tuyến thuyền, điểm đón khách, thời lượng và giá do từng đơn vị vận hành quyết định; hỏi tại điểm mình chọn trước khi lên thuyền."
       },
       {
         "id": "nguon",
@@ -863,18 +849,15 @@ window.DA_LAT_DETAILS = [
     "name": "Vườn hoa thành phố Đà Lạt",
     "category": "VƯỜN HOA VÀ CẢNH QUAN",
     "subtitle": "Vườn hoa thành phố ở số 2 Trần Nhân Tông",
-    "lead": "Vườn hoa thành phố ở số 2 Trần Nhân Tông, Phường 8, do Công ty Cổ phần Dịch vụ Đô thị Đà Lạt quản lý. Đây là nơi trưng bày hoa và cây cảnh của thành phố.",
+    "lead": "Vườn hoa thành phố ở số 2 Trần Nhân Tông, phường Lâm Viên – Đà Lạt, do Công ty Cổ phần Dịch vụ Đô thị Đà Lạt quản lý. Đây là nơi trưng bày hoa và cây cảnh của thành phố.",
     "interests": [
       "thien-nhien",
       "chup-anh",
       "yen-tinh"
     ],
+    "recommendationReason": "Các khu trưng bày hoa và cây cảnh cho thấy một lát cắt đời sống làm vườn của Đà Lạt.",
     "experienceNote": "Đi một vòng ngắn nếu chỉ muốn ngắm hoa. Có thể ghép với một buổi đi dạo trong trung tâm thành phố.",
-    "facts": [
-      "Số 2 Trần Nhân Tông, Phường 8",
-      "Đơn vị quản lý: Công ty CP Dịch vụ Đô thị Đà Lạt",
-      "Vé người lớn 100.000 đồng theo thông báo có hiệu lực từ 10/4/2023"
-    ],
+    "facts": [],
     "sections": [
       {
         "id": "luong-hoa",
@@ -882,14 +865,9 @@ window.DA_LAT_DETAILS = [
         "text": "Vườn có các luống hoa và lối đi bố trí sẵn. Đi theo lối là cách xem hết các khu mà không bước vào luống hoa."
       },
       {
-        "id": "don-vi",
-        "title": "Thông tin đơn vị quản lý",
-        "text": "Đơn vị quản lý đăng thông báo giá vé trên kênh riêng của mình."
-      },
-      {
         "id": "thuc-te",
         "title": "Thông tin thực tế",
-        "text": "Thông báo của đơn vị quản lý (có hiệu lực từ 10/4/2023): người lớn 100.000 đồng, trẻ em dưới 1,2 m 50.000 đồng, đã gồm thuế GTGT. Chưa thấy thông báo mới hơn, nên hỏi tại quầy trước khi đi; giờ mở cửa cũng cần xác nhận. Cập nhật đối chiếu: 15/12/2026."
+        "text": "Biểu giá có hiệu lực từ 10/04/2023: người lớn 100.000 đồng, trẻ dưới 1,2 m 50.000 đồng, đã gồm thuế GTGT. Giá này chưa xác nhận hiện hành; hỏi tại quầy về vé và giờ mở cửa trong ngày."
       },
       {
         "id": "nguon",
@@ -901,6 +879,12 @@ window.DA_LAT_DETAILS = [
             "publisher": "Công ty CP Dịch vụ Đô thị Đà Lạt",
             "url": "http://dothidalat.com.vn/activity/thong-bao-thay-doi-gia-ve-vao-cong-tham-quan-vuon-hoa-thanh-pho",
             "note": "Thông báo có hiệu lực từ 10/04/2023; cần kiểm lại giá mới."
+          },
+          {
+            "label": "Vị trí Vườn hoa Đà Lạt",
+            "publisher": "Vườn Hoa Thành phố Đà Lạt",
+            "url": "https://vuonhoathanhphodalat.com.vn/lich-su-hinh-thanh/",
+            "note": "Trang của đơn vị quản lý ghi địa chỉ số 2 Trần Nhân Tông, phường Lâm Viên – Đà Lạt."
           }
         ]
       }
@@ -948,9 +932,9 @@ window.DA_LAT_DETAILS = [
       "van-hoa",
       "yen-tinh"
     ],
+    "recommendationReason": "Tháp chuông và cột thu lôi hình con gà tạo dấu mốc kiến trúc gắn với lịch sử giáo phận.",
     "experienceNote": "Đứng ở sân trước để nhìn mặt đứng và tháp chuông. Nếu nhà thờ đang mở và không có nghi lễ, có thể vào trong; giữ yên lặng và không chắn lối người đi lễ.",
     "facts": [
-      "Khởi công năm 1931, hoàn thành năm 1942",
       "Tháp chuông cao 47 m, nhà thờ dài 65 m",
       "Cửa chính hướng về núi Lang Biang"
     ],
@@ -968,7 +952,7 @@ window.DA_LAT_DETAILS = [
       {
         "id": "thuc-te",
         "title": "Thông tin thực tế",
-        "text": "Đây là nơi thờ tự đang hoạt động. Lịch lễ và giờ mở cửa theo thông báo của Giáo phận; trong dịp lễ, ưu tiên người dự lễ. Cập nhật đối chiếu: 15/12/2026."
+        "text": "Đây là nơi thờ tự đang hoạt động. Giờ tham quan và lịch lễ theo thông báo của Giáo phận; trong dịp lễ, ưu tiên người dự lễ. Xem thông báo của Giáo phận hoặc hỏi tại nhà thờ trước khi đến."
       },
       {
         "id": "nguon",
@@ -1027,9 +1011,10 @@ window.DA_LAT_DETAILS = [
       "van-hoa",
       "chup-anh"
     ],
+    "recommendationReason": "Rồng, cột và tháp ghép từ sành sứ tạo nhiều chi tiết thủ công để quan sát ở Trại Mát.",
     "experienceNote": "Xem chính điện trước rồi mới đi quanh vườn. Đi giày ở nơi có biển hướng dẫn và không dùng đèn flash gần người đang lễ. Tháp chuông có cầu thang hẹp và dốc, có thể bị hạn chế khi có nghi lễ.",
     "facts": [
-      "120 Tự Phước, Trại Mát, khoảng 8 km về phía đông trung tâm",
+      "Địa chỉ 120 Tự Phước, Trại Mát",
       "Rồng khảm dài khoảng 49 m, dùng khoảng 12.000 chai bia",
       "Chuông đồng nặng khoảng 8.500 kg, đúc năm 1999"
     ],
@@ -1047,7 +1032,7 @@ window.DA_LAT_DETAILS = [
       {
         "id": "thuc-te",
         "title": "Thông tin thực tế",
-        "text": "Vé vào cổng miễn phí (VNAT, 10/2026). Giờ mở cửa chưa xác nhận từ đơn vị quản lý; nên đến trước 16:30. Có thể đi tàu Đà Lạt – Trại Mát hoặc taxi, xe công nghệ. Cập nhật đối chiếu: 15/12/2026."
+        "text": "Theo VNAT (10/2026), không thu vé vào cổng; đây là thông tin tại thời điểm bài đăng. Giờ tham quan chưa được chùa xác nhận; hỏi trước khi đi, nhất là khi muốn lên tháp chuông. Có thể đến Trại Mát bằng tàu Đà Lạt – Trại Mát rồi đi tiếp bằng taxi hoặc xe công nghệ."
       },
       {
         "id": "nguon",
@@ -1106,12 +1091,9 @@ window.DA_LAT_DETAILS = [
       "chup-anh",
       "yen-tinh"
     ],
-    "experienceNote": "Gợi ý biên tập: buổi sáng có ánh sáng dịu, hợp để chụp mặt tiền. Giữ yên lặng, không đứng chắn lối và tránh chụp ảnh tạo dáng trong thánh đường.",
-    "facts": [
-      "Số 1 Ngô Quyền, đồi Mai Anh, phường Cam Ly",
-      "Tham quan thông thường miễn phí trong phạm vi cho phép",
-      "Có thánh đường, tu viện và khu vườn"
-    ],
+    "recommendationReason": "Mặt tiền tường hồng, cửa sổ tròn và mái dốc là những chi tiết kiến trúc dễ quan sát.",
+    "experienceNote": "Buổi sáng thường có ánh sáng dịu để ngắm mặt tiền. Giữ yên lặng, không đứng chắn lối và tránh chụp ảnh tạo dáng trong thánh đường.",
+    "facts": [],
     "sections": [
       {
         "id": "mat-tien",
@@ -1126,7 +1108,7 @@ window.DA_LAT_DETAILS = [
       {
         "id": "thuc-te",
         "title": "Thông tin thực tế",
-        "text": "Khung giờ tham quan ghi nhận 07:00–17:00; phòng khách tu viện 08:00–11:00 và 14:00–16:00 (Hoa Dalat Travel, 05/10/2026). Lịch Thánh lễ khác giờ tham quan: ngày thường và thứ Bảy 17:00, Chủ Nhật 05:45, 08:00 và 16:30 (theo nguồn đã đối chiếu). Nên xác nhận với giáo xứ, đặc biệt dịp lễ. Cập nhật đối chiếu: 15/12/2026."
+        "text": "Khảo sát ngày 05/10/2026 ghi giờ tham quan 07:00–17:00, giờ tiếp khách 08:00–11:00 và 14:00–16:00; lịch Thánh lễ ngày thường và thứ Bảy lúc 17:00, Chủ Nhật lúc 05:45, 08:00 và 16:30. Lịch lễ khác giờ tham quan và có thể đổi; xác nhận với giáo xứ, nhất là dịp lễ."
       },
       {
         "id": "nguon",
@@ -1185,12 +1167,9 @@ window.DA_LAT_DETAILS = [
       "am-thuc",
       "van-hoa"
     ],
-    "experienceNote": "Gợi ý biên tập: đi trước khoảng 19 giờ để dễ tìm chỗ gửi xe và chỗ đứng. Nếu đi nhóm lớn hay có người lớn tuổi, nên đi sớm.",
-    "facts": [
-      "Gần Chợ Đà Lạt, dọc đường Nguyễn Thị Minh Khai",
-      "Đông nhất khoảng 19–21 giờ 30",
-      "Gửi xe máy khoảng 10.000 đồng mỗi lượt"
-    ],
+    "recommendationReason": "Khu chợ gần Chợ Đà Lạt gắn với nhịp sinh hoạt tối và đời sống ẩm thực trong phố.",
+    "experienceNote": "Đi một vòng xem các quầy rồi mới chọn món; hỏi giá trước khi gọi. Nếu đi nhóm đông hoặc có người lớn tuổi, thống nhất điểm hẹn trước khi tách ra.",
+    "facts": [],
     "sections": [
       {
         "id": "quay-hang",
@@ -1198,14 +1177,9 @@ window.DA_LAT_DETAILS = [
         "text": "Đồ ăn vặt và đồ uống nóng nằm rải rác quanh chợ. Nên đi một vòng xem trước rồi mới chọn, và hỏi giá trước khi gọi món."
       },
       {
-        "id": "ban-dem",
-        "title": "Chợ và phố quanh đó",
-        "text": "Khu này gần Chợ Đà Lạt, có thể đi bộ từ các điểm trung tâm."
-      },
-      {
         "id": "thuc-te",
         "title": "Thông tin thực tế",
-        "text": "Giờ hoạt động từng quầy khác nhau; giá món do từng quầy niêm yết. Gửi xe khoảng 10.000 đồng mỗi lượt (Lâm Đồng Tours, 07/2026). Cập nhật đối chiếu: 15/12/2026."
+        "text": "Giờ bán và giá món tùy từng quầy; hỏi giá trước khi mua. Phí gửi xe máy được ghi khoảng 10.000 đồng/lượt trong bài tháng 07/2026; mức này có thể thay đổi, hỏi lại tại điểm gửi xe."
       },
       {
         "id": "nguon",
@@ -1251,6 +1225,51 @@ window.DA_LAT_DETAILS = [
     }
   }
 ];
+
+window.DA_LAT_COORDINATE_SOURCES = [
+  { id: 'osm_xuanhuong_relation', title: 'Hồ Xuân Hương — OpenStreetMap relation 2390139', publisher: 'OpenStreetMap', url: 'https://www.openstreetmap.org/relation/2390139', checkedOn: '2026-12-16', scope: 'Tọa độ đại diện từ hình học quan hệ hồ; chỉ pin tham khảo khu vực, không phải bờ xuống nước hay lối vào.' },
+  { id: 'osm_lamvien_node', title: 'Quảng trường Lâm Viên — OpenStreetMap node 4426128791', publisher: 'OpenStreetMap', url: 'https://www.openstreetmap.org/node/4426128791', checkedOn: '2026-12-16', scope: 'Node trong khu quảng trường; pin tham khảo, không phải cổng hoặc cửa vào công trình kính.' },
+  { id: 'osm_dalat_station_relation', title: 'Ga Đà Lạt — OpenStreetMap relation 17877171', publisher: 'OpenStreetMap', url: 'https://www.openstreetmap.org/relation/17877171', checkedOn: '2026-12-16', scope: 'Tọa độ đại diện khu nhà ga; không phải mặt tiền, quầy vé hay lối xe vào.' },
+  { id: 'osm_dinh_iii_node', title: 'Dinh III — OpenStreetMap node 5274759821', publisher: 'OpenStreetMap', url: 'https://www.openstreetmap.org/node/5274759821', checkedOn: '2026-12-16', scope: 'Node POI tại công trình; chưa xác minh với lối bán vé/cổng khách.' },
+  { id: 'apple_datanla', title: 'Datanla Falls — Apple Maps place marker', publisher: 'Apple Maps', url: 'https://maps.apple.com/place?place-id=I2A729C9D0C7EF71E', checkedOn: '2026-12-16', scope: 'Marker địa danh thác; không đại diện quầy vé, bãi xe hoặc lối vào khu du lịch.' },
+  { id: 'travelfish_thunglungtinhyeu', title: 'Thung lũng Tình Yêu — Travelfish GPS', publisher: 'Travelfish', url: 'https://www.travelfish.org/sight_profile/vietnam/central_highlands/lam_dong/da_lat/3498', checkedOn: '2026-12-16', scope: 'Trang du lịch ghi GPS cho khu tham quan rộng; dùng làm tham chiếu khu vực, không phải cổng.' },
+  { id: 'apple_truc_lam', title: 'Thiền viện Trúc Lâm — Apple Maps place marker', publisher: 'Apple Maps', url: 'https://maps.apple.com/place?place-id=IB683F9A1FA4DA64F', checkedOn: '2026-12-16', scope: 'Marker POI của thiền viện; không phân biệt cổng đường bộ với lối cáp treo.' },
+  { id: 'osm_tuyenlam_way', title: 'Hồ Tuyền Lâm — OpenStreetMap way 125165263', publisher: 'OpenStreetMap', url: 'https://www.openstreetmap.org/way/125165263', checkedOn: '2026-12-16', scope: 'Tọa độ đại diện polygon hồ rộng; không phải bến thuyền, bờ hồ hay điểm vào cụ thể.' },
+  { id: 'osm_vuonhoa_node', title: 'Vườn hoa Đà Lạt — OpenStreetMap node 11916349146', publisher: 'OpenStreetMap', url: 'https://www.openstreetmap.org/node/11916349146', checkedOn: '2026-12-16', scope: 'Node địa danh công viên; chưa xác minh là cổng chính hoặc pin cửa bán vé.' },
+  { id: 'osm_nhathotho_way', title: 'Nhà thờ Chính tòa Đà Lạt — OpenStreetMap way 452519411', publisher: 'OpenStreetMap', url: 'https://www.openstreetmap.org/way/452519411', checkedOn: '2026-12-16', scope: 'Tọa độ đại diện polygon nhà thờ; không phải vị trí cổng.' },
+  { id: 'osm_linhphuoc_way', title: 'Chùa Linh Phước — OpenStreetMap way 1048566814', publisher: 'OpenStreetMap', url: 'https://www.openstreetmap.org/way/1048566814', checkedOn: '2026-12-16', scope: 'Tọa độ đại diện polygon khu chùa; không phải cổng khách.' },
+  { id: 'osm_domainemarie_way', title: 'Domaine de Marie — OpenStreetMap way 361692265', publisher: 'OpenStreetMap', url: 'https://www.openstreetmap.org/way/361692265', checkedOn: '2026-12-16', scope: 'Tọa độ đại diện polygon nhà thờ/khuôn viên; không phải cổng khách.' },
+  { id: 'apple_chodem', title: 'Cổng Chợ Đêm Đà Lạt — Apple Maps place marker', publisher: 'Apple Maps', url: 'https://maps.apple.com/place?place-id=IF71BC26FC2186F18', checkedOn: '2026-12-16', scope: 'Marker bản đồ mang tên cổng chợ đêm; source-backed vị trí tham khảo, không khẳng định cổng đang mở hoặc dẫn đường tới lối vào.' },
+  { id: 'tt02_2021_cau_dat_farm', title: 'Thông tư 02/2021/TT-BTNMT — Khu du lịch Cầu Đất Farm, PDF trang 25', publisher: 'Bộ Tài nguyên và Môi trường', url: 'https://datafiles.chinhphu.vn/cpp/files/vbpq/2021/05/02-btnmt.pdf#page=25', checkedOn: '2026-12-16', scope: 'Nguồn người dùng cung cấp: tọa độ địa lý VN-2000 11°52′46″N, 108°33′28″E; tọa độ được chuyển sang WGS 84 bằng EPSG operation 6960. Điểm danh mục khu du lịch, không phải cổng hay access point.' },
+  { id: 'tt02_2021_lang_biang', title: 'Thông tư 02/2021/TT-BTNMT — Khu du lịch Núi Lang Biang, PDF trang 116', publisher: 'Bộ Tài nguyên và Môi trường', url: 'https://datafiles.chinhphu.vn/cpp/files/vbpq/2021/05/02-btnmt.pdf#page=116', checkedOn: '2026-12-16', scope: 'Nguồn người dùng cung cấp: tọa độ địa lý VN-2000 12°01′18″N, 108°25′21″E; tọa độ được chuyển sang WGS 84 bằng EPSG operation 6960. Điểm danh mục khu du lịch, không phải cổng hay access point.' },
+  { id: 'epsg_vn2000_wgs84_6960', title: 'VN-2000 to WGS 84 (2) — EPSG coordinate operation 6960', publisher: 'IOGP / EPSG Geodetic Parameter Dataset', url: 'https://epsg.org/transformation_6960/VN-2000-to-WGS-84-2.html', checkedOn: '2026-12-16', scope: 'Phép chuyển EPSG:4756 → EPSG:4326, phạm vi Vietnam onshore, accuracy công bố 1 m; tham số 7: dx −191.90441429 m, dy −39.30318279 m, dz −111.45032835 m, rx −0.00928836″, ry 0.01975479″, rz −0.00427372″, scale +0.252906278 ppm (coordinate-frame convention). Đây là nguồn phương pháp chuyển hệ, không phải phép đo tọa độ độc lập.' }
+];
+
+(function integrateSourceBackedDalatReferences() {
+  var coordinatesById = {
+    xuanhuong: { latitude: 11.9450803, longitude: 108.4487222, pointType: 'area_reference', sourceIds: ['osm_xuanhuong_relation'], verification: { status: 'source-backed', checkedOn: '2026-12-16', note: 'Điểm đại diện hình học hồ; không dùng để chỉ một bờ xuống nước hay cổng.' } },
+    lamvien: { latitude: 11.9388409, longitude: 108.4450134, pointType: 'area_reference', sourceIds: ['osm_lamvien_node'], verification: { status: 'source-backed', checkedOn: '2026-12-16', note: 'Node trong quảng trường; tham khảo khu vực, không phải cửa vào công trình.' } },
+    ga: { latitude: 11.9419119, longitude: 108.4549296, pointType: 'area_reference', sourceIds: ['osm_dalat_station_relation'], verification: { status: 'source-backed', checkedOn: '2026-12-16', note: 'Điểm đại diện relation nhà ga; không phải mặt tiền, quầy vé hoặc cổng.' } },
+    dinh: { latitude: 11.9300468, longitude: 108.4296735, pointType: 'attraction', sourceIds: ['osm_dinh_iii_node'], verification: { status: 'source-backed', checkedOn: '2026-12-16', note: 'Node POI tại công trình; chưa xác minh lối vào hoặc quầy vé.' } },
+    datanla: { latitude: 11.9011578, longitude: 108.449025, pointType: 'attraction', sourceIds: ['apple_datanla'], verification: { status: 'source-backed', checkedOn: '2026-12-16', note: 'Marker thác; không phải quầy vé, bãi xe hay cổng khu du lịch.' } },
+    thunglungtinhyeu: { latitude: 11.977936, longitude: 108.449244, pointType: 'area_reference', sourceIds: ['travelfish_thunglungtinhyeu'], verification: { status: 'source-backed', checkedOn: '2026-12-16', note: 'GPS của trang điểm đến rộng; không dùng như cổng vào hoặc điểm đón khách.' } },
+    truclam: { latitude: 11.9036558, longitude: 108.4357077, pointType: 'attraction', sourceIds: ['apple_truc_lam'], verification: { status: 'source-backed', checkedOn: '2026-12-16', note: 'Marker thiền viện; không phân biệt cổng đường bộ và điểm cáp treo.' } },
+    tuyenlam: { latitude: 11.8907954, longitude: 108.4250836, pointType: 'area_reference', sourceIds: ['osm_tuyenlam_way'], verification: { status: 'source-backed', checkedOn: '2026-12-16', note: 'Điểm đại diện polygon hồ rộng; không dùng làm bến thuyền hay lối vào.' } },
+    vuonhoa: { latitude: 11.9502809, longitude: 108.4499447, pointType: 'area_reference', sourceIds: ['osm_vuonhoa_node'], verification: { status: 'source-backed', checkedOn: '2026-12-16', note: 'Node địa danh công viên; chưa chứng minh là cổng chính.' } },
+    nhathotho: { latitude: 11.9362368, longitude: 108.4376882, pointType: 'area_reference', sourceIds: ['osm_nhathotho_way'], verification: { status: 'source-backed', checkedOn: '2026-12-16', note: 'Tâm polygon công trình; không phải lối vào nhà thờ.' } },
+    linhphuoc: { latitude: 11.9442799, longitude: 108.4993994, pointType: 'area_reference', sourceIds: ['osm_linhphuoc_way'], verification: { status: 'source-backed', checkedOn: '2026-12-16', note: 'Tâm polygon khu chùa; không phải cổng khách.' } },
+    domainemarie: { latitude: 11.9496625, longitude: 108.430137, pointType: 'area_reference', sourceIds: ['osm_domainemarie_way'], verification: { status: 'source-backed', checkedOn: '2026-12-16', note: 'Tâm polygon khuôn viên; không phải lối vào.' } },
+    chodem: { latitude: 11.940755, longitude: 108.437439, pointType: 'area_reference', sourceIds: ['apple_chodem'], verification: { status: 'source-backed', checkedOn: '2026-12-16', note: 'Marker địa danh chợ đêm; không xác nhận cổng hoạt động hoặc lối vào hiện hành.' } },
+    langbiang: { latitude: 12.0206380, longitude: 108.4242885, pointType: 'attraction', sourceIds: ['tt02_2021_lang_biang'], transformation: { sourceId: 'epsg_vn2000_wgs84_6960', sourceCrs: 'EPSG:4756', targetCrs: 'EPSG:4326', operation: 'EPSG:6960', accuracyMetres: 1, inputCoordinate: '12°01′18″ N, 108°25′21″ E' }, verification: { status: 'source-backed', checkedOn: '2026-12-16', note: 'Tọa độ địa lý VN-2000 của khu du lịch theo Thông tư 02/2021/TT-BTNMT (PDF tr. 116), đã chuyển sang WGS 84 bằng EPSG:6960. Pin tham khảo cho khu du lịch, không phải đỉnh núi, cổng hay điểm đón khách.' } },
+    caudat: { latitude: 11.8784149, longitude: 108.5595648, pointType: 'attraction', sourceIds: ['tt02_2021_cau_dat_farm'], transformation: { sourceId: 'epsg_vn2000_wgs84_6960', sourceCrs: 'EPSG:4756', targetCrs: 'EPSG:4326', operation: 'EPSG:6960', accuracyMetres: 1, inputCoordinate: '11°52′46″ N, 108°33′28″ E' }, verification: { status: 'source-backed', checkedOn: '2026-12-16', note: 'Tọa độ địa lý VN-2000 của khu du lịch theo Thông tư 02/2021/TT-BTNMT (PDF tr. 25), đã chuyển sang WGS 84 bằng EPSG:6960. Pin tham khảo cho khu du lịch, không phải cổng, nhà máy trà hay điểm đón khách.' } }
+  };
+  window.DA_LAT_DETAILS.forEach(function (place) {
+    var coordinates = coordinatesById[place.id];
+    if (!coordinates) return;
+    if (!place.location || typeof place.location !== 'object') place.location = {};
+    if (!place.location.coordinates) place.location.coordinates = coordinates;
+  });
+})();
 
 window.GROUPS = [
   {

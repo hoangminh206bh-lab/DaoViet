@@ -7,6 +7,7 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 const homepage = read('index.html');
+const homeCatalog = read('js/home-catalog.js');
 const homeRegions = read('js/home-regions.js');
 const overviewHtml = read('vung-tau.html');
 const overviewScript = read('js/vung-tau-overview.js');
@@ -15,17 +16,19 @@ const tour = read('vung-tau-3d.html');
 const generator = read('scripts/build-destinations.cjs');
 const sitemap = read('sitemap.xml');
 const dalatPage = read('dalat.html');
+const fallbackTest = read('scripts/test-home-region-fallback.cjs');
 
-const vungTauRegionStart = homeRegions.indexOf("id: 'vung-tau'");
+const vungTauRegionStart = homeCatalog.indexOf("id: 'vung-tau'");
 assert.notEqual(vungTauRegionStart, -1, 'homepage catalog should keep the Vũng Tàu overview');
-const vungTauRegionEnd = homeRegions.indexOf('\n    }\n  ];', vungTauRegionStart);
+const vungTauRegionEnd = homeCatalog.indexOf('\n    }\n  ];', vungTauRegionStart);
 assert.notEqual(vungTauRegionEnd, -1, 'Vũng Tàu catalog entry should be closed');
-const vungTauRegion = homeRegions.slice(vungTauRegionStart, vungTauRegionEnd);
+const vungTauRegion = homeCatalog.slice(vungTauRegionStart, vungTauRegionEnd);
 assert.match(vungTauRegion, /pageUrl: 'vung-tau\.html'/);
 assert.doesNotMatch(vungTauRegion, /threeDUrl/, 'Vũng Tàu should not expose the legacy tour from the homepage card');
-assert.match(homeRegions, /if \(r\.threeDUrl\)/, 'tour links should be conditional per region');
-assert.match(homeRegions, /threeDUrl: 'dalat-3d\.html'/, 'the Đà Lạt tour remains available');
-assert.doesNotMatch(homepage, /vung-tau-3d\.html/, 'static homepage markup should not advertise the legacy Vũng Tàu tour');
+assert.match(homeRegions, /if \(region\.threeDUrl\)/, 'dynamic homepage should render tour CTAs only where configured');
+assert.match(homeCatalog, /threeDUrl: 'dalat-3d\.html'/, 'the Đà Lạt tour remains available');
+assert.doesNotMatch(homepage, /vung-tau-3d\.html/, 'static homepage fallback should not advertise the Vũng Tàu tour');
+assert.match(homepage, /dalat-3d\.html/, 'static homepage fallback keeps the Đà Lạt tour');
 
 assert.doesNotMatch(overviewHtml, /vung-tau-3d\.html|id="group-tour"/, 'Vũng Tàu overview should not advertise the legacy tour');
 assert.doesNotMatch(overviewScript, /vung-tau-3d\.html/, 'overview renderer should not generate a Vũng Tàu tour CTA');
@@ -40,5 +43,7 @@ assert.doesNotMatch(sitemap, /vung-tau-3d\.html/, 'published sitemap should omit
 assert.match(generator, /'dalat-3d\.html'/, 'generated sitemap should retain the Đà Lạt tour');
 assert.match(sitemap, /dalat-3d\.html/, 'published sitemap should retain the Đà Lạt tour');
 assert.match(dalatPage, /dalat-3d\.html/, 'Đà Lạt page navigation remains unchanged');
+assert.match(fallbackTest, /'dalat\.html', 'dalat-3d\.html', 'vung-tau\.html'/, 'homepage fallback test should expect three routes, not four');
+assert.doesNotMatch(fallbackTest, /vung-tau-3d\.html/, 'fallback tests should not retain the removed Vũng Tàu tour CTA');
 
-console.log('PASS: Vũng Tàu 3D is out of the main discovery flow; direct tour and return links remain valid; Đà Lạt tour is unchanged.');
+console.log('PASS: Vũng Tàu 3D is out of the main discovery flow; direct tour and return links remain valid; Đà Lạt and planner routes remain available.');

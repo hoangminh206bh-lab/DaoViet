@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f1e9">
+  <meta name="description" content="Lên kế hoạch chuyến đi cùng Dạo Việt: chọn địa danh, xếp lịch và ghi dự chi. Không cần đăng nhập; bản nháp lưu trên thiết bị này.">
+  <meta name="dv-site-root" content="./">
+  <title>Lên kế hoạch chuyến đi · Dạo Việt</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="libs/leaflet/leaflet.css?v=20261216-stage5">
+  <link rel="stylesheet" href="prototype-trip-planner/planner.css?v=20261216-stage5-cost-review">
+</head>
+<body>
+  <a class="skip-link" href="#trip-planner">Bỏ qua điều hướng, đến Lên kế hoạch chuyến đi</a>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Dạo Việt — về trang chủ">
+        <span class="brand-name">DẠO VIỆT<span class="brand-divider">/</span><span class="brand-section">Lên kế hoạch</span></span>
+      </a>
+      <div class="topbar-actions">
+        <a class="topbar-link" href="index.html#vung-dat">Khám phá địa danh <span aria-hidden="true">↗</span></a>
+        <span class="save-indicator" id="storage-status"><span class="status-dot" aria-hidden="true"></span><span id="storage-status-text">Lưu trên thiết bị này</span></span>
+      </div>
+    </header>
+
+    <main id="trip-planner" class="page-wrap">
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow">DẠO VIỆT <span class="eyebrow-slash">/</span> LÊN KẾ HOẠCH</p>
+          <h1 id="page-title">Lên kế hoạch <em>chuyến đi</em></h1>
+          <p class="hero-intro">Chọn điểm dừng, xếp lịch và ghi dự chi theo nhịp riêng. Không cần đăng nhập; bản nháp lưu trên thiết bị này.</p>
+        </div>
+      </section>
+
+      <div class="status-banner" id="notice-banner" role="status" aria-live="polite" hidden></div>
+      <noscript><p class="status-banner is-warning">Cần bật JavaScript để dùng công cụ này. Trang khám phá địa danh vẫn dùng được từ trang chủ.</p></noscript>
+
+      <section class="planner-grid" aria-label="Công cụ lập kế hoạch chuyến đi">
+        <aside class="setup-rail" aria-label="Thông tin chuyến đi">
+          <section class="panel setup-panel" aria-labelledby="trip-setup-title">
+            <div class="panel-heading">
+              <div><p class="eyebrow">BẮT ĐẦU NHANH</p><h2 id="trip-setup-title">Chuyến đi của bạn</h2></div>
+            </div>
+            <div class="field-stack">
+              <label class="field-label" for="destination">Điểm đến</label>
+              <select class="text-input select-input" id="destination" name="destination">
+                <option value="dalat">Đà Lạt</option>
+                <option value="vung-tau">Vũng Tàu</option>
+                <option value="both">Tự chọn ở cả hai vùng</option>
+              </select>
+              <p class="field-hint" id="destination-hint">Bạn có thể đổi vùng bất cứ lúc nào; lịch đã xếp sẽ được giữ nguyên.</p>
+
+              <label class="field-label" for="origin">Điểm xuất phát <span class="field-optional">tuỳ chọn</span></label>
+              <input class="text-input" id="origin" name="origin" type="text" maxlength="180" autocomplete="off" placeholder="Ví dụ: bến xe hoặc khu vực">
+              <p class="field-hint privacy-hint">Không dùng GPS/geocoding; điểm này chỉ gửi sang Google Maps khi bạn chủ động mở chỉ đường.</p>
+
+              <div class="field-row setup-input-row">
+                <div>
+                  <label class="field-label" for="traveller-count">Số người</label>
+                  <input class="text-input" id="traveller-count" name="traveller-count" type="number" min="1" max="20" step="1" value="2" inputmode="numeric">
+                </div>
+                <div>
+                  <label class="field-label" for="day-count">Số ngày</label>
+                  <div class="number-control">
+                    <button class="number-step" type="button" data-day-step="-1" aria-label="Giảm một ngày">−</button>
+                    <input class="number-input" id="day-count" name="day-count" type="number" min="1" max="14" step="1" value="2" inputmode="numeric">
+                    <button class="number-step" type="button" data-day-step="1" aria-label="Tăng một ngày">+</button>
+                  </div>
+                </div>
+              </div>
+
+              <label class="field-label" for="transport-mode">Phương tiện chính</label>
+              <select class="text-input select-input" id="transport-mode" name="transport-mode">
+                <option value="two-wheeler">Xe máy</option>
+                <option value="driving">Ô tô / taxi</option>
+                <option value="transit">Phương tiện công cộng</option>
+                <option value="walking">Đi bộ</option>
+                <option value="bicycling">Xe đạp</option>
+              </select>
+
+              <label class="field-label" for="max-budget">Ngân sách tối đa · cả nhóm <span class="field-optional">VND · tuỳ chọn</span></label>
+              <input class="text-input money-input" id="max-budget" name="max-budget" type="number" min="0" max="1000000000000" step="10000" inputmode="numeric" placeholder="Chưa đặt mức trần">
+              <p class="field-hint">Lịch chỉ so sánh chi phí đã biết; khoản trống không được xem là 0 hay bảo đảm nằm trong mức này.</p>
+
+              <details class="setup-more" id="setup-more">
+                <summary>Thêm tên chuyến và ngày bắt đầu</summary>
+                <div class="setup-more-content">
+                  <label class="field-label" for="trip-name">Tên chuyến đi <span class="field-optional">tuỳ chọn</span></label>
+                  <input class="text-input" id="trip-name" name="trip-name" type="text" maxlength="80" autocomplete="off" value="Hành trình mới" placeholder="Ví dụ: Cuối tuần bên biển">
+                  <label class="field-label" for="start-date">Ngày bắt đầu <span class="field-optional">tuỳ chọn</span></label>
+                  <input class="text-input" id="start-date" name="start-date" type="date">
+                </div>
+              </details>
+
+              <div class="auto-plan-actions" aria-label="Chọn cách lập lịch">
+                <button class="button button-primary button-full" id="generate-itinerary" type="button">Gợi ý lịch cá nhân hoá</button>
+                <button class="button button-quiet button-full" id="manual-plan-mode" type="button">Tôi muốn tự xếp</button>
+              </div>
+              <p class="field-hint plan-mode-note" id="plan-mode-note" role="status" aria-live="polite">Đang xếp tay. Gợi ý không xoá điểm bạn đã tự chọn; bạn có thể đổi sang xếp tay bất cứ lúc nào.</p>
+              <p class="field-hint plan-budget-note" id="plan-budget-note" role="status" aria-live="polite">Nhập ngân sách để so sánh phần chi phí đã biết.</p>
+            </div>
+          </section>
+
+        </aside>
+
+        <section class="places-rail" aria-labelledby="places-title">
+          <div class="rail-topline"><span>CHỌN ĐIỂM DỪNG</span><span class="place-count" id="place-count">23 địa danh</span></div>
+          <div class="panel places-panel">
+            <div class="places-heading">
+              <div><h2 id="places-title">Khám phá trước,<br><em>ghép lịch sau.</em></h2><p>Thêm điểm vào ngày đang chọn. Thứ tự do bạn sắp xếp.</p></div>
+            </div>
+
+            <section class="map-panel" aria-labelledby="map-title">
+              <div class="map-heading"><div><p class="eyebrow">PIN THAM KHẢO CÓ NGUỒN · KHÔNG ĐỒNG NGHĨA LỐI VÀO</p><h3 id="map-title">Bản đồ điểm đến</h3></div><button class="button button-outline button-small" type="button" id="load-map">Kiểm tra pin</button></div>
+              <p class="field-hint map-status" id="map-status" role="status" aria-live="polite">Bản đồ chưa tải. Pin source-backed là vị trí tham khảo; có thể dùng ước tính đường chim bay sơ bộ, không xác nhận lối vào, đường bộ hoặc thời gian.</p>
+              <p class="field-hint map-point-note">Popup ghi nguồn từng pin. Vị trí source-backed có thể tham gia đo chim bay, sắp theo độ gần, gợi ý cụm và thứ tự sơ bộ; kết quả chỉ tham khảo, không dùng khẳng định quãng đường bộ, thời gian lái xe hay lối vào chính xác. Access point vẫn cần xác minh riêng.</p>
+              <div id="trip-map" class="trip-map" role="region" aria-label="Bản đồ tương tác các vị trí tham khảo có nguồn; không phải bản đồ lối vào hoặc dẫn đường chính xác" hidden></div>
+              <div class="map-legend" id="map-legend" hidden><span><i class="legend-dot legend-stop"></i>Đang trong lịch</span><span><i class="legend-dot legend-reference"></i>Vị trí tham khảo source-backed · không nhất thiết là lối vào</span><span><i class="legend-dot legend-access"></i>Lối vào/điểm tiếp cận đã xác minh</span><span id="airline-legend" hidden><i class="legend-line"></i>Đường chim bay · không phải đường bộ</span></div>
+              <p class="field-hint map-attribution" id="map-attribution" hidden></p>
+            </section>
+
+            <label class="search-field" for="place-search"><span class="search-icon" aria-hidden="true">⌕</span><input id="place-search" type="search" placeholder="Tìm tên địa danh hoặc trải nghiệm" autocomplete="off"><kbd>/</kbd></label>
+            <div class="filter-toolbar">
+              <div class="region-filters" role="group" aria-label="Lọc theo vùng">
+                <button class="filter-chip is-active" type="button" data-region-filter="all" aria-pressed="true">Tất cả</button>
+                <button class="filter-chip" type="button" data-region-filter="dalat" aria-pressed="false">Đà Lạt</button>
+                <button class="filter-chip" type="button" data-region-filter="vung-tau" aria-pressed="false">Vũng Tàu</button>
+              </div>
+              <div class="toggle-filters">
+                <label class="switch-label"><input id="favorites-only" type="checkbox"><span>♡ Yêu thích</span></label>
+                <label class="switch-label"><input id="match-only" type="checkbox"><span>✦ Hợp sở thích</span></label>
+              </div>
+            </div>
+            <div class="favorite-import" aria-labelledby="favorite-import-title">
+              <div><strong id="favorite-import-title">Yêu thích đã lưu</strong><p class="field-hint" id="favorite-import-status" role="status" aria-live="polite">Chưa có địa danh yêu thích. Lưu từ trang địa danh; danh sách đã lưu sẽ không bị thay đổi.</p></div>
+              <button class="button button-outline button-small" id="import-favorites" type="button" disabled>Không có yêu thích để thêm</button>
+            </div>
+
+            <section class="proximity-tools" aria-labelledby="proximity-tools-title">
+              <div class="proximity-heading"><div><p class="eyebrow">VỊ TRÍ THAM KHẢO CÓ NGUỒN</p><h3 id="proximity-tools-title">So sánh độ gần</h3></div><span>ước tính chim bay</span></div>
+              <label class="field-label" for="nearby-anchor">Sắp xếp từ điểm mốc
+                <select class="text-input select-input" id="nearby-anchor"><option value="">Chọn địa danh làm mốc…</option></select>
+              </label>
+              <div class="proximity-actions"><button class="button button-outline button-small" id="sort-nearby" type="button" disabled>Sắp gần nhất trước</button><button class="button button-quiet button-small" id="clear-nearby-sort" type="button" disabled>Khôi phục</button></div>
+              <button class="button button-outline button-small cluster-action" id="suggest-place-clusters" type="button" disabled>Gợi ý cụm gần nhau · ≤5 km</button>
+              <p class="field-hint">Khoảng cách Haversine dùng pin tham khảo source-backed/verified. Cụm là heuristic quanh một điểm mốc; không phải quãng đường bộ, thời gian lái xe hay lối vào chính xác.</p>
+              <div class="nearby-clusters-output" id="nearby-clusters-output" role="status" aria-live="polite" hidden></div>
+            </section>
+            <div class="priorities-overview" id="priorities-overview" aria-live="polite"></div>
+            <div class="place-results-meta"><span id="result-count">Đang tải địa danh…</span><span>Tìm theo tên · kiểm tra đúng pin trước khi đi</span></div>
+            <div class="place-list" id="place-list" aria-live="polite" aria-busy="true"></div>
+            <div class="empty-results" id="empty-results" hidden>
+              <span class="empty-results-mark" aria-hidden="true">⌕</span>
+              <strong>Chưa thấy điểm phù hợp.</strong>
+              <p>Thử đổi từ khoá hoặc bộ lọc để xem các địa danh khác.</p>
+              <button class="text-button" id="clear-filters" type="button">Xoá bộ lọc</button>
+            </div>
+          </div>
+          <p class="places-footnote"><span aria-hidden="true">↗</span> Mở trang địa danh để đọc nội dung, ảnh và nguồn tham khảo hiện có.</p>
+        </section>
+
+        <section class="itinerary-rail" aria-labelledby="itinerary-title">
+          <div class="rail-topline"><span>HÀNH TRÌNH CỦA BẠN</span><span class="local-only-label">LƯU CỤC BỘ</span></div>
+          <div class="panel itinerary-panel">
+            <div class="itinerary-heading">
+              <div><p class="eyebrow">GỢI Ý CÓ THỂ CHỈNH SỬA</p><h2 id="itinerary-title" tabindex="-1">Lịch trình</h2></div>
+              <button class="add-day-button" id="add-day" type="button" aria-label="Thêm một ngày vào lịch">＋ <span>Thêm ngày</span></button>
+            </div>
+            <p class="multi-region-warning" id="multi-region-warning" hidden><span aria-hidden="true">!</span> Đà Lạt và Vũng Tàu cách xa nhau. Chặng liên tỉnh cần tự sắp xếp riêng; lịch này không tính thời gian hoặc phương tiện giữa hai vùng.</p>
+
+            <div class="itinerary-stat-row"><span id="itinerary-stats">Chưa có điểm dừng</span><span id="itinerary-date-label">Ngày chưa chọn</span></div>
+            <div class="day-tabs" id="day-tabs" role="tablist" aria-label="Chọn ngày trong lịch trình"></div>
+            <section class="active-day" id="active-day" aria-live="polite">
+              <div class="active-day-heading"><div><span class="active-day-kicker" id="active-day-kicker">NGÀY 01</span><h3 id="active-day-title">Ngày 1</h3></div><div class="day-heading-tools"><span class="active-day-count" id="active-day-count">0 điểm</span><button class="button button-outline button-small" id="regenerate-day" type="button">Làm mới gợi ý ngày này</button></div></div>
+              <div class="day-planner-guide" aria-label="Ước tính thời gian và cảnh báo trong ngày">
+                <p id="day-visit-summary" class="day-visit-summary">Thêm điểm dừng để xem ước tính thời lượng và cảnh báo.</p>
+                <ul id="day-warnings" class="day-warnings" hidden></ul>
+              </div>
+              <label class="field-label day-note-label" for="day-note">Ghi chú trong ngày <span class="field-optional">tuỳ chọn</span></label>
+              <textarea class="text-input day-note" id="day-note" maxlength="500" rows="2" placeholder="Khoảng nghỉ, giờ hẹn hoặc điều cần nhớ…"></textarea>
+              <div class="stops-wrap">
+                <ol class="stops-list" id="stops-list" aria-label="Điểm dừng, có thể kéo để sắp xếp"></ol>
+                <div class="empty-itinerary" id="empty-itinerary">
+                  <div class="empty-route-art" aria-hidden="true"><span>○</span><i></i><span>○</span></div>
+                  <strong>Ngày này chưa có điểm dừng.</strong>
+                  <p>Chọn một địa danh trong danh sách để bắt đầu. Điểm sẽ được thêm vào ngày đang chọn.</p>
+                </div>
+              </div>
+              <section class="lodging-planner" aria-labelledby="lodging-planner-title">
+                <h4 id="lodging-planner-title">Tìm khu lưu trú quanh lịch hôm nay</h4>
+                <p id="lodging-recommendation-text" class="lodging-recommendation-text">Thêm điểm dừng để nhận gợi ý khu vực.</p>
+                <label class="field-label" for="lodging-search-area">Khu vực tìm kiếm <span class="field-optional">gợi ý từ điểm đã chọn</span></label>
+                <select class="text-input select-input" id="lodging-search-area" disabled aria-label="Chọn điểm tham chiếu hoặc cụm điểm để tìm nơi lưu trú"></select>
+                <div class="lodging-search-links">
+                  <a class="external-search-link" id="hotel-search" href="https://www.google.com/maps/" target="_blank" rel="noopener noreferrer">Tìm chỗ nghỉ trên Google Maps <span aria-hidden="true">↗</span></a>
+                  <a class="external-search-link external-search-secondary" id="booking-search" href="https://www.booking.com/" target="_blank" rel="noopener noreferrer">Tìm phòng trên Booking.com <span aria-hidden="true">↗</span></a>
+                </div>
+                <p class="field-hint">Maps tìm quanh tên điểm/cụm; Booking.com dùng tên điểm neo. Đây là gợi ý chim bay, không phải khu vực đường bộ đã xác nhận. Không có tên khách sạn, giá, đánh giá hoặc phòng trống trong Dạo Việt; ngày và số khách cần chọn ở dịch vụ ngoài.</p>
+              </section>
+              <label class="field-label day-note-label" for="day-lodging">Chỗ nghỉ bạn đã chọn / điểm xuất phát hôm nay <span class="field-optional">tuỳ chọn</span></label>
+              <div class="lodging-origin-row"><input class="text-input" id="day-lodging" type="text" maxlength="180" autocomplete="off" placeholder="Nhập tên hoặc địa chỉ bạn tự xác nhận"><button class="button button-outline button-small" id="start-day-from-lodging" type="button" disabled>Mở chặng tới điểm đầu</button></div>
+              <button class="button button-outline button-small lodging-copy-button" id="copy-lodging-all-days" type="button" disabled>Dùng chỗ nghỉ này làm điểm đầu cho mọi ngày</button>
+              <p class="field-hint">Chỗ nghỉ không được tự chọn từ danh sách. Nội dung chỉ gửi tới Google Maps khi bạn bấm nút; không dùng để tự tính khoảng cách.</p>
+              <p class="route-disclaimer" id="route-disclaimer">Thứ tự trong lịch là do bạn chọn. Google Maps mở từng chặng; Dạo Việt không tính đường bộ hoặc thời gian lái xe. Ước tính tham quan tại điểm được ghi riêng và không gồm thời gian di chuyển.</p>
+            </section>
+<details class="route-tools-disclosure" id="route-tools-disclosure">
+              <summary>Tuỳ chọn tuyến & bản đồ</summary>
+            <section class="panel panel-inset route-tools" aria-labelledby="route-tools-title">
+              <div class="route-tools-heading"><div><h3 id="route-tools-title">Đo và sắp xếp chặng</h3><p class="field-hint">Chọn A → B từ các điểm trong ngày; có thể thêm điểm dừng và kéo-thả để đổi thứ tự.</p></div><span class="route-mode-badge" id="route-mode-badge">Chưa có dữ liệu tuyến</span></div>
+              <div class="route-selectors"><label for="route-origin">A · Điểm đi<select class="text-input select-input" id="route-origin"><option value="">Chọn điểm trong ngày…</option></select></label><label for="route-destination">B · Điểm đến<select class="text-input select-input" id="route-destination"><option value="">Chọn điểm trong ngày…</option></select></label></div>
+              <label class="route-waypoints-label" for="route-waypoints">Đi qua (tuỳ chọn, chọn nhiều điểm trong ngày)</label>
+              <select class="text-input route-waypoints" id="route-waypoints" multiple size="3" aria-describedby="route-waypoints-hint"></select>
+              <p class="field-hint" id="route-waypoints-hint">Giữ Ctrl (Windows/Linux) hoặc Command (Mac) để chọn nhiều điểm. Thứ tự trên lịch vẫn do bạn tự sắp xếp.</p>
+              <div class="route-actions"><button type="button" class="button button-primary button-small" id="measure-route">Đo chim bay</button><button type="button" class="button button-outline button-small" id="auto-order-stops">Gợi ý thứ tự sơ bộ</button><button type="button" class="button button-outline button-small" id="open-route-map" disabled>Mở Google Maps</button></div>
+              <p class="route-result" id="route-result" role="status" aria-live="polite">Chưa đo chặng. Vị trí source-backed được dùng cho ước tính chim bay sơ bộ; không khẳng định đường bộ, thời gian lái xe hoặc lối vào chính xác.</p>
+              <div class="route-suggestion" id="route-suggestion" hidden><p id="route-suggestion-text"></p><button type="button" class="button button-outline button-small" id="apply-route-suggestion">Áp dụng thứ tự sơ bộ</button></div>
+              <p class="field-hint">Khoảng cách là Haversine giữa các tọa độ tham khảo; gợi ý thứ tự là heuristic và giữ điểm đầu hiện tại. Không phải quãng đường bộ hoặc thời gian lái xe, không xác nhận lối vào. Link Maps dùng tên điểm, không dùng pin source-backed, và giới hạn 3 điểm qua ở cấu hình này.</p>
+            </section>
+            </details>
+            <div class="itinerary-actions" aria-label="Chia sẻ và xuất hành trình">
+              <button class="button button-primary" id="share-plan" type="button">Chia sẻ tóm tắt <span aria-hidden="true">↗</span></button>
+              <button class="button button-outline" id="print-plan" type="button">In lịch</button>
+              <button class="button button-outline" id="export-plan" type="button">Tải JSON</button>
+            </div>
+            <p class="share-privacy-note">Tóm tắt gồm tên chuyến, vùng/ngày, điểm dừng và ghi chú bạn nhập; không lấy điểm xuất phát, chỗ nghỉ, ngân sách, nhiên liệu hay sở thích. Hãy kiểm tra tên và ghi chú trước khi chia sẻ.</p>
+            <div class="print-summary" id="print-summary"></div>
+            <div class="print-itinerary" id="print-itinerary"></div>
+            <div class="print-budget" id="print-budget"></div>
+          </div>
+        </section>
+
+        <aside class="advanced-rail" aria-label="Sở thích, lưu kế hoạch và dự toán">
+          <section class="panel preferences-panel" aria-labelledby="interests-title">
+            <details id="preferences-details">
+              <summary class="panel-heading panel-heading-compact preferences-summary">
+                <span class="preferences-title"><span class="eyebrow">ĐIỀU BẠN THÍCH</span><span class="preferences-heading" id="interests-title">Sở thích & nhịp đi</span></span>
+                <span class="preferences-current"><span id="interest-source-label">Chưa có sở thích</span><span id="pace-summary">Cân bằng</span></span>
+              </summary>
+              <div class="preferences-content">
+                <p class="panel-description">Có thể nạp sở thích đã lưu cùng origin; các lựa chọn ở đây chỉ áp dụng cho chuyến đi này.</p>
+                <p class="profile-origin-note" id="profile-origin-note">Sở thích đã lưu trên Dạo Việt có thể dùng để gợi ý; thay đổi trong chuyến đi này không ghi đè hồ sơ chung.</p>
+                <div class="interest-options" id="interest-options" aria-label="Chọn sở thích"></div>
+                <div class="interest-footer"><button class="text-button" id="reload-interests" type="button">Nạp sở thích đã lưu</button></div>
+                <fieldset class="pace-fieldset">
+                  <legend class="field-label">Nhịp đi mong muốn</legend>
+                  <div class="pace-options" id="pace-options">
+                    <label class="pace-option"><input type="radio" name="pace" value="light"><span><b>Thong thả</b><small>Ít điểm, nhiều khoảng nghỉ</small></span></label>
+                    <label class="pace-option"><input type="radio" name="pace" value="balanced" checked><span><b>Cân bằng</b><small>Chừa thời gian phát sinh</small></span></label>
+                    <label class="pace-option"><input type="radio" name="pace" value="full"><span><b>Nhiều trải nghiệm</b><small>Vẫn cần tự cân nhắc sức</small></span></label>
+                  </div>
+                </fieldset>
+              </div>
+            </details>
+          </section>
+
+          <section class="panel budget-panel" aria-labelledby="budget-title">
+            <div class="panel-heading panel-heading-compact">
+              <div><p class="eyebrow">CHI PHÍ ĐÃ BIẾT</p><h2 id="budget-title">Dự toán</h2></div>
+            </div>
+            <div class="budget-summary" aria-live="polite">
+              <div class="budget-summary-top"><span id="budget-total-label">Tổng các khoản đã có số liệu</span><strong id="budget-total">Chưa có số liệu</strong></div>
+              <div class="budget-meter" id="budget-meter" role="progressbar" aria-label="Tỷ lệ dự chi so với mức trần" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="budget-meter-fill"></span></div>
+              <div class="budget-summary-bottom"><span id="budget-per-person">Chưa tính bình quân</span><span id="budget-remaining">Chưa đặt mức trần</span></div>
+            </div>
+            <p class="missing-costs" id="missing-costs">Khoản chưa có số liệu được để trống, không tính là miễn phí.</p>
+            <p class="datanla-budget-summary" id="datanla-budget-summary" hidden></p>
+            <section class="cost-review-panel datanla-review" id="datanla-review" aria-live="polite" hidden>
+              <p id="datanla-review-reason"></p>
+              <div class="cost-review-actions">
+                <button type="button" class="button button-outline button-small" id="datanla-review-update">Cập nhật theo đầu vào hiện tại</button>
+                <button type="button" class="button button-quiet button-small" id="datanla-review-keep">Giữ số cũ</button>
+                <button type="button" class="button button-quiet button-small" id="datanla-review-remove">Bỏ ước tính Datanla</button>
+              </div>
+            </section>
+            <details class="budget-details" id="budget-details">
+              <summary>Chi tiết các khoản & cách tính</summary>
+              <div class="budget-details-content">
+                <p class="field-hint">Khoản bạn nhập sẽ hiện nhãn “Bạn nhập”. Chỉ khi bấm nút áp dụng, khoản mới được ghi là “Ước tính Dạo Việt”. Các khoản máy tính không tự đổi/xoá; khi đầu vào lệch, “Cần rà soát” sẽ giữ số cũ và tạm loại khỏi tổng đến khi bạn chọn cập nhật, giữ hoặc bỏ. Mỗi khoản chọn cả nhóm hoặc mỗi người; để trống nghĩa là chưa biết.</p>
+              <div class="cost-list" aria-label="Các khoản dự chi; mỗi dòng chọn cách tính">
+                <div class="cost-row"><div class="cost-row-meta"><label for="cost-transport">Đi lại, chưa gồm nhiên liệu</label><select class="cost-basis" id="cost-basis-transport" aria-label="Cách tính khoản đi lại"><option value="shared">Cả nhóm</option><option value="person">Mỗi người</option></select></div><div class="money-field"><input id="cost-transport" type="number" min="0" max="1000000000000" step="10000" inputmode="numeric" placeholder="Chưa nhập" aria-label="Chi phí đi lại bằng đồng Việt Nam"><span>₫</span></div></div>
+                <div class="cost-row"><div class="cost-row-meta"><label for="cost-fuel">Nhiên liệu</label><select class="cost-basis" id="cost-basis-fuel" aria-label="Cách tính khoản nhiên liệu"><option value="shared">Cả nhóm</option><option value="person">Mỗi người</option></select></div><div class="money-field"><input id="cost-fuel" type="number" min="0" max="1000000000000" step="10000" inputmode="numeric" placeholder="Chưa nhập" aria-label="Chi phí nhiên liệu bằng đồng Việt Nam"><span>₫</span></div></div>
+                <div class="cost-row"><div class="cost-row-meta"><label for="cost-road-fees">Phí đường & gửi xe</label><select class="cost-basis" id="cost-basis-roadFees" aria-label="Cách tính phí đường và gửi xe"><option value="shared">Cả nhóm</option><option value="person">Mỗi người</option></select></div><div class="money-field"><input id="cost-road-fees" type="number" min="0" max="1000000000000" step="10000" inputmode="numeric" placeholder="Chưa nhập" aria-label="Phí đường và gửi xe bằng đồng Việt Nam"><span>₫</span></div></div>
+                <div class="cost-row"><div class="cost-row-meta"><label for="cost-stay">Lưu trú · tổng tiền phòng</label><select class="cost-basis" id="cost-basis-stay" aria-label="Cách tính lưu trú"><option value="shared">Cả nhóm</option><option value="person">Mỗi người</option></select></div><div class="money-field"><input id="cost-stay" type="number" min="0" max="1000000000000" step="10000" inputmode="numeric" placeholder="Chưa nhập" aria-label="Tổng chi phí lưu trú bằng đồng Việt Nam"><span>₫</span></div></div>
+                <div class="cost-row"><div class="cost-row-meta"><label for="cost-entry">Vé tham quan</label><select class="cost-basis" id="cost-basis-entry" aria-label="Cách tính vé tham quan"><option value="person">Mỗi người</option><option value="shared">Cả nhóm</option></select></div><div class="money-field"><input id="cost-entry" type="number" min="0" max="1000000000000" step="10000" inputmode="numeric" placeholder="Chưa nhập" aria-label="Chi phí vé tham quan bằng đồng Việt Nam"><span>₫</span></div></div>
+                <div class="cost-row"><div class="cost-row-meta"><label for="cost-services">Dịch vụ / hoạt động</label><select class="cost-basis" id="cost-basis-services" aria-label="Cách tính dịch vụ và hoạt động"><option value="person">Mỗi người</option><option value="shared">Cả nhóm</option></select></div><div class="money-field"><input id="cost-services" type="number" min="0" max="1000000000000" step="10000" inputmode="numeric" placeholder="Chưa nhập" aria-label="Dịch vụ và hoạt động bằng đồng Việt Nam"><span>₫</span></div></div>
+                <div class="cost-row"><div class="cost-row-meta"><label for="cost-food">Ăn uống</label><select class="cost-basis" id="cost-basis-food" aria-label="Cách tính ăn uống"><option value="person">Mỗi người</option><option value="shared">Cả nhóm</option></select></div><div class="money-field"><input id="cost-food" type="number" min="0" max="1000000000000" step="10000" inputmode="numeric" placeholder="Chưa nhập" aria-label="Chi phí ăn uống bằng đồng Việt Nam"><span>₫</span></div></div>
+                <div class="cost-row"><div class="cost-row-meta"><label for="cost-contingency">Dự phòng</label><select class="cost-basis" id="cost-basis-contingency" aria-label="Cách tính khoản dự phòng"><option value="shared">Cả nhóm</option><option value="person">Mỗi người</option></select></div><div class="money-field"><input id="cost-contingency" type="number" min="0" max="1000000000000" step="10000" inputmode="numeric" placeholder="Chưa nhập" aria-label="Khoản dự phòng bằng đồng Việt Nam"><span>₫</span></div></div>
+                <div class="cost-row"><div class="cost-row-meta"><label for="cost-other">Khoản khác</label><select class="cost-basis" id="cost-basis-other" aria-label="Cách tính khoản khác"><option value="shared">Cả nhóm</option><option value="person">Mỗi người</option></select></div><div class="money-field"><input id="cost-other" type="number" min="0" max="1000000000000" step="10000" inputmode="numeric" placeholder="Chưa nhập" aria-label="Khoản khác bằng đồng Việt Nam"><span>₫</span></div></div>
+              </div>
+              <section class="panel panel-inset stay-panel" aria-labelledby="stay-estimate-title">
+                <h3 id="stay-estimate-title">Ước tính phòng, nếu cần</h3>
+                <div class="stay-fields">
+                  <label for="stay-rooms">Số phòng<input class="text-input" id="stay-rooms" type="number" min="1" max="20" step="1" inputmode="numeric"></label>
+                  <label for="stay-nights">Số đêm<input class="text-input" id="stay-nights" type="number" min="0" max="30" step="1" inputmode="numeric"></label>
+                  <label for="stay-rate">Giá / phòng / đêm<input class="text-input" id="stay-rate" type="number" min="0" max="1000000000000" step="10000" inputmode="numeric" placeholder="Giá bạn kiểm tra"></label>
+                </div>
+                <p class="field-hint">Số đêm mặc định theo số ngày trừ một, có thể sửa. Giá phòng để trống đến khi bạn tra được; không có giá mặc định.</p>
+                <p class="field-hint stay-estimate-status" id="stay-estimate-status" role="status" aria-live="polite">Chưa nhập giá phòng.</p>
+                <button type="button" class="button button-outline button-small ticket-apply" id="apply-stay-estimate" disabled>Ghi tổng phòng × đêm vào Lưu trú</button>
+              </section>
+              <section class="verified-ticket-panel" aria-labelledby="verified-tickets-title">
+                <div class="ticket-panel-heading"><h3 id="verified-tickets-title">Vé có nguồn kiểm chứng</h3><span class="source-badge">Theo danh mục</span></div>
+                <div id="verified-ticket-list" class="verified-ticket-list"><p class="field-hint">Chỉ hiện vé có trong hành trình và đã được đối chiếu nguồn.</p></div>
+                <button type="button" class="button button-outline button-small ticket-apply" id="apply-ticket-estimate" disabled>Dùng giá vé chuẩn (đ/người)</button>
+                <p class="field-hint" id="ticket-estimate-status" role="status" aria-live="polite">Mức chuẩn không áp dụng miễn/giảm hoặc phí gửi xe.</p>
+                <p class="field-hint">Bấm nút để ghi vào Vé tham quan; đơn giá vẫn có thể sửa.</p>
+              </section>
+            <section class="panel panel-inset datanla-price-panel" aria-labelledby="datanla-price-title">
+              <div class="datanla-price-heading"><div><p class="eyebrow">DALATTOURIST · GIÁ THEO SẢN PHẨM</p><h3 id="datanla-price-title">Thác Datanla</h3></div><span class="source-badge">Đối chiếu 16/12/2026</span></div>
+              <p class="field-hint datanla-validity">Giá đang hiển thị ở hai trang Dalattourist ngày 16/12/2026; không có ngày hiệu lực công bố. Kiểm tra lại trước khi đặt/mua.</p>
+              <label class="field-label" for="datanla-offer">Chọn một phương án vé</label>
+              <select class="text-input select-input" id="datanla-offer"></select>
+              <p class="field-hint datanla-offer-description" id="datanla-offer-description"></p>
+              <div class="datanla-price-counts">
+                <label for="datanla-adult-count">Người lớn<input class="text-input" id="datanla-adult-count" type="number" min="0" max="20" step="1" inputmode="numeric" placeholder="Nhập số"></label>
+                <label for="datanla-child-count">Trẻ em theo hạng giá<input class="text-input" id="datanla-child-count" type="number" min="0" max="20" step="1" inputmode="numeric" placeholder="Nhập số"></label>
+              </div>
+              <p class="field-hint">Nhập riêng số người lớn và trẻ em được tính theo hạng giá Dalattourist; không tự suy từ tổng số khách. Trang đặt vé ghi trẻ dưới 100 cm miễn phí và hạng trẻ em từ 1 m đến dưới 1,4 m; điều kiện xe trượt còn tuỳ trò. Khách không được phân hạng sẽ không được tính, không mặc định là miễn phí.</p>
+              <p class="datanla-price-result" id="datanla-price-result" role="status" aria-live="polite">Nhập số khách để xem phép tính.</p>
+              <label class="datanla-no-duplicate"><input id="datanla-no-duplicate-check" type="checkbox"><span>Tôi sẽ không tính lại các khoản Datanla này trong những dòng vé/dịch vụ tự nhập bên trên.</span></label>
+              <div class="datanla-price-actions">
+                <button class="button button-outline button-small" id="apply-datanla-estimate" type="button" disabled>Thêm ước tính riêng vào dự toán</button>
+                <button class="text-button" id="remove-datanla-estimate" type="button" hidden>Bỏ ước tính Datanla</button>
+              </div>
+              <p class="field-hint">Vé Thác 1 + xe trượt được cộng đúng hai sản phẩm riêng vì xe Thác 1 chưa gồm vé tham quan. Vé xe trượt Thác 3 đã gồm vé tham quan, nên không cộng thêm. Đây là phép tính theo sản phẩm bạn chọn, không phải báo giá hoặc cam kết tổng chi.</p>
+              <div class="datanla-source-links"><a href="https://dalattourist.com.vn/dat-ve/buoc1" target="_blank" rel="noopener noreferrer">Trang chọn vé Dalattourist ↗</a><a href="https://dalattourist.com.vn/diem-den/khu-du-lich-datanla" target="_blank" rel="noopener noreferrer">Trang khu du lịch Datanla ↗</a></div>
+            </section>
+            <section class="panel panel-inset fuel-panel" aria-labelledby="fuel-title">
+              <h3 id="fuel-title">Nhiên liệu (tuỳ chọn)</h3>
+              <p class="field-hint">Ước tính từ đường bộ và giá/L do bạn tự kiểm tra, không phải báo giá thực tế.</p>
+              <div class="fuel-fields">
+                <label for="fuel-consumption">Mức tiêu hao (L/100 km)<input class="text-input" id="fuel-consumption" type="number" min="0.1" max="100" step="0.1" inputmode="decimal" placeholder="Ví dụ: 7.5"></label>
+                <label for="fuel-price">Giá nhiên liệu (đồng/L)<input class="text-input" id="fuel-price" type="number" min="1" max="10000000" step="100" inputmode="numeric" placeholder="Nhập giá hiện tại"></label>
+              </div>
+              <div class="field-row fuel-distance-row"><label class="field-label" for="verified-distance">Tổng quãng đường đường bộ (km)<span class="field-optional">do bạn xác nhận</span></label><input class="text-input" id="verified-distance" type="number" min="0.1" max="100000" step="0.1" inputmode="decimal" placeholder="Nhập quãng đường đã kiểm tra"></div>
+              <p class="field-hint">Tự mở <a href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer">Google Maps</a> để xem tổng đường bộ rồi nhập vào đây. Prototype không dùng khoảng cách chim bay thay đường lái xe.</p>
+              <p class="field-hint fuel-estimate-status" id="fuel-estimate-status" role="status" aria-live="polite">Chưa tính: cần mức tiêu hao, giá nhiên liệu và quãng đường đường bộ do bạn nhập.</p>
+              <button type="button" class="button button-outline button-small fuel-apply" id="apply-fuel-estimate" disabled>Ghi riêng vào Nhiên liệu</button>
+            </section>
+              </div>
+            </details>
+          </section>
+
+          <section class="panel saved-panel" aria-labelledby="saved-title">
+            <div class="panel-heading panel-heading-compact">
+              <div>
+                <p class="eyebrow">TRÊN THIẾT BỊ NÀY</p>
+                <h2 id="saved-title">Kế hoạch đã lưu</h2>
+              </div>
+            </div>
+            <label class="field-label" for="saved-trips">Mở một kế hoạch</label>
+            <select class="text-input select-input" id="saved-trips"><option value="">Chưa có kế hoạch đã lưu</option></select>
+            <div class="saved-actions">
+              <button class="button button-outline button-small" id="open-trip" type="button" disabled>Mở</button>
+              <button class="button button-quiet button-small" id="delete-trip" type="button" disabled>Xoá bản lưu</button>
+            </div>
+            <div class="saved-actions saved-actions-new">
+              <button class="button button-primary button-full" id="save-trip" type="button"><span aria-hidden="true">↳</span> Lưu kế hoạch này</button>
+              <button class="button button-quiet button-full" id="new-trip" type="button">＋ Chuyến đi mới</button>
+            </div>
+            <p class="field-hint" id="draft-status">Bản nháp được lưu riêng trên trình duyệt này.</p>
+          </section>
+
+          <aside class="privacy-card" aria-label="Quyền riêng tư">
+            <span class="privacy-icon" aria-hidden="true">◌</span>
+            <div><strong>Riêng tư theo mặc định</strong><p>Không đăng nhập, không xin vị trí. Kế hoạch và các con số do bạn nhập chỉ lưu cục bộ trên trình duyệt này.</p></div>
+          </aside>
+        </aside>
+      </section>
+
+      <footer class="page-footer">
+        <div><strong class="footer-wordmark">DẠO VIỆT</strong><p>Đi chậm, nhìn kỹ.</p></div>
+        <p>Không tự suy đoán giá, phòng trống, giờ mở cửa, quãng đường bộ hoặc thời gian di chuyển.</p>
+        <a href="index.html">Về trang chủ <span aria-hidden="true">↑</span></a>
+      </footer>
+    </main>
+  </div>
+
+  <dialog class="share-dialog" id="share-dialog" aria-labelledby="share-dialog-title">
+    <form method="dialog"><button class="dialog-close" aria-label="Đóng" value="cancel">×</button></form>
+    <p class="eyebrow">CHỈ NHỮNG GÌ BẠN CHỌN</p>
+    <h2 id="share-dialog-title">Chia sẻ lịch trình</h2>
+    <p class="dialog-copy">Không đưa điểm xuất phát, chỗ nghỉ, ngân sách, nhiên liệu hay sở thích vào bản tóm tắt. Tên chuyến và ghi chú bạn tự nhập vẫn có thể chứa thông tin riêng; hãy xem lại nội dung bên dưới trước khi chia sẻ.</p>
+    <pre class="share-preview" id="share-preview"></pre>
+    <div class="dialog-actions">
+      <button class="button button-primary" id="copy-summary" type="button">Sao chép nội dung</button>
+      <button class="button button-outline" id="native-share" type="button">Mở bảng chia sẻ</button>
+    </div>
+    <p class="dialog-status" id="share-status" role="status" aria-live="polite"></p>
+  </dialog>
+
+
+  <dialog class="share-dialog replace-stop-dialog" id="replace-stop-dialog" aria-labelledby="replace-stop-title">
+    <form method="dialog"><button class="dialog-close" aria-label="Đóng" value="cancel">×</button></form>
+    <p class="eyebrow">THAY MỘT ĐIỂM · KHÔNG ĐỔI CÁC ĐIỂM KHÁC</p>
+    <h2 id="replace-stop-title">Chọn địa danh thay thế</h2>
+    <p class="dialog-copy" id="replace-stop-help">Các lựa chọn cùng vùng được xếp theo sở thích và độ gần tham khảo. Pin không phải đường vào.</p>
+    <label class="field-label" for="replace-stop-select">Địa danh thay thế</label>
+    <select class="text-input select-input" id="replace-stop-select"></select>
+    <div class="dialog-actions">
+      <button class="button button-primary" id="replace-stop-confirm" type="button">Thay điểm này</button>
+      <button class="button button-outline" id="replace-stop-cancel" type="button">Huỷ</button>
+    </div>
+    <p class="dialog-status" id="replace-stop-status" role="status" aria-live="polite"></p>
+  </dialog>
+
+  <script defer src="js/personalization-core.js?v=20261216-j3"></script>
+  <script defer src="data/dalat.js?v=20261216-k0"></script>
+  <script defer src="data/vung-tau.js?v=20261216-k0"></script>
+  <script defer src="libs/leaflet/leaflet.js?v=20261216-stage5"></script>
+  <script defer src="prototype-trip-planner/coordinate-utils.js?v=20261216-stage5"></script>
+  <script defer src="prototype-trip-planner/stage3-utils.js?v=20261216-stage5"></script>
+  <script defer src="prototype-trip-planner/stage4-utils.js?v=20261216-stage5"></script>
+  <script defer src="prototype-trip-planner/planner.js?v=20261217-generated-focus1"></script>
+</body>
+</html>

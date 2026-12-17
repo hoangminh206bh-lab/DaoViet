@@ -1,0 +1,52 @@
+/* J7 shared favorite controls — used by home, region overviews, and all detail pages. */
+.dv-favorite-button {
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 16px;
+  border: 1px solid rgba(246,196,83,.58);
+  border-radius: 999px;
+  background: rgba(8,13,32,.72);
+  color: #ffe49a;
+  font: 600 .86rem/1.35 'Be Vietnam Pro','Segoe UI',Arial,sans-serif;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color .18s, background .18s, color .18s, transform .18s;
+}
+.dv-favorite-button:hover { border-color: #ff8fab; background: rgba(255,143,171,.13); color: #fff; }
+.dv-favorite-button[aria-pressed="true"] { border-color: #ff8fab; background: rgba(255,143,171,.15); color: #ffd5df; }
+.dv-favorite-button:focus-visible { outline: 3px solid #f6c453; outline-offset: 3px; }
+.dv-favorite-button:disabled { opacity: .65; cursor: not-allowed; }
+.dv-favorite-status-sr,
+.dv-visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0,0,0,0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+.dv-featured-card { display: flex; flex-direction: column; }
+.dv-featured-card .dv-featured-link { flex: 1 1 auto; }
+.featured-favorite-button { align-self: flex-start; margin: 0 18px 18px; }
+.personal-card-actions .dv-favorite-button { min-height: 48px; }
+.vt-card-favorite { flex: 0 0 auto; align-self: flex-start; margin: 13px 20px 20px; }
+.dv-detail-title-row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 16px; margin: 12px 0 18px; }
+.dv-detail-title-row h1 { flex: 1 1 260px; min-width: 0; margin: 0; }
+.dv-detail-favorite { flex: 0 0 auto; }
+@media (max-width: 600px) {
+  .dv-favorite-button { min-height: 48px; padding: 11px 15px; }
+  .featured-favorite-button { margin-inline: 14px; }
+  .vt-card-favorite { margin-inline: 19px; }
+  .dv-detail-title-row { align-items: flex-start; gap: 10px; }
+  .dv-detail-title-row h1 { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dv-favorite-button { transition: none; }
+}

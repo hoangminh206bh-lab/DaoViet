@@ -19,14 +19,16 @@ dia-danh/vung-tau/*.html 8 trang chi tiết Vũng Tàu (sinh tự động)
 dalat-3d.html            Tour 3D Đà Lạt (15 điểm)
 vung-tau-3d.html         Tour 3D Vũng Tàu (8 điểm; đường dẫn trực tiếp, không còn CTA điều hướng chính)
 vung-tau-diem-den.html   Trang điểm đến Vũng Tàu
-lienhe.html              Liên hệ (form gửi qua dịch vụ bên thứ ba)
-lienhe-thanhcong.html    Trang cảm ơn sau khi gửi
+lap-ke-hoach.html        Lập lịch trình, nhập yêu thích và dự chi (lưu cục bộ)
+prototype-trip-planner/  Mã planner, CSS và tài liệu QA
+lienhe.html              Liên hệ (gửi trực tiếp qua EmailJS Browser SDK)
+lienhe-thanhcong.html    Thông tin trạng thái (biểu mẫu hiện xác nhận ngay trên trang)
 
 data/dalat.js            Dữ liệu 15 địa danh Đà Lạt, ảnh và ghi công
 data/vung-tau.js         Dữ liệu 8 địa danh Vũng Tàu (VUNG_TAU_DATA), ảnh và nguồn
-js/                      Logic giao diện, tour 3D (main.js, dalat-tour.js), trang tổng quan
-css/                     Giao diện: brand, typography, navigation, experience, vung-tau, diadanh, style
-libs/three.min.js        Three.js bản local (chạy không cần mạng)
+js/                      Logic giao diện, tour 3D, trang tổng quan và catalog/gợi ý trang chủ
+css/                     Giao diện: brand, typography, navigation, experience, personalization, vung-tau, diadanh, style
+libs/                    Three.js và Leaflet bản local (planner không tải thư viện từ CDN)
 images/                  Ảnh WebP đã tối ưu, nền 3D, ảnh chính/phụ, ảnh Vũng Tàu
 scripts/                 Script sinh trang và kiểm tra dữ liệu
 robots.txt, sitemap.xml  Cấu hình tìm kiếm
@@ -47,10 +49,21 @@ vì tour 3D và dữ liệu được tải bằng JavaScript.
 ```bash
 node scripts/check-vung-tau-data.js       # kiểm dữ liệu Vũng Tàu (8 địa danh, nguồn, ghi công)
 node scripts/check-destinations-count.cjs # đếm 23 địa danh và nhóm từ dữ liệu thật
-node scripts/build-destinations.cjs       # sinh lại 23 trang chi tiết sau khi đổi dữ liệu
+node scripts/check-personalization-data.cjs # kiểm 23 lý do, ảnh và sáu ID sở thích chung
+node scripts/test-personalization.cjs    # oracle 189 tổ hợp + kiểm lưu trạng thái cục bộ
+node scripts/test-personalization-history.cjs # Back/Forward, reload, menu mobile, yêu thích và focus theo từng entry
+node scripts/test-home-region-fallback.cjs # JS tắt + chặn riêng từng tệp dữ liệu vùng đất
+node scripts/test-favorites-integration.cjs # đồng bộ yêu thích, dữ liệu cũ, storage bị chặn, 23 URL SEO
+node scripts/test-personal-card-layout.cjs # hồi quy flex card, nút wrap và cache CSS
+node scripts/check-trip-planner-integration.cjs # entry lập kế hoạch, handoff, 23 trang chi tiết và Pages
+node scripts/build-destinations.cjs       # sinh 23 trang chi tiết, entry planner và sitemap
 ```
 
 Sau khi sửa `data/*.js`, chạy `build-destinations.cjs` rồi kiểm tra lại hai script kiểm dữ liệu.
+
+## Biểu mẫu liên hệ
+
+`lienhe.html` dùng EmailJS Browser SDK chính thức, bản 5.0.3 được lưu cục bộ ở `libs/emailjs-browser-5.0.3.min.js` (giấy phép BSD-3-Clause đi kèm). Mã gửi chỉ truyền các biến template `name`, `email`, `title`, `message`; chỉ dùng public key, không có private key. Biểu mẫu kiểm tra dữ liệu, dùng honeypot và giới hạn tốc độ của SDK, khóa gửi đồng thời và không tự động thử lại. Cơ chế phía trình duyệt chỉ giảm spam cơ bản; hãy giới hạn origin được phép trong EmailJS Dashboard. Thông báo từ EmailJS không thay thế việc xác nhận thư đến hộp thư Gmail.
 
 ## Ảnh và ghi công
 

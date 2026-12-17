@@ -20,9 +20,15 @@ const EXPECTED_GROUPS = {
   'canh-quan-kham-pha': 'Cảnh quan và khám phá',
   'van-hoa-di-san': 'Văn hóa và di sản',
 };
-const VALID_STATUSES = new Set(['verified', 'source_checked', 'partial', 'unverified', 'editorial_research']);
+const VALID_STATUSES = new Set(['verified', 'source-backed', 'source_checked', 'partial', 'unverified', 'editorial_research']);
 const VALID_POINT_TYPES = new Set(VUNG_TAU_POINT_TYPES);
 const VALID_CLAIM_KINDS = new Set(['source_fact', 'editorial_hint']);
+
+function isIsoCalendarDate(value) {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const parsed = new Date(value + 'T00:00:00Z');
+  return Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
+}
 
 function validateData(data) {
   const errors = [];
@@ -49,7 +55,7 @@ function validateData(data) {
     if (!source || typeof source.id !== 'string' || !source.id.trim()) error(`sources[${index}].id`, 'must be a non-empty string');
     else if (sourcesById.has(source.id)) error(`sources[${index}].id`, `duplicate source ID ${source.id}`);
     else sourcesById.set(source.id, source);
-    if (source && (!source.url || !source.publisher || !/^\d{4}-\d{2}-\d{2}$/.test(source.checkedOn || ''))) error(`sources[${index}]`, 'url, publisher and ISO checkedOn date are required');
+    if (source && (!source.url || !source.publisher || !isIsoCalendarDate(source.checkedOn))) error(`sources[${index}]`, 'url, publisher and valid ISO checkedOn date are required');
   });
 
   const sourceRefsValid = (refs, path, { required = true } = {}) => {
@@ -61,9 +67,39 @@ function validateData(data) {
       if (!sourcesById.has(id)) error(path, `unknown source ID ${id}`);
     });
   };
+  const coordinateSourceRefsValid = (refs, path, { minimumSources = 2, requireIndependentPublishers = true } = {}) => {
+    sourceRefsValid(refs, path);
+    if (!Array.isArray(refs)) return;
+    if (new Set(refs).size < minimumSources) error(path, `must contain at least ${minimumSources} distinct source ID${minimumSources === 1 ? '' : 's'}`);
+    if (!requireIndependentPublishers) return;
+    const publishers = new Set(refs.map((id) => {
+      const publisher = sourcesById.get(id)?.publisher;
+      return typeof publisher === 'string' ? publisher.trim().toLocaleLowerCase() : '';
+    }).filter(Boolean));
+    if (publishers.size < 2) error(path, 'must include at least two distinct publishers; source independence still requires manual review');
+  };
   const validateVerification = (verification, path) => {
     if (!verification || !VALID_STATUSES.has(verification.status)) error(`${path}.status`, 'missing or invalid verification status');
-    if (!verification?.checkedOn || !/^\d{4}-\d{2}-\d{2}$/.test(verification.checkedOn)) error(`${path}.checkedOn`, 'must be an ISO calendar date');
+    if (!isIsoCalendarDate(verification?.checkedOn)) error(`${path}.checkedOn`, 'must be a valid ISO calendar date');
+  };
+  const validateCoordinatePoint = (point, path, { requireAccessPoint = false, requireReferencePoint = false } = {}) => {
+    if (!point || typeof point !== 'object' || Array.isArray(point)) { error(path, 'must be a coordinate object'); return; }
+    if (!Number.isFinite(point.latitude) || !Number.isFinite(point.longitude)) error(path, 'latitude and longitude must be numbers');
+    else if (point.latitude < VUNG_TAU_COORDINATE_BOUNDS.minLat || point.latitude > VUNG_TAU_COORDINATE_BOUNDS.maxLat || point.longitude < VUNG_TAU_COORDINATE_BOUNDS.minLng || point.longitude > VUNG_TAU_COORDINATE_BOUNDS.maxLng) error(path, 'outside configured Vung Tau bounds');
+    if (!VALID_POINT_TYPES.has(point.pointType)) error(`${path}.pointType`, 'must be entrance, attraction, public_access or area_reference');
+    if (requireAccessPoint && !['entrance', 'public_access'].includes(point.pointType)) error(`${path}.pointType`, 'accessPoint coordinates must be entrance or public_access, not a reference point');
+    if (requireReferencePoint && !['attraction', 'area_reference'].includes(point.pointType)) error(`${path}.pointType`, 'location coordinates must be a reference point, not an entrance/access point or geotag');
+    const sourceBackedReference = requireReferencePoint && !requireAccessPoint && point.verification?.status === 'source-backed';
+    if (sourceBackedReference) {
+      coordinateSourceRefsValid(point.sourceIds, `${path}.sourceIds`, { minimumSources: 1, requireIndependentPublishers: false });
+      if (point.verifiedOn !== undefined) error(`${path}.verifiedOn`, 'source-backed coordinates must not claim verifiedOn');
+    } else {
+      coordinateSourceRefsValid(point.sourceIds, `${path}.sourceIds`);
+      if (!isIsoCalendarDate(point.verifiedOn)) error(`${path}.verifiedOn`, 'must be a valid ISO calendar date');
+      if (point.verifiedOn !== point.verification?.checkedOn) error(`${path}.verifiedOn`, 'must match verification.checkedOn');
+      if (point.verification?.status !== 'verified') error(`${path}.verification.status`, 'must be verified; only reference locations may use source-backed');
+    }
+    validateVerification(point.verification, `${path}.verification`);
   };
   const validateClaim = (claim, path, { operational = false } = {}) => {
     if (!claim || typeof claim !== 'object') { error(path, 'must be an object'); return; }
@@ -116,7 +152,7 @@ function validateData(data) {
 
     sourceRefsValid(place.sources, `${path}.sources`);
     validateVerification(place.verification, `${path}.verification`);
-    if (!Array.isArray(place.facts) || place.facts.length === 0) error(`${path}.facts`, 'must contain sourced facts or explicit editorial claims');
+    if (!Array.isArray(place.facts)) error(`${path}.facts`, 'must be an array; it may be empty when no confirmed visitor-facing fact is useful');
     (Array.isArray(place.facts) ? place.facts : []).forEach((fact, factIndex) => validateClaim(fact, `${path}.facts[${factIndex}]`));
 
     const address = place.location?.address;
@@ -127,15 +163,16 @@ function validateData(data) {
     }
 
     const point = place.location?.coordinates;
-    if (point) {
-      if (!Number.isFinite(point.latitude) || !Number.isFinite(point.longitude)) error(`${path}.location.coordinates`, 'latitude and longitude must be numbers');
-      else if (point.latitude < VUNG_TAU_COORDINATE_BOUNDS.minLat || point.latitude > VUNG_TAU_COORDINATE_BOUNDS.maxLat || point.longitude < VUNG_TAU_COORDINATE_BOUNDS.minLng || point.longitude > VUNG_TAU_COORDINATE_BOUNDS.maxLng) error(`${path}.location.coordinates`, 'outside configured Vung Tau bounds');
-      if (!VALID_POINT_TYPES.has(point.pointType)) error(`${path}.location.coordinates.pointType`, 'must be entrance, attraction or public_access');
-      sourceRefsValid(point.sourceIds, `${path}.location.coordinates.sourceIds`);
-      if (!point.verifiedOn || !/^\d{4}-\d{2}-\d{2}$/.test(point.verifiedOn)) error(`${path}.location.coordinates.verifiedOn`, 'must be an ISO calendar date');
-      if (point.verifiedOn !== point.verification?.checkedOn) error(`${path}.location.coordinates.verifiedOn`, 'must match verification.checkedOn');
-      if (point.verification?.status !== 'verified') error(`${path}.location.coordinates.verification.status`, 'must be verified');
-      validateVerification(point.verification, `${path}.location.coordinates.verification`);
+    if (point !== undefined) validateCoordinatePoint(point, `${path}.location.coordinates`, { requireReferencePoint: true });
+
+    if (place.accessPoint !== undefined) {
+      const accessPoint = place.accessPoint;
+      if (!accessPoint || typeof accessPoint !== 'object' || Array.isArray(accessPoint)) error(`${path}.accessPoint`, 'must be an object');
+      else {
+        if (typeof accessPoint.label !== 'string' || !accessPoint.label.trim()) error(`${path}.accessPoint.label`, 'must explain which visitor entrance or public access point is represented');
+        if (accessPoint.coordinates === undefined) error(`${path}.accessPoint.coordinates`, 'required verified coordinate object');
+        else validateCoordinatePoint(accessPoint.coordinates, `${path}.accessPoint.coordinates`, { requireAccessPoint: true });
+      }
     }
 
     if (place.practicalInfo !== undefined) validatePracticalInfo(place.practicalInfo, path, { error, sourceRefsValid, validateVerification, validateClaim });
@@ -263,14 +300,25 @@ function run() {
 
   const goodCoordinates = {
     location: { coordinates: {
-      latitude: 10.35, longitude: 107.08, pointType: 'entrance', sourceIds: ['vnat_vung_tau_48h'],
+      latitude: 10.35, longitude: 107.08, pointType: 'attraction', sourceIds: ['vnat_vung_tau_48h', 'tamthang_sggp_2025'],
       verifiedOn: '2026-12-12', verification: { status: 'verified', checkedOn: '2026-12-12' },
     } },
   };
   assert.match(buildGoogleMapsUrl(goodCoordinates), /^https:\/\/www\.google\.com\/maps\/search\/\?api=1&query=10\.35%2C107\.08$/);
   assert.equal(buildGoogleMapsUrl(goodCoordinates, []), null, 'source must resolve to a valid record');
   assert.equal(buildGoogleMapsUrl(goodCoordinates, [{ id: 'vnat_vung_tau_48h', url: 'https://example.test' }]), null, 'source record must carry publisher and checked date');
-  assert.equal(buildGoogleMapsUrl(VUNG_TAU_DATA.places[0]), null, 'absent coordinate must not create a Maps URL');
+  const invalidCoordinateSourceDate = structuredClone(VUNG_TAU_DATA.sources);
+  invalidCoordinateSourceDate.find((source) => source.id === 'vnat_vung_tau_48h').checkedOn = '2026-02-30';
+  assert.equal(buildGoogleMapsUrl(goodCoordinates, invalidCoordinateSourceDate), null, 'coordinate provenance requires a real calendar date');
+  assert.equal(buildGoogleMapsUrl(VUNG_TAU_DATA.places[0]), null, 'a source-backed area reference must not be used as a precise Google Maps destination');
+
+  const validAccessPointData = structuredClone(VUNG_TAU_DATA);
+  validAccessPointData.places[0].accessPoint = {
+    label: 'Cổng khách phía đường Thùy Vân',
+    coordinates: { ...goodCoordinates.location.coordinates, pointType: 'entrance', latitude: 10.351 },
+  };
+  assert.deepEqual(validateData(validAccessPointData), [], 'a separately sourced entrance point should validate');
+  assert.match(buildGoogleMapsUrl(validAccessPointData.places[0]), /10\.351%2C107\.08$/, 'Maps URL prefers the verified access point over the reference location');
 
   const browserSandbox = {};
   vm.runInNewContext(fs.readFileSync(require.resolve('../data/vung-tau.js'), 'utf8'), browserSandbox);
@@ -328,10 +376,14 @@ function run() {
   const coordinateCases = [
     { ...goodCoordinates.location.coordinates, verification: { status: 'verified', checkedOn: '2026-12-11' } },
 
+    { ...goodCoordinates.location.coordinates, pointType: 'entrance' },
     { ...goodCoordinates.location.coordinates, latitude: 10.8 },
     { ...goodCoordinates.location.coordinates, latitude: '10.35' },
     { ...goodCoordinates.location.coordinates, sourceIds: [] },
+    { ...goodCoordinates.location.coordinates, sourceIds: ['vnat_vung_tau_48h'] },
+    { ...goodCoordinates.location.coordinates, sourceIds: ['vnat_vung_tau_48h', 'vnat_city_vung_tau_2021'] },
     { ...goodCoordinates.location.coordinates, verifiedOn: '' },
+    { ...goodCoordinates.location.coordinates, verifiedOn: '2026-02-30', verification: { status: 'verified', checkedOn: '2026-02-30' } },
     { ...goodCoordinates.location.coordinates, pointType: 'photo_geotag' },
     { ...goodCoordinates.location.coordinates, verification: { status: 'partial', checkedOn: '2026-12-12' } },
   ];
@@ -351,7 +403,21 @@ function run() {
   assert.ok(validateData(missingImageRights).some((message) => message.includes('rightsStatus')));
   assert.equal(buildGoogleMapsUrl({ location: { coordinates: { ...goodCoordinates.location.coordinates, verification: { status: 'partial', checkedOn: '2026-12-12' } } } }), null);
 
-  console.log('PASS: exactly 8 approved POIs; 3 non-empty groups; content/source/verification; optional practicalInfo; coordinate provenance/bounds/Maps gates; media rights metadata.');
+  const invalidAccessPoints = [
+    { label: '', coordinates: { ...goodCoordinates.location.coordinates } },
+    { label: 'Điểm tham quan', coordinates: { ...goodCoordinates.location.coordinates, pointType: 'attraction' } },
+    { label: 'Cổng khách', coordinates: { ...goodCoordinates.location.coordinates, sourceIds: ['vnat_vung_tau_48h'] } },
+    { label: 'Cổng khách', coordinates: { ...goodCoordinates.location.coordinates, verification: { status: 'partial', checkedOn: '2026-12-12' } } },
+    { label: 'Cổng khách' },
+  ];
+  for (const accessPoint of invalidAccessPoints) {
+    const candidate = structuredClone(VUNG_TAU_DATA);
+    candidate.places[0].accessPoint = accessPoint;
+    assert.ok(validateData(candidate).some((message) => message.includes('accessPoint')), 'invalid or ambiguous entrance point must be rejected');
+    assert.equal(buildGoogleMapsUrl({ accessPoint }), null, 'invalid access point must not create a Maps URL');
+  }
+
+  console.log('PASS: 8 approved POIs; content/source/verification; optional practicalInfo; location-vs-accessPoint schema and publisher/source gates; Maps URL precedence; media rights metadata.');
 }
 
 if (require.main === module) run();

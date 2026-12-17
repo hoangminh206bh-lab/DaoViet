@@ -82,7 +82,6 @@
           ? '<span class="source-meta">Chủ ảnh hoặc người có thông tin về ảnh có thể <a href="lienhe.html#hinh-anh">liên hệ Dạo Việt</a> để bổ sung ghi công hoặc yêu cầu gỡ ảnh.</span>'
           : '';
         return '<li>' + heading + '<span class="source-meta">' + escapeHtml(source.publisher || '') + '</span>' +
-          (source.note ? '<span class="source-meta">' + escapeHtml(source.note) + '</span>' : '') +
           licenseLine + contactLine + '</li>';
       }).join('') + '</ul>';
     } else {
@@ -126,7 +125,10 @@
   document.querySelector('meta[name=description]').content=entry.lead;
   var canonical=document.querySelector('link[rel=canonical]')||document.createElement('link');
   canonical.rel='canonical';canonical.href=new URL('dia-danh/dalat/'+entry.id+'.html',document.baseURI).href;document.head.appendChild(canonical);
-  var facts = entry.facts.map(function (fact) { return '<li>' + escapeHtml(fact) + '</li>'; }).join('');
+  var quickFacts = (Array.isArray(entry.facts) ? entry.facts : []).filter(function (fact) { return typeof fact === 'string' && fact.trim(); });
+  var factsMarkup = quickFacts.length
+    ? '<ul class="quick-facts" aria-label="Thông tin nhanh">' + quickFacts.map(function (fact) { return '<li>' + escapeHtml(fact) + '</li>'; }).join('') + '</ul>'
+    : '';
   var contentSections = entry.sections.filter(function (section) { return section.kind !== 'sources' && section.id !== 'thuc-te'; });
   var sourceSections = entry.sections.filter(function (section) { return section.kind === 'sources'; });
   var imageSources = buildImageSourceRows(entry);
@@ -137,6 +139,12 @@
   // Keep descriptive captions under images; move all image attribution to the source section at page end.
   var publicImageCaption = /chưa xác minh|đang chờ xác minh/i.test(entry.imageCaption || '') ? '' : (entry.imageCaption || '');
   var heroCaption = publicImageCaption ? '<figcaption>' + escapeHtml(publicImageCaption) + '</figcaption>' : '';
+  var favoriteMarkup = window.DAO_VIET_FAVORITES
+    ? window.DAO_VIET_FAVORITES.buttonMarkup({ regionId: 'dalat', placeId: entry.id, name: entry.name }, 'dv-detail-favorite')
+    : '';
+  var plannerUrl = new URL('lap-ke-hoach.html', document.baseURI);
+  plannerUrl.searchParams.set('add', 'dalat:' + entry.id);
+  var plannerLinkMarkup = '<a href="' + escapeHtml(plannerUrl.href) + '">Lên kế hoạch chuyến đi · Thêm địa danh này</a>';
   var secondaryImages = [1, 2].map(function (number) {
     var suffix = number === 1 ? '' : '2';
     var imagePath = entry['secondaryImage' + suffix];
@@ -148,20 +156,27 @@
   var secondaryGallery = secondaryImages ? '<div class="secondary-gallery">' + secondaryImages + '</div>' : '';
   main.innerHTML = '<article class="page-wrap">' +
     '<nav class="breadcrumbs" aria-label="Đường dẫn"><a href="index.html">Dạo Việt</a><span aria-hidden="true">›</span><a href="dalat.html">Đà Lạt</a><span aria-hidden="true">›</span><a href="dalat-3d.html#' + escapeHtml(entry.stop) + '">' + escapeHtml(entry.name) + '</a></nav>' +
-    '<header class="detail-hero"><div class="hero-copy"><p class="eyebrow">' + escapeHtml(entry.category) + '</p><h1>' + escapeHtml(entry.name) + '</h1>' +
-    '<p class="lede">' + escapeHtml(entry.lead) + '</p><ul class="quick-facts" aria-label="Thông tin nhanh">' + facts + '</ul><div class="dv-action-row"><a href="https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(entry.name + ', Đà Lạt, Lâm Đồng') + '" target="_blank" rel="noopener">Tìm trên bản đồ ↗</a><a href="dalat-3d.html#' + entry.stop + '">Xem địa danh này trong 3D →</a></div></div>' +
+    '<header class="detail-hero"><div class="hero-copy"><p class="eyebrow">' + escapeHtml(entry.category) + '</p><div class="dv-detail-title-row"><h1>' + escapeHtml(entry.name) + '</h1>' + favoriteMarkup + '</div>' +
+    '<p class="lede">' + escapeHtml(entry.lead) + '</p>' + factsMarkup + '<div class="dv-action-row"><a href="https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(entry.name + ', Đà Lạt, Lâm Đồng') + '" target="_blank" rel="noopener">Tìm trên bản đồ ↗</a><a href="dalat-3d.html#' + entry.stop + '">Xem địa danh này trong 3D →</a>' + plannerLinkMarkup + '</div></div>' +
     '<figure class="hero-image"><img src="' + escapeHtml(entry.image) + '" alt="' + escapeHtml(entry.imageAlt) + '" width="' + escapeHtml(entry.imageWidth || 1000) + '" height="' + escapeHtml(entry.imageHeight || 562) + '" fetchpriority="high">' + heroCaption + '</figure></header>' +
-    (practical ? '<section class="dv-practical"><h2>Thông tin tham quan</h2><p>' + escapeHtml(practical.text) + '</p><p><small>Giờ và giá có thể thay đổi. Xem nguồn cuối trang.</small></p></section>' : '') +
-    (entry.experienceNote ? '<aside class="experience-note"><h2>Gợi ý trải nghiệm của Dạo Việt</h2><p>' + escapeHtml(entry.experienceNote) + '</p></aside>' : '') +
+    (practical && typeof practical.text === 'string' && practical.text.trim() ? '<section class="dv-practical"><h2>Thông tin tham quan</h2><p>' + escapeHtml(practical.text) + '</p></section>' : '') +
+    (typeof entry.experienceNote === 'string' && entry.experienceNote.trim() ? '<aside class="experience-note"><h2>Gợi ý trải nghiệm của Dạo Việt</h2><p>' + escapeHtml(entry.experienceNote) + '</p></aside>' : '') +
     secondaryGallery +
-    '<div class="content-grid">' + cards + '</div>' +
-    (sources ? '<details class="dv-credits"><summary>Nguồn tham khảo</summary><div class="content-grid sources-grid">' + sources + '</div></details>' : '') + '</article>';
+    '<div class="content-grid">' + cards + '</div></article>';
+  if (window.DAO_VIET_FAVORITES) window.DAO_VIET_FAVORITES.refresh();
   var siteFooter = document.querySelector('footer.site-footer');
-  if (siteFooter && imageSources.length) {
+  var footerDivider = siteFooter && siteFooter.querySelector('.dv-detail-footer-divider');
+  if (siteFooter && footerDivider && sources) {
+    var sourceBox = document.createElement('details');
+    sourceBox.className = 'dv-credits dv-footer-sources';
+    sourceBox.innerHTML = '<summary>Nguồn tham khảo</summary><div class="content-grid sources-grid">' + sources + '</div>';
+    siteFooter.insertBefore(sourceBox, footerDivider);
+  }
+  if (siteFooter && footerDivider && imageSources.length) {
     var creditBox = document.createElement('details');
     creditBox.className = 'dv-credits dv-footer-credits';
     var creditList = sectionMarkup({ id: 'nguon-anh', title: '', kind: 'sources', sources: imageSources }).replace(/<h2>[\s\S]*?<\/h2>/, '');
     creditBox.innerHTML = '<summary>Nguồn ảnh &amp; giấy phép</summary><div class="dv-credit-list">' + creditList + '</div>';
-    siteFooter.insertBefore(creditBox, siteFooter.firstChild);
+    siteFooter.insertBefore(creditBox, footerDivider);
   }
 }());
