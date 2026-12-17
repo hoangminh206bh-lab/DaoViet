@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../libs/leaflet/leaflet.css?v=20261216-stage5">
-  <link rel="stylesheet" href="planner.css?v=20261216-stage5">
+  <link rel="stylesheet" href="planner.css?v=20261216-stage5-cost-review">
 </head>
 <body>
   <a class="skip-link" href="#trip-planner">Bỏ qua điều hướng, đến Lên kế hoạch chuyến đi</a>
@@ -261,17 +261,25 @@
               <div><p class="eyebrow">CHI PHÍ ĐÃ BIẾT</p><h2 id="budget-title">Dự toán</h2></div>
             </div>
             <div class="budget-summary" aria-live="polite">
-              <div class="budget-summary-top"><span>Tổng các khoản đã có số liệu</span><strong id="budget-total">Chưa có số liệu</strong></div>
+              <div class="budget-summary-top"><span id="budget-total-label">Tổng các khoản đã có số liệu</span><strong id="budget-total">Chưa có số liệu</strong></div>
               <div class="budget-meter" id="budget-meter" role="progressbar" aria-label="Tỷ lệ dự chi so với mức trần" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="budget-meter-fill"></span></div>
               <div class="budget-summary-bottom"><span id="budget-per-person">Chưa tính bình quân</span><span id="budget-remaining">Chưa đặt mức trần</span></div>
             </div>
             <p class="missing-costs" id="missing-costs">Khoản chưa có số liệu được để trống, không tính là miễn phí.</p>
             <p class="datanla-budget-summary" id="datanla-budget-summary" hidden></p>
+            <section class="cost-review-panel datanla-review" id="datanla-review" aria-live="polite" hidden>
+              <p id="datanla-review-reason"></p>
+              <div class="cost-review-actions">
+                <button type="button" class="button button-outline button-small" id="datanla-review-update">Cập nhật theo đầu vào hiện tại</button>
+                <button type="button" class="button button-quiet button-small" id="datanla-review-keep">Giữ số cũ</button>
+                <button type="button" class="button button-quiet button-small" id="datanla-review-remove">Bỏ ước tính Datanla</button>
+              </div>
+            </section>
             <details class="budget-details" id="budget-details">
               <summary>Chi tiết các khoản & cách tính</summary>
               <div class="budget-details-content">
-                <p class="field-hint">Nhập số bạn tự kiểm tra. Mỗi khoản chọn cả nhóm hoặc mỗi người; để trống nghĩa là chưa biết.</p>
-              <div class="cost-list" aria-label="Các khoản dự chi do bạn tự nhập; mỗi dòng chọn cách tính">
+                <p class="field-hint">Khoản bạn nhập sẽ hiện nhãn “Bạn nhập”. Chỉ khi bấm nút áp dụng, khoản mới được ghi là “Ước tính Dạo Việt”. Các khoản máy tính không tự đổi/xoá; khi đầu vào lệch, “Cần rà soát” sẽ giữ số cũ và tạm loại khỏi tổng đến khi bạn chọn cập nhật, giữ hoặc bỏ. Mỗi khoản chọn cả nhóm hoặc mỗi người; để trống nghĩa là chưa biết.</p>
+              <div class="cost-list" aria-label="Các khoản dự chi; mỗi dòng chọn cách tính">
                 <div class="cost-row"><div class="cost-row-meta"><label for="cost-transport">Đi lại, chưa gồm nhiên liệu</label><select class="cost-basis" id="cost-basis-transport" aria-label="Cách tính khoản đi lại"><option value="shared">Cả nhóm</option><option value="person">Mỗi người</option></select></div><div class="money-field"><input id="cost-transport" type="number" min="0" max="1000000000000" step="10000" inputmode="numeric" placeholder="Chưa nhập" aria-label="Chi phí đi lại bằng đồng Việt Nam"><span>₫</span></div></div>
                 <div class="cost-row"><div class="cost-row-meta"><label for="cost-fuel">Nhiên liệu</label><select class="cost-basis" id="cost-basis-fuel" aria-label="Cách tính khoản nhiên liệu"><option value="shared">Cả nhóm</option><option value="person">Mỗi người</option></select></div><div class="money-field"><input id="cost-fuel" type="number" min="0" max="1000000000000" step="10000" inputmode="numeric" placeholder="Chưa nhập" aria-label="Chi phí nhiên liệu bằng đồng Việt Nam"><span>₫</span></div></div>
                 <div class="cost-row"><div class="cost-row-meta"><label for="cost-road-fees">Phí đường & gửi xe</label><select class="cost-basis" id="cost-basis-roadFees" aria-label="Cách tính phí đường và gửi xe"><option value="shared">Cả nhóm</option><option value="person">Mỗi người</option></select></div><div class="money-field"><input id="cost-road-fees" type="number" min="0" max="1000000000000" step="10000" inputmode="numeric" placeholder="Chưa nhập" aria-label="Phí đường và gửi xe bằng đồng Việt Nam"><span>₫</span></div></div>
@@ -406,6 +414,6 @@
   <script defer src="coordinate-utils.js?v=20261216-stage5"></script>
   <script defer src="stage3-utils.js?v=20261216-stage5"></script>
   <script defer src="stage4-utils.js?v=20261216-stage5"></script>
-  <script defer src="planner.js?v=20261216-stage5"></script>
+  <script defer src="planner.js?v=20261216-stage5-cost-review"></script>
 </body>
 </html>

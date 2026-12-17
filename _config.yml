@@ -23,5 +23,6 @@ exclude:
   - prototype-trip-planner/STAGE3-HANDOFF.md
   - prototype-trip-planner/STAGE4-HANDOFF.md
   - prototype-trip-planner/STAGE5-ACCEPTANCE.md
+  - prototype-trip-planner/STAGE5-RELEASE-AUDIT.md
   - prototype-trip-planner/fixtures
   - prototype-trip-planner/qa

@@ -77,6 +77,11 @@
     manualPlanMode: byId('manual-plan-mode'),
     regenerateDay: byId('regenerate-day'),
     datanlaBudgetSummary: byId('datanla-budget-summary'),
+    datanlaReview: byId('datanla-review'),
+    datanlaReviewReason: byId('datanla-review-reason'),
+    datanlaReviewUpdate: byId('datanla-review-update'),
+    datanlaReviewKeep: byId('datanla-review-keep'),
+    datanlaReviewRemove: byId('datanla-review-remove'),
     datanlaOffer: byId('datanla-offer'),
     datanlaOfferDescription: byId('datanla-offer-description'),
     datanlaAdultCount: byId('datanla-adult-count'),
@@ -157,6 +162,7 @@
     stayEstimateStatus: byId('stay-estimate-status'),
     applyStayEstimate: byId('apply-stay-estimate'),
     budgetTotal: byId('budget-total'),
+    budgetTotalLabel: byId('budget-total-label'),
     budgetMeter: byId('budget-meter'),
     budgetMeterFill: byId('budget-meter-fill'),
     budgetPerPerson: byId('budget-per-person'),
@@ -415,6 +421,100 @@
     return Object.assign({}, STAGE3 ? STAGE3.DEFAULT_BASIS : {});
   }
 
+  function emptyCostMeta() {
+    var meta = Object.create(null);
+    COST_ITEMS.forEach(function (item) {
+      meta[item.id] = { source: 'none', calculator: '', snapshot: null, keptFor: '', appliedAmount: null };
+    });
+    return meta;
+  }
+
+  function calculatorForCost(costId) {
+    return costId === 'entry' ? 'ticket' : costId === 'fuel' ? 'fuel' : costId === 'stay' ? 'stay' : '';
+  }
+
+  function sanitizeCostSnapshot(calculator, value) {
+    if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
+    if (calculator === 'ticket') {
+      if (!Array.isArray(value.lines)) return null;
+      return {
+        lines: value.lines.slice(0, 80).reduce(function (lines, line) {
+          if (!line || typeof line !== 'object' || typeof line.placeKey !== 'string' || !PLACE_INDEX[line.placeKey]) return lines;
+          var amount = validMoney(line.amount);
+          if (amount === null) return lines;
+          lines.push({
+            placeKey: line.placeKey,
+            label: safeString(line.label, 100) || 'Vé vào cổng',
+            amount: amount,
+            effectiveFrom: safeString(line.effectiveFrom, 20),
+            sourceIds: Array.isArray(line.sourceIds) ? line.sourceIds.filter(function (id) { return typeof id === 'string'; }).slice(0, 12).sort() : []
+          });
+          return lines;
+        }, []).sort(function (left, right) {
+          return (left.placeKey + '|' + left.label).localeCompare(right.placeKey + '|' + right.label);
+        })
+      };
+    }
+    if (calculator === 'fuel') {
+      return {
+        roadDistanceKm: finitePositiveNumber(value.roadDistanceKm, 100000),
+        consumptionLPer100Km: finitePositiveNumber(value.consumptionLPer100Km, 100),
+        pricePerL: finitePositiveNumber(value.pricePerL, 10000000)
+      };
+    }
+    if (calculator === 'stay') {
+      var rooms = value.rooms === null || value.rooms === undefined || value.rooms === '' ? NaN : Number(value.rooms);
+      var nights = value.nights === null || value.nights === undefined || value.nights === '' ? NaN : Number(value.nights);
+      return {
+        rooms: Number.isInteger(rooms) && rooms >= 1 && rooms <= 20 ? rooms : null,
+        nights: Number.isInteger(nights) && nights >= 0 && nights <= 30 ? nights : null,
+        pricePerRoomPerNight: validMoney(value.pricePerRoomPerNight)
+      };
+    }
+    return null;
+  }
+
+  function sanitizeDatanlaSnapshot(value) {
+    if (!STAGE4 || !value || typeof value !== 'object' || Array.isArray(value)) return null;
+    var offerExists = STAGE4.DATANLA_PRICE_REFERENCE.offers.some(function (offer) { return offer.id === value.offerId; });
+    var adults = value.adults === null || value.adults === undefined || value.adults === '' ? NaN : Number(value.adults);
+    var children = value.children === null || value.children === undefined || value.children === '' ? NaN : Number(value.children);
+    var partySize = value.partySize === null || value.partySize === undefined || value.partySize === '' ? NaN : Number(value.partySize);
+    if (!offerExists || !Number.isInteger(adults) || adults < 0 || adults > 20
+      || !Number.isInteger(children) || children < 0 || children > 20
+      || !Number.isInteger(partySize) || partySize < 1 || partySize > 20
+      || typeof value.plannedDatanla !== 'boolean') return null;
+    return {
+      offerId: value.offerId,
+      adults: adults,
+      children: children,
+      partySize: partySize,
+      plannedDatanla: value.plannedDatanla,
+      checkedOn: safeString(value.checkedOn, 20)
+    };
+  }
+
+  function sanitizeDatanlaForm(value, fallback) {
+    var source = value && typeof value === 'object' && !Array.isArray(value) ? value : {};
+    var defaults = fallback && typeof fallback === 'object' ? fallback : {};
+    var defaultOffer = defaults.offerId || 'entry-thac-1';
+    var offerExists = STAGE4 && STAGE4.DATANLA_PRICE_REFERENCE.offers.some(function (offer) { return offer.id === source.offerId; });
+    function countOrNull(candidate) {
+      if (candidate === null || candidate === undefined || candidate === '') return null;
+      var number = Number(candidate);
+      return Number.isInteger(number) && number >= 0 && number <= 20 ? number : null;
+    }
+    return {
+      offerId: offerExists ? source.offerId : defaultOffer,
+      adults: countOrNull(Object.prototype.hasOwnProperty.call(source, 'adults') ? source.adults : defaults.adults),
+      children: countOrNull(Object.prototype.hasOwnProperty.call(source, 'children') ? source.children : defaults.children)
+    };
+  }
+
+  function snapshotSignature(value) {
+    return JSON.stringify(value);
+  }
+
   function createEmptyDay() {
     return { note: '', lodging: '', lodgingSearchKey: '', stops: [], suggestionWarnings: [] };
   }
@@ -435,8 +535,10 @@
       pace: 'balanced',
       planMode: 'manual',
       datanlaEstimate: null,
+      datanlaForm: { offerId: 'entry-thac-1', adults: null, children: null },
       costs: emptyCostValues(),
       costBasis: defaultCostBases(),
+      costMeta: emptyCostMeta(),
       stay: { rooms: 1, nights: 1, nightsAuto: true, pricePerRoomPerNight: null },
       fuel: { consumptionLPer100Km: null, pricePerL: null, roadDistanceKm: null },
       days: [createEmptyDay(), createEmptyDay()],
@@ -481,21 +583,60 @@
     clean.pace = PACE_VALUES.indexOf(raw.pace) !== -1 ? raw.pace : 'balanced';
     clean.planMode = raw.planMode === 'suggested' ? 'suggested' : 'manual';
     var rawDatanla = raw.datanlaEstimate && typeof raw.datanlaEstimate === 'object' ? raw.datanlaEstimate : null;
+    // Validate the saved offer independently of today's party size. A smaller party must not erase an old estimate;
+    // it becomes a review item instead.
     var datanlaEstimate = rawDatanla && STAGE4
-      ? STAGE4.estimateDatanlaOffer(rawDatanla.offerId, rawDatanla.adults, rawDatanla.children, clean.travellers)
+      ? STAGE4.estimateDatanlaOffer(rawDatanla.offerId, rawDatanla.adults, rawDatanla.children, null)
       : null;
+    var savedDatanlaSnapshot = rawDatanla ? sanitizeDatanlaSnapshot(rawDatanla.snapshot) : null;
     clean.datanlaEstimate = datanlaEstimate ? {
       offerId: datanlaEstimate.offerId,
       adults: datanlaEstimate.adultCount,
-      children: datanlaEstimate.childCount
+      children: datanlaEstimate.childCount,
+      snapshot: savedDatanlaSnapshot,
+      appliedTotal: validMoney(rawDatanla.appliedTotal) === null ? datanlaEstimate.total : validMoney(rawDatanla.appliedTotal),
+      keptFor: safeString(rawDatanla.keptFor, 2000),
+      legacyUnknownSnapshot: rawDatanla.legacyUnknownSnapshot === true || !savedDatanlaSnapshot
     } : null;
+    var datanlaFormFallback = clean.datanlaEstimate ? {
+      offerId: clean.datanlaEstimate.offerId,
+      adults: clean.datanlaEstimate.adults,
+      children: clean.datanlaEstimate.children
+    } : null;
+    clean.datanlaForm = sanitizeDatanlaForm(raw.datanlaForm, datanlaFormFallback);
     var rawCosts = raw.costs && typeof raw.costs === 'object' ? raw.costs : {};
     var rawCostBasis = raw.costBasis && typeof raw.costBasis === 'object' ? raw.costBasis : {};
+    var rawCostMeta = raw.costMeta && typeof raw.costMeta === 'object' ? raw.costMeta : {};
     clean.costBasis = defaultCostBases();
+    clean.costMeta = emptyCostMeta();
     COST_ITEMS.forEach(function (item) {
       clean.costs[item.id] = validMoney(rawCosts[item.id]);
       if (rawCostBasis[item.id] === 'person' || rawCostBasis[item.id] === 'shared') clean.costBasis[item.id] = rawCostBasis[item.id];
       else if (rawCosts[item.id] !== null && rawCosts[item.id] !== undefined && rawCosts[item.id] !== '') clean.costBasis[item.id] = 'shared';
+      if (clean.costs[item.id] === null) return;
+      var savedMeta = rawCostMeta[item.id] && typeof rawCostMeta[item.id] === 'object' ? rawCostMeta[item.id] : null;
+      if (savedMeta && savedMeta.source === 'manual') {
+        clean.costMeta[item.id] = { source: 'manual', calculator: '', snapshot: null, keptFor: '', appliedAmount: null };
+      } else if (savedMeta && savedMeta.source === 'calculator' && savedMeta.calculator === calculatorForCost(item.id)) {
+        var appliedAmount = validMoney(savedMeta.appliedAmount);
+        if (appliedAmount !== null && appliedAmount !== clean.costs[item.id]) {
+          // A value edited outside the planner is conservatively treated as user-owned, never auto-reconciled.
+          clean.costMeta[item.id] = { source: 'manual', calculator: '', snapshot: null, keptFor: '', appliedAmount: null };
+        } else {
+          clean.costMeta[item.id] = {
+            source: 'calculator',
+            calculator: savedMeta.calculator,
+            snapshot: sanitizeCostSnapshot(savedMeta.calculator, savedMeta.snapshot),
+            keptFor: safeString(savedMeta.keptFor, 2000),
+            appliedAmount: appliedAmount === null ? clean.costs[item.id] : appliedAmount
+          };
+        }
+      } else if (savedMeta && savedMeta.source === 'legacy') {
+        clean.costMeta[item.id] = { source: 'legacy', calculator: '', snapshot: null, keptFor: '', appliedAmount: null };
+      } else {
+        // Pre-audit saves did not record provenance. Preserve the amount and make the unknown source explicit.
+        clean.costMeta[item.id] = { source: 'legacy', calculator: '', snapshot: null, keptFor: '', appliedAmount: null };
+      }
     });
     var rawFuel = raw.fuel && typeof raw.fuel === 'object' ? raw.fuel : {};
     clean.fuel = {
@@ -796,14 +937,201 @@
     });
   }
 
+  function hasScheduledDatanla() {
+    return current.days.some(function (day) {
+      return day.stops.some(function (stop) { return stop.key === 'dalat:datanla'; });
+    });
+  }
+
+  function currentDatanlaSnapshot(offerId, adults, children) {
+    return {
+      offerId: offerId,
+      adults: Number(adults),
+      children: Number(children),
+      partySize: current.travellers,
+      plannedDatanla: hasScheduledDatanla(),
+      checkedOn: STAGE4 ? STAGE4.DATANLA_PRICE_REFERENCE.checkedOn : ''
+    };
+  }
+
+  function currentDatanlaFormState() {
+    var offerId = nodes.datanlaOffer ? nodes.datanlaOffer.value : '';
+    var adultValue = nodes.datanlaAdultCount ? nodes.datanlaAdultCount.value : '';
+    var childValue = nodes.datanlaChildCount ? nodes.datanlaChildCount.value : '';
+    var adults = adultValue === '' ? null : Number(adultValue);
+    var children = childValue === '' ? null : Number(childValue);
+    return {
+      offerId: offerId,
+      adults: Number.isInteger(adults) && adults >= 0 && adults <= 20 ? adults : null,
+      children: Number.isInteger(children) && children >= 0 && children <= 20 ? children : null
+    };
+  }
+
+  function captureDatanlaFormState() {
+    current.datanlaForm = sanitizeDatanlaForm(currentDatanlaFormState(), current.datanlaForm);
+    return current.datanlaForm;
+  }
+
   function currentDatanlaEstimate() {
     if (!STAGE4 || !current.datanlaEstimate) return null;
-    return STAGE4.estimateDatanlaOffer(
+    var estimate = STAGE4.estimateDatanlaOffer(
       current.datanlaEstimate.offerId,
       current.datanlaEstimate.adults,
       current.datanlaEstimate.children,
       current.travellers
     );
+    if (estimate) return estimate;
+    estimate = STAGE4.estimateDatanlaOffer(
+      current.datanlaEstimate.offerId,
+      current.datanlaEstimate.adults,
+      current.datanlaEstimate.children,
+      null
+    );
+    if (!estimate) return null;
+    estimate.unpricedGuestCount = Math.max(0, current.travellers - estimate.pricedGuestCount);
+    estimate.partySizeMismatch = true;
+    return estimate;
+  }
+
+  function storedDatanlaEstimate() {
+    if (!STAGE4 || !current.datanlaEstimate) return null;
+    var snapshot = current.datanlaEstimate.snapshot;
+    var estimate = STAGE4.estimateDatanlaOffer(
+      current.datanlaEstimate.offerId,
+      current.datanlaEstimate.adults,
+      current.datanlaEstimate.children,
+      snapshot ? snapshot.partySize : null
+    );
+    if (!estimate) estimate = STAGE4.estimateDatanlaOffer(
+      current.datanlaEstimate.offerId,
+      current.datanlaEstimate.adults,
+      current.datanlaEstimate.children,
+      null
+    );
+    if (!estimate) return null;
+    estimate.total = current.datanlaEstimate.appliedTotal === null || current.datanlaEstimate.appliedTotal === undefined
+      ? estimate.total
+      : current.datanlaEstimate.appliedTotal;
+    estimate.unpricedGuestCount = Math.max(0, current.travellers - estimate.pricedGuestCount);
+    estimate.partySizeMismatch = Boolean(snapshot && snapshot.partySize !== current.travellers);
+    return estimate;
+  }
+
+  function currentDatanlaReview() {
+    if (!current.datanlaEstimate) return null;
+    var saved = current.datanlaEstimate.snapshot;
+    var now = currentDatanlaSnapshot(current.datanlaEstimate.offerId, current.datanlaEstimate.adults, current.datanlaEstimate.children);
+    var form = currentDatanlaFormState();
+    var changes = [];
+    if (current.datanlaEstimate.legacyUnknownSnapshot || !saved) {
+      changes.push('Bản lưu này không ghi lại đầy đủ đầu vào lúc áp dụng ước tính Datanla');
+    } else {
+      if (saved.offerId !== now.offerId) changes.push('phương án vé đã đổi');
+      if (saved.adults !== now.adults || saved.children !== now.children) changes.push('số người theo hạng giá đã đổi');
+      if (saved.partySize !== now.partySize) changes.push('số khách chuyến đi đổi từ ' + saved.partySize + ' thành ' + now.partySize);
+      if (saved.plannedDatanla !== now.plannedDatanla) changes.push(now.plannedDatanla ? 'Thác Datanla mới được thêm vào lịch' : 'Thác Datanla không còn trong lịch');
+      if (saved.checkedOn !== now.checkedOn) changes.push('ngày đối chiếu giá nguồn đã đổi');
+    }
+    if (form.offerId !== current.datanlaEstimate.offerId) changes.push('phương án đang chọn trong máy tính khác với ước tính đã ghi');
+    if (form.adults !== current.datanlaEstimate.adults) changes.push('số người lớn trong máy tính đổi từ ' + current.datanlaEstimate.adults + ' thành ' + (form.adults === null ? 'chưa nhập/hợp lệ' : form.adults));
+    if (form.children !== current.datanlaEstimate.children) changes.push('số trẻ em theo hạng giá trong máy tính đổi từ ' + current.datanlaEstimate.children + ' thành ' + (form.children === null ? 'chưa nhập/hợp lệ' : form.children));
+    if (!changes.length) return null;
+    var reason = changes.join('; ') + '. Hãy đối chiếu lại trước khi tính vào ngân sách.';
+    var signature = snapshotSignature({ context: now, form: form });
+    var kept = current.datanlaEstimate.keptFor === signature;
+    return { required: !kept, kept: kept, reason: reason, snapshot: now, form: form, signature: signature };
+  }
+
+  function currentCostSnapshot(calculator) {
+    if (calculator === 'ticket') {
+      var lines = getPlannedTicketLines().map(function (line) {
+        return {
+          placeKey: line.place.key,
+          label: line.ticket.label,
+          amount: line.ticket.amount,
+          effectiveFrom: line.ticket.effectiveFrom,
+          sourceIds: line.ticket.sourceIds.slice().sort()
+        };
+      }).sort(function (left, right) {
+        return (left.placeKey + '|' + left.label).localeCompare(right.placeKey + '|' + right.label);
+      });
+      return { lines: lines };
+    }
+    if (calculator === 'fuel') {
+      return {
+        roadDistanceKm: current.fuel.roadDistanceKm,
+        consumptionLPer100Km: current.fuel.consumptionLPer100Km,
+        pricePerL: current.fuel.pricePerL
+      };
+    }
+    if (calculator === 'stay') {
+      return {
+        rooms: current.stay.rooms,
+        nights: current.stay.nights,
+        pricePerRoomPerNight: current.stay.pricePerRoomPerNight
+      };
+    }
+    return null;
+  }
+
+  function costReviewReason(calculator, saved, now) {
+    if (!saved || !now) return 'Không còn đủ dữ liệu đầu vào đã lưu để kiểm tra phép tính cũ.';
+    if (calculator === 'ticket') {
+      var oldByKey = Object.create(null);
+      var newByKey = Object.create(null);
+      saved.lines.forEach(function (line) { oldByKey[line.placeKey + '|' + line.label] = line; });
+      now.lines.forEach(function (line) { newByKey[line.placeKey + '|' + line.label] = line; });
+      var removed = Object.keys(oldByKey).filter(function (key) { return !newByKey[key]; }).map(function (key) {
+        var line = oldByKey[key];
+        return (PLACE_INDEX[line.placeKey] ? PLACE_INDEX[line.placeKey].name : line.placeKey) + ' · ' + line.label;
+      });
+      var added = Object.keys(newByKey).filter(function (key) { return !oldByKey[key]; }).map(function (key) {
+        var line = newByKey[key];
+        return (PLACE_INDEX[line.placeKey] ? PLACE_INDEX[line.placeKey].name : line.placeKey) + ' · ' + line.label;
+      });
+      var changed = Object.keys(oldByKey).filter(function (key) {
+        return newByKey[key] && (newByKey[key].amount !== oldByKey[key].amount || newByKey[key].effectiveFrom !== oldByKey[key].effectiveFrom);
+      }).map(function (key) {
+        return (PLACE_INDEX[oldByKey[key].placeKey] ? PLACE_INDEX[oldByKey[key].placeKey].name : oldByKey[key].placeKey) + ' · ' + oldByKey[key].label;
+      });
+      var parts = [];
+      if (removed.length) parts.push('không còn trong lịch: ' + removed.join(', '));
+      if (added.length) parts.push('mới thêm vào lịch: ' + added.join(', '));
+      if (changed.length) parts.push('mức vé nguồn thay đổi: ' + changed.join(', '));
+      return parts.length ? 'Vé trong hành trình đã đổi (' + parts.join('; ') + ').' : 'Danh sách hoặc thông tin vé nguồn không còn khớp với lúc áp dụng.';
+    }
+    if (calculator === 'fuel') {
+      var fuelChanges = [];
+      if (saved.roadDistanceKm !== now.roadDistanceKm) fuelChanges.push('quãng đường ' + (saved.roadDistanceKm === null ? 'chưa nhập' : saved.roadDistanceKm + ' km') + ' → ' + (now.roadDistanceKm === null ? 'chưa nhập' : now.roadDistanceKm + ' km'));
+      if (saved.consumptionLPer100Km !== now.consumptionLPer100Km) fuelChanges.push('mức tiêu hao ' + (saved.consumptionLPer100Km === null ? 'chưa nhập' : saved.consumptionLPer100Km + ' L/100 km') + ' → ' + (now.consumptionLPer100Km === null ? 'chưa nhập' : now.consumptionLPer100Km + ' L/100 km'));
+      if (saved.pricePerL !== now.pricePerL) fuelChanges.push('giá nhiên liệu ' + (saved.pricePerL === null ? 'chưa nhập' : money(saved.pricePerL) + '/L') + ' → ' + (now.pricePerL === null ? 'chưa nhập' : money(now.pricePerL) + '/L'));
+      return fuelChanges.length ? 'Đầu vào nhiên liệu đã đổi: ' + fuelChanges.join('; ') + '.' : 'Đầu vào nhiên liệu không còn khớp với lúc áp dụng.';
+    }
+    if (calculator === 'stay') {
+      var stayChanges = [];
+      if (saved.rooms !== now.rooms) stayChanges.push('số phòng ' + (saved.rooms === null ? 'chưa rõ' : saved.rooms) + ' → ' + (now.rooms === null ? 'chưa rõ' : now.rooms));
+      if (saved.nights !== now.nights) stayChanges.push('số đêm ' + (saved.nights === null ? 'chưa rõ' : saved.nights) + ' → ' + (now.nights === null ? 'chưa rõ' : now.nights));
+      if (saved.pricePerRoomPerNight !== now.pricePerRoomPerNight) stayChanges.push('giá/phòng/đêm ' + (saved.pricePerRoomPerNight === null ? 'chưa rõ' : money(saved.pricePerRoomPerNight)) + ' → ' + (now.pricePerRoomPerNight === null ? 'chưa rõ' : money(now.pricePerRoomPerNight)));
+      return stayChanges.length ? 'Đầu vào lưu trú đã đổi: ' + stayChanges.join('; ') + '.' : 'Đầu vào lưu trú không còn khớp với lúc áp dụng.';
+    }
+    return 'Đầu vào của phép tính không còn khớp với lúc áp dụng.';
+  }
+
+  function getCostReview(item) {
+    var meta = current.costMeta && current.costMeta[item.id];
+    if (!meta || meta.source !== 'calculator' || current.costs[item.id] === null) return null;
+    var now = currentCostSnapshot(meta.calculator);
+    var currentSignature = snapshotSignature(now);
+    var stale = !meta.snapshot || currentSignature !== snapshotSignature(meta.snapshot);
+    if (!stale) return null;
+    var kept = meta.keptFor === currentSignature;
+    return {
+      required: !kept,
+      kept: kept,
+      reason: costReviewReason(meta.calculator, meta.snapshot, now),
+      snapshot: now,
+      signature: currentSignature
+    };
   }
 
   function readDatanlaFormEstimate() {
@@ -866,9 +1194,10 @@
     });
     updatePlanModeUI();
     populateDatanlaOffers();
-    nodes.datanlaOffer.value = current.datanlaEstimate ? current.datanlaEstimate.offerId : 'entry-thac-1';
-    nodes.datanlaAdultCount.value = current.datanlaEstimate ? String(current.datanlaEstimate.adults) : '';
-    nodes.datanlaChildCount.value = current.datanlaEstimate ? String(current.datanlaEstimate.children) : '';
+    var datanlaForm = current.datanlaForm || sanitizeDatanlaForm(null, current.datanlaEstimate);
+    nodes.datanlaOffer.value = datanlaForm.offerId || (current.datanlaEstimate ? current.datanlaEstimate.offerId : 'entry-thac-1');
+    nodes.datanlaAdultCount.value = datanlaForm.adults === null ? '' : String(datanlaForm.adults);
+    nodes.datanlaChildCount.value = datanlaForm.children === null ? '' : String(datanlaForm.children);
     nodes.datanlaNoDuplicate.checked = false;
     renderDatanlaEstimate();
     renderInterestControls();
@@ -1023,6 +1352,7 @@
     current.stay.pricePerRoomPerNight = nodes.stayRate.value === '' ? null : validMoney(nodes.stayRate.value);
     if (manualNights) current.stay.nightsAuto = false;
     updateStayEstimate();
+    renderBudget();
     scheduleDraftSave();
   }
 
@@ -1093,163 +1423,499 @@
     nodes.applyTicketEstimate.dataset.estimate = estimate.total === null ? '' : String(estimate.perPerson);
   }
 
+  function currentCostEstimate(item) {
+    if (item.id === 'entry') {
+      var ticketEstimate = getTicketEstimate();
+      if (!ticketEstimate.lines.length) return {
+        available: true, amount: null, clear: true, basis: 'person', calculator: 'ticket',
+        reason: 'Không còn vé có giá nguồn trong lịch; cập nhật sẽ để trống, không ghi 0 đồng hoặc mặc định miễn phí.'
+      };
+      if (ticketEstimate.total === null) return { available: false, reason: 'Tổng vé vượt giới hạn dự toán.' };
+      return { available: true, amount: ticketEstimate.perPerson, basis: 'person', calculator: 'ticket' };
+    }
+    if (item.id === 'fuel') {
+      var fuel = STAGE3 && STAGE3.estimateFuel(current.fuel.roadDistanceKm, current.fuel.consumptionLPer100Km, current.fuel.pricePerL);
+      return fuel ? { available: true, amount: fuel.total, basis: 'shared', calculator: 'fuel' }
+        : { available: false, reason: 'Cần đủ quãng đường đường bộ, mức tiêu hao và giá/L hợp lệ.' };
+    }
+    if (item.id === 'stay') {
+      var stay = STAGE3 && STAGE3.estimateRoomCost(current.stay.rooms, current.stay.nights, current.stay.pricePerRoomPerNight);
+      return stay === null ? { available: false, reason: 'Cần đủ số phòng, số đêm và giá/phòng/đêm hợp lệ.' }
+        : { available: true, amount: stay, basis: 'shared', calculator: 'stay' };
+    }
+    return { available: false, reason: 'Khoản này không có phép tính Dạo Việt để cập nhật.' };
+  }
+
+  function amountUnit(itemId, basis) {
+    return basis === 'person' ? '/người' : ' cho cả nhóm';
+  }
+
+  function ensureCostReviewControls(item) {
+    var input = byId(item.input);
+    var row = input && input.closest('.cost-row');
+    if (!row) return null;
+    var status = row.querySelector('[data-cost-provenance]');
+    if (!status) {
+      status = document.createElement('p');
+      status.className = 'cost-provenance';
+      status.setAttribute('data-cost-provenance', item.id);
+      row.appendChild(status);
+    }
+    var panel = row.querySelector('[data-cost-review]');
+    if (!panel) {
+      panel = document.createElement('section');
+      panel.className = 'cost-review-panel';
+      panel.setAttribute('data-cost-review', item.id);
+      panel.setAttribute('aria-live', 'polite');
+      var reason = document.createElement('p');
+      reason.setAttribute('data-cost-review-reason', '');
+      var actions = document.createElement('div');
+      actions.className = 'cost-review-actions';
+      var update = document.createElement('button');
+      update.type = 'button';
+      update.className = 'button button-outline button-small';
+      update.setAttribute('data-cost-review-update', '');
+      update.addEventListener('click', function () { resolveCostReview(item.id, 'update'); });
+      var keep = document.createElement('button');
+      keep.type = 'button';
+      keep.className = 'button button-quiet button-small';
+      keep.textContent = 'Giữ số cũ';
+      keep.setAttribute('data-cost-review-keep', '');
+      keep.addEventListener('click', function () { resolveCostReview(item.id, 'keep'); });
+      var remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'button button-quiet button-small';
+      remove.textContent = 'Bỏ khoản này';
+      remove.setAttribute('data-cost-review-remove', '');
+      remove.addEventListener('click', function () { resolveCostReview(item.id, 'remove'); });
+      actions.appendChild(update);
+      actions.appendChild(keep);
+      actions.appendChild(remove);
+      panel.appendChild(reason);
+      panel.appendChild(actions);
+      row.appendChild(panel);
+    }
+    return { status: status, panel: panel };
+  }
+
+  function renderCostProvenance(item) {
+    var controls = ensureCostReviewControls(item);
+    if (!controls) return null;
+    var status = controls.status;
+    var panel = controls.panel;
+    var amount = current.costs[item.id];
+    var meta = current.costMeta && current.costMeta[item.id];
+    status.className = 'cost-provenance';
+    panel.hidden = true;
+    panel.className = 'cost-review-panel';
+    if (amount === null) {
+      status.hidden = true;
+      status.textContent = '';
+      return null;
+    }
+    status.hidden = false;
+    if (!meta || meta.source === 'legacy') {
+      status.textContent = 'Khoản lưu cũ · chưa ghi nguồn. Dạo Việt giữ nguyên, không tự cập nhật hoặc xoá.';
+      return null;
+    }
+    if (meta.source !== 'calculator') {
+      status.textContent = 'Bạn nhập · Dạo Việt không tự đổi hoặc xoá khoản này.';
+      return null;
+    }
+    var review = getCostReview(item);
+    var basis = current.costBasis[item.id] || item.defaultBasis;
+    var amountLabel = money(amount) + amountUnit(item.id, basis);
+    if (!review) {
+      status.textContent = 'Ước tính Dạo Việt · ' + amountLabel + ' · đầu vào đang khớp.';
+      return null;
+    }
+    panel.hidden = false;
+    var reasonNode = panel.querySelector('[data-cost-review-reason]');
+    var update = panel.querySelector('[data-cost-review-update]');
+    var keep = panel.querySelector('[data-cost-review-keep]');
+    var remove = panel.querySelector('[data-cost-review-remove]');
+    var estimate = currentCostEstimate(item);
+    panel.classList.toggle('is-kept', review.kept);
+    if (review.kept) {
+      status.textContent = 'Đã giữ số cũ · Ước tính Dạo Việt · ' + amountLabel + '.';
+      reasonNode.textContent = 'Bạn đã chọn giữ số cũ. ' + review.reason + ' Khoản này vẫn được cộng vào tổng đã biết, nhưng tổng có chứa số liệu đầu vào cũ.';
+      keep.hidden = true;
+    } else {
+      status.textContent = 'Cần rà soát · Ước tính Dạo Việt · ' + amountLabel + '.';
+      reasonNode.textContent = review.reason + ' Số cũ vẫn được lưu nhưng đang loại khỏi tổng cho đến khi bạn chọn cập nhật, giữ hoặc bỏ. Nếu đây là khoản đã thanh toán/đặt cọc, hãy nhập số thực tế thay vì xoá.';
+      keep.hidden = false;
+    }
+    update.disabled = !estimate.available;
+    update.textContent = estimate.clear
+      ? 'Cập nhật · để trống (không có vé nguồn)'
+      : estimate.available
+        ? 'Cập nhật thành ' + money(estimate.amount) + amountUnit(item.id, estimate.basis)
+        : 'Chưa có số mới để cập nhật';
+    update.title = estimate.available ? (estimate.reason || '') : estimate.reason;
+    return review;
+  }
+
+  function resolveCostReview(costId, action) {
+    var item = COST_ITEMS.find(function (candidate) { return candidate.id === costId; });
+    var review = item && getCostReview(item);
+    if (!item || !review) return;
+    var meta = current.costMeta[costId];
+    if (action === 'keep') {
+      meta.keptFor = review.signature;
+      renderBudget();
+      scheduleDraftSave();
+      showNotice('Đã giữ ' + item.label.toLowerCase() + ' ở số cũ. Số này vẫn được cộng nhưng tổng sẽ ghi rõ có khoản giữ từ đầu vào cũ.');
+      return;
+    }
+    if (action === 'remove') {
+      if (!window.confirm('Bỏ ' + item.label.toLowerCase() + ' (' + money(current.costs[costId]) + ') khỏi dự toán? Nếu đây là khoản đã thanh toán hoặc đặt cọc, hãy giữ số thực tế bằng cách nhập lại thay vì xoá.')) return;
+      current.costs[costId] = null;
+      current.costMeta[costId] = { source: 'none', calculator: '', snapshot: null, keptFor: '', appliedAmount: null };
+      byId(item.input).value = '';
+      renderBudget();
+      scheduleDraftSave();
+      showNotice('Đã bỏ riêng khoản ước tính khỏi dự toán theo yêu cầu của bạn.');
+      return;
+    }
+    if (action === 'update') {
+      var estimate = currentCostEstimate(item);
+      if (!estimate.available) return;
+      var oldValue = money(current.costs[costId]) + amountUnit(costId, current.costBasis[costId]);
+      var newValue = estimate.clear ? 'để trống (không có vé nguồn; không đồng nghĩa miễn phí)' : money(estimate.amount) + amountUnit(costId, estimate.basis);
+      if (!window.confirm('Cập nhật ' + item.label.toLowerCase() + ' từ ' + oldValue + ' thành ' + newValue
+        + ' theo đầu vào hiện tại? Khoản cũ chỉ thay đổi sau khi bạn xác nhận.')) return;
+      current.costs[costId] = estimate.clear ? null : estimate.amount;
+      if (estimate.clear) {
+        current.costMeta[costId] = { source: 'none', calculator: '', snapshot: null, keptFor: '', appliedAmount: null };
+      } else {
+        current.costBasis[costId] = estimate.basis;
+        current.costMeta[costId] = {
+          source: 'calculator', calculator: estimate.calculator,
+          snapshot: sanitizeCostSnapshot(estimate.calculator, currentCostSnapshot(estimate.calculator)),
+          keptFor: '', appliedAmount: estimate.amount
+        };
+      }
+      byId(item.input).value = estimate.clear ? '' : String(estimate.amount);
+      var basis = byId('cost-basis-' + item.id);
+      if (basis && !estimate.clear) basis.value = estimate.basis;
+      renderBudget();
+      scheduleDraftSave();
+      showNotice(estimate.clear
+        ? 'Đã cập nhật theo lịch hiện tại: không còn vé có giá nguồn nên khoản này được để trống, không ghi là 0 đồng hoặc miễn phí.'
+        : 'Đã cập nhật ' + item.label.toLowerCase() + ' theo đầu vào hiện tại.');
+    }
+  }
+
+  function renderDatanlaReview(review) {
+    if (!nodes.datanlaReview) return;
+    review = review || null;
+    nodes.datanlaReview.hidden = !review;
+    nodes.datanlaReview.classList.toggle('is-kept', Boolean(review && review.kept));
+    nodes.removeDatanlaEstimate.hidden = !current.datanlaEstimate || Boolean(review);
+    if (!review) return;
+    var savedEstimate = storedDatanlaEstimate();
+    var savedAmount = savedEstimate ? savedEstimate.total : current.datanlaEstimate.appliedTotal;
+    if (review.kept) {
+      nodes.datanlaReviewReason.textContent = 'Đã giữ ước tính cũ ' + money(savedAmount) + '. ' + review.reason
+        + ' Khoản này vẫn được cộng vào tổng đã biết; tổng không phải ước tính đã cập nhật hoàn toàn.';
+      nodes.datanlaReviewKeep.hidden = true;
+    } else {
+      nodes.datanlaReviewReason.textContent = 'Cần rà soát. Ước tính cũ ' + money(savedAmount) + ' vẫn được lưu nhưng đang loại khỏi tổng. ' + review.reason
+        + ' Chọn cập nhật, giữ hoặc bỏ; không có thao tác nào tự thay đổi số tiền.';
+      nodes.datanlaReviewKeep.hidden = false;
+    }
+    var formEstimate = readDatanlaFormEstimate();
+    nodes.datanlaReviewUpdate.disabled = !formEstimate || !nodes.datanlaNoDuplicate.checked;
+    nodes.datanlaReviewUpdate.textContent = formEstimate
+      ? 'Cập nhật thành ' + money(formEstimate.total)
+      : 'Nhập hạng giá hợp lệ để cập nhật';
+    nodes.datanlaReviewRemove.hidden = false;
+  }
+
+  function keepDatanlaEstimate() {
+    var review = currentDatanlaReview();
+    if (!review) return;
+    current.datanlaEstimate.keptFor = review.signature;
+    renderBudget();
+    scheduleDraftSave();
+    showNotice('Đã giữ số Datanla cũ. Khoản này vẫn được cộng nhưng tổng sẽ ghi rõ có số liệu theo đầu vào cũ.');
+  }
+
   function applyFuelEstimate() {
     var total = validMoney(nodes.applyFuelEstimate.dataset.estimate);
     if (total === null || nodes.applyFuelEstimate.disabled) return;
-    if (current.costs.fuel !== null && !window.confirm('Thay khoản Nhiên liệu hiện tại (' + money(current.costs.fuel) + ') bằng ước tính ' + money(total) + '? Bạn có thể sửa lại sau.')) return;
+    if (current.costs.fuel !== null && !window.confirm('Thay khoản Nhiên liệu hiện tại (' + money(current.costs.fuel) + ') bằng ước tính ' + money(total) + '? Nếu đây là khoản đã thanh toán/đặt cọc hoặc đã xác nhận, hãy huỷ và giữ số thực tế. Chỉ thay sau khi bạn xác nhận; số hiện tại được giữ nếu huỷ.')) return;
     current.costs.fuel = total;
     current.costBasis.fuel = 'shared';
+    current.costMeta.fuel = { source: 'calculator', calculator: 'fuel', snapshot: currentCostSnapshot('fuel'), keptFor: '', appliedAmount: total };
     byId('cost-fuel').value = String(total);
     byId('cost-basis-fuel').value = 'shared';
     renderBudget();
     scheduleDraftSave();
-    showNotice('Đã ghi riêng ước tính nhiên liệu. Phí đường, gửi xe và chi phí đi lại khác vẫn là các khoản riêng; quãng đường phải do bạn kiểm tra trên Google Maps.');
+    showNotice('Đã ghi riêng ước tính nhiên liệu. Dạo Việt sẽ báo Cần rà soát nếu quãng đường, mức tiêu hao hoặc giá/L đổi.');
   }
 
   function applyStayEstimate() {
     var total = validMoney(nodes.applyStayEstimate.dataset.estimate);
     if (total === null || nodes.applyStayEstimate.disabled) return;
-    if (current.costs.stay !== null && !window.confirm('Thay tổng lưu trú hiện tại (' + money(current.costs.stay) + ') bằng ước tính ' + money(total) + '? Bạn có thể sửa lại sau.')) return;
+    if (current.costs.stay !== null && !window.confirm('Thay tổng lưu trú hiện tại (' + money(current.costs.stay) + ') bằng ước tính ' + money(total) + '? Nếu đây là khoản đã thanh toán/đặt cọc hoặc đã xác nhận, hãy huỷ và giữ số thực tế. Chỉ thay sau khi bạn xác nhận; số hiện tại được giữ nếu huỷ.')) return;
     current.costs.stay = total;
     current.costBasis.stay = 'shared';
+    current.costMeta.stay = { source: 'calculator', calculator: 'stay', snapshot: currentCostSnapshot('stay'), keptFor: '', appliedAmount: total };
     byId('cost-stay').value = String(total);
     byId('cost-basis-stay').value = 'shared';
     renderBudget();
     scheduleDraftSave();
-    showNotice('Đã ghi tổng phòng × đêm vào dự toán cho cả nhóm. Giá phòng do bạn nhập; chưa gồm phụ phí nếu chưa tính.');
+    showNotice('Đã ghi tổng phòng × đêm vào dự toán. Dạo Việt sẽ báo Cần rà soát nếu số phòng, đêm hoặc giá/phòng/đêm đổi.');
   }
 
   function applyTicketEstimate() {
     var perPerson = validMoney(nodes.applyTicketEstimate.dataset.estimate);
     if (perPerson === null || nodes.applyTicketEstimate.disabled) return;
-    if (current.costs.entry !== null && !window.confirm('Thay khoản Vé tham quan hiện tại (' + money(current.costs.entry) + ') bằng tổng đơn giá chuẩn ' + money(perPerson) + '/người? Bạn có thể sửa lại sau.')) return;
+    if (current.costs.entry !== null && !window.confirm('Thay khoản Vé tham quan hiện tại (' + money(current.costs.entry) + ') bằng tổng đơn giá chuẩn ' + money(perPerson) + '/người? Chỉ thay sau khi bạn xác nhận; số hiện tại được giữ nếu huỷ.')) return;
     current.costs.entry = perPerson;
     current.costBasis.entry = 'person';
+    current.costMeta.entry = { source: 'calculator', calculator: 'ticket', snapshot: currentCostSnapshot('ticket'), keptFor: '', appliedAmount: perPerson };
     byId('cost-entry').value = String(perPerson);
     byId('cost-basis-entry').value = 'person';
     renderBudget();
     scheduleDraftSave();
-    showNotice('Đã ghi giá vé theo đơn giá/người vào dự toán. Miễn/giảm, phí gửi xe và dịch vụ khác chưa tính.');
+    showNotice('Đã ghi giá vé chuẩn theo đơn giá/người. Dạo Việt sẽ báo Cần rà soát khi danh sách vé trong lịch thay đổi.');
   }
 
   function applyDatanlaEstimate() {
     var estimate = readDatanlaFormEstimate();
     if (!estimate || !nodes.datanlaNoDuplicate.checked) return;
+    captureDatanlaFormState();
+    if (current.datanlaEstimate && !window.confirm('Cập nhật dòng Datanla đang lưu (' + money(current.datanlaEstimate.appliedTotal) + ') thành ' + money(estimate.total)
+      + ' theo phương án và số khách hiện tại? Dòng cũ được giữ nếu bạn huỷ.')) return;
     current.datanlaEstimate = {
       offerId: estimate.offerId,
       adults: estimate.adultCount,
-      children: estimate.childCount
+      children: estimate.childCount,
+      snapshot: sanitizeDatanlaSnapshot(currentDatanlaSnapshot(estimate.offerId, estimate.adultCount, estimate.childCount)),
+      appliedTotal: estimate.total,
+      keptFor: '',
+      legacyUnknownSnapshot: false
     };
     renderDatanlaEstimate();
     renderBudget();
     scheduleDraftSave();
-    showNotice('Đã thêm riêng ước tính giá Datanla cho ' + estimate.pricedGuestCount + ' khách có hạng giá. Không ghi đè các dòng chi phí chung; hãy tránh nhập trùng các khoản Datanla ở đó.');
+    showNotice('Đã thêm riêng ước tính giá Datanla cho ' + estimate.pricedGuestCount + ' khách có hạng giá. Các khoản chung không bị ghi đè; khách chưa phân hạng vẫn cần kiểm tra riêng.');
   }
 
   function removeDatanlaEstimate() {
+    if (!current.datanlaEstimate) return;
+    var saved = storedDatanlaEstimate();
+    if (!window.confirm('Bỏ ước tính Datanla đang lưu (' + money(saved ? saved.total : current.datanlaEstimate.appliedTotal) + ') khỏi dự toán? Nếu đây là khoản đã thanh toán/đặt cọc, hãy ghi số thực tế vào khoản phù hợp thay vì xoá.')) return;
     current.datanlaEstimate = null;
     renderDatanlaEstimate();
     renderBudget();
     scheduleDraftSave();
-    showNotice('Đã bỏ dòng ước tính giá Datanla khỏi tổng đã biết.');
+    showNotice('Đã bỏ dòng ước tính Datanla khỏi dự toán theo yêu cầu của bạn.');
   }
 
   function renderBudget() {
     renderVerifiedTickets();
     renderDatanlaEstimate();
-    var calculation = STAGE3.calculateBudget(current.costs, current.costBasis, current.travellers, current.budget, COST_ITEMS);
-    var datanlaEstimate = currentDatanlaEstimate();
+
+    var costReviews = Object.create(null);
+    var pendingReviews = [];
+    var keptReviews = [];
+    COST_ITEMS.forEach(function (item) {
+      var review = renderCostProvenance(item);
+      if (!review) return;
+      costReviews[item.id] = review;
+      if (review.required) pendingReviews.push({ item: item, review: review });
+      else if (review.kept) keptReviews.push({ item: item, review: review });
+    });
+
+    var datanlaReview = currentDatanlaReview();
+    renderDatanlaReview(datanlaReview);
+    if (datanlaReview && datanlaReview.required) pendingReviews.push({ item: null, review: datanlaReview, datanla: true });
+    else if (datanlaReview && datanlaReview.kept) keptReviews.push({ item: null, review: datanlaReview, datanla: true });
+
+    // Leave every saved amount untouched; exclude only unresolved calculator estimates from the displayed sum.
+    var includedCosts = Object.assign({}, current.costs);
+    pendingReviews.forEach(function (entry) {
+      if (entry.item) includedCosts[entry.item.id] = null;
+    });
+    var calculation = STAGE3.calculateBudget(includedCosts, current.costBasis, current.travellers, current.budget, COST_ITEMS);
+    var liveDatanlaEstimate = currentDatanlaEstimate();
+    var savedDatanlaEstimate = datanlaReview ? storedDatanlaEstimate() : null;
+    var includedDatanlaEstimate = null;
+    if (current.datanlaEstimate && !(datanlaReview && datanlaReview.required)) {
+      includedDatanlaEstimate = datanlaReview && datanlaReview.kept ? savedDatanlaEstimate : liveDatanlaEstimate;
+    }
+
     var missing = calculation.missing.slice();
-    if (datanlaEstimate && datanlaEstimate.unpricedGuestCount > 0) {
+    if (datanlaReview && datanlaReview.required) missing.push({ label: 'Datanla cần rà soát' });
+    var missingInputs = calculation.missing.filter(function (entry) {
+      return !(costReviews[entry.id] && costReviews[entry.id].required);
+    }).map(function (entry) { return entry.label.toLowerCase(); });
+    var reviewLabels = pendingReviews.map(function (entry) {
+      return entry.datanla ? 'ước tính Datanla' : entry.item.label.toLowerCase();
+    });
+    if (includedDatanlaEstimate && includedDatanlaEstimate.unpricedGuestCount > 0) {
       missing.push({ label: 'khách Datanla chưa phân hạng giá' });
     }
-    var hasCosts = calculation.hasCosts || Boolean(datanlaEstimate);
+    var hasCosts = calculation.hasCosts || Boolean(includedDatanlaEstimate);
     var total = calculation.total;
-    if (datanlaEstimate) {
+    if (includedDatanlaEstimate) {
       total = calculation.hasCosts
-        ? (calculation.total === null ? null : calculation.total + datanlaEstimate.total)
-        : datanlaEstimate.total;
+        ? (calculation.total === null ? null : calculation.total + includedDatanlaEstimate.total)
+        : includedDatanlaEstimate.total;
       if (total !== null && (!Number.isFinite(total) || total > 1000000000000)) total = null;
     }
+    var pendingCount = pendingReviews.length;
+    var keptCount = keptReviews.length;
     var perPerson = total === null ? null : total / current.travellers;
     var remainingOnKnownCosts = total === null || current.budget === null ? null : current.budget - total;
-    nodes.budgetTotal.textContent = !hasCosts ? 'Chưa có số liệu' : total === null ? 'Không thể cộng' : money(total);
+    var totalLabel = pendingCount
+      ? 'Tổng tạm thời · không gồm ' + pendingCount + ' khoản Cần rà soát'
+      : keptCount
+        ? 'Tổng đã biết · có ' + keptCount + ' khoản giữ số cũ'
+        : 'Tổng các khoản đã có số liệu';
+    if (nodes.budgetTotalLabel) nodes.budgetTotalLabel.textContent = totalLabel;
+    nodes.budgetTotal.textContent = !hasCosts
+      ? (pendingCount ? 'Cần rà soát khoản đã lưu' : 'Chưa có số liệu')
+      : total === null ? 'Không thể cộng' : money(total);
     nodes.budgetPerPerson.textContent = total === null
-      ? 'Chưa tính bình quân'
-      : money(perPerson) + ' / người' + (missing.length ? ' · phần đã nhập' : '');
+      ? (pendingCount ? 'Chưa tính bình quân · có khoản cần rà soát' : 'Chưa tính bình quân')
+      : money(perPerson) + ' / người' + (missing.length || keptCount ? ' · phần đã biết' : '');
     nodes.budgetMeter.classList.toggle('is-over', remainingOnKnownCosts !== null && remainingOnKnownCosts < 0);
     var percentage = current.budget !== null && current.budget > 0 && total !== null ? Math.min(100, (total / current.budget) * 100) : 0;
     if (current.budget === 0 && hasCosts && total !== null && total > 0) percentage = 100;
     nodes.budgetMeterFill.style.width = percentage + '%';
     nodes.budgetMeter.setAttribute('aria-valuenow', String(Math.round(percentage)));
-    nodes.budgetMeter.setAttribute('aria-label', 'Tỷ lệ các khoản đã có số liệu so với mức trần; chưa gồm khoản thiếu');
+    nodes.budgetMeter.setAttribute('aria-label', 'Tỷ lệ phần dự chi đang tính so với mức trần; không gồm khoản cần rà soát hoặc còn thiếu');
     if (current.budget === null) {
-      nodes.budgetRemaining.textContent = 'Chưa đặt mức trần';
+      nodes.budgetRemaining.textContent = 'Chưa đặt mức trần' + (pendingCount ? ' · ' + pendingCount + ' khoản cần rà soát' : '');
     } else if (!hasCosts) {
-      nodes.budgetRemaining.textContent = 'Mức trần ' + money(current.budget) + ' · chi phí chưa nhập';
+      nodes.budgetRemaining.textContent = pendingCount
+        ? pendingCount + ' khoản cần rà soát; chưa có tổng tạm thời'
+        : 'Mức trần ' + money(current.budget) + ' · chi phí chưa nhập';
     } else if (total === null) {
       nodes.budgetRemaining.textContent = 'Không thể so sánh; kiểm tra số tiền';
     } else if (remainingOnKnownCosts < 0) {
-      nodes.budgetRemaining.textContent = 'Phần đã biết vượt ' + money(Math.abs(remainingOnKnownCosts))
-        + (missing.length ? ' · còn ' + missing.length + ' mục chưa rõ' : '');
-    } else if (missing.length) {
-      nodes.budgetRemaining.textContent = 'Còn tạm ' + money(remainingOnKnownCosts) + ' · thiếu ' + missing.length + ' mục';
+      nodes.budgetRemaining.textContent = 'Phần đang tính vượt ' + money(Math.abs(remainingOnKnownCosts))
+        + (missing.length ? ' · còn ' + missing.length + ' mục chưa rõ' : '')
+        + (pendingCount ? ' · loại ' + pendingCount + ' khoản cần rà soát' : '');
     } else {
-      nodes.budgetRemaining.textContent = 'Còn ' + money(remainingOnKnownCosts);
+      nodes.budgetRemaining.textContent = (missing.length ? 'Còn tạm ' : 'Còn ') + money(remainingOnKnownCosts)
+        + (missing.length ? ' · thiếu ' + missing.length + ' mục' : '')
+        + (pendingCount ? ' · loại ' + pendingCount + ' khoản cần rà soát' : '');
     }
-    nodes.missingCosts.textContent = missing.length
-      ? 'Chưa nhập/đối chiếu: ' + missing.map(function (entry) { return entry.label.toLowerCase(); }).join(', ') + '. Tổng hiện tại chỉ gồm khoản đã có số liệu; khoản trống không được tính là 0 đồng.'
-      : 'Đã có số liệu cho mọi mục trong bảng. Đây vẫn là dự toán, không phải báo giá hoặc cam kết giá.';
-    if (datanlaEstimate) {
-      var offer = STAGE4.DATANLA_PRICE_REFERENCE.offers.find(function (item) { return item.id === datanlaEstimate.offerId; });
+    var reviewNote = pendingCount
+      ? ' Số cũ của ' + pendingCount + ' khoản Cần rà soát vẫn được giữ nhưng không cộng vào tổng tạm thời; hãy chọn cập nhật, giữ hoặc bỏ từng khoản.'
+      : '';
+    var keptNote = keptCount
+      ? ' ' + keptCount + ' khoản bạn chọn giữ theo đầu vào cũ vẫn được cộng; tổng không phải ước tính đã cập nhật hoàn toàn.'
+      : '';
+    var missingMessages = [];
+    if (missingInputs.length) missingMessages.push('Chưa nhập/đối chiếu: ' + missingInputs.join(', ') + '. Khoản trống không được tính là 0 đồng.');
+    if (reviewLabels.length) missingMessages.push('Cần rà soát (chưa cộng): ' + reviewLabels.join(', ') + '.');
+    if (includedDatanlaEstimate && includedDatanlaEstimate.unpricedGuestCount > 0) {
+      missingMessages.push('Datanla: ' + includedDatanlaEstimate.unpricedGuestCount + ' khách chưa được phân hạng giá; không mặc định miễn phí.');
+    }
+    nodes.missingCosts.textContent = (missingMessages.length
+      ? missingMessages.join(' ')
+      : 'Đã có số liệu cho các mục đang tính. Đây vẫn là dự toán, không phải báo giá hoặc cam kết giá.') + reviewNote + keptNote;
+
+    if (current.datanlaEstimate) {
+      var summaryEstimate = datanlaReview ? savedDatanlaEstimate : liveDatanlaEstimate;
+      var offer = STAGE4.DATANLA_PRICE_REFERENCE.offers.find(function (item) { return item.id === current.datanlaEstimate.offerId; });
       nodes.datanlaBudgetSummary.hidden = false;
-      nodes.datanlaBudgetSummary.textContent = 'Ước tính Datanla riêng · ' + (offer ? offer.label : 'sản phẩm đã chọn') + ': '
-        + money(datanlaEstimate.total) + ' cho ' + datanlaEstimate.pricedGuestCount + ' khách có hạng giá'
-        + (datanlaEstimate.unpricedGuestCount ? '; ' + datanlaEstimate.unpricedGuestCount + ' khách chưa được tính, vẫn chưa rõ' : '')
-        + '. Không cộng lại khoản này ở các dòng vé/dịch vụ chung.';
+      nodes.datanlaBudgetSummary.textContent = (datanlaReview && datanlaReview.required ? 'Cần rà soát · ' : datanlaReview && datanlaReview.kept ? 'Đã giữ số cũ · ' : '')
+        + 'Ước tính Datanla riêng · ' + (offer ? offer.label : 'sản phẩm đã chọn') + ': '
+        + money(summaryEstimate ? summaryEstimate.total : current.datanlaEstimate.appliedTotal)
+        + ' cho ' + (summaryEstimate ? summaryEstimate.pricedGuestCount : current.datanlaEstimate.adults + current.datanlaEstimate.children) + ' khách có hạng giá'
+        + (summaryEstimate && summaryEstimate.unpricedGuestCount ? '; ' + summaryEstimate.unpricedGuestCount + ' khách chưa được tính, vẫn chưa rõ' : '')
+        + (datanlaReview && datanlaReview.required ? '. Đang loại khoản này khỏi tổng cho đến khi bạn chọn.' : datanlaReview && datanlaReview.kept ? '. Khoản được cộng theo số cũ bạn đã giữ.' : '. Không cộng lại khoản này ở các dòng vé/dịch vụ chung.');
     } else {
       nodes.datanlaBudgetSummary.hidden = true;
       nodes.datanlaBudgetSummary.textContent = '';
     }
+
     if (nodes.planBudgetNote) {
+      var qualification = reviewNote + keptNote;
       if (current.budget === null) {
-        nodes.planBudgetNote.textContent = 'Chưa đặt mức trần. Gợi ý chỉ dùng giá nguồn hoặc khoản bạn đã nhập; khoản chưa biết vẫn để trống.';
+        nodes.planBudgetNote.textContent = 'Chưa đặt mức trần. Gợi ý chỉ dùng giá nguồn hoặc khoản bạn đã nhập; khoản chưa biết vẫn để trống.' + qualification;
       } else if (!hasCosts) {
-        nodes.planBudgetNote.textContent = 'Chưa có chi phí đã biết để so với mức trần ' + money(current.budget) + '.';
+        nodes.planBudgetNote.textContent = (pendingCount
+          ? 'Chưa có tổng hiện hành vì có khoản cần rà soát; số cũ vẫn được giữ riêng.'
+          : 'Chưa có chi phí đã biết để so với mức trần ' + money(current.budget) + '.') + qualification;
       } else if (total === null) {
-        nodes.planBudgetNote.textContent = 'Chưa thể cộng phần chi phí đã biết; hãy kiểm tra các số đã nhập.';
+        nodes.planBudgetNote.textContent = 'Chưa thể cộng phần chi phí đang tính; hãy kiểm tra các số đã nhập.' + qualification;
       } else {
-        nodes.planBudgetNote.textContent = 'Đã biết ' + money(total) + ' / mức trần ' + money(current.budget)
-          + (remainingOnKnownCosts < 0 ? ' · phần đã biết đang vượt mức trần.' : '')
-          + (missing.length ? ' Còn ' + missing.length + ' khoản/nhóm khách chưa rõ; không thể kết luận chuyến đi nằm trong ngân sách.' : ' Số này vẫn là dự toán, không bảo đảm chi thực tế.');
+        nodes.planBudgetNote.textContent = 'Phần đang tính ' + money(total) + ' / mức trần ' + money(current.budget)
+          + (remainingOnKnownCosts < 0 ? ' · phần đang tính vượt mức trần.' : '')
+          + (missing.length ? ' Còn ' + missing.length + ' khoản/nhóm khách chưa rõ; không thể kết luận chuyến đi nằm trong ngân sách.' : ' Số này vẫn là dự toán, không bảo đảm chi thực tế.')
+          + qualification;
       }
     }
+
     nodes.printBudget.replaceChildren();
     var totalLine = document.createElement('p');
-    totalLine.textContent = 'Tổng dự chi đã biết: ' + (total === null ? (hasCosts ? 'không thể cộng trong giới hạn' : 'chưa có số liệu') : money(total))
+    totalLine.textContent = totalLabel + ': ' + (total === null ? (hasCosts ? 'không thể cộng trong giới hạn' : pendingCount ? 'chưa có tổng hiện hành' : 'chưa có số liệu') : money(total))
       + (current.budget === null ? '' : ' · Mức trần: ' + money(current.budget))
-      + (missing.length ? ' · còn ' + missing.length + ' khoản chưa nhập' : '');
+      + (missing.length ? ' · còn ' + missing.length + ' mục chưa đủ số liệu/đang rà soát' : '');
     var perPersonLine = document.createElement('p');
-    perPersonLine.textContent = total === null ? 'Bình quân/người: chưa tính.' : 'Bình quân trên phần đã biết: ' + money(perPerson) + '/người.';
+    perPersonLine.textContent = total === null ? 'Bình quân/người: chưa tính.' : 'Bình quân trên phần đang tính: ' + money(perPerson) + '/người.';
     nodes.printBudget.appendChild(totalLine);
     nodes.printBudget.appendChild(perPersonLine);
     calculation.entries.filter(function (entry) { return entry.amount !== null; }).forEach(function (entry) {
       var line = document.createElement('p');
+      var meta = current.costMeta[entry.id];
+      var provenance = meta && meta.source === 'calculator' ? ' · Ước tính Dạo Việt' : meta && meta.source === 'manual' ? ' · Bạn nhập' : ' · nguồn chưa ghi';
       line.textContent = entry.label + ': ' + money(entry.amount) + (entry.basis === 'person' ? '/người' : ' cho cả nhóm')
-        + ' · cộng vào nhóm ' + money(entry.groupTotal);
+        + ' · cộng vào nhóm ' + money(entry.groupTotal) + provenance;
       nodes.printBudget.appendChild(line);
     });
-    if (datanlaEstimate) {
+    pendingReviews.forEach(function (entry) {
+      var line = document.createElement('p');
+      if (entry.datanla) {
+        var staleEstimate = storedDatanlaEstimate();
+        line.textContent = 'CẦN RÀ SOÁT · Datanla: ' + money(staleEstimate ? staleEstimate.total : current.datanlaEstimate.appliedTotal)
+          + ' · đang loại khỏi tổng. ' + entry.review.reason;
+      } else {
+        var unit = current.costBasis[entry.item.id] === 'person' ? '/người' : ' cho cả nhóm';
+        line.textContent = 'CẦN RÀ SOÁT · ' + entry.item.label + ': ' + money(current.costs[entry.item.id]) + unit
+          + ' · đang loại khỏi tổng. ' + entry.review.reason;
+      }
+      nodes.printBudget.appendChild(line);
+    });
+    keptReviews.forEach(function (entry) {
+      var line = document.createElement('p');
+      if (entry.datanla) {
+        var keptEstimate = storedDatanlaEstimate();
+        line.textContent = 'ĐÃ GIỮ SỐ CŨ · Datanla: ' + money(keptEstimate ? keptEstimate.total : current.datanlaEstimate.appliedTotal)
+          + ' · vẫn cộng vào tổng. ' + entry.review.reason;
+      } else {
+        var unit = current.costBasis[entry.item.id] === 'person' ? '/người' : ' cho cả nhóm';
+        line.textContent = 'ĐÃ GIỮ SỐ CŨ · ' + entry.item.label + ': ' + money(current.costs[entry.item.id]) + unit
+          + ' · vẫn cộng vào tổng. ' + entry.review.reason;
+      }
+      nodes.printBudget.appendChild(line);
+    });
+    if (includedDatanlaEstimate) {
       var datanlaLine = document.createElement('p');
-      datanlaLine.textContent = 'Datanla · ' + datanlaEstimate.label + ': ' + money(datanlaEstimate.total)
-        + ' cho ' + datanlaEstimate.pricedGuestCount + ' khách có hạng giá'
-        + (datanlaEstimate.unpricedGuestCount ? '; ' + datanlaEstimate.unpricedGuestCount + ' khách chưa được tính.' : '.');
+      datanlaLine.textContent = 'Datanla · ' + includedDatanlaEstimate.label + ': ' + money(includedDatanlaEstimate.total)
+        + ' cho ' + includedDatanlaEstimate.pricedGuestCount + ' khách có hạng giá'
+        + (includedDatanlaEstimate.unpricedGuestCount ? '; ' + includedDatanlaEstimate.unpricedGuestCount + ' khách chưa được tính.' : '.')
+        + (datanlaReview && datanlaReview.kept ? ' · số cũ được giữ theo lựa chọn của bạn.' : ' · Ước tính Dạo Việt.');
       nodes.printBudget.appendChild(datanlaLine);
     }
     var missingLine = document.createElement('p');
-    missingLine.textContent = missing.length
-      ? 'Chưa nhập (không tính là miễn phí): ' + missing.map(function (entry) { return entry.label.toLowerCase(); }).join(', ') + '.'
-      : 'Các mục dự chi đều đã được nhập hoặc xác nhận là 0.';
+    var printMissingMessages = [];
+    if (missingInputs.length) printMissingMessages.push('Chưa nhập/đối chiếu (không tính là miễn phí): ' + missingInputs.join(', ') + '.');
+    if (reviewLabels.length) printMissingMessages.push('CẦN RÀ SOÁT · chưa cộng vào tổng: ' + reviewLabels.join(', ') + '.');
+    if (includedDatanlaEstimate && includedDatanlaEstimate.unpricedGuestCount > 0) {
+      printMissingMessages.push('Datanla: ' + includedDatanlaEstimate.unpricedGuestCount + ' khách chưa được phân hạng giá.');
+    }
+    missingLine.textContent = printMissingMessages.length
+      ? printMissingMessages.join(' ')
+      : 'Các mục đang tính đều đã được nhập hoặc xác nhận là 0.';
     nodes.printBudget.appendChild(missingLine);
   }
 
@@ -2523,7 +3189,7 @@
       });
     });
     var datanlaEstimate = currentDatanlaEstimate();
-    if (datanlaEstimate && datanlaEstimate.unpricedGuestCount === 0) {
+    if (datanlaEstimate && !currentDatanlaReview() && !datanlaEstimate.partySizeMismatch && datanlaEstimate.unpricedGuestCount === 0) {
       knownCostPerPersonByKey['dalat:datanla'] = datanlaEstimate.total / current.travellers;
     }
     return {
@@ -2640,7 +3306,7 @@
   function afterEdit(options) {
     options = options || {};
     scheduleDraftSave();
-    if (options.budget) renderBudget();
+    if (options.budget || options.itinerary) renderBudget();
     if (options.places) renderPlaces();
     if (options.itinerary) renderItinerary();
     if (options.saved) renderSavedTrips();
@@ -2816,6 +3482,7 @@
 
   function saveCurrentTrip() {
     syncPlanBasics();
+    captureDatanlaFormState();
     var title = current.title.trim() || 'Hành trình mới';
     current.title = title;
     if (!current.id) current.id = randomId();
@@ -3004,6 +3671,7 @@
       regionFilter = current.destination === 'both' ? 'all' : current.destination;
       renderPlaces();
       renderItinerary();
+      renderBudget();
       updateHotelSearch();
       scheduleDraftSave();
     });
@@ -3022,17 +3690,26 @@
       var basis = byId('cost-basis-' + item.id);
       input.addEventListener('input', function () {
         current.costs[item.id] = input.value === '' ? null : validMoney(input.value);
+        current.costMeta[item.id] = current.costs[item.id] === null
+          ? { source: 'none', calculator: '', snapshot: null, keptFor: '', appliedAmount: null }
+          : { source: 'manual', calculator: '', snapshot: null, keptFor: '', appliedAmount: null };
         renderBudget();
         scheduleDraftSave();
       });
       input.addEventListener('change', function () {
         current.costs[item.id] = input.value === '' ? null : validMoney(input.value);
         if (current.costs[item.id] !== null) input.value = String(current.costs[item.id]);
+        current.costMeta[item.id] = current.costs[item.id] === null
+          ? { source: 'none', calculator: '', snapshot: null, keptFor: '', appliedAmount: null }
+          : { source: 'manual', calculator: '', snapshot: null, keptFor: '', appliedAmount: null };
         renderBudget();
         scheduleDraftSave();
       });
       basis.addEventListener('change', function () {
         current.costBasis[item.id] = basis.value === 'person' ? 'person' : 'shared';
+        if (current.costs[item.id] !== null) {
+          current.costMeta[item.id] = { source: 'manual', calculator: '', snapshot: null, keptFor: '', appliedAmount: null };
+        }
         renderBudget();
         scheduleDraftSave();
       });
@@ -3049,6 +3726,7 @@
         current.fuel.pricePerL = finitePositiveNumber(nodes.fuelPrice.value, 10000000);
         current.fuel.roadDistanceKm = finitePositiveNumber(nodes.verifiedDistance.value, 100000);
         updateFuelEstimate();
+        renderBudget();
         scheduleDraftSave();
       });
       input.addEventListener('change', function () {
@@ -3059,20 +3737,33 @@
         if (current.fuel.pricePerL !== null) nodes.fuelPrice.value = String(current.fuel.pricePerL);
         if (current.fuel.roadDistanceKm !== null) nodes.verifiedDistance.value = String(current.fuel.roadDistanceKm);
         updateFuelEstimate();
+        renderBudget();
         scheduleDraftSave();
       });
     });
     nodes.applyFuelEstimate.addEventListener('click', applyFuelEstimate);
     nodes.applyStayEstimate.addEventListener('click', applyStayEstimate);
     nodes.applyTicketEstimate.addEventListener('click', applyTicketEstimate);
-    nodes.datanlaOffer.addEventListener('change', renderDatanlaEstimate);
-    [nodes.datanlaAdultCount, nodes.datanlaChildCount].forEach(function (input) {
-      input.addEventListener('input', renderDatanlaEstimate);
-      input.addEventListener('change', renderDatanlaEstimate);
+    nodes.datanlaOffer.addEventListener('change', function () {
+      captureDatanlaFormState();
+      renderBudget();
+      scheduleDraftSave();
     });
-    nodes.datanlaNoDuplicate.addEventListener('change', renderDatanlaEstimate);
+    [nodes.datanlaAdultCount, nodes.datanlaChildCount].forEach(function (input) {
+      function syncDatanlaInput() {
+        captureDatanlaFormState();
+        renderBudget();
+        scheduleDraftSave();
+      }
+      input.addEventListener('input', syncDatanlaInput);
+      input.addEventListener('change', syncDatanlaInput);
+    });
+    nodes.datanlaNoDuplicate.addEventListener('change', renderBudget);
     nodes.applyDatanlaEstimate.addEventListener('click', applyDatanlaEstimate);
     nodes.removeDatanlaEstimate.addEventListener('click', removeDatanlaEstimate);
+    nodes.datanlaReviewUpdate.addEventListener('click', applyDatanlaEstimate);
+    nodes.datanlaReviewKeep.addEventListener('click', keepDatanlaEstimate);
+    nodes.datanlaReviewRemove.addEventListener('click', removeDatanlaEstimate);
 
     document.querySelectorAll('input[name="pace"]').forEach(function (radio) {
       radio.addEventListener('change', function () {
