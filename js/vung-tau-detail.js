@@ -75,7 +75,6 @@
     } else {
       mapsSlot.innerHTML = `<a class="vtd-maps-link vtd-maps-search" href="${escapeHtml(searchUrl)}" target="_blank" rel="noopener noreferrer">Tìm trên Google Maps <span aria-hidden="true">→</span></a><span class="vtd-maps-hint">Tìm theo tên địa danh; kiểm tra đúng vị trí trước khi đi.</span>`;
     }
-    mapsSlot.insertAdjacentHTML("beforeend", `<div class="dv-action-row"><a href="vung-tau-3d.html#${encodeURIComponent(place.id)}">Xem địa danh này trong 3D →</a></div>`);
     mapsSlot.hidden = false;
   }
 

@@ -119,10 +119,12 @@
       var actions = el('div', 'region-actions');
       var explore = el('a', 'region-btn primary', 'Khám phá địa danh →');
       explore.href = region.pageUrl;
-      var threeD = el('a', 'region-btn', 'Khám phá 3D');
-      threeD.href = region.threeDUrl;
       actions.appendChild(explore);
-      actions.appendChild(threeD);
+      if (region.threeDUrl) {
+        var threeD = el('a', 'region-btn', 'Khám phá 3D');
+        threeD.href = region.threeDUrl;
+        actions.appendChild(threeD);
+      }
       body.appendChild(actions);
       card.appendChild(mediaLink);
       card.appendChild(body);

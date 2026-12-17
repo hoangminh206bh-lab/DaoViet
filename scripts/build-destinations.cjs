@@ -6,7 +6,7 @@ const write=(p,s)=>{const file=path.join(root,p);fs.mkdirSync(path.dirname(file)
 const ctx=vm.createContext({});ctx.window=ctx;
 for(const p of ['data/dalat.js','data/vung-tau.js'])vm.runInContext(read(p),ctx);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const urls=['','dalat.html','dalat-3d.html','vung-tau.html','vung-tau-3d.html','lap-ke-hoach.html','lienhe.html'];
+const urls=['','dalat.html','dalat-3d.html','vung-tau.html','lap-ke-hoach.html','lienhe.html'];
 let plannerPage=read('prototype-trip-planner/index.html');
 for(const [from,to] of [
  ['content="../"','content="./"'],
@@ -21,7 +21,7 @@ for(const [from,to] of [
  ['src="coordinate-utils.js?v=20261216-stage5"','src="prototype-trip-planner/coordinate-utils.js?v=20261216-stage5"'],
  ['src="stage3-utils.js?v=20261216-stage5"','src="prototype-trip-planner/stage3-utils.js?v=20261216-stage5"'],
  ['src="stage4-utils.js?v=20261216-stage5"','src="prototype-trip-planner/stage4-utils.js?v=20261216-stage5"'],
- ['src="planner.js?v=20261216-stage5-cost-review"','src="prototype-trip-planner/planner.js?v=20261216-stage5-cost-review"']
+ ['src="planner.js?v=20261216-stage5-cost-review-fallback"','src="prototype-trip-planner/planner.js?v=20261216-stage5-cost-review-fallback"']
 ]){
  if(!plannerPage.includes(from)) throw new Error('Trip planner root-route rewrite is out of date: '+from);
  plannerPage=plannerPage.split(from).join(to);

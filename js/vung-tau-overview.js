@@ -68,8 +68,10 @@
     }).join('');
     if (!uniquePlaces.length) list.innerHTML = '<p class="vt-empty">Không tìm thấy địa danh phù hợp. Thử tên khác hoặc chọn Tất cả.</p>';
     if (window.DAO_VIET_FAVORITES) window.DAO_VIET_FAVORITES.refresh();
-    groupTour.href = (dalat ? 'dalat-3d.html' : 'vung-tau-3d.html') + (dalat && activeGroup !== 'all' ? '?group='+encodeURIComponent(activeGroup):'');
-    groupTour.textContent = 'Khám phá 3D — ' + (dalat && activeGroup !== 'all' ? data.places.filter((place) => place.groupIds.includes(activeGroup)).length : data.places.length) + ' địa danh';
+    if (dalat && groupTour) {
+      groupTour.href = 'dalat-3d.html' + (activeGroup !== 'all' ? '?group='+encodeURIComponent(activeGroup):'');
+      groupTour.textContent = 'Khám phá 3D — ' + (activeGroup !== 'all' ? data.places.filter((place) => place.groupIds.includes(activeGroup)).length : data.places.length) + ' địa danh';
+    }
     status.textContent = activeGroup === 'all'
       ? `Đang xem tất cả ${uniquePlaces.length} địa danh.`
       : `Nhóm “${group ? group.name : ''}” · ${uniquePlaces.length} địa danh. Chọn “Tất cả” để xem lại đầy đủ.`;

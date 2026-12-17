@@ -17,7 +17,7 @@ diadanh.html             Khung trang chi tiết dùng chung (đọc ID từ URL)
 dia-danh/dalat/*.html    15 trang chi tiết Đà Lạt (sinh tự động)
 dia-danh/vung-tau/*.html 8 trang chi tiết Vũng Tàu (sinh tự động)
 dalat-3d.html            Tour 3D Đà Lạt (15 điểm)
-vung-tau-3d.html         Tour 3D Vũng Tàu (8 điểm)
+vung-tau-3d.html         Tour 3D Vũng Tàu cũ (giữ URL trực tiếp, ẩn khỏi luồng khám phá)
 vung-tau-diem-den.html   Trang điểm đến Vũng Tàu
 lap-ke-hoach.html        Lập lịch trình, nhập yêu thích và dự chi (lưu cục bộ)
 prototype-trip-planner/  Mã planner, CSS và tài liệu QA

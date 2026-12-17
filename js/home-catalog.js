@@ -101,7 +101,7 @@
     {
       id: 'vung-tau', name: 'Vũng Tàu',
       lead: 'Biển, mũi đá và di tích, từ Bãi Sau đến Đình Thắng Tam.',
-      pageUrl: 'vung-tau.html', threeDUrl: 'vung-tau-3d.html', detailPage: 'vung-tau-diem-den.html',
+      pageUrl: 'vung-tau.html', detailPage: 'vung-tau-diem-den.html',
       preferredPlaceId: 'mui-nghinh-phong', dataSrc: 'data/vung-tau.js?v=20261216-k0',
       readData: readVungTau,
       getGroupCount: function (data) {

@@ -17,12 +17,12 @@ assert.ok(gridMatch, 'static region links should be inside #region-grid');
 const staticGrid = gridMatch[0];
 const staticLinks = Array.from(staticGrid.matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*>([^<]*)<\/a>/g), (match) => ({ href: match[1], label: match[2].trim() }));
 assert.deepEqual(staticLinks.map((link) => link.href).sort(), [
-  'dalat-3d.html', 'dalat.html', 'vung-tau-3d.html', 'vung-tau.html'
-].sort(), 'no-JavaScript markup should contain overview and 3D tour links for both regions');
+  'dalat-3d.html', 'dalat.html', 'vung-tau.html'
+].sort(), 'no-JavaScript markup should contain both overview links and only the Đà Lạt 3D tour');
 staticLinks.forEach((link) => assert.ok(fs.existsSync(path.join(ROOT, link.href)), `static link target ${link.href} should exist`));
 assert.equal((staticGrid.match(/class="region-card home-static-region-card"/g) || []).length, 2);
 assert.ok(!/<script[^>]*>/.test(staticGrid), 'region links must be present in HTML, not injected by JavaScript');
-console.log('PASS: JavaScript-disabled homepage markup retains all four region links.');
+console.log('PASS: JavaScript-disabled homepage markup retains both region links and the Đà Lạt 3D tour.');
 
 class TestNode {
   constructor(tagName, text) {
@@ -69,7 +69,7 @@ function createEnvironment(blockedRegion) {
   const grid = new TestNode('div');
   const dalatCard = new TestNode('article');
   const vungTauCard = new TestNode('article');
-  const expectedHrefs = ['dalat.html', 'dalat-3d.html', 'vung-tau.html', 'vung-tau-3d.html'];
+  const expectedHrefs = ['dalat.html', 'dalat-3d.html', 'vung-tau.html'];
   expectedHrefs.slice(0, 2).forEach((href) => { const link = new TestNode('a', href); link.href = href; dalatCard.appendChild(link); });
   expectedHrefs.slice(2).forEach((href) => { const link = new TestNode('a', href); link.href = href; vungTauCard.appendChild(link); });
   const status = new TestNode('p', 'Chọn vùng đất để mở trang tổng quan hoặc trải nghiệm 3D.');
@@ -131,7 +131,7 @@ async function verifyFailure(blockedRegion) {
   await settle();
   assert.equal(env.grid.children.length, 3, `${blockedRegion} failure must not replace the two static region cards`);
   const actualHrefs = env.grid.children.slice(0, 2).flatMap((card) => card.children.map((link) => link.href));
-  assert.deepEqual(actualHrefs.sort(), env.expectedHrefs.slice().sort(), `${blockedRegion} failure must keep all four links`);
+  assert.deepEqual(actualHrefs.sort(), env.expectedHrefs.slice().sort(), `${blockedRegion} failure must keep all three links`);
   assert.match(env.status.textContent, /Chưa tải được dữ liệu/);
   assert.match(env.status.textContent, /vẫn dùng được/);
   assert.ok(env.status.children.some((child) => child.tagName === 'BUTTON' && child.textContent === 'Thử tải lại'));
@@ -150,7 +150,7 @@ async function verifySuccessfulRenderReplacesFallback() {
     node.children.forEach(collectLinks);
   }
   env.grid.children.forEach(collectLinks);
-  assert.ok(env.expectedHrefs.every((href) => dynamicHrefs.includes(href)), 'successful data render should retain all overview and 3D routes');
+  assert.deepEqual([...new Set(dynamicHrefs)].sort(), env.expectedHrefs.slice().sort(), 'dynamic routes should match the fallback and exclude the old Vũng Tàu tour');
   console.log('PASS: only a successful catalog render replaces the static fallback.');
 }
 

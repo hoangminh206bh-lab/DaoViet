@@ -3280,6 +3280,17 @@
     if (current.origin) summary += ' Điểm xuất phát chỉ dùng khi bạn chủ động mở Maps.';
     if (current.destination === 'both') summary += ' Chặng Đà Lạt–Vũng Tàu cần tự sắp xếp riêng.';
     showNotice(summary, '');
+    if (!isSingleDay && appliedStops > 0) {
+      var itineraryTitle = byId('itinerary-title');
+      if (itineraryTitle) {
+        itineraryTitle.setAttribute('tabindex', '-1');
+        itineraryTitle.focus({ preventScroll: true });
+        var titleBounds = itineraryTitle.getBoundingClientRect();
+        if (titleBounds.top < 0 || titleBounds.bottom + 100 > window.innerHeight) {
+          itineraryTitle.scrollIntoView({ behavior: 'instant', block: 'start', inline: 'nearest' });
+        }
+      }
+    }
   }
 
   function setManualPlanMode() {
