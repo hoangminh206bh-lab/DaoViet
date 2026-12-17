@@ -116,7 +116,7 @@ function validateData(data) {
 
     sourceRefsValid(place.sources, `${path}.sources`);
     validateVerification(place.verification, `${path}.verification`);
-    if (!Array.isArray(place.facts) || place.facts.length === 0) error(`${path}.facts`, 'must contain sourced facts or explicit editorial claims');
+    if (!Array.isArray(place.facts)) error(`${path}.facts`, 'must be an array; it may be empty when no confirmed visitor-facing fact is useful');
     (Array.isArray(place.facts) ? place.facts : []).forEach((fact, factIndex) => validateClaim(fact, `${path}.facts[${factIndex}]`));
 
     const address = place.location?.address;

@@ -247,7 +247,7 @@ function verifyAllSurfacesAndSeo() {
       assert.ok(footer.indexOf('id="sources-section"') < 0 && footer.indexOf('Nguồn ảnh &amp; giấy phép') < 0,
         `${item.file} should use the shared Dalat runtime to insert source disclosures before the footer divider`);
       assert.match(item.html, /css\/diadanh\.css\?v=20261216-footer1/);
-      assert.match(item.html, /js\/diadanh\.js\?v=20261216-footer1/);
+      assert.match(item.html, /js\/diadanh\.js\?v=20261216-k0/);
     }
   }
   assert.match(dalatRuntime, /sourceBox\.className = 'dv-credits dv-footer-sources'/);

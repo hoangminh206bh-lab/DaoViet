@@ -46,15 +46,15 @@
         ],
         "content": {
           "copyType": "editorial_draft",
-          "introduction": "Bãi Sau nằm dọc đường Thùy Vân, nơi công viên ven biển mới được chỉnh trang. Từ đây có thể đi bộ tới quảng trường Tam Thắng.",
-          "distinctiveness": "Một dải bờ biển phục vụ cả người đi dạo lẫn người xuống bãi, với đoạn có cứu hộ và đoạn chỉ để ngắm.",
+          "introduction": "Bãi Sau nằm dọc đường Thùy Vân, cạnh công viên ven biển. Có thể đi bộ dọc bờ rồi nối chuyến với quảng trường Tam Thắng.",
+          "distinctiveness": "Không gian kết hợp lối dạo ven biển và bãi cát; hãy xuống nước tại khu vực có hướng dẫn cứu hộ.",
           "experiences": [
             "Đi dọc công viên ven biển từ đầu tuyến Thùy Vân, rồi dừng ở đoạn bãi cát để nghe sóng.",
             "Đi bộ về phía quảng trường Tam Thắng để nhìn lại dải bờ từ phía thành phố.",
             "Ghé buổi sớm nếu muốn ngắm bình minh trên mặt biển trước khi đông khách."
           ],
           "preparation": [
-            "Xem cờ cảnh báo và nội quy niêm yết ở lối xuống bãi. Nội quy đã công bố năm 2024 nêu không tắm sau 17h và không tắm gần vùng có cờ đen; nên hỏi nhân viên cứu hộ trước khi xuống nước.",
+            "Trước khi xuống nước, xem cờ cảnh báo tại lối xuống và làm theo hướng dẫn cứu hộ. Một số đoạn từng có ao xoáy và dòng chảy xa bờ; tránh nơi có cảnh báo hoặc khi thời tiết bất lợi.",
             "Mang nước và đồ chống nắng."
           ]
         },
@@ -79,30 +79,6 @@
             "kind": "source_fact",
             "sourceIds": [
               "baovanhoa_thuy_van_2025"
-            ],
-            "verification": {
-              "status": "source_checked",
-              "checkedOn": "2026-12-15"
-            }
-          },
-          {
-            "id": "bai-sau-cuu-ho-quy-dinh",
-            "text": "Trung tâm quản lý khách du lịch TP Vũng Tàu cho biết (2024) Bãi Sau có ao xoáy và dòng rip. Nội quy niêm yết khi đó nêu không tắm sau 17h và không tắm gần vùng có cờ đen.",
-            "kind": "source_fact",
-            "sourceIds": [
-              "bai_sau_noi_quy_2024"
-            ],
-            "verification": {
-              "status": "source_checked",
-              "checkedOn": "2026-12-15"
-            }
-          },
-          {
-            "id": "bai-sau-cuu-ho-2026",
-            "text": "Dịp Tết dương lịch 2026, phường Vũng Tàu huy động cứu hộ trực tại Bãi Sau và cắm cờ hiệu ở ao xoáy, dòng chảy nguy hiểm.",
-            "kind": "source_fact",
-            "sourceIds": [
-              "sggp_phuong_vung_tau_cuu_ho_2026"
             ],
             "verification": {
               "status": "source_checked",
@@ -188,11 +164,11 @@
         ],
         "content": {
           "copyType": "editorial_draft",
-          "introduction": "Tháp Tam Thắng gồm nhiều trụ cao dần, hướng ra Bãi Sau và biển. Đứng xa để thấy dáng tháp cùng quảng trường, rồi đi lại gần để xem từng trụ.",
+          "introduction": "Tháp Tam Thắng đứng cạnh quảng trường bên Bãi Sau. Dáng các trụ hướng ra biển tạo điểm nhận diện trên tuyến dạo Thùy Vân.",
           "distinctiveness": "Công trình vừa là điểm nhìn ra biển, vừa là điểm hẹn của tuyến dạo Thùy Vân.",
           "experiences": [
             "Nhìn tháp từ đường Thùy Vân và từ lối đi ven biển để so sánh hai góc nhìn.",
-            "Ghé lúc chạng vạng để xem quảng trường lên đèn."
+            "Ghé lúc chiều muộn khi nắng dịu để ngắm quảng trường và biển."
           ],
           "preparation": [
             "Đi theo lối mở cho khách và tôn trọng khu vực có rào chắn hoặc sự kiện."
@@ -212,19 +188,6 @@
           }
         },
         "facts": [
-          {
-            "id": "tam-thang-opening-date",
-            "text": "Quảng trường Tam Thắng khánh thành ngày 2/9/2025; dự án chỉnh trang trục Thùy Vân (gồm khu tháp và công viên ven biển) khánh thành ngày 19/12/2025.",
-            "kind": "source_fact",
-            "sourceIds": [
-              "baovanhoa_tam_thang_quoc_khanh",
-              "baovanhoa_thuy_van_2025"
-            ],
-            "verification": {
-              "status": "source_checked",
-              "checkedOn": "2026-12-15"
-            }
-          },
           {
             "id": "tam-thang-pillar-count-height",
             "text": "Tháp có 143 trụ với độ cao tăng dần, gợi hình ba mũi thuyền hướng ra biển.",
@@ -288,7 +251,7 @@
         },
         "practicalInfo": {
           "openingHours": {
-            "text": "Chưa xác nhận giờ hiện hành. Một nguồn ghi 7:00–17:00 mỗi ngày, có nghỉ trưa. Trang Bảo tàng – Thư viện BR–VT (nội dung cũ) ghi 8:00–17:00 từ thứ 3 đến Chủ nhật. Nên hỏi đơn vị quản lý trước khi đi.",
+            "text": "Giờ tham quan chưa thống nhất giữa các nguồn. Donatourist ghi 7:00–17:00 trong bài tháng 02/2026; trang Bảo tàng – Thư viện cũ ghi 8:00–17:00 từ thứ Ba đến Chủ nhật. Xác nhận với đơn vị quản lý trước khi đi.",
             "kind": "source_fact",
             "sourceIds": [
               "donatourist_bach_dinh_2026",
@@ -315,14 +278,14 @@
               ],
               "verification": {
                 "status": "source_checked",
-                "checkedOn": "2026-12-15",
-                "note": "Phí vé theo văn bản gốc đã đọc (Nghị quyết 29/2026/NQ-HĐND, Điều 2.2); không gồm phí gửi xe. Mức 15.000 đồng trong bài du lịch 2025–2026 không còn dùng làm giá hiện hành. Chưa xác nhận tại chỗ với đơn vị quản lý."
+                "checkedOn": "2026-12-16",
+                "note": "Đối chiếu trực tiếp Nghị quyết 29/2026/NQ-HĐND, Điều 2.2: 30.000 đồng/người/lượt, hiệu lực từ 01/10/2026 theo Điều 6.1; không gồm phí gửi xe. Chưa xác nhận tại chỗ với đơn vị quản lý."
               }
             }
           ],
           "rules": [
             {
-              "text": "Gửi xe (không thuộc phí vé): khoảng 10.000 đồng/xe máy, 30.000–50.000 đồng/ô tô theo Donatourist (2/2026).",
+              "text": "Donatourist ghi phí gửi xe khoảng 10.000 đồng/xe máy và 30.000–50.000 đồng/ô tô trong bài tháng 02/2026. Đây là khoản riêng ngoài vé tham quan và chưa xác nhận hiện hành; hỏi giá tại điểm gửi xe.",
               "kind": "source_fact",
               "sourceIds": [
                 "donatourist_bach_dinh_2026"
@@ -342,8 +305,8 @@
               ],
               "verification": {
                 "status": "source_checked",
-                "checkedOn": "2026-12-15",
-                "note": "Đối chiếu văn bản gốc: Nghị quyết 29/2026/NQ-HĐND, Điều 3 (Công báo TP.HCM số 303+304, 01/10/2026). Bản PDF là chữ quét nhận dạng, nên đối chiếu lại số điều khi cần. Tóm tắt báo chí 27/8/2026 chỉ dùng để đối chiếu. Cách áp dụng tại quầy chưa xác nhận."
+                "checkedOn": "2026-12-16",
+                "note": "Đối chiếu trực tiếp Nghị quyết 29/2026/NQ-HĐND, Điều 3 (Công báo TP.HCM số 303+304, 01/10/2026). Cách áp dụng tại quầy và giấy tờ cần xuất trình chưa xác nhận."
               }
             }
           ],
@@ -397,7 +360,7 @@
         "facts": [
           {
             "id": "bach-dinh-build-years",
-            "text": "Wikipedia tiếng Việt ghi Bạch Dinh khởi công năm 1898 và hoàn thành năm 1902; tên Villa Blanche theo tên vợ Toàn quyền Paul Doumer.",
+            "text": "Bạch Dinh khởi công năm 1898 và hoàn thành năm 1902; tên Villa Blanche theo tên vợ Toàn quyền Paul Doumer.",
             "kind": "source_fact",
             "sourceIds": [
               "vi_wiki_bach_dinh"
@@ -430,33 +393,6 @@
             "verification": {
               "status": "source_checked",
               "checkedOn": "2026-12-15"
-            }
-          },
-          {
-            "id": "bach-dinh-construction-period",
-            "text": "Donatourist (2/2026) mô tả Bạch Dinh theo phong cách châu Âu cổ điển.",
-            "kind": "source_fact",
-            "sourceIds": [
-              "donatourist_bach_dinh_2026",
-              "vi_wiki_bach_dinh"
-            ],
-            "verification": {
-              "status": "source_checked",
-              "checkedOn": "2026-12-15",
-              "note": "Theo Donatourist (2/2026) và Wikipedia tiếng Việt; cần đối chiếu hồ sơ di tích cho nghiên cứu chuyên sâu."
-            }
-          },
-          {
-            "id": "bach-dinh-architecture-dimensions",
-            "text": "Donatourist (2/2026) ghi công trình cao khoảng 19 m, dài 28 m, rộng 15 m, ba tầng.",
-            "kind": "source_fact",
-            "sourceIds": [
-              "donatourist_bach_dinh_2026"
-            ],
-            "verification": {
-              "status": "source_checked",
-              "checkedOn": "2026-12-15",
-              "note": "Theo Donatourist (2/2026); số liệu chưa đo đạc độc lập. VNAT (2024) ghi dài khoảng 25 m, nhưng chưa mở lại được nên không dùng."
             }
           },
           {
@@ -516,7 +452,7 @@
               "vungtau_image_bach_dinh"
             ],
             "dateLabel": "ảnh tư liệu, ngày chụp chưa xác nhận",
-            "note": "Ảnh tư liệu năm 2014; công trình nhìn qua tán cây.",
+            "note": "Ảnh tư liệu nhìn Bạch Dinh qua tán cây; ngày chụp chưa xác nhận.",
             "verification": {
               "status": "verified",
               "checkedOn": "2026-12-15",
@@ -563,8 +499,8 @@
             "Nối với Bạch Dinh nếu đi theo hướng đường Trần Phú."
           ],
           "preparation": [
-            "Công viên Bãi Trước đang được chỉnh trang; chọn lối đi đang mở và tránh đoạn có rào chắn.",
-            "Nếu muốn tắm, chọn bãi có cứu hộ và làm theo hướng dẫn tại chỗ."
+            "Công viên Bãi Trước đang được chỉnh trang; chọn lối đi đang mở và tránh khu vực có rào chắn.",
+            "Bãi Trước phù hợp để dạo hơn là tắm; nếu muốn xuống nước, hãy chọn khu vực có cứu hộ và làm theo hướng dẫn tại chỗ."
           ]
         },
         "location": {
@@ -584,7 +520,7 @@
         "facts": [
           {
             "id": "bai-truoc-chinh-trang",
-            "text": "Công viên Bãi Trước đang được chỉnh trang: làm mới quảng trường trung tâm, mở rộng khu vui chơi trẻ em và khu thể dục, bổ sung chiếu sáng nghệ thuật. Dự án khoảng 12,3 tỷ đồng; dự kiến phục vụ từ 1/1/2027, là kế hoạch chưa xác nhận đã mở lại.",
+            "text": "Công viên Bãi Trước đang được chỉnh trang. Kế hoạch công bố tháng 11/2026 dự kiến đưa công viên vào phục vụ từ 1/1/2027; chưa có xác nhận đã mở lại.",
             "kind": "source_fact",
             "sourceIds": [
               "ttbc_hcm_bai_truoc_2026",
@@ -660,7 +596,7 @@
           "yen-tinh",
           "chup-anh"
         ],
-        "recommendationReason": "Nếu muốn dạo yên hơn bên vịnh sát khu phố, hãy chọn giờ vắng; lối đi cần kiểm tra trước chuyến."
+        "recommendationReason": "Bờ vịnh sát khu phố, hợp để ngắm thuyền và hoàng hôn; nếu muốn yên tĩnh, hãy chọn giờ vắng."
       },
       {
         "id": "hai-dang-vung-tau",
@@ -672,11 +608,10 @@
         },
         "practicalInfo": {
           "openingHours": {
-            "text": "Theo nguồn du lịch: khuôn viên 7:00–22:00; leo tháp đèn 7:30–17:00. Chưa xác nhận với đơn vị quản lý, nên hỏi trước khi đi.",
+            "text": "vungtau.travel ghi khuôn viên mở 7:00–22:00 và giờ leo tháp đèn 7:30–17:00 trong bài tháng 05/2026. Đây là khung giờ theo một nguồn du lịch, chưa được đơn vị quản lý xác nhận; hỏi trước chuyến đi.",
             "kind": "source_fact",
             "sourceIds": [
-              "vungtau_travel_hai_dang_2026",
-              "vesun_tuong_chua_2026"
+              "vungtau_travel_hai_dang_2026"
             ],
             "verification": {
               "status": "partial",
@@ -684,26 +619,9 @@
               "note": "Chưa xác nhận với đơn vị quản lý; giờ có thể thay đổi. Hỏi trước khi đi."
             }
           },
-          "ticketPrices": [
-            {
-              "label": "Vào cổng",
-              "amount": 0,
-              "currency": "VND",
-              "text": "Theo một nguồn du lịch (5/2026), vào cổng không thu phí. Chưa có xác nhận từ đơn vị quản lý.",
-              "kind": "source_fact",
-              "sourceIds": [
-                "vungtau_travel_hai_dang_2026"
-              ],
-              "verification": {
-                "status": "partial",
-                "checkedOn": "2026-12-15",
-                "note": "Một nguồn du lịch (vungtau.travel, 5/2026). Chưa có xác nhận từ đơn vị quản lý; không suy miễn phí từ việc không thấy giá."
-              }
-            }
-          ],
           "rules": [
             {
-              "text": "Có thu phí gửi xe (mức giá chưa xác nhận); cuối tuần đông khách.",
+              "text": "vungtau.travel ghi có thu phí gửi xe trong bài tháng 05/2026 nhưng không nêu mức; hỏi giá trước khi gửi. Cuối tuần có thể đông khách.",
               "kind": "source_fact",
               "sourceIds": [
                 "vungtau_travel_hai_dang_2026"
@@ -728,19 +646,6 @@
                 "checkedOn": "2026-12-15"
               }
             }
-          ],
-          "safetyNotes": [
-            {
-              "text": "Đường dốc, nhiều cua gắt: nên chạy chậm và cẩn thận, đặc biệt khi trời mưa.",
-              "kind": "source_fact",
-              "sourceIds": [
-                "vungtau_travel_hai_dang_2026"
-              ],
-              "verification": {
-                "status": "source_checked",
-                "checkedOn": "2026-12-15"
-              }
-            }
           ]
         },
         "groupIds": [
@@ -748,15 +653,15 @@
         ],
         "content": {
           "copyType": "editorial_draft",
-          "introduction": "Hải đăng Vũng Tàu là ngọn tháp trắng trên đỉnh Núi Nhỏ, là ngọn đèn dẫn đường cho tàu thuyền trên biển Vũng Tàu. Từ đường lên, người đi nhìn xuống phố biển và các mái nhà, và câu chuyện về ngọn hải đăng thường gắn với cảnh nhìn đó.",
+          "introduction": "Hải đăng Vũng Tàu đứng trên đỉnh Núi Nhỏ, nhìn xuống phố biển. Ngọn đèn dẫn đường cho tàu thuyền và là dấu mốc dễ nhận trên tuyến lên núi.",
           "distinctiveness": "Điểm ngắm thành phố từ trên cao, gắn với lịch sử hàng hải thay vì không gian bãi tắm.",
           "experiences": [
             "Đi bộ hoặc đi xe lên, dừng ở các khúc cua để nhìn xuống phố biển.",
             "Quan sát tháp từ khu vực mở cho khách; giờ leo tháp đèn theo quy định riêng."
           ],
           "preparation": [
-            "Đường có dốc và nhiều khúc cua; người chưa quen lái xe địa hình nên đi chậm.",
-            "Không mặc định được leo vào tháp; kiểm tra giờ leo tháp đèn trước khi đến."
+            "Đường lên dốc và có nhiều khúc cua; đi chậm, nhất là khi mặt đường ướt.",
+            "Không mặc định được vào tháp đèn; kiểm tra giờ tham quan trước khi đến."
           ]
         },
         "location": {
@@ -785,20 +690,6 @@
             "verification": {
               "status": "source_checked",
               "checkedOn": "2026-12-15"
-            }
-          },
-          {
-            "id": "lighthouse-listed-attraction",
-            "text": "VNAT liệt kê Hải đăng trong nhóm điểm tham quan ở Vũng Tàu; bài VNAT về Đồi Con Heo mô tả đây là một biểu tượng của thành phố biển.",
-            "kind": "source_fact",
-            "sourceIds": [
-              "vnat_vung_tau_48h",
-              "vnat_doi_con_heo_2019"
-            ],
-            "verification": {
-              "status": "partial",
-              "checkedOn": "2026-12-15",
-              "note": "Chưa xác nhận lại với nguồn này; không dùng làm căn cứ."
             }
           }
         ],
@@ -910,52 +801,12 @@
             }
           }
         },
-        "facts": [
-          {
-            "id": "nghinh-phong-near-christ-statue",
-            "text": "VNAT mô tả Mũi Nghinh Phong ở gần Tượng Chúa và thường được du khách kết hợp trong cùng chuyến tham quan.",
-            "kind": "source_fact",
-            "sourceIds": [
-              "vnat_vung_tau_48h"
-            ],
-            "verification": {
-              "status": "partial",
-              "checkedOn": "2026-12-15",
-              "note": "Chưa xác nhận lại với nguồn này; không dùng làm căn cứ."
-            }
-          },
-          {
-            "id": "nghinh-phong-quy-hoach",
-            "text": "UBND TP Vũng Tàu phê duyệt quy hoạch chi tiết 1/500 khu Mũi Nghinh Phong năm 2024 (khoảng 13,8 ha, khu dịch vụ du lịch tối đa 10 tầng, giữ tầm nhìn tới Bãi Sau và tượng Chúa). Cuối 2025, phường cho biết đang rà soát điều chỉnh quy hoạch khu đất; chưa thấy thông báo khởi công.",
-            "kind": "source_fact",
-            "sourceIds": [
-              "sodl_nghinh_phong_2024",
-              "thoibaotaichinh_nghinh_phong_2024",
-              "sggp_nghinh_phong_2025"
-            ],
-            "verification": {
-              "status": "source_checked",
-              "checkedOn": "2026-12-15"
-            }
-          },
-          {
-            "id": "nghinh-phong-tu-phat",
-            "text": "Bài báo năm 2023 mô tả mũi là điểm tham quan tự phát, chưa có đơn vị khai thác. Tình trạng đường đi và lối lên cần kiểm tra tại chỗ.",
-            "kind": "source_fact",
-            "sourceIds": [
-              "vnexpress_nghinh_phong_2023"
-            ],
-            "verification": {
-              "status": "source_checked",
-              "checkedOn": "2026-12-15"
-            }
-          }
-        ],
+        "facts": [],
         "media": [
           {
             "role": "primary",
             "file": "images/vung-tau/mui-nghinh-phong-2026.webp",
-            "alt": "Đường bờ đá và bãi cát dưới chân Mũi Nghinh Phong, nhìn từ trên cao, ảnh chụp năm 2026.",
+            "alt": "Đường bờ đá và bãi cát dưới chân Mũi Nghinh Phong nhìn từ trên cao.",
             "width": 1600,
             "height": 900,
             "originalWidth": 2048,
@@ -969,8 +820,9 @@
             "sourceIds": [
               "vungtau_image_nghinh_phong_2026"
             ],
-            "dateLabel": "ngày chụp chưa xác nhận",
-            "note": "Ảnh chụp năm 2026.",
+            "year": "2026",
+            "dateLabel": "chụp ngày 2/5/2026",
+            "note": "Ảnh chụp ngày 2/5/2026, nhìn từ trên cao.",
             "verification": {
               "status": "verified",
               "checkedOn": "2026-12-15",
@@ -1042,7 +894,7 @@
         ],
         "content": {
           "copyType": "editorial_draft",
-          "introduction": "Tượng Chúa Kitô Vua đứng trên Núi Nhỏ, cao 32 m. Lối lên đi qua các bậc đá và Trung tâm Hành hương; khi khu vực bên trong mở, cầu thang xoắn dẫn lên phần vai tượng nhìn ra biển.",
+          "introduction": "Tượng Chúa Kitô Vua đứng trên Núi Nhỏ, hướng ra biển. Lối lên qua nhiều bậc đá; chỉ vào bên trong tượng khi Trung tâm Hành hương cho phép.",
           "distinctiveness": "Vừa là điểm leo bậc ngắm cảnh, vừa là nơi hành hương cần giữ yên tĩnh.",
           "experiences": [
             "Đi chậm và nghỉ ở các điểm dọc lối lên, nơi có thể nhìn xuống phố.",
@@ -1086,39 +938,11 @@
         },
         "facts": [
           {
-            "id": "tuong-chua-lich-su",
-            "text": "Trung tâm Hành hương ghi tượng khởi công năm 1974, khởi động lại năm 1992 và được làm phép khánh thành ngày 24/11/1994. Bộ Văn hóa công nhận di tích lịch sử – văn hóa cấp quốc gia ngày 18/1/1993.",
+            "id": "tuong-chua-so-lieu",
+            "text": "Tượng cao 32 m, sải tay 18,4 m.",
             "kind": "source_fact",
             "sourceIds": [
               "kitovungtau_lich_su"
-            ],
-            "verification": {
-              "status": "source_checked",
-              "checkedOn": "2026-12-15"
-            }
-          },
-          {
-            "id": "tuong-chua-so-lieu",
-            "text": "Trung tâm Hành hương ghi tượng cao 32 m, sải tay 18,4 m và có 133 bậc xoắn ốc bên trong. Các bài du lịch 2026 ghi cùng số liệu.",
-            "kind": "source_fact",
-            "sourceIds": [
-              "kitovungtau_lich_su",
-              "vutago_tuong_chua_2026",
-              "vesun_tuong_chua_2026"
-            ],
-            "verification": {
-              "status": "source_checked",
-              "checkedOn": "2026-12-15"
-            }
-          },
-          {
-            "id": "tuong-chua-buoc",
-            "text": "Trung tâm Hành hương ghi gần 900 bậc từ chân núi tới khu tượng; một số bài du lịch ghi ít hơn.",
-            "kind": "source_fact",
-            "sourceIds": [
-              "kitovungtau_lich_su",
-              "vnguide_tuong_chua",
-              "vesun_tuong_chua_2026"
             ],
             "verification": {
               "status": "source_checked",
@@ -1128,7 +952,7 @@
         ],
         "practicalInfo": {
           "openingHours": {
-            "text": "Theo các bài du lịch 2026: 7:00–17:00 hằng ngày, có nghỉ trưa. Chưa xác nhận với Trung tâm Hành hương, nên hỏi trước khi đi.",
+            "text": "Các bài du lịch năm 2026 ghi giờ tham quan 7:00–17:00, có nghỉ trưa; lịch cụ thể giữa các nguồn khác nhau. Trung tâm Hành hương chưa xác nhận khung giờ này, nên liên hệ trước khi đến.",
             "kind": "source_fact",
             "sourceIds": [
               "vutago_tuong_chua_2026",
@@ -1141,23 +965,6 @@
               "note": "Chưa xác nhận với đơn vị quản lý; giờ có thể thay đổi. Hỏi trước khi đi."
             }
           },
-          "ticketPrices": [
-            {
-              "label": "Vào cổng",
-              "amount": 0,
-              "currency": "VND",
-              "text": "Theo bài du lịch (VUTAGO, 7/2026), vào cổng không thu phí. Trang nội quy của Trung tâm không nêu giá vé.",
-              "kind": "source_fact",
-              "sourceIds": [
-                "vutago_tuong_chua_2026"
-              ],
-              "verification": {
-                "status": "source_checked",
-                "checkedOn": "2026-12-15",
-                "note": "VUTAGO (7/2026). Thông tin thùng quyên góp tự nguyện chưa có nguồn đã mở lại nên không ghi."
-              }
-            }
-          ],
           "suggestedDuration": {
             "value": 1.5,
             "unit": "giờ",
@@ -1185,7 +992,7 @@
           ],
           "rules": [
             {
-              "text": "Mặc trang phục lịch sự, kín đáo khi vào Trung tâm; trang phục vào tượng có hướng dẫn riêng trên trang nội quy của Trung tâm.",
+              "text": "Ăn mặc lịch sự, kín đáo khi vào Trung tâm; làm theo hướng dẫn tại chỗ nếu muốn vào bên trong tượng.",
               "kind": "source_fact",
               "sourceIds": [
                 "kitovungtau_noi_quy"
@@ -1193,20 +1000,6 @@
               "verification": {
                 "status": "source_checked",
                 "checkedOn": "2026-12-15"
-              }
-            },
-            {
-              "text": "Một số bài du lịch khuyên bỏ giày dép, nón và túi xách khi vào trong tượng. Khi đến, làm theo hướng dẫn tại chỗ.",
-              "kind": "source_fact",
-              "sourceIds": [
-                "vnguide_tuong_chua",
-                "vutago_tuong_chua_2026",
-                "vesun_tuong_chua_2026"
-              ],
-              "verification": {
-                "status": "partial",
-                "checkedOn": "2026-12-15",
-                "note": "Theo bài du lịch; chưa có văn bản của đơn vị quản lý."
               }
             }
           ],
@@ -1241,7 +1034,7 @@
               "vungtau_image_tuong_chua_2026"
             ],
             "dateLabel": "ngày chụp chưa xác nhận",
-            "note": "Tượng Chúa Kitô Vua và khu vực Núi Nhỏ, ảnh từ trên cao năm 2026.",
+            "note": "Ảnh tư liệu chụp từ trên cao; ngày chụp chưa xác nhận.",
             "verification": {
               "status": "verified",
               "checkedOn": "2026-12-16",
@@ -1301,7 +1094,7 @@
         },
         "practicalInfo": {
           "openingHours": {
-            "text": "Chưa xác nhận giờ hiện hành. Nên hỏi đơn vị quản lý trước khi đi.",
+            "text": "Giờ đón khách chưa được xác nhận; hỏi Ban quản lý trước khi đến, nhất là khi muốn ghé vào ngày lễ.",
             "kind": "source_fact",
             "sourceIds": [
               "lalago_dinh_thang_tam_2025",
@@ -1314,35 +1107,14 @@
               "note": "Chưa xác nhận với đơn vị quản lý. Hỏi trước khi đi."
             }
           },
-          "ticketPrices": [
-            {
-              "label": "Vào cổng",
-              "amount": 0,
-              "currency": "VND",
-              "text": "Theo bài du lịch 2024–2025, vào cổng không thu phí. Chưa có thông báo chính thức của Ban quản lý.",
-              "kind": "source_fact",
-              "sourceIds": [
-                "lalago_dinh_thang_tam_2025",
-                "crystalbay_dinh_2024"
-              ],
-              "verification": {
-                "status": "source_checked",
-                "checkedOn": "2026-12-15",
-                "note": "Lalago (5/2025); Crystal Bay (9/2024). Thông tin công đức tự nguyện chưa có nguồn đã mở lại nên không ghi."
-              }
-            }
-          ],
           "rules": [
             {
-              "text": "Ăn mặc lịch sự, kín đáo khi vào khu thờ tự.",
-              "kind": "source_fact",
-              "sourceIds": [
-                "crystalbay_dinh_2024"
-              ],
+              "text": "Ăn mặc lịch sự, giữ yên lặng và hỏi trước khi chụp ảnh trong khu thờ tự.",
+              "kind": "editorial_hint",
+              "sourceIds": [],
               "verification": {
-                "status": "source_checked",
-                "checkedOn": "2026-12-15",
-                "note": "Crystal Bay (9/2024). Quy định chụp ảnh chưa xác nhận nên không ghi."
+                "status": "editorial_research",
+                "checkedOn": "2026-12-15"
               }
             }
           ]
@@ -1408,10 +1180,11 @@
           },
           {
             "id": "thang-tam-founding",
-            "text": "Wikipedia tiếng Việt ghi đình được khởi dựng đầu triều Minh Mạng, năm Canh Thìn (1820); tôn tạo năm 1835 và trùng tu năm 1965.",
+            "text": "Đình được khởi dựng năm 1820; Lăng Ông Nam Hải tạo lập năm 1824 và Miếu Bà Ngũ Hành năm 1832.",
             "kind": "source_fact",
             "sourceIds": [
-              "vi_wiki_dinh_thang_tam"
+              "vi_wiki_dinh_thang_tam",
+              "baotangbrvt_dinh_thang_tam"
             ],
             "verification": {
               "status": "source_checked",
@@ -1425,31 +1198,6 @@
             "sourceIds": [
               "vi_wiki_dinh_thang_tam",
               "baotangbrvt_dinh_thang_tam"
-            ],
-            "verification": {
-              "status": "source_checked",
-              "checkedOn": "2026-12-15"
-            }
-          },
-          {
-            "id": "thang-tam-lang-ong",
-            "text": "Lăng Ông Nam Hải tạo lập năm 1824, thờ bộ ngọc cốt cá Ông dài khoảng 18 m.",
-            "kind": "source_fact",
-            "sourceIds": [
-              "baotangbrvt_dinh_thang_tam"
-            ],
-            "verification": {
-              "status": "source_checked",
-              "checkedOn": "2026-12-15"
-            }
-          },
-          {
-            "id": "thang-tam-mieu-ba",
-            "text": "Miếu Bà Ngũ Hành tạo lập năm 1832, thờ năm bà Kim, Mộc, Thủy, Hỏa, Thổ cùng hai vị hộ quốc. Cả cụm được xếp hạng di tích quốc gia năm 1991.",
-            "kind": "source_fact",
-            "sourceIds": [
-              "baotangbrvt_dinh_thang_tam",
-              "vi_wiki_dinh_thang_tam"
             ],
             "verification": {
               "status": "source_checked",
@@ -1918,8 +1666,8 @@
         "publisher": "HĐND TP. Hồ Chí Minh",
         "url": "https://tphcm.cdnchinhphu.vn/document/2026/10/8/292026nq-hdnd-17914300272591444856588.pdf#page=2",
         "publishedOn": "2026-08-27",
-        "checkedOn": "2026-12-15",
-        "scope": "Văn bản gốc (PDF, Công báo TP.HCM số 303+304, 01/10/2026; bản quét nhận dạng chữ, đối chiếu lại số điều khi cần). Điều 2.2: Bạch Dinh 30.000 đồng/người/lượt. Điều 3.1: miễn cho trẻ em; học sinh, sinh viên; người khuyết tật đặc biệt nặng; hộ nghèo và hộ cận nghèo. Điều 3.2: giảm 50% cho nhóm ưu đãi, người cao tuổi, người khuyết tật và nhóm khác. Điều 6.1: hiệu lực từ 01/10/2026. Chỉ là phí vé, không gồm gửi xe."
+        "checkedOn": "2026-12-16",
+        "scope": "Văn bản gốc (Công báo TP.HCM số 303+304, 01/10/2026). Điều 2.2: Bạch Dinh 30.000 đồng/người/lượt. Điều 3.1: miễn cho trẻ em; học sinh, sinh viên; người khuyết tật đặc biệt nặng; hộ nghèo và hộ cận nghèo. Điều 3.2: giảm 50% cho các nhóm đủ điều kiện, gồm người có công, người cao tuổi và người khuyết tật. Điều 6.1: hiệu lực từ 01/10/2026. Phí này không gồm gửi xe."
       },
       {
         "id": "nq_29_2026_trang_van_ban",
