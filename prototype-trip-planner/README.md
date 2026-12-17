@@ -1,6 +1,6 @@
-# Prototype: Lên kế hoạch chuyến đi
+# Lên kế hoạch chuyến đi · Dạo Việt
 
-Prototype độc lập để chủ dự án trải nghiệm trước khi quyết định có phát triển tính năng chính thức hay không. Không sửa homepage, trang địa danh, EmailJS, hồ sơ sở thích/yêu thích hoặc `prototype-vung-tau-depth/`. Prototype đọc danh mục hiện có nhưng giữ bản kế hoạch trong key riêng.
+Tính năng được phát triển qua các Stage trong `prototype-trip-planner/` và hiện có entry tích hợp tại [`/lap-ke-hoach.html`](../lap-ke-hoach.html). Homepage, trang tổng quan Đà Lạt/Vũng Tàu và các trang chi tiết địa danh dẫn tới công cụ này. Danh mục địa danh và hồ sơ yêu thích dùng chung với website; kế hoạch, ghi chú, ngân sách và chỗ nghỉ vẫn được lưu cục bộ dưới key riêng. Nhập yêu thích vào lịch không sửa hoặc xoá danh sách yêu thích.
 
 ## Chạy preview
 
@@ -10,14 +10,14 @@ Từ thư mục gốc của repository, mở một port chưa được dùng (v�
 python3 -m http.server 4181 --bind 0.0.0.0
 ```
 
-Mở `/prototype-trip-planner/` từ địa chỉ máy chủ. Không mở bằng `file://`: prototype cần danh mục `data/` và `js/personalization-core.js`. Nếu chạy ở origin khác với website chính (giao thức, hostname hoặc port khác), trình duyệt sẽ cô lập localStorage; khi đó sở thích/yêu thích trên website chính không được đọc chung.
+Mở `/lap-ke-hoach.html` để kiểm tra entry của website; `/prototype-trip-planner/` vẫn có bản preview để QA riêng. Không mở bằng `file://`: trang cần danh mục `data/` và `js/personalization-core.js`. Nếu chạy ở origin khác với website chính (giao thức, hostname hoặc port khác), trình duyệt sẽ cô lập localStorage; khi đó sở thích/yêu thích trên website chính không được đọc chung.
 
-## Prototype hiện tại: nền tảng Stage 2B + Stage 3/4
+## Tính năng hiện tại: nền tảng Stage 2B + Stage 3/4
 
 ### Lịch trình và bản đồ
 
 - Bộ chọn 23 địa danh vẫn là dữ liệu đang có của Dạo Việt. Thẻ điểm giữ tìm kiếm, lọc, yêu thích, cờ bắt buộc/bỏ qua và thao tác thêm/bỏ điểm.
-- Có bản đồ Leaflet **1.9.4 được vendored cục bộ** (BSD-2-Clause, `vendor/leaflet/`). Nền OSM Standard chỉ khởi tạo sau khi người dùng bấm **Kiểm tra pin** và có pin tham khảo source-backed hợp lệ hoặc access point verified. Attribution OSM hiện trên bản đồ; prototype không gửi `no-cache`, prefetch, tải hàng loạt hoặc lưu tile offline và để trình duyệt tuân theo HTTP cache headers của nhà cung cấp.
+- Có bản đồ Leaflet **1.9.4 được vendored cục bộ** (BSD-2-Clause, `libs/leaflet/`). Nền OSM Standard chỉ khởi tạo sau khi người dùng bấm **Kiểm tra pin** và có pin tham khảo source-backed hợp lệ hoặc access point verified. Attribution OSM hiện trên bản đồ; prototype không gửi `no-cache`, prefetch, tải hàng loạt hoặc lưu tile offline và để trình duyệt tuân theo HTTP cache headers của nhà cung cấp.
 - Đã tích hợp tọa độ tham khảo có nguồn cho **23/23 địa danh**: Đà Lạt 15/15, Vũng Tàu 8/8. Trạng thái `source-backed` không phải `verified`; hiện **0/23 `location` verified và 0/23 `accessPoint` verified**. Cầu Đất Farm và khu du lịch Núi Lang Biang lấy theo Thông tư 02/2021/TT-BTNMT, chuyển VN-2000 (EPSG:4756) sang WGS 84 (EPSG:4326) bằng EPSG operation 6960; tọa độ đầu vào, đầu ra và giới hạn phép chuyển được ghi ở [COORDINATE-AUDIT.md](COORDINATE-AUDIT.md) và source records.
 - `location.coordinates` source-backed hiển thị trên bản đồ kèm provenance, đồng thời được dùng cho khoảng cách Haversine chim bay, sắp xếp theo độ gần, gợi ý cụm và thứ tự sơ bộ. Các kết quả luôn gắn nhãn tham khảo; không khẳng định quãng đường bộ, thời gian lái xe hoặc lối vào chính xác. `area_reference` là điểm tham khảo của khu rộng, không phải centroid tự suy từ tên. Cầu Đất/Lang Biang giữ `pointType: attraction` theo yêu cầu Stage 2B nhưng chỉ là vị trí tham khảo của khu du lịch, không phải access point. Không dùng geotag làm tọa độ địa danh.
 - `accessPoint.coordinates` vẫn giữ chuẩn verified riêng: phải là `entrance`/`public_access`, có nhãn, đủ provenance và kiểm chứng độc lập; không kế thừa từ pin `location`. `coordinateEvidence` cũ không tự động được promote.
@@ -57,10 +57,19 @@ Mở `/prototype-trip-planner/` từ địa chỉ máy chủ. Không mở bằng
 - **Dalattourist:** hai trang [chọn vé](https://dalattourist.com.vn/dat-ve/buoc1) và [Datanla](https://dalattourist.com.vn/diem-den/khu-du-lich-datanla) được đối chiếu trực tiếp ngày 16/12/2026. Bộ ước tính tách vé tham quan Thác 1, xe trượt Thác 1 một chiều/khứ hồi (dịch vụ cộng vé tham quan vì vé xe không gồm admission) và xe trượt Thác 3 (giá gói đã gồm admission). Cần tự nhập người lớn/trẻ em; không suy hạng trẻ em từ party size. Giá hiển thị không có ngày hiệu lực, chưa xác nhận tại quầy, và nút cộng riêng có xác nhận tránh trùng với dòng tự nhập. Xem [ma trận nguồn](COST-SOURCES.md) và [STAGE4-HANDOFF.md](STAGE4-HANDOFF.md).
 
 
+## Stage 5 — tích hợp vào website Dạo Việt
+
+- Entry công khai là `lap-ke-hoach.html`, được sinh từ `prototype-trip-planner/index.html` khi chạy `node scripts/build-destinations.cjs`; entry này và 23 URL chi tiết được giữ trong `sitemap.xml`. `/prototype-trip-planner/` còn để QA riêng. `libs/leaflet/` là bản Leaflet cục bộ dùng trên route công khai; không tải thư viện bản đồ từ CDN.
+- Homepage, hero tổng quan Đà Lạt/Vũng Tàu, 23 trang chi tiết tĩnh và hai trang chi tiết động có đường dẫn tới công cụ. CTA tại trang chi tiết gửi `?add=<region>:<id>`; planner chỉ nhận ID có trong catalog, bỏ query một lần khỏi thanh địa chỉ, tránh thêm trùng và báo rõ nếu liên kết không hợp lệ.
+- Nếu kế hoạch đang có điểm ở vùng khác, thao tác handoff giữ các điểm hiện tại, thêm điểm mới và chuyển lựa chọn vùng sang cả hai; cảnh báo chặng liên tỉnh vẫn được hiển thị. Link chi tiết mở từ danh sách planner được dựng theo `dv-site-root`, để cả route root và preview cùng trỏ về website.
+- Khối sở thích/nhịp đi, dự toán, kế hoạch đã lưu và riêng tư nằm trong rail nâng cao; phần bắt đầu và địa danh giữ ưu tiên. Panel lưu trú ở sau danh sách điểm dừng; công cụ tuyến nằm sau nội dung ngày đang chọn. Ở mobile các khu vực xếp thành một cột và vẫn giữ thứ tự đọc.
+- Mục **Yêu thích đã lưu** có thể nhập những điểm phù hợp vùng vào ngày đang chọn. Địa danh đã có trong lịch hoặc đang đánh dấu “Bỏ qua” không bị thêm lần nữa; thao tác này không sửa hồ sơ yêu thích dùng chung.
+- `_config.yml` giữ route root và các script/CSS cần thiết, đồng thời loại bản index QA, fixture, ảnh QA và handoff nội bộ khỏi output GitHub Pages.
+
 ## Dùng thử nhanh
 
 1. Chọn vùng, ngày/số ngày, số người và phương tiện. Điểm xuất phát ban đầu, chỗ nghỉ trong ngày, sở thích, nhiên liệu và chi phí đều là tuỳ chọn; không cần điền hết để bắt đầu.
-2. Nếu prototype và Dạo Việt cùng origin, sở thích hiện có có thể nạp vào form riêng của chuyến đi. Sở thích chỉnh trong kế hoạch không ghi ngược vào hồ sơ chung.
+2. Khi trang kế hoạch và Dạo Việt chạy cùng origin, sở thích đã lưu có thể nạp vào form riêng của chuyến đi. Sở thích chỉnh trong kế hoạch không ghi ngược vào hồ sơ chung.
 3. Lọc/tìm địa danh, thêm vào ngày đang chọn. Xếp lịch thủ công; chọn A/B/điểm trung gian hoặc mở Maps ngoài nếu muốn kiểm tra tuyến.
 4. Nhập các dòng ngân sách theo nhóm/người; dùng phép tính phòng hoặc nhiên liệu khi có số liệu đã kiểm tra. Giá Bạch Dinh được chép rõ ràng theo nút; nếu muốn dự trù Datanla, mở chi tiết ngân sách, chọn đúng sản phẩm và hạng khách rồi xác nhận tránh trùng khoản.
 5. Lưu cục bộ, mở lại, chia sẻ tóm tắt, in toàn bộ ngày hoặc tải JSON. Tóm tắt không chứa chỗ nghỉ, nhiên liệu, điểm xuất phát, ngân sách hay sở thích; tên/ghi chú do người dùng nhập vẫn có thể để lộ thông tin riêng. JSON tải xuống có thể chứa toàn bộ kế hoạch và trường riêng tư.
@@ -87,11 +96,11 @@ Tài liệu quota và điều khoản nhà cung cấp có thể đổi; đọc `
 ## Kiểm thử
 
 - Baseline Stage 2 trước khi tách `location`/`accessPoint` ghi nhận **47/47 hồi quy, 43/43 kiểm tra Chromium bổ sung và viewport 320–1920 px**; đó là kết quả lịch sử, không thay browser QA của Stage 4.
-- `node scripts/check-trip-planner-coordinates.cjs` xác nhận 23/23 pin source-backed, không access point verified, Cầu Đất/Lang Biang `pointType: attraction`, EPSG:6960 và các heuristic chim bay. `node scripts/check-trip-planner-stage3.cjs` kiểm tra 23 hướng dẫn, hai fixture, phép tính chi phí/unknown-state, phòng × đêm, nhiên liệu road-distance-only, cluster và cảnh báo. `node scripts/check-trip-planner-stage4.cjs` kiểm tra gợi ý/pace, must/skip/favorites, giữ stop, alternative, giá Datanla và no-double-count rules. `node scripts/check-vung-tau-data.js` vẫn kiểm tra schema/nguồn/accessPoint.
+- `node scripts/check-trip-planner-coordinates.cjs` xác nhận 23/23 pin source-backed, không access point verified, Cầu Đất/Lang Biang `pointType: attraction`, EPSG:6960 và các heuristic chim bay. `node scripts/check-trip-planner-stage3.cjs` kiểm tra 23 hướng dẫn, hai fixture, phép tính chi phí/unknown-state, phòng × đêm, nhiên liệu road-distance-only, cluster và cảnh báo. `node scripts/check-trip-planner-stage4.cjs` kiểm tra gợi ý/pace, must/skip/favorites, giữ stop, alternative, giá Datanla và no-double-count rules. `node scripts/check-trip-planner-integration.cjs` kiểm tra entry root, tài nguyên cục bộ, handoff link, 23 trang chi tiết, sitemap và cấu hình Pages. `node scripts/check-vung-tau-data.js` vẫn kiểm tra schema/nguồn/accessPoint.
 - Smoke test DOM/sự kiện bằng jsdom 26.1.0 cài tạm ngoài repo đã chạy Stage 3 fixtures và Stage 4 UI: gợi ý lịch, đổi/chốt điểm, làm mới ngày, giá Thác 1 + xe trượt tách dòng, combo Thác 3 không lặp vé vào cổng, guest chưa phân hạng, thêm/cập nhật/bỏ ước tính. Đây **không phải visual QA**; không commit jsdom.
 - **Nghiệm thu cuối trên Chromium thực:** desktop 1440×1000 và mobile touch emulation 390×844. Hai lượt full-flow kiểm tra gợi ý, khoá/làm mới/thay điểm, lưu trú, A–B/waypoint, map/popup, ngân sách Datanla + lưu trú + nhiên liệu, save/reload; riêng manual mode, title editing trên mobile, reorder/note và xoá bản lưu cũng đã kiểm tra. Không có JS errors hoặc request lỗi ngoài 4 OSM tile mỗi viewport; warning tile đã hiện đúng. Ảnh đầy đủ theo từng bước và giới hạn xem [`FINAL-ACCEPTANCE.md`](FINAL-ACCEPTANCE.md).
 - Responsive Playwright tại 320–1920 px không thấy tràn ngang; viewport/focus cũng được rà trong browser. Tương tác kéo-thả/keyboard handle, screen reader, thiết bị thật, Safari/Firefox và khảo sát thực địa chưa được nghiệm thu.
-- Static Live Preview ở port 4188 (`/prototype-trip-planner/`); HTTP 200 cho trang. Một lượt chạy save/reload/reopen kiểm tra tiêu đề, điểm đã khoá, note ngày, chỗ nghỉ và dự toán. Screenshot là browser capture; Playwright/Chromium được cài tạm ngoài repo, không commit.
+- Stage 5 browser QA dùng static server port 4188: entry `/lap-ke-hoach.html` và preview `/prototype-trip-planner/` đều tải 23 địa danh; viewport 1440, 1020, 720, 390 và 320 px không tràn ngang. Kiểm tra handoff Đà Lạt/Vũng Tàu, URL hỏng, trùng điểm, chặng hai vùng, dynamic/static detail links và nhập yêu thích mà không sửa hồ sơ chung; không có JS page error hoặc local asset request lỗi. Xem [STAGE5-ACCEPTANCE.md](STAGE5-ACCEPTANCE.md) và ảnh viewport/full-page trong `qa/stage5-*.png`. Browser chỉ là smoke/visual QA cho Stage 5, không thay toàn bộ nghiệm thu Stage 1–4; Playwright/Chromium vẫn cài ngoài repo.
 
 Không kiểm thử email thật, booking/affiliate account, billing, API tuyến đường ngoài đời, vận hành tile provider hoặc xác minh thực địa. Google Maps/Booking chỉ được kiểm tra URL sinh ra; navigation thật không xác nhận được trong sandbox.
 

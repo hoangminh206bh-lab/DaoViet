@@ -180,7 +180,7 @@ function verifyAllSurfacesAndSeo() {
   assert.match(homepage, /css\/brand\.css\?v=20261216-header1/);
   assert.match(homepage, /css\/favorites\.css\?v=20261216-header1/);
   assert.match(homepage, /js\/home-personalization\.js\?v=20261216-header1/);
-  assert.match(homepage, /<nav class="bar-nav" id="main-navigation" aria-label="Điều hướng chính">[\s\S]*?<a href="#goi-y">Gợi ý<\/a>[\s\S]*?<a href="#vung-dat">Vùng đất<\/a>[\s\S]*?<a href="#gioi-thieu">Giới thiệu<\/a>[\s\S]*?<\/nav>/);
+  assert.match(homepage, /<nav class="bar-nav" id="main-navigation" aria-label="Điều hướng chính">[\s\S]*?<a href="#goi-y">Gợi ý<\/a>[\s\S]*?<a href="#vung-dat">Vùng đất<\/a>[\s\S]*?<a href="lap-ke-hoach\.html">Lên kế hoạch<\/a>[\s\S]*?<a href="#gioi-thieu">Giới thiệu<\/a>[\s\S]*?<\/nav>/);
   assert.match(homepage, /id="nav-favorites-link"[^>]*aria-label="Mở danh sách yêu thích"/);
   assert.match(homepage, /class="bar-favorites-heart" aria-hidden="true">♥<\/span>/);
   assert.match(homepage, /id="home-favorite-count" aria-live="polite">0<\/span>/);
@@ -247,7 +247,7 @@ function verifyAllSurfacesAndSeo() {
       assert.ok(footer.indexOf('id="sources-section"') < 0 && footer.indexOf('Nguồn ảnh &amp; giấy phép') < 0,
         `${item.file} should use the shared Dalat runtime to insert source disclosures before the footer divider`);
       assert.match(item.html, /css\/diadanh\.css\?v=20261216-footer1/);
-      assert.match(item.html, /js\/diadanh\.js\?v=20261216-k0/);
+      assert.match(item.html, /js\/diadanh\.js\?v=20261216-stage5/);
     }
   }
   assert.match(dalatRuntime, /sourceBox\.className = 'dv-credits dv-footer-sources'/);

@@ -142,6 +142,9 @@
   var favoriteMarkup = window.DAO_VIET_FAVORITES
     ? window.DAO_VIET_FAVORITES.buttonMarkup({ regionId: 'dalat', placeId: entry.id, name: entry.name }, 'dv-detail-favorite')
     : '';
+  var plannerUrl = new URL('lap-ke-hoach.html', document.baseURI);
+  plannerUrl.searchParams.set('add', 'dalat:' + entry.id);
+  var plannerLinkMarkup = '<a href="' + escapeHtml(plannerUrl.href) + '">Lên kế hoạch chuyến đi · Thêm địa danh này</a>';
   var secondaryImages = [1, 2].map(function (number) {
     var suffix = number === 1 ? '' : '2';
     var imagePath = entry['secondaryImage' + suffix];
@@ -154,7 +157,7 @@
   main.innerHTML = '<article class="page-wrap">' +
     '<nav class="breadcrumbs" aria-label="Đường dẫn"><a href="index.html">Dạo Việt</a><span aria-hidden="true">›</span><a href="dalat.html">Đà Lạt</a><span aria-hidden="true">›</span><a href="dalat-3d.html#' + escapeHtml(entry.stop) + '">' + escapeHtml(entry.name) + '</a></nav>' +
     '<header class="detail-hero"><div class="hero-copy"><p class="eyebrow">' + escapeHtml(entry.category) + '</p><div class="dv-detail-title-row"><h1>' + escapeHtml(entry.name) + '</h1>' + favoriteMarkup + '</div>' +
-    '<p class="lede">' + escapeHtml(entry.lead) + '</p>' + factsMarkup + '<div class="dv-action-row"><a href="https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(entry.name + ', Đà Lạt, Lâm Đồng') + '" target="_blank" rel="noopener">Tìm trên bản đồ ↗</a><a href="dalat-3d.html#' + entry.stop + '">Xem địa danh này trong 3D →</a></div></div>' +
+    '<p class="lede">' + escapeHtml(entry.lead) + '</p>' + factsMarkup + '<div class="dv-action-row"><a href="https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(entry.name + ', Đà Lạt, Lâm Đồng') + '" target="_blank" rel="noopener">Tìm trên bản đồ ↗</a><a href="dalat-3d.html#' + entry.stop + '">Xem địa danh này trong 3D →</a>' + plannerLinkMarkup + '</div></div>' +
     '<figure class="hero-image"><img src="' + escapeHtml(entry.image) + '" alt="' + escapeHtml(entry.imageAlt) + '" width="' + escapeHtml(entry.imageWidth || 1000) + '" height="' + escapeHtml(entry.imageHeight || 562) + '" fetchpriority="high">' + heroCaption + '</figure></header>' +
     (practical && typeof practical.text === 'string' && practical.text.trim() ? '<section class="dv-practical"><h2>Thông tin tham quan</h2><p>' + escapeHtml(practical.text) + '</p></section>' : '') +
     (typeof entry.experienceNote === 'string' && entry.experienceNote.trim() ? '<aside class="experience-note"><h2>Gợi ý trải nghiệm của Dạo Việt</h2><p>' + escapeHtml(entry.experienceNote) + '</p></aside>' : '') +

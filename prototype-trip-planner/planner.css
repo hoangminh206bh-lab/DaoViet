@@ -570,3 +570,110 @@ button { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+
+/* Stage 5 — Dạo Việt brand, compact entry, and mobile-first content order. */
+:root {
+  --green: #0b1026;
+  --green-dark: #17213d;
+  --green-pale: #f5eedf;
+  --lime: #f6c453;
+  --orange: #b35d79;
+  --line-dark: #d8d4c7;
+}
+html, body { font-family: 'Be Vietnam Pro', 'Segoe UI', sans-serif; }
+body { background: var(--paper); color: var(--ink); }
+:focus-visible { outline-color: #f6c453; }
+.topbar { min-height: 64px; background: #0b1026; border-bottom-color: rgba(255,255,255,.12); }
+.brand-name { color: #fff; font-family: 'Be Vietnam Pro', sans-serif; font-size: 13px; letter-spacing: .12em; }
+.brand-divider { color: #7885aa; }
+.brand-section { color: #f6c453; font-weight: 600; letter-spacing: .02em; }
+.topbar-link { color: #e3e8fa; }
+.topbar-link:hover { color: #ff8fab; }
+.save-indicator { color: #c6d0ee; }
+.status-dot { background: #f6c453; box-shadow: 0 0 0 3px rgba(246,196,83,.16); }
+.hero { display: block; padding: 31px 4px 24px; }
+.hero-copy { max-width: 860px; }
+.hero .eyebrow { color: #9a6681; }
+.hero h1 { color: #0b1026; font: 700 clamp(36px, 5vw, 58px)/1.06 'Playfair Display', Georgia, serif; letter-spacing: -.035em; }
+.hero h1 em { color: #b35d79; font-style: normal; }
+.hero-intro { max-width: 620px; margin-top: 12px; color: #596276; font-size: 13px; line-height: 1.65; }
+.hero-stamp, .hero-footnote { display: none !important; }
+.panel-heading h2, .places-heading h2, .itinerary-heading h2, .proximity-heading h3, .active-day-heading h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+.panel-heading h2, .places-heading h2, .itinerary-heading h2, .active-day-heading h3 { color: #0b1026; }
+.button-primary { border-color: #0b1026; background: #0b1026; color: #f6c453; }
+.button-primary:hover:not(:disabled) { border-color: #17213d; background: #17213d; color: #ffe49a; }
+.button-outline { border-color: #d8d4c7; color: #25314c; }
+.button-outline:hover:not(:disabled) { border-color: #b99b52; background: #fffaf0; }
+.filter-chip.is-active { border-color: rgba(246,196,83,.75); background: #f7f0df; color: #0b1026; }
+.filter-chip:hover { color: #8d4d69; }
+.privacy-card { border-color: rgba(246,196,83,.5); background: #faf5e8; }
+.privacy-card strong { color: #18233f; }
+.privacy-icon { background: rgba(246,196,83,.25); color: #70531b; }
+.map-legend .legend-line { background: #b35d79; }
+.favorite-import { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 12px; margin-top: 12px; padding: 11px 12px; border: 1px solid #e6dfcf; border-radius: 12px; background: #fffdf8; }
+.favorite-import strong { color: #18233f; font-size: 10px; }
+.favorite-import .field-hint { margin: 4px 0 0; }
+.favorite-import .button { min-width: 175px; flex: 0 0 auto; }
+.advanced-rail { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.advanced-rail > .panel { min-width: 0; }
+.favorite-import + .proximity-tools { margin-top: 12px; }
+.route-tools-disclosure { margin-top: 13px; }
+.route-tools-disclosure > summary { color: #35415c; }
+.route-disclaimer { border-color: rgba(246,196,83,.42); background: #fbf6e9; color: #635b49; }
+.footer-wordmark { color: #0b1026; font-size: 12px; letter-spacing: .14em; }
+.page-footer { border-top-color: #d8d4c7; }
+.page-footer a { color: #43506c; }
+
+@media (min-width: 1021px) {
+  .planner-grid {
+    grid-template-areas: "setup places itinerary" "advanced places itinerary";
+    grid-template-rows: auto auto;
+  }
+  .setup-rail { grid-area: setup; }
+  .places-rail { grid-area: places; grid-row: 1 / span 2; }
+  .itinerary-rail { grid-area: itinerary; grid-row: 1 / span 2; }
+  .advanced-rail { grid-area: advanced; }
+}
+
+@media (max-width: 1020px) and (min-width: 721px) {
+  .planner-grid {
+    grid-template-columns: minmax(245px, .76fr) minmax(0, 1.24fr);
+    grid-template-areas: "setup places" "advanced itinerary";
+    grid-template-rows: auto auto;
+  }
+  .setup-rail, .places-rail, .itinerary-rail, .advanced-rail { grid-row: auto; grid-column: auto; }
+  .setup-rail { grid-area: setup; }
+  .places-rail { grid-area: places; }
+  .itinerary-rail { grid-area: itinerary; }
+  .advanced-rail { grid-area: advanced; }
+}
+
+@media (max-width: 720px) {
+  .topbar { background: #0b1026; }
+  .hero { display: block; padding: 24px 0 18px; }
+  .hero h1 { max-width: 18ch; font-size: clamp(33px, 9vw, 42px); line-height: 1.1; }
+  .hero-intro { margin-top: 9px; font-size: 12px; }
+  .planner-grid { display: flex; flex-direction: column; gap: 18px; }
+  .setup-rail, .places-rail, .itinerary-rail, .advanced-rail { width: 100%; }
+  .advanced-rail { display: grid; grid-template-columns: minmax(0,1fr); gap: 14px; }
+  .favorite-import { grid-template-columns: minmax(0,1fr); align-items: stretch; }
+  .favorite-import .button { width: 100%; min-height: 42px; }
+  .active-day { display: flex; flex-direction: column; }
+  .stops-wrap { order: 2; }
+  .lodging-planner { order: 3; }
+  .day-note-label[for="day-lodging"], .lodging-origin-row, .lodging-copy-button { order: 4; }
+  .active-day > .field-hint:not(.route-disclaimer) { order: 5; }
+  .active-day > .route-disclaimer { order: 6; }
+}
+
+@media (max-width: 390px) {
+  .hero { display: block; padding: 22px 0 16px; }
+  .hero h1 { font-size: 34px; }
+  .hero-intro { font-size: 11px; }
+}
+
+@media print {
+  .advanced-rail { display: none !important; }
+}

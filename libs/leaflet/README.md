@@ -1,0 +1,1 @@
+Leaflet 1.9.4 is shipped locally with the Dạo Việt trip planner. This folder retains the upstream CSS, JavaScript, marker images, and BSD-2-Clause license. The library is vendored so map rendering does not depend on a third-party CDN; OSM tiles remain opt-in and are provided by OpenStreetMap's tile service under its separate usage policy.
