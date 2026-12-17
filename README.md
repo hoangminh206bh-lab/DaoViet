@@ -52,6 +52,7 @@ node scripts/test-personalization.cjs    # oracle 189 tổ hợp + kiểm lưu t
 node scripts/test-personalization-history.cjs # Back/Forward, reload, menu mobile, yêu thích và focus theo từng entry
 node scripts/test-home-region-fallback.cjs # JS tắt + chặn riêng từng tệp dữ liệu vùng đất
 node scripts/test-favorites-integration.cjs # đồng bộ yêu thích, dữ liệu cũ, storage bị chặn, 23 URL SEO
+node scripts/test-personal-card-layout.cjs # hồi quy flex card, nút wrap và cache CSS
 node scripts/build-destinations.cjs       # sinh lại 23 trang chi tiết sau khi đổi dữ liệu
 ```
 
