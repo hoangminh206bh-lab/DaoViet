@@ -148,6 +148,8 @@
 }
 .personal-card {
   min-width: 0;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
   border: 1px solid rgba(238,242,255,.2);
   border-radius: 16px;
@@ -171,7 +173,7 @@
   overflow-wrap: anywhere;
 }
 .personal-card-figure figcaption a { color: #f3d77f; text-decoration: underline; text-underline-offset: 2px; }
-.personal-card-body { display: flex; min-height: 100%; flex-direction: column; padding: 16px; }
+.personal-card-body { display: flex; flex: 1; min-height: 0; flex-direction: column; padding: 16px; }
 .personal-card-region { color: var(--pink); font-size: .78rem; font-weight: 600; }
 .personal-card h4 { margin: 5px 0 12px; color: #fff; font: 700 1.27rem/1.3 'Playfair Display',Georgia,serif; }
 .personal-card h4 a { color: inherit; text-decoration: none; text-underline-offset: 4px; }
