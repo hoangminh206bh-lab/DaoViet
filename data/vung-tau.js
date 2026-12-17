@@ -9,7 +9,13 @@
   'use strict';
 
   const VUNG_TAU_COORDINATE_BOUNDS = Object.freeze({ minLat: 10.2, maxLat: 10.6, minLng: 106.8, maxLng: 107.4 });
-  const VUNG_TAU_POINT_TYPES = Object.freeze(['entrance', 'attraction', 'public_access']);
+  const VUNG_TAU_POINT_TYPES = Object.freeze(['entrance', 'attraction', 'public_access', 'area_reference']);
+
+  function isIsoCalendarDate(value) {
+    if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+    const parsed = new Date(value + 'T00:00:00Z');
+    return Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
+  }
 
   const VUNG_TAU_DATA = {
     "destination": {
@@ -69,6 +75,17 @@
               "status": "partial",
               "checkedOn": "2026-12-12",
               "note": "Tên khu vực và trục đường có nguồn; visitor pin/lối vào cụ thể chưa xác minh."
+            }
+          },
+          "coordinates": {
+            "latitude": 10.3426751,
+            "longitude": 107.0959866,
+            "pointType": "area_reference",
+            "sourceIds": ["osm_bai_sau_area"],
+            "verification": {
+              "status": "source-backed",
+              "checkedOn": "2026-12-16",
+              "note": "Đại diện hình học bãi biển dài; chỉ pin khu vực, không chỉ lối xuống bãi hay lối vào cụ thể."
             }
           }
         },
@@ -184,6 +201,17 @@
               "status": "source_checked",
               "checkedOn": "2026-12-12",
               "note": "Địa chỉ khu vực theo nguồn; pin/lối vào cụ thể chưa xác minh."
+            }
+          },
+          "coordinates": {
+            "latitude": 10.3454439,
+            "longitude": 107.0973453,
+            "pointType": "area_reference",
+            "sourceIds": ["osm_tam_thang_sculpture"],
+            "verification": {
+              "status": "source-backed",
+              "checkedOn": "2026-12-16",
+              "note": "Tọa độ đại diện tác phẩm Tháp Tam Thắng; không khẳng định điểm vào quảng trường hoặc lối đi hiện hành."
             }
           }
         },
@@ -353,7 +381,18 @@
             "verification": {
               "status": "partial",
               "checkedOn": "2026-12-15",
-              "note": "Số nhà khác nhau giữa nguồn; chưa xác nhận với đơn vị quản lý. Không đặt tọa độ."
+              "note": "Số nhà khác nhau giữa nguồn; chưa xác nhận với đơn vị quản lý."
+            }
+          },
+          "coordinates": {
+            "latitude": 10.3507372,
+            "longitude": 107.0686418,
+            "pointType": "attraction",
+            "sourceIds": ["osm_bach_dinh"],
+            "verification": {
+              "status": "source-backed",
+              "checkedOn": "2026-12-16",
+              "note": "Tọa độ đại diện hình học công trình Bạch Dinh. Apple Maps marker cách khoảng 3 m nhưng lineage chưa chứng minh; pin này chỉ tham khảo tòa nhà, không phải cổng, bãi xe hay lối lên."
             }
           }
         },
@@ -514,6 +553,17 @@
               "status": "partial",
               "checkedOn": "2026-12-12",
               "note": "Chưa xác định pin tuyến đi bộ/lối vào cụ thể."
+            }
+          },
+          "coordinates": {
+            "latitude": 10.3439165,
+            "longitude": 107.0740738,
+            "pointType": "area_reference",
+            "sourceIds": ["osm_bai_truoc_area"],
+            "verification": {
+              "status": "source-backed",
+              "checkedOn": "2026-12-16",
+              "note": "Điểm đại diện hình học bờ bãi/vịnh; chỉ vị trí tham khảo, không phải điểm dạo hoặc lối xuống nước."
             }
           }
         },
@@ -676,6 +726,17 @@
               "checkedOn": "2026-12-15",
               "note": "Một số nguồn chỉ ghi đỉnh Núi Nhỏ; cổng vào và bãi gửi xe chưa khảo sát."
             }
+          },
+          "coordinates": {
+            "latitude": 10.3341077,
+            "longitude": 107.0776554,
+            "pointType": "attraction",
+            "sourceIds": ["osm_hai_dang"],
+            "verification": {
+              "status": "source-backed",
+              "checkedOn": "2026-12-16",
+              "note": "OpenStreetMap ánh xạ thân hải đăng; tọa độ Apple/Wikidata/Wikipedia gần nhau chưa chứng minh lineage độc lập. Pin tham khảo tháp, không phải bãi xe hay lối vào/điểm tiếp cận."
+            }
           }
         },
         "facts": [
@@ -799,6 +860,17 @@
               "checkedOn": "2026-12-12",
               "note": "Không dùng geotag ảnh làm pin mũi hoặc cổng."
             }
+          },
+          "coordinates": {
+            "latitude": 10.3204661,
+            "longitude": 107.0837210,
+            "pointType": "attraction",
+            "sourceIds": ["osm_mui_nghinh_phong"],
+            "verification": {
+              "status": "source-backed",
+              "checkedOn": "2026-12-16",
+              "note": "Node địa vật mũi đất; tham khảo mũi đá, không phải Cổng Trời, đường lên hay điểm vào an toàn."
+            }
           }
         },
         "facts": [],
@@ -919,20 +991,15 @@
               "note": "Một số nguồn ghi phường 2 thay vì phường Vũng Tàu."
             }
           },
-          "coordinateEvidence": {
-            "status": "not_verified",
+          "coordinates": {
             "latitude": 10.3265017,
             "longitude": 107.0845208,
             "pointType": "attraction",
-            "sourceIds": [
-              "osm_tuong_chua",
-              "vi_wiki_tuong_chua"
-            ],
-            "verifiedOn": "2026-12-15",
+            "sourceIds": ["osm_tuong_chua"],
             "verification": {
-              "status": "partial",
-              "checkedOn": "2026-12-15",
-              "note": "Không hiển thị như vị trí đã xác minh và không phải lối vào. OpenStreetMap (way 235008112) và Wikipedia tiếng Việt lệch khoảng 60 m. VnGuide dùng một điểm khác (10,3309; 107,0851), cách khoảng 500 m; chưa giải thích được. Điểm này là vị trí công trình, không phải cổng leo. Chưa khảo sát thực địa."
+              "status": "source-backed",
+              "checkedOn": "2026-12-16",
+              "note": "Tọa độ tham khảo thân tượng trên đỉnh. Wikipedia/VnGuide khác nhau và chưa truy nguyên lineage; tuyệt đối không dùng làm cổng hoặc điểm bắt đầu leo bậc."
             }
           }
         },
@@ -1148,20 +1215,15 @@
               "note": "Một blog 8/2024 ghi số 3 Hoàng Hoa Thám và giờ 6:00–18:00, không dùng. Nguồn cũ ghi phường Thắng Tam."
             }
           },
-          "coordinateEvidence": {
-            "status": "not_verified",
-            "latitude": 10.340239,
-            "longitude": 107.083051,
+          "coordinates": {
+            "latitude": 10.3403396,
+            "longitude": 107.0831087,
             "pointType": "attraction",
-            "sourceIds": [
-              "wikidata_dinh_thang_tam",
-              "osm_dinh_thang_tam"
-            ],
-            "verifiedOn": "2026-12-15",
+            "sourceIds": ["osm_dinh_thang_tam"],
             "verification": {
-              "status": "partial",
-              "checkedOn": "2026-12-15",
-              "note": "Không hiển thị như vị trí đã xác minh; chưa đủ hai nguồn độc lập. Wikidata Q138466306 (không có tham chiếu) và OpenStreetMap (way 221463920) lệch khoảng 10 m. Kiểm tra trên bản đồ; chưa khảo sát thực địa. Wikidata không có tham chiếu, nên chưa đạt hai nguồn độc lập; cần quyết định trước khi giữ verified."
+              "status": "source-backed",
+              "checkedOn": "2026-12-16",
+              "note": "Tâm hình học OSM của khu đình; Wikidata gần đó không có tham chiếu. Chỉ vị trí tham khảo khu di tích, không phải cổng khách."
             }
           }
         },
@@ -1545,24 +1607,64 @@
         "title": "Christ of Vung Tau – OpenStreetMap (way 235008112)",
         "publisher": "OpenStreetMap",
         "url": "https://www.openstreetmap.org/way/235008112",
-        "checkedOn": "2026-12-15",
-        "scope": "Tọa độ điểm tượng 10,3265017; 107,0845208; đối chiếu với Wikipedia tiếng Việt."
+        "checkedOn": "2026-12-16",
+        "scope": "Tọa độ tham khảo thân tượng 10.3265017, 107.0845208; sử dụng source-backed, không phải lối bắt đầu cầu thang; tọa độ nguồn khác chưa chứng minh độc lập."
       },
       {
         "id": "osm_hai_dang",
         "title": "Vung Tau Lighthouse – OpenStreetMap (way 229301316)",
         "publisher": "OpenStreetMap",
         "url": "https://www.openstreetmap.org/way/229301316",
-        "checkedOn": "2026-12-15",
-        "scope": "Tọa độ 10,3341077; 107,0776554; khớp Wikidata trong khoảng 1 m nhưng chưa đủ nguồn độc lập."
+        "checkedOn": "2026-12-16",
+        "scope": "Way hải đăng; tâm hình học 10.3341077, 107.0776554 làm vị trí tham khảo thân tháp. Wikidata/Wikipedia và Apple Maps có thể không độc lập; không phải điểm đỗ xe/lối vào."
       },
       {
         "id": "osm_dinh_thang_tam",
         "title": "Thang Tam communal house – OpenStreetMap (way 221463920)",
         "publisher": "OpenStreetMap",
         "url": "https://www.openstreetmap.org/way/221463920",
-        "checkedOn": "2026-12-15",
-        "scope": "Tọa độ 10,3403396; 107,0831087; lệch khoảng 10 m so với Wikidata."
+        "checkedOn": "2026-12-16",
+        "scope": "Way khu đình; tâm hình học 10.3403396, 107.0831087 làm vị trí tham khảo. Wikidata gần đó không có tham chiếu; không phải cổng khách."
+      },
+      {
+        "id": "osm_bach_dinh",
+        "title": "Villa Blanche (Bạch Dinh) — OpenStreetMap way 220753354",
+        "publisher": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/220753354",
+        "checkedOn": "2026-12-16",
+        "scope": "Tọa độ đại diện hình học công trình (10.3507372, 107.0686418); vị trí tham khảo, không phải cổng/bãi xe; chưa xác minh độc lập."
+      },
+      {
+        "id": "osm_bai_sau_area",
+        "title": "Bãi Sau — OpenStreetMap way 234800751",
+        "publisher": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/234800751",
+        "checkedOn": "2026-12-16",
+        "scope": "Tọa độ đại diện hình học dải bãi (10.3426751, 107.0959866); không chọn đoạn xuống bãi hoặc lối vào cụ thể."
+      },
+      {
+        "id": "osm_tam_thang_sculpture",
+        "title": "Tháp Quảng trường Tam Thắng — OpenStreetMap way 1576620834",
+        "publisher": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/1576620834",
+        "checkedOn": "2026-12-16",
+        "scope": "Tọa độ đại diện hình học tác phẩm (10.3454439, 107.0973453); pin tham khảo công trình, không phải điểm tiếp cận quảng trường."
+      },
+      {
+        "id": "osm_bai_truoc_area",
+        "title": "Bãi Trước — OpenStreetMap way 220821647",
+        "publisher": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/220821647",
+        "checkedOn": "2026-12-16",
+        "scope": "Tọa độ đại diện hình học bờ bãi/vịnh (10.3439165, 107.0740738); không phải lối dạo/cổng cụ thể."
+      },
+      {
+        "id": "osm_mui_nghinh_phong",
+        "title": "Mũi Nghinh Phong — OpenStreetMap node 11133773905",
+        "publisher": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/11133773905",
+        "checkedOn": "2026-12-16",
+        "scope": "Node địa vật mũi đất (10.3204661, 107.0837210); tham khảo địa hình, không phải Cổng Trời, lối đi hay điểm vào an toàn."
       },
       {
         "id": "google_maps_bach_dinh_2026",
@@ -1818,15 +1920,25 @@
   };
 
   function buildGoogleMapsUrl(place, sourceRecords = VUNG_TAU_DATA.sources) {
-    const point = place && place.location && place.location.coordinates;
-    if (!point || point.verification?.status !== 'verified') return null;
-    if (!Number.isFinite(point.latitude) || !Number.isFinite(point.longitude)) return null;
-    if (point.latitude < VUNG_TAU_COORDINATE_BOUNDS.minLat || point.latitude > VUNG_TAU_COORDINATE_BOUNDS.maxLat || point.longitude < VUNG_TAU_COORDINATE_BOUNDS.minLng || point.longitude > VUNG_TAU_COORDINATE_BOUNDS.maxLng) return null;
-    if (!VUNG_TAU_POINT_TYPES.includes(point.pointType) || !point.verifiedOn || !/^\d{4}-\d{2}-\d{2}$/.test(point.verifiedOn) || point.verifiedOn !== point.verification.checkedOn) return null;
-    if (!Array.isArray(point.sourceIds) || point.sourceIds.length === 0 || !Array.isArray(sourceRecords)) return null;
+    if (!place || !Array.isArray(sourceRecords)) return null;
     const knownSources = new Map(sourceRecords.map((source) => [source.id, source]));
-    if (point.sourceIds.some((id) => !knownSources.has(id) || !knownSources.get(id).url || !knownSources.get(id).publisher || !/^\d{4}-\d{2}-\d{2}$/.test(knownSources.get(id).checkedOn || ''))) return null;
-    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${point.latitude},${point.longitude}`)}`;
+    const candidates = [place.accessPoint?.coordinates, place.location?.coordinates];
+    for (const [candidateIndex, point] of candidates.entries()) {
+      if (candidateIndex === 0 && (!place.accessPoint || typeof place.accessPoint.label !== 'string' || !place.accessPoint.label.trim())) continue;
+      if (!point || point.verification?.status !== 'verified') continue;
+      if (!Number.isFinite(point.latitude) || !Number.isFinite(point.longitude)) continue;
+      if (point.latitude < VUNG_TAU_COORDINATE_BOUNDS.minLat || point.latitude > VUNG_TAU_COORDINATE_BOUNDS.maxLat || point.longitude < VUNG_TAU_COORDINATE_BOUNDS.minLng || point.longitude > VUNG_TAU_COORDINATE_BOUNDS.maxLng) continue;
+      if (!VUNG_TAU_POINT_TYPES.includes(point.pointType) || !isIsoCalendarDate(point.verifiedOn) || !isIsoCalendarDate(point.verification.checkedOn) || point.verifiedOn !== point.verification.checkedOn) continue;
+      if (candidateIndex === 0 && !['entrance', 'public_access'].includes(point.pointType)) continue;
+      if (candidateIndex === 1 && point.pointType !== 'attraction') continue;
+      if (!Array.isArray(point.sourceIds) || new Set(point.sourceIds).size < 2) continue;
+      const sources = point.sourceIds.map((id) => knownSources.get(id));
+      if (sources.some((source) => !source || !source.url || typeof source.publisher !== 'string' || !source.publisher.trim() || !isIsoCalendarDate(source.checkedOn))) continue;
+      const publishers = new Set(sources.map((source) => source.publisher.trim().toLocaleLowerCase()));
+      if (publishers.size < 2) continue;
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${point.latitude},${point.longitude}`)}`;
+    }
+    return null;
   }
 
   // Liên kết chỉ đường do nguồn đặt (điểm đến theo tên); không phải tọa độ đã xác minh.

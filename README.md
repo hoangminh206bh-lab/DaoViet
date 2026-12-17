@@ -19,6 +19,8 @@ dia-danh/vung-tau/*.html 8 trang chi tiết Vũng Tàu (sinh tự động)
 dalat-3d.html            Tour 3D Đà Lạt (15 điểm)
 vung-tau-3d.html         Tour 3D Vũng Tàu (8 điểm)
 vung-tau-diem-den.html   Trang điểm đến Vũng Tàu
+lap-ke-hoach.html        Lập lịch trình, nhập yêu thích và dự chi (lưu cục bộ)
+prototype-trip-planner/  Mã planner, CSS và tài liệu QA
 lienhe.html              Liên hệ (gửi trực tiếp qua EmailJS Browser SDK)
 lienhe-thanhcong.html    Thông tin trạng thái (biểu mẫu hiện xác nhận ngay trên trang)
 
@@ -26,7 +28,7 @@ data/dalat.js            Dữ liệu 15 địa danh Đà Lạt, ảnh và ghi c�
 data/vung-tau.js         Dữ liệu 8 địa danh Vũng Tàu (VUNG_TAU_DATA), ảnh và nguồn
 js/                      Logic giao diện, tour 3D, trang tổng quan và catalog/gợi ý trang chủ
 css/                     Giao diện: brand, typography, navigation, experience, personalization, vung-tau, diadanh, style
-libs/three.min.js        Three.js bản local (chạy không cần mạng)
+libs/                    Three.js và Leaflet bản local (planner không tải thư viện từ CDN)
 images/                  Ảnh WebP đã tối ưu, nền 3D, ảnh chính/phụ, ảnh Vũng Tàu
 scripts/                 Script sinh trang và kiểm tra dữ liệu
 robots.txt, sitemap.xml  Cấu hình tìm kiếm
@@ -53,7 +55,8 @@ node scripts/test-personalization-history.cjs # Back/Forward, reload, menu mobil
 node scripts/test-home-region-fallback.cjs # JS tắt + chặn riêng từng tệp dữ liệu vùng đất
 node scripts/test-favorites-integration.cjs # đồng bộ yêu thích, dữ liệu cũ, storage bị chặn, 23 URL SEO
 node scripts/test-personal-card-layout.cjs # hồi quy flex card, nút wrap và cache CSS
-node scripts/build-destinations.cjs       # sinh lại 23 trang chi tiết sau khi đổi dữ liệu
+node scripts/check-trip-planner-integration.cjs # entry lập kế hoạch, handoff, 23 trang chi tiết và Pages
+node scripts/build-destinations.cjs       # sinh 23 trang chi tiết, entry planner và sitemap
 ```
 
 Sau khi sửa `data/*.js`, chạy `build-destinations.cjs` rồi kiểm tra lại hai script kiểm dữ liệu.

@@ -73,6 +73,16 @@
     mapsSlot.hidden = false;
   }
 
+  const plannerUrl = new URL('lap-ke-hoach.html', document.baseURI);
+  plannerUrl.searchParams.set('add', 'vung-tau:' + place.id);
+  const plannerAction = document.createElement('div');
+  plannerAction.className = 'dv-action-row dv-planner-action-row';
+  const plannerLink = document.createElement('a');
+  plannerLink.href = plannerUrl.toString();
+  plannerLink.textContent = 'Lên kế hoạch chuyến đi · Thêm địa danh này';
+  plannerAction.appendChild(plannerLink);
+  document.querySelector('.vtd-hero').appendChild(plannerAction);
+
   const photoRef = sourcesById.get(place.photoReferenceId);
   if (photoRef && new URL(photoRef.url).protocol === 'https:') {
     const wrapper = document.getElementById('detail-photo-reference');

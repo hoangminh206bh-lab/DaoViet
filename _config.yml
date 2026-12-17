@@ -1,0 +1,28 @@
+# Keep the repository's site source at the root while excluding internal handoff and QA artifacts from GitHub Pages output.
+exclude:
+  - .sass-cache
+  - .jekyll-cache
+  - gemfiles
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor/bundle
+  - vendor/cache
+  - vendor/gems
+  - vendor/ruby
+  - prototype-trip-planner/vendor
+  - README.md
+  - LICENSE
+  - CHANGELOG.md
+  - prototype-trip-planner/index.html
+  - prototype-trip-planner/README.md
+  - prototype-trip-planner/COORDINATE-AUDIT.md
+  - prototype-trip-planner/COST-SOURCES.md
+  - prototype-trip-planner/FINAL-ACCEPTANCE.md
+  - prototype-trip-planner/RESEARCH.md
+  - prototype-trip-planner/STAGE3-HANDOFF.md
+  - prototype-trip-planner/STAGE4-HANDOFF.md
+  - prototype-trip-planner/STAGE5-ACCEPTANCE.md
+  - prototype-trip-planner/STAGE5-RELEASE-AUDIT.md
+  - prototype-trip-planner/fixtures
+  - prototype-trip-planner/qa
