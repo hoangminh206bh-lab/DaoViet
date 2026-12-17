@@ -19,8 +19,8 @@ dia-danh/vung-tau/*.html 8 trang chi tiết Vũng Tàu (sinh tự động)
 dalat-3d.html            Tour 3D Đà Lạt (15 điểm)
 vung-tau-3d.html         Tour 3D Vũng Tàu (8 điểm)
 vung-tau-diem-den.html   Trang điểm đến Vũng Tàu
-lienhe.html              Liên hệ (form gửi qua dịch vụ bên thứ ba)
-lienhe-thanhcong.html    Trang cảm ơn sau khi gửi
+lienhe.html              Liên hệ (gửi trực tiếp qua EmailJS Browser SDK)
+lienhe-thanhcong.html    Thông tin trạng thái (biểu mẫu hiện xác nhận ngay trên trang)
 
 data/dalat.js            Dữ liệu 15 địa danh Đà Lạt, ảnh và ghi công
 data/vung-tau.js         Dữ liệu 8 địa danh Vũng Tàu (VUNG_TAU_DATA), ảnh và nguồn
@@ -57,6 +57,10 @@ node scripts/build-destinations.cjs       # sinh lại 23 trang chi tiết sau k
 ```
 
 Sau khi sửa `data/*.js`, chạy `build-destinations.cjs` rồi kiểm tra lại hai script kiểm dữ liệu.
+
+## Biểu mẫu liên hệ
+
+`lienhe.html` dùng EmailJS Browser SDK chính thức, bản 5.0.3 được lưu cục bộ ở `libs/emailjs-browser-5.0.3.min.js` (giấy phép BSD-3-Clause đi kèm). Mã gửi chỉ truyền các biến template `name`, `email`, `title`, `message`; chỉ dùng public key, không có private key. Biểu mẫu kiểm tra dữ liệu, dùng honeypot và giới hạn tốc độ của SDK, khóa gửi đồng thời và không tự động thử lại. Cơ chế phía trình duyệt chỉ giảm spam cơ bản; hãy giới hạn origin được phép trong EmailJS Dashboard. Thông báo từ EmailJS không thay thế việc xác nhận thư đến hộp thư Gmail.
 
 ## Ảnh và ghi công
 

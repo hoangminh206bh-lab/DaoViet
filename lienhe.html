@@ -10,9 +10,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/diadanh.css?v=20261216-major1">
-  <link rel="stylesheet" href="css/lienhe.css?v=20261216-major1">
+  <link rel="stylesheet" href="css/lienhe.css?v=20261217-emailjs1">
   <link rel="stylesheet" href="css/navigation.css?v=20261216-major1">
   <link rel="stylesheet" href="css/typography.css?v=20261216-major1">
+  <script src="libs/emailjs-browser-5.0.3.min.js?v=20261217" defer></script>
+  <script src="js/lienhe.js?v=20261217-emailjs1" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -26,21 +28,16 @@
       <h1 id="contact-title">Liên hệ với Dạo Việt</h1>
       <p class="contact-lede">Có góp ý, báo lỗi hoặc muốn phản ánh về hình ảnh? Gửi tin nhắn cho Dạo Việt tại đây.</p>
 
-      <form class="contact-form" action="https://formsubmit.co/hoangminh206bh@gmail.com" method="POST">
-        <input type="hidden" name="_subject" value="Phản hồi mới từ Dạo Việt">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_next" value="https://hoangminh206bh-lab.github.io/DaoViet/lienhe-thanhcong.html">
-        <input type="hidden" name="_url" value="https://hoangminh206bh-lab.github.io/DaoViet/lienhe.html">
-
+      <form id="contact-form" class="contact-form" method="post" novalidate>
         <div class="contact-honeypot" aria-hidden="true">
           <label for="contact-website">Để trống mục này</label>
-          <input id="contact-website" type="text" name="_honey" tabindex="-1" autocomplete="off">
+          <input id="contact-website" type="text" name="contact_website" tabindex="-1" autocomplete="off">
         </div>
 
         <div class="contact-fields">
           <div class="contact-field">
             <label for="contact-name">Họ và tên <span aria-hidden="true">*</span></label>
-            <input id="contact-name" type="text" name="Ho ten" autocomplete="name" maxlength="120" required placeholder="Tên của bạn">
+            <input id="contact-name" type="text" name="name" autocomplete="name" maxlength="120" required placeholder="Tên của bạn">
           </div>
 
           <div class="contact-field">
@@ -50,7 +47,7 @@
 
           <div class="contact-field contact-field-full">
             <label for="contact-type">Bạn muốn liên hệ về việc gì? <span aria-hidden="true">*</span></label>
-            <select id="contact-type" name="Loai lien he" required>
+            <select id="contact-type" name="title" required>
               <option value="">Chọn một nội dung</option>
               <option value="Góp ý nội dung">Góp ý nội dung</option>
               <option value="Báo lỗi website">Báo lỗi website</option>
@@ -62,14 +59,18 @@
 
           <div class="contact-field contact-field-full">
             <label for="contact-message">Nội dung <span aria-hidden="true">*</span></label>
-            <textarea id="contact-message" name="Noi dung phan hoi" rows="6" maxlength="5000" required placeholder="Viết nội dung bạn muốn gửi. Nếu báo lỗi hoặc phản ánh hình ảnh, hãy ghi tên trang, vị trí liên quan và lý do (nếu có)."></textarea>
+            <textarea id="contact-message" name="message" rows="6" maxlength="5000" required placeholder="Viết nội dung bạn muốn gửi. Nếu báo lỗi hoặc phản ánh hình ảnh, hãy ghi tên trang, vị trí liên quan và lý do (nếu có)."></textarea>
           </div>
         </div>
 
-        <button class="contact-submit" type="submit">Gửi phản hồi <span aria-hidden="true">→</span></button>
+        <button id="contact-submit" class="contact-submit" type="submit" disabled>
+          <span id="contact-submit-label">Gửi phản hồi</span><span aria-hidden="true">→</span>
+        </button>
+        <p id="contact-status" class="contact-status" role="status" aria-live="polite" aria-atomic="true"></p>
       </form>
 
-      <p class="contact-note">Thông tin được chuyển qua FormSubmit để gửi đến Dạo Việt. Không gửi mật khẩu hoặc thông tin cá nhân nhạy cảm.</p>
+      <p id="contact-note" class="contact-note">Thông tin bạn nhập được chuyển qua EmailJS để gửi đến Dạo Việt. Không gửi mật khẩu hoặc thông tin cá nhân nhạy cảm. EmailJS xác nhận gửi chưa đồng nghĩa email đã xuất hiện trong hộp thư.</p>
+      <noscript><p class="contact-status" data-state="error">Cần bật JavaScript để gửi biểu mẫu. Nội dung chưa được gửi.</p></noscript>
     </section>
   </main>
 
