@@ -278,8 +278,8 @@
               ],
               "verification": {
                 "status": "source_checked",
-                "checkedOn": "2026-12-15",
-                "note": "Phí vé theo văn bản gốc đã đọc (Nghị quyết 29/2026/NQ-HĐND, Điều 2.2); không gồm phí gửi xe. Mức 15.000 đồng trong bài du lịch 2025–2026 không còn dùng làm giá hiện hành. Chưa xác nhận tại chỗ với đơn vị quản lý."
+                "checkedOn": "2026-12-16",
+                "note": "Đối chiếu trực tiếp Nghị quyết 29/2026/NQ-HĐND, Điều 2.2: 30.000 đồng/người/lượt, hiệu lực từ 01/10/2026 theo Điều 6.1; không gồm phí gửi xe. Chưa xác nhận tại chỗ với đơn vị quản lý."
               }
             }
           ],
@@ -305,8 +305,8 @@
               ],
               "verification": {
                 "status": "source_checked",
-                "checkedOn": "2026-12-15",
-                "note": "Đối chiếu văn bản gốc: Nghị quyết 29/2026/NQ-HĐND, Điều 3 (Công báo TP.HCM số 303+304, 01/10/2026). Bản PDF là chữ quét nhận dạng, nên đối chiếu lại số điều khi cần. Tóm tắt báo chí 27/8/2026 chỉ dùng để đối chiếu. Cách áp dụng tại quầy chưa xác nhận."
+                "checkedOn": "2026-12-16",
+                "note": "Đối chiếu trực tiếp Nghị quyết 29/2026/NQ-HĐND, Điều 3 (Công báo TP.HCM số 303+304, 01/10/2026). Cách áp dụng tại quầy và giấy tờ cần xuất trình chưa xác nhận."
               }
             }
           ],
@@ -1666,8 +1666,8 @@
         "publisher": "HĐND TP. Hồ Chí Minh",
         "url": "https://tphcm.cdnchinhphu.vn/document/2026/10/8/292026nq-hdnd-17914300272591444856588.pdf#page=2",
         "publishedOn": "2026-08-27",
-        "checkedOn": "2026-12-15",
-        "scope": "Văn bản gốc (PDF, Công báo TP.HCM số 303+304, 01/10/2026; bản quét nhận dạng chữ, đối chiếu lại số điều khi cần). Điều 2.2: Bạch Dinh 30.000 đồng/người/lượt. Điều 3.1: miễn cho trẻ em; học sinh, sinh viên; người khuyết tật đặc biệt nặng; hộ nghèo và hộ cận nghèo. Điều 3.2: giảm 50% cho nhóm ưu đãi, người cao tuổi, người khuyết tật và nhóm khác. Điều 6.1: hiệu lực từ 01/10/2026. Chỉ là phí vé, không gồm gửi xe."
+        "checkedOn": "2026-12-16",
+        "scope": "Văn bản gốc (Công báo TP.HCM số 303+304, 01/10/2026). Điều 2.2: Bạch Dinh 30.000 đồng/người/lượt. Điều 3.1: miễn cho trẻ em; học sinh, sinh viên; người khuyết tật đặc biệt nặng; hộ nghèo và hộ cận nghèo. Điều 3.2: giảm 50% cho các nhóm đủ điều kiện, gồm người có công, người cao tuổi và người khuyết tật. Điều 6.1: hiệu lực từ 01/10/2026. Phí này không gồm gửi xe."
       },
       {
         "id": "nq_29_2026_trang_van_ban",
