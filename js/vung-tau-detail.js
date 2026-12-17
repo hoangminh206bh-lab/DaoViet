@@ -47,11 +47,13 @@
     return `<sup class="vtd-cite"><a href="#nguon-${escapeHtml(id)}" aria-label="Xem nguồn ${n}: ${escapeHtml(sourcesById.get(id).publisher)}">${n}</a></sup>`;
   };
   const citeAll = (ids) => (ids || []).map(cite).join('');
-  const verificationNotes = [];
 
   const introCitations = citeAll(place.sources);
   document.getElementById('detail-intro').innerHTML = `${escapeHtml(place.content.introduction)} ${introCitations}`;
-  if(place.id==='bach-dinh') document.getElementById('detail-intro').insertAdjacentHTML('afterend','<p class="vtd-maps-hint">4–6 Trần Phú (theo Donatourist, 10/02/2026).</p>');
+  if (place.id === 'bach-dinh') {
+    const addressSources = citeAll(place.location?.address?.sourceIds);
+    document.getElementById('detail-intro').insertAdjacentHTML('afterend', `<p class="vtd-maps-hint">Các nguồn ghi số 4–6 hoặc 6 Trần Phú; xác nhận địa chỉ trước khi đi.${addressSources}</p>`);
+  }
   document.getElementById('detail-groups').innerHTML = place.groupIds.map((id) => data.groups.find((group) => group.id === id)).filter(Boolean).map((group) => `<span class="vt-tag">${escapeHtml(group.name)}</span>`).join('');
 
   // Google Maps: tọa độ đã xác minh thì mở đúng vị trí; chưa có thì dùng chỉ đường do nguồn đặt, hoặc tìm kiếm theo tên.
@@ -61,7 +63,7 @@
   if (coordinateUrl || directionsUrl || searchUrl) {
     const mapsSlot = document.getElementById('detail-maps');
     if (coordinateUrl) {
-      mapsSlot.innerHTML = `<a class="vtd-maps-link" href="${escapeHtml(coordinateUrl)}" target="_blank" rel="noopener noreferrer">Mở vị trí trên Google Maps <span aria-hidden="true">→</span></a><span class="vtd-maps-hint">Vị trí đã kiểm tra trên bản đồ.</span>`;
+      mapsSlot.innerHTML = `<a class="vtd-maps-link" href="${escapeHtml(coordinateUrl)}" target="_blank" rel="noopener noreferrer">Mở vị trí trên Google Maps <span aria-hidden="true">→</span></a>`;
     } else if (directionsUrl) {
       mapsSlot.innerHTML = `<a class="vtd-maps-link" href="${escapeHtml(directionsUrl)}" target="_blank" rel="noopener noreferrer">Chỉ đường trên Google Maps <span aria-hidden="true">→</span></a><span class="vtd-maps-hint">${escapeHtml(place.mapsDirections.hint)}</span>`;
     } else {
@@ -69,9 +71,6 @@
     }
     mapsSlot.insertAdjacentHTML("beforeend", `<div class="dv-action-row"><a href="vung-tau-3d.html#${encodeURIComponent(place.id)}">Xem địa danh này trong 3D →</a></div>`);
     mapsSlot.hidden = false;
-    if (coordinateUrl && place.location?.coordinates?.verification?.note) verificationNotes.push({ label: 'Vị trí trên bản đồ', note: place.location.coordinates.verification.note });
-    if (directionsUrl && place.mapsDirections?.note) verificationNotes.push({ label: 'Chỉ đường', note: place.mapsDirections.note });
-    if (searchUrl && place.mapsSearch?.note) verificationNotes.push({ label: 'Liên kết tìm kiếm', note: place.mapsSearch.note });
   }
 
   const photoRef = sourcesById.get(place.photoReferenceId);
@@ -105,13 +104,9 @@
   const practical = place.practicalInfo || {};
   const statusFor = (item, label) => {
     if (item.kind === 'editorial_hint') return ['Gợi ý của Dạo Việt', 'vtd-pill-hint'];
-    if (label === 'Giờ mở cửa' || label === 'Vé và giá') {
-      return item.verification?.status === 'partial'
-        ? ['Cần kiểm tra', 'vtd-pill-warn']
-        : ['Tham khảo trước chuyến đi', 'vtd-pill-warn'];
-    }
-    if (item.verification?.status === 'partial') return ['Cần kiểm tra', 'vtd-pill-warn'];
-    return ['Đã đối chiếu nguồn', 'vtd-pill-ok'];
+    if (item.verification?.status === 'partial') return ['Xác nhận trước khi đi', 'vtd-pill-warn'];
+    if (label === 'Giờ mở cửa' || label === 'Vé và giá') return ['Tham khảo', 'vtd-pill-warn'];
+    return ['Thông tin tham khảo', 'vtd-pill-ok'];
   };
   const practicalGroups = [
     ['Giờ mở cửa', practical.openingHours ? [practical.openingHours] : []],
@@ -121,51 +116,39 @@
     ['Lưu ý an toàn', practical.safetyNotes || []],
     ['Thời gian tham quan', practical.suggestedDuration ? [practical.suggestedDuration] : []]
   ];
-  const practicalRows = practicalGroups.flatMap(([label, items]) => { const rows=items.filter(item=>item && item.text); return rows.map((item,index) => {
-    const [statusText, statusClass] = statusFor(item, label);
-    const needsCheck = label === 'Giờ mở cửa' || label === 'Vé và giá';
-    const check = '';
-    if (item.verification?.note) verificationNotes.push({ label, note: item.verification.note });
-    return `<li class="vtd-practical-item"><span class="vtd-practical-label">${escapeHtml(index ? (label==='Vé và giá'?'Ưu đãi và mức vé khác':label):label)}</span><div class="vtd-practical-body"><p>${escapeHtml(item.text)}${citeAll(item.sourceIds)}</p><span class="vtd-pill ${statusClass}">${escapeHtml(statusText)}</span>${check}</div></li>`;
-  }); });
-  // Chưa có dữ liệu giờ/giá đã đối chiếu: nói rõ để người dùng không hiểu nhầm là không có giờ mở cửa.
-  if (!practicalRows.length) {
-    practicalRows.push('<li class="vtd-practical-item"><span class="vtd-practical-label">Giờ và giá</span><div class="vtd-practical-body"><p>Chưa có giờ mở cửa và giá vé được xác nhận.</p><span class="vtd-pill vtd-pill-warn">Chưa xác nhận hiện hành</span><small class="vtd-practical-check">Hỏi đơn vị quản lý hoặc nguồn chính thức trước khi đi.</small></div></li>');
-  }
-  document.getElementById('detail-practical').innerHTML = practicalRows.join('');
-  document.getElementById('practical-section').hidden = false;
+  const practicalRows = practicalGroups.flatMap(([label, items]) => {
+    const rows = items.filter((item) => item && typeof item.text === 'string' && item.text.trim());
+    return rows.map((item, index) => {
+      const [statusText, statusClass] = statusFor(item, label);
+      return `<li class="vtd-practical-item"><span class="vtd-practical-label">${escapeHtml(index ? (label === 'Vé và giá' ? 'Ưu đãi và mức vé khác' : label) : label)}</span><div class="vtd-practical-body"><p>${escapeHtml(item.text)}${citeAll(item.sourceIds)}</p><span class="vtd-pill ${statusClass}">${escapeHtml(statusText)}</span></div></li>`;
+    });
+  });
+  const practicalList = document.getElementById('detail-practical');
+  const practicalSection = document.getElementById('practical-section');
+  practicalList.innerHTML = practicalRows.join('');
+  practicalSection.hidden = practicalRows.length === 0;
 
   const experiences = (place.content.experiences || [])
     .filter((item) => !/Chỉ nêu hoạt động|Không hứa hẹn mở cửa/i.test(item))
     .map((item) => item.replace(/^Gợi ý Dạo Việt:\s*/i, ''));
   document.getElementById('detail-experiences').innerHTML = experiences.map((item) => `<li>${escapeHtml(item)}</li>`).join('');
-  if (!experiences.length) document.getElementById('experience-section').hidden = true;
+  document.getElementById('experience-section').hidden = experiences.length === 0;
   const notes = (place.content.preparation || []).filter((item) => !/ảnh đại diện|giờ mở, lịch nhạc nước|không dùng giờ\/giá trong nguồn cũ|nguồn VNAT năm|VNAT năm \d{4} nêu/i.test(item));
-  if (notes.length) {
-    document.getElementById('detail-notes').innerHTML = notes.map((item) => `<li>${escapeHtml(item)}</li>`).join('');
-    document.getElementById('notes-section').hidden = false;
-  }
+  document.getElementById('detail-notes').innerHTML = notes.map((item) => `<li>${escapeHtml(item)}</li>`).join('');
+  document.getElementById('notes-section').hidden = notes.length === 0;
 
-  const facts = (place.facts || []).filter((fact) => Array.isArray(fact.sourceIds) && fact.sourceIds.some((id) => sourcesById.has(id)));
-  if (facts.length) {
-    document.getElementById('detail-facts').innerHTML = facts.map((fact) => `<li>${escapeHtml(fact.text)}${citeAll(fact.sourceIds)}</li>`).join('');
-    document.getElementById('facts-section').hidden = false;
-  }
+  const facts = (place.facts || []).filter((fact) => fact.verification?.status !== 'partial' && Array.isArray(fact.sourceIds) && fact.sourceIds.some((id) => sourcesById.has(id)));
+  document.getElementById('detail-facts').innerHTML = facts.map((fact) => `<li>${escapeHtml(fact.text)}${citeAll(fact.sourceIds)}</li>`).join('');
+  document.getElementById('facts-section').hidden = facts.length === 0;
 
-  // Nguồn và ghi chú xác minh: đặt cuối trang.
+  // Danh sách nguồn tham khảo, đặt cuối trang.
   const sourceIds = [...citeNumbers.keys()];
   if (sourceIds.length) {
     document.getElementById('detail-sources').innerHTML = sourceIds.map((id) => {
       const source = sourcesById.get(id);
       const date = source.publishedOn ? ` · ${escapeHtml(source.publishedOn)}` : '';
-      const scope = source.scope ? `<span class="vtd-source-scope">${escapeHtml(source.scope)}</span>` : '';
-      return `<li id="nguon-${escapeHtml(id)}"><strong>${escapeHtml(source.publisher)}</strong>${date}. <a href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.title)}</a>${scope}</li>`;
+      return `<li id="nguon-${escapeHtml(id)}"><strong>${escapeHtml(source.publisher)}</strong>${date}. <a href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.title)}</a></li>`;
     }).join('');
-    document.getElementById('sources-section').hidden = false;
-  }
-  if (verificationNotes.length) {
-    document.getElementById('detail-verification-notes').innerHTML = verificationNotes.map((item) => `<li><strong>${escapeHtml(item.label)}:</strong> ${escapeHtml(item.note)}</li>`).join('');
-    document.getElementById('verification-notes').hidden = false;
     document.getElementById('sources-section').hidden = false;
   }
 })();

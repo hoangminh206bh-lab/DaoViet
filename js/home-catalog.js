@@ -67,7 +67,7 @@
       id: 'dalat', name: 'Đà Lạt',
       lead: 'Đồi chè, hồ giữa phố, ga tàu cổ và những rặng thông.',
       pageUrl: 'dalat.html', threeDUrl: 'dalat-3d.html', detailPage: 'diadanh.html',
-      preferredPlaceId: 'xuanhuong', dataSrc: 'data/dalat.js?v=20261216-j1',
+      preferredPlaceId: 'xuanhuong', dataSrc: 'data/dalat.js?v=20261216-k0',
       readData: readDalat,
       getGroupCount: function (data) { return data.groups.length; },
       getCardImage: dalatImage,
@@ -102,7 +102,7 @@
       id: 'vung-tau', name: 'Vũng Tàu',
       lead: 'Biển, mũi đá và di tích, từ Bãi Sau đến Đình Thắng Tam.',
       pageUrl: 'vung-tau.html', threeDUrl: 'vung-tau-3d.html', detailPage: 'vung-tau-diem-den.html',
-      preferredPlaceId: 'mui-nghinh-phong', dataSrc: 'data/vung-tau.js?v=20261216-j1',
+      preferredPlaceId: 'mui-nghinh-phong', dataSrc: 'data/vung-tau.js?v=20261216-k0',
       readData: readVungTau,
       getGroupCount: function (data) {
         return data.groups.filter(function (group) {
@@ -119,7 +119,7 @@
           credit: {
             author: image.author, title: image.title, source: image.sourceUrl,
             license: image.license, licenseUrl: image.licenseUrl,
-            edit: (place.media || []).find(function (item) { return item.file === image.file; })?.verification?.note || 'Ảnh đã tối ưu kích thước.'
+            edit: 'Ảnh đã tối ưu kích thước.'
           }
         };
       }
