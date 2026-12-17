@@ -56,14 +56,20 @@
   }
   document.getElementById('detail-groups').innerHTML = place.groupIds.map((id) => data.groups.find((group) => group.id === id)).filter(Boolean).map((group) => `<span class="vt-tag">${escapeHtml(group.name)}</span>`).join('');
 
-  // Google Maps: tọa độ đã xác minh thì mở đúng vị trí; chưa có thì dùng chỉ đường do nguồn đặt, hoặc tìm kiếm theo tên.
+  // Google Maps: mở access point đã xác minh trước, nếu chỉ có location thì gắn nhãn pin tham khảo; còn lại dùng link được duyệt hoặc tìm theo tên.
   const coordinateUrl = typeof moduleData.buildGoogleMapsUrl === 'function' ? moduleData.buildGoogleMapsUrl(place) : null;
+  const accessPointCoordinateUrl = coordinateUrl && place.accessPoint && typeof moduleData.buildGoogleMapsUrl === 'function'
+    ? moduleData.buildGoogleMapsUrl({ accessPoint: place.accessPoint })
+    : null;
+  const coordinateIsAccessPoint = Boolean(coordinateUrl && accessPointCoordinateUrl === coordinateUrl);
   const directionsUrl = !coordinateUrl && typeof moduleData.buildGoogleMapsDirectionsUrl === 'function' ? moduleData.buildGoogleMapsDirectionsUrl(place) : null;
   const searchUrl = !coordinateUrl && !directionsUrl && typeof moduleData.buildGoogleMapsSearchUrl === 'function' ? moduleData.buildGoogleMapsSearchUrl(place) : null;
   if (coordinateUrl || directionsUrl || searchUrl) {
     const mapsSlot = document.getElementById('detail-maps');
     if (coordinateUrl) {
-      mapsSlot.innerHTML = `<a class="vtd-maps-link" href="${escapeHtml(coordinateUrl)}" target="_blank" rel="noopener noreferrer">Mở vị trí trên Google Maps <span aria-hidden="true">→</span></a>`;
+      const coordinateLabel = coordinateIsAccessPoint ? 'Mở lối vào/điểm tiếp cận đã xác minh trên Google Maps' : 'Mở vị trí tham khảo trên Google Maps';
+      const coordinateHint = coordinateIsAccessPoint ? '' : '<span class="vtd-maps-hint">Vị trí tham khảo; không nhất thiết là lối vào.</span>';
+      mapsSlot.innerHTML = `<a class="vtd-maps-link" href="${escapeHtml(coordinateUrl)}" target="_blank" rel="noopener noreferrer">${coordinateLabel} <span aria-hidden="true">→</span></a>${coordinateHint}`;
     } else if (directionsUrl) {
       mapsSlot.innerHTML = `<a class="vtd-maps-link" href="${escapeHtml(directionsUrl)}" target="_blank" rel="noopener noreferrer">Chỉ đường trên Google Maps <span aria-hidden="true">→</span></a><span class="vtd-maps-hint">${escapeHtml(place.mapsDirections.hint)}</span>`;
     } else {

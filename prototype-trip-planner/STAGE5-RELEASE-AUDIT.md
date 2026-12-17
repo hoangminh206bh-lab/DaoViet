@@ -10,7 +10,8 @@
 - The contact-form files (`lienhe.html`, `js/lienhe.js`, `css/lienhe.css`, and `lienhe-thanhcong.html`) match `origin/main` and were not changed in this audit.
 - The verified pre-integration backup remains at `.git/arena-backups/stage5-pre-main.patch`, SHA-256 `9462d1b70d319b2c4ba327967ede25fe17c2818913a410ea0785568c49e4abc5`.
 - Annotated backup tag `backup-stage5-pre-release-20261216-353fa1f` was pushed and verified on GitHub; it points to exact commit `353fa1ff6cf97678d1f974e262b33605d59f67fb`. The tag preserves the pre-release commit, not uncommitted working-tree files. No separate backup branch was created because this Arena session is pinned to its current branch.
-- `.arena/` and `prototype-vung-tau-depth/` were left untouched. The unrelated Maps-label/caveat change in `js/vung-tau-detail.js` remains unstaged and is not part of this audit. The existing planner handoff in that file is part of the Stage 1–5 integration.
+- Immediately before merging PR #29, annotated tag `backup-main-before-stage5-merge-20261216-958f0a7` was pushed and verified; it points to the then-current `main` SHA `958f0a73c4085b64a1099176c2a6c02d03714f7f`.
+- `.arena/` and `prototype-vung-tau-depth/` remain excluded. The existing planner handoff in `js/vung-tau-detail.js` is part of the Stage 1–5 integration. After PR #29 merged, a clean-main regression run exposed that the tracked integration check expected a clear reference-location Maps label and caveat; a minimal follow-up correction was made to that detail runtime. It changes no place data, tour code, or EmailJS behavior.
 
 ## Reproduced mismatch
 
@@ -45,3 +46,12 @@
 - The local Leaflet library and map container initialized, but **0 of 9 OSM tiles loaded**; tile requests failed with `net::ERR_CONNECTION_CLOSED` in this sandbox. Live OSM tile availability is therefore not accepted by this audit.
 - External Google Maps/Booking.com navigation and live EmailJS delivery were not tested because the sandbox does not permit those outbound hosts. Their URLs and local form behavior were checked only.
 - No new screenshots were added to the repository. This audit report is excluded from GitHub Pages output by `_config.yml`; existing QA assets remain excluded as before.
+
+## Post-merge verification and narrow correction
+
+- PR #29 merged to `main` as `b754ee1d074deb732266d27c061ce29817ba6321`.
+- GitHub Pages workflow `50057377444` built and deployed successfully from that exact SHA; GitHub Pages API reports `status: built`, and deployment status is `success` at `https://hoangminh206bh-lab.github.io/DaoViet/`.
+- Direct HTTP/browser access to the public `github.io` host is unavailable from this sandbox. Downloading the Pages artifact also redirects to an Azure blob host outside the allowed network, so the public `lap-ke-hoach.html` route and live external services were not directly exercised here. Deployment status is verified from GitHub, not represented as a direct site-content check.
+- Testing a clean archive of merged `main` surfaced a tracked integration assertion that was failing: the Vũng Tàu detail runtime lacked the reference-location Maps label/caveat expected by `check-trip-planner-integration.cjs`. A minimal correction is now included in the follow-up worktree: current reference pins are labeled as reference locations; verified access points are labeled separately. It does not modify place data, tour code, or EmailJS.
+- With that correction, the full local regression suite and browser detail-to-planner handoff check pass. The browser validated the Google Maps search URL/host only; no external navigation was performed. OSM tile requests remain blocked in this environment.
+- GitHub Actions emitted a Node.js 20 deprecation warning for `actions/upload-artifact@v4`; the build and deployment jobs still completed successfully.
