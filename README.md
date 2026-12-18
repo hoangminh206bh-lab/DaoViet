@@ -89,3 +89,15 @@ Các thư mục này vẫn nằm trong repo vì chủ dự án chưa có bản l
 
 Mã nguồn do Hoàng Văn Minh thực hiện. Ảnh theo giấy phép ghi trên từng ảnh và trong chân trang
 của từng trang.
+
+### Kiểm tra bộ tệp phát hành Pages
+
+Chạy `node scripts/build-destinations.cjs`, sau đó chạy `python3 scripts/stage-pages.py`.
+Để kiểm thử đúng tập tệp phục vụ web, truyền thêm một thư mục mới **bên ngoài** checkout, chẳng hạn
+`python3 scripts/stage-pages.py /tmp/daoviet-release/DaoViet`. Lệnh không thay đổi cấu hình GitHub hay triển khai.
+Giữ `lap-ke-hoach.html` và các tệp JS/CSS nó dùng trong `prototype-trip-planner/`;
+trang prototype, fixture và ảnh QA không cần đưa lên Pages.
+
+`_config.yml` chỉ loại tài liệu bàn giao, ảnh gốc, ảnh QA và công cụ kiểm định khỏi **website được build**.
+Nó không hạn chế quyền đọc kho GitHub, các nhánh hoặc lịch sử commit.
+Khi GitHub Pages chạy chính thức, xem kết quả build và kiểm tra lại URL công khai trước khi chốt.
