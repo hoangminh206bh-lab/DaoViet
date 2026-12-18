@@ -20,7 +20,7 @@ PUBLIC = 'https://hoangminh206bh-lab.github.io/DaoViet/'
 PREFIX = urlsplit(PUBLIC).path
 ENTRY_PAGES = {
     'index.html', 'dalat.html', 'dalat-3d.html', 'diadanh.html',
-    'vung-tau.html', 'vung-tau-3d.html', 'vung-tau-diem-den.html',
+    'vung-tau.html', 'hanh-trinh-ven-bien.html', 'vung-tau-3d.html', 'vung-tau-diem-den.html',
     'lap-ke-hoach.html', 'lienhe.html', 'lienhe-thanhcong.html',
 }
 PLANNER_ASSETS = {'prototype-trip-planner/' + name for name in (
@@ -131,7 +131,7 @@ def verify_links(allowed):
 
 def build(output=None):
     files = tracked_files()
-    allowed = {p for p in files if p in REQUIRED or DETAIL.fullmatch(p) or CODE.fullmatch(p) or PHOTO.fullmatch(p)}
+    allowed = {p for p in files if p in REQUIRED or DETAIL.fullmatch(p) or CODE.fullmatch(p) or PHOTO.fullmatch(p) or re.fullmatch(r'images/coastal/[a-z0-9-]+\.(webp|avif)', p)}
     excluded_rules = pages_excludes()
     require(REQUIRED <= allowed, 'Missing required runtime files: ' + ', '.join(sorted(REQUIRED - allowed)))
     mismatches = [p for p in files if (p in allowed) == excluded(p, excluded_rules)]
@@ -147,9 +147,9 @@ def build(output=None):
     sitemap = ElementTree.fromstring(read('sitemap.xml'))
     raw_urls = [e.text for e in sitemap.findall('.//{*}loc')]
     sitemap_entries = [site_path(url, PUBLIC) for url in raw_urls]
-    listed = {'index.html', 'dalat.html', 'dalat-3d.html', 'vung-tau.html', 'lap-ke-hoach.html', 'lienhe.html'} | detail_paths
+    listed = {'index.html', 'dalat.html', 'dalat-3d.html', 'vung-tau.html', 'hanh-trinh-ven-bien.html', 'lap-ke-hoach.html', 'lienhe.html'} | detail_paths
     require(set(sitemap_entries) == listed and len(sitemap_entries) == len(listed),
-            'Sitemap must list the 23 destinations and the six public navigation entries exactly once')
+            'Sitemap must list the 23 destinations and the seven public navigation entries exactly once')
     checked = verify_links(allowed)
     digest = sha256()
     total = 0

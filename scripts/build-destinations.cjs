@@ -6,7 +6,7 @@ const write=(p,s)=>{const file=path.join(root,p);fs.mkdirSync(path.dirname(file)
 const ctx=vm.createContext({});ctx.window=ctx;
 for(const p of ['data/dalat.js','data/vung-tau.js'])vm.runInContext(read(p),ctx);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const urls=['','dalat.html','dalat-3d.html','vung-tau.html','lap-ke-hoach.html','lienhe.html'];
+const urls=['','dalat.html','dalat-3d.html','vung-tau.html','hanh-trinh-ven-bien.html','lap-ke-hoach.html','lienhe.html'];
 let plannerPage=read('prototype-trip-planner/index.html');
 for(const [from,to] of [
  ['content="../"','content="./"'],

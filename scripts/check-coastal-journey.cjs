@@ -1,0 +1,71 @@
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const root = path.resolve(__dirname, '..');
+const read = p => fs.readFileSync(path.join(root,p),'utf8');
+const {VUNG_TAU_DATA:catalog} = require('../data/vung-tau.js');
+const html = read('hanh-trinh-ven-bien.html');
+const css = read('css/coastal-journey.css');
+const runtime = read('js/coastal-journey.js');
+const articles = [...html.matchAll(/<article class="chapter[^"]*" id="([^"]+)"[\s\S]*?<\/article>/g)];
+assert.equal(articles.length,8);
+const anchors = articles.map(m=>m[1]);
+assert.equal(new Set(anchors).size,8);
+const ids = new Set();
+for(const [block,anchor] of articles){
+  const detail=block.match(/href="dia-danh\/vung-tau\/([^"]+)\.html"/)?.[1];
+  const place=catalog.places.find(p=>p.id===detail);
+  assert.ok(place, anchor+' catalog identity');
+  ids.add(detail);
+  assert.ok(fs.existsSync(path.join(root,'dia-danh/vung-tau/'+detail+'.html')));
+  assert.ok(block.includes('lap-ke-hoach.html?add='+encodeURIComponent('vung-tau:'+detail)));
+  const file=block.match(/<img src="([^"]+)"/)?.[1];
+  const media=place.media.find(m=>m.file===file);
+  assert.equal(media.rightsStatus,'approved');
+  assert.ok(fs.existsSync(path.join(root,file)));
+  assert.ok(block.includes('loading="lazy"'));
+  assert.ok(html.includes(media.sourceUrl.replace(/&/g,'&amp;')));
+  assert.ok(html.includes(media.licenseUrl));
+  assert.ok(html.includes(media.author));
+  const map=html.match(new RegExp('<a href="#'+anchor+'" data-chapter="'+anchor+'" aria-label="[^"]+"><g><circle class="pin" cx="([^"]+)" cy="([^"]+)"'));
+  assert.ok(map,anchor+' map link');
+  const c=place.location.coordinates;
+  assert.equal(c.verification.status,'source-backed');
+  assert.ok(Math.abs(+map[1]-(c.longitude-107.065)/.04*480)<.011);
+  assert.ok(Math.abs(+map[2]-(10.37-c.latitude)/.06*720)<.011);
+}
+assert.equal(ids.size,8);
+const htmlIds=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
+assert.equal(new Set(htmlIds).size,htmlIds.length);
+for(const m of html.matchAll(/href="#([^"]+)"/g))assert.ok(htmlIds.includes(m[1]),m[1]);
+assert.match(read('vung-tau.html'),/href="hanh-trinh-ven-bien\.html"/);
+assert.match(read('sitemap.xml'),/\/hanh-trinh-ven-bien\.html<\/loc>/);
+assert.doesNotMatch(html,/<canvas|three\.js|WebGL|vung-tau-3d\.html/i);
+assert.match(css,/prefers-reduced-motion:reduce/);
+assert.match(html,/không phải tuyến đường đề xuất/);
+assert.match(css,/overflow-x:auto/);
+assert.match(html,/Ảnh tư liệu 2023/);
+assert.match(html,/Ảnh tư liệu 2022/);
+assert.match(html,/Copernicus WorldDEM-30/);
+
+// Exercise active section state in both scroll directions, without requiring a browser.
+let offset=0, scheduled, eventHandlers={};
+const sectionIds=anchors.slice();sectionIds.splice(3,0,'ban-do');
+const sections=sectionIds.map((id,i)=>({id,getBoundingClientRect:()=>({top:600+(i*800)-offset})}));
+const links=sectionIds.map(id=>({dataset:{chapter:id},active:false,setAttribute(k,v){assert.equal(k,'aria-current');this.active=v==='location'},removeAttribute(){this.active=false}}));
+const pins=anchors.map(()=>({classList:{toggle(){}}}));
+const nav={querySelector:()=>null,scrollWidth:0,clientWidth:0};
+const document={querySelector:s=>s.includes('.nav-inner')?nav:null,querySelectorAll:s=>s==='.chapter, #ban-do'?sections:s==='[data-chapter]'?links:s==='.map-frame svg g'?pins:s==='.chapter'?sections.filter(s=>s.id!=='ban-do'):[]};
+const ctx={document,innerHeight:800,addEventListener:(name,cb)=>{eventHandlers[name]=cb},requestAnimationFrame:cb=>{scheduled=cb}};
+vm.runInNewContext(runtime,ctx);
+function scroll(y,expected){
+ offset=y;eventHandlers.scroll();assert.equal(typeof scheduled,'function');scheduled();
+ assert.deepEqual(links.filter(x=>x.active).map(x=>x.dataset.chapter),expected?[expected]:[]);
+}
+scroll(0,'');
+sectionIds.forEach((id,i)=>scroll(600+i*800,id));
+sectionIds.slice().reverse().forEach((id,i)=>scroll(600+(sectionIds.length-1-i)*800,id));
+scroll(0,'');
+console.log('PASS: 8 unique catalog destinations, details, planner handoffs, static anchors, image sources, source-backed map positions, reduced-motion markup, sitemap, and forward/reverse chapter state (VM). Browser layout and handoff execution require browser QA.');
