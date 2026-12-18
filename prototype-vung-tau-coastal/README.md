@@ -4,7 +4,7 @@ Bắt đầu tại `prototype-vung-tau-coastal/`, phục vụ từ gốc bản c
 
 ## Biên tập và tài nguyên
 
-- Khung mở: ảnh trên không của Chuhai07 (2048 × 1152 ở nguồn, 1600 × 900 bản dự án). Không dùng lại hoàng hôn vùng đất. Phong cảnh thật; điện thoại đặt chữ trên vùng chuyển tối xuống nền thay vì che toàn bộ tượng/phố. Có biến thể WebP dọc 620 × 639 cắt từ ảnh gốc; các biến thể ngang 480/800/1280/1600 px không upscale. CC0 áp dụng cho ảnh, không phải kết luận độc lập về quyền tác phẩm điêu khắc.
+- Khung mở: ảnh trên không của Chuhai07 (2048 × 1152 ở nguồn, 1600 × 900 bản dự án). Không dùng lại hoàng hôn vùng đất. Phong cảnh thật; điện thoại đặt chữ trên vùng chuyển tối xuống nền thay vì che toàn bộ tượng/phố. Có biến thể WebP dọc 620 × 639 cắt từ ảnh gốc; các biến thể ngang 480/800/1280/1600 px không upscale. Desktop ưu tiên AVIF 1280/1600 từ ảnh gốc, WebP dự phòng. CC0 áp dụng cho ảnh, không phải kết luận độc lập về quyền tác phẩm điêu khắc.
 - Hải đăng: ảnh dọc BrightRaven, 2736 × 3648 ở nguồn, hiển thị đúng tỷ lệ bản 1200 × 1600, CC BY 3.0.
 - Mũi Nghinh Phong: Chuhai07, 2048 × 1152 ở nguồn, 1600 × 900 WebP, CC0. Bố cục rộng, vùng cắt mobile bám mép đá và bọt sóng.
 - Bạch Dinh: Balou46, 4268 × 2978 ở nguồn, 1600 × 1116 WebP, CC BY-SA 3.0; giữ nguyên khung toàn mặt đứng. Nguồn và điều kiện xem trong footer.
