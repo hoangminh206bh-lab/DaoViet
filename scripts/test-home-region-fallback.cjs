@@ -13,14 +13,14 @@ const regionsEnd = html.indexOf('<section class="personalization"', regionsStart
 assert.notEqual(regionsStart, -1, 'homepage should have a stable region anchor');
 const regionChapters = html.slice(regionsStart, regionsEnd);
 const staticLinks = [...regionChapters.matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*>/g)].map(match => match[1]);
-assert.deepEqual(staticLinks.sort(), ['dalat-3d.html', 'dalat.html', 'vung-tau.html'],
-  'static chapters must each keep their own overview, with only the Đà Lạt 3D route');
+assert.deepEqual(staticLinks.sort(), ['dalat-3d.html', 'dalat.html', 'hanh-trinh-ven-bien.html', 'vung-tau.html'],
+  'static chapters must each keep their own overview, with standalone Đà Lạt 3D and coastal experiences');
 staticLinks.forEach(href => assert.ok(fs.existsSync(path.join(ROOT, href)), 'existing target ' + href));
 assert.match(regionChapters, /4 nhóm trải nghiệm[\s\S]*?Xem 15 địa danh/);
 assert.match(regionChapters, /3 nhóm trải nghiệm[\s\S]*?Xem 8 địa danh/);
 assert.doesNotMatch(html, /id="region-grid"|home-static-region-card/, 'do not duplicate the region picker');
 assert.doesNotMatch(regionChapters, /<script\b/, 'chapters must not require JavaScript');
-console.log('PASS: static chapters retain both overviews, Đà Lạt 3D, and all counts.');
+console.log('PASS: static chapters retain both overviews, Đà Lạt 3D, coastal journey, and all counts.');
 
 class TestNode {
   constructor(tagName, text) {
@@ -67,7 +67,7 @@ function createEnvironment(blockedRegion) {
   const grid = new TestNode('div');
   const dalatCard = new TestNode('article');
   const vungTauCard = new TestNode('article');
-  const expectedHrefs = ['dalat.html', 'dalat-3d.html', 'vung-tau.html'];
+  const expectedHrefs = ['dalat.html', 'dalat-3d.html', 'vung-tau.html', 'hanh-trinh-ven-bien.html'];
   expectedHrefs.slice(0, 2).forEach((href) => { const link = new TestNode('a', href); link.href = href; dalatCard.appendChild(link); });
   expectedHrefs.slice(2).forEach((href) => { const link = new TestNode('a', href); link.href = href; vungTauCard.appendChild(link); });
   const status = new TestNode('p', 'Chọn vùng đất để mở trang tổng quan hoặc trải nghiệm 3D.');
