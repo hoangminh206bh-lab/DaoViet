@@ -71,3 +71,19 @@
 @media(max-width:640px) {
   .final-photo--chapter-mist { opacity:.35; mask-image:linear-gradient(110deg,transparent 8%,#000 90%),linear-gradient(transparent,#000 24%,#000 78%,transparent); }
 }
+
+/* The photo chapters are the region picker; keep a single path to each region. */
+#vung-dat,#gioi-thieu { scroll-margin-top:78px; }
+.final-chapter-content > p.final-chapter-meta {
+  margin:.45rem 0 0; color:#f6d58e; font-size:.82rem; font-weight:700;
+}
+.final-featured-fallback { display:flex; flex-wrap:wrap; gap:.6rem 1.2rem; grid-column:1 / -1; list-style:none; padding:0; }
+.final-featured-fallback a { display:inline-flex; align-items:center; min-height:44px; color:var(--gold); text-underline-offset:.18em; }
+.final-featured-status:empty { display:none; }
+.final-featured-status .region-btn { display:inline-flex; align-items:center; min-height:44px; margin-top:.35rem; }
+.how:has(.final-route-disclosure) { padding-top:0; }
+.final-route-disclosure { border-top:1px solid #eeeeff29; padding-top:.65rem; }
+.final-route-disclosure summary { width:fit-content; min-height:44px; padding:.6rem 0; cursor:pointer; color:var(--gold); }
+.final-route-disclosure summary h2 { display:inline; margin:0 0 0 .3em; font-size:clamp(1.32rem,2.2vw,1.8rem); color:#f6eadd; }
+.final-route-disclosure[open] .section-desc { margin:0 0 1rem; }
+.final-featured-fallback a:focus-visible,.final-route-disclosure summary:focus-visible { outline:2px solid var(--gold); outline-offset:4px; }

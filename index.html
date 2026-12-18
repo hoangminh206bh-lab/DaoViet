@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="css/typography.css?v=20261216-major1">
   <link rel="stylesheet" href="css/personalization.css?v=20261216-j3">
   <link rel="stylesheet" href="css/favorites.css?v=20261216-header1">
-  <link rel="stylesheet" href="css/home-final.css?v=20261218-depth1">
+  <link rel="stylesheet" href="css/home-final.css?v=20261218-continuity1">
   <noscript><style>.bar-menu-toggle{display:none!important}.final-noscript-nav{display:flex!important}</style></noscript>
 </head>
 <body>
@@ -63,8 +63,8 @@
         </picture>
       </section>
 
-      <div class="final-chapters" aria-label="Hai vùng đất Dạo Việt">
-        <section class="final-chapter final-chapter--mist" aria-labelledby="final-dalat-title">
+      <div class="final-chapters" id="vung-dat" role="region" aria-label="Hai vùng đất Dạo Việt">
+        <section class="final-chapter final-chapter--mist" id="final-dalat" aria-labelledby="final-dalat-title">
           <picture class="final-photo final-photo--chapter-mist" aria-hidden="true">
             <source media="(max-width: 640px)" srcset="images/final/dalat-mist-mobile.webp">
             <img src="images/final/dalat-mist-desktop.webp" alt="" width="1920" height="1280" decoding="async">
@@ -72,6 +72,7 @@
           <div class="final-chapter-content">
             <p class="final-kicker"><span aria-hidden="true">01 · </span>Trong sương</p>
             <h2 id="final-dalat-title">Đà Lạt</h2>
+            <p class="final-chapter-meta">4 nhóm trải nghiệm</p>
             <p>Qua hồ giữa phố, lên đồi chè, rồi dừng lại nghe gió trong rừng thông.</p>
             <div class="final-actions">
               <a class="final-cta final-cta--primary" href="dalat.html">Xem 15 địa danh <span aria-hidden="true">↗&#xfe0e;</span></a>
@@ -91,6 +92,7 @@
           <div class="final-chapter-content">
             <p class="final-kicker"><span aria-hidden="true">02 · </span>Ra biển</p>
             <h2 id="final-vungtau-title">Vũng Tàu</h2>
+            <p class="final-chapter-meta">3 nhóm trải nghiệm</p>
             <p>Theo bờ biển đến mũi đá, rồi nhìn phố từ ngọn hải đăng trên Núi Nhỏ.</p>
             <div class="final-actions">
               <a class="final-cta final-cta--primary" href="vung-tau.html">Xem 8 địa danh <span aria-hidden="true">↗&#xfe0e;</span></a>
@@ -99,12 +101,6 @@
         </section>
       </div>
     </div>
-
-    <section class="intro" id="gioi-thieu" aria-labelledby="about-title">
-      <p class="eyebrow">Về Dạo Việt</p>
-      <h2 id="about-title">Đi chậm để hiểu một điểm đến</h2>
-      <p>Mỗi địa danh có câu chuyện, ảnh có nguồn ghi rõ, thông tin tham quan và nguồn tham khảo. Xem trước điểm dừng trong hành trình 3D, rồi chọn nơi bạn muốn đi.</p>
-    </section>
 
     <section class="personalization" id="goi-y" aria-labelledby="personalization-title">
       <div class="section-heading">
@@ -170,58 +166,36 @@
       </div>
     </section>
 
-    <section class="regions" id="vung-dat" aria-labelledby="regions-title">
-      <div class="section-heading">
-        <p class="eyebrow">Khám phá các vùng đất</p>
-        <h2 id="regions-title">Chọn một vùng đất để bắt đầu</h2>
-        <p class="section-desc">Chọn cao nguyên hay thành phố biển, rồi tìm nơi hợp với chuyến đi của bạn.</p>
-      </div>
-      <div class="region-grid" id="region-grid" aria-live="polite">
-        <article class="region-card home-static-region-card" data-region="dalat">
-          <div class="region-body">
-            <p class="eyebrow">Vùng đất</p>
-            <h3>Đà Lạt</h3>
-            <p class="region-lead">Cao nguyên, hồ giữa phố và rừng thông.</p>
-            <div class="region-actions">
-              <a class="region-btn primary" href="dalat.html">Khám phá địa danh →</a>
-              <a class="region-btn" href="dalat-3d.html">Khám phá 3D</a>
-            </div>
-          </div>
-        </article>
-        <article class="region-card home-static-region-card" data-region="vung-tau">
-          <div class="region-body">
-            <p class="eyebrow">Vùng đất</p>
-            <h3>Vũng Tàu</h3>
-            <p class="region-lead">Biển, mũi đá và di tích phố biển.</p>
-            <div class="region-actions">
-              <a class="region-btn primary" href="vung-tau.html">Khám phá địa danh →</a>
-            </div>
-          </div>
-        </article>
-        <p class="home-fallback" id="region-fallback-status" role="status" aria-live="polite">Chọn vùng đất để mở trang tổng quan hoặc trải nghiệm 3D.</p>
-      </div>
-      <ul class="region-upcoming-list" id="region-upcoming" aria-label="Vùng đất sắp có"></ul>
-    </section>
-
     <section class="featured" aria-labelledby="featured-title">
       <div class="section-heading"><h2 id="featured-title">Địa danh nổi bật</h2><p class="section-desc">Những nơi để bắt đầu khám phá từng vùng đất.</p></div>
-      <div id="featured-grid" class="featured-grid"></div>
+      <div id="featured-grid" class="featured-grid">
+        <ul class="final-featured-fallback">
+          <li><a href="diadanh.html?id=ga">Ga Đà Lạt</a></li>
+          <li><a href="diadanh.html?id=caudat">Đồi chè Cầu Đất</a></li>
+          <li><a href="vung-tau-diem-den.html?id=bach-dinh">Bạch Dinh</a></li>
+          <li><a href="vung-tau-diem-den.html?id=mui-nghinh-phong">Mũi Nghinh Phong</a></li>
+        </ul>
+      </div>
+      <p class="final-featured-status" id="region-fallback-status" role="status"></p>
     </section>
 
     <section class="how" aria-labelledby="trip-title">
-      <div class="section-heading"><h2 id="trip-title">Gợi ý chuyến đi</h2><p class="section-desc">Các điểm để ghép thành một buổi hoặc một ngày; điều chỉnh theo giờ mở cửa và thời tiết.</p></div>
-      <div class="how-grid">
+      <details class="final-route-disclosure">
+        <summary><h2 id="trip-title">Ba tuyến dạo ngắn</h2></summary>
+        <p class="section-desc">Các điểm để ghép thành một buổi hoặc một ngày; điều chỉnh theo giờ mở cửa và thời tiết.</p>
+        <div class="how-grid">
         <article><h3>Dạo trung tâm Đà Lạt</h3><p><a href="diadanh.html?id=xuanhuong">Hồ Xuân Hương</a> → <a href="diadanh.html?id=lamvien">Quảng trường Lâm Viên</a> → <a href="diadanh.html?id=ga">Ga Đà Lạt</a> → <a href="diadanh.html?id=chodem">Chợ đêm</a></p></article>
         <article><h3>Hồ và rừng thông</h3><p><a href="diadanh.html?id=truclam">Thiền viện Trúc Lâm</a> → <a href="diadanh.html?id=tuyenlam">Hồ Tuyền Lâm</a>. Chọn điểm dừng ven hồ phù hợp.</p></article>
         <article><h3>Một buổi ở phố biển</h3><p><a href="vung-tau-diem-den.html?id=bach-dinh">Bạch Dinh</a> → <a href="vung-tau-diem-den.html?id=bai-truoc">Bãi Trước</a>. Kiểm tra giờ di tích và tình trạng lối đi.</p></article>
-      </div>
+        </div>
+      </details>
     </section>
   </main>
-  <footer class="footer"><p class="footer-logo">DẠO VIỆT</p><p>Đi chậm, nhìn kỹ từng vùng đất.</p><details class="image-attributions-disclosure"><summary>Nguồn ảnh &amp; giấy phép</summary><p class="final-credit-footer">Ảnh mở đầu và hai chương: <a href="https://www.pexels.com/photo/misty-pine-forest-in-da-l-t-vietnam-31013295/">Rừng thông Đà Lạt · Nguyên Đoàn</a>; <a href="https://www.pexels.com/photo/sunset-over-the-ocean-in-vung-tau-vietnam-35372427/">Hoàng hôn Vũng Tàu · Duy Quang</a>. <a href="https://www.pexels.com/license/">Giấy phép Pexels</a>.</p><div id="image-attributions-list"></div></details><p class="credit">Thiết kế &amp; thực hiện: <span class="author">Hoàng Văn Minh</span>.<br><a href="lienhe.html">Liên hệ Dạo Việt</a></p></footer>
+  <footer class="footer"><div id="gioi-thieu"><p class="footer-logo">DẠO VIỆT</p><p>Câu chuyện, ảnh và thông tin tham quan giúp bạn chọn nơi muốn đi.</p></div><details class="image-attributions-disclosure"><summary>Nguồn ảnh &amp; giấy phép</summary><p class="final-credit-footer">Ảnh mở đầu và hai chương: <a href="https://www.pexels.com/photo/misty-pine-forest-in-da-l-t-vietnam-31013295/">Rừng thông Đà Lạt · Nguyên Đoàn</a>; <a href="https://www.pexels.com/photo/sunset-over-the-ocean-in-vung-tau-vietnam-35372427/">Hoàng hôn Vũng Tàu · Duy Quang</a>. <a href="https://www.pexels.com/license/">Giấy phép Pexels</a>.</p><div id="image-attributions-list"></div></details><p class="credit">Thiết kế &amp; thực hiện: <span class="author">Hoàng Văn Minh</span>.<br><a href="lienhe.html">Liên hệ Dạo Việt</a></p></footer>
   <script defer src="js/home-catalog.js?v=20261217-finalflow1" onerror="console.error('[Dạo Việt] Không tải được js/home-catalog.js', this.src)"></script>
   <script defer src="js/personalization-core.js?v=20261216-j3" onerror="console.error('[Dạo Việt] Không tải được js/personalization-core.js', this.src)"></script>
   <script defer src="js/favorites.js?v=20261216-j3" onerror="console.error('[Dạo Việt] Không tải được js/favorites.js', this.src)"></script>
-  <script defer src="js/home-regions.js?v=20261217-final1" onerror="console.error('[Dạo Việt] Không tải được js/home-regions.js', this.src)"></script>
+  <script defer src="js/home-regions.js?v=20261218-continuity1" onerror="console.error('[Dạo Việt] Không tải được js/home-regions.js', this.src)"></script>
   <script defer src="js/home-personalization.js?v=20261216-header1" onerror="console.error('[Dạo Việt] Không tải được js/home-personalization.js', this.src)"></script>
   <script defer src="js/home-final.js?v=20261217-final1"></script>
 </body>
