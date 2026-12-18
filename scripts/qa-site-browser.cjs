@@ -1,0 +1,142 @@
+/*
+ * Browser QA toàn sitemap: mở mọi trang trong sitemap.xml trên Chromium thật,
+ * ở desktop và mobile, rồi kiểm tra lỗi JavaScript, tài nguyên nội bộ lỗi,
+ * tràn ngang, tiêu đề và các luồng chính (23 địa danh, handoff planner, tour 3D).
+ *
+ *   DV_BASE_URL=http://127.0.0.1:4189/ CHROME_BIN=/path/to/chrome \
+ *     node scripts/qa-site-browser.cjs
+ */
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const base = process.env.DV_BASE_URL || 'http://127.0.0.1:4189/';
+const sitemap = fs.readFileSync('sitemap.xml', 'utf8');
+const paths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => new URL(m[1]).pathname.replace(/^\/DaoViet\//, ''));
+const viewports = [[390, 844], [1440, 900]];
+const errors = [];
+const bad = [];
+const problems = [];
+
+(async () => {
+  const browser = await chromium.launch({
+    executablePath: process.env.CHROME_BIN || undefined,
+    headless: true,
+    args: ['--no-sandbox', '--disable-dev-shm-usage', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']
+  });
+  const context = await browser.newContext();
+  await context.route('**/*', r => (r.request().url().startsWith(base) ? r.continue() : r.abort()));
+  const page = await context.newPage();
+  page.setDefaultTimeout(20000);
+  const current = { path: '' };
+  page.on('pageerror', e => errors.push(current.path + ': ' + e.message));
+  page.on('console', m => {
+    if (m.type() !== 'error') return;
+    const t = m.text();
+    if (/ERR_FAILED|ERR_ABORTED|Failed to load resource/.test(t)) return; // tài nguyên ngoài bị chặn trong sandbox
+    errors.push(current.path + ': ' + t);
+  });
+  page.on('response', r => {
+    if (r.url().startsWith(base) && r.status() >= 400) bad.push(current.path + ' → ' + r.status() + ' ' + r.url());
+  });
+
+  assert.equal(paths.length, 30, 'sitemap có 30 URL');
+  assert(paths.includes('dalat-3d.html') && paths.includes('lap-ke-hoach.html'));
+
+  for (const [width, height] of viewports) {
+    await page.setViewportSize({ width, height });
+    for (const path of paths) {
+      current.path = path + ' @' + width;
+      await page.goto(base + path, { waitUntil: 'load' });
+      await page.waitForTimeout(250);
+      const info = await page.evaluate(() => ({
+        title: document.title.trim(),
+        h1: (document.querySelector('h1') || {}).textContent?.trim() || '',
+        overflow: document.documentElement.scrollWidth,
+        width: window.innerWidth,
+        bodyText: document.body.innerText.slice(0, 200),
+        links: document.querySelectorAll('a[href]').length
+      }));
+      assert(info.title.length > 0, 'thiếu title: ' + current.path);
+      assert(info.h1.length > 0, 'thiếu h1: ' + current.path);
+      assert(info.links > 0, 'không có liên kết: ' + current.path);
+      if (info.overflow > info.width + 1) problems.push('tràn ngang ' + info.overflow + '>' + info.width + ' tại ' + current.path);
+    }
+  }
+
+  /* ---------- Luồng chính: 23 địa danh, handoff, tour 3D ---------- */
+  current.path = 'planner catalog';
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(base + 'lap-ke-hoach.html', { waitUntil: 'load' });
+  await page.waitForFunction(() => document.querySelectorAll('#destination-search option, .place-picker option').length > 0, null, { timeout: 15000 }).catch(() => {});
+  const planner = await page.evaluate(() => ({
+    places: document.querySelectorAll('#place-list .place-card[data-place-key]').length,
+    countLabel: (document.getElementById('place-count') || {}).textContent || '',
+    regions: [...document.querySelectorAll('#place-list .place-region')].map(e => e.textContent.trim()),
+    body: document.body.innerText.includes('Lên kế hoạch')
+  }));
+  assert(planner.body, 'trang kế hoạch hiển thị nội dung');
+  assert.equal(planner.places, 23, 'planner liệt kê đủ 23 địa danh (có ' + planner.places + ')');
+  assert(/23/.test(planner.countLabel), 'nhãn đếm địa danh đúng (có "' + planner.countLabel + '")');
+  assert.equal(planner.regions.filter(r => r === 'Đà Lạt').length, 15, 'planner có 15 địa danh Đà Lạt');
+  assert.equal(planner.regions.filter(r => r === 'Vũng Tàu').length, 8, 'planner có 8 địa danh Vũng Tàu');
+
+  current.path = 'planner handoff';
+  const handoff = base + 'lap-ke-hoach.html?add=dalat:xuanhuong';
+  await page.goto(handoff, { waitUntil: 'load' });
+  await page.waitForTimeout(600);
+  const afterHandoff = await page.evaluate(() => ({
+    url: location.search,
+    text: document.body.innerText
+  }));
+  assert(!afterHandoff.url.includes('add='), 'handoff xoá query sau khi dùng');
+  assert(/Hồ Xuân Hương|Xuân Hương/.test(afterHandoff.text), 'handoff thêm được Hồ Xuân Hương');
+
+  /* ---------- luồng yêu thích trên trang chủ ---------- */
+  current.path = 'favorites flow';
+  await page.goto(base, { waitUntil: 'load' });
+  await page.evaluate(() => localStorage.clear());
+  await page.reload({ waitUntil: 'load' });
+  await page.waitForTimeout(400);
+  // Trang chủ nạp dữ liệu địa danh khi khối nổi bật vào khung nhìn.
+  await page.locator('#featured-grid').scrollIntoViewIfNeeded();
+  await page.waitForSelector('#featured-grid button[data-dv-favorite]', { timeout: 10000 }).catch(() => {});
+  const fav = await page.evaluate(() => ({ count: document.querySelectorAll('#featured-grid button[data-dv-favorite]').length }));
+  assert(fav.count > 0, 'trang chủ có nút lưu địa danh');
+  const saved = await page.evaluate(() => {
+    const b = document.querySelector('#featured-grid button[data-dv-favorite]');
+    const key = b.dataset.favoriteRegion + ':' + b.dataset.favoritePlaceId;
+    b.click();
+    return { key, pressed: b.getAttribute('aria-pressed'), stored: JSON.stringify(localStorage) };
+  });
+  assert.equal(saved.pressed, 'true', 'nút lưu chuyển sang trạng thái đã lưu');
+  assert(saved.stored.includes(saved.key), 'lưu được ' + saved.key + ' vào localStorage');
+
+  /* ---------- dynamic detail pages ---------- */
+  for (const url of ['diadanh.html?id=xuanhuong&from=3d', 'vung-tau-diem-den.html?id=bai-sau', 'diadanh.html?id=khong-ton-tai']) {
+    current.path = url;
+    await page.goto(base + url, { waitUntil: 'load' });
+    await page.waitForTimeout(500);
+    const detail = await page.evaluate(() => ({
+      h1: (document.querySelector('h1') || {}).textContent?.trim() || '',
+      text: document.body.innerText,
+      overflow: document.documentElement.scrollWidth <= window.innerWidth + 1
+    }));
+    assert(detail.overflow, 'không tràn ngang: ' + url);
+    if (url.includes('khong-ton-tai')) assert(/chưa có|không hợp lệ|không tìm/i.test(detail.text), 'ID sai có thông báo');
+    else assert(detail.h1.length > 0, 'trang chi tiết có h1: ' + url);
+  }
+
+  /* ---------- tour 3D vẫn đủ 15 điểm ---------- */
+  current.path = 'dalat-3d stops';
+  await page.goto(base + 'dalat-3d.html', { waitUntil: 'load' });
+  await page.waitForFunction(() => document.getElementById('loader').classList.contains('done'), null, { timeout: 20000 });
+  const stops = await page.evaluate(() => ({ landmarks: document.querySelectorAll('.landmark').length, dots: document.querySelectorAll('#dotsNav button').length }));
+  assert.equal(stops.landmarks, 15, 'tour 3D đủ 15 địa danh');
+  assert.equal(stops.dots, 17, 'tour 3D đủ 17 chấm');
+
+  await browser.close();
+  assert.deepEqual(errors, [], 'không có lỗi JavaScript');
+  assert.deepEqual(bad, [], 'không có tài nguyên nội bộ lỗi');
+  assert.deepEqual(problems, [], 'không có tràn ngang');
+  console.log('PASS: 30 URL sitemap ở 390×844 và 1440×900; 23 địa danh; handoff planner; lưu yêu thích; 3 trang chi tiết động; tour 3D 15 địa danh; không lỗi JS, không 404 nội bộ, không tràn ngang.');
+})().catch(e => { console.error('FAIL at ' + (e && e.message) + '\n' + JSON.stringify({ errors, bad, problems }, null, 2)); process.exit(1); });
