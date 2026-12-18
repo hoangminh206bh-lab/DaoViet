@@ -28,6 +28,19 @@ const pages = [
   ['dia-danh/dalat/langbiang.html', ''],
   ['dia-danh/vung-tau/bach-dinh.html', '']
 ];
+// Bao phủ toàn bộ URL trong sitemap (gồm trang chi tiết Vũng Tàu, các trang 3D và liên hệ),
+// thêm những URL chỉ có trong danh sách tay nếu sitemap thiếu.
+const sitemapFile = path.join(__dirname, '..', 'sitemap.xml');
+if (fs.existsSync(sitemapFile)) {
+  const publicPrefix = 'https://hoangminh206bh-lab.github.io/DaoViet/';
+  const listed = [...fs.readFileSync(sitemapFile, 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)]
+    .map(m => m[1].startsWith(publicPrefix) ? m[1].slice(publicPrefix.length) : null)
+    .filter(Boolean);
+  for (const url of listed) {
+    if (!pages.some(([route, query]) => route + query === url)) pages.push([url, '']);
+  }
+}
+
 const viewports = [[390, 844], [1440, 900]];
 const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 const SEVERITY = { critical: 0, serious: 1, moderate: 2, minor: 3 };
@@ -49,7 +62,7 @@ const results = [];
     await page.setViewportSize({ width, height });
     for (const [route, query] of pages) {
       await page.goto(base + route + query, { waitUntil: 'load' });
-      if (route === 'dalat-3d.html') {
+      if (/-3d\.html$/.test(route)) {
         await page.waitForFunction(() => document.getElementById('loader').classList.contains('done'));
         await page.waitForTimeout(400);
       } else {
