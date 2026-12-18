@@ -293,6 +293,9 @@
       tex.image = reducedImg; tex.needsUpdate = true;
     }
     tex.anisotropy = frameAnisotropy;
+    // Texture tự tạo từ <img> trong thẻ không đi qua TextureLoader, nên phải tự
+    // đánh dấu cần nạp lên GPU; thiếu bước này khung chỉ hiện nền viền màu.
+    tex.needsUpdate = true;
     return tex;
   }
 

@@ -84,8 +84,8 @@ async function canvasPixels(page) {
   return stats;
 }
 
-async function canvasPixelsOnce(page) {
-  const buf = await page.screenshot({ clip: { x: 0, y: 60, width: 480, height: 320 } });
+async function canvasPixelsOnce(page, clip) {
+  const buf = await page.screenshot({ clip: clip || { x: 0, y: 60, width: 480, height: 320 } });
   return page.evaluate(async b64 => {
     const img = new Image();
     img.src = 'data:image/png;base64,' + b64;
@@ -136,6 +136,18 @@ async function canvasPixelsOnce(page) {
 
     const px = await canvasPixels(page);
     assert(px.max - px.min > 12, 'cảnh 3D có nội dung thật, không phải khung trống ở ' + width);
+
+    if (width >= 1024) {
+      // Khung ảnh 3D phải hiện đúng texture: trước đây texture tạo tay từ <img>
+      // không được nạp lên GPU nên chỉ còn một khối viền vàng đặc.
+      stage = '3d panel texture at ' + width;
+      await page.locator('#dotsNav button').nth(1).click();
+      await settleSection(page, 1);
+      await page.waitForTimeout(2200);
+      const panel = await canvasPixels(page, { x: Math.round(width * 0.48), y: 220, width: 380, height: 280 });
+      assert(panel.max - panel.min > 25, 'khung ảnh 3D hiện texture thật ở ' + width + ' (min ' + Math.round(panel.min) + ', max ' + Math.round(panel.max) + ')');
+      assert(panel.mean < 235, 'khung ảnh 3D không phải khối màu đặc ở ' + width);
+    }
 
     if (s.dotsVisible) {
       // Bấm chấm: nhảy đúng mục, aria-current và bộ chọn đồng bộ.
