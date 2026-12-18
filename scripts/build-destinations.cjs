@@ -21,7 +21,7 @@ for(const [from,to] of [
  ['src="coordinate-utils.js?v=20261216-stage5"','src="prototype-trip-planner/coordinate-utils.js?v=20261216-stage5"'],
  ['src="stage3-utils.js?v=20261216-stage5"','src="prototype-trip-planner/stage3-utils.js?v=20261216-stage5"'],
  ['src="stage4-utils.js?v=20261216-stage5"','src="prototype-trip-planner/stage4-utils.js?v=20261216-stage5"'],
- ['src="planner.js?v=20261218-generation-feedback1"','src="prototype-trip-planner/planner.js?v=20261218-generation-feedback1"']
+ ['src="planner.js?v=20261218-generation-handoff1"','src="prototype-trip-planner/planner.js?v=20261218-generation-handoff1"']
 ]){
  if(!plannerPage.includes(from)) throw new Error('Trip planner root-route rewrite is out of date: '+from);
  plannerPage=plannerPage.split(from).join(to);

@@ -2024,18 +2024,25 @@
     var placeKey = params.get('add');
     if (!placeKey) return { message: '', changed: false, warning: false };
 
-    var cleanedUrl = new URL(window.location.href);
-    cleanedUrl.searchParams.delete('add');
-    window.history.replaceState(window.history.state, '', cleanedUrl.pathname + cleanedUrl.search + cleanedUrl.hash);
+    function consumeHandoffUrl() {
+      var cleanedUrl = new URL(window.location.href);
+      cleanedUrl.searchParams.delete('add');
+      window.history.replaceState(window.history.state, '', cleanedUrl.pathname + cleanedUrl.search + cleanedUrl.hash);
+    }
 
     var place = PLACE_INDEX[placeKey];
-    if (!place) return { message: 'Không tìm thấy địa danh trong đường dẫn. Hãy chọn điểm trực tiếp từ danh sách.', changed: false, warning: true };
+    if (!place) {
+      consumeHandoffUrl();
+      return { message: 'Không tìm thấy địa danh trong đường dẫn. Hãy chọn điểm trực tiếp từ danh sách.', changed: false, warning: true };
+    }
     var scheduled = findScheduledPlace(placeKey);
     if (scheduled) {
       current.activeDay = scheduled.dayIndex;
+      consumeHandoffUrl();
       return { message: place.name + ' đã có trong lịch trình ở Ngày ' + (scheduled.dayIndex + 1) + '.', changed: false, warning: false };
     }
     if (current.skip.indexOf(placeKey) !== -1) {
+      consumeHandoffUrl();
       return { message: place.name + ' đang được đánh dấu “Bỏ qua”. Bỏ dấu đó trước nếu bạn muốn thêm điểm này.', changed: false, warning: true };
     }
 
@@ -2064,6 +2071,8 @@
       button.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
     clearSuggestionWarnings(current.activeDay);
+    // Remove the refresh fallback only after the one-shot action is saved.
+    if (persistWorkspaceNow()) consumeHandoffUrl();
     return {
       message: 'Đã thêm ' + place.name + ' vào Ngày ' + (current.activeDay + 1) + '. Danh sách yêu thích của bạn không bị thay đổi.',
       changed: true,
@@ -4072,7 +4081,6 @@
     }
     renderAll();
     bindEvents();
-    if (handoff.changed) scheduleDraftSave();
     if (!workspaceReadable || !workspaceWritable) {
       showNotice('Bản lưu hiện có chưa đọc được. Không ghi đè để tránh mất dữ liệu; phần thay đổi chỉ còn trong trang này.', 'warning');
     } else if (!workspacePersistent) {

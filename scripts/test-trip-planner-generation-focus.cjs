@@ -23,7 +23,7 @@ const suggestionSource = extractBetween(planner, '  function runItinerarySuggest
 
 assert.match(template, /<h2 id="itinerary-title" tabindex="-1">/);
 assert.match(builtPage, /<h2 id="itinerary-title" tabindex="-1">/);
-assert.match(builtPage, /prototype-trip-planner\/planner\.js\?v=20261218-generation-feedback1/);
+assert.match(builtPage, /prototype-trip-planner\/planner\.js\?v=20261218-generation-handoff1/);
 assert.ok(suggestionSource.indexOf("if (!result ||") < suggestionSource.indexOf("showNotice(summary, '')"));
 assert.ok(suggestionSource.indexOf("showNotice(summary, '')") < suggestionSource.indexOf('if (!isSingleDay) focusGeneratedItineraryTitle();'));
 assert.equal((planner.match(/if \(!isSingleDay\) focusGeneratedItineraryTitle\(\);/g) || []).length, 1,
