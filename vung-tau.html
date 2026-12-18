@@ -37,6 +37,7 @@
   <link rel="stylesheet" href="css/typography.css?v=20261216-major1">
   <link rel="stylesheet" href="css/favorites.css?v=20261216-j3">
   <link rel="stylesheet" href="css/region-hero.css?v=20261218-region-polish1">
+  <link rel="stylesheet" href="css/vung-tau-map.css?v=20261219-map1">
   <link rel="stylesheet" href="css/language-switch.css?v=20261218">
   <script defer src="js/language-switch.js?v=20261218"></script>
 </head>
@@ -59,7 +60,7 @@
         <div class="vt-hero-actions">
           <a class="vt-cta" href="lap-ke-hoach.html">Lên kế hoạch chuyến đi <span aria-hidden="true">→</span></a>
           <a class="vt-cta vt-cta-alt" href="#dia-danh">Xem địa danh <span aria-hidden="true">↓</span></a>
-          <a class="vt-cta vt-cta-alt" href="hanh-trinh-ven-bien.html">Hành trình ven biển <span aria-hidden="true">→</span></a>
+          <a class="vt-cta vt-cta-alt" href="#ban-do">Bản đồ 8 điểm <span aria-hidden="true">↓</span></a>
         </div>
       </div>
       <figure class="vt-hero-art">
@@ -83,6 +84,26 @@
       <p id="filter-status" class="vt-status" role="status" aria-live="polite">Đang tải danh sách địa danh…</p>
       <div id="place-list" class="vt-grid" aria-label="Danh sách địa danh"></div>
     </section>
+    <section class="vt-map-section" id="ban-do" aria-labelledby="vt-map-title">
+      <details class="vt-map">
+        <summary class="vt-map-summary">
+          <span class="vt-map-summary-title" id="vt-map-title">Bản đồ 8 địa danh</span>
+          <span class="vt-map-summary-note">Mở sơ đồ để chọn điểm, xem ảnh và thêm vào lịch trình</span>
+        </summary>
+        <div class="vt-map-body">
+          <div class="vt-map-figure">
+            <img src="images/coastal/ban-do-noi.webp" width="480" height="720" loading="lazy" decoding="async"
+              alt="Sơ đồ bán đảo Vũng Tàu và tám điểm tham chiếu: Hải đăng, Tượng Chúa, Mũi Nghinh Phong, Bãi Sau, Tam Thắng, Đình Thắng Tam, Bãi Trước, Bạch Dinh.">
+            <div class="vt-map-pins" id="vt-map-pins"></div>
+          </div>
+          <div class="vt-map-panel">
+            <div class="vt-map-filters" id="vt-map-filters" role="group" aria-label="Lọc điểm trên bản đồ theo nhóm"></div>
+            <div class="vt-map-detail" id="vt-map-detail" aria-live="polite"></div>
+            <p class="vt-map-note">Sơ đồ dựng từ mô hình độ cao Copernicus DEM; vị trí các điểm là tương đối. Không phải tuyến đường, thời gian đi hay khoảng cách thực tế.</p>
+          </div>
+        </div>
+      </details>
+    </section>
   </main>
   <footer class="vt-footer">
     <p class="vt-footer-logo">VŨNG TÀU</p>
@@ -103,6 +124,7 @@
   <script defer src="js/personalization-core.js?v=20261216-j3"></script>
   <script defer src="js/favorites.js?v=20261216-j3"></script>
   <script defer src="js/vung-tau-overview.js?v=20261217-vt-flow2"></script>
+  <script defer src="js/vung-tau-map.js?v=20261219-map1"></script>
 <script>setTimeout(function(){var f=document.getElementById('filter-status');if(f&&/Đang tải/.test(f.textContent))f.textContent='Chưa tải được danh sách địa danh. Hãy tải lại trang.';},8000);</script>
 </body>
 </html>

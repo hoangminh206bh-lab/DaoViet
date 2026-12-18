@@ -60,7 +60,7 @@ for(let i=0;i<ids.length;i++){
  await p.waitForFunction(id=>{let s=localStorage.getItem('dao-viet.trip-planner.v1');return s&&s.includes('"key":"vung-tau:'+id+'"')},ids[i],{timeout:5000});
  await p.reload();await p.waitForFunction(id=>localStorage.getItem('dao-viet.trip-planner.v1')?.includes('"key":"vung-tau:'+id+'"'),ids[i]);
 }
-await p.goto(path+'vung-tau.html');await p.locator('a[href="hanh-trinh-ven-bien.html"]').click();await p.waitForURL(route);
+await p.goto(route);
 const nojs=await b.newContext({javaScriptEnabled:false,viewport:{width:390,height:844},reducedMotion:'reduce'});
 await nojs.route('**/*',r=>r.request().url().startsWith(path)?r.continue():r.abort());
 const q=await nojs.newPage();await q.goto(route);assert.equal(await q.locator('.chapter').count(),8);

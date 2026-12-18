@@ -94,9 +94,13 @@
   width:min(52vw,720px);
   transform:translateX(-50%);
   pointer-events:none;
+  /* Light only: a warm seam where mist meets sea, never a dark plate over the photos. */
   background:
-    linear-gradient(90deg,#0b102600 0%,#0b10268f 30%,#0b1026c9 50%,#0b10268f 70%,#0b102600 100%),
-    radial-gradient(64% 40% at 50% 52%,#f6c45326,#f6c45300 74%);
+    radial-gradient(52% 44% at 50% 52%,#f6c45333,#f6c45300 74%),
+    linear-gradient(90deg,#fff6d800 0%,#fff6d81f 40%,#fff9ec4d 50%,#fff6d81f 60%,#fff6d800 100%);
+  mix-blend-mode:screen;
+  -webkit-mask-image:radial-gradient(62% 88% at 50% 52%,#000 40%,#0000 100%);
+  mask-image:radial-gradient(62% 88% at 50% 52%,#000 40%,#0000 100%);
   opacity:.7;
 }
 
@@ -232,6 +236,7 @@
 
 /* ---------- Mobile: same contrast, two halves in one row ---------- */
 @media (max-width:899px) {
+  .final-story .journey-stage,
   .journey-stage {
     min-height:0;
     display:flex;
@@ -259,11 +264,6 @@
   .journey-summary { margin-top:.5rem; font-size:.78rem; }
   .journey-actions--center { margin-top:.85rem; gap:7px; }
   .journey-center .journey-cta { min-height:44px; padding:8px 12px; font-size:.78rem; }
-  .journey-stage::after {
-  content:''; position:absolute; inset:-10% -20%; z-index:2; pointer-events:none;
-  background:linear-gradient(102deg,transparent 40%,#ffe9bb47 49%,#fff6d85c 51%,transparent 61%);
-  mix-blend-mode:screen; opacity:0;
-}
 .journey-horizon {
     order:2;
     top:auto; bottom:auto; left:50%;
@@ -273,11 +273,6 @@
     opacity:.55;
   }
   .journey-panels { position:relative; }
-  .journey-stage::after {
-  content:''; position:absolute; inset:-10% -20%; z-index:2; pointer-events:none;
-  background:linear-gradient(102deg,transparent 40%,#ffe9bb47 49%,#fff6d85c 51%,transparent 61%);
-  mix-blend-mode:screen; opacity:0;
-}
 .journey-horizon { display:none; }
   .journey-body {
     left:10px; right:10px; bottom:12px;
@@ -408,8 +403,8 @@
 }
 /* 1.5–2.8s: the seam warms up, then holds. */
 @keyframes dv-horizon {
-  0% { opacity:.9; transform:translateX(-50%) scaleY(.9); }
-  30% { opacity:.7; }
+  0% { opacity:0; transform:translateX(-50%) scaleY(.94); }
+  30% { opacity:.5; }
   46% { opacity:1; transform:translateX(-50%) scaleY(1); }
   74% { opacity:.7; transform:translateX(-50%) scaleY(1); }
   100% { opacity:.7; transform:translateX(-50%) scaleY(1); }

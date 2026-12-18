@@ -46,7 +46,7 @@
     if(selected)return detailHref(selected);
     if(view==='planner')return 'lap-ke-hoach.html';
     if(view==='three')return 'dalat-3d.html';
-    if(view==='coastal')return 'hanh-trinh-ven-bien.html';
+    if(view==='coastal')return 'vung-tau.html#ban-do';
     if(view==='contact')return 'lienhe.html';
     if(view==='favorites')return 'index.html#favorites-panel';
     return region?region+'.html':'index.html';
@@ -115,7 +115,7 @@
   }
   function coast(){
     const themes=[['ridge','ridgeDesc',['hai-dang-vung-tau','tuong-chua-kito-vua','mui-nghinh-phong'],'ridge'],['shore','shoreDesc',['bai-sau','thap-quang-truong-tam-thang','bai-truoc'],'shore'],['heritage','heritageDesc',['dinh-than-thang-tam','bach-dinh'],'heritage']];
-    main.innerHTML='<section class="intl-hero"><img src="images/final/vung-tau-sunset-desktop.webp" alt="" fetchpriority="high"><div class="intl-wrap"><p class="intl-kicker">'+e(t.vt)+'</p><h1>'+e(t.coast)+'</h1><p>'+e(t.coastDesc)+'</p></div></section><section class="intl-wrap intl-section"><p>'+e(t.noRoute)+'</p><div class="intl-grid">'+themes.map(([title,desc,ids,key])=>'<article class="intl-card intl-theme"><h2>'+e(t[title])+'</h2><p>'+e(t[desc])+'</p><ul>'+ids.map(id=>{const p=catalog.find(c=>c.id===id);return p?'<li><a href="'+e(route({region:p.region,place:id}))+'">'+e(p.name)+'</a></li>':'';}).join('')+'</ul>'+btn(t.coastOpen,'hanh-trinh-ven-bien.html?theme='+key+'#ban-do')+'</article>').join('')+'</div><div class="intl-actions">'+btn(t.fullCoast,route({region:'vung-tau'}),true)+'</div></section>';
+    main.innerHTML='<section class="intl-hero"><img src="images/final/vung-tau-sunset-desktop.webp" alt="" fetchpriority="high"><div class="intl-wrap"><p class="intl-kicker">'+e(t.vt)+'</p><h1>'+e(t.coast)+'</h1><p>'+e(t.coastDesc)+'</p></div></section><section class="intl-wrap intl-section"><p>'+e(t.noRoute)+'</p><div class="intl-grid">'+themes.map(([title,desc,ids,key])=>'<article class="intl-card intl-theme"><h2>'+e(t[title])+'</h2><p>'+e(t[desc])+'</p><ul>'+ids.map(id=>{const p=catalog.find(c=>c.id===id);return p?'<li><a href="'+e(route({region:p.region,place:id}))+'">'+e(p.name)+'</a></li>':'';}).join('')+'</ul>'+btn(t.coastOpen,'vung-tau.html?map='+key+'#ban-do')+'</article>').join('')+'</div><div class="intl-actions">'+btn(t.fullCoast,route({region:'vung-tau'}),true)+'</div></section>';
     footer();
   }
   function utility(){
