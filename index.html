@@ -14,6 +14,23 @@
   <link rel="stylesheet" href="css/favorites.css?v=20261216-header1">
   <link rel="stylesheet" href="css/home-final.css?v=20261218-continuity1">
   <noscript><style>.bar-menu-toggle{display:none!important}.final-noscript-nav{display:flex!important}</style></noscript>
+  <link rel="stylesheet" href="css/home-journey.css?v=20261219-journey1">
+  <script>
+    /* Cinematic opening: 3.8s of decorative motion, never a gate for using the page.
+       Skipped for reduced motion and for repeat visits in the same session. */
+    (function () {
+      try {
+        var root = document.documentElement;
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var seen = false;
+        try { seen = sessionStorage.getItem('dv-journey-20261219') === '1'; } catch (e) { seen = false; }
+        if (reduce || seen) return;
+        root.classList.add('dv-cinema');
+        try { sessionStorage.setItem('dv-journey-20261219', '1'); } catch (e) {}
+        window.setTimeout(function () { root.classList.remove('dv-cinema'); }, 4200);
+      } catch (e) {}
+    }());
+  </script>
 </head>
 <body>
   <header class="bar" id="home-header">
@@ -41,65 +58,63 @@
   </nav></noscript>
   <main>
     <div class="final-story" id="final-story">
-      <section class="final-hero" aria-labelledby="hero-title">
-        <picture class="final-photo final-photo--mist" aria-hidden="true">
-          <source media="(max-width: 640px)" srcset="images/final/dalat-mist-mobile.webp">
-          <img src="images/final/dalat-mist-desktop.webp" alt="" width="1920" height="1280" fetchpriority="high">
-        </picture>
-        <div class="final-mist-veil" aria-hidden="true"></div>
-        <div class="final-hero-content">
-          <p class="final-kicker">Từ cao nguyên đến phố biển</p>
+      <section class="journey-stage" id="vung-dat" aria-labelledby="hero-title">
+        <div class="journey-panels">
+          <article class="journey-panel journey-panel--dalat" id="final-dalat" aria-labelledby="region-dalat-title">
+            <div class="journey-frame">
+              <picture>
+                <source media="(max-width: 640px)" srcset="images/final/dalat-mist-mobile.webp">
+                <img src="images/final/dalat-mist-desktop.webp" alt="" width="1920" height="1280" fetchpriority="high" decoding="async">
+              </picture>
+            </div>
+            <div class="journey-curtain" aria-hidden="true"></div>
+            <div class="journey-shade" aria-hidden="true"></div>
+            <div class="journey-mist" aria-hidden="true"></div>
+            <div class="journey-body">
+              <p class="journey-kicker"><span aria-hidden="true">01 · </span>Trong sương</p>
+              <h2 id="region-dalat-title">Đà Lạt</h2>
+              <p class="journey-meta">15 địa danh · 4 nhóm trải nghiệm</p>
+              <p class="journey-desc">Qua hồ giữa phố, lên đồi chè, rồi dừng lại nghe gió trong rừng thông.</p>
+              <div class="journey-actions">
+                <a class="journey-cta journey-cta--primary" href="dalat.html" aria-label="Khám phá Đà Lạt — 15 địa danh">Khám phá <span aria-hidden="true">↗&#xfe0e;</span></a>
+                <a class="journey-cta journey-cta--ghost" href="dalat-3d.html" aria-label="Mở hành trình 3D Đà Lạt">Hành trình 3D</a>
+              </div>
+            </div>
+          </article>
+          <article class="journey-panel journey-panel--sea" id="final-sea" aria-labelledby="region-sea-title">
+            <div class="journey-frame">
+              <picture>
+                <source media="(max-width: 640px)" srcset="images/final/vung-tau-sunset-mobile.webp">
+                <img src="images/final/vung-tau-sunset-desktop.webp" alt="" width="1920" height="1278" decoding="async">
+              </picture>
+            </div>
+            <div class="journey-curtain" aria-hidden="true"></div>
+            <div class="journey-shade" aria-hidden="true"></div>
+            <div class="journey-glow" aria-hidden="true"></div>
+            <div class="journey-body">
+              <p class="journey-kicker"><span aria-hidden="true">02 · </span>Ra biển</p>
+              <h2 id="region-sea-title">Vũng Tàu</h2>
+              <p class="journey-meta">8 địa danh · 3 nhóm trải nghiệm</p>
+              <p class="journey-desc">Theo bờ biển đến mũi đá, rồi nhìn phố từ ngọn hải đăng trên Núi Nhỏ.</p>
+              <div class="journey-actions">
+                <a class="journey-cta journey-cta--primary" href="vung-tau.html" aria-label="Khám phá Vũng Tàu — 8 địa danh">Khám phá <span aria-hidden="true">↗&#xfe0e;</span></a>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="journey-horizon" aria-hidden="true"></div>
+        <div class="journey-center">
+          <p class="journey-kicker">Từ cao nguyên đến phố biển</p>
           <h1 id="hero-title">DẠO VIỆT</h1>
-          <p class="final-slogan">Đi chậm, nhìn kỹ.</p>
-          <p class="final-summary"><strong><span id="hero-place-count">23</span> địa danh</strong> · <strong><span id="hero-region-count">2</span> vùng đất</strong></p>
-          <div class="final-actions">
-            <a class="final-cta final-cta--primary" href="#vung-dat">Chọn vùng đất <span aria-hidden="true">↓</span></a>
-            <a class="final-cta" href="lap-ke-hoach.html">Lên kế hoạch</a>
+          <p class="journey-slogan">Đi chậm, nhìn kỹ.</p>
+          <p class="journey-summary"><strong><span id="hero-place-count">23</span> địa danh</strong> · <strong><span id="hero-region-count">2</span> vùng đất</strong></p>
+          <div class="journey-actions journey-actions--center">
+            <a class="journey-cta journey-cta--primary" href="lap-ke-hoach.html">Lên kế hoạch chuyến đi</a>
+            <a class="journey-cta journey-cta--ghost" href="#goi-y">Gợi ý theo sở thích</a>
           </div>
         </div>
-        <picture class="final-photo final-photo--foreground" aria-hidden="true">
-          <source media="(max-width: 640px)" srcset="images/final/dalat-mist-foreground-mobile.webp">
-          <img src="images/final/dalat-mist-foreground-desktop.webp" alt="" width="1920" height="1280" decoding="async">
-        </picture>
+        <a class="journey-scroll" href="#goi-y"><span>Khám phá tiếp</span><span aria-hidden="true">↓</span></a>
       </section>
-
-      <div class="final-chapters" id="vung-dat" role="region" aria-label="Hai vùng đất Dạo Việt">
-        <section class="final-chapter final-chapter--mist" id="final-dalat" aria-labelledby="final-dalat-title">
-          <picture class="final-photo final-photo--chapter-mist" aria-hidden="true">
-            <source media="(max-width: 640px)" srcset="images/final/dalat-mist-mobile.webp">
-            <img src="images/final/dalat-mist-desktop.webp" alt="" width="1920" height="1280" decoding="async">
-          </picture>
-          <div class="final-chapter-content">
-            <p class="final-kicker"><span aria-hidden="true">01 · </span>Trong sương</p>
-            <h2 id="final-dalat-title">Đà Lạt</h2>
-            <p class="final-chapter-meta">4 nhóm trải nghiệm</p>
-            <p>Qua hồ giữa phố, lên đồi chè, rồi dừng lại nghe gió trong rừng thông.</p>
-            <div class="final-actions">
-              <a class="final-cta final-cta--primary" href="dalat.html">Xem 15 địa danh <span aria-hidden="true">↗&#xfe0e;</span></a>
-              <a class="final-cta" href="dalat-3d.html">Hành trình 3D</a>
-            </div>
-          </div>
-        </section>
-        <section class="final-chapter final-chapter--sea" id="final-sea" aria-labelledby="final-vungtau-title">
-          <picture class="final-photo final-photo--sea" aria-hidden="true">
-            <source media="(max-width: 640px)" srcset="images/final/vung-tau-sunset-mobile.webp">
-            <img src="images/final/vung-tau-sunset-desktop.webp" alt="" width="1920" height="1278" loading="lazy" decoding="async">
-          </picture>
-          <picture class="final-photo final-photo--transition" aria-hidden="true">
-            <source media="(max-width: 640px)" srcset="images/final/dalat-mist-mobile.webp">
-            <img src="images/final/dalat-mist-desktop.webp" alt="" width="1920" height="1280" decoding="async">
-          </picture>
-          <div class="final-chapter-content">
-            <p class="final-kicker"><span aria-hidden="true">02 · </span>Ra biển</p>
-            <h2 id="final-vungtau-title">Vũng Tàu</h2>
-            <p class="final-chapter-meta">3 nhóm trải nghiệm</p>
-            <p>Theo bờ biển đến mũi đá, rồi nhìn phố từ ngọn hải đăng trên Núi Nhỏ.</p>
-            <div class="final-actions">
-              <a class="final-cta final-cta--primary" href="vung-tau.html">Xem 8 địa danh <span aria-hidden="true">↗&#xfe0e;</span></a>
-            </div>
-          </div>
-        </section>
-      </div>
     </div>
 
     <section class="personalization" id="goi-y" aria-labelledby="personalization-title">
@@ -197,6 +212,5 @@
   <script defer src="js/favorites.js?v=20261216-j3" onerror="console.error('[Dạo Việt] Không tải được js/favorites.js', this.src)"></script>
   <script defer src="js/home-regions.js?v=20261218-continuity1" onerror="console.error('[Dạo Việt] Không tải được js/home-regions.js', this.src)"></script>
   <script defer src="js/home-personalization.js?v=20261216-header1" onerror="console.error('[Dạo Việt] Không tải được js/home-personalization.js', this.src)"></script>
-  <script defer src="js/home-final.js?v=20261217-final1"></script>
 </body>
 </html>

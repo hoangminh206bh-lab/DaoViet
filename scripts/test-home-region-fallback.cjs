@@ -13,11 +13,14 @@ const regionsEnd = html.indexOf('<section class="personalization"', regionsStart
 assert.notEqual(regionsStart, -1, 'homepage should have a stable region anchor');
 const regionChapters = html.slice(regionsStart, regionsEnd);
 const staticLinks = [...regionChapters.matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*>/g)].map(match => match[1]);
-assert.deepEqual(staticLinks.sort(), ['dalat-3d.html', 'dalat.html', 'vung-tau.html'],
-  'static chapters must each keep their own overview, with only the Đà Lạt 3D route');
-staticLinks.forEach(href => assert.ok(fs.existsSync(path.join(ROOT, href)), 'existing target ' + href));
-assert.match(regionChapters, /4 nhóm trải nghiệm[\s\S]*?Xem 15 địa danh/);
-assert.match(regionChapters, /3 nhóm trải nghiệm[\s\S]*?Xem 8 địa danh/);
+const pageLinks = [...new Set(staticLinks.filter(href => !href.startsWith('#')))].sort();
+assert.deepEqual(pageLinks, ['dalat-3d.html', 'dalat.html', 'lap-ke-hoach.html', 'vung-tau.html'],
+  'the region stage keeps both overviews, the Đà Lạt 3D route and one planner entry');
+pageLinks.forEach(href => assert.ok(fs.existsSync(path.join(ROOT, href)), 'existing target ' + href));
+assert.match(regionChapters, /4 nhóm trải nghiệm/);
+assert.match(regionChapters, /3 nhóm trải nghiệm/);
+assert.match(regionChapters, /href="dalat\.html"[\s\S]*?15 địa danh|15 địa danh[\s\S]*?href="dalat\.html"/);
+assert.match(regionChapters, /href="vung-tau\.html"[\s\S]*?8 địa danh|8 địa danh[\s\S]*?href="vung-tau\.html"/);
 assert.doesNotMatch(html, /id="region-grid"|home-static-region-card/, 'do not duplicate the region picker');
 assert.doesNotMatch(regionChapters, /<script\b/, 'chapters must not require JavaScript');
 console.log('PASS: static chapters retain both overviews, Đà Lạt 3D, and all counts.');
