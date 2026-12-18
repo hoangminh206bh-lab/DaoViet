@@ -61,6 +61,20 @@ node scripts/build-destinations.cjs       # sinh 23 trang chi tiết, entry plan
 
 Sau khi sửa `data/*.js`, chạy `build-destinations.cjs` rồi kiểm tra lại hai script kiểm dữ liệu.
 
+### Kiểm thử trình duyệt
+
+Ba script dưới đây cần Playwright và một Chromium cài **ngoài** repository (không thêm dependency vào dự án).
+Chạy server tĩnh ở cổng 4189 rồi trỏ biến môi trường vào đúng bản chạy:
+
+```bash
+python3 -m http.server 4189 --bind 127.0.0.1 &
+DV_BASE_URL=http://127.0.0.1:4189/ CHROME_BIN=/duong/dan/chromium node scripts/qa-dalat-3d-browser.cjs
+DV_BASE_URL=http://127.0.0.1:4189/ CHROME_BIN=/duong/dan/chromium node scripts/qa-site-browser.cjs
+DV_BASE_URL=http://127.0.0.1:4189/ CHROME_BIN=/duong/dan/chromium node scripts/qa-coastal-browser.cjs
+```
+
+`qa-dalat-3d-browser.cjs` kiểm tra tour 3D (15 địa danh, chấm/`aria-current`/bộ chọn, bấm chấm, cuộn tay, phím mũi tên, vuốt cảm ứng, reduced-motion, WebGL và nhánh không WebGL, tắt JavaScript, bốn nhóm, sáu kích thước màn hình). `qa-site-browser.cjs` mở toàn bộ 30 URL trong sitemap ở desktop và mobile, kiểm tra lỗi JavaScript, 404 nội bộ, tràn ngang, planner 23 địa danh, handoff và luồng yêu thích. Kết quả kiểm thử tĩnh không thay thế các script này.
+
 ## Biểu mẫu liên hệ
 
 `lienhe.html` dùng EmailJS Browser SDK chính thức, bản 5.0.3 được lưu cục bộ ở `libs/emailjs-browser-5.0.3.min.js` (giấy phép BSD-3-Clause đi kèm). Mã gửi chỉ truyền các biến template `name`, `email`, `title`, `message`; chỉ dùng public key, không có private key. Biểu mẫu kiểm tra dữ liệu, dùng honeypot và giới hạn tốc độ của SDK, khóa gửi đồng thời và không tự động thử lại. Cơ chế phía trình duyệt chỉ giảm spam cơ bản; hãy giới hạn origin được phép trong EmailJS Dashboard. Thông báo từ EmailJS không thay thế việc xác nhận thư đến hộp thư Gmail.

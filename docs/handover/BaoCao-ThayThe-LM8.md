@@ -74,8 +74,8 @@ Như vậy, ảnh chính là cùng một tệp ở cả ba nơi. Thẻ `dalat.ht
 
 ## Cập nhật 14/12/2026 — trang liên hệ và thông báo nguồn ảnh LM-8
 
-- Đã có trang `lienhe.html`. Tất cả liên hệ được chuyển qua Gmail `hoangminh206bh@gmail.com`.
-- Trang cung cấp hai luồng soạn email trong Gmail: góp ý/báo lỗi và yêu cầu ghi công/chỉnh thông tin/gỡ ảnh; thư có tiêu đề và nội dung gợi ý để người gửi kiểm tra trước khi nhấn Gửi.
+- Đã có trang `lienhe.html`. Mọi liên hệ đi qua trang này; địa chỉ hộp thư không ghi trong tài liệu bàn giao.
+- Trang cung cấp hai luồng soạn thư trong ứng dụng thư của người dùng: góp ý/báo lỗi và yêu cầu ghi công/chỉnh thông tin/gỡ ảnh; thư có tiêu đề và nội dung gợi ý để người gửi kiểm tra trước khi nhấn Gửi.
 - Đã bỏ liên kết GitHub Issues và liên kết trực tiếp tới repository khỏi giao diện trang liên hệ. Lưu ý: repository GitHub vẫn đang ở trạng thái Public; việc bỏ liên kết trên website không làm repository thành Private.
 - `sourceLabel` phương án C của ảnh chính LM-8 hiện được render thành thông báo có liên kết `lienhe.html` ở cả ba nơi: thẻ địa danh trong `dalat.html`, thẻ LM-8 trong `dalat-3d.html`, và trang chi tiết `diadanh.html`.
 - Không thay đổi ảnh chính, ảnh phụ thứ nhất/thứ hai, caption, nội dung địa danh, `js/main.js` hoặc camera 3D.

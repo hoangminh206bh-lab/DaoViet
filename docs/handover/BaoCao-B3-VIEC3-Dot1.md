@@ -210,7 +210,7 @@ Không commit, push hoặc tạo PR. Nhánh vẫn là `arena/6025a152-daoviet`. 
 **Ngày:** 12/12/2026 (UTC)  
 **Phạm vi:** Xác định thư mục nguồn/preview đang phục vụ, xử lý khả năng cache cũ cho các tệp trang chi tiết và kiểm tra lại. Không đổi nội dung hay thiết kế.
 
-- Xác nhận tiến trình preview có working directory `/home/user/DaoViet`; các URL được phục vụ trực tiếp từ chính cây dự án này, không phải bản phụ/ZIP khác. Dữ liệu mới trong `data/dalat.js`, `diadanh.html`, `js/diadanh.js` và các liên kết trong `dalat-3d.html` có mặt trong HTTP response hiện tại.
+- Xác nhận tiến trình preview chạy đúng tại gốc repository (đường dẫn máy cục bộ không ghi lại); các URL được phục vụ trực tiếp từ chính cây dự án này, không phải bản phụ/ZIP khác. Dữ liệu mới trong `data/dalat.js`, `diadanh.html`, `js/diadanh.js` và các liên kết trong `dalat-3d.html` có mặt trong HTTP response hiện tại.
 - Log preview ghi nhận một số yêu cầu `/8000` trả 404 (đó là đường dẫn con sai; cổng preview đang là 4173), tiếp theo đã có yêu cầu trang chi tiết với `from=3d` trả 200.
 - Để tránh tài nguyên cũ trong cache phía trình duyệt/proxy, preview được khởi động lại với `Cache-Control: no-store, no-cache, must-revalidate`. Đồng thời thêm revision query `20261212b` cho CSS/JS/data trang chi tiết và các link detail từ tour. Không thay đổi chức năng trang.
 - Kiểm tra HTTP sau cập nhật: route chi tiết có revision, `data/dalat.js?v=20261212b`, `js/diadanh.js?v=20261212b`, và tour 3D đều trả 200; response có header no-store và chứa nội dung/đường dẫn mới.
