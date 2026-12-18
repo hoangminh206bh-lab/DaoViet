@@ -39,13 +39,21 @@
   }
 
   /* ---------- Danh sách địa danh (khớp thứ tự với dalat-3d.html) ---------- */
-  var ALL_LANDMARKS = (window.DA_LAT_DETAILS || []).map(function(p){
-    return {main:p.image,sub:p.secondaryImage};
-  });
+  var DATASET = window.DA_LAT_DETAILS || [];
+  // Tra ảnh theo chính id mốc của địa danh (`p.stop`), không theo thứ tự mảng:
+  // thêm/bớt/đổi thứ tự dữ liệu sẽ không làm ảnh 3D gán sai địa danh.
+  var BY_STOP = {};
+  DATASET.forEach(function (p) { if (p && p.stop) BY_STOP[p.stop] = p; });
+  function landmarkFromPlace(p) {
+    return {
+      id: p.id, stop: p.stop, main: p.image, sub: p.secondaryImage,
+      sourceStop: Number(String(p.stop).slice(3)) || 0
+    };
+  }
   var tourStops = window.DA_LAT_TOUR_STOPS || [];
-  var LANDMARKS = tourStops.length
-    ? tourStops.map(function (stop) { var item = ALL_LANDMARKS[Number(stop.slice(3)) - 1]; return item && Object.assign({ sourceStop: Number(stop.slice(3)) }, item); }).filter(Boolean)
-    : ALL_LANDMARKS.map(function (item, index) { return Object.assign({ sourceStop: index + 1 }, item); });
+  var LANDMARKS = (tourStops.length
+    ? tourStops.map(function (stop) { return BY_STOP[stop]; }).filter(Boolean)
+    : DATASET).map(landmarkFromPlace);
 
   // Không để trình duyệt tự khôi phục vị trí cuộn cũ khi mở lại trang
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -337,18 +345,18 @@
   }
 
   // Ảnh trong thẻ của từng địa danh, dùng lại làm texture (nếu cùng tệp).
-  function cardImageFor(index) {
-    var sec = document.getElementById('lm-' + (index + 1));
+  function cardImageFor(lm) {
+    var sec = lm.stop && document.getElementById(lm.stop);
     var img = sec && sec.querySelector('.card-img img');
     if (!img) return null;
     var src = img.getAttribute('src') || '';
-    return src === LANDMARKS[index].main ? img : null;
+    return src === lm.main ? img : null;
   }
 
   LANDMARKS.forEach(function (lm, i) {
     // Khung ảnh Thung lũng Tình Yêu giữ nhỏ hơn để không phóng ảnh nguồn quá mức.
-    var isLoveValley = lm.sourceStop === 8;
-    var mainImg = cardImageFor(i);
+    var isLoveValley = lm.id === 'thunglungtinhyeu';
+    var mainImg = cardImageFor(lm);
     texturesPending++;
     frameTexture(lm.main, mainImg, function (tex) {
       if (!tex) return;
