@@ -20,7 +20,7 @@
   const exaggeration = 1.8;
   const viewCaption = span('view-caption');
   const caption = ['Hải đăng đứng trên đỉnh Núi Nhỏ, nhìn ra vịnh.', 'Mũi Nghinh Phong vươn ra biển ở cuối sườn núi.'];
-  let renderer, camera, scene, patch, observer, frame = 0, drag, active = slugs[0], dead = false, drawWidth = 0, drawHeight = 0;
+  let renderer, cpu, camera, scene, patch, observer, frame = 0, drag, active = slugs[0], dead = false, drawWidth = 0, drawHeight = 0;
 
   function bad(message) {
     if (dead) return;
@@ -82,7 +82,7 @@
     mat.position.y = -7;
     scene.add(mat, surface);
     return {
-      width, length,
+      width, length, cols, rows, points, colors,
       anchors: slugs.map(id => {
         const site = data.sites.find(value => value.id === id);
         const x = (site.lon - west) / (east - west);
@@ -101,6 +101,60 @@
     };
   }
 
+  // Project the actual DEM triangles in software if the browser has no WebGL.
+  // The 2D canvas is only the output surface; the mesh and perspective are three-dimensional.
+  function softwareSurface(ctx, T, mesh) {
+    const vertices = [];
+    const facets = [];
+    const step = 2;
+    const cols = mesh.cols, rows = mesh.rows;
+    const positions = mesh.points, colors = mesh.colors;
+    const light = new T.Vector3(-1, 2, -1).normalize();
+    for (let r = 0; r < rows; r += step) {
+      for (let c = 0; c < cols; c += step) {
+        const p = (r * cols + c) * 3;
+        vertices.push(new T.Vector3(positions[p], positions[p + 1], positions[p + 2]));
+      }
+    }
+    const across = Math.ceil(cols / step), down = Math.ceil(rows / step);
+    function face(a, b, c, p, q, r) {
+      const normal = new T.Vector3().subVectors(vertices[b], vertices[a])
+        .cross(new T.Vector3().subVectors(vertices[c], vertices[a])).normalize();
+      const lit = .60 + .43 * Math.max(0, normal.dot(light));
+      const rgb = [0, 1, 2].map(i => Math.min(255, Math.round(255 * lit * (colors[p+i] + colors[q+i] + colors[r+i]) / 3)));
+      facets.push({ a, b, c, fill: 'rgb(' + rgb.join(',') + ')', depth: 0 });
+    }
+    for (let r = 0; r < down - 1; r++) for (let c = 0; c < across - 1; c++) {
+      const a = r * across + c;
+      const p = (r * step * cols + c * step) * 3;
+      const vertical = cols * step * 3, horizontal = step * 3;
+      face(a, a + across, a + 1, p, p + vertical, p + horizontal);
+      face(a + 1, a + across, a + across + 1, p + horizontal, p + vertical, p + vertical + horizontal);
+    }
+    const screen = vertices.map(() => new T.Vector3());
+    return function paint(view, w, h) {
+      ctx.fillStyle = '#132635';
+      ctx.fillRect(0, 0, w, h);
+      for (let i = 0; i < vertices.length; i++) {
+        const pt = screen[i].copy(vertices[i]).project(view);
+        pt.x = w * (1 + pt.x) / 2;
+        pt.y = h * (1 - pt.y) / 2;
+      }
+      for (const f of facets) f.depth = screen[f.a].z + screen[f.b].z + screen[f.c].z;
+      facets.sort((a, b) => b.depth - a.depth);
+      for (const f of facets) {
+        const a = screen[f.a], b = screen[f.b], c = screen[f.c];
+        if (a.z > 1 || b.z > 1 || c.z > 1 || a.z < -1 || b.z < -1 || c.z < -1) continue;
+        ctx.fillStyle = ctx.strokeStyle = f.fill;
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.lineTo(c.x, c.y); ctx.closePath();
+        ctx.fill();
+        // Cover only the subpixel antialias seam between triangles.
+        ctx.stroke();
+      }
+    };
+  }
+
   function choose(id, announce) {
     if (!slugs.includes(id)) return;
     active = id;
@@ -112,7 +166,7 @@
 
   function draw() {
     frame = 0;
-    if (dead || !renderer) return;
+    if (dead || !(renderer || cpu)) return;
     const w = canvas.clientWidth;
     const h = canvas.clientHeight;
     if (!w || !h) return;
@@ -123,18 +177,29 @@
     const angle = state.tilt * Math.PI / 180;
     const target = { x: (patch.anchors[0].x + patch.anchors[1].x) * .25, z: (patch.anchors[0].z + patch.anchors[1].z) * .26 };
     camera.position.set(target.x + Math.sin(state.az) * Math.cos(angle) * radius, Math.sin(angle) * radius, target.z + Math.cos(state.az) * Math.cos(angle) * radius);
-    camera.left = -half * aspect;
-    camera.right = half * aspect;
-    camera.top = half;
-    camera.bottom = -half;
+    if (cpu) {
+      camera.aspect = aspect;
+      camera.fov = 2 * Math.atan(half * (aspect < 1.3 ? 1.11 : 1) / radius) * 180 / Math.PI;
+    } else {
+      camera.left = -half * aspect; camera.right = half * aspect;
+      camera.top = half; camera.bottom = -half;
+    }
     camera.lookAt(target.x, 0, target.z);
     camera.updateProjectionMatrix();
     camera.updateMatrixWorld();
     if (w !== drawWidth || h !== drawHeight) {
-      renderer.setSize(w, h, false);
+      if (renderer) renderer.setSize(w, h, false);
+      else {
+        const ratio = Math.min(1.25, window.devicePixelRatio || 1);
+        canvas.width = Math.round(w * ratio);
+        canvas.height = Math.round(h * ratio);
+        cpu.context.setTransform(ratio, 0, 0, ratio, 0, 0);
+        cpu.context.lineWidth = .8;
+      }
       drawWidth = w; drawHeight = h;
     }
-    renderer.render(scene, camera);
+    if (renderer) renderer.render(scene, camera);
+    else cpu.paint(camera, w, h);
 
     const project = position => {
       const p = position.clone().project(camera);
@@ -247,18 +312,32 @@
     const T = window.THREE;
     try {
       const options = { alpha: false, antialias: true, powerPreference: 'low-power' };
-      const context = canvas.getContext('webgl2', options) || canvas.getContext('webgl', options);
-      if (!context) { bad('Thiết bị hoặc trình duyệt không mở được WebGL.'); return; }
-      renderer = new T.WebGLRenderer({ canvas, context, ...options });
-      canvas.addEventListener('webglcontextlost', event => { event.preventDefault(); bad('Mô hình 3D đã ngắt.'); }, { once: true });
-      renderer.setPixelRatio(Math.min(1.5, window.devicePixelRatio || 1));
+      let context = null;
+      try { context = canvas.getContext('webgl2', options) || canvas.getContext('webgl', options); } catch (_) { /* GPU may be blocked by the browser. */ }
       scene = new T.Scene();
       scene.background = new T.Color('#132635');
-      camera = new T.OrthographicCamera(-1, 1, 1, -1, 20, 22000);
-      const light = new T.DirectionalLight(0xffe0a9, .84);
-      light.position.set(-1, 2, -1);
-      scene.add(light, new T.AmbientLight(0xd5e9ff, .59));
+      if (context) {
+        renderer = new T.WebGLRenderer({ canvas, context, ...options });
+        renderer.setPixelRatio(Math.min(1.5, window.devicePixelRatio || 1));
+        camera = new T.OrthographicCamera(-1, 1, 1, -1, 20, 22000);
+        const light = new T.DirectionalLight(0xffe0a9, .84);
+        light.position.set(-1, 2, -1);
+        scene.add(light, new T.AmbientLight(0xd5e9ff, .59));
+      } else {
+        const softwareContext = canvas.getContext('2d');
+        if (!softwareContext) { bad('Thiết bị hoặc trình duyệt không mở được mô hình.'); return; }
+        cpu = { context: softwareContext };
+        camera = new T.PerspectiveCamera(40, 1, 20, 30000);
+      }
       patch = terrain(data, T);
+      if (cpu) {
+        cpu.paint = softwareSurface(cpu.context, T, patch);
+        span('mesh-sampling').textContent = 'Khoảng 180 m giữa các đỉnh hiển thị ở chế độ tương thích.';
+        canvas.dataset.renderer = 'canvas';
+      } else {
+        canvas.dataset.renderer = 'webgl';
+        canvas.addEventListener('webglcontextlost', event => { event.preventDefault(); bad('Mô hình 3D đã ngắt.'); }, { once: true });
+      }
       bind();
       [canvas, pins, north, controls, presets, optionsPanel, viewCaption, span('camera-help'), span('legend'), chooser].forEach(element => element.hidden = false);
       canvas.tabIndex = 0;

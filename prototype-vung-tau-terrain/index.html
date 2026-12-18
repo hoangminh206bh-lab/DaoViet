@@ -7,7 +7,7 @@
   <title>Địa hình Vũng Tàu · Thử nghiệm Dạo Việt</title>
   <link rel="stylesheet" href="terrain.css">
   <script src="../libs/three.min.js" defer></script>
-  <script src="terrain.js" defer></script>
+  <script src="terrain.js?v=canvas1" defer></script>
 </head>
 <body>
   <header class="mast"><a href="../index.html">DẠO VIỆT</a><a href="../vung-tau.html">← Tổng quan Vũng Tàu</a></header>
@@ -74,7 +74,7 @@
     </section>
     <aside class="notes" id="terrain-note">
       <h2>Đọc mô hình</h2>
-      <p>Mô hình bề mặt Copernicus GLO-30: dữ liệu gốc khoảng 30 m, lấy mẫu cách khoảng 90 m để dựng lưới. Chiều cao phóng đại <strong>1,8×</strong> để dễ nhìn. Không dựng thêm nhà, đường hoặc công trình; đường bờ chỉ xấp xỉ. Ảnh chụp là tư liệu riêng, không phủ lên lưới.</p>
+      <p>Mô hình bề mặt Copernicus GLO-30: dữ liệu gốc khoảng 30 m, lấy mẫu cách khoảng 90 m để dựng lưới. Chiều cao phóng đại <strong>1,8×</strong> để dễ nhìn. Không dựng thêm nhà, đường hoặc công trình; đường bờ chỉ xấp xỉ. Ảnh chụp là tư liệu riêng, không phủ lên lưới. <span id="mesh-sampling"></span></p>
       <p>Điểm đánh dấu là thân tháp Hải đăng và đầu mũi đá Nghinh Phong, không phải cổng, bãi xe, Cổng Trời hay lối tiếp cận an toàn. <a href="https://registry.opendata.aws/copernicus-dem/">Nguồn Copernicus DEM</a> · <a href="https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf">Giấy phép COP-DEM-30</a>.</p>
       <p>Vị trí tham khảo từ OpenStreetMap: <a href="https://www.openstreetmap.org/way/229301316">Hải đăng</a> · <a href="https://www.openstreetmap.org/node/11133773905">Mũi Nghinh Phong</a>.</p>
       <details class="source-notice"><summary>Ghi công và điều khoản dữ liệu</summary>
