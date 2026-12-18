@@ -15,17 +15,21 @@ p.on('pageerror',e=>errors.push(e.message));
 p.on('response',r=>{if(r.url().startsWith(path)&&r.status()>=400)bad.push(r.status()+' '+r.url())});
 for(const [width,height] of sizes){
  await p.setViewportSize({width,height});await p.goto(route,{waitUntil:'networkidle'});
- const initial=await p.evaluate(()=>performance.getEntriesByType('resource').filter(x=>x.name.includes('/DaoViet/')).reduce((s,e)=>s+e.encodedBodySize,0));
+ const initial=await p.evaluate(()=>performance.getEntriesByType('resource').filter(x=>new URL(x.name).origin===location.origin).reduce((s,e)=>s+e.encodedBodySize,0));
  assert.equal(await p.locator('article.chapter').count(),8);
  assert.equal(await p.locator('.map-frame svg a').count(),8);
  assert.equal(await p.locator('.map-list a').count(),8);
  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width,'overflow at '+width);
  assert(await p.locator('.hero-img').evaluate(el=>el.complete&&el.naturalWidth>0));
+ const reduced=await p.evaluate(()=>({enabled:matchMedia('(prefers-reduced-motion: reduce)').matches,scroll:getComputedStyle(document.documentElement).scrollBehavior,animation:getComputedStyle(document.querySelector('.hero-geography span')).animationDuration}));
+ assert.equal(reduced.enabled,true);assert.equal(reduced.scroll,'auto');assert.equal(reduced.animation,'0s');
  if(width===390||width===1366)await p.screenshot({path:'/tmp/coastal-hero-'+width+'.png'});
  for(let i=0;i<anchors.length;i++){
   const anchor=anchors[i];
   await p.locator('.nav-inner a[href="#'+anchor+'"]').click();
   await p.waitForFunction(id=>location.hash==='#'+id,anchor);
+  const targetTop=await p.locator('#'+anchor).evaluate(el=>el.getBoundingClientRect().top);
+  assert(targetTop>=48,'sticky chapter header obscures '+anchor+' at '+width);
   await p.locator('#'+anchor+' img').scrollIntoViewIfNeeded();
   await p.locator('#'+anchor+' img').evaluate(el=>el.decode());
   assert(await p.locator('#'+anchor+' img').evaluate(el=>el.naturalWidth>0));
@@ -45,9 +49,13 @@ for(const [width,height] of sizes){
  // Check footer and disclosure, no clipping.
  await p.locator('footer summary').click();assert.equal(await p.locator('footer details').getAttribute('open'),'');
  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width);
- results.push({width,height,initialKB:Math.round(initial/1024),chapters:8});
+ results.push({width,height,initialEncodedKB:Math.round(initial/1024),chapters:8,reducedMotion:reduced});
  if(width===390||width===1366){await p.locator('footer summary').click();await p.goto(route);await p.screenshot({path:'/tmp/coastal-full-'+width+'.png',fullPage:true});}
 }
+await p.emulateMedia({reducedMotion:'no-preference'});await p.goto(route,{waitUntil:'networkidle'});
+const naturalMotion=await p.evaluate(()=>({scroll:getComputedStyle(document.documentElement).scrollBehavior,animation:getComputedStyle(document.querySelector('.hero-geography span')).animationDuration}));
+assert.equal(naturalMotion.scroll,'smooth');assert.equal(naturalMotion.animation,'0.9s');
+await p.emulateMedia({reducedMotion:'reduce'});
 await p.setViewportSize({width:390,height:844});
 for(let i=0;i<ids.length;i++){
  await p.goto(route);
@@ -64,10 +72,10 @@ await p.goto(path+'vung-tau.html');await p.locator('a[href="hanh-trinh-ven-bien.
 const nojs=await b.newContext({javaScriptEnabled:false,viewport:{width:390,height:844},reducedMotion:'reduce'});
 await nojs.route('**/*',r=>r.request().url().startsWith(path)?r.continue():r.abort());
 const q=await nojs.newPage();await q.goto(route);assert.equal(await q.locator('.chapter').count(),8);
-await q.locator('.hero-map').click();await q.waitForURL('**#ban-do');
+await q.locator('.hero-map[href="#ban-do"]').click();await q.waitForURL('**#ban-do');
 await q.locator('.map-list a[href="#bai-truoc"]').click();await q.waitForURL('**#bai-truoc');
 await q.locator('footer summary').click();assert.equal(await q.locator('footer details').getAttribute('open'),'');
 assert.deepEqual(errors,[]);assert.deepEqual(bad,[]);
-console.log(JSON.stringify({results,allDetails:8,allHandoffs:8,noJS:true,reducedMotion:true,errors,bad,externalBlocked:external},null,2));
+console.log(JSON.stringify({results,allDetails:8,allHandoffs:8,noJS:true,naturalMotion,reducedMotion:'verified at all seven viewports; smooth scrolling/0.9s line animation disabled',errors,bad,externalBlocked:external},null,2));
 await b.close();
 })().catch(e=>{console.error(e);console.error({results,errors,bad,external});process.exit(1)});
