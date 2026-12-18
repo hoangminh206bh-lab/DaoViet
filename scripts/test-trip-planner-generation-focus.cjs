@@ -23,7 +23,7 @@ const suggestionSource = extractBetween(planner, '  function runItinerarySuggest
 
 assert.match(template, /<h2 id="itinerary-title" tabindex="-1">/);
 assert.match(builtPage, /<h2 id="itinerary-title" tabindex="-1">/);
-assert.match(builtPage, /prototype-trip-planner\/planner\.js\?v=20261218-generation-handoff1/);
+assert.match(builtPage, /prototype-trip-planner\/planner\.js\?v=20261218-planner-ease1/);
 assert.ok(suggestionSource.indexOf("if (!result ||") < suggestionSource.indexOf("showNotice(summary, '')"));
 assert.ok(suggestionSource.indexOf("showNotice(summary, '')") < suggestionSource.indexOf('if (!isSingleDay) focusGeneratedItineraryTitle();'));
 assert.equal((planner.match(/if \(!isSingleDay\) focusGeneratedItineraryTitle\(\);/g) || []).length, 1,
@@ -63,7 +63,7 @@ assert.equal(mobile.focus.length, 1);
 assert.equal(mobile.focus[0].preventScroll, true);
 assert.equal(mobile.scroll.length, 1);
 assert.equal(mobile.scroll[0].top, 2794);
-assert.equal(mobile.scroll[0].behavior, 'smooth');
+assert.equal(mobile.scroll[0].behavior, 'instant', 'keyboard focus and visual result must settle together');
 
 const desktop = exerciseFocus({ titleTop: 88, titleBottom: 112, scrollY: 0, viewportHeight: 768 });
 assert.equal(desktop.focus.length, 1);
@@ -74,7 +74,7 @@ const stickyReduced = exerciseFocus({
   headerPosition: 'sticky', headerRect: { top: 0, bottom: 64 }, reducedMotion: true
 });
 assert.equal(stickyReduced.scroll[0].top, 530, 'sticky header height should be kept clear above the title');
-assert.equal(stickyReduced.scroll[0].behavior, 'auto', 'reduced-motion preference should disable animated scrolling');
+assert.equal(stickyReduced.scroll[0].behavior, 'instant', 'result scrolling remains non-animated for reduced motion');
 
 function exerciseSuggestion(targetDayIndex, suggestion, shouldThrow = false) {
   let focused = 0;
@@ -132,5 +132,12 @@ for (const [result, throws] of [[null, false], [validSuggestion, true], [{ days:
 assert.equal(exerciseSuggestion(0, null).notices[0].isSingleDay, true);
 assert.match(builtPage, /id="generation-feedback" role="status"/);
 assert.match(builtPage, /id="day-generation-feedback" role="status"/);
+const layoutIds = ['trip-setup-title', 'interests-title', 'generation-title', 'generate-itinerary', 'itinerary-title', 'places-disclosure', 'budget-title'];
+for (const html of [template, builtPage]) {
+  const positions = layoutIds.map((id) => html.indexOf('id="' + id + '"'));
+  assert.ok(positions.every((position, i) => position >= 0 && (!i || position > positions[i - 1])), 'keyboard/reading order must reach trip, interests, generation, result, then advanced tools');
+  assert.match(html, /<details id="preferences-details">/, 'optional preferences start closed');
+}
+
 
 console.log('PASS: successful full-plan generation focuses the itinerary title with sticky-header/reduced-motion handling; reload/open and day-only regeneration paths do not trigger this helper.');

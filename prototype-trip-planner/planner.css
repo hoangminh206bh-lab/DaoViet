@@ -686,3 +686,102 @@ body { background: var(--paper); color: var(--ink); }
 @media print {
   .advanced-rail { display: none !important; }
 }
+
+/* A short default journey: trip basics, optional preferences, then the result. */
+.setup-rail > .panel { padding: clamp(14px, 2vw, 20px); }
+.setup-rail .panel-heading { padding-bottom: 9px; }
+.setup-rail .field-stack { padding-top: 12px; }
+.setup-rail .panel-heading .eyebrow { color: #78592e; font-size: 10px; }
+.setup-rail .panel-heading h2 { font-size: clamp(18px, 2.2vw, 22px); }
+.setup-rail .field-label { font-size: 12px; }
+.setup-rail .text-input, .setup-rail .number-input { font-size: 14px; }
+.setup-rail .setup-more { margin-top: 10px; padding-top: 6px; }
+.setup-rail .setup-more > summary,
+.map-disclosure > summary,
+.lodging-disclosure > summary {
+  min-height: 40px;
+  padding: 9px 0;
+  color: #394963;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.preferences-summary {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto 12px;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 8px;
+}
+.preferences-summary::after { content: "›"; color: #394963; font-size: 18px; transition: transform .16s ease; }
+#preferences-details[open] > .preferences-summary::after { transform: rotate(90deg); }
+.preferences-summary .preferences-heading { color: #22314d; font-family: inherit; font-size: 12px; font-weight: 650; line-height: 1.35; }
+.preferences-summary .preferences-current,
+.preferences-summary .preferences-current span:last-child { color: #515c67; font-size: 10px; }
+.preferences-panel .panel-description { color: #515c6e; font-size: 12px; }
+.preferences-panel .interest-chip span { display: inline-flex; align-items: center; min-height: 40px; padding-inline: 10px; color: #414e63; font-size: 12px; }
+.preferences-panel .interest-chip input:checked + span { color: #375340; }
+.preferences-panel .pace-option { min-height: 44px; }
+.preferences-panel .pace-option b { font-size: 12px; }
+.preferences-panel .pace-option small { color: #586253; font-size: 10px; }
+.generation-panel .auto-plan-actions { gap: 4px; margin-top: 10px; }
+.generation-panel .auto-plan-actions .button { min-height: 44px; font-size: 13px; }
+.generation-panel .plan-mode-note, .generation-panel .plan-budget-note { margin: 6px 0 0; color: #515c6e; font-size: 11px; }
+.places-disclosure > summary,
+.itinerary-add-link {
+  min-height: 44px;
+  padding: 12px 13px;
+  border: 1px solid #e6dfcf;
+  border-radius: 10px;
+  background: #fffdf8;
+  color: #253457;
+  font-size: 13px;
+  font-weight: 700;
+}
+.places-disclosure > summary { cursor: pointer; }
+.places-disclosure > summary .place-count { display: inline-block; margin-inline-start: 7px; }
+.places-disclosure > .places-panel { margin-top: 8px; }
+.places-disclosure, #itinerary-title { scroll-margin-block-start: 16px; }
+.itinerary-add-link { display: inline-flex; align-items: center; margin: 4px 0 12px; text-decoration: none; }
+.map-disclosure, .lodging-disclosure { margin-top: 12px; }
+.map-disclosure > summary, .lodging-disclosure > summary { padding-inline: 10px; border: 1px solid #e6dfcf; border-radius: 8px; }
+.places-disclosure > summary:focus-visible, .setup-rail summary:focus-visible, .map-disclosure > summary:focus-visible,
+.lodging-disclosure > summary:focus-visible, .itinerary-add-link:focus-visible {
+  outline: 2px solid #173860;
+  outline-offset: 3px;
+}
+@media screen and (min-width: 721px) {
+  .planner-grid {
+    grid-template-columns: minmax(280px, .8fr) minmax(0, 1.2fr);
+    grid-template-areas: "setup itinerary" "places advanced";
+    grid-template-rows: auto auto;
+    align-items: start;
+    gap: clamp(14px, 2vw, 24px);
+  }
+  .setup-rail, .places-rail, .itinerary-rail, .advanced-rail { grid-row: auto; min-width: 0; }
+  .places-rail, .itinerary-rail { position: static; max-height: none; overflow: visible; padding: 0; }
+}
+@media screen and (max-width: 720px) {
+  .setup-rail { gap: 9px; }
+  .lodging-disclosure { order: 3; }
+}
+@media screen and (min-width: 721px) {
+  .hero { padding-block: 21px 16px; }
+  .setup-rail > .panel { padding-block: 16px; }
+  .setup-rail { gap: 11px; }
+}
+@media screen and (max-width: 350px) {
+  .hero { padding-block: 16px 12px; }
+  .hero h1 { max-width: none; font-size: 27px; }
+  .setup-rail > .panel { padding-block: 11px; }
+  .setup-rail .panel-heading { padding-bottom: 7px; }
+  .setup-rail .field-stack { padding-top: 8px; }
+  .setup-rail .field-stack > .field-row { margin-top: 9px; }
+  .setup-rail { gap: 7px; }
+}
+/* Do not anchor the old form position when a generated itinerary replaces its stops. */
+.planner-grid { overflow-anchor: none; }
+
+/* Keyboard focus should not compete with a pending smooth scroll. */
+html { scroll-behavior: auto; }

@@ -909,7 +909,7 @@
         ? 'Đang dùng gợi ý Dạo Việt. Mọi điểm vẫn có thể thêm, bỏ, thay hoặc kéo để xếp lại. Thay đổi sở thích, nhịp hay ngân sách không tự xếp lại; bấm làm mới nếu muốn áp dụng.'
         : 'Đang xếp tay. Gợi ý là tuỳ chọn; các điểm bạn tự chọn sẽ được giữ lại.';
     }
-    if (nodes.generateItinerary) nodes.generateItinerary.textContent = current.planMode === 'suggested' ? 'Làm mới gợi ý lịch' : 'Gợi ý lịch cá nhân hoá';
+    if (nodes.generateItinerary) nodes.generateItinerary.textContent = current.planMode === 'suggested' ? 'Tạo lại lịch gợi ý' : 'Tạo lịch gợi ý';
     if (nodes.manualPlanMode) nodes.manualPlanMode.textContent = current.planMode === 'suggested' ? 'Chuyển sang tự xếp' : 'Tôi muốn tự xếp';
     if (nodes.paceSummary) {
       var profile = STAGE4 && STAGE4.profileFor(current.pace);
@@ -3247,28 +3247,35 @@
     title.setAttribute('tabindex', '-1');
     title.focus({ preventScroll: true });
 
-    var stickyOffset = 0;
-    var topbar = document.querySelector('.topbar');
-    if (topbar) {
-      var topbarStyle = window.getComputedStyle(topbar);
-      var topbarRect = topbar.getBoundingClientRect();
-      if ((topbarStyle.position === 'sticky' || topbarStyle.position === 'fixed') && topbarRect.top <= 16 && topbarRect.bottom > 0) {
-        stickyOffset = topbarRect.bottom;
+    function revealResult() {
+      if (document.activeElement && document.activeElement !== title) return;
+      var stickyOffset = 0;
+      var topbar = document.querySelector('.topbar');
+      if (topbar) {
+        var topbarStyle = window.getComputedStyle(topbar);
+        var topbarRect = topbar.getBoundingClientRect();
+        if ((topbarStyle.position === 'sticky' || topbarStyle.position === 'fixed') && topbarRect.top <= 16 && topbarRect.bottom > 0) {
+          stickyOffset = topbarRect.bottom;
+        }
       }
+
+      var titleRect = title.getBoundingClientRect();
+      var viewportMargin = 16;
+      var visibleTop = stickyOffset + viewportMargin;
+      var visibleBottom = window.innerHeight - viewportMargin;
+      var firstStop = document.querySelector('#stops-list .stop-card');
+      var previewBottom = firstStop ? firstStop.getBoundingClientRect().top + 48 : titleRect.bottom;
+      if (titleRect.top >= visibleTop && Math.max(titleRect.bottom, previewBottom) <= visibleBottom) return;
+
+      var currentScroll = window.pageYOffset || document.documentElement.scrollTop || 0;
+      window.scrollTo({
+        top: Math.max(0, currentScroll + titleRect.top - visibleTop),
+        behavior: 'instant'
+      });
     }
-
-    var titleRect = title.getBoundingClientRect();
-    var viewportMargin = 16;
-    var visibleTop = stickyOffset + viewportMargin;
-    var visibleBottom = window.innerHeight - viewportMargin;
-    if (titleRect.top >= visibleTop && titleRect.bottom <= visibleBottom) return;
-
-    var currentScroll = window.pageYOffset || document.documentElement.scrollTop || 0;
-    var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    window.scrollTo({
-      top: Math.max(0, currentScroll + titleRect.top - visibleTop),
-      behavior: reducedMotion ? 'auto' : 'smooth'
-    });
+    revealResult();
+    // Let the rendered itinerary settle before confirming the focused header stays visible.
+    if (window.requestAnimationFrame) window.requestAnimationFrame(revealResult);
   }
 
   function showGenerationFeedback(isSingleDay, message) {
@@ -3871,6 +3878,16 @@
     byId('reload-interests').addEventListener('click', loadSavedInterests);
 
     nodes.placeSearch.addEventListener('input', renderPlaces);
+    var placesDisclosure = byId('places-disclosure');
+    var jumpToPlaces = byId('jump-to-places');
+    if (placesDisclosure && jumpToPlaces) {
+      jumpToPlaces.addEventListener('click', function (event) {
+        event.preventDefault();
+        placesDisclosure.open = true;
+        placesDisclosure.querySelector('summary').focus({ preventScroll: true });
+        placesDisclosure.scrollIntoView({ block: 'start', inline: 'nearest' });
+      });
+    }
     document.querySelectorAll('[data-region-filter]').forEach(function (button) {
       button.addEventListener('click', function () {
         regionFilter = button.dataset.regionFilter;
@@ -4069,6 +4086,7 @@
       var tag = event.target && event.target.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || event.target.isContentEditable) return;
       event.preventDefault();
+      if (placesDisclosure) placesDisclosure.open = true;
       nodes.placeSearch.focus();
     });
   }

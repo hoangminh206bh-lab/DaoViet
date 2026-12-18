@@ -11,7 +11,7 @@ let plannerPage=read('prototype-trip-planner/index.html');
 for(const [from,to] of [
  ['content="../"','content="./"'],
  ['href="../libs/leaflet/leaflet.css?v=20261216-stage5"','href="libs/leaflet/leaflet.css?v=20261216-stage5"'],
- ['href="planner.css?v=20261216-stage5-cost-review"','href="prototype-trip-planner/planner.css?v=20261216-stage5-cost-review"'],
+ ['href="planner.css?v=20261218-planner-ease1"','href="prototype-trip-planner/planner.css?v=20261218-planner-ease1"'],
  ['href="../index.html#vung-dat"','href="index.html#vung-dat"'],
  ['href="../index.html"','href="index.html"'],
  ['src="../js/personalization-core.js?v=20261216-j3"','src="js/personalization-core.js?v=20261216-j3"'],
@@ -21,7 +21,7 @@ for(const [from,to] of [
  ['src="coordinate-utils.js?v=20261216-stage5"','src="prototype-trip-planner/coordinate-utils.js?v=20261216-stage5"'],
  ['src="stage3-utils.js?v=20261216-stage5"','src="prototype-trip-planner/stage3-utils.js?v=20261216-stage5"'],
  ['src="stage4-utils.js?v=20261216-stage5"','src="prototype-trip-planner/stage4-utils.js?v=20261216-stage5"'],
- ['src="planner.js?v=20261218-generation-handoff1"','src="prototype-trip-planner/planner.js?v=20261218-generation-handoff1"']
+ ['src="planner.js?v=20261218-planner-ease1"','src="prototype-trip-planner/planner.js?v=20261218-planner-ease1"']
 ]){
  if(!plannerPage.includes(from)) throw new Error('Trip planner root-route rewrite is out of date: '+from);
  plannerPage=plannerPage.split(from).join(to);

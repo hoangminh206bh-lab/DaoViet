@@ -70,7 +70,7 @@ assert.match(html, /<p id="datanla-review-reason"><\/p>/);
 assert.match(css, /\.cost-review-panel\.is-kept/);
 assert.match(css, /\.cost-provenance, \.cost-review-panel \{ grid-column: 1 \/ -1;/,
   'review messages are beside and within the relevant cost row');
-assert.ok(rootHtml.includes('planner.js?v=20261218-generation-handoff1'), 'the public root route uses the current planner runtime cache key');
+assert.ok(rootHtml.includes('planner.js?v=20261218-planner-ease1'), 'the public root route uses the current planner runtime cache key');
 assert.ok(rootHtml.includes('id="datanla-review"'), 'generated public planner includes Datanla review controls');
 assert.match(jekyll, /^\s*- prototype-trip-planner\/STAGE5-RELEASE-AUDIT\.md\s*$/m,
   'the internal release-audit report is explicitly excluded from Pages output');
