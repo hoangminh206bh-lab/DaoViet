@@ -10,7 +10,10 @@
 .final-hero-content,.final-chapter-content { width:min(100%,1120px); margin:auto; }
 .final-kicker { text-transform:uppercase; font-size:.76rem; font-weight:700; letter-spacing:.2em; color:var(--accent); margin:0 0 .6rem; text-shadow:0 2px 8px #070d19; }
 .final-hero h1,.final-chapter h2 { color:inherit; font-family:'Playfair Display',Georgia,serif; font-weight:700; margin:0; text-shadow:0 3px 24px #0b1026d9; }
-.final-hero h1 { font-size:clamp(3rem,11vw,9rem); letter-spacing:.035em; line-height:1.11; }
+.final-hero h1 { font-size:clamp(3rem,11vw,9rem); letter-spacing:.035em; line-height:1.11; position:relative; z-index:1; }
+/* Tie the low mist band to the text, not to a percentage of the viewport.
+   End it above the underdots; the traced foreground remains a separate photo layer. */
+.final-hero h1::after { content:''; position:absolute; inset:62% 0 14%; pointer-events:none; opacity:.7; background:linear-gradient(180deg,transparent,#293d5170 48%,transparent),radial-gradient(ellipse,#8399ad24,transparent 65%); mask-image:linear-gradient(90deg,transparent 6%,#000 31%,#000 69%,transparent 94%); }
 .final-slogan { margin:.27em 0 0; font:italic 600 clamp(1.28rem,3.2vw,2.15rem)/1.35 'Playfair Display',Georgia,serif; text-shadow:0 2px 8px #0b1026; }
 .final-summary { margin:1.15rem 0 0; color:var(--quiet); font-size:.88rem; text-shadow:0 2px 6px #0b1026; }
 .final-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:1.5rem; }
@@ -20,7 +23,6 @@
 .final-cta:hover { border-color:var(--accent); }
 .final-cta--primary:hover { background:#ffda81; }
 .final-story a:focus-visible,.final-noscript-nav a:focus-visible { outline:3px solid #fff; outline-offset:3px; }
-.final-photo-credit { position:absolute; bottom:12px; right:clamp(14px,4vw,46px); color:#f1eef4; background:#0b1026da; border-radius:5px; font-size:.73rem; padding:.45rem .6rem; text-underline-offset:.18em; }
 .final-chapter { min-height:clamp(320px,54svh,520px); padding:62px clamp(20px,7vw,112px) 70px; }
 .final-chapter-content { text-align:left; }
 .final-chapter h2 { font-size:clamp(2.65rem,7vw,5.25rem); line-height:1.12; }
@@ -41,15 +43,16 @@
 }
 @media(prefers-reduced-motion:no-preference) {
   .final-mist-veil { animation:final-mist-opening 1.15s ease-out both; }
-  .final-hero h1 { animation:final-title-opening 1.05s ease-out both; }
+  .final-hero h1 { animation:final-title-opening 1.08s ease-out both; }
+  .final-hero h1::after { animation:final-title-mist 1.12s ease-out both; }
 }
 @keyframes final-mist-opening { from { opacity:.3; transform:translateY(18px); } to { opacity:.75; transform:translateY(0); } }
-@keyframes final-title-opening { from { opacity:.86; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+@keyframes final-title-opening { from { opacity:.78; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
+@keyframes final-title-mist { from { opacity:.35; transform:translateY(4px); } to { opacity:.7; transform:translateY(0); } }
 /* A traced foreground from the same frame sits above the HTML title, never above controls. */
 .final-photo--foreground { z-index:1; opacity:.72; }
 .final-photo--foreground img { object-position:center 48%; }
-.final-hero .final-kicker,.final-slogan,.final-summary,.final-hero .final-actions,.final-hero-credit { position:relative; z-index:2; }
-.final-hero-credit { position:absolute; }
+.final-hero .final-kicker,.final-slogan,.final-summary,.final-hero .final-actions { position:relative; z-index:2; }
 @media(prefers-reduced-motion:no-preference) {
   .final-photo--foreground { animation:final-foreground-opening 1.15s ease-out both; }
 }

@@ -23,12 +23,23 @@ function verifyResponsiveLocalPicture(page, prefix, mobileVariant, author, photo
     assert.equal(data.toString('ascii', 0, 4), 'RIFF', file);
     assert.equal(data.toString('ascii', 8, 12), 'WEBP', file);
   }
-  assert.match(page, new RegExp(`https://www\\.pexels\\.com/photo/[^"]*${photoId}/[^"]*`),
-    `${author}: image attribution links to the original photo page`);
-  assert.match(page, /https:\/\/www\.pexels\.com\/license\//,
-    `${author}: visible Pexels license credit is linked`);
-  assert.match(page, new RegExp(`>${author}[^<]*Pexels<\\/a>`),
-    `${author}: visible author and Pexels attribution is present`);
+  const hero = page.match(/<section class="region-hero [\s\S]*?<\/section>/)?.[0] || '';
+  assert.ok(hero, 'the hero is still present');
+  assert.doesNotMatch(hero, /Pexels|Giấy phép|region-hero-credit/i,
+    `${author}: no attribution text or links in the hero`);
+  const footer = page.match(/<footer\b[\s\S]*?<\/footer>/)?.[0] || '';
+  const disclosure = footer.match(/<details class="dv-credits">[\s\S]*?<\/details>/)?.[0] || '';
+  const credit = disclosure.match(/<p class="region-hero-credit">[\s\S]*?<\/p>/)?.[0] || '';
+  assert.match(credit, new RegExp(`https://www\\.pexels\\.com/photo/[^"]*${photoId}/[^"]*`),
+    `${author}: static footer credit links to the original photo page`);
+  assert.match(credit, /https:\/\/www\.pexels\.com\/license\//,
+    `${author}: static footer credit links to the Pexels license`);
+  assert.match(credit, new RegExp(`>${author}[^<]*Pexels<\\/a>`),
+    `${author}: author and site credit present without JavaScript`);
+  assert.equal((page.match(new RegExp(`${photoId}/`, 'g')) || []).length, 1,
+    `${author}: only one static source link`);
+  assert.match(disclosure, /<div id="region-image-credits"><\/div>/,
+    'existing generated destination credits remain separate from static hero attribution');
   return { mobileFile, desktopFile };
 }
 
@@ -47,6 +58,10 @@ assert.match(styles, /\.region-hero--vung-tau\s*\{[^}]*--region-hero-position:\s
 assert.match(styles, /\.region-hero--vung-tau \.vt-hero-art\s*\{[^}]*aspect-ratio:\s*1\.5/s,
   'the sea photo remains a wide standalone frame to preserve the sun, reflection, and rock');
 assert.match(styles, /\.region-hero__midground\s*\{[^}]*blur\(/s);
+assert.match(styles, /@media\s*\(max-width:\s*760px\)[\s\S]*?\.region-hero--dalat \.region-hero__midground\s*\{[^}]*opacity:\s*\.2\d/);
+assert.doesNotMatch(styles, /\.region-hero--dalat \.region-hero__midground\s*\{[^}]*display:\s*none/,
+  'the forest retains its lightweight static midground at narrow widths');
+
 assert.match(styles, /\.region-hero__foreground\s*\{[^}]*mask-image:/s,
   'the forest foreground is a feathered mask rather than a hard overlay');
 assert.match(styles, /\.region-hero__title-texture[\s\S]*?mask-image:[^;]*linear-gradient\(180deg, transparent 64%/,
@@ -59,4 +74,4 @@ assert.match(dalat, /href="dalat-3d\.html"/);
 assert.doesNotMatch(vungTau, /href="vung-tau-3d\.html"/,
   'the rejected Vũng Tàu 3D tour stays out of the overview hero');
 
-console.log('PASS: approved Pexels source IDs, local responsive WebPs shared by the forest layers, photographer/license credit, crop positions, layered Đà Lạt text/forest treatment, non-overlapping Vũng Tàu sun composition, working planner CTAs, and reduced-motion styles.');
+console.log('PASS: approved Pexels source IDs, local responsive WebPs shared by the forest layers, static footer photographer/license credit, crop positions, layered Đà Lạt text/forest treatment, non-overlapping Vũng Tàu sun composition, working planner CTAs, and reduced-motion styles.');

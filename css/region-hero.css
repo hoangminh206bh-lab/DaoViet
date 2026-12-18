@@ -192,31 +192,9 @@
   transform: translateY(-1px);
 }
 
-.region-hero__actions .vt-cta:focus-visible,
-.region-hero__credit a:focus-visible {
+.region-hero__actions .vt-cta:focus-visible {
   outline: 3px solid #fff;
   outline-offset: 3px;
-}
-
-.region-hero__credit {
-  position: absolute;
-  z-index: 7;
-  right: clamp(16px, 3vw, 36px);
-  bottom: 16px;
-  max-width: min(92%, 430px);
-  margin: 0;
-  color: rgba(247, 249, 252, .88);
-  font-size: .68rem;
-  line-height: 1.5;
-  text-align: right;
-  text-shadow: 0 1px 9px rgba(0, 0, 0, .9);
-}
-
-.region-hero__credit a {
-  color: inherit;
-  text-decoration: underline;
-  text-decoration-color: rgba(246, 196, 83, .8);
-  text-underline-offset: 2px;
 }
 
 /* Vũng Tàu: keep the complete sunset composition in a wide, separate frame so
@@ -309,24 +287,6 @@
   object-position: var(--region-hero-position);
 }
 
-.region-hero--vung-tau .vt-hero-art::after {
-  position: absolute;
-  z-index: 1;
-  inset: 58% 0 0;
-  background: linear-gradient(0deg, rgba(6, 11, 24, .66), rgba(6, 11, 24, 0));
-  content: "";
-  pointer-events: none;
-}
-
-.region-hero--vung-tau .region-hero__credit {
-  z-index: 2;
-  right: 14px;
-  bottom: 11px;
-  max-width: calc(100% - 28px);
-  font-size: .7rem;
-  text-align: right;
-}
-
 @media (max-width: 760px) {
   .region-hero--dalat {
     min-height: max(720px, 100svh);
@@ -339,8 +299,11 @@
       linear-gradient(0deg, rgba(8, 15, 27, .88) 0%, rgba(8, 15, 27, .54) 35%, rgba(8, 15, 27, .16) 76%, rgba(8, 15, 27, .28));
   }
 
+  /* Keep the static depth layers at narrow widths, on the same image URL. */
   .region-hero--dalat .region-hero__midground {
-    display: none;
+    filter: blur(3px) saturate(.8) brightness(.86);
+    opacity: .21;
+    transform: scale(1.02);
   }
 
   .region-hero--dalat .region-hero__content {
@@ -364,14 +327,7 @@
 
   .region-hero--dalat .region-hero__foreground {
     height: 24vh;
-    opacity: .34;
-  }
-
-  .region-hero--dalat .region-hero__credit {
-    right: 12px;
-    bottom: 8px;
-    max-width: 68%;
-    font-size: .62rem;
+    opacity: .40;
   }
 
   .region-hero--vung-tau {

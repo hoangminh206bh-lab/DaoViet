@@ -15,7 +15,7 @@
     .vt-hero-actions{display:flex;flex-wrap:wrap;gap:10px}
     .vt-cta{display:inline-flex;justify-content:center;align-items:center;padding:10px 16px;min-height:44px;border:1px solid var(--vt-gold);border-radius:8px;background:var(--vt-gold);color:#241b10;text-decoration:none;font-size:.86rem;font-weight:700}
     .vt-cta-alt{background:transparent;color:var(--vt-gold)}
-    .vt-cta:focus-visible,.vt-hero-art a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+    .vt-cta:focus-visible{outline:3px solid #fff;outline-offset:3px}
     .vt-overview .vt-places{padding-top:20px}
     .vt-overview .vt-filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
     .vt-overview .vt-filter{justify-content:space-between;min-width:0;border-radius:10px;text-align:left}
@@ -36,7 +36,7 @@
   <link rel="stylesheet" href="css/experience.css?v=20261216-hf2">
   <link rel="stylesheet" href="css/typography.css?v=20261216-major1">
   <link rel="stylesheet" href="css/favorites.css?v=20261216-j3">
-  <link rel="stylesheet" href="css/region-hero.css?v=20261218-local-hero1">
+  <link rel="stylesheet" href="css/region-hero.css?v=20261218-region-polish1">
 </head>
 <body class="vt-overview" data-region="vung-tau">
   <nav class="vt-crumb-bar" aria-label="Điều hướng">
@@ -64,10 +64,6 @@
           <source media="(max-width: 760px)" type="image/webp" srcset="images/final/vung-tau-sunset-region.webp" width="1280" height="852">
           <img src="images/final/vung-tau-sunset-desktop.webp" width="1920" height="1278" alt="Hoàng hôn trên biển Vũng Tàu, mặt trời phản chiếu trên mặt nước cạnh một mỏm đá tiền cảnh" fetchpriority="high" decoding="async">
         </picture>
-        <figcaption class="region-hero__credit">
-          Hoàng hôn · Ảnh: <a href="https://www.pexels.com/photo/sunset-over-the-ocean-in-vung-tau-vietnam-35372427/" target="_blank" rel="noopener noreferrer">Duy Quang · Pexels</a>
-          · <a href="https://www.pexels.com/license/" target="_blank" rel="noopener noreferrer">Giấy phép</a>
-        </figcaption>
       </figure>
     </section>
 
@@ -89,7 +85,12 @@
     <p class="vt-footer-logo">VŨNG TÀU</p>
     <p>Vũng Tàu — đi chậm, nhìn kỹ.</p>
     <a class="vt-footer-home" href="index.html">← Trang chủ Dạo Việt</a>
-    <details class="dv-credits"><summary>Nguồn ảnh &amp; giấy phép</summary><div id="region-image-credits"></div></details>
+    <details class="dv-credits">
+      <summary>Nguồn ảnh &amp; giấy phép</summary>
+      <p class="region-hero-credit">Ảnh mở đầu Vũng Tàu: <a href="https://www.pexels.com/photo/sunset-over-the-ocean-in-vung-tau-vietnam-35372427/" target="_blank" rel="noopener noreferrer">Duy Quang · Pexels</a>
+        · <a href="https://www.pexels.com/license/" target="_blank" rel="noopener noreferrer">Giấy phép</a></p>
+      <div id="region-image-credits"></div>
+    </details>
     <p class="vt-credit">
       Thiết kế &amp; thực hiện: <span class="vt-author">Hoàng Văn Minh</span><br>
       <a href="lienhe.html">Liên hệ Dạo Việt</a>
