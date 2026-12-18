@@ -734,3 +734,14 @@ main { position: relative; z-index: 1; }
 .dv-tour-credits summary{cursor:pointer}
 .dv-tour-credits a{color:#f6c453}
 .landmark{scroll-margin-top:58px}
+
+/* Người dùng chọn giảm chuyển động: bỏ cuộn mượt, hiệu ứng hiện dần và mọi
+   chuyển cảnh CSS của tour. Camera 3D cũng đứng đúng mốc (xem js/main.js). */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+  .card { opacity: 1; transform: none; }
+}

@@ -18,6 +18,8 @@
     root.insertBefore(sec,tips);
     var opt=document.createElement('option');opt.value=p.stop;opt.textContent=(i+1)+'. '+p.name;picker.appendChild(opt);
   });
+  // Mẹo du lịch là mục cuối của tour: đưa vào bộ chọn để tới được bằng bàn phím.
+  var tipsOpt=document.createElement('option');tipsOpt.value='tips';tipsOpt.textContent=(ordered.length+1)+'. Mẹo du lịch';picker.appendChild(tipsOpt);
   picker.addEventListener('change',function(){
     history.replaceState(null,'','#'+picker.value);
     document.getElementById(picker.value).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
