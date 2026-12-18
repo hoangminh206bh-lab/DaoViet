@@ -2259,6 +2259,41 @@
     nodes.mapAttribution.appendChild(document.createTextNode('. Yêu cầu tile có thể gửi địa chỉ IP và Referer của trình duyệt tới nhà cung cấp tile.'));
   }
 
+  var leafletLibrary = null;
+
+  function loadLeafletLibrary() {
+    if (leafletLibrary) return leafletLibrary;
+    var added = [];
+    function load(asset, url) {
+      return new Promise(function (resolve, reject) {
+        var element = document.createElement(asset);
+        element.onload = resolve;
+        element.onerror = reject;
+        if (asset === 'link') {
+          element.rel = 'stylesheet';
+          element.href = sitePageUrl(url);
+        } else {
+          element.src = sitePageUrl(url);
+          element.async = true;
+        }
+        added.push(element);
+        document.head.appendChild(element);
+      });
+    }
+    leafletLibrary = Promise.all([
+      load('link', 'libs/leaflet/leaflet.css?v=20261216-stage5'),
+      window.L && typeof window.L.map === 'function'
+        ? Promise.resolve() : load('script', 'libs/leaflet/leaflet.js?v=20261216-stage5')
+    ]).then(function () {
+      if (!window.L || typeof window.L.map !== 'function') throw new Error('Leaflet unavailable');
+    }).catch(function (error) {
+      added.forEach(function (element) { element.remove(); });
+      leafletLibrary = null;
+      throw error;
+    });
+    return leafletLibrary;
+  }
+
   function toggleMap() {
     var mappedPlaces = PLACES.filter(function (place) { return mapPointsForPlace(place).length > 0; });
     var coordinateCounts = PLACES.reduce(function (counts, place) {
@@ -2276,8 +2311,18 @@
       nodes.mapLegend.hidden = true;
       return;
     }
-    if (!window.L || typeof window.L.map !== 'function') {
-      nodes.mapStatus.textContent = 'Không tải được thư viện bản đồ cục bộ. Hãy kiểm tra các tệp trong libs/leaflet.';
+    if (!mapState.libraryReady) {
+      if (nodes.mapButton.getAttribute('aria-disabled') === 'true') return;
+      nodes.mapButton.setAttribute('aria-disabled', 'true');
+      nodes.mapStatus.textContent = 'Đang tải bản đồ…';
+      loadLeafletLibrary().then(function () {
+        mapState.libraryReady = true;
+        nodes.mapButton.removeAttribute('aria-disabled');
+        toggleMap();
+      }, function () {
+        nodes.mapButton.removeAttribute('aria-disabled');
+        nodes.mapStatus.textContent = 'Chưa tải được bản đồ. Bấm “Kiểm tra pin” để thử lại; lịch trình của bạn không thay đổi.';
+      });
       return;
     }
     if (!mapState.instance) {
