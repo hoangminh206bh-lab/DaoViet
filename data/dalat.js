@@ -902,7 +902,7 @@ window.DA_LAT_DETAILS = [
       "modification": "Đã chuyển sang WebP và thu nhỏ theo tỷ lệ; không cắt và không phóng to."
     },
     "imageWidth": 1400,
-    "imageHeight": 880,
+    "imageHeight": 879,
     "secondaryImage": "images/detail-secondary/vuonhoa.webp",
     "secondaryImageWidth": 1200,
     "secondaryImageHeight": 800,
@@ -1057,7 +1057,8 @@ window.DA_LAT_DETAILS = [
       "sourceLabel": "Wikimedia Commons",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Linh_Phuoc_Pagoda_08.jpg",
       "license": "Public Domain",
-      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/Vietnam"
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/Vietnam",
+      "modification": "Chuyển sang WebP và thu nhỏ còn 1400×879; không cắt."
     },
     "imageWidth": 1400,
     "imageHeight": 1050,
