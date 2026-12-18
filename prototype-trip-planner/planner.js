@@ -909,7 +909,7 @@
         ? 'Đang dùng gợi ý Dạo Việt. Mọi điểm vẫn có thể thêm, bỏ, thay hoặc kéo để xếp lại. Thay đổi sở thích, nhịp hay ngân sách không tự xếp lại; bấm làm mới nếu muốn áp dụng.'
         : 'Đang xếp tay. Gợi ý là tuỳ chọn; các điểm bạn tự chọn sẽ được giữ lại.';
     }
-    if (nodes.generateItinerary) nodes.generateItinerary.textContent = current.planMode === 'suggested' ? 'Làm mới gợi ý lịch' : 'Gợi ý lịch cá nhân hoá';
+    if (nodes.generateItinerary) nodes.generateItinerary.textContent = current.planMode === 'suggested' ? 'Tạo lại lịch gợi ý' : 'Tạo lịch gợi ý';
     if (nodes.manualPlanMode) nodes.manualPlanMode.textContent = current.planMode === 'suggested' ? 'Chuyển sang tự xếp' : 'Tôi muốn tự xếp';
     if (nodes.paceSummary) {
       var profile = STAGE4 && STAGE4.profileFor(current.pace);
@@ -2024,18 +2024,25 @@
     var placeKey = params.get('add');
     if (!placeKey) return { message: '', changed: false, warning: false };
 
-    var cleanedUrl = new URL(window.location.href);
-    cleanedUrl.searchParams.delete('add');
-    window.history.replaceState(window.history.state, '', cleanedUrl.pathname + cleanedUrl.search + cleanedUrl.hash);
+    function consumeHandoffUrl() {
+      var cleanedUrl = new URL(window.location.href);
+      cleanedUrl.searchParams.delete('add');
+      window.history.replaceState(window.history.state, '', cleanedUrl.pathname + cleanedUrl.search + cleanedUrl.hash);
+    }
 
     var place = PLACE_INDEX[placeKey];
-    if (!place) return { message: 'Không tìm thấy địa danh trong đường dẫn. Hãy chọn điểm trực tiếp từ danh sách.', changed: false, warning: true };
+    if (!place) {
+      consumeHandoffUrl();
+      return { message: 'Không tìm thấy địa danh trong đường dẫn. Hãy chọn điểm trực tiếp từ danh sách.', changed: false, warning: true };
+    }
     var scheduled = findScheduledPlace(placeKey);
     if (scheduled) {
       current.activeDay = scheduled.dayIndex;
+      consumeHandoffUrl();
       return { message: place.name + ' đã có trong lịch trình ở Ngày ' + (scheduled.dayIndex + 1) + '.', changed: false, warning: false };
     }
     if (current.skip.indexOf(placeKey) !== -1) {
+      consumeHandoffUrl();
       return { message: place.name + ' đang được đánh dấu “Bỏ qua”. Bỏ dấu đó trước nếu bạn muốn thêm điểm này.', changed: false, warning: true };
     }
 
@@ -2064,6 +2071,8 @@
       button.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
     clearSuggestionWarnings(current.activeDay);
+    // Remove the refresh fallback only after the one-shot action is saved.
+    if (persistWorkspaceNow()) consumeHandoffUrl();
     return {
       message: 'Đã thêm ' + place.name + ' vào Ngày ' + (current.activeDay + 1) + '. Danh sách yêu thích của bạn không bị thay đổi.',
       changed: true,
@@ -2250,6 +2259,41 @@
     nodes.mapAttribution.appendChild(document.createTextNode('. Yêu cầu tile có thể gửi địa chỉ IP và Referer của trình duyệt tới nhà cung cấp tile.'));
   }
 
+  var leafletLibrary = null;
+
+  function loadLeafletLibrary() {
+    if (leafletLibrary) return leafletLibrary;
+    var added = [];
+    function load(asset, url) {
+      return new Promise(function (resolve, reject) {
+        var element = document.createElement(asset);
+        element.onload = resolve;
+        element.onerror = reject;
+        if (asset === 'link') {
+          element.rel = 'stylesheet';
+          element.href = sitePageUrl(url);
+        } else {
+          element.src = sitePageUrl(url);
+          element.async = true;
+        }
+        added.push(element);
+        document.head.appendChild(element);
+      });
+    }
+    leafletLibrary = Promise.all([
+      load('link', 'libs/leaflet/leaflet.css?v=20261216-stage5'),
+      window.L && typeof window.L.map === 'function'
+        ? Promise.resolve() : load('script', 'libs/leaflet/leaflet.js?v=20261216-stage5')
+    ]).then(function () {
+      if (!window.L || typeof window.L.map !== 'function') throw new Error('Leaflet unavailable');
+    }).catch(function (error) {
+      added.forEach(function (element) { element.remove(); });
+      leafletLibrary = null;
+      throw error;
+    });
+    return leafletLibrary;
+  }
+
   function toggleMap() {
     var mappedPlaces = PLACES.filter(function (place) { return mapPointsForPlace(place).length > 0; });
     var coordinateCounts = PLACES.reduce(function (counts, place) {
@@ -2267,8 +2311,18 @@
       nodes.mapLegend.hidden = true;
       return;
     }
-    if (!window.L || typeof window.L.map !== 'function') {
-      nodes.mapStatus.textContent = 'Không tải được thư viện bản đồ cục bộ. Hãy kiểm tra các tệp trong libs/leaflet.';
+    if (!mapState.libraryReady) {
+      if (nodes.mapButton.getAttribute('aria-disabled') === 'true') return;
+      nodes.mapButton.setAttribute('aria-disabled', 'true');
+      nodes.mapStatus.textContent = 'Đang tải bản đồ…';
+      loadLeafletLibrary().then(function () {
+        mapState.libraryReady = true;
+        nodes.mapButton.removeAttribute('aria-disabled');
+        toggleMap();
+      }, function () {
+        nodes.mapButton.removeAttribute('aria-disabled');
+        nodes.mapStatus.textContent = 'Chưa tải được bản đồ. Bấm “Kiểm tra pin” để thử lại; lịch trình của bạn không thay đổi.';
+      });
       return;
     }
     if (!mapState.instance) {
@@ -3232,21 +3286,98 @@
     current.days.forEach(function (day) { day.suggestionWarnings = []; });
   }
 
+  function focusGeneratedItineraryTitle() {
+    var title = byId('itinerary-title');
+    if (!title) return;
+    title.setAttribute('tabindex', '-1');
+    title.focus({ preventScroll: true });
+
+    function revealResult() {
+      if (document.activeElement && document.activeElement !== title) return;
+      var stickyOffset = 0;
+      var topbar = document.querySelector('.topbar');
+      if (topbar) {
+        var topbarStyle = window.getComputedStyle(topbar);
+        var topbarRect = topbar.getBoundingClientRect();
+        if ((topbarStyle.position === 'sticky' || topbarStyle.position === 'fixed') && topbarRect.top <= 16 && topbarRect.bottom > 0) {
+          stickyOffset = topbarRect.bottom;
+        }
+      }
+
+      var titleRect = title.getBoundingClientRect();
+      var viewportMargin = 16;
+      var visibleTop = stickyOffset + viewportMargin;
+      var visibleBottom = window.innerHeight - viewportMargin;
+      var firstStop = document.querySelector('#stops-list .stop-card');
+      var previewBottom = firstStop ? firstStop.getBoundingClientRect().top + 48 : titleRect.bottom;
+      if (titleRect.top >= visibleTop && Math.max(titleRect.bottom, previewBottom) <= visibleBottom) return;
+
+      var currentScroll = window.pageYOffset || document.documentElement.scrollTop || 0;
+      window.scrollTo({
+        top: Math.max(0, currentScroll + titleRect.top - visibleTop),
+        behavior: 'instant'
+      });
+    }
+    revealResult();
+    // Let the rendered itinerary settle before confirming the focused header stays visible.
+    if (window.requestAnimationFrame) window.requestAnimationFrame(revealResult);
+  }
+
+  function showGenerationFeedback(isSingleDay, message) {
+    var feedback = byId(isSingleDay ? 'day-generation-feedback' : 'generation-feedback');
+    if (!feedback) {
+      if (message) showNotice(message, 'warning');
+      return;
+    }
+    feedback.hidden = !message;
+    feedback.textContent = message || '';
+    if (message) {
+      var bounds = feedback.getBoundingClientRect();
+      if (bounds.top < 0 || bounds.bottom > window.innerHeight) {
+        feedback.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+      }
+    }
+  }
+
   function runItinerarySuggestion(targetDayIndex) {
+    var isSingleDay = Number.isInteger(targetDayIndex);
+    var failureMessage = 'Chưa tạo được lịch gợi ý. Lịch và chi phí hiện tại vẫn giữ nguyên. Hãy thử lại hoặc tự xếp.';
+    showGenerationFeedback(isSingleDay, '');
     if (!STAGE4 || typeof STAGE4.recommendItinerary !== 'function') {
-      showNotice('Gợi ý chưa sẵn sàng. Tải lại trang để thử lại.', 'error');
+      showGenerationFeedback(isSingleDay, failureMessage);
       return;
     }
     syncPlanBasics();
-    var isSingleDay = Number.isInteger(targetDayIndex);
     var fixedDays = fixedDaysForSuggestion(isSingleDay ? targetDayIndex : null);
     var preservedCount = isSingleDay
       ? fixedDays[targetDayIndex].stops.length
       : fixedDays.reduce(function (sum, day) { return sum + day.stops.length; }, 0);
     var previousTargetCount = isSingleDay ? current.days[targetDayIndex].stops.length : 0;
-    var result = STAGE4.recommendItinerary(PLACES, buildStage4Input(fixedDays));
-    if (!result || !Array.isArray(result.days) || result.days.length !== current.days.length) {
-      showNotice('Chưa thể tạo gợi ý cho lịch hiện tại. Bạn vẫn có thể tự xếp lịch.', 'warning');
+    var result;
+    try {
+      var input = buildStage4Input(fixedDays);
+      // Keep mutable planner preferences separate from the engine call.
+      ['interests', 'favorites', 'mustVisit', 'skip'].forEach(function (key) {
+        if (Array.isArray(input[key])) input[key] = input[key].slice();
+      });
+      result = STAGE4.recommendItinerary(PLACES, input);
+    } catch (_) {
+      result = null;
+    }
+    if (!result || !Array.isArray(result.days) || result.days.length !== current.days.length ||
+        !Array.isArray(result.omittedKeys) || !result.days.every(function (day) {
+          return day && Array.isArray(day.stops) && Array.isArray(day.warnings) &&
+            day.stops.every(function (stop) { return stop && PLACE_INDEX[stop.key]; }) &&
+            day.warnings.every(function (warning) { return warning && typeof warning.message === 'string'; });
+        })) {
+      showGenerationFeedback(isSingleDay, failureMessage);
+      return;
+    }
+    if (!result.days[isSingleDay ? targetDayIndex : 0] ||
+        (isSingleDay ? !result.days[targetDayIndex].stops.length : !result.days.some(function (day) {
+          return day.stops.length > 0;
+        }))) {
+      showGenerationFeedback(isSingleDay, 'Chưa tìm được điểm phù hợp. Lịch và chi phí hiện tại vẫn giữ nguyên. Hãy đổi lựa chọn hoặc tự xếp.');
       return;
     }
     if (isSingleDay) {
@@ -3280,9 +3411,12 @@
     if (current.origin) summary += ' Điểm xuất phát chỉ dùng khi bạn chủ động mở Maps.';
     if (current.destination === 'both') summary += ' Chặng Đà Lạt–Vũng Tàu cần tự sắp xếp riêng.';
     showNotice(summary, '');
+    if (!isSingleDay) focusGeneratedItineraryTitle();
   }
 
   function setManualPlanMode() {
+    showGenerationFeedback(false, '');
+    showGenerationFeedback(true, '');
     current.planMode = 'manual';
     updatePlanModeUI();
     scheduleDraftSave();
@@ -3507,6 +3641,8 @@
     var saved = savedTrips.find(function (trip) { return trip.id === selectedId; });
     if (!saved) return;
     current = sanitizeTrip(saved);
+    showGenerationFeedback(false, '');
+    showGenerationFeedback(true, '');
     regionFilter = current.destination === 'both' ? 'all' : current.destination;
     nodes.placeSearch.value = '';
     showFavoritesOnly = false;
@@ -3532,6 +3668,8 @@
   }
 
   function startNewTrip() {
+    showGenerationFeedback(false, '');
+    showGenerationFeedback(true, '');
     if (!window.confirm('Tạo một chuyến đi mới? Bản nháp hiện tại được lưu tự động, nhưng sẽ bị thay thế ở ô bản nháp. Hãy bấm “Lưu kế hoạch này” nếu muốn giữ thành một bản riêng.')) return;
     current = createEmptyTrip(personalization.interests);
     regionFilter = 'all';
@@ -3785,6 +3923,16 @@
     byId('reload-interests').addEventListener('click', loadSavedInterests);
 
     nodes.placeSearch.addEventListener('input', renderPlaces);
+    var placesDisclosure = byId('places-disclosure');
+    var jumpToPlaces = byId('jump-to-places');
+    if (placesDisclosure && jumpToPlaces) {
+      jumpToPlaces.addEventListener('click', function (event) {
+        event.preventDefault();
+        placesDisclosure.open = true;
+        placesDisclosure.querySelector('summary').focus({ preventScroll: true });
+        placesDisclosure.scrollIntoView({ block: 'start', inline: 'nearest' });
+      });
+    }
     document.querySelectorAll('[data-region-filter]').forEach(function (button) {
       button.addEventListener('click', function () {
         regionFilter = button.dataset.regionFilter;
@@ -3983,6 +4131,7 @@
       var tag = event.target && event.target.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || event.target.isContentEditable) return;
       event.preventDefault();
+      if (placesDisclosure) placesDisclosure.open = true;
       nodes.placeSearch.focus();
     });
   }
@@ -3995,7 +4144,6 @@
     }
     renderAll();
     bindEvents();
-    if (handoff.changed) scheduleDraftSave();
     if (!workspaceReadable || !workspaceWritable) {
       showNotice('Bản lưu hiện có chưa đọc được. Không ghi đè để tránh mất dữ liệu; phần thay đổi chỉ còn trong trang này.', 'warning');
     } else if (!workspacePersistent) {

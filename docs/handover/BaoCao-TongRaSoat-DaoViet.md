@@ -8,7 +8,7 @@
 
 ## 1. Tóm tắt và giới hạn quan trọng
 
-Đã đọc trạng thái Git và các thay đổi chưa commit trước khi sửa. Preview/working tree dùng đúng gốc repository `/home/user/DaoViet`; các sửa đổi chưa commit từ VIỆC 3 đợt 1 được giữ nguyên. Đã rà HTML/CSS/JS/data của `index.html`, `dalat.html`, `dalat-3d.html`, trang chi tiết và xem trực tiếp các ảnh WebP đang dùng bằng trình xem workspace. Môi trường hiện không có Chromium/Chrome/Firefox/Playwright/Selenium; không chụp ảnh kiểm thử và không tuyên bố đã kiểm thử giao diện. Kết nối ngoài sandbox chỉ cho phép một tập host không gồm Wikimedia, Tripadvisor, Pexels, dalat.vn hay Wikipedia; do đó không thể mở trang nguồn/đánh giá, xác minh giấy phép, đọc review hoặc cập nhật dữ kiện từ các trang đó trong lượt này. Đây là lý do chính khiến đợt rà soát chưa hoàn tất.
+Đã đọc trạng thái Git và các thay đổi chưa commit trước khi sửa. Preview/working tree dùng đúng gốc repository (không ghi đường dẫn máy cục bộ trong tài liệu); các sửa đổi chưa commit từ VIỆC 3 đợt 1 được giữ nguyên. Đã rà HTML/CSS/JS/data của `index.html`, `dalat.html`, `dalat-3d.html`, trang chi tiết và xem trực tiếp các ảnh WebP đang dùng bằng trình xem workspace. Môi trường hiện không có Chromium/Chrome/Firefox/Playwright/Selenium; không chụp ảnh kiểm thử và không tuyên bố đã kiểm thử giao diện. Kết nối ngoài sandbox chỉ cho phép một tập host không gồm Wikimedia, Tripadvisor, Pexels, dalat.vn hay Wikipedia; do đó không thể mở trang nguồn/đánh giá, xác minh giấy phép, đọc review hoặc cập nhật dữ kiện từ các trang đó trong lượt này. Đây là lý do chính khiến đợt rà soát chưa hoàn tất.
 
 ## 2. Các chỉnh sửa đã thực hiện
 

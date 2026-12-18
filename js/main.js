@@ -19,23 +19,56 @@
       var d = (r.top <= mid && r.bottom >= mid) ? 0 : Math.min(Math.abs(r.top - mid), Math.abs(r.bottom - mid));
       if (d < bestD) { bestD = d; best = i; }
     }
-    for (var j = 0; j < buttons.length; j++) buttons[j].classList.toggle('active', j === best);
+    for (var j = 0; j < buttons.length; j++) {
+      var on = j === best;
+      buttons[j].classList.toggle('active', on);
+      // Trạng thái hiện tại phải được thông báo cho trình đọc màn hình, không chỉ bằng màu.
+      buttons[j].setAttribute('aria-current', on ? 'step' : 'false');
+    }
+    return best;
+  }
+
+  /* Bộ chọn điểm dừng đồng bộ với mục đang xem. Không ghi đè khi người dùng
+     đang mở bộ chọn, để lựa chọn của họ không bị cướp giữa chừng. */
+  function syncStopPicker(list, index) {
+    var picker = document.getElementById('tour-stop');
+    var sec = list[index];
+    if (!picker || !sec || !sec.id || document.activeElement === picker) return;
+    if (picker.value === sec.id) return;
+    if (picker.querySelector('option[value="' + sec.id + '"]')) picker.value = sec.id;
   }
 
   /* ---------- Danh sách địa danh (khớp thứ tự với dalat-3d.html) ---------- */
-  var ALL_LANDMARKS = (window.DA_LAT_DETAILS || []).map(function(p){
-    return {main:p.image,sub:p.secondaryImage};
-  });
+  var DATASET = window.DA_LAT_DETAILS || [];
+  // Tra ảnh theo chính id mốc của địa danh (`p.stop`), không theo thứ tự mảng:
+  // thêm/bớt/đổi thứ tự dữ liệu sẽ không làm ảnh 3D gán sai địa danh.
+  var BY_STOP = {};
+  DATASET.forEach(function (p) { if (p && p.stop) BY_STOP[p.stop] = p; });
+  function landmarkFromPlace(p) {
+    return {
+      id: p.id, stop: p.stop, main: p.image, sub: p.secondaryImage,
+      sourceStop: Number(String(p.stop).slice(3)) || 0
+    };
+  }
   var tourStops = window.DA_LAT_TOUR_STOPS || [];
-  var LANDMARKS = tourStops.length
-    ? tourStops.map(function (stop) { var item = ALL_LANDMARKS[Number(stop.slice(3)) - 1]; return item && Object.assign({ sourceStop: Number(stop.slice(3)) }, item); }).filter(Boolean)
-    : ALL_LANDMARKS.map(function (item, index) { return Object.assign({ sourceStop: index + 1 }, item); });
+  var LANDMARKS = (tourStops.length
+    ? tourStops.map(function (stop) { return BY_STOP[stop]; }).filter(Boolean)
+    : DATASET).map(landmarkFromPlace);
 
   // Không để trình duyệt tự khôi phục vị trí cuộn cũ khi mở lại trang
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
   // Thiết bị di động / máy yếu: giảm chi tiết để cuộn mượt
   var IS_LOW = window.matchMedia('(max-width: 820px), (pointer: coarse)').matches;
+
+  // Người dùng yêu cầu giảm chuyển động: bỏ cuộn mượt, bỏ đung đưa/thả trôi và
+  // để camera đứng đúng mốc thay vì bay. Theo dõi thay đổi tuỳ chọn giữa chừng.
+  var motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var reduceMotion = motionQuery.matches;
+  var onMotionChange = function (e) { reduceMotion = e.matches; };
+  if (motionQuery.addEventListener) motionQuery.addEventListener('change', onMotionChange);
+  else if (motionQuery.addListener) motionQuery.addListener(onMotionChange);
+  function scrollBehavior() { return reduceMotion ? 'auto' : 'smooth'; }
 
   var canvas = document.getElementById('scene3d');
   var renderer;
@@ -44,7 +77,7 @@
   } catch (e) {
     canvas.style.display = 'none';
     document.body.classList.add('dv-no-webgl');
-    document.getElementById('btnTop').addEventListener('click', function(){window.scrollTo({top:0,behavior:'smooth'});});
+    document.getElementById('btnTop').addEventListener('click', function(){window.scrollTo({top:0,behavior:scrollBehavior()});});
     document.getElementById('loader').classList.add('done');
     // Không có WebGL: vẫn dựng thanh chấm để cuộn tới từng mục (không có camera 3D).
     var fbDots = document.getElementById('dotsNav');
@@ -53,10 +86,13 @@
       var fbButtons = fbSections.map(function (sec, i) {
         var title = sec.classList.contains('hero') ? 'Giới thiệu' : sec.classList.contains('tips') ? 'Mẹo du lịch' : ((sec.querySelector('h2') || {}).textContent || ('Mục ' + (i + 1))).trim();
         var btn = document.createElement('button'); btn.title = title; btn.setAttribute('aria-label', title);
-        btn.addEventListener('click', function () { sec.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); });
+        btn.addEventListener('click', function () { sec.scrollIntoView({ behavior: scrollBehavior(), block: 'start' }); });
         fbDots.appendChild(btn); return btn;
       });
-      var fbSync = function () { markCentreDot(fbSections, fbButtons); };
+      var fbSync = function () {
+        var best = markCentreDot(fbSections, fbButtons);
+        syncStopPicker(fbSections, best);
+      };
       window.addEventListener('scroll', fbSync, { passive: true });
       window.addEventListener('resize', fbSync);
       fbSync();
@@ -237,36 +273,95 @@
   var loaderEl = document.getElementById('loader');
   var loaderFill = document.getElementById('loaderFill');
   var loaderText = document.getElementById('loaderText');
-  var manager = new THREE.LoadingManager();
-  manager.onProgress = function (url, loaded, total) {
-    var pct = Math.round((loaded / total) * 100);
+  var texturesPending = 0, texturesSettled = 0, loaderClosed = false;
+  function closeLoader() {
+    if (loaderClosed) return;
+    loaderClosed = true;
+    loaderEl.classList.add('done');
+  }
+  function textureSettled() {
+    texturesSettled++;
+    var pct = texturesPending ? Math.round((texturesSettled / texturesPending) * 100) : 100;
     loaderFill.style.width = pct + '%';
     loaderText.textContent = 'Đang chuẩn bị hành trình… ' + pct + '%';
-  };
-  manager.onLoad = function () {
-    loaderEl.classList.add('done');
-  };
+    if (texturesSettled >= texturesPending) closeLoader();
+  }
+  // Nếu một ảnh treo (mạng chậm, tệp lỗi) thì vẫn mở trang sau 12 giây, không giam người đọc ở màn hình chờ.
+  setTimeout(closeLoader, 12000);
 
-  var loader = new THREE.TextureLoader(manager);
+  var textureLoader = new THREE.TextureLoader();
   var frameAnisotropy = Math.min(renderer.capabilities.getMaxAnisotropy(), IS_LOW ? 2 : 4);
   function prepareFrameTexture(tex) {
     // The image planes are viewed obliquely while scrolling; modest anisotropy
     // keeps detail sharper without changing camera motion or mipmap defaults.
-    if (IS_LOW && tex.image && Math.max(tex.image.width,tex.image.height)>768) {
-      var im=tex.image, ratio=768/Math.max(im.width,im.height), reduced=document.createElement('canvas');
-      reduced.width=Math.round(im.width*ratio); reduced.height=Math.round(im.height*ratio);
-      reduced.getContext('2d').drawImage(im,0,0,reduced.width,reduced.height);
-      tex.image=reduced;tex.needsUpdate=true;
+    if (IS_LOW && tex.image && Math.max(tex.image.width, tex.image.height) > 768) {
+      var im = tex.image, ratio = 768 / Math.max(im.width, im.height), reducedImg = document.createElement('canvas');
+      reducedImg.width = Math.round(im.width * ratio); reducedImg.height = Math.round(im.height * ratio);
+      reducedImg.getContext('2d').drawImage(im, 0, 0, reducedImg.width, reducedImg.height);
+      tex.image = reducedImg; tex.needsUpdate = true;
     }
     tex.anisotropy = frameAnisotropy;
+    // Texture tự tạo từ <img> trong thẻ không đi qua TextureLoader, nên phải tự
+    // đánh dấu cần nạp lên GPU; thiếu bước này khung chỉ hiện nền viền màu.
+    tex.needsUpdate = true;
     return tex;
   }
+
+  /* Ảnh trong thẻ nội dung và khung ảnh 3D là cùng một tệp. Tái sử dụng chính
+     phần tử <img> đã có trong thẻ làm texture để trình duyệt chỉ tải/giải mã một
+     lần; nếu ảnh chưa tải xong hoặc lỗi thì tải bằng TextureLoader như cũ. */
+  function frameTexture(src, img, done) {
+    var finished = false;
+    function finish(tex) {
+      if (finished) return;
+      finished = true;
+      if (tex) prepareFrameTexture(tex);
+      done(tex);                 // tex = null khi ảnh lỗi: bỏ qua khung đó, tour vẫn chạy
+      textureSettled();
+    }
+    function loadWithTextureLoader() {
+      textureLoader.load(src, function (tex) { finish(tex); }, undefined, function () { finish(null); });
+    }
+    if (img && img.complete && img.naturalWidth > 0) {
+      finish(new THREE.Texture(img));
+      return;
+    }
+    if (!img) { loadWithTextureLoader(); return; }
+    var fallbackTimer = setTimeout(function () {
+      cleanup();
+      loadWithTextureLoader();
+    }, 6000);
+    function cleanup() {
+      clearTimeout(fallbackTimer);
+      img.removeEventListener('load', onLoad);
+      img.removeEventListener('error', onError);
+    }
+    function onLoad() { cleanup(); finish(new THREE.Texture(img)); }
+    function onError() { cleanup(); loadWithTextureLoader(); }
+    img.addEventListener('load', onLoad);
+    img.addEventListener('error', onError);
+    // Ảnh trong thẻ đang lazy: chủ động nạp nó, thay vì chờ người dùng cuộn tới.
+    if (img.loading !== 'eager') img.loading = 'eager';
+  }
+
+  // Ảnh trong thẻ của từng địa danh, dùng lại làm texture (nếu cùng tệp).
+  function cardImageFor(lm) {
+    var sec = lm.stop && document.getElementById(lm.stop);
+    var img = sec && sec.querySelector('.card-img img');
+    if (!img) return null;
+    var src = img.getAttribute('src') || '';
+    return src === lm.main ? img : null;
+  }
+
   LANDMARKS.forEach(function (lm, i) {
-    var isLoveValley = lm.sourceStop === 8;
-    loader.load(lm.main, function (tex) {
-      prepareFrameTexture(tex);
-      // The Love Valley panorama is only 583×343; keep its 3D photo panel smaller
-      // so it stays a native-resolution preview instead of a faux high-res texture.
+    // Khung ảnh Thung lũng Tình Yêu giữ nhỏ hơn để không phóng ảnh nguồn quá mức.
+    var isLoveValley = lm.id === 'thunglungtinhyeu';
+    var mainImg = cardImageFor(lm);
+    texturesPending++;
+    frameTexture(lm.main, mainImg, function (tex) {
+      if (!tex) return;
+      // Ảnh nguồn của Thung lũng Tình Yêu chỉ 583×343 khi khung này được tạo;
+      // bản hiện tại đã rộng 1.400 px nhưng vẫn giữ khung gọn cho cân bố cục.
       var mainMaxW = isLoveValley ? 7.4 : 10;
       var mainMaxH = isLoveValley ? 4.4 : 6.2;
       var f = makeFrame(tex, mainMaxW, mainMaxH, 0xf6c453);
@@ -275,27 +370,34 @@
       f.userData.lmIndex = i + 1;          // khung chính của địa danh thứ i+1
       scene.add(f);
     });
-    if (lm.sub) loader.load(lm.sub, function (tex) {
-      prepareFrameTexture(tex);
-      var subMaxW = isLoveValley ? 3.4 : 5.5;
-      var subMaxH = isLoveValley ? 2.6 : 3.6;
-      var f = makeFrame(tex, subMaxW, subMaxH, 0xff8fab);
-      f.position.set(subX(i), 2.1, frameZ(i) - 3);
-      f.rotation.y = frameX(i) < 0 ? 0.55 : -0.55;
-      f.userData.lmIndex = i + 1;          // khung phụ đi kèm cùng địa danh
-      scene.add(f);
-    });
+    // Máy yếu: chỉ giữ khung ảnh chính. Khung phụ là texture phủ thêm mà trên
+    // điện thoại gần như luôn bị thẻ nội dung che, nên bỏ để đỡ tải và đỡ vẽ.
+    if (lm.sub && !IS_LOW) {
+      texturesPending++;
+      frameTexture(lm.sub, null, function (tex) {
+        if (!tex) return;
+        var subMaxW = isLoveValley ? 3.4 : 5.5;
+        var subMaxH = isLoveValley ? 2.6 : 3.6;
+        var f = makeFrame(tex, subMaxW, subMaxH, 0xff8fab);
+        f.position.set(subX(i), 2.1, frameZ(i) - 3);
+        f.rotation.y = frameX(i) < 0 ? 0.55 : -0.55;
+        f.userData.lmIndex = i + 1;          // khung phụ đi kèm cùng địa danh
+        scene.add(f);
+      });
+    }
   });
 
   /* Khung ảnh lớn ở cuối hành trình (nền cho phần mẹo du lịch) */
   var lastZ = frameZ(LANDMARKS.length - 1);
-  loader.load('images/detail-secondary-2/langbiang.webp', function (tex) {
-    prepareFrameTexture(tex);
+  texturesPending++;
+  frameTexture('images/detail-secondary-2/langbiang.webp', null, function (tex) {
+    if (!tex) return;
     var f = makeFrame(tex, 14, 8, 0xf6c453);
     f.position.set(0, 3.4, lastZ - 24);
     f.userData.lmIndex = LANDMARKS.length + 1;   // khung lớn ứng với phần "mẹo du lịch"
     scene.add(f);
   });
+  if (texturesPending === 0) closeLoader();
 
   /* ---------- Các điểm dừng của camera ---------- */
   var stops = [];
@@ -372,7 +474,7 @@
   // Đi tới đúng "điểm neo" của khung cảnh (tâm thẻ nội dung) để camera và nội dung luôn khớp
   function goTo(i) {
     i = Math.max(0, Math.min(anchors.length - 1, i));
-    window.scrollTo({ top: Math.min(anchors[i], maxScroll()), behavior: 'smooth' });
+    window.scrollTo({ top: Math.min(anchors[i], maxScroll()), behavior: scrollBehavior() });
   }
 
   /* ============================================================
@@ -468,8 +570,11 @@
   });
   var dots = dotsNav.querySelectorAll('button');
 
-  // Chấm mục theo vị trí cuộn thật (xem markCentreDot)
-  var dotSync = function () { markCentreDot(sections, dots); };
+  // Chấm mục + bộ chọn điểm dừng theo vị trí cuộn thật (xem markCentreDot).
+  var dotSync = function () {
+    var best = markCentreDot(sections, dots);
+    syncStopPicker(sections, best);
+  };
   window.addEventListener('scroll', dotSync, { passive: true });
   window.addEventListener('resize', dotSync);
   dotSync();
@@ -490,7 +595,7 @@
     } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
       e.preventDefault(); goTo(currentIndex() - 1);
     } else if (e.key === 'Home') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: scrollBehavior() });
     }
   });
 
@@ -502,7 +607,7 @@
 
   /* ---------- Nút quay lại từ đầu ---------- */
   document.getElementById('btnTop').addEventListener('click', function () {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: scrollBehavior() });
   });
 
   /* ---------- Sự kiện cuộn & resize ---------- */
@@ -567,7 +672,7 @@
       align();
     }
     // Đứng hơi lùi về phía sau rồi trượt tới mốc thật: cảm giác "đáp xuống" rất ngắn
-    camF = idx - 0.35;
+    camF = reduceMotion ? idx : idx - 0.35;
     pathPos(camF, posCur);
     pathLook(camF, lookCur);
     camera.position.copy(posCur);
@@ -611,7 +716,12 @@
          ngay và đi theo đích mới (không bao giờ có hai chuyến bay cùng lúc). */
     var diff = targetF - camF;
     var adiff = Math.abs(diff);
-    if (adiff > 0.0008) {
+    if (reduceMotion) {
+      // Giảm chuyển động: camera đứng ngay mốc của nội dung, không bay, không vòng cung.
+      camF = targetF;
+      diff = 0;
+      adiff = 0;
+    } else if (adiff > 0.0008) {
       var cdt = Math.min(dt, CAM_DT_MAX);   // khựng khung hình: camera đi tiếp từ từ, không nhảy cóc
       var step = diff * (1 - Math.exp(-cdt / CAM_TAU));
       var maxStep = CAM_SPEED * Math.min(2.2, 0.55 + adiff * 0.55) * cdt;
@@ -624,7 +734,7 @@
     }
 
     // Càng xa đích thì vòng cung càng dẹt (bay nhanh = đường thẳng, không "chồng chuyến bay")
-    var arcK = 1 - Math.min(1, adiff / ARC_FAR);
+    var arcK = reduceMotion ? 0 : 1 - Math.min(1, adiff / ARC_FAR);
 
     pathPos(camF, posCur, arcK);
     pathLook(camF, lookCur);
@@ -634,7 +744,7 @@
     /* Đứng yên (đã tới mốc): chỉ đung đưa rất nhẹ cho khung cảnh "thở".
        Biên độ đã giảm mạnh và được nhân với swayRamp để hiệu ứng hiện ra/ tan đi
        từ từ, không bật/tắt đột ngột lúc camera vừa dừng. */
-    var atRest = adiff < 0.0015 ? 1 : 0;
+    var atRest = !reduceMotion && adiff < 0.0015 ? 1 : 0;
     swayRamp += (atRest - swayRamp) * (1 - Math.exp(-dt / 0.35));
     if (swayRamp > 0.002) {
       var amp = (IS_LOW ? 0.035 : 0.10) * swayRamp;
@@ -649,7 +759,7 @@
     frameNo++;
     // Đang lướt nhanh trên điện thoại thì bỏ qua cánh hoa + sương trôi cho nhẹ máy
     var fastScroll = IS_LOW && Math.abs(targetF - camF) > 0.02;
-    if (!IS_LOW || (!fastScroll && frameNo % 2 === 0)) {
+    if (!reduceMotion && (!IS_LOW || (!fastScroll && frameNo % 2 === 0))) {
       var pos = petals.geometry.attributes.position;
       var arr = pos.array;
       for (var i = 0; i < pos.count; i++) {
@@ -662,7 +772,7 @@
     }
 
     // Sương trôi (khi lướt nhanh thì đứng yên cho khỏi tốn CPU)
-    if (!fastScroll) {
+    if (!reduceMotion && !fastScroll) {
       for (var k = 0; k < groundFog.length; k++) {
         var gfog = groundFog[k];
         gfog.position.x = gfog.userData.baseX + Math.sin(t * 0.035 + gfog.userData.phase) * 3;
@@ -699,7 +809,7 @@
     }
 
     // Sao xoay chậm
-    stars.rotation.y = t * 0.005;
+    if (!reduceMotion) stars.rotation.y = t * 0.005;
 
     renderer.render(scene, camera);
   }

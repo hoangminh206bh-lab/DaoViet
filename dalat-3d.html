@@ -8,24 +8,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261216-doti">
+  <link rel="stylesheet" href="css/style.css?v=20261218-tour1">
   <link rel="stylesheet" href="css/navigation.css?v=20261216-major1">
   <link rel="stylesheet" href="css/experience.css?v=20261216-hf2">
   <link rel="stylesheet" href="css/typography.css?v=20261216-major1">
+  <link rel="stylesheet" href="css/language-switch.css?v=20261218">
+  <script defer src="js/language-switch.js?v=20261218"></script>
 </head>
 <body>
 
-  <!-- Màn hình chờ tải -->
-  <div class="loader" id="loader">
-    <div class="loader-inner">
-      <div class="loader-logo">ĐÀ LẠT</div>
-      <div class="loader-bar"><div class="loader-fill" id="loaderFill"></div></div>
-      <p class="loader-text" id="loaderText">Đang chuẩn bị hành trình… 0%</p>
-    </div>
-  </div>
+  <noscript><style>.loader { display: none; } .tour-no-script { position: fixed; z-index: 10001; top: 1rem; left: 1rem; right: 1rem; padding: 1rem; background: #fff; color: #18233a; border-radius: .5rem; } .tour-no-script a { color: #173f8a; text-decoration: underline; }</style><div class="tour-no-script" role="status">Tour 3D cần JavaScript. Bạn vẫn có thể xem <a href="dalat.html">danh sách địa danh Đà Lạt</a>.</div></noscript>
 
   <!-- Canvas 3D nền (Three.js) -->
-  <canvas id="scene3d"></canvas>
+  <canvas id="scene3d" aria-hidden="true"></canvas>
 
   <!-- Thanh tiến trình -->
   <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
@@ -42,6 +37,16 @@
   <nav class="dots" id="dotsNav" aria-label="Điều hướng địa danh"></nav>
 
   <main>
+
+  <!-- Màn hình chờ tải -->
+  <div class="loader" id="loader">
+    <div class="loader-inner">
+      <div class="loader-logo">ĐÀ LẠT</div>
+      <div class="loader-bar"><div class="loader-fill" id="loaderFill"></div></div>
+      <p class="loader-text" id="loaderText">Đang chuẩn bị hành trình… 0%</p>
+    </div>
+  </div>
+
 
     <!-- ============ PHẦN MỞ ĐẦU ============ -->
     <section class="hero" id="intro">
@@ -129,8 +134,8 @@
   </footer>
 
   <script src="data/dalat.js?v=20261216-k0"></script>
-  <script src="js/dalat-tour.js?v=20261216-k0"></script>
+  <script src="js/dalat-tour.js?v=20261218-tour1"></script>
   <script src="libs/three.min.js"></script>
-  <script src="js/main.js?v=20261216-doti"></script>
+  <script src="js/main.js?v=20261218-tour1"></script>
 </body>
 </html>

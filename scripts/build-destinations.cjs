@@ -6,22 +6,22 @@ const write=(p,s)=>{const file=path.join(root,p);fs.mkdirSync(path.dirname(file)
 const ctx=vm.createContext({});ctx.window=ctx;
 for(const p of ['data/dalat.js','data/vung-tau.js'])vm.runInContext(read(p),ctx);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const urls=['','dalat.html','dalat-3d.html','vung-tau.html','vung-tau-3d.html','lap-ke-hoach.html','lienhe.html'];
+const urls=['','dalat.html','dalat-3d.html','vung-tau.html','hanh-trinh-ven-bien.html','lap-ke-hoach.html','lienhe.html','international.html'];
 let plannerPage=read('prototype-trip-planner/index.html');
 for(const [from,to] of [
  ['content="../"','content="./"'],
- ['href="../libs/leaflet/leaflet.css?v=20261216-stage5"','href="libs/leaflet/leaflet.css?v=20261216-stage5"'],
- ['href="planner.css?v=20261216-stage5-cost-review"','href="prototype-trip-planner/planner.css?v=20261216-stage5-cost-review"'],
+ ['href="planner.css?v=20261218-planner-readability1"','href="prototype-trip-planner/planner.css?v=20261218-planner-readability1"'],
  ['href="../index.html#vung-dat"','href="index.html#vung-dat"'],
  ['href="../index.html"','href="index.html"'],
  ['src="../js/personalization-core.js?v=20261216-j3"','src="js/personalization-core.js?v=20261216-j3"'],
  ['src="../data/dalat.js?v=20261216-k0"','src="data/dalat.js?v=20261216-k0"'],
  ['src="../data/vung-tau.js?v=20261216-k0"','src="data/vung-tau.js?v=20261216-k0"'],
- ['src="../libs/leaflet/leaflet.js?v=20261216-stage5"','src="libs/leaflet/leaflet.js?v=20261216-stage5"'],
  ['src="coordinate-utils.js?v=20261216-stage5"','src="prototype-trip-planner/coordinate-utils.js?v=20261216-stage5"'],
  ['src="stage3-utils.js?v=20261216-stage5"','src="prototype-trip-planner/stage3-utils.js?v=20261216-stage5"'],
  ['src="stage4-utils.js?v=20261216-stage5"','src="prototype-trip-planner/stage4-utils.js?v=20261216-stage5"'],
- ['src="planner.js?v=20261216-stage5-cost-review"','src="prototype-trip-planner/planner.js?v=20261216-stage5-cost-review"']
+ ['src="planner.js?v=20261218-planner-ease1-lazymap1"','src="prototype-trip-planner/planner.js?v=20261218-planner-ease1-lazymap1"'],
+ ['href="../css/language-switch.css?v=20261218"','href="css/language-switch.css?v=20261218"'],
+ ['src="../js/language-switch.js?v=20261218"','src="js/language-switch.js?v=20261218"']
 ]){
  if(!plannerPage.includes(from)) throw new Error('Trip planner root-route rewrite is out of date: '+from);
  plannerPage=plannerPage.split(from).join(to);
@@ -34,18 +34,28 @@ for(const [region,name,template,places] of [
  for(const p of places){
   const route='dia-danh/'+region+'/'+p.id+'.html', url=base+route;
   const title=p.name+' — '+name+' | Dạo Việt', description=p.lead||p.content.introduction;
-  const image=p.image||(p.media||[]).find(m=>m.rightsStatus==='approved')?.file;
-  const favorite='<button type="button" class="dv-favorite-button dv-detail-favorite" data-dv-favorite="" data-favorite-region="'+region+'" data-favorite-place-id="'+esc(p.id)+'" data-favorite-name="'+esc(p.name)+'" aria-pressed="false" aria-label="Lưu yêu thích: '+esc(p.name)+' · '+esc(name)+'">♡ Yêu thích</button>';
+  const approved=(p.media||[]).find(m=>m.rightsStatus==='approved');
+  const image=p.image||approved?.file, width=p.imageWidth||approved?.width, height=p.imageHeight||approved?.height;
+  const alt=p.imageAlt||approved?.alt||p.name;
+  const credit=p.imageCredit||approved;
+  const safeCredit=credit?.author && credit.license && [credit.sourceUrl,credit.licenseUrl].every(link=>/^https?:\/\//i.test(link));
+  const photoCredit=safeCredit
+   ? '<noscript><details class="dv-credits dv-detail-static-credit"><summary>Nguồn ảnh chính</summary><p>'+esc(credit.author)+(credit.workTitle?' · '+esc(credit.workTitle):'')+' · <a href="'+esc(credit.sourceUrl)+'">Nguồn ảnh</a> · <a href="'+esc(credit.licenseUrl)+'">'+esc(credit.license)+'</a>'+(credit.modification?' · '+esc(credit.modification):'')+'</p></details></noscript>'
+   : '';
+  const favorite='<button type="button" class="dv-favorite-button dv-detail-favorite" data-dv-favorite="" data-favorite-region="'+region+'" data-favorite-place-id="'+esc(p.id)+'" data-favorite-name="'+esc(p.name)+'" aria-pressed="false" aria-label="Lưu yêu thích: '+esc(p.name)+' · '+esc(name)+'" disabled>♡ Yêu thích</button>';
   const plannerHref='lap-ke-hoach.html?add='+encodeURIComponent(region+':'+p.id);
-  const plannerAction='<div class="dv-action-row"><a href="'+esc(plannerHref)+'">Lên kế hoạch chuyến đi · Thêm địa danh này</a></div>';
-  const summary='<section class="page-wrap" id="static-intro"><h1>'+esc(p.name)+'</h1>'+favorite+'<p>'+esc(description)+'</p>'+plannerAction+(image?'<img src="'+esc(image)+'" alt="'+esc(p.name)+'" style="width:100%;max-width:720px;height:auto">':'')+'</section>';
+  const plannerAction='<a class="dv-detail-plan" href="'+esc(plannerHref)+'">Thêm vào kế hoạch <span aria-hidden="true">→</span></a>';
+  const staticPhoto=image?'<figure class="dv-detail-image"><img src="'+esc(image)+'" alt="'+esc(alt)+'" width="'+esc(width)+'" height="'+esc(height)+'" fetchpriority="high" decoding="async"></figure>':'';
+  const summary='<section class="page-wrap" id="static-intro"><header class="dv-detail-hero"><div class="dv-detail-copy"><p class="dv-detail-eyebrow">'+esc(name)+' · Đi chậm, nhìn kỹ</p><h1 class="dv-detail-heading">'+esc(p.name)+'</h1><p class="dv-detail-lede">'+esc(description)+'</p><div class="dv-detail-actions">'+plannerAction+favorite+'</div><noscript><p class="dv-detail-fallback-note">Bật JavaScript để lưu yêu thích và xem đầy đủ thông tin địa danh.</p></noscript></div>'+staticPhoto+'</header></section>';
   let text=read(template).replace('<head>','<head>\n  <base href="../../">')
    .replace(/<title>[^<]+<\/title>/,'<title>'+esc(title)+'</title>')
    .replace(/<meta name="description" content="[^"]*">/,'<meta name="description" content="'+esc(description)+'">')
    .replace('</head>','  <link rel="canonical" href="'+url+'">\n  <meta property="og:type" content="website">\n  <meta property="og:title" content="'+esc(title)+'">\n  <meta property="og:description" content="'+esc(description)+'">\n  <meta property="og:url" content="'+url+'">\n'+(image?'  <meta property="og:image" content="'+base+esc(image)+'">\n':'')+'</head>')
    .replace(/<body([^>]*)>/,'<body$1 data-place-id="'+p.id+'">');
-  if(region==='dalat')text=text.replace('<div class="loading" role="status">Đang mở địa danh…</div>',summary);
-  else text=text.replace('<div id="detail-error"',summary+'\n    <div id="detail-error"');
+  const introSlot=/<!-- static-intro -->\s*<noscript>[\s\S]*?<\/noscript>/;
+  if(!introSlot.test(text)) throw new Error('Missing static intro slot on '+template);
+  text=text.replace(introSlot,()=>summary);
+  text=text.replace('    <hr class="dv-detail-footer-divider"',()=> (photoCredit?'    '+photoCredit+'\n':'')+'    <hr class="dv-detail-footer-divider"');
   write(route,text);urls.push(route);
  }
 }

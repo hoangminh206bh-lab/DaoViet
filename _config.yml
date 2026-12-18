@@ -1,4 +1,6 @@
-# Keep the repository's site source at the root while excluding internal handoff and QA artifacts from GitHub Pages output.
+# Exclude material from the Pages site, not from the public GitHub repository.
+# Verify the release paths with python3 scripts/stage-pages.py before publishing.
+# The root planner imports five assets from prototype-trip-planner; do not exclude that whole directory.
 exclude:
   - .sass-cache
   - .jekyll-cache
@@ -12,6 +14,12 @@ exclude:
   - vendor/ruby
   - prototype-trip-planner/vendor
   - README.md
+  - docs
+  - scripts
+  - images/originals
+  - images/source-attributions
+  - images/final/PHOTO-SOURCES.md
+  - libs/leaflet/README.md
   - LICENSE
   - CHANGELOG.md
   - prototype-trip-planner/index.html

@@ -8,21 +8,19 @@ const vm = require('node:vm');
 
 const ROOT = path.resolve(__dirname, '..');
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-const regionsStart = html.indexOf('<section class="regions"');
-const regionsEnd = html.indexOf('</section>', regionsStart);
-assert.notEqual(regionsStart, -1, 'homepage should include the regions section');
-const regionsSection = html.slice(regionsStart, regionsEnd);
-const gridMatch = regionsSection.match(/<div class="region-grid" id="region-grid"[\s\S]*?<\/div>\s*<ul class="region-upcoming-list"/);
-assert.ok(gridMatch, 'static region links should be inside #region-grid');
-const staticGrid = gridMatch[0];
-const staticLinks = Array.from(staticGrid.matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*>([^<]*)<\/a>/g), (match) => ({ href: match[1], label: match[2].trim() }));
-assert.deepEqual(staticLinks.map((link) => link.href).sort(), [
-  'dalat-3d.html', 'dalat.html', 'vung-tau-3d.html', 'vung-tau.html'
-].sort(), 'no-JavaScript markup should contain overview and 3D tour links for both regions');
-staticLinks.forEach((link) => assert.ok(fs.existsSync(path.join(ROOT, link.href)), `static link target ${link.href} should exist`));
-assert.equal((staticGrid.match(/class="region-card home-static-region-card"/g) || []).length, 2);
-assert.ok(!/<script[^>]*>/.test(staticGrid), 'region links must be present in HTML, not injected by JavaScript');
-console.log('PASS: JavaScript-disabled homepage markup retains all four region links.');
+const regionsStart = html.indexOf('id="vung-dat"');
+const regionsEnd = html.indexOf('<section class="personalization"', regionsStart);
+assert.notEqual(regionsStart, -1, 'homepage should have a stable region anchor');
+const regionChapters = html.slice(regionsStart, regionsEnd);
+const staticLinks = [...regionChapters.matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*>/g)].map(match => match[1]);
+assert.deepEqual(staticLinks.sort(), ['dalat-3d.html', 'dalat.html', 'hanh-trinh-ven-bien.html', 'vung-tau.html'],
+  'static chapters must each keep their own overview, with standalone Đà Lạt 3D and coastal experiences');
+staticLinks.forEach(href => assert.ok(fs.existsSync(path.join(ROOT, href)), 'existing target ' + href));
+assert.match(regionChapters, /4 nhóm trải nghiệm[\s\S]*?Xem 15 địa danh/);
+assert.match(regionChapters, /3 nhóm trải nghiệm[\s\S]*?Xem 8 địa danh/);
+assert.doesNotMatch(html, /id="region-grid"|home-static-region-card/, 'do not duplicate the region picker');
+assert.doesNotMatch(regionChapters, /<script\b/, 'chapters must not require JavaScript');
+console.log('PASS: static chapters retain both overviews, Đà Lạt 3D, coastal journey, and all counts.');
 
 class TestNode {
   constructor(tagName, text) {
@@ -69,7 +67,7 @@ function createEnvironment(blockedRegion) {
   const grid = new TestNode('div');
   const dalatCard = new TestNode('article');
   const vungTauCard = new TestNode('article');
-  const expectedHrefs = ['dalat.html', 'dalat-3d.html', 'vung-tau.html', 'vung-tau-3d.html'];
+  const expectedHrefs = ['dalat.html', 'dalat-3d.html', 'vung-tau.html', 'hanh-trinh-ven-bien.html'];
   expectedHrefs.slice(0, 2).forEach((href) => { const link = new TestNode('a', href); link.href = href; dalatCard.appendChild(link); });
   expectedHrefs.slice(2).forEach((href) => { const link = new TestNode('a', href); link.href = href; vungTauCard.appendChild(link); });
   const status = new TestNode('p', 'Chọn vùng đất để mở trang tổng quan hoặc trải nghiệm 3D.');
@@ -81,6 +79,8 @@ function createEnvironment(blockedRegion) {
   nodes['hero-place-count'] = new TestNode('span');
   nodes['hero-region-count'] = new TestNode('span');
   nodes['featured-grid'] = new TestNode('div');
+  const fallback = new TestNode('ul');
+  nodes['featured-grid'].appendChild(fallback);
   grid.appendChild(dalatCard);
   grid.appendChild(vungTauCard);
   grid.appendChild(status);
@@ -117,7 +117,7 @@ function createEnvironment(blockedRegion) {
   for (const file of ['js/home-catalog.js', 'js/home-regions.js']) {
     vm.runInContext(fs.readFileSync(path.join(ROOT, file), 'utf8'), context, { filename: file });
   }
-  return { grid, status, blockedRegion, document, context, dalatCard, vungTauCard, expectedHrefs };
+  return { grid, status, blockedRegion, document, context, dalatCard, vungTauCard, expectedHrefs, featured: nodes['featured-grid'], fallback };
 }
 
 async function settle() {
@@ -131,9 +131,10 @@ async function verifyFailure(blockedRegion) {
   await settle();
   assert.equal(env.grid.children.length, 3, `${blockedRegion} failure must not replace the two static region cards`);
   const actualHrefs = env.grid.children.slice(0, 2).flatMap((card) => card.children.map((link) => link.href));
-  assert.deepEqual(actualHrefs.sort(), env.expectedHrefs.slice().sort(), `${blockedRegion} failure must keep all four links`);
+  assert.deepEqual(actualHrefs.sort(), env.expectedHrefs.slice().sort(), `${blockedRegion} failure must keep the available overview and tour links`);
   assert.match(env.status.textContent, /Chưa tải được dữ liệu/);
   assert.match(env.status.textContent, /vẫn dùng được/);
+  assert.equal(env.featured.children[0], env.fallback, 'failed data preserves static featured links');
   assert.ok(env.status.children.some((child) => child.tagName === 'BUTTON' && child.textContent === 'Thử tải lại'));
   console.log(`PASS: blocking data/${blockedRegion === 'dalat' ? 'dalat.js' : 'vung-tau.js'} keeps all static links and shows a retry status.`);
 }
@@ -142,16 +143,11 @@ async function verifySuccessfulRenderReplacesFallback() {
   const env = createEnvironment(null);
   await settle();
   assert.equal(env.context.DAO_VIET_HOME_CATALOG.isReady(), true, 'both successful data loads should make the catalog ready');
-  assert.equal(env.grid.children.length, 2, 'successful render should replace both static cards and status');
-  assert.ok(env.grid.children.every((card) => card.className === 'region-card'), 'successful render should use data-backed region cards');
-  const dynamicHrefs = [];
-  function collectLinks(node) {
-    if (node.tagName === 'A' && node.href) dynamicHrefs.push(node.href);
-    node.children.forEach(collectLinks);
-  }
-  env.grid.children.forEach(collectLinks);
-  assert.ok(env.expectedHrefs.every((href) => dynamicHrefs.includes(href)), 'successful data render should retain all overview and 3D routes');
-  console.log('PASS: only a successful catalog render replaces the static fallback.');
+  assert.deepEqual(env.grid.children.slice(0, 2), [env.dalatCard, env.vungTauCard], 'ready data must not change chapter DOM');
+  assert.equal(env.featured.children.length, 4, 'ready data shows all four featured places');
+  assert.ok(env.featured.children.every(card => card.className === 'featured-card dv-featured-card'));
+  assert.equal(env.status.textContent, '');
+  console.log('PASS: successful data enhances featured links only, leaving region chapters intact.');
 }
 
 (async () => {
