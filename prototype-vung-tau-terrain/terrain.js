@@ -205,8 +205,8 @@
       const p = position.clone().project(camera);
       return [(p.x + 1) * w / 2, (1 - p.y) * h / 2];
     };
-    const middle = project(new T.Vector3(0, 0, 0));
-    const up = project(new T.Vector3(0, 0, -250));
+    const middle = project(new T.Vector3(target.x, 0, target.z));
+    const up = project(new T.Vector3(target.x, 0, target.z - 250));
     north.firstElementChild.style.transform = 'rotate(' + Math.atan2(up[0] - middle[0], middle[1] - up[1]) + 'rad)';
     const positions = patch.anchors.map(project);
     const left = positions[0][0] <= positions[1][0] ? 0 : 1;
