@@ -1,0 +1,70 @@
+/* Documentary opening and two chapters. Photography is decorative; every action is HTML. */
+.final-story { --paper:#fff9ef; --quiet:#e6eaf2; --final-ink:#0b1026; --accent:#f6c453; color:var(--paper); }
+.final-hero,.final-chapter { position:relative; isolation:isolate; display:grid; align-items:center; overflow:hidden; }
+.final-hero { text-align:center; min-height: min(760px,calc(100svh - 54px)); min-height:max(510px,min(760px,calc(100svh - 54px))); padding:86px 18px 105px; background:#172337; }
+.final-photo { position:absolute; inset:0; z-index:-3; pointer-events:none; }
+.final-photo img { width:100%; height:100%; object-fit:cover; display:block; }
+.final-photo--mist img { object-position:center 48%; }
+.final-hero::before { content:''; position:absolute; z-index:-2; inset:0; pointer-events:none; background:linear-gradient(180deg,#0b1026a8,transparent 19%,#0b10265c 36%,#0b1026ae 68%,#111b2c 100%),radial-gradient(ellipse at 50% 58%,#0b102661 14%,transparent 77%); }
+.final-mist-veil { position:absolute; z-index:-1; inset:0; pointer-events:none; background:linear-gradient(166deg,transparent 43%,#c5d8e438 57%,transparent 72%); }
+.final-hero-content,.final-chapter-content { width:min(100%,1120px); margin:auto; }
+.final-kicker { text-transform:uppercase; font-size:.76rem; font-weight:700; letter-spacing:.2em; color:var(--accent); margin:0 0 .6rem; text-shadow:0 2px 8px #070d19; }
+.final-hero h1,.final-chapter h2 { color:inherit; font-family:'Playfair Display',Georgia,serif; font-weight:700; margin:0; text-shadow:0 3px 24px #0b1026d9; }
+.final-hero h1 { font-size:clamp(3rem,11vw,9rem); letter-spacing:.035em; line-height:1.11; }
+.final-slogan { margin:.27em 0 0; font:italic 600 clamp(1.28rem,3.2vw,2.15rem)/1.35 'Playfair Display',Georgia,serif; text-shadow:0 2px 8px #0b1026; }
+.final-summary { margin:1.15rem 0 0; color:var(--quiet); font-size:.88rem; text-shadow:0 2px 6px #0b1026; }
+.final-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:1.5rem; }
+.final-hero .final-actions { justify-content:center; }
+.final-cta { min-height:48px; display:inline-flex; align-items:center; justify-content:center; gap:.35em; padding:10px 16px; border:1px solid #f2e7daaf; border-radius:8px; background:#11182bdc; color:var(--paper); text-decoration:none; font-size:.87rem; font-weight:700; }
+.final-cta--primary { border-color:var(--accent); background:var(--accent); color:#17121e; }
+.final-cta:hover { border-color:var(--accent); }
+.final-cta--primary:hover { background:#ffda81; }
+.final-story a:focus-visible,.final-noscript-nav a:focus-visible { outline:3px solid #fff; outline-offset:3px; }
+.final-photo-credit { position:absolute; bottom:12px; right:clamp(14px,4vw,46px); color:#f1eef4; background:#0b1026da; border-radius:5px; font-size:.73rem; padding:.45rem .6rem; text-underline-offset:.18em; }
+.final-chapter { min-height:clamp(320px,54svh,520px); padding:62px clamp(20px,7vw,112px) 70px; }
+.final-chapter-content { text-align:left; }
+.final-chapter h2 { font-size:clamp(2.65rem,7vw,5.25rem); line-height:1.12; }
+.final-chapter-content > p:not(.final-kicker) { max-width:29rem; font-size:clamp(.94rem,2vw,1.12rem); color:var(--quiet); line-height:1.65; margin:.8rem 0 0; }
+.final-chapter--mist { background:linear-gradient(150deg,#111b2c 0%,#172b38 83%,#243441 100%); }
+.final-chapter--sea { --sea-veil:.2; background:#293347; }
+.final-photo--sea img { object-position:center 53%; }
+.final-chapter--sea::before { content:''; position:absolute; inset:0; z-index:-2; pointer-events:none; background:linear-gradient(180deg,#243441 0%,#24344100 31%,#0b1026b0 92%,#0b1026 100%),linear-gradient(90deg,#0b1026eb 0%,#0b1026b5 35%,#0b10262e 78%); }
+.final-chapter--sea::after { content:''; position:absolute; inset:0; z-index:-1; pointer-events:none; background:linear-gradient(155deg,#5e7585 0%,#5e758515 81%); opacity:var(--sea-veil); }
+.final-credit-footer a,.final-script-note a { color:#f6c453; text-underline-offset:.17em; }
+.final-noscript-nav { display:none; flex-wrap:wrap; gap:12px; padding:8px 18px; background:#0b1026; }
+.final-noscript-nav a { display:inline-flex; align-items:center; min-height:44px; color:#fff9ef; }
+@media(max-width:640px) {
+  .final-hero { padding:78px 13px 93px; }
+  .final-photo--mist img { object-position:center 48%; }
+  .final-hero::before { background:linear-gradient(180deg,#0b102654,transparent 19%,#0b10266b 36%,#0b1026c0 73%,#111b2c 100%); }
+  .final-chapter--sea::before { background:linear-gradient(180deg,#243441 0%,#2434413d 25%,#0b1026ad 52%,#0b1026 100%),linear-gradient(90deg,#0b1026b0,#0b102620); }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .final-mist-veil { animation:final-mist-opening 1.15s ease-out both; }
+  .final-hero h1 { animation:final-title-opening 1.05s ease-out both; }
+}
+@keyframes final-mist-opening { from { opacity:.3; transform:translateY(18px); } to { opacity:.75; transform:translateY(0); } }
+@keyframes final-title-opening { from { opacity:.86; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+/* A traced foreground from the same frame sits above the HTML title, never above controls. */
+.final-photo--foreground { z-index:1; opacity:.72; }
+.final-photo--foreground img { object-position:center 48%; }
+.final-hero .final-kicker,.final-slogan,.final-summary,.final-hero .final-actions,.final-hero-credit { position:relative; z-index:2; }
+.final-hero-credit { position:absolute; }
+@media(prefers-reduced-motion:no-preference) {
+  .final-photo--foreground { animation:final-foreground-opening 1.15s ease-out both; }
+}
+@keyframes final-foreground-opening { from { opacity:.2; } to { opacity:.72; } }
+.final-photo--chapter-mist {
+  z-index:-1; opacity:.40;
+  mask-image:linear-gradient(90deg,transparent 13%,#000 76%),linear-gradient(transparent,#000 24%,#000 78%,transparent);
+  mask-composite:intersect;
+}
+.final-photo--chapter-mist img,.final-photo--transition img { object-position:center 46%; }
+.final-photo--transition {
+  opacity:var(--sea-veil);
+  mask-image:linear-gradient(#000 0%,#000 12%,transparent 68%);
+}
+.final-photo--foreground { clip-path:inset(45% 0 0); }
+@media(max-width:640px) {
+  .final-photo--chapter-mist { opacity:.35; mask-image:linear-gradient(110deg,transparent 8%,#000 90%),linear-gradient(transparent,#000 24%,#000 78%,transparent); }
+}

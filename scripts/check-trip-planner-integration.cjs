@@ -62,7 +62,13 @@ verifyUniqueIds('prototype planner', planner);
 
 const homepage = read('index.html');
 assert.match(homepage, /<a href="lap-ke-hoach\.html">Lên kế hoạch<\/a>/);
-assert.match(homepage, /<a class="btn-primary" href="lap-ke-hoach\.html">Lên kế hoạch chuyến đi<\/a>/);
+const hero = homepage.match(/<section\b[^>]*\baria-labelledby=(["'])hero-title\1[^>]*>([\s\S]*?)<\/section>/i);
+assert.ok(hero, 'homepage hero section is present');
+const heroLinks = [...hero[2].matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)];
+assert.ok(heroLinks.some(([, attributes, label]) => {
+  const href = attributes.match(/(?:^|\s)href\s*=\s*(["'])(.*?)\1/i)?.[2];
+  return href === 'lap-ke-hoach.html' && /Lên kế hoạch/i.test(label.replace(/<[^>]*>/g, ''));
+}), 'homepage hero has its own labeled link directly to the planner');
 for (const page of ['dalat.html', 'vung-tau.html']) {
   const html = read(page);
   assert.match(html, /<a class="vt-cta" href="lap-ke-hoach\.html">Lên kế hoạch chuyến đi/);

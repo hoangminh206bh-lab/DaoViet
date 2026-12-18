@@ -6,11 +6,11 @@
   background: #0b1026;
 }
 
-/* Đà Lạt: a full-bleed, layered forest scene. The responsive Pexels CDN URL is
+/* Đà Lạt: a full-bleed, layered forest scene. The responsive local WebP is
    shared by the picture and its masked photo layers so the browser can reuse
    one WebP response rather than downloading separate textures. */
 .region-hero--dalat {
-  --region-hero-image: url("https://images.pexels.com/photos/31013295/pexels-photo-31013295.jpeg?auto=compress&cs=tinysrgb&w=1920&fm=webp");
+  --region-hero-image: url("../images/final/dalat-mist-desktop.webp");
   --region-hero-position: 55% 50%;
   display: flex;
   min-height: clamp(640px, 100svh, 920px);
@@ -140,10 +140,10 @@
   background-clip: text;
   filter: brightness(.72) saturate(.7);
   mix-blend-mode: multiply;
-  opacity: .38;
+  opacity: .22;
   -webkit-background-clip: text;
-  -webkit-mask-image: linear-gradient(180deg, transparent 47%, #000 70%, #000 100%);
-  mask-image: linear-gradient(180deg, transparent 47%, #000 70%, #000 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 64%, rgba(0, 0, 0, .35) 82%, #000 100%);
+  mask-image: linear-gradient(180deg, transparent 64%, rgba(0, 0, 0, .35) 82%, #000 100%);
   -webkit-text-fill-color: transparent;
 }
 
@@ -222,7 +222,6 @@
 /* Vũng Tàu: keep the complete sunset composition in a wide, separate frame so
    copy and buttons never sit over the sun or its reflection. */
 .region-hero--vung-tau {
-  --region-hero-image: url("https://images.pexels.com/photos/35372427/pexels-photo-35372427.png?auto=compress&cs=tinysrgb&w=1920&fm=webp");
   --region-hero-position: 48% 50%;
   display: grid;
   width: min(1280px, 100%);
@@ -435,11 +434,7 @@
 
 @media (max-width: 760px) {
   .region-hero--dalat {
-    --region-hero-image: url("https://images.pexels.com/photos/31013295/pexels-photo-31013295.jpeg?auto=compress&cs=tinysrgb&w=1280&fm=webp");
-  }
-
-  .region-hero--vung-tau {
-    --region-hero-image: url("https://images.pexels.com/photos/35372427/pexels-photo-35372427.png?auto=compress&cs=tinysrgb&w=1280&fm=webp");
+    --region-hero-image: url("../images/final/dalat-mist-mobile.webp");
   }
 }
 

@@ -8,11 +8,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="images/detail-secondary-2/xuanhuong.webp" type="image/webp">
-    <link rel="stylesheet" href="css/brand.css?v=20261216-header1">
+  <link rel="stylesheet" href="css/brand.css?v=20261216-header1">
   <link rel="stylesheet" href="css/typography.css?v=20261216-major1">
   <link rel="stylesheet" href="css/personalization.css?v=20261216-j3">
   <link rel="stylesheet" href="css/favorites.css?v=20261216-header1">
+  <link rel="stylesheet" href="css/home-final.css?v=20261217-final1">
+  <noscript><style>.bar-menu-toggle{display:none!important}.final-noscript-nav{display:flex!important}</style></noscript>
 </head>
 <body>
   <header class="bar" id="home-header">
@@ -35,19 +36,71 @@
       </button>
     </div>
   </header>
+  <noscript><nav class="final-noscript-nav" aria-label="Điều hướng nhanh">
+    <a href="#vung-dat">Vùng đất</a><a href="lap-ke-hoach.html">Lên kế hoạch</a><a href="lienhe.html">Liên hệ</a>
+  </nav></noscript>
   <main>
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-bg" role="img" aria-label="Hồ Xuân Hương và dãy nhà ven hồ, ảnh nền trang chủ Dạo Việt"></div>
-      <div class="hero-inner">
-        <p class="eyebrow">Từ cao nguyên đến thành phố biển</p>
-        <h1 id="hero-title">Đi chậm một chút, <span class="nw">Việt Nam</span> đẹp hơn bạn tưởng.</h1>
-        <p class="hero-desc">Dạo giữa rừng thông Đà Lạt, ngắm biển Vũng Tàu và khám phá từng điểm dừng qua ảnh có nguồn ghi rõ, câu chuyện và hành trình 3D. Hiện có <strong><span id="hero-place-count">23</span> địa danh</strong> ở <strong><span id="hero-region-count">2</span> vùng đất</strong>.</p>
-        <div class="hero-actions">
-          <a class="btn-primary" href="lap-ke-hoach.html">Lên kế hoạch chuyến đi</a>
-          <a class="btn-ghost" href="#vung-dat">Chọn vùng đất khám phá <span aria-hidden="true">↓</span></a>
+    <div class="final-story" id="final-story">
+      <section class="final-hero" aria-labelledby="hero-title">
+        <picture class="final-photo final-photo--mist" aria-hidden="true">
+          <source media="(max-width: 640px)" srcset="images/final/dalat-mist-mobile.webp">
+          <img src="images/final/dalat-mist-desktop.webp" alt="" width="1920" height="1280" fetchpriority="high">
+        </picture>
+        <div class="final-mist-veil" aria-hidden="true"></div>
+        <div class="final-hero-content">
+          <p class="final-kicker">Từ cao nguyên đến phố biển</p>
+          <h1 id="hero-title">DẠO VIỆT</h1>
+          <p class="final-slogan">Đi chậm, nhìn kỹ.</p>
+          <p class="final-summary"><strong><span id="hero-place-count">23</span> địa danh</strong> · <strong><span id="hero-region-count">2</span> vùng đất</strong></p>
+          <div class="final-actions">
+            <a class="final-cta final-cta--primary" href="#vung-dat">Chọn vùng đất <span aria-hidden="true">↓</span></a>
+            <a class="final-cta" href="lap-ke-hoach.html">Lên kế hoạch</a>
+          </div>
         </div>
+        <picture class="final-photo final-photo--foreground" aria-hidden="true">
+          <source media="(max-width: 640px)" srcset="images/final/dalat-mist-foreground-mobile.webp">
+          <img src="images/final/dalat-mist-foreground-desktop.webp" alt="" width="1920" height="1280" decoding="async">
+        </picture>
+        <a class="final-photo-credit final-hero-credit" href="https://www.pexels.com/photo/31013295/">Ảnh: Nguyên Đoàn / Pexels</a>
+      </section>
+
+      <div class="final-chapters" aria-label="Hai vùng đất Dạo Việt">
+        <section class="final-chapter final-chapter--mist" aria-labelledby="final-dalat-title">
+          <picture class="final-photo final-photo--chapter-mist" aria-hidden="true">
+            <source media="(max-width: 640px)" srcset="images/final/dalat-mist-mobile.webp">
+            <img src="images/final/dalat-mist-desktop.webp" alt="" width="1920" height="1280" decoding="async">
+          </picture>
+          <div class="final-chapter-content">
+            <p class="final-kicker"><span aria-hidden="true">01 · </span>Trong sương</p>
+            <h2 id="final-dalat-title">Đà Lạt</h2>
+            <p>Qua hồ giữa phố, lên đồi chè, rồi dừng lại nghe gió trong rừng thông.</p>
+            <div class="final-actions">
+              <a class="final-cta final-cta--primary" href="dalat.html">Xem 15 địa danh <span aria-hidden="true">↗&#xfe0e;</span></a>
+              <a class="final-cta" href="dalat-3d.html">Hành trình 3D</a>
+            </div>
+          </div>
+        </section>
+        <section class="final-chapter final-chapter--sea" id="final-sea" aria-labelledby="final-vungtau-title">
+          <picture class="final-photo final-photo--sea" aria-hidden="true">
+            <source media="(max-width: 640px)" srcset="images/final/vung-tau-sunset-mobile.webp">
+            <img src="images/final/vung-tau-sunset-desktop.webp" alt="" width="1920" height="1278" loading="lazy" decoding="async">
+          </picture>
+          <picture class="final-photo final-photo--transition" aria-hidden="true">
+            <source media="(max-width: 640px)" srcset="images/final/dalat-mist-mobile.webp">
+            <img src="images/final/dalat-mist-desktop.webp" alt="" width="1920" height="1280" decoding="async">
+          </picture>
+          <div class="final-chapter-content">
+            <p class="final-kicker"><span aria-hidden="true">02 · </span>Ra biển</p>
+            <h2 id="final-vungtau-title">Vũng Tàu</h2>
+            <p>Theo bờ biển đến mũi đá, rồi nhìn phố từ ngọn hải đăng trên Núi Nhỏ.</p>
+            <div class="final-actions">
+              <a class="final-cta final-cta--primary" href="vung-tau.html">Xem 8 địa danh <span aria-hidden="true">↗&#xfe0e;</span></a>
+            </div>
+          </div>
+          <a class="final-photo-credit final-sea-credit" href="https://www.pexels.com/photo/35372427/">Ảnh: Duy Quang / Pexels</a>
+        </section>
       </div>
-    </section>
+    </div>
 
     <section class="intro" id="gioi-thieu" aria-labelledby="about-title">
       <p class="eyebrow">Về Dạo Việt</p>
@@ -61,6 +114,7 @@
         <h2 id="personalization-title">Khám phá theo cách của bạn</h2>
         <p class="section-desc">Chọn một hoặc nhiều sở thích, rồi lọc theo vùng đất.</p>
       </div>
+      <noscript><p class="final-script-note">Gợi ý và yêu thích cần JavaScript. Bạn vẫn có thể <a href="#vung-dat">mở các vùng đất</a>.</p><style>.personalization-shell{display:none}</style></noscript>
       <div class="personalization-shell">
         <form id="personalization-form" class="personalization-form">
           <fieldset aria-describedby="personalization-help personalization-privacy">
@@ -165,11 +219,12 @@
       </div>
     </section>
   </main>
-  <footer class="footer"><p class="footer-logo">DẠO VIỆT</p><p>Đi chậm, nhìn kỹ từng vùng đất.</p><details class="image-attributions-disclosure"><summary>Nguồn ảnh &amp; giấy phép</summary><div id="image-attributions-list"></div></details><p class="credit">Thiết kế &amp; thực hiện: <span class="author">Hoàng Văn Minh</span>.<br><a href="lienhe.html">Liên hệ Dạo Việt</a></p></footer>
+  <footer class="footer"><p class="footer-logo">DẠO VIỆT</p><p>Đi chậm, nhìn kỹ từng vùng đất.</p><details class="image-attributions-disclosure"><summary>Nguồn ảnh &amp; giấy phép</summary><p class="final-credit-footer">Ảnh mở đầu: <a href="https://www.pexels.com/photo/31013295/">Nguyên Đoàn</a> và <a href="https://www.pexels.com/photo/35372427/">Duy Quang</a> / <a href="https://www.pexels.com/license/">Giấy phép Pexels</a>.</p><div id="image-attributions-list"></div></details><p class="credit">Thiết kế &amp; thực hiện: <span class="author">Hoàng Văn Minh</span>.<br><a href="lienhe.html">Liên hệ Dạo Việt</a></p></footer>
   <script defer src="js/home-catalog.js?v=20261217-finalflow1" onerror="console.error('[Dạo Việt] Không tải được js/home-catalog.js', this.src)"></script>
   <script defer src="js/personalization-core.js?v=20261216-j3" onerror="console.error('[Dạo Việt] Không tải được js/personalization-core.js', this.src)"></script>
   <script defer src="js/favorites.js?v=20261216-j3" onerror="console.error('[Dạo Việt] Không tải được js/favorites.js', this.src)"></script>
-  <script defer src="js/home-regions.js?v=20261217-finalflow1" onerror="console.error('[Dạo Việt] Không tải được js/home-regions.js', this.src)"></script>
+  <script defer src="js/home-regions.js?v=20261217-final1" onerror="console.error('[Dạo Việt] Không tải được js/home-regions.js', this.src)"></script>
   <script defer src="js/home-personalization.js?v=20261216-header1" onerror="console.error('[Dạo Việt] Không tải được js/home-personalization.js', this.src)"></script>
+  <script defer src="js/home-final.js?v=20261217-final1"></script>
 </body>
 </html>

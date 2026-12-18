@@ -4,12 +4,6 @@
 
   var catalog = window.DAO_VIET_HOME_CATALOG;
   var UPCOMING = []; // Hà Giang chưa công bố: ẩn khỏi trang chủ đến khi có quyết định vùng đất thứ ba.
-  var HERO_CREDIT = {
-    place: 'Trang chủ · ảnh nền', file: 'images/detail-secondary-2/xuanhuong.webp', author: 'P. Hughes',
-    title: 'Da Lat - Xuan Huong Lake.jpg', source: 'https://commons.wikimedia.org/wiki/File:Da_Lat_-_Xuan_Huong_Lake.jpg',
-    license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
-    edit: 'Đã chuyển sang WebP và thu nhỏ theo tỷ lệ; không cắt và không phóng to.'
-  };
   var grid = document.getElementById('region-grid');
   var upcomingRoot = document.getElementById('region-upcoming');
   var attributionRoot = document.getElementById('image-attributions-list');
@@ -40,7 +34,7 @@
     if (heroPlaces) heroPlaces.textContent = totalPlaces;
     if (heroRegions) heroRegions.textContent = validRegions.length;
 
-    var records = [HERO_CREDIT];
+    var records = [];
     var featured = document.getElementById('featured-grid');
     if (featured) {
       var picks = [['dalat', 'ga'], ['dalat', 'caudat'], ['vung-tau', 'bach-dinh'], ['vung-tau', 'mui-nghinh-phong']];
