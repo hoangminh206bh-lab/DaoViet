@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Địa hình Vũng Tàu · Thử nghiệm Dạo Việt</title>
+  <link rel="stylesheet" href="terrain.css">
+  <script src="../libs/three.min.js" defer></script>
+  <script src="terrain.js" defer></script>
+</head>
+<body>
+  <header class="mast"><a href="../index.html">DẠO VIỆT</a><a href="../vung-tau.html">← Tổng quan Vũng Tàu</a></header>
+  <main>
+    <header class="intro">
+      <p class="eyebrow">Vũng Tàu · Bản thử riêng</p>
+      <h1>Từ đỉnh Núi Nhỏ ra biển</h1>
+      <p>Xoay địa hình để thấy ngọn hải đăng nằm trên sống núi và mũi đá vươn ra biển.</p>
+    </header>
+    <section class="layout" aria-label="Mô hình địa hình và hai điểm tham quan">
+      <nav class="site-select" id="site-select" aria-label="Chọn địa danh" hidden>
+        <button type="button" data-site="hai-dang-vung-tau" aria-pressed="true">1. Hải đăng</button>
+        <button type="button" data-site="mui-nghinh-phong" aria-pressed="false">2. Mũi Nghinh Phong</button>
+      </nav>
+      <div class="viewer">
+        <div class="scene" id="scene">
+          <canvas id="terrain" aria-label="Mô hình 3D Núi Nhỏ và Mũi Nghinh Phong" aria-describedby="terrain-note camera-help" hidden>Mô hình địa hình; hai liên kết địa danh có ở bên dưới.</canvas>
+          <div id="north" class="north" aria-label="Chỉ hướng Bắc" hidden><span aria-hidden="true">↑</span><b aria-hidden="true">B</b></div>
+          <div class="markers" id="markers" aria-label="Điểm trên mô hình" hidden></div>
+          <p class="preview-note" id="status" role="status">Nếu không mở được mô hình, bạn vẫn có thể xem ảnh và trang chi tiết của hai địa danh.</p>
+        </div>
+        <p class="view-caption" id="view-caption" hidden>Hải đăng dựng trên đỉnh Núi Nhỏ, cao hơn mũi đá sát biển.</p>
+        <div class="view-choices" id="view-choices" aria-label="Góc nhìn" hidden>
+          <button type="button" data-camera="reset">Góc nhìn ban đầu</button>
+          <button type="button" data-camera="top">Nhìn từ trên</button>
+        </div>
+        <details class="camera-options" id="camera-options" hidden>
+          <summary>Điều khiển bằng nút hoặc phím</summary>
+          <div class="camera-tools" id="camera-tools" role="group" aria-label="Điều khiển mô hình" hidden>
+            <button type="button" data-camera="left" aria-label="Xoay trái">↶</button>
+            <button type="button" data-camera="right" aria-label="Xoay phải">↷</button>
+            <button type="button" data-camera="up" aria-label="Nghiêng lên">↑</button>
+            <button type="button" data-camera="down" aria-label="Nghiêng xuống">↓</button>
+            <button type="button" data-camera="near" aria-label="Phóng to">+</button>
+            <button type="button" data-camera="far" aria-label="Thu nhỏ">−</button>
+          </div>
+          <p id="camera-help" class="instruction" hidden>Vuốt ngang để xoay. Kéo bằng chuột để nghiêng. Trên mô hình dùng phím mũi tên, +, − hoặc Home. Trên điện thoại, dùng các nút ở trên để nghiêng và phóng to.</p>
+        </details>
+        <div class="legend" id="legend" hidden><span><i class="sea-key"></i>Mặt biển</span><span><i class="land-key"></i>Địa hình nổi</span></div>
+      </div>
+
+      <div class="places">
+        <h2>Hai điểm trên mô hình</h2>
+        <p class="sr-only" id="selection-status" role="status" aria-live="polite"></p>
+        <article class="place-card" data-place="hai-dang-vung-tau">
+          <figure>
+            <img src="../images/vung-tau/hai-dang-2012.webp" width="1200" height="1600" alt="Tháp trắng Hải đăng Vũng Tàu nhìn từ chân tháp, ảnh tư liệu năm 2012" decoding="async">
+            <figcaption>Ảnh tư liệu 2012: <a href="https://commons.wikimedia.org/wiki/File:Vung_Tau_lighthouse.JPG">BrightRaven</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></figcaption>
+          </figure>
+          <h3>Hải đăng Vũng Tàu</h3>
+          <p>Thử xoay ngang: ngọn đèn nằm trên sống Núi Nhỏ, cao hơn mặt biển và khu phố bên dưới.</p>
+          <a class="detail" href="../dia-danh/vung-tau/hai-dang-vung-tau.html">Xem chi tiết Hải đăng →</a>
+        </article>
+        <article class="place-card" data-place="mui-nghinh-phong">
+          <figure>
+            <img src="../images/vung-tau/mui-nghinh-phong-2026.webp" width="1600" height="900" alt="Đường bờ đá và bãi cát dưới chân Mũi Nghinh Phong nhìn từ trên cao" loading="lazy" decoding="async">
+            <figcaption>Ảnh 2026: <a href="https://commons.wikimedia.org/wiki/File:M%C5%A9i_Nghinh_Phong_05022026.jpg">Chuhai07</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></figcaption>
+          </figure>
+          <h3>Mũi Nghinh Phong</h3>
+          <p>Ở góc nhìn từ trên, mũi đá là đoạn đất nhô ra cuối sườn núi. Ảnh cho thấy bờ đá và bãi cát bên chân mũi.</p>
+          <a class="detail" href="../dia-danh/vung-tau/mui-nghinh-phong.html">Xem chi tiết Mũi Nghinh Phong →</a>
+        </article>
+      </div>
+    </section>
+    <aside class="notes" id="terrain-note">
+      <h2>Đọc mô hình</h2>
+      <p>Mô hình bề mặt Copernicus GLO-30: dữ liệu gốc khoảng 30 m, lấy mẫu cách khoảng 90 m để dựng lưới. Chiều cao phóng đại <strong>1,8×</strong> để dễ nhìn. Không dựng thêm nhà, đường hoặc công trình; đường bờ chỉ xấp xỉ. Ảnh chụp là tư liệu riêng, không phủ lên lưới.</p>
+      <p>Điểm đánh dấu là thân tháp Hải đăng và đầu mũi đá Nghinh Phong, không phải cổng, bãi xe, Cổng Trời hay lối tiếp cận an toàn. <a href="https://registry.opendata.aws/copernicus-dem/">Nguồn Copernicus DEM</a> · <a href="https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf">Giấy phép COP-DEM-30</a>.</p>
+      <p>Vị trí tham khảo từ OpenStreetMap: <a href="https://www.openstreetmap.org/way/229301316">Hải đăng</a> · <a href="https://www.openstreetmap.org/node/11133773905">Mũi Nghinh Phong</a>.</p>
+      <details class="source-notice"><summary>Ghi công và điều khoản dữ liệu</summary>
+        <p lang="en">produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved</p>
+        <p lang="en">The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30</p>
+      </details>
+      <p><a href="TERRAIN-SOURCES.md">Hồ sơ nguồn và cách lấy mẫu</a>.</p>
+    </aside>
+  </main>
+  <footer>Thử nghiệm độc lập của Dạo Việt · Không thay tour hiện có.</footer>
+</body>
+</html>
