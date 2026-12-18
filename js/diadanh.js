@@ -165,7 +165,7 @@
     '<div class="dv-detail-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(entry.name + ', Đà Lạt, Lâm Đồng') + '" target="_blank" rel="noopener">Tìm trên bản đồ ↗</a><a href="dalat-3d.html#' + entry.stop + '">Xem địa danh này trong 3D →</a></div></div>' +
     '<figure class="hero-image dv-detail-image"><img src="' + escapeHtml(entry.image) + '" alt="' + escapeHtml(entry.imageAlt) + '" width="' + escapeHtml(entry.imageWidth || 1000) + '" height="' + escapeHtml(entry.imageHeight || 562) + '" fetchpriority="high" decoding="async">' + heroCaption + '</figure></header>' +
     (practical && typeof practical.text === 'string' && practical.text.trim() ? '<section class="dv-practical"><h2>Thông tin tham quan</h2><p>' + escapeHtml(practical.text) + '</p></section>' : '') +
-    (typeof entry.experienceNote === 'string' && entry.experienceNote.trim() ? '<aside class="experience-note"><h2>Gợi ý trải nghiệm của Dạo Việt</h2><p>' + escapeHtml(entry.experienceNote) + '</p></aside>' : '') +
+    (typeof entry.experienceNote === 'string' && entry.experienceNote.trim() ? '<section class="experience-note" aria-label="Gợi ý trải nghiệm của Dạo Việt"><h2>Gợi ý trải nghiệm của Dạo Việt</h2><p>' + escapeHtml(entry.experienceNote) + '</p></section>' : '') +
     secondaryGallery +
     '<div class="content-grid">' + cards + '</div></article>';
   if (window.DAO_VIET_FAVORITES) window.DAO_VIET_FAVORITES.refresh();
