@@ -88,3 +88,7 @@ summary{cursor:pointer;min-height:44px;padding:12px 0}
  .entered.descent-inner i{animation:trace .75s ease-out both}
  .entered.coast-media img{animation:unframe .85s cubic-bezier(.24,.68,.28,1) both}
 }
+.descent-media{width:min(100% - 2*clamp(18px,5vw,80px),1040px);position:relative;padding-bottom:clamp(27px,4vw,61px)}
+.descent-media img{width:100%;aspect-ratio:2.3;object-fit:cover;object-position:center 45%;background:#496a6b}
+.descent-media figcaption{margin-top:7px;color:#e2efed;font-size:.74rem}
+@media(max-width:650px){.descent-media img{aspect-ratio:1.51;object-position:68% 50%}}
