@@ -1,0 +1,22 @@
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+const root=path.resolve(__dirname,'..');
+const read=p=>fs.readFileSync(path.join(root,p),'utf8');
+const ctx=vm.createContext({});ctx.window=ctx;
+for(const file of ['data/dalat.js','data/vung-tau.js','data/international-guide.js'])vm.runInContext(read(file),ctx);
+const d=ctx.DV_INTERNATIONAL, places=[...ctx.DA_LAT_DETAILS,...ctx.DAO_VIET_VUNG_TAU.VUNG_TAU_DATA.places];
+assert.equal(places.length,23);
+assert.deepEqual(Array.from(d.languages,x=>x[0]),['vi','en','zh-Hans','ko','ja']);
+assert.deepEqual(Object.keys(d.places).sort(),places.map(p=>p.id).sort());
+for(const lang of ['en','zh-Hans','ko','ja']){
+ assert.deepEqual(Object.keys(d.ui[lang]).sort(),Object.keys(d.ui.en).sort());
+ for(const p of places){const v=d.places[p.id][lang];assert.equal(v.length,3,p.id+' '+lang);assert(v.every(x=>typeof x==='string'&&x.trim().length>0));}
+}
+for(const file of ['index.html','dalat.html','vung-tau.html','lap-ke-hoach.html','dalat-3d.html','hanh-trinh-ven-bien.html','lienhe.html','diadanh.html','vung-tau-diem-den.html'])assert.match(read(file),/src="js\/language-switch\.js\?/);
+for(const p of places){const region=p.destinationId||'dalat';assert.match(read('dia-danh/'+region+'/'+p.id+'.html'),/src="js\/language-switch\.js\?/);}
+assert.match(read('index.html'),/href="hanh-trinh-ven-bien\.html"/);
+assert.doesNotMatch(read('js/international-guide.js'),/fetch\(|XMLHttpRequest|translate\.google/i);
+assert.match(read('js/international-guide.js'),/core\.STORAGE_KEY/);
+assert.match(read('sitemap.xml'),/\/international\.html<\/loc>/);
+console.log('PASS: 5 locale choices, 23 catalog identities × 4 translated names, descriptions and practical notes; route and shared-storage checks.');

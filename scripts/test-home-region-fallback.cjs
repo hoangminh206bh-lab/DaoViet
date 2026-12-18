@@ -23,7 +23,7 @@ assert.match(regionChapters, /href="dalat\.html"[\s\S]*?15 địa danh|15 địa
 assert.match(regionChapters, /href="vung-tau\.html"[\s\S]*?8 địa danh|8 địa danh[\s\S]*?href="vung-tau\.html"/);
 assert.doesNotMatch(html, /id="region-grid"|home-static-region-card/, 'do not duplicate the region picker');
 assert.doesNotMatch(regionChapters, /<script\b/, 'chapters must not require JavaScript');
-console.log('PASS: static chapters retain both overviews, Đà Lạt 3D, and all counts.');
+console.log('PASS: the region stage retains both overviews, Đà Lạt 3D, the planner entry and all counts.');
 
 class TestNode {
   constructor(tagName, text) {

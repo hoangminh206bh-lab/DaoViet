@@ -8,7 +8,7 @@ let active = '', queued = false;
 function updateChapter() {
   queued = false;
   const line = Math.max(85, innerHeight * .48);
-  const found = sections.filter(section => section.getBoundingClientRect().top <= line).pop();
+  const found = sections.filter(section => !section.hidden && section.getBoundingClientRect().top <= line).pop();
   const id = found?.id || '';
   if (id === active) return;
   active = id;

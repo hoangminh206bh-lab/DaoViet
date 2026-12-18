@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PUBLIC = 'https://hoangminh206bh-lab.github.io/DaoViet/'
 PREFIX = urlsplit(PUBLIC).path
 ENTRY_PAGES = {
-    'index.html', 'dalat.html', 'dalat-3d.html', 'diadanh.html',
+    'index.html', 'dalat.html', 'dalat-3d.html', 'diadanh.html', 'international.html',
     'vung-tau.html', 'hanh-trinh-ven-bien.html', 'vung-tau-3d.html', 'vung-tau-diem-den.html',
     'lap-ke-hoach.html', 'lienhe.html', 'lienhe-thanhcong.html',
 }
@@ -147,7 +147,7 @@ def build(output=None):
     sitemap = ElementTree.fromstring(read('sitemap.xml'))
     raw_urls = [e.text for e in sitemap.findall('.//{*}loc')]
     sitemap_entries = [site_path(url, PUBLIC) for url in raw_urls]
-    listed = {'index.html', 'dalat.html', 'dalat-3d.html', 'vung-tau.html', 'hanh-trinh-ven-bien.html', 'lap-ke-hoach.html', 'lienhe.html'} | detail_paths
+    listed = {'international.html', 'index.html', 'dalat.html', 'dalat-3d.html', 'vung-tau.html', 'hanh-trinh-ven-bien.html', 'lap-ke-hoach.html', 'lienhe.html'} | detail_paths
     require(set(sitemap_entries) == listed and len(sitemap_entries) == len(listed),
             'Sitemap must list the 23 destinations and the seven public navigation entries exactly once')
     checked = verify_links(allowed)
