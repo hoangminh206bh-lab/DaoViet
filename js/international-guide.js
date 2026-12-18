@@ -40,11 +40,11 @@
   const store=core?.getSharedStorage(),opts={regionIds:['dalat','vung-tau'],placeKeys:catalog.map(p=>p.key)};
   const read=()=>core?.sanitizeState(store.read(core.STORAGE_KEY),opts)||{favorites:[]};
   const detailHref=p=>'dia-danh/'+p.region+'/'+p.id+'.html';
-  const plannerHref=p=>'lap-ke-hoach.html?add='+encodeURIComponent(p.key);
+  const plannerHref=p=>'lap-ke-hoach.html?add='+encodeURIComponent(p.key)+'&lang='+encodeURIComponent(language);
   const mapsHref=p=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.vi+', '+(p.region==='dalat'?'Đà Lạt':'Vũng Tàu')+', Việt Nam');
   function viHref(){
     if(selected)return detailHref(selected);
-    if(view==='planner')return 'lap-ke-hoach.html';
+    if(view==='planner')return 'lap-ke-hoach.html?lang='+encodeURIComponent(language);
     if(view==='three')return 'dalat-3d.html';
     if(view==='coastal')return 'vung-tau.html#ban-do';
     if(view==='contact')return 'lienhe.html';
@@ -83,14 +83,14 @@
     document.getElementById('intl-footer').innerHTML='<p class="intl-brand">DẠO VIỆT</p><p>'+e(t.motto)+'</p><div class="intl-actions">'+btn(t.switchOriginal,viHref())+btn(t.contact,'lienhe.html')+'</div><p>'+e(t.photoNote)+'</p>'+coverCredits+(places.length?'<details class="intl-details"><summary>'+e(t.sources)+'</summary><ul>'+places.map(credits).join('')+'</ul></details>':'');
   }
   function home(){
-    main.innerHTML='<section class="intl-hero"><img src="images/final/dalat-mist-desktop.webp" alt="" fetchpriority="high"><div class="intl-wrap"><p class="intl-kicker">'+e(t.tagline)+'</p><h1>'+e(t.title)+'</h1><p>'+e(t.intro)+'</p><div class="intl-actions">'+btn(t.explore,'#international-regions',true)+btn(t.planner,route({view:'planner'}))+'</div></div></section><section id="international-regions" class="intl-wrap intl-section"><h2>'+e(t.regions)+'</h2><div class="intl-grid">'+regionCard('dalat')+regionCard('vung-tau')+'</div>'+notice()+'</section>';
+    main.innerHTML='<section class="intl-hero"><img src="images/final/dalat-mist-desktop.webp" alt="" fetchpriority="high"><div class="intl-wrap"><p class="intl-kicker">'+e(t.tagline)+'</p><h1>'+e(t.title)+'</h1><p>'+e(t.intro)+'</p><div class="intl-actions">'+btn(t.explore,'#international-regions',true)+btn(t.planner,'lap-ke-hoach.html?lang='+encodeURIComponent(language))+'</div></div></section><section id="international-regions" class="intl-wrap intl-section"><h2>'+e(t.regions)+'</h2><div class="intl-grid">'+regionCard('dalat')+regionCard('vung-tau')+'</div>'+notice()+'</section>';
     footer();
   }
   function list(){
     const favoriteView=view==='favorites';
     const title=favoriteView?t.favorites:regionNames[region]||t.all;
     const possible=favoriteView?catalog.filter(p=>read().favorites.includes(p.key)):catalog.filter(p=>!region||p.region===region);
-    main.innerHTML=(favoriteView?pageHead(title,t.storageNote):'<section class="intl-hero"><img src="'+e(regionalImages[region]||regionalImages.dalat)+'" alt="" fetchpriority="high"><div class="intl-wrap"><p class="intl-kicker">'+e(t.regions)+'</p><h1>'+e(title)+'</h1><p>'+e(regionLead[region]||'')+'</p><div class="intl-actions">'+btn(t.planner,route({view:'planner'}))+btn(region==='dalat'?t.three:t.coast,route({view:region==='dalat'?'three':'coastal'}),true)+'</div></div></section>')+
+    main.innerHTML=(favoriteView?pageHead(title,t.storageNote):'<section class="intl-hero"><img src="'+e(regionalImages[region]||regionalImages.dalat)+'" alt="" fetchpriority="high"><div class="intl-wrap"><p class="intl-kicker">'+e(t.regions)+'</p><h1>'+e(title)+'</h1><p>'+e(regionLead[region]||'')+'</p><div class="intl-actions">'+btn(t.planner,'lap-ke-hoach.html?lang='+encodeURIComponent(language))+btn(region==='dalat'?t.three:t.coast,route({view:region==='dalat'?'three':'coastal'}),true)+'</div></div></section>')+
       '<section class="intl-wrap intl-section"><h2>'+e(favoriteView?t.favorites:t.places)+'</h2><div class="intl-filter"><label for="intl-search">'+e(t.search)+'</label><input type="search" id="intl-search" placeholder="'+e(t.searchPlaceholder)+'"></div><p class="intl-count" id="intl-count" role="status"></p><div class="intl-grid" id="intl-grid"></div></section>';
     const input=document.getElementById('intl-search'),grid=document.getElementById('intl-grid'),cnt=document.getElementById('intl-count');
     const norm=x=>String(x).normalize('NFD').replace(/\p{M}/gu,'').toLocaleLowerCase(language).replaceAll('đ','d');
