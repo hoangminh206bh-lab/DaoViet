@@ -81,8 +81,22 @@ Sáu vấn đề trong `BaoCao-TongRaSoat-DaoViet.md` trước đây chỉ đư�
 
 Không phát hiện thêm defect cần sửa trong phạm vi Final Upgrade; không thêm tính năng và không nghiên cứu 3D mới.
 
+## Commit trong lượt tiếp quản
+
+| Commit | Nội dung |
+| --- | --- |
+| `30bfc35` | Ghi công ảnh chính + ảnh phụ trong tour, lối thoát khi tắt JavaScript |
+| `257975c` | Báo cáo tiếp quản và rà soát phát hành |
+| `c31a77c` | Đồng bộ chấm/`aria-current`/bộ chọn, mục “Mẹo du lịch”, reduced-motion, bỏ khung phụ trên máy yếu, tái dùng ảnh thẻ, cache-bust |
+| `fd205c0` | Browser QA toàn sitemap, planner 23 địa danh, handoff, yêu thích |
+| `d33b7ab` | Nạp texture tái dùng lên GPU để khung 3D hiện ảnh thật |
+| `8ae32f7` | Tài liệu: trạng thái PR, loại thông tin liên hệ/đường dẫn máy, phạm vi Pages và repository |
+| `a20c69a` | Nghiệm thu sáu vấn đề Final Upgrade bằng trình duyệt |
+| `c9ffe39` | Gán ảnh 3D theo `p.stop` thay vì thứ tự mảng dữ liệu |
+
 ## Việc còn lại / giới hạn
 
 - Chưa kiểm tra trang GitHub Pages công khai từ môi trường này (chỉ kiểm tra bản dựng cục bộ và cấu hình loại trừ).
+- Nhánh `arena/64b563e4-daoviet` chưa có pull request; không merge `main` khi chưa được chủ dự án duyệt.
 - Chưa kiểm tra Safari, Firefox, thiết bị thật, trình đọc màn hình chi tiết cho tour 3D.
 - Chưa xác minh điều khoản/giá vé tại chỗ của các địa danh; dữ liệu vẫn là thông tin tham khảo có nguồn.
