@@ -66,6 +66,21 @@ Các script kiểm tra tĩnh hiện có vẫn đạt: 11 `scripts/check-*`, 7 `s
 
 Vì repository công khai, việc loại trừ khỏi Pages không phải biện pháp bảo mật. Không đặt khoá bí mật, thông tin cá nhân hay tài liệu nội bộ trong các thư mục bị loại trừ.
 
+## Ứng viên Final Upgrade — nghiệm thu sáu vấn đề đã biết
+
+Sáu vấn đề trong `BaoCao-TongRaSoat-DaoViet.md` trước đây chỉ được kiểm bằng mã/CSS. Nay đã chạy `scripts/qa-final-upgrade-browser.cjs` trên Chromium thật ở 390×844 và 1440×900:
+
+| # | Vấn đề | Kết quả browser ngày 18/12/2026 |
+| --- | --- | --- |
+| 1 | Crop mất chủ thể | Ảnh hero trang chi tiết dùng `object-fit: contain`, tỉ lệ vẽ trùng tỉ lệ nguồn; thẻ danh mục chỉ dùng `cover`/`contain`, không ảnh nào bị kéo méo (`fill`). Đã xem ảnh chụp desktop/mobile. |
+| 2 | Khung ảnh 3D mờ | Khung ảnh hiện texture thật (không còn khối viền đặc sau khi sửa `needsUpdate`); vùng ảnh có biên rõ (edge 2,5–3,3 tuỳ cảnh) và tương phản > 20. Đây là ngưỡng thô để bắt lỗi mất texture, không phải đo MTF. |
+| 3 | Ảnh bị che khi bấm phím mũi tên | Sau ArrowDown, điểm ngắm cảnh không nằm dưới thẻ ở desktop; ở mobile còn ≥ 90 px khoảng trời phía trên thẻ và vùng đó có cảnh 3D hiển thị. |
+| 4 | Deep-link `#lm-n` lệch | Tải mới `?deep=n#lm-n` cho lm-3, lm-8, lm-15: tâm thẻ lệch 0–2 px so với tâm khung nhìn ở cả hai kích thước. |
+| 5 | Câu phụ hero cũ | Hai câu phụ đúng bản yêu cầu: “Rừng thông trong sương, hồ giữa phố và những con dốc để dạo theo nhịp riêng.” (Đà Lạt) và “Hoàng hôn trên biển, dải phản chiếu và những mỏm đá bên bờ phố biển.” (Vũng Tàu). |
+| 6 | Link credit/nút hero nhỏ | Nút CTA, nút quay lại, summary nguồn ảnh và link credit dạng khối đều cao ≥ 44 px ở 390 px. Các liên kết ghi công nằm giữa câu trong đoạn văn giữ nguyên cỡ chữ (ngoại lệ target-size inline). |
+
+Không phát hiện thêm defect cần sửa trong phạm vi Final Upgrade; không thêm tính năng và không nghiên cứu 3D mới.
+
 ## Việc còn lại / giới hạn
 
 - Chưa kiểm tra trang GitHub Pages công khai từ môi trường này (chỉ kiểm tra bản dựng cục bộ và cấu hình loại trừ).
