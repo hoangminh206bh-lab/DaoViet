@@ -10,7 +10,7 @@ const urls=['','dalat.html','dalat-3d.html','vung-tau.html','lap-ke-hoach.html',
 let plannerPage=read('prototype-trip-planner/index.html');
 for(const [from,to] of [
  ['content="../"','content="./"'],
- ['href="planner.css?v=20261218-planner-ease1"','href="prototype-trip-planner/planner.css?v=20261218-planner-ease1"'],
+ ['href="planner.css?v=20261218-planner-ease2"','href="prototype-trip-planner/planner.css?v=20261218-planner-ease2"'],
  ['href="../index.html#vung-dat"','href="index.html#vung-dat"'],
  ['href="../index.html"','href="index.html"'],
  ['src="../js/personalization-core.js?v=20261216-j3"','src="js/personalization-core.js?v=20261216-j3"'],

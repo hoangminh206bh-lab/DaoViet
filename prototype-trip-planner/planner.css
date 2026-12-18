@@ -259,7 +259,7 @@ button { color: inherit; }
 .add-day-button:hover { border-color: #b5c6b1; background: #f5f8f2; }
 .multi-region-warning { margin: 13px 0 0; padding: 10px; border: 1px solid #ead9bd; border-radius: 9px; background: #fbf4e8; color: #866c43; font-size: 9px; line-height: 1.5; }
 .multi-region-warning span { display: inline-grid; place-items: center; width: 15px; height: 15px; margin-right: 4px; border: 1px solid #d9c59f; border-radius: 50%; font-weight: 800; }
-.itinerary-stat-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 15px; color: #899188; font-size: 9px; }
+.itinerary-stat-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 15px; color: #515c6e; font-size: 12px; overflow-wrap: anywhere; }
 .itinerary-stat-row span:last-child { text-align: right; }
 .day-tabs { display: flex; gap: 6px; overflow: auto; margin: 10px -2px 0; padding: 2px; scrollbar-width: thin; }
 .day-tab { flex: 0 0 auto; display: grid; gap: 2px; min-width: 67px; padding: 8px 9px; border: 1px solid #e8e9e0; border-radius: 9px; background: #fff; color: #8b9188; text-align: left; cursor: pointer; }
@@ -282,7 +282,7 @@ button { color: inherit; }
 .stop-name-line { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
 .stop-name { color: #334638; font-family: Georgia, serif; font-size: 15px; line-height: 1.25; text-decoration: none; }
 .stop-name:hover { color: var(--orange); }
-.stop-region { display: block; margin-top: 2px; color: #969a91; font-size: 8px; }
+.stop-region { display: block; margin-top: 2px; color: #515c6e; font-size: 12px; overflow-wrap: anywhere; }
 .stop-guidance { margin-top: 7px; padding: 7px 8px; border-radius: 8px; background: #f6f7f0; }
 .stop-guidance-estimate, .stop-guidance-time { margin: 0; color: #586b58; font-size: 8px; line-height: 1.45; }
 .stop-guidance-time { margin-top: 3px; color: #7e745d; }
