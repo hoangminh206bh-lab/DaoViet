@@ -23,6 +23,12 @@
     document.getElementById(picker.value).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
   });
   var credits=document.getElementById('tour-image-credits');
-  credits.innerHTML=ordered.flatMap(p=>[p.imageCredit].filter(c=>c&&c.author&&c.sourceUrl).map(c=>'<p>'+esc(p.name)+' — <a href="'+esc(c.sourceUrl)+'">'+esc(c.author)+'</a> · <a href="'+esc(c.licenseUrl)+'">'+esc(c.license)+'</a></p>')).join('');
+  // Both the main and secondary photographs appear as 3D panels. Credit each
+  // displayed asset, not just the photograph in the destination card.
+  credits.innerHTML=ordered.flatMap(p=>[
+    {image:p.image,credit:p.imageCredit},
+    {image:p.secondaryImage,credit:p.secondaryImageCredit}
+  ].filter(item=>item.image && item.credit && item.credit.author && item.credit.sourceUrl)
+    .map(item=>{var c=item.credit; return '<p>'+esc(p.name)+' — <a href="'+esc(c.sourceUrl)+'">'+esc(c.author)+'</a> · '+(c.licenseUrl?'<a href="'+esc(c.licenseUrl)+'">'+esc(c.license)+'</a>':esc(c.license||''))+'</p>'; })).join('');
   if(!ordered.length){document.querySelector('.hero-desc').textContent='Chưa tải được dữ liệu. Hãy quay lại danh sách hoặc tải lại trang.';}
 }());
