@@ -15,13 +15,16 @@
   <link rel="stylesheet" href="css/navigation.css?v=20261216-major1">
   <link rel="stylesheet" href="css/experience.css?v=20261216-footer1">
   <link rel="stylesheet" href="css/typography.css?v=20261216-major1">
+  <link rel="stylesheet" href="css/detail-final.css?v=20261218-detail1">
 </head>
-<body class="vt-detail-page">
+<body class="vt-detail-page dv-final-detail dv-final-detail--vung-tau">
   <header class="vt-site-header">
     <a id="detail-return" class="vt-header-return dv-return" href="vung-tau.html">← Các địa danh Vũng Tàu</a>
     <a class="vt-wordmark" href="index.html" aria-label="Dạo Việt — trang chủ">DẠO VIỆT</a>
   </header>
   <main id="detail-main" class="vtd-main" tabindex="-1">
+    <!-- static-intro -->
+    <noscript><div class="page-wrap"><p>Cần bật JavaScript để xem địa danh từ liên kết này. <a href="vung-tau.html">Quay lại Vũng Tàu</a>.</p></div></noscript>
     <div id="detail-error" class="vtd-error" hidden role="alert">
       <p class="vt-eyebrow">Chưa tìm thấy điểm dừng</p>
       <h1>Địa danh này chưa có trong danh sách.</h1>
@@ -30,19 +33,26 @@
     </div>
     <article id="detail-content" hidden>
       <nav id="detail-crumbs" class="vtd-crumbs" aria-label="Đường dẫn"></nav>
-      <header class="vtd-hero">
-        <p class="vt-eyebrow">Vũng Tàu · Đi chậm, nhìn kỹ</p>
-        <div class="dv-detail-title-row"><h1 id="detail-title"></h1><span id="detail-favorite-slot"></span></div>
-        <p id="detail-intro" class="vtd-intro"></p>
-        <div id="detail-groups" class="vt-tags" aria-label="Nhóm địa danh"></div>
-        <div id="detail-maps" class="vtd-maps" hidden></div>
+      <header class="vtd-hero dv-detail-hero">
+        <div class="dv-detail-copy">
+          <p class="vt-eyebrow dv-detail-eyebrow">Vũng Tàu · Đi chậm, nhìn kỹ</p>
+          <h1 id="detail-title" class="dv-detail-heading"></h1>
+          <p id="detail-intro" class="vtd-intro dv-detail-lede"></p>
+          <div id="detail-groups" class="vt-tags" aria-label="Nhóm địa danh"></div>
+          <div id="detail-actions" class="dv-detail-actions">
+            <a id="detail-planner-link" class="dv-detail-plan" href="lap-ke-hoach.html">Thêm vào kế hoạch <span aria-hidden="true">→</span></a>
+            <span id="detail-favorite-slot"></span>
+          </div>
+          <div id="detail-maps" class="vtd-maps" hidden></div>
+        </div>
+        <div id="detail-media"></div>
       </header>
       <section id="practical-section" class="vtd-section vtd-practical" aria-labelledby="practical-heading" hidden>
         
         <h2 id="practical-heading">Thông tin tham quan</h2>
         <ul id="detail-practical" class="vtd-practical-list"></ul>
       </section>
-      <div id="detail-media"></div>
+      <div id="detail-gallery"></div>
       <p id="detail-photo-reference" hidden></p>
       <div class="vtd-columns">
         <section id="experience-section" class="vtd-section" aria-labelledby="experience-heading">
@@ -82,6 +92,6 @@
   <script src="data/vung-tau.js?v=20261216-k0"></script>
   <script src="js/personalization-core.js?v=20261216-j3"></script>
   <script src="js/favorites.js?v=20261216-j3"></script>
-  <script src="js/vung-tau-detail.js?v=20261217-vt-flow2"></script>
+  <script src="js/vung-tau-detail.js?v=20261218-detail1"></script>
 </body>
 </html>

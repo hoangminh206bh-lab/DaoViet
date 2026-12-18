@@ -28,8 +28,12 @@
   content.hidden = false;
   document.title = `${place.name} — Vũng Tàu | Dạo Việt`;
   document.querySelector('meta[name=description]').content=place.content.introduction;
-  const canonical=document.querySelector('link[rel=canonical]')||document.createElement('link');
-  canonical.rel='canonical';canonical.href=new URL('dia-danh/vung-tau/'+place.id+'.html',document.baseURI).href;document.head.appendChild(canonical);
+  if (!document.querySelector('link[rel=canonical]')) {
+    const canonical = document.createElement('link');
+    canonical.rel = 'canonical';
+    canonical.href = new URL('dia-danh/vung-tau/' + place.id + '.html', document.baseURI).href;
+    document.head.appendChild(canonical);
+  }
   document.getElementById('detail-title').textContent = place.name;
   const favoriteSlot = document.getElementById('detail-favorite-slot');
   if (favoriteSlot && window.DAO_VIET_FAVORITES) {
@@ -44,7 +48,7 @@
     if (!sourcesById.has(id)) return '';
     if (!citeNumbers.has(id)) citeNumbers.set(id, citeNumbers.size + 1);
     const n = citeNumbers.get(id);
-    return `<sup class="vtd-cite"><a href="#nguon-${escapeHtml(id)}" aria-label="Xem nguồn ${n}: ${escapeHtml(sourcesById.get(id).publisher)}">${n}</a></sup>`;
+    return `<sup class="vtd-cite"><a href="${escapeHtml(location.pathname + location.search)}#nguon-${escapeHtml(id)}" aria-label="Xem nguồn ${n}: ${escapeHtml(sourcesById.get(id).publisher)}">${n}</a></sup>`;
   };
   const citeAll = (ids) => (ids || []).map(cite).join('');
 
@@ -80,13 +84,7 @@
 
   const plannerUrl = new URL('lap-ke-hoach.html', document.baseURI);
   plannerUrl.searchParams.set('add', 'vung-tau:' + place.id);
-  const plannerAction = document.createElement('div');
-  plannerAction.className = 'dv-action-row dv-planner-action-row';
-  const plannerLink = document.createElement('a');
-  plannerLink.href = plannerUrl.toString();
-  plannerLink.textContent = 'Lên kế hoạch chuyến đi · Thêm địa danh này';
-  plannerAction.appendChild(plannerLink);
-  document.querySelector('.vtd-hero').appendChild(plannerAction);
+  document.getElementById('detail-planner-link').href = plannerUrl.href;
 
   const photoRef = sourcesById.get(place.photoReferenceId);
   if (photoRef && new URL(photoRef.url).protocol === 'https:') {
@@ -103,9 +101,10 @@
   const approvedMedia = (place.media || []).filter((item) => item.rightsStatus === 'approved');
   if (approvedMedia.length) {
     // Ảnh chính đứng đầu; ảnh phụ hiển thị dưới dạng thư viện nhỏ, mỗi ảnh có chú thích riêng.
-    const figureFor = (item, extraClass) => `<figure class="vtd-media${extraClass}"><img src="${escapeHtml(item.file)}" alt="${escapeHtml(item.alt)}" width="${item.width}" height="${item.height}" decoding="async"><figcaption>${escapeHtml(item.note)}</figcaption></figure>`;
+    const figureFor = (item, primary) => `<figure class="vtd-media ${primary ? 'dv-detail-image' : 'vtd-media-secondary'}"><img src="${escapeHtml(item.file)}" alt="${escapeHtml(item.alt)}" width="${item.width}" height="${item.height}" ${primary ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"><figcaption>${escapeHtml(item.note)}</figcaption></figure>`;
     const [primaryImage, ...extraImages] = approvedMedia;
-    document.getElementById('detail-media').innerHTML = figureFor(primaryImage, '') + (extraImages.length ? `<div class="vtd-gallery-extra">${extraImages.map((item) => figureFor(item, ' vtd-media-secondary')).join('')}</div>` : '');
+    document.getElementById('detail-media').innerHTML = figureFor(primaryImage, true);
+    document.getElementById('detail-gallery').innerHTML = extraImages.length ? `<div class="vtd-gallery-extra">${extraImages.map((item) => figureFor(item, false)).join('')}</div>` : '';
     document.getElementById('image-attributions').hidden = false;
     document.getElementById('detail-image-attributions').innerHTML = approvedMedia.map((item) => {
       const licenseCredit = item.license === 'Public domain'
@@ -164,6 +163,21 @@
       const date = source.publishedOn ? ` · ${escapeHtml(source.publishedOn)}` : '';
       return `<li id="nguon-${escapeHtml(id)}"><strong>${escapeHtml(source.publisher)}</strong>${date}. <a href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.title)}</a></li>`;
     }).join('');
-    document.getElementById('sources-section').hidden = false;
+    const sourceDisclosure = document.getElementById('sources-section');
+    sourceDisclosure.hidden = false;
+    // The SEO pages set a base URL; citations must still stay on the current page.
+    const revealCitation = () => {
+      if (!location.hash.startsWith('#nguon-')) return;
+      const target = document.getElementById(location.hash.slice(1));
+      if (target && sourceDisclosure.contains(target)) {
+        sourceDisclosure.open = true;
+        target.scrollIntoView();
+      }
+    };
+    content.addEventListener('click', (event) => {
+      if (event.target.closest('.vtd-cite a')) sourceDisclosure.open = true;
+    });
+    window.addEventListener('hashchange', revealCitation);
+    revealCitation();
   }
 })();

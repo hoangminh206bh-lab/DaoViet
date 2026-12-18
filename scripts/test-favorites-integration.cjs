@@ -223,6 +223,10 @@ function verifyAllSurfacesAndSeo() {
     assert.match(item.html, new RegExp('data-favorite-region="' + item.region + '"'));
     assert.match(item.html, /data-favorite-place-id="[a-z0-9-]+"/);
     assert.match(item.html, /class="dv-favorite-button dv-detail-favorite"/);
+    assert.match(item.html, /<button[^>]*class="dv-favorite-button dv-detail-favorite"[^>]*disabled>/,
+      `${item.file} should not expose a dead favorite control before JavaScript initializes`);
+    assert.match(item.html, /class="dv-detail-plan" href="lap-ke-hoach\.html\?add=[^"]+"/);
+    assert.match(item.html, /css\/detail-final\.css\?v=20261218-detail1/);
     assert.match(item.html, /rel="canonical"/);
     assert.match(item.html, /property="og:title"/);
     assert.match(item.html, /js\/favorites\.js\?v=20261216-j3/);
@@ -247,7 +251,7 @@ function verifyAllSurfacesAndSeo() {
       assert.ok(footer.indexOf('id="sources-section"') < 0 && footer.indexOf('Nguồn ảnh &amp; giấy phép') < 0,
         `${item.file} should use the shared Dalat runtime to insert source disclosures before the footer divider`);
       assert.match(item.html, /css\/diadanh\.css\?v=20261216-footer1/);
-      assert.match(item.html, /js\/diadanh\.js\?v=20261216-stage5/);
+      assert.match(item.html, /js\/diadanh\.js\?v=20261218-detail1/);
     }
   }
   assert.match(dalatRuntime, /sourceBox\.className = 'dv-credits dv-footer-sources'/);
