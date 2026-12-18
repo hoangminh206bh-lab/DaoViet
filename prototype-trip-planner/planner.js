@@ -3262,21 +3262,61 @@
     });
   }
 
+  function showGenerationFeedback(isSingleDay, message) {
+    var feedback = byId(isSingleDay ? 'day-generation-feedback' : 'generation-feedback');
+    if (!feedback) {
+      if (message) showNotice(message, 'warning');
+      return;
+    }
+    feedback.hidden = !message;
+    feedback.textContent = message || '';
+    if (message) {
+      var bounds = feedback.getBoundingClientRect();
+      if (bounds.top < 0 || bounds.bottom > window.innerHeight) {
+        feedback.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+      }
+    }
+  }
+
   function runItinerarySuggestion(targetDayIndex) {
+    var isSingleDay = Number.isInteger(targetDayIndex);
+    var failureMessage = 'Chưa tạo được lịch gợi ý. Lịch và chi phí hiện tại vẫn giữ nguyên. Hãy thử lại hoặc tự xếp.';
+    showGenerationFeedback(isSingleDay, '');
     if (!STAGE4 || typeof STAGE4.recommendItinerary !== 'function') {
-      showNotice('Gợi ý chưa sẵn sàng. Tải lại trang để thử lại.', 'error');
+      showGenerationFeedback(isSingleDay, failureMessage);
       return;
     }
     syncPlanBasics();
-    var isSingleDay = Number.isInteger(targetDayIndex);
     var fixedDays = fixedDaysForSuggestion(isSingleDay ? targetDayIndex : null);
     var preservedCount = isSingleDay
       ? fixedDays[targetDayIndex].stops.length
       : fixedDays.reduce(function (sum, day) { return sum + day.stops.length; }, 0);
     var previousTargetCount = isSingleDay ? current.days[targetDayIndex].stops.length : 0;
-    var result = STAGE4.recommendItinerary(PLACES, buildStage4Input(fixedDays));
-    if (!result || !Array.isArray(result.days) || result.days.length !== current.days.length) {
-      showNotice('Chưa thể tạo gợi ý cho lịch hiện tại. Bạn vẫn có thể tự xếp lịch.', 'warning');
+    var result;
+    try {
+      var input = buildStage4Input(fixedDays);
+      // Keep mutable planner preferences separate from the engine call.
+      ['interests', 'favorites', 'mustVisit', 'skip'].forEach(function (key) {
+        if (Array.isArray(input[key])) input[key] = input[key].slice();
+      });
+      result = STAGE4.recommendItinerary(PLACES, input);
+    } catch (_) {
+      result = null;
+    }
+    if (!result || !Array.isArray(result.days) || result.days.length !== current.days.length ||
+        !Array.isArray(result.omittedKeys) || !result.days.every(function (day) {
+          return day && Array.isArray(day.stops) && Array.isArray(day.warnings) &&
+            day.stops.every(function (stop) { return stop && PLACE_INDEX[stop.key]; }) &&
+            day.warnings.every(function (warning) { return warning && typeof warning.message === 'string'; });
+        })) {
+      showGenerationFeedback(isSingleDay, failureMessage);
+      return;
+    }
+    if (!result.days[isSingleDay ? targetDayIndex : 0] ||
+        (isSingleDay ? !result.days[targetDayIndex].stops.length : !result.days.some(function (day) {
+          return day.stops.length > 0;
+        }))) {
+      showGenerationFeedback(isSingleDay, 'Chưa tìm được điểm phù hợp. Lịch và chi phí hiện tại vẫn giữ nguyên. Hãy đổi lựa chọn hoặc tự xếp.');
       return;
     }
     if (isSingleDay) {
@@ -3314,6 +3354,8 @@
   }
 
   function setManualPlanMode() {
+    showGenerationFeedback(false, '');
+    showGenerationFeedback(true, '');
     current.planMode = 'manual';
     updatePlanModeUI();
     scheduleDraftSave();
@@ -3538,6 +3580,8 @@
     var saved = savedTrips.find(function (trip) { return trip.id === selectedId; });
     if (!saved) return;
     current = sanitizeTrip(saved);
+    showGenerationFeedback(false, '');
+    showGenerationFeedback(true, '');
     regionFilter = current.destination === 'both' ? 'all' : current.destination;
     nodes.placeSearch.value = '';
     showFavoritesOnly = false;
@@ -3563,6 +3607,8 @@
   }
 
   function startNewTrip() {
+    showGenerationFeedback(false, '');
+    showGenerationFeedback(true, '');
     if (!window.confirm('Tạo một chuyến đi mới? Bản nháp hiện tại được lưu tự động, nhưng sẽ bị thay thế ở ô bản nháp. Hãy bấm “Lưu kế hoạch này” nếu muốn giữ thành một bản riêng.')) return;
     current = createEmptyTrip(personalization.interests);
     regionFilter = 'all';

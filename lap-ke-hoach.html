@@ -99,6 +99,7 @@
                 <button class="button button-primary button-full" id="generate-itinerary" type="button">Gợi ý lịch cá nhân hoá</button>
                 <button class="button button-quiet button-full" id="manual-plan-mode" type="button">Tôi muốn tự xếp</button>
               </div>
+              <p class="status-banner is-warning" id="generation-feedback" role="status" aria-live="polite" hidden></p>
               <p class="field-hint plan-mode-note" id="plan-mode-note" role="status" aria-live="polite">Đang xếp tay. Gợi ý không xoá điểm bạn đã tự chọn; bạn có thể đổi sang xếp tay bất cứ lúc nào.</p>
               <p class="field-hint plan-budget-note" id="plan-budget-note" role="status" aria-live="polite">Nhập ngân sách để so sánh phần chi phí đã biết.</p>
             </div>
@@ -175,6 +176,7 @@
             <div class="day-tabs" id="day-tabs" role="tablist" aria-label="Chọn ngày trong lịch trình"></div>
             <section class="active-day" id="active-day" aria-live="polite">
               <div class="active-day-heading"><div><span class="active-day-kicker" id="active-day-kicker">NGÀY 01</span><h3 id="active-day-title">Ngày 1</h3></div><div class="day-heading-tools"><span class="active-day-count" id="active-day-count">0 điểm</span><button class="button button-outline button-small" id="regenerate-day" type="button">Làm mới gợi ý ngày này</button></div></div>
+              <p class="status-banner is-warning" id="day-generation-feedback" role="status" aria-live="polite" hidden></p>
               <div class="day-planner-guide" aria-label="Ước tính thời gian và cảnh báo trong ngày">
                 <p id="day-visit-summary" class="day-visit-summary">Thêm điểm dừng để xem ước tính thời lượng và cảnh báo.</p>
                 <ul id="day-warnings" class="day-warnings" hidden></ul>
@@ -414,6 +416,6 @@
   <script defer src="prototype-trip-planner/coordinate-utils.js?v=20261216-stage5"></script>
   <script defer src="prototype-trip-planner/stage3-utils.js?v=20261216-stage5"></script>
   <script defer src="prototype-trip-planner/stage4-utils.js?v=20261216-stage5"></script>
-  <script defer src="prototype-trip-planner/planner.js?v=20261217-generated-focus1"></script>
+  <script defer src="prototype-trip-planner/planner.js?v=20261218-generation-feedback1"></script>
 </body>
 </html>

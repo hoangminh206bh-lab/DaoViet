@@ -18,12 +18,12 @@ function extractBetween(source, startMarker, endMarker) {
   return source.slice(start, end).trim();
 }
 
-const focusSource = extractBetween(planner, '  function focusGeneratedItineraryTitle() {', '\n  function runItinerarySuggestion');
+const focusSource = extractBetween(planner, '  function focusGeneratedItineraryTitle() {', '\n  function showGenerationFeedback');
 const suggestionSource = extractBetween(planner, '  function runItinerarySuggestion(targetDayIndex) {', '\n  function setManualPlanMode');
 
 assert.match(template, /<h2 id="itinerary-title" tabindex="-1">/);
 assert.match(builtPage, /<h2 id="itinerary-title" tabindex="-1">/);
-assert.match(builtPage, /prototype-trip-planner\/planner\.js\?v=20261217-generated-focus1/);
+assert.match(builtPage, /prototype-trip-planner\/planner\.js\?v=20261218-generation-feedback1/);
 assert.ok(suggestionSource.indexOf("if (!result ||") < suggestionSource.indexOf("showNotice(summary, '')"));
 assert.ok(suggestionSource.indexOf("showNotice(summary, '')") < suggestionSource.indexOf('if (!isSingleDay) focusGeneratedItineraryTitle();'));
 assert.equal((planner.match(/if \(!isSingleDay\) focusGeneratedItineraryTitle\(\);/g) || []).length, 1,
@@ -76,10 +76,14 @@ const stickyReduced = exerciseFocus({
 assert.equal(stickyReduced.scroll[0].top, 530, 'sticky header height should be kept clear above the title');
 assert.equal(stickyReduced.scroll[0].behavior, 'auto', 'reduced-motion preference should disable animated scrolling');
 
-function exerciseSuggestion(targetDayIndex, suggestion) {
+function exerciseSuggestion(targetDayIndex, suggestion, shouldThrow = false) {
   let focused = 0;
+  let saved = 0;
+  const notices = [];
   const current = {
-    days: [{ stops: [], suggestionWarnings: [] }],
+    days: [{ stops: [{ key: 'dalat:ga' }], suggestionWarnings: ['đã có'] }],
+    costs: { stay: 375000 },
+    interests: ['thien-nhien'],
     activeDay: 0,
     planMode: 'manual',
     origin: '',
@@ -87,26 +91,46 @@ function exerciseSuggestion(targetDayIndex, suggestion) {
   };
   const context = {
     current,
-    STAGE4: { recommendItinerary() { return suggestion; } },
+    STAGE4: { recommendItinerary(_places, input) {
+      if (shouldThrow) {
+        input.interests.push('mutated');
+        input.fixedDays[0].stops.splice(0);
+        throw new Error('test');
+      }
+      return suggestion;
+    } },
+    PLACE_INDEX: { 'dalat:xuanhuong': {}, 'dalat:ga': {} },
     PLACES: [],
-    fixedDaysForSuggestion() { return current.days.map((day) => ({ stops: day.stops })); },
-    buildStage4Input() { return {}; },
+    fixedDaysForSuggestion() { return current.days.map((day) => ({ stops: day.stops.slice() })); },
+    buildStage4Input(fixedDays) { return { fixedDays, interests: current.interests }; },
     syncPlanBasics() {},
     updatePlanModeUI() {},
     renderPlaces() {},
     renderItinerary() {},
     renderBudget() {},
-    scheduleDraftSave() {},
+    scheduleDraftSave() { saved++; },
+    showGenerationFeedback(isSingleDay, message) { if (message) notices.push({isSingleDay, message}); },
     showNotice() {},
     focusGeneratedItineraryTitle() { focused += 1; }
   };
   vm.runInNewContext(`${suggestionSource}\nrunItinerarySuggestion(targetDayIndex);`, { ...context, targetDayIndex });
-  return focused;
+  return { focused, saved, notices, current };
 }
 
 const validSuggestion = { days: [{ stops: [{ key: 'dalat:xuanhuong' }], warnings: [] }], omittedKeys: [] };
-assert.equal(exerciseSuggestion(null, validSuggestion), 1, 'successful full generation should focus the result title');
-assert.equal(exerciseSuggestion(0, validSuggestion), 0, 'single-day regeneration should not steal focus');
-assert.equal(exerciseSuggestion(null, null), 0, 'failed generation should not move focus');
+assert.equal(exerciseSuggestion(null, validSuggestion).focused, 1, 'successful full generation should focus the result title');
+assert.equal(exerciseSuggestion(0, validSuggestion).focused, 0, 'single-day regeneration should not steal focus');
+for (const [result, throws] of [[null, false], [validSuggestion, true], [{ days: [{ stops: [], warnings: [] }], omittedKeys: [] }, false], [{ days: [{ stops: [], warnings: null }], omittedKeys: [] }, false]]) {
+  const failed = exerciseSuggestion(null, result, throws);
+  assert.equal(failed.focused, 0, 'failed generation should not move focus');
+  assert.equal(failed.saved, 0, 'failed generation must not write a new draft');
+  assert.match(failed.notices[0].message, /giữ nguyên/);
+  assert.deepEqual(failed.current.days, [{ stops: [{ key: 'dalat:ga' }], suggestionWarnings: ['đã có'] }]);
+  assert.deepEqual(failed.current.costs, { stay: 375000 });
+  assert.deepEqual(failed.current.interests, ['thien-nhien']);
+}
+assert.equal(exerciseSuggestion(0, null).notices[0].isSingleDay, true);
+assert.match(builtPage, /id="generation-feedback" role="status"/);
+assert.match(builtPage, /id="day-generation-feedback" role="status"/);
 
 console.log('PASS: successful full-plan generation focuses the itinerary title with sticky-header/reduced-motion handling; reload/open and day-only regeneration paths do not trigger this helper.');
