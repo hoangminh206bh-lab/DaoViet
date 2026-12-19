@@ -24,13 +24,14 @@
   const LANGS_UI = {
     vi: 'Ngôn ngữ / Language', en: 'Language', 'zh-Hans': '语言', ko: '언어', ja: '言語'
   };
-  const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEXTAREA', 'INPUT', 'SELECT', 'OPTION', 'CODE', 'PRE', 'KBD', 'SAMP', 'SVG']);
+  const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEXTAREA', 'INPUT', 'CODE', 'PRE', 'KBD', 'SAMP', 'SVG']);
   const ATTRS = ['aria-label', 'title', 'placeholder', 'alt'];
 
   let lang = 'vi';
   let applying = false;
   const textOrigin = new WeakMap();   // textNode -> câu gốc
   const attrOrigin = new WeakMap();   // element -> {attr: value gốc}
+  const htmlOrigin = new Map();       // element -> innerHTML gốc (cho data-dv-key)
   const titleOrigin = { value: null };
 
   function readStored() {
@@ -46,11 +47,56 @@
 
   function dict() { return STRINGS[lang] || {}; }
 
+  /* Câu có số thay đổi (Ngày 3, 12 điểm) không thể khoá theo nguyên câu. */
+  const PATTERNS = {
+    en: [
+      [/^Ngày (\d+)$/, 'Day $1'], [/^NGÀY (\d+)$/, 'DAY $1'],
+      [/^(\d+) điểm$/, '$1 stops'], [/^(\d+) đêm$/, '$1 nights'], [/^(\d+) ngày$/, '$1 days'],
+      [/^Chưa có điểm dừng · (\d+) ngày$/, 'No stops yet · $1 days'],
+      [/^(.+) · (\d+) ngày · (\d+) người$/, '$1 · $2 days · $3 people'],
+      [/^(\d+) người$/, '$1 people']
+    ],
+    'zh-Hans': [
+      [/^Ngày (\d+)$/, '第 $1 天'], [/^NGÀY (\d+)$/, '第 $1 天'],
+      [/^(\d+) điểm$/, '$1 个点'], [/^(\d+) đêm$/, '$1 晚'], [/^(\d+) ngày$/, '$1 天'],
+      [/^Chưa có điểm dừng · (\d+) ngày$/, '尚无停留点 · $1 天'],
+      [/^(.+) · (\d+) ngày · (\d+) người$/, '$1 · $2 天 · $3 人'],
+      [/^(\d+) người$/, '$1 人']
+    ],
+    ko: [
+      [/^Ngày (\d+)$/, '$1일차'], [/^NGÀY (\d+)$/, '$1일차'],
+      [/^(\d+) điểm$/, '$1곳'], [/^(\d+) đêm$/, '$1박'], [/^(\d+) ngày$/, '$1일'],
+      [/^Chưa có điểm dừng · (\d+) ngày$/, '장소 없음 · $1일'],
+      [/^(.+) · (\d+) ngày · (\d+) người$/, '$1 · $2일 · $3명'],
+      [/^(\d+) người$/, '$1명']
+    ],
+    ja: [
+      [/^Ngày (\d+)$/, '$1日目'], [/^NGÀY (\d+)$/, '$1日目'],
+      [/^(\d+) điểm$/, '$1か所'], [/^(\d+) đêm$/, '$1泊'], [/^(\d+) ngày$/, '$1日'],
+      [/^Chưa có điểm dừng · (\d+) ngày$/, '立ち寄り先なし · $1日'],
+      [/^(.+) · (\d+) ngày · (\d+) người$/, '$1 · $2日 · $3人'],
+      [/^(\d+) người$/, '$1人']
+    ]
+  };
+  function byPattern(text) {
+    const list = PATTERNS[lang];
+    if (!list) return undefined;
+    for (const [re, out] of list) {
+      const m = text.match(re);
+      if (m) return out.replace(/\$(\d)/g, (w, i) => m[Number(i)] || '');
+    }
+    return undefined;
+  }
+
   /* t('câu tiếng Việt', {n: 3}) — trả về bản dịch, thay {n} nếu có. */
   function t(source, vars) {
     if (typeof source !== 'string') return source;
     if (lang === 'vi') return interpolate(source, vars);
     const hit = dict()[source];
+    if (hit === undefined) {
+      const pat = byPattern(source);
+      if (pat !== undefined) return interpolate(pat, vars);
+    }
     return interpolate(hit === undefined ? source : hit, vars);
   }
   function interpolate(value, vars) {
@@ -63,7 +109,7 @@
     if (!raw) return;
     const trimmed = raw.trim();
     if (!trimmed || trimmed.length > 240) return;
-    const hit = dict()[trimmed];
+    const hit = dict()[trimmed] !== undefined ? dict()[trimmed] : byPattern(trimmed);
     if (hit === undefined) return;
     if (!textOrigin.has(node)) textOrigin.set(node, raw);
     const lead = raw.match(/^\s*/)[0];
@@ -90,6 +136,7 @@
     if (root.nodeType !== 1 && root.nodeType !== 9 && root.nodeType !== 11) return;
     if (root.nodeType === 1) {
       if (SKIP_TAGS.has(root.tagName)) return;
+      if (root.hasAttribute('data-dv-key')) applyKey(root);
       if (root.hasAttribute('data-dv-raw')) return;
       if (root.classList && root.classList.contains('dv-language')) return;
       translateAttrs(root);
@@ -108,10 +155,22 @@
     });
     let node = walker.nextNode();
     while (node) {
-      if (node.nodeType === 1) translateAttrs(node);
+      if (node.nodeType === 1) {
+        translateAttrs(node);
+        if (node.hasAttribute('data-dv-key')) applyKey(node);
+      }
       else translateText(node);
       node = walker.nextNode();
     }
+  }
+
+  /* Tiêu đề có thẻ <em> bên trong: dịch cả câu nhưng giữ nhấn mạnh. */
+  function applyKey(el) {
+    const key = '__' + el.getAttribute('data-dv-key') + '__';
+    const hit = dict()[key];
+    if (hit === undefined) return;
+    if (!htmlOrigin.has(el)) htmlOrigin.set(el, el.innerHTML);
+    el.innerHTML = hit;
   }
 
   function restore() {
@@ -133,6 +192,8 @@
       Object.keys(box).forEach((attr) => el.setAttribute(attr, box[attr]));
       attrOrigin.delete(el);
     });
+    htmlOrigin.forEach((html, el) => { el.innerHTML = html; });
+    htmlOrigin.clear();
     if (titleOrigin.value !== null) {
       document.title = titleOrigin.value;
       titleOrigin.value = null;
