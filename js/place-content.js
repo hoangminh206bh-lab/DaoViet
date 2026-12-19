@@ -68,15 +68,48 @@
     }
   }
 
+  /* Trang danh sách, tour 3D và bản đồ không gắn với một địa danh duy nhất,
+     nên gộp bản dịch của mọi địa danh lại. Thêm cả tên địa danh đã dịch
+     (data/international-guide.js) để thẻ địa danh không còn tên tiếng Việt.
+     Trang chi tiết vẫn chỉ dùng gói của chính nó để phần tên hiển thị đúng. */
+  function mergedMap(lang) {
+    var out = Object.create(null);
+    var all = window.DV_PLACE_CONTENT || {};
+    Object.keys(all).forEach(function (pid) {
+      var pack = all[pid] && all[pid][lang];
+      if (pack) Object.keys(pack).forEach(function (k) { out[k] = pack[k]; });
+    });
+    var guide = window.DV_INTERNATIONAL && window.DV_INTERNATIONAL.places;
+    if (!guide) return out;
+    // Tên tiếng Việt lấy từ dữ liệu hai vùng (mỗi trang chỉ nạp dữ liệu vùng mình).
+    var viNames = Object.create(null);
+    var addNames = function (list) {
+      (list || []).forEach(function (place) {
+        if (place && place.id && place.name) viNames[place.id] = place.name;
+      });
+    };
+    addNames(window.DA_LAT_DETAILS);
+    var vt = window.DAO_VIET_VUNG_TAU && window.DAO_VIET_VUNG_TAU.VUNG_TAU_DATA;
+    addNames(vt && vt.places);
+    Object.keys(guide).forEach(function (pid) {
+      var entry = guide[pid] && guide[pid][lang];
+      var name = entry && entry[0];
+      var vi = viNames[pid];
+      if (!name || !vi || vi === name) return;
+      out[vi] = name;
+    });
+    return out;
+  }
+
   function apply() {
     if (off) return;
     var id = document.body && document.body.dataset ? document.body.dataset.placeId : '';
-    if (!id) return;
-    var pack = window.DV_PLACE_CONTENT && window.DV_PLACE_CONTENT[id];
     var lang = currentLang();
     restore();
-    if (!pack || !lang || lang === 'vi') return;
-    var map = pack[lang];
+    if (!lang || lang === 'vi') return;
+    var map = id
+      ? (window.DV_PLACE_CONTENT && window.DV_PLACE_CONTENT[id] && window.DV_PLACE_CONTENT[id][lang])
+      : mergedMap(lang);
     if (!map) return;
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', function () { walk(map); });
