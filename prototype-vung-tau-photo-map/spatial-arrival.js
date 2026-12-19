@@ -10,6 +10,10 @@
   const scene = Number.isInteger(angle) ? scenes[angle] : null;
   const point = scene?.points?.[id];
   let returning = null, panorama = null;
+  let shell = null;
+  if (params.get('embedded') === '1' && parent !== window) {
+    try { shell = parent.DAO_VIET_SPATIAL_SHELL || null; } catch {}
+  }
   const node = (tag, cls) => Object.assign(document.createElement(tag), {className:cls});
   const clamp = (n,min,max) => Math.max(min, Math.min(max,n));
   const xy = (x,y,s=1) => `translate3d(${x}px,${y}px,0) scale(${s})`;
@@ -36,12 +40,15 @@
       panorama.src = new URL('prototype-vung-tau-photo-map/' + scene.src, document.baseURI).href;
       panorama.decode?.().catch(() => {});
     }
-    back.addEventListener('click', event => {
+    back.addEventListener('click', async event => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       if (returning) { event.preventDefault(); return; }
       const hero = document.querySelector('#detail-media img, #static-intro .dv-detail-image img');
       if (motion.matches || !point || !panorama?.complete || !panorama.naturalWidth ||
-          !hero?.complete || !hero.naturalWidth || !Element.prototype.animate || !('onpagereveal' in window)) return;
+          !hero?.complete || !hero.naturalWidth || !Element.prototype.animate || (!shell && !('onpagereveal' in window))) {
+        if (shell) { event.preventDefault(); shell.close(window,false); }
+        return;
+      }
       const w = document.documentElement.clientWidth, h = document.documentElement.clientHeight;
       if (!w || !h) return;
       const overlay = node('div','dv-spatial dv-spatial-reverse');
@@ -62,7 +69,6 @@
       landing.src = hero.currentSrc || hero.src;
       landing.alt = '';
       if (id === 'hai-dang-vung-tau') landing.style.setProperty('--dv-subject','34%');
-      if (!original.complete || !original.naturalWidth || !landing.complete || !landing.naturalWidth) return;
       overlay.append(original,landing);
       event.preventDefault();
       const href = back.href;
@@ -71,8 +77,16 @@
         returning.committed = true;
         clearTimeout(returning.timer);
         returning.watchdog = setTimeout(reset,9000);
-        location.assign(href);
+        if (shell) shell.close(window,overlay.isConnected);
+        else location.assign(href);
       }};
+      const flight=returning;
+      const decoded = img => img.complete && img.naturalWidth ? Promise.resolve(true) :
+        img.decode?.().then(()=>Boolean(img.naturalWidth),()=>false) || Promise.resolve(false);
+      const ready=await Promise.race([Promise.all([decoded(original),decoded(landing)]).then(results=>results.every(Boolean)),
+        new Promise(resolve=>setTimeout(()=>resolve(false),380))]);
+      if (returning!==flight || flight.committed) return;
+      if (!ready) { flight.go(); return; }
       try {
         document.body.append(overlay);
         const animate = (el, frames, duration, delay=0, easing='cubic-bezier(.42,.04,.22,1)') =>
@@ -86,6 +100,32 @@
         returning.timer = setTimeout(() => returning?.go(),1740);
       } catch { returning.go(); }
     });
+  }
+  if (shell) {
+    window.DAO_VIET_EMBEDDED_RESET = reset;
+    // Keep true site actions in the main tab, and in-page citations inside the
+    // detail view without producing iframe history entries.
+    document.addEventListener('click', event => {
+      const link = event.target.closest?.('a[href]');
+      if (!link || link === back || event.defaultPrevented || event.button !== 0 ||
+          event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
+          link.target === '_blank' || link.hasAttribute('download')) return;
+      const url = new URL(link.href);
+      if (url.origin === location.origin && url.pathname === location.pathname && url.hash) {
+        event.preventDefault();
+        const target = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+        if (target) { const disclosure=target.closest('details'); if(disclosure) disclosure.open=true; target.scrollIntoView(); }
+      } else {
+        event.preventDefault();
+        parent.location.assign(url.href);
+      }
+    });
+    const hero = document.querySelector('#detail-media img, #static-intro .dv-detail-image img');
+    const ready = () => { if (hero?.naturalWidth && document.readyState==='complete') shell.ready(window,id); };
+    window.addEventListener('load',ready,{once:true});
+    if (hero?.decode) hero.decode().then(ready,()=>{});
+    else if (hero?.complete) ready();
+    else hero?.addEventListener('load',ready,{once:true});
   }
   window.addEventListener('pageshow', reset);
   window.addEventListener('resize', () => returning?.go());
