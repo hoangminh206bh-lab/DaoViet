@@ -102,6 +102,7 @@
       [/^Ảnh năm (\d{4})$/, 'Photo, $1'],
       [/^(.+) · Ảnh tư liệu (\d{4})$/, '$1 · Archive photo, $2'],
       [/^Dạo Việt · (\d+) điểm dừng$/, 'Dạo Việt · $1 stops'],
+      [/^Tổng các khoản đã có số liệu: chưa có số liệu · còn (\d+) mục chưa đủ số liệu\/đang rà soát$/, 'Total of items with figures: no figures yet · $1 items still need figures or are being checked'],
       [/^Tổng các khoản đã có số liệu: (.+) · còn (\d+) mục chưa đủ số liệu\/đang rà soát$/, 'Total of items with figures: $1 · $2 items still need figures or are being checked'],
     ],
     'zh-Hans': [
@@ -133,6 +134,7 @@
       [/^Ảnh năm (\d{4})$/, '$1 年照片'],
       [/^(.+) · Ảnh tư liệu (\d{4})$/, '$1 · 资料照片 $2'],
       [/^Dạo Việt · (\d+) điểm dừng$/, 'Dạo Việt · $1 个停留点'],
+      [/^Tổng các khoản đã có số liệu: chưa có số liệu · còn (\d+) mục chưa đủ số liệu\/đang rà soát$/, '已有数字的项目合计：暂无数字 · 还有 $1 项缺少数字或正在核对'],
       [/^Tổng các khoản đã có số liệu: (.+) · còn (\d+) mục chưa đủ số liệu\/đang rà soát$/, '已有数字的项目合计：$1 · 还有 $2 项缺少数字或正在核对'],
     ],
     ko: [
@@ -164,6 +166,7 @@
       [/^Ảnh năm (\d{4})$/, '$1년 사진'],
       [/^(.+) · Ảnh tư liệu (\d{4})$/, '$1 · 자료 사진 $2'],
       [/^Dạo Việt · (\d+) điểm dừng$/, 'Dạo Việt · $1개 지점'],
+      [/^Tổng các khoản đã có số liệu: chưa có số liệu · còn (\d+) mục chưa đủ số liệu\/đang rà soát$/, '숫자가 있는 항목 합계: 아직 숫자 없음 · $1개 항목은 아직 숫자가 없거나 확인 중'],
       [/^Tổng các khoản đã có số liệu: (.+) · còn (\d+) mục chưa đủ số liệu\/đang rà soát$/, '숫자가 있는 항목 합계: $1 · $2개 항목은 아직 숫자가 없거나 확인 중'],
     ],
     ja: [
@@ -195,6 +198,7 @@
       [/^Ảnh năm (\d{4})$/, '$1 年の写真'],
       [/^(.+) · Ảnh tư liệu (\d{4})$/, '$1 · 記録写真 $2'],
       [/^Dạo Việt · (\d+) điểm dừng$/, 'Dạo Việt · $1スポット'],
+      [/^Tổng các khoản đã có số liệu: chưa có số liệu · còn (\d+) mục chưa đủ số liệu\/đang rà soát$/, '数値のある項目の合計：数値なし · 残り $1 件は数値未入力または確認中'],
       [/^Tổng các khoản đã có số liệu: (.+) · còn (\d+) mục chưa đủ số liệu\/đang rà soát$/, '数値のある項目の合計：$1 · 残り $2 件は数値未入力または確認中'],
     ]
   };

@@ -1988,4 +1988,24 @@
  "Các lựa chọn cùng vùng được xếp theo sở thích và độ gần tham khảo. Pin không phải đường vào.": "同じ地域の候補は興味とおおよその近さで並びます。ピンは入口ではありません。",
  "chưa có số liệu": "数値なし"
 });
+  /* nhãn chủ đề ở lộ trình ven biển */
+  Object.assign(S["en"] || (S["en"] = {}), {
+ "Tam Thắng": "Tam Thắng tower",
+ "Bạch Dinh": "White Palace"
+});
+  /* nhãn chủ đề ở lộ trình ven biển */
+  Object.assign(S["zh-Hans"] || (S["zh-Hans"] = {}), {
+ "Tam Thắng": "三胜塔",
+ "Bạch Dinh": "白宫"
+});
+  /* nhãn chủ đề ở lộ trình ven biển */
+  Object.assign(S["ko"] || (S["ko"] = {}), {
+ "Tam Thắng": "땀탕 탑",
+ "Bạch Dinh": "백궁"
+});
+  /* nhãn chủ đề ở lộ trình ven biển */
+  Object.assign(S["ja"] || (S["ja"] = {}), {
+ "Tam Thắng": "タンタム塔",
+ "Bạch Dinh": "白宮"
+});
 })();
