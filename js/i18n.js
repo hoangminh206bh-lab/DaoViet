@@ -100,7 +100,9 @@
       [/^(.+) · (\d+) điểm dừng\. Cuộn để khám phá ảnh, câu chuyện và thông tin tham quan\.$/, '$1 · $2 stops. Scroll to explore photos, stories and visiting details.'],
       [/^ĐIỂM DỪNG (\d+)$/, 'STOP $1'],
       [/^Ảnh năm (\d{4})$/, 'Photo, $1'],
-      [/^(.+) · Ảnh tư liệu (\d{4})$/, '$1 · Archive photo, $2']
+      [/^(.+) · Ảnh tư liệu (\d{4})$/, '$1 · Archive photo, $2'],
+      [/^Dạo Việt · (\d+) điểm dừng$/, 'Dạo Việt · $1 stops'],
+      [/^Tổng các khoản đã có số liệu: (.+) · còn (\d+) mục chưa đủ số liệu\/đang rà soát$/, 'Total of items with figures: $1 · $2 items still need figures or are being checked'],
     ],
     'zh-Hans': [
       [/^Ngày (\d+)$/, '第 $1 天'], [/^NGÀY (\d+)$/, '第 $1 天'],
@@ -129,7 +131,9 @@
       [/^(.+) · (\d+) điểm dừng\. Cuộn để khám phá ảnh, câu chuyện và thông tin tham quan\.$/, '$1 · $2 个停留点。向下滚动查看照片、故事与参观信息。'],
       [/^ĐIỂM DỪNG (\d+)$/, '第 $1 站'],
       [/^Ảnh năm (\d{4})$/, '$1 年照片'],
-      [/^(.+) · Ảnh tư liệu (\d{4})$/, '$1 · 资料照片 $2']
+      [/^(.+) · Ảnh tư liệu (\d{4})$/, '$1 · 资料照片 $2'],
+      [/^Dạo Việt · (\d+) điểm dừng$/, 'Dạo Việt · $1 个停留点'],
+      [/^Tổng các khoản đã có số liệu: (.+) · còn (\d+) mục chưa đủ số liệu\/đang rà soát$/, '已有数字的项目合计：$1 · 还有 $2 项缺少数字或正在核对'],
     ],
     ko: [
       [/^Ngày (\d+)$/, '$1일차'], [/^NGÀY (\d+)$/, '$1일차'],
@@ -158,7 +162,9 @@
       [/^(.+) · (\d+) điểm dừng\. Cuộn để khám phá ảnh, câu chuyện và thông tin tham quan\.$/, '$1 · $2곳. 스크롤해서 사진, 이야기, 방문 정보를 살펴보세요.'],
       [/^ĐIỂM DỪNG (\d+)$/, '$1번 지점'],
       [/^Ảnh năm (\d{4})$/, '$1년 사진'],
-      [/^(.+) · Ảnh tư liệu (\d{4})$/, '$1 · 자료 사진 $2']
+      [/^(.+) · Ảnh tư liệu (\d{4})$/, '$1 · 자료 사진 $2'],
+      [/^Dạo Việt · (\d+) điểm dừng$/, 'Dạo Việt · $1개 지점'],
+      [/^Tổng các khoản đã có số liệu: (.+) · còn (\d+) mục chưa đủ số liệu\/đang rà soát$/, '숫자가 있는 항목 합계: $1 · $2개 항목은 아직 숫자가 없거나 확인 중'],
     ],
     ja: [
       [/^Ngày (\d+)$/, '$1日目'], [/^NGÀY (\d+)$/, '$1日目'],
@@ -187,7 +193,9 @@
       [/^(.+) · (\d+) điểm dừng\. Cuộn để khám phá ảnh, câu chuyện và thông tin tham quan\.$/, '$1 · $2 か所。スクロールして写真、物語、見学情報をご覧ください。'],
       [/^ĐIỂM DỪNG (\d+)$/, '立ち寄り $1'],
       [/^Ảnh năm (\d{4})$/, '$1 年の写真'],
-      [/^(.+) · Ảnh tư liệu (\d{4})$/, '$1 · 記録写真 $2']
+      [/^(.+) · Ảnh tư liệu (\d{4})$/, '$1 · 記録写真 $2'],
+      [/^Dạo Việt · (\d+) điểm dừng$/, 'Dạo Việt · $1スポット'],
+      [/^Tổng các khoản đã có số liệu: (.+) · còn (\d+) mục chưa đủ số liệu\/đang rà soát$/, '数値のある項目の合計：$1 · 残り $2 件は数値未入力または確認中'],
     ]
   };
   function byPattern(text) {
@@ -204,6 +212,12 @@
   function lookup(source) {
     const d = dict();
     if (d[source] !== undefined) return d[source];
+    // "12. Chợ đêm Đà Lạt": dịch phần sau số thứ tự, giữ nguyên số.
+    const numbered = /^(\d+\.\s*)(\S.*)$/.exec(source);
+    if (numbered) {
+      const inner = d[numbered[2]] !== undefined ? d[numbered[2]] : undefined;
+      if (inner !== undefined) return numbered[1] + inner;
+    }
     const pat = byPattern(source);
     if (pat !== undefined) return pat;
     const counted = /^(.+?)\s*\((\d+)\)$/.exec(source);

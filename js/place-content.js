@@ -114,7 +114,9 @@
     Object.keys(guide).forEach(function (pid) {
       var entry = guide[pid] && guide[pid][lang];
       var name = entry && entry[0];
-      var vi = viNames[pid];
+      // Tên gốc: ưu tiên dữ liệu vùng đang nạp, sau đó tới mục `vi` của chính
+      // data/international-guide.js (trang chủ, tour 3D không nạp dữ liệu vùng).
+      var vi = viNames[pid] || (guide[pid].vi && guide[pid].vi[0]);
       if (!name || !vi || vi === name) return;
       out[vi] = name;
       prefixNames.push([vi, name]);
