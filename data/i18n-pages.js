@@ -2008,4 +2008,36 @@
  "Tam Thắng": "タンタム塔",
  "Bạch Dinh": "白宮"
 });
+  /* tên vùng và nhãn địa hình */
+  Object.assign(S["en"] || (S["en"] = {}), {
+ "Đà Lạt": "Da Lat",
+ "Vũng Tàu": "Vung Tau",
+ "Núi Nhỏ": "Small Mountain",
+ "Núi Lớn": "Big Mountain",
+ "Mũi đá": "Headland"
+});
+  /* tên vùng và nhãn địa hình */
+  Object.assign(S["zh-Hans"] || (S["zh-Hans"] = {}), {
+ "Đà Lạt": "大叻",
+ "Vũng Tàu": "头顿",
+ "Núi Nhỏ": "小山",
+ "Núi Lớn": "大山",
+ "Mũi đá": "岩岬"
+});
+  /* tên vùng và nhãn địa hình */
+  Object.assign(S["ko"] || (S["ko"] = {}), {
+ "Đà Lạt": "달랏",
+ "Vũng Tàu": "붕따우",
+ "Núi Nhỏ": "작은 산",
+ "Núi Lớn": "큰 산",
+ "Mũi đá": "바위 곶"
+});
+  /* tên vùng và nhãn địa hình */
+  Object.assign(S["ja"] || (S["ja"] = {}), {
+ "Đà Lạt": "ダラット",
+ "Vũng Tàu": "ブンタウ",
+ "Núi Nhỏ": "ヌイニョー山（小山）",
+ "Núi Lớn": "ヌイロン山（大山）",
+ "Mũi đá": "岩の岬"
+});
 })();
