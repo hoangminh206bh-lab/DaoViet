@@ -18,6 +18,27 @@
   const markerButtons = [];
   let current = null;
   let available = false;
+  const detailLink = get('detail-link');
+  const stateParams = new URLSearchParams(location.search);
+  const initialState = history.state?.dvPhotoMap || {
+    place: stateParams.get('place'), angle: Number(stateParams.get('angle') || 0)
+  };
+  const initialAngle = Number.isInteger(initialState.angle) && scenes[initialState.angle] ? initialState.angle : 0;
+  scene = scenes[initialAngle];
+  const pilot = (place) => window.DAO_VIET_SPATIAL?.ids.has(place?.id);
+  const prefetched = new Set();
+  const warmDetail = () => {
+    if (!pilot(current) || !available || !pointOf(current.id) || motion.matches || navigator.connection?.saveData ||
+      /(^|-)2g$/.test(navigator.connection?.effectiveType || '')) return;
+    const url = new URL(detailLink.href);
+    url.searchParams.set('spatial','1');
+    if (prefetched.has(url.href)) return;
+    const prefetch = create('link');
+    prefetch.rel = 'prefetch';
+    prefetch.href = url.href;
+    prefetched.add(url.href);
+    document.head.append(prefetch);
+  };
   const create = (tag, className, text) => {
     const node = document.createElement(tag);
     if (className) node.className = className;
@@ -147,7 +168,13 @@
       if (media.license) credit.append(' · ', webLink(media.license, media.licenseUrl));
       if (media.year) credit.append(' · ' + media.year);
     }
-    get('detail-link').href = '../dia-danh/vung-tau/' + encodeURIComponent(place.id) + '.html';
+    const detailUrl = new URL('../dia-danh/vung-tau/' + encodeURIComponent(place.id) + '.html', document.baseURI);
+    if (pilot(place)) {
+      detailUrl.searchParams.set('from','photo-map');
+      detailUrl.searchParams.set('angle',String(scenes.indexOf(scene)));
+    }
+    detailLink.href = detailUrl.href;
+    if (pilot(place)) warmDetail();
     const planner = new URL('../lap-ke-hoach.html', document.baseURI);
     planner.searchParams.set('add', 'vung-tau:' + place.id);
     get('planner-link').href = planner.href;
@@ -283,6 +310,22 @@
     }
   }
   function setup() {
+    detailLink.addEventListener('click', (event) => {
+      if (!current || event.defaultPrevented || event.button !== 0 ||
+          event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      try {
+        history.replaceState({...history.state, dvPhotoMap:{
+          place:current.id, angle:scenes.indexOf(scene), y:scrollY,
+          collapsed:get('selected-body').hidden
+        }}, '');
+      } catch { /* A blocked history state must not block the link. */ }
+      if (available && pilot(current) && requestedScene === null && get('selected-title').textContent === current.name) {
+        window.DAO_VIET_SPATIAL.run({
+          event, link:detailLink, place:current, point:pointOf(current.id), viewport, camera, photo,
+          detail:get('place-img'), destination:detailLink.href
+        });
+      }
+    });
     reset.addEventListener('click', () => {
       selectPlace(null);
       get('stops').focus({preventScroll:true});
@@ -305,6 +348,20 @@
       get('angles').hidden = false;
     }
     makeStops(false);
+    const restore = data.places.find((place) => place.id === initialState.place);
+    if (restore) {
+      const media = placeMedia(restore);
+      const seq = request;
+      (media ? preload('../' + media.file) : Promise.resolve(null)).then((image) => {
+        if (request !== seq) return;
+        renderPlace(restore, null, media, image, true);
+        if (initialState.collapsed) toggleBody(false);
+        frame(true);
+        if (Number.isFinite(initialState.y)) requestAnimationFrame(() => {
+          if (request === seq) scrollTo({top:initialState.y,behavior:'instant'});
+        });
+      });
+    }
     if (!scene.src) { renderScene(); return; }
     const initial = photo;
     const finish = (ok) => {
