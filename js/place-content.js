@@ -52,7 +52,14 @@
     var node = walker.nextNode();
     while (node) {
       if (node.nodeType === 3) {
-        var hit = map[node.nodeValue.trim()];
+        var text = node.nodeValue.trim();
+        var hit = map[text];
+        // Bộ chọn điểm dừng của tour 3D đánh số "1. Tên địa danh": dịch phần tên,
+        // giữ nguyên số thứ tự.
+        if (hit === undefined) {
+          var numbered = /^(\d+\.\s*)(.+)$/.exec(text);
+          if (numbered && map[numbered[2]] !== undefined) hit = numbered[1] + map[numbered[2]];
+        }
         if (hit !== undefined) replaceText(node, hit);
       } else if (node.nodeType === 1) {
         for (var i = 0; i < ATTRS.length; i += 1) {
