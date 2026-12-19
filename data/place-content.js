@@ -822,5 +822,51 @@ window.DV_PLACE_CONTENT = {
    "Ảnh tư liệu năm 2012, mặt đứng nhà thờ Domaine de Marie.": "2012年资料照片，玛丽庄园教堂正立面。",
    "Mặt đứng nhà thờ màu hồng Domaine de Marie với cửa vòm và cầu thang": "粉色立面、拱窗与楼梯的玛丽庄园教堂"
   }
+ },
+ "chodem": {
+  "en": {
+   "Chợ đêm Đà Lạt họp gần Chợ Đà Lạt, dọc đường Nguyễn Thị Minh Khai. Khu này đông nhất khoảng 19 đến 21 giờ 30.": "The Đà Lạt night market sets up near Đà Lạt market along Nguyễn Thị Minh Khai street. It is busiest between about 19:00 and 21:30.",
+   "Đi một vòng xem các quầy rồi mới chọn món; hỏi giá trước khi gọi. Nếu đi nhóm đông hoặc có người lớn tuổi, thống nhất điểm hẹn trước khi tách ra.": "Walk once around the stalls before choosing; ask the price before ordering. In a large group, or with older companions, agree a meeting point before splitting up.",
+   "Giờ bán và giá món tùy từng quầy; hỏi giá trước khi mua. Phí gửi xe máy được ghi khoảng 10.000 đồng/lượt trong bài tháng 07/2026; mức này có thể thay đổi, hỏi lại tại điểm gửi xe.": "Stall hours and prices vary; ask before you buy. A July 2026 article recorded motorcycle parking at about VND 10,000 a time; that can change, so ask again at the parking spot.",
+   "Quầy hàng và món ăn": "Stalls and food",
+   "Đồ ăn vặt và đồ uống nóng nằm rải rác quanh chợ. Nên đi một vòng xem trước rồi mới chọn, và hỏi giá trước khi gọi món.": "Snacks and hot drinks are scattered around the market. Take a look around first, then choose, and ask the price before ordering.",
+   "Chợ Đà Lạt về đêm.": "Đà Lạt market at night.",
+   "Không gian Chợ Đà Lạt buổi tối": "Đà Lạt market in the evening",
+   "Ảnh tư liệu năm 2010, chợ đêm Đà Lạt.": "Archive photo, 2010: the Đà Lạt night market.",
+   "Đông người đi chợ đêm Đà Lạt dưới ánh đèn": "Crowds at the Đà Lạt night market under the lights"
+  },
+  "ja": {
+   "Chợ đêm Đà Lạt họp gần Chợ Đà Lạt, dọc đường Nguyễn Thị Minh Khai. Khu này đông nhất khoảng 19 đến 21 giờ 30.": "ダラットの夜市はダラット市場の近く、グエンティミンカイ通り沿いに立ちます。19時から21時30分ごろが最も混み合います。",
+   "Đi một vòng xem các quầy rồi mới chọn món; hỏi giá trước khi gọi. Nếu đi nhóm đông hoặc có người lớn tuổi, thống nhất điểm hẹn trước khi tách ra.": "まず一周して店を見てから選び、注文前に値段を確認しましょう。大人数のグループや高齢の方がいる場合は、別行動の前に待ち合わせ場所を決めておきましょう。",
+   "Giờ bán và giá món tùy từng quầy; hỏi giá trước khi mua. Phí gửi xe máy được ghi khoảng 10.000 đồng/lượt trong bài tháng 07/2026; mức này có thể thay đổi, hỏi lại tại điểm gửi xe.": "営業時間も料理の値段も店ごとに異なります。買う前に値段を確認してください。2026年7月の記事ではバイク駐輪代が1回約10,000ドンとありましたが、変わる可能性があるため駐輪場で確認してください。",
+   "Quầy hàng và món ăn": "屋台と食べ物",
+   "Đồ ăn vặt và đồ uống nóng nằm rải rác quanh chợ. Nên đi một vòng xem trước rồi mới chọn, và hỏi giá trước khi gọi món.": "軽食や温かい飲み物は市場の周りに点在しています。ひと回り見てから選び、注文前に値段を確認しましょう。",
+   "Chợ Đà Lạt về đêm.": "夜のダラット市場。",
+   "Không gian Chợ Đà Lạt buổi tối": "夕暮れのダラット市場",
+   "Ảnh tư liệu năm 2010, chợ đêm Đà Lạt.": "2010年の記録写真、ダラット夜市。",
+   "Đông người đi chợ đêm Đà Lạt dưới ánh đèn": "灯りの下、人でにぎわうダラット夜市"
+  },
+  "ko": {
+   "Chợ đêm Đà Lạt họp gần Chợ Đà Lạt, dọc đường Nguyễn Thị Minh Khai. Khu này đông nhất khoảng 19 đến 21 giờ 30.": "달랏 야시장은 달랏 시장 근처 응우옌티민카이 거리를 따라 열립니다. 19시부터 21시 30분쯤 가장 붐빕니다.",
+   "Đi một vòng xem các quầy rồi mới chọn món; hỏi giá trước khi gọi. Nếu đi nhóm đông hoặc có người lớn tuổi, thống nhất điểm hẹn trước khi tách ra.": "한 바퀴 둘러보고 메뉴를 고르세요. 주문 전에 값을 확인하세요. 여러 명이거나 어르신과 함께라면 흩어지기 전에 만날 곳을 정하세요.",
+   "Giờ bán và giá món tùy từng quầy; hỏi giá trước khi mua. Phí gửi xe máy được ghi khoảng 10.000 đồng/lượt trong bài tháng 07/2026; mức này có thể thay đổi, hỏi lại tại điểm gửi xe.": "영업 시간과 음식 값은 가게마다 다릅니다. 사기 전에 값을 확인하세요. 2026년 7월 기사에는 오토바이 주차비가 한 번에 약 10,000동으로 적혀 있었지만 바뀔 수 있으니 주차장에서 다시 확인하세요.",
+   "Quầy hàng và món ăn": "가게와 음식",
+   "Đồ ăn vặt và đồ uống nóng nằm rải rác quanh chợ. Nên đi một vòng xem trước rồi mới chọn, và hỏi giá trước khi gọi món.": "간식과 따뜻한 음료가 시장 곳곳에 흩어져 있습니다. 한 바퀴 먼저 둘러본 뒤 고르고, 주문 전에 값을 확인하세요.",
+   "Chợ Đà Lạt về đêm.": "밤의 달랏 시장.",
+   "Không gian Chợ Đà Lạt buổi tối": "저녁 무렵의 달랏 시장",
+   "Ảnh tư liệu năm 2010, chợ đêm Đà Lạt.": "2010년 자료 사진, 달랏 야시장.",
+   "Đông người đi chợ đêm Đà Lạt dưới ánh đèn": "불빛 아래 사람들로 붐비는 달랏 야시장"
+  },
+  "zh-Hans": {
+   "Chợ đêm Đà Lạt họp gần Chợ Đà Lạt, dọc đường Nguyễn Thị Minh Khai. Khu này đông nhất khoảng 19 đến 21 giờ 30.": "大叻夜市在大叻市场附近、沿阮氏明开街摆开，19点到21点30分左右最为热闹。",
+   "Đi một vòng xem các quầy rồi mới chọn món; hỏi giá trước khi gọi. Nếu đi nhóm đông hoặc có người lớn tuổi, thống nhất điểm hẹn trước khi tách ra.": "先绕一圈看看摊位再点单，点之前问清价格。人多或有长者同行时，分开逛之前先约好集合地点。",
+   "Giờ bán và giá món tùy từng quầy; hỏi giá trước khi mua. Phí gửi xe máy được ghi khoảng 10.000 đồng/lượt trong bài tháng 07/2026; mức này có thể thay đổi, hỏi lại tại điểm gửi xe.": "营业时间与价格各摊不同；购买前先问价。2026年7月的文章记录摩托车停车费约10,000越南盾一次；此项可能变动，请在停车处再次确认。",
+   "Quầy hàng và món ăn": "摊位与吃食",
+   "Đồ ăn vặt và đồ uống nóng nằm rải rác quanh chợ. Nên đi một vòng xem trước rồi mới chọn, và hỏi giá trước khi gọi món.": "小吃与热饮散布在市场周围。先转一圈看看，再作选择，点单前问清价格。",
+   "Chợ Đà Lạt về đêm.": "夜色中的大叻市场。",
+   "Không gian Chợ Đà Lạt buổi tối": "傍晚的大叻市场",
+   "Ảnh tư liệu năm 2010, chợ đêm Đà Lạt.": "2010年资料照片，大叻夜市。",
+   "Đông người đi chợ đêm Đà Lạt dưới ánh đèn": "灯光下人头攒动的大叻夜市"
+  }
  }
 };
