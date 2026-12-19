@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const ids = new Set(['bai-sau', 'hai-dang-vung-tau']);
+  const ids = new Set(['bai-sau', 'hai-dang-vung-tau', 'bach-dinh', 'bai-truoc', 'mui-nghinh-phong']);
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let active;
   const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
@@ -14,9 +14,9 @@
     active = null;
   }
   window.addEventListener('pageshow', () => {
-    const wasActive = Boolean(active);
+    const previousLink = active?.link;
     reset();
-    if (wasActive) document.getElementById('detail-link')?.focus({preventScroll:true});
+    previousLink?.focus({preventScroll:true});
   });
   window.addEventListener('pageswap', (event) => {
     if (!active?.committed) event.viewTransition?.skipTransition();
@@ -64,7 +64,7 @@
     caption.append(captionLabel,name);
 
     const cover = Math.max(w/picture.width,h/picture.height);
-    const zoom = Math.max(cover,Math.min(cover*1.16,photo.naturalWidth / picture.width * 1.12));
+    const zoom = Math.max(cover,Math.min(cover*1.85,Math.max(cover*1.24,photo.naturalWidth / picture.width * 1.30)));
     const aimX = clamp(w*.52 - point.x*picture.width*zoom,w-picture.width*zoom,0);
     const aimY = clamp(h*.48 - point.y*picture.height*zoom,h-picture.height*zoom,0);
     // If the panel is below the fold, open the real panorama without simulating
@@ -124,19 +124,19 @@
       const animate = (el, frames, duration, delay=0, easing=ease) =>
         el.animate(frames,{duration,delay,easing,fill:'both'});
       if (shown) animate(overlay,[{clipPath:`inset(${top}px ${w-right}px ${h-bottom}px ${left}px round 16px)`},
-        {clipPath:'inset(0px 0px 0px 0px round 0px)'}],900);
+        {clipPath:'inset(0px 0px 0px 0px round 0px)'}],1150);
       else animate(overlay,[{opacity:0},{opacity:1}],260);
-      animate(original,[{transform:start},{transform:xy(aimX,aimY,zoom)}],1120);
+      animate(original,[{transform:start},{transform:xy(aimX,aimY,zoom)}],1530,0,'cubic-bezier(.52,.05,.28,1)');
       for (const {pin,size,mx,my,fx,fy,selected} of marks) {
         const targetX = aimX+fx*picture.width*zoom, targetY = aimY+fy*picture.height*zoom;
         animate(pin,[{transform:xy(mx-size/2,my-size/2),opacity:1},
           {opacity:selected ? .95 : .12,offset:.34},
-          {transform:xy(targetX-size/2,targetY-size/2,selected?1.16:1),opacity:0}],selected ? 880 : 460);
+          {transform:xy(targetX-size/2,targetY-size/2,selected?1.16:1),opacity:0}],selected ? 1120 : 520);
       }
-      animate(landing,[{opacity:0,transform:'scale(1.035)'},{opacity:1,transform:'scale(1)'}],660,705);
-      animate(shade,[{opacity:0},{opacity:1}],520,830);
-      animate(caption,[{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'translateY(0)'}],470,935);
-      active.timer = setTimeout(() => active?.go(),Math.max(0,1510-(performance.now()-startTime)));
+      animate(landing,[{opacity:0,transform:'scale(1.035)'},{opacity:1,transform:'scale(1)'}],760,1120);
+      animate(shade,[{opacity:0},{opacity:1}],550,1300);
+      animate(caption,[{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'translateY(0)'}],470,1530);
+      active.timer = setTimeout(() => active?.go(),Math.max(0,2050-(performance.now()-startTime)));
     } catch {
       active.go();
     }
