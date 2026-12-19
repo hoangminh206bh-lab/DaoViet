@@ -24,6 +24,14 @@
       return;
     }
 
+    // Nếu địa danh đã có bản dịch đầy đủ (data/place-content.js) thì không cần
+    // khối tóm tắt ngắn nữa — tránh lặp nội dung trên cùng một trang.
+    const full = window.DV_PLACE_CONTENT && window.DV_PLACE_CONTENT[placeId] && window.DV_PLACE_CONTENT[placeId][lang];
+    if (full) {
+      if (existing) existing.remove();
+      return;
+    }
+
     const [name, summary, tip] = entry[lang];
     const box = existing || document.createElement('section');
     box.id = ID;

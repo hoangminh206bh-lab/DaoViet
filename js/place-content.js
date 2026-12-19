@@ -1,0 +1,95 @@
+/* Nội dung dài của trang địa danh, dịch theo từng địa danh.
+ *
+ * data/place-content.js giữ bản dịch dạng "câu tiếng Việt" -> "bản dịch" cho
+ * từng địa danh và từng ngôn ngữ. Tệp này thay chữ ngay trong trang đã render
+ * (cả trang Đà Lạt lẫn Vũng Tàu, vì hai bên dùng bộ render khác nhau) và trả lại
+ * nguyên bản khi người đọc quay về tiếng Việt.
+ */
+(function () {
+  'use strict';
+
+  var originals = new Map(); // node/attr -> giá trị gốc
+  var ATTRS = ['alt', 'title', 'aria-label'];
+  var off = false;
+
+  function currentLang() {
+    if (window.DV_I18N) return window.DV_I18N.lang;
+    var stored = '';
+    try { stored = localStorage.getItem('dao-viet.language') || ''; } catch (e) { stored = ''; }
+    var url = new URLSearchParams(location.search).get('lang');
+    return url || stored || 'vi';
+  }
+
+  function restore() {
+    originals.forEach(function (value, key) {
+      if (key.nodeType === 3) key.nodeValue = value;
+      else if (key.el && key.el.isConnected) key.el.setAttribute(key.attr, value);
+    });
+    originals.clear();
+  }
+
+  function replaceText(node, value) {
+    var raw = node.nodeValue;
+    var trimmed = raw.trim();
+    if (!trimmed) return;
+    var lead = raw.match(/^\s*/)[0];
+    var tail = raw.match(/\s*$/)[0];
+    originals.set(node, raw);
+    node.nodeValue = lead + value + tail;
+  }
+
+  function walk(map) {
+    var root = document.getElementById('main-content') || document.querySelector('main') || document.body;
+    if (!root) return;
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, {
+      acceptNode: function (node) {
+        if (node.nodeType === 1) {
+          return /^(SCRIPT|STYLE|CODE|PRE)$/.test(node.tagName) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+        }
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var node = walker.nextNode();
+    while (node) {
+      if (node.nodeType === 3) {
+        var hit = map[node.nodeValue.trim()];
+        if (hit !== undefined) replaceText(node, hit);
+      } else if (node.nodeType === 1) {
+        for (var i = 0; i < ATTRS.length; i += 1) {
+          var attr = ATTRS[i];
+          var value = node.getAttribute && node.getAttribute(attr);
+          if (value && map[value.trim()] !== undefined) {
+            originals.set({ el: node, attr: attr }, value);
+            node.setAttribute(attr, map[value.trim()]);
+          }
+        }
+      }
+      node = walker.nextNode();
+    }
+  }
+
+  function apply() {
+    if (off) return;
+    var id = document.body && document.body.dataset ? document.body.dataset.placeId : '';
+    if (!id) return;
+    var pack = window.DV_PLACE_CONTENT && window.DV_PLACE_CONTENT[id];
+    var lang = currentLang();
+    restore();
+    if (!pack || !lang || lang === 'vi') return;
+    var map = pack[lang];
+    if (!map) return;
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function () { walk(map); });
+      return;
+    }
+    walk(map);
+  }
+
+  // Hai bộ render dựng nội dung bằng JS sau khi trang tải xong.
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply);
+  else apply();
+  window.addEventListener('load', apply);
+  document.addEventListener('dv:language', apply);
+  // Nội dung có thể được dựng lại khi danh sách yêu thích thay đổi.
+  document.addEventListener('dv:favorites', apply);
+})();
