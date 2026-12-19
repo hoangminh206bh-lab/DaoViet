@@ -103,6 +103,18 @@
   }
   if (shell) {
     window.DAO_VIET_EMBEDDED_RESET = reset;
+    // Language switching is an actual site navigation, not an embedded route.
+    document.addEventListener('change', event => {
+      const select=event.target;
+      if (select.id !== 'dv-language-select' || !['en','zh-Hans','ko','ja'].includes(select.value)) return;
+      event.stopImmediatePropagation();
+      const url=new URL('international.html',document.baseURI);
+      url.searchParams.set('region','vung-tau');
+      url.searchParams.set('place',id);
+      url.searchParams.set('lang',select.value);
+      parent.location.assign(url.href);
+    },true);
+
     // Keep true site actions in the main tab, and in-page citations inside the
     // detail view without producing iframe history entries.
     document.addEventListener('click', event => {
