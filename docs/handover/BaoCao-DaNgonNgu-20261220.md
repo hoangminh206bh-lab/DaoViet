@@ -31,14 +31,16 @@ Nhánh `arena/64b563e4-daoviet`, tiếp từ checkpoint `5f3ce7a`. Không merge 
 | Planner: 3 bước, mọi nhãn, lựa chọn, cảnh báo, dự toán, chia sẻ, lưu cục bộ | Đủ 4 ngôn ngữ (≈130 chuỗi + mẫu câu có số) |
 | Liên hệ: nhãn, lựa chọn chủ đề, thông báo lỗi/thành công khi gửi | Đủ 4 ngôn ngữ |
 | Bản đồ ảnh Vũng Tàu: tiêu đề, góc nhìn, bộ lọc, panel, ghi công, “chưa định vị” | Đủ 4 ngôn ngữ |
-| Tour 3D Đà Lạt, hành trình ven biển, lướt 3D Vũng Tàu | Giao diện đủ 4 ngôn ngữ; tiêu đề cảnh và phụ đề ảnh là nội dung biên tập tiếng Việt |
-| 23 trang chi tiết | Giao diện + khối bản dịch ngắn đủ 4 ngôn ngữ; bài dài giữ tiếng Việt và có ghi chú |
+| Tour 3D Đà Lạt, hành trình ven biển, lướt 3D Vũng Tàu | Đủ 4 ngôn ngữ, gồm cả 23 địa danh trong tour và chương dẫn của lộ trình ven biển |
+| 23 trang chi tiết | Đủ 4 ngôn ngữ: câu dẫn, thông tin nhanh, toàn bộ mục nội dung, chú thích và alt ảnh |
 
 ## 3. Phần còn tiếng Việt (nói rõ, không tuyên bố khác)
 
-- Bài biên tập dài của 23 địa danh (trải nghiệm, chuẩn bị, nguồn) — bản dịch ngắn nằm ở đầu trang.
-- Tiêu đề cảnh trong tour 3D và phụ đề ảnh tư liệu.
-- Tên địa danh, tên tác giả, mã giấy phép, URL: giữ nguyên theo quy ước.
+- Tên địa danh, tên tác giả, mã giấy phép, URL: giữ nguyên theo quy ước (tên địa danh có thêm một
+  dòng phiên âm dưới H1 để đối chiếu).
+- Khối “Nguồn và ghi chú” giữ nguyên văn tiếng Việt: đây là trích dẫn/ghi công, không dịch.
+- Kiểm tra 21/12/2026: quét 30 URL × 4 ngôn ngữ, không còn câu tiếng Việt nào trong phần thân bài
+  ngoài hai loại trên.
 - `international.html` vẫn là bản hướng dẫn song ngữ riêng; website chính nay tự dịch tại chỗ.
 
 ## 3b. Sửa trong đợt rà soát cuối (20/12)
@@ -131,11 +133,14 @@ Kết quả: 0 vi phạm contrast ở 390, 768, 1366, 1440.
 - Chỉ ghi `localStorage` khi người đọc **thực sự chọn** ngôn ngữ (có `?lang=` hoặc đổi ô chọn).
   Mở trang hướng dẫn bằng tiếng Anh không còn kéo cả website sang tiếng Anh.
 
-### Nội dung dài 23 địa danh
-- Cơ chế mới: `data/place-content.js` + `js/place-content.js` (xem `BanDich-NoiDung-DiaDanh.md`).
-- Đã dịch đầy đủ: **Ga Đà Lạt**, **Thiền viện Trúc Lâm** (en · zh-Hans · ko · ja).
+### Nội dung dài 23 địa danh — xong 23/23
+- Cơ chế: `data/place-content.js` + `js/place-content.js` (xem `BanDich-NoiDung-DiaDanh.md`).
+- **23/23 địa danh × 4 ngôn ngữ**, 280 câu/địa danh/ngôn ngữ (25.760 cặp câu).
 - Tên địa danh đã dịch hiện dưới H1 để đối chiếu; khối tóm tắt ngắn tự ẩn khi đã có bản dịch đầy đủ.
-- 21 địa danh còn lại vẫn dùng khối tóm tắt + ghi chú "bản gốc tiếng Việt".
+- Tên địa danh trong câu dẫn (`"Tên · Ảnh tư liệu 2026"`, caption bản đồ, danh sách gợi ý) dịch
+  qua bảng `prefixNames`; tiếng Việt lấy từ `data/international-guide.js` (`places[id].vi[0]`) nên
+  trang chủ và các trang không nạp dữ liệu vùng vẫn hiện đúng tên gốc.
+- Nhãn đánh số (`"12. Chợ đêm Đà Lạt"`) được dịch phần chữ, giữ số thứ tự.
 
 ### Nhãn còn sót trong tour 3D và bản đồ
 - `ĐIỂM DỪNG 01`, `Ảnh năm 2026`, `X · Ảnh tư liệu 2026`, `Dạo Việt · Thành phố biển`,
@@ -151,3 +156,34 @@ Kết quả: 0 vi phạm contrast ở 390, 768, 1366, 1440.
 - Nút: cùng chiều cao 48px, cùng bán kính, bóng đổ mềm cho nút chính, ghost có nền mờ và viền sáng;
   mũi tên ↗ nhích nhẹ khi hover. "Khám phá tiếp" thành nút viên thuốc.
 - Điện thoại: bỏ quầng tối thừa ở đỉnh, ảnh tan dần vào nền thay vì cắt ngang, tiêu đề vùng nhỏ lại.
+
+### Sự cố đã sửa: mọi trang treo khi mở `?lang=en`
+- Triệu chứng: `index.html?lang=en`, `dalat.html?lang=en`… không phản hồi; bỏ `js/i18n.js` thì tải 185 ms.
+- Nguyên nhân: `MutationObserver` + `translateText()` ghi lại `nodeValue` **đúng bằng chuỗi cũ** khi
+  bản dịch trùng nguyên văn (khoá tự dịch `"Bạch Dinh": "Bạch Dinh"` trong `data/i18n-pages.js`) →
+  mutation mới → observer lặp vô hạn.
+- Cách sửa: (1) `js/i18n.js` bỏ qua khi `lead + bản dịch + tail === raw`; (2) xoá hai khoá tự dịch.
+- Quy ước mới: không tạo mục từ điển `"X": "X"`; khi thêm khoá phải kiểm bằng
+  `node -e` đếm số mục trùng nguyên văn.
+- Sau khi sửa: 5 trang chính tải 129–892 ms.
+
+### Nhãn và câu còn thiếu — bổ sung trong đợt này
+- Thêm mẫu cho `Dạo Việt · N điểm dừng`, `Tổng các khoản đã có số liệu: … · còn N mục…`,
+  `Trang này đưa bạn đi qua…`, nhãn chủ đề lộ trình ven biển (`Tam Thắng`, `Bạch Dinh`),
+  tên vùng (`Đà Lạt`, `Vũng Tàu`) và nhãn địa hình (`Núi Nhỏ`, `Núi Lớn`, `Mũi đá`).
+- `byPattern()` nay dịch luôn **nhóm bắt được** nếu nhóm đó có trong từ điển, nên
+  `"Đà Lạt · 15 điểm dừng…"` ra `"大叻 · 15 个停留点…"` thay vì để sót tên tiếng Việt.
+- Từ điển hiện có: `data/i18n-strings.js` + `data/i18n-pages.js` = **572 khoá en/ko/ja, 573 zh-Hans**
+  (gộp sau khi nạp hai tệp); `data/international-guide.js` 23 địa danh × 4 ngôn ngữ.
+
+### Kiểm thử đợt này
+- `scripts/check-*` + `scripts/test-*`: 20/20 PASS.
+- `scripts/qa-site-browser.cjs`: PASS 30 URL × 390×844 và 1440×900 — không lỗi JS, không 404 nội bộ,
+  không tràn ngang.
+- `scripts/qa-accessibility-browser.cjs`: PASS — axe-core 0 vi phạm critical/serious trên 32 trang × 2 cỡ.
+- Quét từ tiếng Việt: 30 URL (23 trang địa danh + 7 trang chính) × 4 ngôn ngữ = 120 lượt,
+  **0 trang còn câu tiếng Việt**, 0 lỗi JS.
+- Ảnh chụp kiểm thử (font CJK nhúng qua route nội bộ): `docs/handover/shots/` —
+  `home-1440-ja`, `dalat-list-en`, `vung-tau-list-zh`, `detail-dinh-ja`, `detail-bachdinh-ko`,
+  `coastal-ja`, `tour3d-zh`, `planner-ko`, `home-390`, `map-ko`, `detail-truclam-ja`,
+  `detail-ga-zh-390`.

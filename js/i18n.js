@@ -205,9 +205,13 @@
   function byPattern(text) {
     const list = PATTERNS[lang];
     if (!list) return undefined;
+    const d = dict();
+    /* Nhóm bắt được có thể là tên riêng ("Đà Lạt · 15 điểm dừng…"): dịch luôn
+       phần tên nếu từ điển có, còn lại giữ nguyên. */
+    const fill = (g) => (d[g] !== undefined ? d[g] : g);
     for (const [re, out] of list) {
       const m = text.match(re);
-      if (m) return out.replace(/\$(\d)/g, (w, i) => m[Number(i)] || '');
+      if (m) return out.replace(/\$(\d)/g, (w, i) => fill(m[Number(i)] || ''));
     }
     return undefined;
   }
