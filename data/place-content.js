@@ -544,5 +544,55 @@ window.DV_PLACE_CONTENT = {
    "Hồ Đa Thiện giữa thung lũng và những triền thông.": "山谷与松坡之间的多善湖。",
    "Toàn cảnh hồ Đa Thiện và rừng thông tại Thung lũng Tình Yêu": "爱之谷多善湖与松林全景"
   }
+ },
+ "tuyenlam": {
+  "en": {
+   "Hồ Tuyền Lâm nằm dưới Thiền viện Trúc Lâm trên núi Phụng Hoàng, mặt nước khoảng 350 ha. Từ năm 2017, khu du lịch quanh hồ được công nhận là khu du lịch quốc gia.": "Tuyền Lâm lake lies below Trúc Lâm monastery on Phụng Hoàng mountain, with about 350 ha of water. Since 2017 the area around it has been recognised as a national tourism site.",
+   "Mặt nước hồ khoảng 350 ha": "About 350 ha of water",
+   "Khu du lịch quốc gia quanh hồ rộng khoảng 2.900 ha, được công nhận năm 2017": "The national tourism area around the lake covers about 2,900 ha and was recognised in 2017",
+   "Chọn một điểm dừng được phép tiếp cận để ngắm hồ; tuyến thuyền, thời lượng và giá tùy đơn vị vận hành. Hỏi giá trước khi lên thuyền.": "Choose a spot where access is allowed to look over the lake; boat routes, duration and price depend on the operator. Ask the price before boarding.",
+   "Dịch vụ tại chỗ": "Services on site",
+   "Tuyến thuyền, điểm đón khách, thời lượng và giá do từng đơn vị vận hành quyết định; hỏi tại điểm mình chọn trước khi lên thuyền.": "Boat routes, pick-up points, duration and price are set by each operator; ask at the one you choose before boarding.",
+   "Hồ Tuyền Lâm.": "Tuyền Lâm lake.",
+   "Hồ Tuyền Lâm và núi rừng phía xa": "Tuyền Lâm lake with wooded hills beyond",
+   "Ảnh tư liệu năm 2011, Hồ Tuyền Lâm.": "Archive photo, 2011: Tuyền Lâm lake.",
+   "Mặt hồ Tuyền Lâm phản chiếu rừng thông và đồi núi xa": "The lake mirroring pine forest and distant hills"
+  },
+  "ja": {
+   "Hồ Tuyền Lâm nằm dưới Thiền viện Trúc Lâm trên núi Phụng Hoàng, mặt nước khoảng 350 ha. Từ năm 2017, khu du lịch quanh hồ được công nhận là khu du lịch quốc gia.": "トゥエンラム湖はフンホアン山のチュックラム禅院の下にあり、水面面積は約350haです。2017年から湖周辺は国の観光地に指定されています。",
+   "Mặt nước hồ khoảng 350 ha": "湖の水面は約350ha",
+   "Khu du lịch quốc gia quanh hồ rộng khoảng 2.900 ha, được công nhận năm 2017": "湖周辺の国立観光地は約2,900haで、2017年に指定",
+   "Chọn một điểm dừng được phép tiếp cận để ngắm hồ; tuyến thuyền, thời lượng và giá tùy đơn vị vận hành. Hỏi giá trước khi lên thuyền.": "立ち入りが認められた場所から湖を眺めましょう。船の航路や所要時間、料金は各事業者によります。乗る前に料金を確認してください。",
+   "Dịch vụ tại chỗ": "現地のサービス",
+   "Tuyến thuyền, điểm đón khách, thời lượng và giá do từng đơn vị vận hành quyết định; hỏi tại điểm mình chọn trước khi lên thuyền.": "航路、乗船場所、所要時間、料金は各運営者が決めています。選んだ場所で乗る前に確認してください。",
+   "Hồ Tuyền Lâm.": "トゥエンラム湖。",
+   "Hồ Tuyền Lâm và núi rừng phía xa": "トゥエンラム湖と遠くの山々",
+   "Ảnh tư liệu năm 2011, Hồ Tuyền Lâm.": "2011年の記録写真、トゥエンラム湖。",
+   "Mặt hồ Tuyền Lâm phản chiếu rừng thông và đồi núi xa": "松林と遠い山並みを映すトゥエンラム湖"
+  },
+  "ko": {
+   "Hồ Tuyền Lâm nằm dưới Thiền viện Trúc Lâm trên núi Phụng Hoàng, mặt nước khoảng 350 ha. Từ năm 2017, khu du lịch quanh hồ được công nhận là khu du lịch quốc gia.": "뚜옌럼 호수는 풍호앙 산 쭉럼 선원 아래에 있으며 수면 면적은 약 350ha입니다. 2017년부터 호수 주변은 국가 관광지로 지정되었습니다.",
+   "Mặt nước hồ khoảng 350 ha": "호수 수면 약 350ha",
+   "Khu du lịch quốc gia quanh hồ rộng khoảng 2.900 ha, được công nhận năm 2017": "호수 주변 국가 관광지는 약 2,900ha로 2017년에 지정",
+   "Chọn một điểm dừng được phép tiếp cận để ngắm hồ; tuyến thuyền, thời lượng và giá tùy đơn vị vận hành. Hỏi giá trước khi lên thuyền.": "출입이 허용된 지점에서 호수를 바라보세요. 배 노선과 소요 시간, 요금은 운영사마다 다릅니다. 타기 전에 요금을 확인하세요.",
+   "Dịch vụ tại chỗ": "현장 서비스",
+   "Tuyến thuyền, điểm đón khách, thời lượng và giá do từng đơn vị vận hành quyết định; hỏi tại điểm mình chọn trước khi lên thuyền.": "노선과 승선 장소, 소요 시간, 요금은 운영사가 정합니다. 선택한 곳에서 타기 전에 확인하세요.",
+   "Hồ Tuyền Lâm.": "뚜옌럼 호수.",
+   "Hồ Tuyền Lâm và núi rừng phía xa": "뚜옌럼 호수와 멀리 보이는 산",
+   "Ảnh tư liệu năm 2011, Hồ Tuyền Lâm.": "2011년 자료 사진, 뚜옌럼 호수.",
+   "Mặt hồ Tuyền Lâm phản chiếu rừng thông và đồi núi xa": "소나무 숲과 먼 산을 비추는 뚜옌럼 호수"
+  },
+  "zh-Hans": {
+   "Hồ Tuyền Lâm nằm dưới Thiền viện Trúc Lâm trên núi Phụng Hoàng, mặt nước khoảng 350 ha. Từ năm 2017, khu du lịch quanh hồ được công nhận là khu du lịch quốc gia.": "泉林湖位于凤凰山竹林禅院下方，水面约350公顷。自2017年起，湖区被列为国家级旅游区。",
+   "Mặt nước hồ khoảng 350 ha": "湖面约350公顷",
+   "Khu du lịch quốc gia quanh hồ rộng khoảng 2.900 ha, được công nhận năm 2017": "周边国家级旅游区约2,900公顷，2017年获认定",
+   "Chọn một điểm dừng được phép tiếp cận để ngắm hồ; tuyến thuyền, thời lượng và giá tùy đơn vị vận hành. Hỏi giá trước khi lên thuyền.": "请在允许进入的地点观赏湖面；船线与时长、价格由各经营者决定。上船前先问价。",
+   "Dịch vụ tại chỗ": "现场服务",
+   "Tuyến thuyền, điểm đón khách, thời lượng và giá do từng đơn vị vận hành quyết định; hỏi tại điểm mình chọn trước khi lên thuyền.": "船线、上船点、时长与价格由各家运营方决定；在你选的地点登船前先确认。",
+   "Hồ Tuyền Lâm.": "泉林湖。",
+   "Hồ Tuyền Lâm và núi rừng phía xa": "泉林湖与远处的山林",
+   "Ảnh tư liệu năm 2011, Hồ Tuyền Lâm.": "2011年资料照片，泉林湖。",
+   "Mặt hồ Tuyền Lâm phản chiếu rừng thông và đồi núi xa": "倒映松林与远山的泉林湖"
+  }
  }
 };
