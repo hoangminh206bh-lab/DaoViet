@@ -17,6 +17,7 @@
   const allButtons = [];
   const markerButtons = [];
   let current = null;
+  let renderedDetailImage = null;
   let available = false;
   const detailLink = get('detail-link');
   const stateParams = new URLSearchParams(location.search);
@@ -142,6 +143,9 @@
   }
   function renderPlace(place, sourceButton, media, img, immediate = false) {
     current = place;
+    // A failed decode can leave the previous image in the hidden figure.
+    // Only the image committed alongside this selection can enter the effect.
+    renderedDetailImage = place ? img : null;
     get('map-intro').hidden = Boolean(place);
     get('selection').hidden = !place;
     reset.hidden = !place;
@@ -322,7 +326,7 @@
       if (available && pilot(current) && requestedScene === null && get('selected-title').textContent === current.name) {
         window.DAO_VIET_SPATIAL.run({
           event, link:detailLink, place:current, point:pointOf(current.id), viewport, camera, photo,
-          detail:get('place-img'), destination:detailLink.href
+          detail:renderedDetailImage, destination:detailLink.href
         });
       }
     });
