@@ -13,6 +13,7 @@ exclude:
   - vendor/gems
   - vendor/ruby
   - prototype-trip-planner/vendor
+  - prototype-vung-tau-photo-map
   - README.md
   - docs
   - scripts

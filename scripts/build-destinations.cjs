@@ -20,8 +20,11 @@ for(const [from,to] of [
  ['src="stage3-utils.js?v=20261216-stage5"','src="prototype-trip-planner/stage3-utils.js?v=20261216-stage5"'],
  ['src="stage4-utils.js?v=20261216-stage5"','src="prototype-trip-planner/stage4-utils.js?v=20261216-stage5"'],
  ['src="planner.js?v=20261218-planner-ease1-lazymap1"','src="prototype-trip-planner/planner.js?v=20261218-planner-ease1-lazymap1"'],
- ['href="../css/language-switch.css?v=20261218"','href="css/language-switch.css?v=20261218"'],
- ['src="../js/language-switch.js?v=20261218"','src="js/language-switch.js?v=20261218"']
+ ['href="../css/i18n.css?v=20261220a"','href="css/i18n.css?v=20261220a"'],
+ ['src="../data/i18n-strings.js?v=20261220a"','src="data/i18n-strings.js?v=20261220a"'],
+ ['src="../js/i18n.js?v=20261220a"','src="js/i18n.js?v=20261220a"'],
+ ['src="../data/international-guide.js?v=20261216-i11"','src="data/international-guide.js?v=20261216-i11"'],
+ ['src="../js/detail-i18n.js?v=20261220c"','src="js/detail-i18n.js?v=20261220c"']
 ]){
  if(!plannerPage.includes(from)) throw new Error('Trip planner root-route rewrite is out of date: '+from);
  plannerPage=plannerPage.split(from).join(to);

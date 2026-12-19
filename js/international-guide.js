@@ -6,12 +6,17 @@
   const data=window.DV_INTERNATIONAL, search=new URLSearchParams(location.search);
   if(!data)return;
   const allowed=data.languages.map(x=>x[0]);
-  let language=search.get('lang');
+  const requested=search.get('lang');
+  // Chỉ ghi lựa chọn khi người đọc thực sự chọn ngôn ngữ (có ?lang= hoặc đổi ô chọn).
+  // Mở trang hướng dẫn không được ghi đè ngôn ngữ đang dùng của website.
+  let language=requested;
   if(!allowed.includes(language)||language==='vi'){
     let remembered;try{remembered=localStorage.getItem('dao-viet.language');}catch{}
     language=allowed.includes(remembered)&&remembered!=='vi'?remembered:'en';
   }
-  try{localStorage.setItem('dao-viet.language',language);}catch{}
+  if(allowed.includes(requested)&&requested!=='vi'){
+    try{localStorage.setItem('dao-viet.language',requested);}catch{}
+  }
   const t=data.ui[language], main=document.getElementById('intl-main'), nav=document.getElementById('intl-nav');
   document.documentElement.lang=language;
   const region=['dalat','vung-tau'].includes(search.get('region'))?search.get('region'):'';
@@ -51,6 +56,8 @@
     if(view==='favorites')return 'index.html#favorites-panel';
     return region?region+'.html':'index.html';
   }
+  // ?lang=vi là trang tiếng Việt, không phải bản dịch: đưa về đúng trang tương ứng.
+  if(search.get('lang')==='vi'){location.replace(viHref());return;}
   const languageSelect=document.getElementById('intl-language');
   languageSelect.value=language;languageSelect.setAttribute('aria-label',t.language);
   languageSelect.addEventListener('change',()=>{

@@ -47,138 +47,161 @@ window.DV_INTERNATIONAL = {
   // Each item: [localized name, short description, practical note]. IDs are the catalog IDs.
   places:{
     xuanhuong:{
+      vi: ["Hồ Xuân Hương"],
       en:['Xuan Huong Lake','A crescent-shaped lake in central Da Lat, with waterside walks.','Walking along the shore is free; ask operators about boat or carriage prices.'],
       'zh-Hans':['春香湖','位于大叻市中心的新月形湖泊，适合沿湖漫步。','湖畔步行免费，乘船或马车前请询价。'],
       ko:['쑤언흐엉 호수','달랏 중심부에 있는 초승달 모양의 호수로, 호숫가 산책에 좋습니다.','호숫가 산책은 무료이며 배와 마차 요금은 업체에 확인하세요.'],
       ja:['スアンフオン湖','ダラット中心部にある三日月形の湖。湖畔の散歩を楽しめます。','湖畔の散策は無料。ボートや馬車は利用前に料金を確認してください。']
     },
     lamvien:{
+      vi: ["Quảng trường Lâm Viên"],
       en:['Lam Vien Square','An open square by Xuan Huong Lake, marked by glass flower-shaped buildings.','Outdoor space is free; indoor services and event access can vary.'],
       'zh-Hans':['林园广场','春香湖旁的露天广场，以花朵造型玻璃建筑闻名。','室外区域免费；室内服务及活动的开放条件可能不同。'],
       ko:['럼비엔 광장','쑤언흐엉 호숫가의 야외 광장으로 꽃 모양 유리 건물이 특징입니다.','야외 공간은 무료이며 실내 시설과 행사 이용 조건은 달라질 수 있습니다.'],
       ja:['ラムヴィエン広場','スアンフオン湖畔にあり、花を模したガラス建築が目印です。','屋外広場は無料。屋内施設やイベントの利用条件は異なります。']
     },
     langbiang:{
+      vi: ["Núi Langbiang"],
       en:['Langbiang Mountain','Highland views and a mountain landscape associated with the K’Lang and H’Biang legend.','Bring warm clothing; check weather, entry fees and jeep operation before visiting.'],
       'zh-Hans':['朗比安山','与 K’Lang 和 H’Biang 传说相关的高原山景。','带保暖衣物，出发前确认天气、门票与吉普车运营情况。'],
       ko:['랑비앙산','K’Lang과 H’Biang 전설이 전해지는 고원 산악 경관입니다.','따뜻한 옷을 준비하고 날씨, 입장료와 지프 운행을 확인하세요.'],
       ja:['ランビアン山','K’Lang と H’Biang の伝説にちなんだ高原の山並みを眺められます。','防寒着を用意し、天候、入場料、ジープの運行を確認してください。']
     },
     caudat:{
+      vi: ["Đồi chè Cầu Đất"],
       en:['Cau Dat Tea Hills','Rows of tea plants follow the highland slopes southeast of Da Lat.','It is a working agricultural area; follow visitor paths and confirm access with the venue.'],
       'zh-Hans':['求地茶山','大叻东南部的高原坡地上分布着成片茶树。','此处仍是农业生产区，请走游客通道，并向具体场所确认入口。'],
       ko:['꺼우덧 차밭','달랏 남동쪽 고원 경사면을 따라 차나무 밭이 펼쳐집니다.','농업 생산 지역이므로 방문객 길을 이용하고 시설에 출입 가능 여부를 확인하세요.'],
       ja:['カウダット茶畑','ダラット南東の高原の斜面に茶畑が広がります。','農業の作業地域です。見学者用の道を利用し、施設に入口を確認してください。']
     },
     ga:{
+      vi: ["Ga Đà Lạt"],
       en:['Da Lat Railway Station','A historic railway station with a striking three-gabled facade.','Check station visiting hours, train schedules and ticket prices if travelling to Trai Mat.'],
       'zh-Hans':['大叻火车站','拥有三座尖顶山墙的历史火车站。','如乘车前往 Trại Mát，请确认参观时间、班次和票价。'],
       ko:['달랏 기차역','세 개의 뾰족한 지붕이 특징인 역사적 기차역입니다.','짜이맛행 열차를 이용하려면 관람 시간과 운행표, 요금을 확인하세요.'],
       ja:['ダラット駅','三つの切妻屋根が印象的な歴史ある鉄道駅です。','チャイマットへ乗車する場合は見学時間、時刻表と運賃を確認してください。']
     },
     dinh:{
+      vi: ["Dinh Bảo Đại (Dinh III)"],
       en:['Bao Dai Summer Palace (Palace III)','A royal residence surrounded by pine trees, with rooms illustrating life on the highlands.','Check current admission, parking and any costume rental charges at the site.'],
       'zh-Hans':['保大行宫（三号宫殿）','松林中的皇家宅邸，展室呈现高原皇室生活。','请现场确认门票、停车及服装租赁费用。'],
       ko:['바오다이 여름 궁전 (3궁전)','소나무 숲 속 왕실 별장으로 고원에서의 왕실 생활을 볼 수 있습니다.','현재 입장료, 주차비와 의상 대여비를 현장에서 확인하세요.'],
       ja:['バオダイ夏宮（第三宮殿）','松林に囲まれた王室の邸宅で、高原での王室生活を伝える展示があります。','現在の入場料、駐車料や衣装レンタル料は現地で確認してください。']
     },
     datanla:{
+      vi: ["Thác Datanla"],
       en:['Datanla Waterfall','A waterfall in the forest below Prenn Pass, with separately operated amusement activities.','Waterfall admission and alpine coaster tickets are not always bundled. Check the operator’s current prices and access.'],
       'zh-Hans':['达坦拉瀑布','位于 Prenn 山口下方森林中的瀑布，另有游乐项目。','瀑布门票与滑车票不一定包含在一起，请向运营方确认价格和开放情况。'],
       ko:['다딴라 폭포','프렌 고개 아래 숲에 자리한 폭포로 별도 놀이 시설도 있습니다.','폭포 입장권과 알파인 코스터 이용권이 항상 묶여 있지는 않습니다. 운영사에 요금과 이용 가능 여부를 확인하세요.'],
       ja:['ダタンラ滝','プレン峠の下の森にある滝で、別料金のアクティビティもあります。','滝の入場券とコースター券は常にセットではありません。運営者に料金・利用状況を確認してください。']
     },
     thunglungtinhyeu:{
+      vi: ["Thung lũng Tình Yêu"],
       en:['Valley of Love','A park with Da Thien Lake, pine woods, flowers and electric shuttles.','Check current tickets and shuttle times; some activities cost extra.'],
       'zh-Hans':['爱情谷','拥有 Da Thien 湖、松林、花园及电瓶车的旅游园区。','请确认门票与电瓶车班次，部分活动另收费。'],
       ko:['사랑의 계곡','다티엔 호수, 소나무 숲, 꽃밭과 전기 셔틀이 있는 관광 공원입니다.','현재 입장권과 셔틀 운행 시간을 확인하세요. 일부 체험은 별도 요금입니다.'],
       ja:['愛の谷','ダティエン湖、松林、花園、電動シャトルを備えた観光公園です。','入場券とシャトルの運行時間を確認してください。一部の体験は別料金です。']
     },
     truclam:{
+      vi: ["Thiền viện Trúc Lâm"],
       en:['Truc Lam Zen Monastery','An active Zen monastery on Phung Hoang Mountain above Tuyen Lam Lake.','Dress modestly, keep quiet and enter only areas open to visitors.'],
       'zh-Hans':['竹林禅院','宣林湖上方凤凰山上的在用禅修寺院。','衣着得体、保持安静，仅进入向游客开放的区域。'],
       ko:['죽림선원','뚜옌럼 호수 위 푹호앙산에 있는 현재 수행 중인 선원입니다.','단정한 복장을 하고 조용히 하며 방문객에게 개방된 구역만 이용하세요.'],
       ja:['チュックラム禅院','トゥエンラム湖を見下ろすフンホアン山にある現役の禅院です。','露出を控えた服装で静かにし、見学可能な区域だけに立ち入ってください。']
     },
     tuyenlam:{
+      vi: ["Hồ Tuyền Lâm"],
       en:['Tuyen Lam Lake','A broad lake beneath Truc Lam Monastery, surrounded by wooded shores.','Choose a permitted access point and confirm boat prices before boarding.'],
       'zh-Hans':['宣林湖','竹林禅院下方的大湖，四周林木环绕。','选择允许进入的湖畔地点，乘船前确认价格。'],
       ko:['뚜옌럼 호수','죽림선원 아래에 위치한 넓은 호수로 숲이 둘러싸고 있습니다.','출입 허용 지점을 선택하고 배에 타기 전 요금을 확인하세요.'],
       ja:['トゥエンラム湖','チュックラム禅院の下に広がり、林に囲まれた湖です。','立ち入り可能な湖畔を選び、乗船前に料金を確認してください。']
     },
     vuonhoa:{
+      vi: ["Vườn hoa thành phố Đà Lạt"],
       en:['Da Lat Flower Garden','A city garden showcasing flowers and ornamental plants.','Confirm current admission and opening hours at the ticket counter.'],
       'zh-Hans':['大叻城市花园','展示花卉与观赏植物的城市花园。','请在售票处确认现行门票与开放时间。'],
       ko:['달랏 시립 꽃 정원','꽃과 관상 식물을 전시하는 시립 정원입니다.','매표소에 현재 입장료와 운영 시간을 확인하세요.'],
       ja:['ダラット市花園','花や観賞植物が展示されている市内の庭園です。','チケット窓口で現在の入場料と営業時間を確認してください。']
     },
     nhathotho:{
+      vi: ["Nhà thờ Chính tòa Đà Lạt"],
       en:['Da Lat Cathedral','The active cathedral known locally for the rooster at the top of its bell tower.','Worship takes priority. Check the church schedule and respect services.'],
       'zh-Hans':['大叻主教座堂','当地俗称鸡教堂，钟楼顶部的公鸡标志很醒目。','礼拜优先，请确认教堂日程并尊重宗教仪式。'],
       ko:['달랏 대성당','종탑 꼭대기의 수탉 장식으로 잘 알려진 현재 사용 중인 대성당입니다.','미사와 예배가 우선입니다. 일정을 확인하고 종교 의식을 존중하세요.'],
       ja:['ダラット大聖堂','鐘楼の頂上にある雄鶏の飾りで知られる現役の大聖堂です。','礼拝が優先されます。教会の予定を確認し、儀式を尊重してください。']
     },
     linhphuoc:{
+      vi: ["Chùa Linh Phước"],
       en:['Linh Phuoc Pagoda','A temple in Trai Mat known for ceramic and glass mosaic decoration.','Respect worshippers; stairs are narrow and some areas may close during ceremonies.'],
       'zh-Hans':['灵福寺','位于 Trại Mát，以陶瓷和玻璃镶嵌装饰闻名的寺庙。','尊重礼佛者，部分楼梯狭窄，仪式期间可能限制进入。'],
       ko:['린푸억 사원','짜이맛에 있는 도자기·유리 모자이크 장식으로 유명한 사원입니다.','예불하는 사람을 존중하세요. 계단이 좁고 의식 중 일부 구역은 제한될 수 있습니다.'],
       ja:['リンフオック寺','チャイマットにある、陶磁器やガラスのモザイク装飾で知られる寺院です。','参拝者を尊重してください。階段は狭く、儀式中は一部に入れない場合があります。']
     },
     domainemarie:{
+      vi: ["Nhà thờ Domaine de Marie"],
       en:['Domaine de Marie Church','A pink hilltop church with steep roofs and distinctive round windows.','Check visiting and Mass times separately; keep quiet inside.'],
       'zh-Hans':['玛丽修道院教堂','山丘上的粉红教堂，以陡坡屋顶和圆窗为特色。','分别确认参观与弥撒时间，室内保持安静。'],
       ko:['도멘 드 마리 성당','가파른 지붕과 둥근 창이 특징인 언덕 위 분홍빛 성당입니다.','관람 시간과 미사 시간을 따로 확인하고 내부에서 조용히 하세요.'],
       ja:['ドメーヌ・ド・マリー教会','急勾配の屋根と丸窓が印象的な丘の上のピンク色の教会です。','見学時間とミサの時間は別に確認し、内部では静かにしてください。']
     },
     chodem:{
+      vi: ["Chợ đêm Đà Lạt"],
       en:['Da Lat Night Market','Evening food stalls and shops near Da Lat Market on Nguyen Thi Minh Khai Street.','Ask prices before ordering; agree on a meeting point if travelling in a group.'],
       'zh-Hans':['大叻夜市','靠近大叻市场、沿 Nguyễn Thị Minh Khai 街的夜间餐饮与商铺。','点餐前先询价，结伴出行请约定集合地点。'],
       ko:['달랏 야시장','달랏 시장 인근 응우옌티민카이 거리의 저녁 음식점과 노점입니다.','주문 전에 가격을 확인하고 단체 여행이라면 만날 장소를 정하세요.'],
       ja:['ダラット夜市','ダラット市場近く、グエンティミンカイ通りの夜の屋台と商店です。','注文前に価格を確認し、グループなら集合場所を決めておきましょう。']
     },
     'bai-sau':{
+      vi: ["Bãi Sau"],
       en:['Back Beach (Bai Sau)','An open seafront alongside Thuy Van Street and the coastal park.','Check warning flags and lifeguard instructions before entering the water; avoid unsafe conditions.'],
       'zh-Hans':['后滩','沿 Thùy Vân 路和海滨公园延伸的开阔海滩。','下水前查看警示旗并遵从救生员指引，避免危险的海况。'],
       ko:['백비치 (바이사우)','투이반 거리와 해안 공원을 따라 펼쳐진 열린 해변입니다.','입수 전 경고 깃발과 안전요원 안내를 확인하고 위험한 상태에서는 물에 들어가지 마세요.'],
       ja:['バックビーチ（バイサウ）','トゥイヴァン通りと海辺の公園に沿う開けた海岸です。','入水前に警告旗とライフガードの指示を確認し、危険な海況を避けてください。']
     },
     'thap-quang-truong-tam-thang':{
+      vi: ["Tháp và Quảng trường Tam Thắng"],
       en:['Tam Thang Tower and Square','A landmark tower and public square beside Back Beach.','Use open public paths and respect barriers and event restrictions.'],
-      'zh-Hans':['三胜塔与广场','后滩旁的地标塔与公共广场。','请走开放的公共通道，遵守围栏和活动限制。'],
-      ko:['땀탕 타워와 광장','백비치 옆의 랜드마크 타워와 공공 광장입니다.','개방된 통로를 이용하고 통제 구역 및 행사 안내를 지키세요.'],
-      ja:['タムタン塔と広場','バックビーチに隣接したランドマークの塔と公共広場です。','開放された公共通路を使い、立入制限やイベント規制に従ってください。']
+      'zh-Hans':['胜三塔与广场','后滩旁的地标塔与公共广场。','请走开放的公共通道，遵守围栏和活动限制。'],
+      ko:['탕땀 타워와 광장','백비치 옆의 랜드마크 타워와 공공 광장입니다.','개방된 통로를 이용하고 통제 구역 및 행사 안내를 지키세요.'],
+      ja:['タンタム塔と広場','バックビーチに隣接したランドマークの塔と公共広場です。','開放された公共通路を使い、立入制限やイベント規制に従ってください。']
     },
     'bach-dinh':{
+      vi: ["Bạch Dinh"],
       en:['White Palace (Villa Blanche)','A French-style villa on Lon Mountain, noted for white walls and arched windows.','Check visiting hours, the current ticket price and photography rules before going.'],
       'zh-Hans':['白宫（Villa Blanche）','大山坡上的法式别墅，以白墙和拱形窗闻名。','出发前确认开放时间、现行门票与拍照规定。'],
       ko:['백궁 (빌라 블랑슈)','누이런 산비탈의 프랑스식 별장으로 흰 벽과 아치형 창문이 특징입니다.','관람 시간, 현재 입장료와 촬영 규정을 확인하세요.'],
       ja:['白宮（ヴィラ・ブランシュ）','ヌイロン山の斜面にあるフランス風の別荘で、白い壁とアーチ窓が特徴です。','見学時間、現在の入場料、撮影ルールを確認してください。']
     },
     'bai-truoc':{
+      vi: ["Bãi Trước"],
       en:['Front Beach (Bai Truoc)','A bay between Lon and Nho Mountains, beside the city and Quang Trung Street.','Use open park paths and avoid any fenced-off areas.'],
       'zh-Hans':['前滩','位于大山与小山之间、毗邻市区和 Quang Trung 路的海湾。','请走开放的公园步道，避开围栏区域。'],
       ko:['프런트비치 (바이쯔옥)','누이런 산과 누이뇨 산 사이 시가지 및 꽝쭝 거리 인근의 만입니다.','개방된 공원 길을 이용하고 울타리로 통제된 곳을 피하세요.'],
       ja:['フロントビーチ（バイチュオック）','ヌイロン山とヌイニョ山の間にあり、市街地とクアンチュン通りに接する湾です。','開放された公園の道を歩き、立入制限区域を避けてください。']
     },
     'hai-dang-vung-tau':{
+      vi: ["Hải đăng Vũng Tàu"],
       en:['Vung Tau Lighthouse','A white lighthouse on Nho Mountain overlooking the coastal city.','The uphill road is steep and winding. Check access and drive carefully.'],
       'zh-Hans':['头顿灯塔','位于小山、俯瞰海滨城市的白色灯塔。','上山路坡陡弯多，请确认入口并谨慎行驶。'],
       ko:['붕따우 등대','해안 도시를 내려다보는 누이뇨 산 위의 흰 등대입니다.','오르막 도로는 가파르고 굽이칩니다. 출입 가능 여부를 확인하고 주의해서 이동하세요.'],
       ja:['ブンタウ灯台','海辺の市街地を見下ろすヌイニョ山の白い灯台です。','上り道は急でカーブが多いため、入口を確認し安全に移動してください。']
     },
     'mui-nghinh-phong':{
+      vi: ["Mũi Nghinh Phong"],
       en:['Nghinh Phong Cape','A rocky headland near the Christ statue, with views of the coastline.','Stay on permitted paths and avoid wet rocks, rain and strong wind.'],
       'zh-Hans':['迎风角','基督像附近伸向大海的岩石海角，可眺望海岸线。','请走允许通行的路线，避开湿滑岩石、雨天和强风。'],
       ko:['응인퐁 곶','그리스도상 근처 바다로 뻗은 바위 곶으로 해안선이 보입니다.','허용된 길로 이동하고 젖은 바위, 비와 강풍을 피하세요.'],
       ja:['ニンフォン岬','キリスト像近くの海へ突き出た岩の岬で、海岸線を眺められます。','通行可能な道を利用し、濡れた岩、雨や強風を避けてください。']
     },
     'tuong-chua-kito-vua':{
+      vi: ["Tượng Chúa Kitô Vua"],
       en:['Christ the King Statue','A hilltop religious monument reached by many stone steps.','Wear shoes with good grip and modest clothing. Interior access depends on the pilgrimage centre.'],
       'zh-Hans':['基督君王像','位于小山上的宗教纪念建筑，需经过多级石阶。','穿防滑鞋与得体衣物；能否进入雕像内部以朝圣中心安排为准。'],
       ko:['그리스도 왕상','누이뇨 산 위의 종교 기념물로 많은 돌계단을 올라야 합니다.','미끄럼 방지 신발과 단정한 복장을 준비하세요. 내부 출입은 순례 센터 안내에 따릅니다.'],
       ja:['キリスト王像','多くの石段を上った先にある丘の上の宗教的記念像です。','滑りにくい靴と露出を控えた服装をご用意ください。内部への入場は巡礼施設の案内に従ってください。']
     },
     'dinh-than-thang-tam':{
+      vi: ["Đình thần Thắng Tam"],
       en:['Thang Tam Communal House','A coastal community worship complex with distinct religious spaces.','Dress respectfully, speak quietly and ask permission before taking photos.'],
       'zh-Hans':['胜三神亭','海滨居民的信仰建筑群，包含不同祭祀空间。','衣着得体，轻声交谈，拍照前先征得同意。'],
       ko:['탕땀 공동 사당','해안 마을 주민의 신앙 시설로 서로 다른 제례 공간이 모여 있습니다.','단정한 복장으로 조용히 관람하고 촬영 전 허락을 받으세요.'],
