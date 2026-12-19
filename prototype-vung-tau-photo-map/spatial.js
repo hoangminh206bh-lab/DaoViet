@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const ids = new Set(['bai-sau', 'hai-dang-vung-tau', 'bach-dinh', 'bai-truoc', 'mui-nghinh-phong']);
+  const ids = new Set(['bai-sau', 'hai-dang-vung-tau', 'bach-dinh', 'bai-truoc', 'mui-nghinh-phong','dinh-than-thang-tam','thap-quang-truong-tam-thang','tuong-chua-kito-vua']);
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let active;
   const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
@@ -124,7 +124,7 @@
       img.decode?.().then(()=>Boolean(img.naturalWidth),()=>false) || Promise.resolve(false);
     async function startFlight() {
       const ready = await Promise.race([Promise.all([decoded(original),decoded(landing)]).then(results=>results.every(Boolean)),
-        new Promise(resolve=>setTimeout(()=>resolve(false),380))]);
+        new Promise(resolve=>setTimeout(()=>resolve(false),850))]);
       if (active !== flight || flight.committed) return;
       if (!ready) { flight.go(); return; }
       const startTime = performance.now();
