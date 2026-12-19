@@ -27,6 +27,30 @@
   const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEXTAREA', 'INPUT', 'CODE', 'PRE', 'KBD', 'SAMP', 'SVG']);
   const ATTRS = ['aria-label', 'title', 'placeholder', 'alt'];
 
+  /* Bộ chữ CJK: chỉ tải khi người đọc chọn tiếng Nhật/Hàn/Trung, và chỉ bộ chữ đó.
+     Google Fonts chia file theo unicode-range nên trình duyệt chỉ tải phần glyph cần dùng;
+     thiết bị đã có font hệ thống (macOS/Windows/Android) vẫn dùng font sẵn có trước. */
+  const FONT_URLS = {
+    ja: 'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap',
+    ko: 'https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap',
+    'zh-Hans': 'https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap'
+  };
+  let fontLink = null;
+  function loadFont(next) {
+    const href = FONT_URLS[next];
+    if (!href) {
+      if (fontLink) { fontLink.remove(); fontLink = null; }
+      return;
+    }
+    if (fontLink && fontLink.getAttribute('href') === href) return;
+    if (fontLink) fontLink.remove();
+    fontLink = document.createElement('link');
+    fontLink.rel = 'stylesheet';
+    fontLink.href = href;
+    fontLink.setAttribute('data-dv-cjk-font', next);
+    document.head.appendChild(fontLink);
+  }
+
   let lang = 'vi';
   let applying = false;
   const textOrigin = new WeakMap();   // textNode -> câu gốc
@@ -303,6 +327,7 @@
     lang = next;
     document.documentElement.lang = next === 'zh-Hans' ? 'zh-Hans' : next;
     document.documentElement.setAttribute('data-lang', next);
+    loadFont(next === 'vi' ? '' : next);
     if (next !== 'vi') {
       if (titleOrigin.value === null) titleOrigin.value = document.title;
       const titleHit = dict()[titleOrigin.value];
