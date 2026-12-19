@@ -96,7 +96,10 @@
       [/^Xem nguồn (\d+): (.+)$/, 'View source $1: $2'],
       [/^Khám phá (.+) — (\d+) địa danh$/, 'Explore $1 — $2 places'],
       [/^Mở hành trình 3D (.+)$/, 'Open the $1 3D journey'],
-      [/^(.+) · (\d+) điểm dừng\. Cuộn để khám phá ảnh, câu chuyện và thông tin tham quan\.$/, '$1 · $2 stops. Scroll to explore photos, stories and visiting details.']
+      [/^(.+) · (\d+) điểm dừng\. Cuộn để khám phá ảnh, câu chuyện và thông tin tham quan\.$/, '$1 · $2 stops. Scroll to explore photos, stories and visiting details.'],
+      [/^ĐIỂM DỪNG (\d+)$/, 'STOP $1'],
+      [/^Ảnh năm (\d{4})$/, 'Photo, $1'],
+      [/^(.+) · Ảnh tư liệu (\d{4})$/, '$1 · Archive photo, $2']
     ],
     'zh-Hans': [
       [/^Ngày (\d+)$/, '第 $1 天'], [/^NGÀY (\d+)$/, '第 $1 天'],
@@ -121,7 +124,10 @@
       [/^Xem nguồn (\d+): (.+)$/, '查看来源 $1：$2'],
       [/^Khám phá (.+) — (\d+) địa danh$/, '探索 $1 — $2 个地点'],
       [/^Mở hành trình 3D (.+)$/, '打开 $1 的 3D 之旅'],
-      [/^(.+) · (\d+) điểm dừng\. Cuộn để khám phá ảnh, câu chuyện và thông tin tham quan\.$/, '$1 · $2 个停留点。向下滚动查看照片、故事与参观信息。']
+      [/^(.+) · (\d+) điểm dừng\. Cuộn để khám phá ảnh, câu chuyện và thông tin tham quan\.$/, '$1 · $2 个停留点。向下滚动查看照片、故事与参观信息。'],
+      [/^ĐIỂM DỪNG (\d+)$/, '第 $1 站'],
+      [/^Ảnh năm (\d{4})$/, '$1 年照片'],
+      [/^(.+) · Ảnh tư liệu (\d{4})$/, '$1 · 资料照片 $2']
     ],
     ko: [
       [/^Ngày (\d+)$/, '$1일차'], [/^NGÀY (\d+)$/, '$1일차'],
@@ -146,7 +152,10 @@
       [/^Xem nguồn (\d+): (.+)$/, '출처 $1 보기: $2'],
       [/^Khám phá (.+) — (\d+) địa danh$/, '$1 둘러보기 — $2곳'],
       [/^Mở hành trình 3D (.+)$/, '$1 3D 여정 열기'],
-      [/^(.+) · (\d+) điểm dừng\. Cuộn để khám phá ảnh, câu chuyện và thông tin tham quan\.$/, '$1 · $2곳. 스크롤해서 사진, 이야기, 방문 정보를 살펴보세요.']
+      [/^(.+) · (\d+) điểm dừng\. Cuộn để khám phá ảnh, câu chuyện và thông tin tham quan\.$/, '$1 · $2곳. 스크롤해서 사진, 이야기, 방문 정보를 살펴보세요.'],
+      [/^ĐIỂM DỪNG (\d+)$/, '$1번 지점'],
+      [/^Ảnh năm (\d{4})$/, '$1년 사진'],
+      [/^(.+) · Ảnh tư liệu (\d{4})$/, '$1 · 자료 사진 $2']
     ],
     ja: [
       [/^Ngày (\d+)$/, '$1日目'], [/^NGÀY (\d+)$/, '$1日目'],
@@ -171,7 +180,10 @@
       [/^Xem nguồn (\d+): (.+)$/, '出典 $1 を見る：$2'],
       [/^Khám phá (.+) — (\d+) địa danh$/, '$1 を巡る — $2 か所'],
       [/^Mở hành trình 3D (.+)$/, '$1 の 3D の旅を開く'],
-      [/^(.+) · (\d+) điểm dừng\. Cuộn để khám phá ảnh, câu chuyện và thông tin tham quan\.$/, '$1 · $2 か所。スクロールして写真、物語、見学情報をご覧ください。']
+      [/^(.+) · (\d+) điểm dừng\. Cuộn để khám phá ảnh, câu chuyện và thông tin tham quan\.$/, '$1 · $2 か所。スクロールして写真、物語、見学情報をご覧ください。'],
+      [/^ĐIỂM DỪNG (\d+)$/, '立ち寄り $1'],
+      [/^Ảnh năm (\d{4})$/, '$1 年の写真'],
+      [/^(.+) · Ảnh tư liệu (\d{4})$/, '$1 · 記録写真 $2']
     ]
   };
   function byPattern(text) {

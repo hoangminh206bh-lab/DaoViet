@@ -1679,3 +1679,59 @@
  "Mở menu điều hướng": "ナビゲーションメニューを開く"
 });
 })();
+
+/* Bổ sung: nhãn vùng viết hoa thường trong HTML (CSS mới viết hoa khi hiển thị). */
+(function () {
+  if (!window.DV_I18N_STRINGS) return;
+  var S = window.DV_I18N_STRINGS.strings;
+  Object.assign(S["en"] || (S["en"] = {}), {
+ "Dạo Việt · Thành phố biển": "Dạo Việt · Coastal city",
+ "Dạo Việt · Cao nguyên": "Dạo Việt · Highlands"
+});
+  Object.assign(S["zh-Hans"] || (S["zh-Hans"] = {}), {
+ "Dạo Việt · Thành phố biển": "Dạo Việt · 海滨城市",
+ "Dạo Việt · Cao nguyên": "Dạo Việt · 高原"
+});
+  Object.assign(S["ko"] || (S["ko"] = {}), {
+ "Dạo Việt · Thành phố biển": "Dạo Việt · 해안 도시",
+ "Dạo Việt · Cao nguyên": "Dạo Việt · 고원"
+});
+  Object.assign(S["ja"] || (S["ja"] = {}), {
+ "Dạo Việt · Thành phố biển": "Dạo Việt · 海辺の町",
+ "Dạo Việt · Cao nguyên": "Dạo Việt · 高原"
+});
+})();
+
+/* Bổ sung: nhãn mục thực tế, phản hồi và ghi công. */
+(function () {
+  if (!window.DV_I18N_STRINGS) return;
+  var S = window.DV_I18N_STRINGS.strings;
+  Object.assign(S["en"] || (S["en"] = {}), {
+ "Điểm được khen": "What visitors praise",
+ "Điểm chưa hài lòng": "What visitors found lacking",
+ "Nguồn:": "Source:",
+ "Giấy phép:": "Licence:",
+ "Thông tin thực tế": "Practical details"
+});
+  Object.assign(S["zh-Hans"] || (S["zh-Hans"] = {}), {
+ "Điểm được khen": "好评之处",
+ "Điểm chưa hài lòng": "不足之处",
+ "Nguồn:": "来源：",
+ "Giấy phép:": "许可：",
+ "Thông tin thực tế": "实用信息"
+});
+  Object.assign(S["ko"] || (S["ko"] = {}), {
+ "Điểm được khen": "좋았던 점",
+ "Điểm chưa hài lòng": "아쉬웠던 점",
+ "Nguồn:": "출처:",
+ "Giấy phép:": "라이선스:",
+ "Thông tin thực tế": "실용 정보"
+});
+  Object.assign(S["ja"] || (S["ja"] = {}), {
+ "Điểm được khen": "評価されている点",
+ "Điểm chưa hài lòng": "物足りない点",
+ "Nguồn:": "出典：",
+ "Giấy phép:": "ライセンス：",
+ "Thông tin thực tế": "実用情報"
+});
+})();

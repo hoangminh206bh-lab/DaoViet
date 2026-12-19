@@ -8,6 +8,24 @@
 
   const ID = 'dv-detail-translation';
 
+
+  /* Tên địa danh đã dịch (nếu khác tên gốc), đặt ngay dưới H1 để đối chiếu. */
+  function addNameLine(lang, translatedName) {
+    if (!translatedName) return;
+    const heading = document.querySelector('h1');
+    if (!heading || !heading.parentNode) return;
+    let line = document.getElementById('dv-name-translation');
+    if (!line) {
+      line = document.createElement('p');
+      line.id = 'dv-name-translation';
+      line.className = 'dv-detail-name-translation';
+      line.lang = lang;
+      heading.after(line);
+    }
+    line.lang = lang;
+    line.textContent = translatedName;
+  }
+
   function render() {
     const i18n = window.DV_I18N;
     const data = window.DV_INTERNATIONAL;
@@ -21,6 +39,8 @@
     const lang = i18n.lang;
     if (lang === 'vi' || !entry || !entry[lang]) {
       if (existing) existing.remove();
+      const stale = document.getElementById('dv-name-translation');
+      if (stale) stale.remove();
       return;
     }
 
@@ -29,8 +49,10 @@
     const full = window.DV_PLACE_CONTENT && window.DV_PLACE_CONTENT[placeId] && window.DV_PLACE_CONTENT[placeId][lang];
     if (full) {
       if (existing) existing.remove();
+      addNameLine(lang, entry[lang][0]);
       return;
     }
+    addNameLine(lang, entry[lang][0]);
 
     const [name, summary, tip] = entry[lang];
     const box = existing || document.createElement('section');

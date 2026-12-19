@@ -50,6 +50,17 @@ body .vt-crumb-bar .dv-language{margin-left:8px}
   font-family:'Be Vietnam Pro','Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic',
     'Noto Sans JP','Source Han Sans JP',system-ui,sans-serif;
 }
+/* Tiêu đề dùng font serif cho chữ Latin; phần chữ Hán/Nhật/Hàn rơi xuống font hệ thống
+   cùng bộ chữ, để không phụ thuộc vào font serif mặc định của từng máy. */
+:lang(zh-Hans) :is(h1, h2, h3, h4, .eyebrow, .section-heading h2) {
+  font-family: 'Playfair Display', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', serif !important;
+}
+:lang(ko) :is(h1, h2, h3, h4, .eyebrow, .section-heading h2) {
+  font-family: 'Playfair Display', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', serif !important;
+}
+:lang(ja) :is(h1, h2, h3, h4, .eyebrow, .section-heading h2) {
+  font-family: 'Playfair Display', 'Hiragino Sans', 'Yu Gothic', 'Noto Sans JP', serif !important;
+}
 :lang(zh-Hans) h1, :lang(zh-Hans) h2, :lang(ko) h1, :lang(ko) h2, :lang(ja) h1, :lang(ja) h2{
   letter-spacing:.01em;
 }
@@ -80,4 +91,13 @@ body .vt-crumb-bar .dv-language{margin-left:8px}
   color: #a9b4c9;
   border-top: 1px solid rgba(255, 255, 255, .08);
   padding-top: 8px;
+}
+
+/* Tên địa danh đã dịch, đặt dưới tên gốc để người đọc đối chiếu. */
+.dv-detail-name-translation {
+  margin: .35rem 0 0;
+  font-size: clamp(.95rem, 1.3vw, 1.1rem);
+  letter-spacing: .02em;
+  color: #f6c453;
+  opacity: .95;
 }
