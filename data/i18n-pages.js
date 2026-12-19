@@ -1838,4 +1838,100 @@
  "Từ không gian thờ tự của cộng đồng làng biển đến dinh thự trên sườn Núi Lớn: quan sát sự khác biệt giữa mái ngói, sân đình và hàng cửa vòm.": "漁村の信仰の場からヌイロン山の山腹の邸宅まで、瓦屋根、境内の庭、アーチ窓の違いに注目してみましょう。",
  "Chọn một chủ đề để làm nổi các điểm trên bản đồ, rồi tiếp tục câu chuyện. Các số chỉ thứ tự nội dung, không phải tuyến đường đề xuất.": "テーマを選ぶと地図上の地点が強調されます。そのまま物語を続けてください。数字は内容の順序で、推奨ルートではありません。"
 });
+  /* lộ trình ven biển: nhãn chương và đoạn văn */
+  Object.assign(S["en"] || (S["en"] = {}), {
+ "Hải đăng": "Lighthouse",
+ "Tượng Chúa": "Christ statue",
+ "Tam Thắng": "Tam Thắng",
+ "Đình Thắng Tam": "Thang Tam house",
+ "Bãi Trước": "Front Beach",
+ "Bãi Sau": "Back Beach",
+ "Bạch Dinh": "Bạch Dinh",
+ "Trên cao · Núi Nhỏ": "Up high · Núi Nhỏ",
+ "Trên đỉnh Núi Nhỏ": "On the summit of Núi Nhỏ",
+ "Nơi đất gặp biển": "Where land meets sea",
+ "Dọc bờ biển phía đông": "Along the eastern shore",
+ "Phố gặp biển · Thùy Vân": "Town meets sea · Thùy Vân",
+ "Vịnh phía tây": "The western bay",
+ "Từ chân tháp nhìn lên, thân tháp trắng nổi bật trên nền trời. Rời tầm mắt khỏi ngọn đèn, sườn Núi Nhỏ mở ra những khoảng nhìn xuống thành phố biển.": "Look up from the foot of the tower and the white shaft stands out against the sky. Lift your eyes from the lamp and the slope of Núi Nhỏ opens views down over the seaside city.",
+ "Từ những bậc đá trên sườn núi, góc nhìn dần mở ra về phía biển. Đây cũng là nơi hành hương: hãy giữ yên tĩnh và xem nội quy trước khi lên tượng.": "From the stone steps on the mountainside the view gradually opens to the sea. This is also a place of pilgrimage: keep quiet and read the rules before climbing to the statue.",
+ "Tầm nhìn mở ra theo đường bờ: đất nhô về phía biển, sóng trắng đứt thành từng vệt trên dải đá. Đây là lúc nhìn đường nét của bờ, không chỉ nhìn ra chân trời.": "The view follows the shoreline: land reaching into the sea, white surf breaking in streaks across the rocks. This is the moment to look at the shape of the coast, not only at the horizon.",
+ "Ở phía biển mở, bãi cát và những mỏm đá gần Hòn Bà tạo nên hai nhịp rất khác nhau. Ảnh tư liệu ghi lại một góc bờ trước đợt chỉnh trang Thùy Vân; xem thông tin điểm đến trước khi ghé.": "On the open sea side, the sand and the outcrops near Hòn Bà set two very different rhythms. The archive photo shows the shore before the Thùy Vân upgrade; check the place details before you go.",
+ "Những trụ trắng của Tháp Tam Thắng đứng giữa không gian quảng trường. Nhìn từ phía phố rồi từ phía biển sẽ thấy dáng công trình thay đổi theo góc nhìn.": "The white columns of Tam Thắng tower stand in the open square. Look from the town side, then from the sea side, and the structure changes shape with the angle.",
+ "Qua sân và những mái ngói, câu chuyện của cư dân làng biển hiện ra qua không gian tín ngưỡng. Đây là nơi thờ tự đang hoạt động; ghé với sự tôn trọng và giữ yên tĩnh.": "Through the courtyard and tiled roofs, the story of the fishing community shows in its place of worship. This is an active shrine; visit with respect and keep quiet.",
+ "Nhìn từ Núi Lớn, bờ vịnh ôm sát những dãy phố và thuyền neo. Bức ảnh năm 2022 là một lát cắt của ký ức bờ biển, không phải thông báo hiện trạng công viên.": "Seen from Núi Lớn, the bay's edge hugs the rows of houses and the anchored boats. The 2022 photo is a slice of seaside memory, not a statement of the park's current condition.",
+ "Ở sườn Núi Lớn, nhịp khám phá chậm lại. Từ sân trước, có thể thấy hàng cửa vòm, lan can và các mặt của biệt thự trắng. Vịnh Bãi Trước nằm về phía dưới sườn đồi.": "On the slope of Núi Lớn the pace slows. From the forecourt you can see the row of arched windows, the balustrade and the several faces of the white mansion, with Bãi Trước bay below the hillside."
+});
+  /* lộ trình ven biển: nhãn chương và đoạn văn */
+  Object.assign(S["zh-Hans"] || (S["zh-Hans"] = {}), {
+ "Hải đăng": "灯塔",
+ "Tượng Chúa": "基督像",
+ "Tam Thắng": "三胜",
+ "Đình Thắng Tam": "胜三亭",
+ "Bãi Trước": "前滩",
+ "Bãi Sau": "后滩",
+ "Bạch Dinh": "白宫",
+ "Trên cao · Núi Nhỏ": "高处 · 小山",
+ "Trên đỉnh Núi Nhỏ": "小山之巅",
+ "Nơi đất gặp biển": "陆地与海相遇之处",
+ "Dọc bờ biển phía đông": "沿东侧海岸",
+ "Phố gặp biển · Thùy Vân": "城与海相接 · Thùy Vân",
+ "Vịnh phía tây": "西侧海湾",
+ "Từ chân tháp nhìn lên, thân tháp trắng nổi bật trên nền trời. Rời tầm mắt khỏi ngọn đèn, sườn Núi Nhỏ mở ra những khoảng nhìn xuống thành phố biển.": "从塔下仰望，白色塔身在天幕上格外分明。把目光从灯上移开，小山的坡面便展开几处俯瞰海滨城市的视野。",
+ "Từ những bậc đá trên sườn núi, góc nhìn dần mở ra về phía biển. Đây cũng là nơi hành hương: hãy giữ yên tĩnh và xem nội quy trước khi lên tượng.": "从山坡的石阶上，视野渐渐向海面展开。这里也是朝圣之地：请保持安静，登像前先看规定。",
+ "Tầm nhìn mở ra theo đường bờ: đất nhô về phía biển, sóng trắng đứt thành từng vệt trên dải đá. Đây là lúc nhìn đường nét của bờ, không chỉ nhìn ra chân trời.": "视野顺着海岸展开：陆地伸向海面，白浪在岩带上断成一道道。此刻不妨看海岸的线条，而不只是远望天际。",
+ "Ở phía biển mở, bãi cát và những mỏm đá gần Hòn Bà tạo nên hai nhịp rất khác nhau. Ảnh tư liệu ghi lại một góc bờ trước đợt chỉnh trang Thùy Vân; xem thông tin điểm đến trước khi ghé.": "在开阔的外海一侧，沙滩与婆岛附近的礁石形成两种截然不同的节奏。资料照片记录的是 Thùy Vân 整治前的一角海岸；前往前请先查看景点信息。",
+ "Những trụ trắng của Tháp Tam Thắng đứng giữa không gian quảng trường. Nhìn từ phía phố rồi từ phía biển sẽ thấy dáng công trình thay đổi theo góc nhìn.": "三胜塔的白色柱群立在广场之中。先从城市一侧看，再到海边一侧看，会发现建筑的轮廓随视角而变化。",
+ "Qua sân và những mái ngói, câu chuyện của cư dân làng biển hiện ra qua không gian tín ngưỡng. Đây là nơi thờ tự đang hoạt động; ghé với sự tôn trọng và giữ yên tĩnh.": "穿过庭院与瓦顶，渔村居民的故事在祭祀空间里显现。这里是仍在使用的祭祀场所，请怀着尊重前来并保持安静。",
+ "Nhìn từ Núi Lớn, bờ vịnh ôm sát những dãy phố và thuyền neo. Bức ảnh năm 2022 là một lát cắt của ký ức bờ biển, không phải thông báo hiện trạng công viên.": "从大山望去，湾岸紧贴着成排的房舍与停泊的船只。2022年的照片只是海岸记忆的一个切片，并不代表公园如今的状况。",
+ "Ở sườn Núi Lớn, nhịp khám phá chậm lại. Từ sân trước, có thể thấy hàng cửa vòm, lan can và các mặt của biệt thự trắng. Vịnh Bãi Trước nằm về phía dưới sườn đồi.": "在大山山坡上，探索的节奏慢了下来。从庭院可以看见拱窗、栏杆与白色宅邸的几个立面，前滩海湾就在坡下。"
+});
+  /* lộ trình ven biển: nhãn chương và đoạn văn */
+  Object.assign(S["ko"] || (S["ko"] = {}), {
+ "Hải đăng": "등대",
+ "Tượng Chúa": "그리스도상",
+ "Tam Thắng": "땀탕",
+ "Đình Thắng Tam": "탕땀 마을 당",
+ "Bãi Trước": "프론트 비치",
+ "Bãi Sau": "바이사우",
+ "Bạch Dinh": "박딘",
+ "Trên cao · Núi Nhỏ": "높은 곳 · 누이뇨 산",
+ "Trên đỉnh Núi Nhỏ": "누이뇨 산 정상",
+ "Nơi đất gặp biển": "땅이 바다를 만나는 곳",
+ "Dọc bờ biển phía đông": "동쪽 해안을 따라",
+ "Phố gặp biển · Thùy Vân": "도시가 바다를 만나는 곳 · 투이번",
+ "Vịnh phía tây": "서쪽 만",
+ "Từ chân tháp nhìn lên, thân tháp trắng nổi bật trên nền trời. Rời tầm mắt khỏi ngọn đèn, sườn Núi Nhỏ mở ra những khoảng nhìn xuống thành phố biển.": "탑 아래에서 올려다보면 하얀 탑신이 하늘을 배경으로 또렷합니다. 등불에서 시선을 내리면 누이뇨 산 비탈이 바다 도시를 내려다보는 몇 개의 시야를 열어 줍니다.",
+ "Từ những bậc đá trên sườn núi, góc nhìn dần mở ra về phía biển. Đây cũng là nơi hành hương: hãy giữ yên tĩnh và xem nội quy trước khi lên tượng.": "산비탈 돌계단을 오르면 시야가 서서히 바다 쪽으로 열립니다. 이곳은 순례지이기도 하니 조용히 하고 상에 오르기 전에 규정을 확인하세요.",
+ "Tầm nhìn mở ra theo đường bờ: đất nhô về phía biển, sóng trắng đứt thành từng vệt trên dải đá. Đây là lúc nhìn đường nét của bờ, không chỉ nhìn ra chân trời.": "시야가 해안선을 따라 열립니다. 땅이 바다로 뻗고, 흰 파도가 바위 지대 위에서 줄무늬로 부서집니다. 지평선만 보지 말고 해안의 선을 살펴볼 시간입니다.",
+ "Ở phía biển mở, bãi cát và những mỏm đá gần Hòn Bà tạo nên hai nhịp rất khác nhau. Ảnh tư liệu ghi lại một góc bờ trước đợt chỉnh trang Thùy Vân; xem thông tin điểm đến trước khi ghé.": "탁 트인 바다 쪽에서 모래사장과 혼바 근처의 바위들은 서로 다른 두 리듬을 만듭니다. 자료 사진은 투이번 거리 정비 전 해안의 한 모습이며, 방문 전에 장소 정보를 확인하세요.",
+ "Những trụ trắng của Tháp Tam Thắng đứng giữa không gian quảng trường. Nhìn từ phía phố rồi từ phía biển sẽ thấy dáng công trình thay đổi theo góc nhìn.": "땀탕 탑의 흰 기둥들이 광장 한가운데 서 있습니다. 도시 쪽에서 본 뒤 바다 쪽에서 보면 구조물의 모습이 각도에 따라 달라집니다.",
+ "Qua sân và những mái ngói, câu chuyện của cư dân làng biển hiện ra qua không gian tín ngưỡng. Đây là nơi thờ tự đang hoạt động; ghé với sự tôn trọng và giữ yên tĩnh.": "마당과 기와지붕을 지나면 어촌 주민의 이야기가 제례 공간을 통해 드러납니다. 지금도 예배가 이루어지는 곳이니 존중하는 마음으로 조용히 방문하세요.",
+ "Nhìn từ Núi Lớn, bờ vịnh ôm sát những dãy phố và thuyền neo. Bức ảnh năm 2022 là một lát cắt của ký ức bờ biển, không phải thông báo hiện trạng công viên.": "누이런 산에서 보면 만의 가장자리가 늘어선 집들과 정박한 배들을 감싸 안습니다. 2022년 사진은 해안 기억의 한 조각일 뿐, 공원의 현재 상태를 알리는 자료가 아닙니다.",
+ "Ở sườn Núi Lớn, nhịp khám phá chậm lại. Từ sân trước, có thể thấy hàng cửa vòm, lan can và các mặt của biệt thự trắng. Vịnh Bãi Trước nằm về phía dưới sườn đồi.": "누이런 산 비탈에서는 걸음이 느려집니다. 앞뜰에서 아치 창과 난간, 하얀 저택의 여러 면을 볼 수 있고, 비탈 아래로 프론트 비치 만이 펼쳐집니다."
+});
+  /* lộ trình ven biển: nhãn chương và đoạn văn */
+  Object.assign(S["ja"] || (S["ja"] = {}), {
+ "Hải đăng": "灯台",
+ "Tượng Chúa": "キリスト像",
+ "Tam Thắng": "タンタム",
+ "Đình Thắng Tam": "タンタムの祠",
+ "Bãi Trước": "フロントビーチ",
+ "Bãi Sau": "バイサウ",
+ "Bạch Dinh": "バックディン",
+ "Trên cao · Núi Nhỏ": "高み · ヌイニョー山",
+ "Trên đỉnh Núi Nhỏ": "ヌイニョー山の頂にて",
+ "Nơi đất gặp biển": "陸が海に出会う場所",
+ "Dọc bờ biển phía đông": "東の海岸沿い",
+ "Phố gặp biển · Thùy Vân": "町が海に出会う · トゥイヴァン",
+ "Vịnh phía tây": "西の湾",
+ "Từ chân tháp nhìn lên, thân tháp trắng nổi bật trên nền trời. Rời tầm mắt khỏi ngọn đèn, sườn Núi Nhỏ mở ra những khoảng nhìn xuống thành phố biển.": "塔の足元から見上げると、白い塔身が空を背景にくっきり浮かびます。灯りから目を移すと、ヌイニョー山の山腹が海辺の町を見下ろす眺めを開いてくれます。",
+ "Từ những bậc đá trên sườn núi, góc nhìn dần mở ra về phía biển. Đây cũng là nơi hành hương: hãy giữ yên tĩnh và xem nội quy trước khi lên tượng.": "山腹の石段を上ると、視界が少しずつ海へ開けていきます。ここは巡礼の場所でもあるので、静かにし、像に上る前に規則を確認してください。",
+ "Tầm nhìn mở ra theo đường bờ: đất nhô về phía biển, sóng trắng đứt thành từng vệt trên dải đá. Đây là lúc nhìn đường nét của bờ, không chỉ nhìn ra chân trời.": "視界は海岸線に沿って開けます。陸が海へ突き出し、白い波が岩の帯の上で筋になって砕けます。水平線だけでなく、岸の線を見る時間です。",
+ "Ở phía biển mở, bãi cát và những mỏm đá gần Hòn Bà tạo nên hai nhịp rất khác nhau. Ảnh tư liệu ghi lại một góc bờ trước đợt chỉnh trang Thùy Vân; xem thông tin điểm đến trước khi ghé.": "開けた海側では、砂浜とホンバー付近の岩場がまったく異なる二つのリズムを作っています。写真はトゥイヴァン通り整備前の岸辺の一コマなので、訪れる前にスポット情報を確認してください。",
+ "Những trụ trắng của Tháp Tam Thắng đứng giữa không gian quảng trường. Nhìn từ phía phố rồi từ phía biển sẽ thấy dáng công trình thay đổi theo góc nhìn.": "タンタム塔の白い柱が広場の空間に立っています。町側から、そして海側から眺めると、角度によって構造物の姿が変わって見えます。",
+ "Qua sân và những mái ngói, câu chuyện của cư dân làng biển hiện ra qua không gian tín ngưỡng. Đây là nơi thờ tự đang hoạt động; ghé với sự tôn trọng và giữ yên tĩnh.": "境内と瓦屋根を通して、漁村の人々の物語が信仰の空間に表れます。現役の祭祀の場なので、敬意をもって静かに訪れてください。",
+ "Nhìn từ Núi Lớn, bờ vịnh ôm sát những dãy phố và thuyền neo. Bức ảnh năm 2022 là một lát cắt của ký ức bờ biển, không phải thông báo hiện trạng công viên.": "ヌイロン山から見ると、湾の縁が並ぶ家々と停泊する船を抱き込んでいます。2022年の写真は海辺の記憶の一片であり、公園の現在の様子を示すものではありません。",
+ "Ở sườn Núi Lớn, nhịp khám phá chậm lại. Từ sân trước, có thể thấy hàng cửa vòm, lan can và các mặt của biệt thự trắng. Vịnh Bãi Trước nằm về phía dưới sườn đồi.": "ヌイロン山の山腹では歩みがゆっくりになります。前庭からはアーチ窓、手すり、白い邸宅のいくつもの面が見え、丘の下にフロントビーチの湾が広がります。"
+});
 })();

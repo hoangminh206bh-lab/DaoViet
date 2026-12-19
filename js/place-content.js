@@ -60,6 +60,16 @@
           var numbered = /^(\d+\.\s*)(.+)$/.exec(text);
           if (numbered && map[numbered[2]] !== undefined) hit = numbered[1] + map[numbered[2]];
         }
+        // Chú thích ảnh dạng "Tên địa danh · Ảnh tư liệu 2012": dịch phần tên.
+        if (hit === undefined) {
+          for (var n = 0; n < prefixNames.length; n += 1) {
+            var vi = prefixNames[n][0];
+            if (text.indexOf(vi + ' · ') === 0) {
+              hit = prefixNames[n][1] + text.slice(vi.length);
+              break;
+            }
+          }
+        }
         if (hit !== undefined) replaceText(node, hit);
       } else if (node.nodeType === 1) {
         for (var i = 0; i < ATTRS.length; i += 1) {
@@ -79,8 +89,11 @@
      nên gộp bản dịch của mọi địa danh lại. Thêm cả tên địa danh đã dịch
      (data/international-guide.js) để thẻ địa danh không còn tên tiếng Việt.
      Trang chi tiết vẫn chỉ dùng gói của chính nó để phần tên hiển thị đúng. */
+  var prefixNames = [];   // [[tên tiếng Việt, bản dịch]] cho chú thích "Tên · Ảnh tư liệu 2012"
+
   function mergedMap(lang) {
     var out = Object.create(null);
+    prefixNames = [];
     var all = window.DV_PLACE_CONTENT || {};
     Object.keys(all).forEach(function (pid) {
       var pack = all[pid] && all[pid][lang];
@@ -104,7 +117,9 @@
       var vi = viNames[pid];
       if (!name || !vi || vi === name) return;
       out[vi] = name;
+      prefixNames.push([vi, name]);
     });
+    prefixNames.sort(function (a, b) { return b[0].length - a[0].length; });
     return out;
   }
 
