@@ -14,6 +14,24 @@ window.DV_I18N_STRINGS = {
   ],
   strings: {
     en: {
+
+      /* trang chi tiết: nhãn thực tế, liên kết bản đồ, gợi ý */
+      'Tìm theo tên địa danh; kiểm tra đúng vị trí trước khi đi.': 'Check the place name; verify the exact spot before you go.',
+      'Chỉ đường trên Google Maps': 'Directions on Google Maps',
+      '← Quay lại hành trình 3D': '← Back to the 3D tour',
+      'Xác nhận trước khi đi': 'Confirm before you go',
+      'Thông tin tham khảo': 'Reference information',
+      'Tham khảo': 'Reference',
+      'Gợi ý của Dạo Việt': 'Tip from Dạo Việt',
+      'Giờ mở cửa': 'Opening hours',
+      'Vé và giá': 'Tickets and prices',
+      'Ưu đãi và mức vé khác': 'Other tickets and concessions',
+      'Quy định và chi phí': 'Rules and costs',
+      'Đi lại và tiếp cận': 'Getting there and access',
+      'Lưu ý an toàn': 'Safety notes',
+      'Thời gian tham quan': 'Suggested duration',
+      'Thông tin thực tế': 'Practical information',
+      'Các nguồn ghi số 4–6 hoặc 6 Trần Phú; xác nhận địa chỉ trước khi đi.': 'Sources give numbers 4–6 or 6 Trần Phú; confirm the address before you go.',
       /* thanh điều hướng & chân trang */
       'Đi chậm, nhìn kỹ': 'Slow down, look closer',
       'Đi chậm, nhìn kỹ.': 'Slow down, look closer.',
@@ -159,6 +177,24 @@ window.DV_I18N_STRINGS = {
     },
 
     'zh-Hans': {
+
+      /* trang chi tiết: nhãn thực tế, liên kết bản đồ, gợi ý */
+      'Tìm theo tên địa danh; kiểm tra đúng vị trí trước khi đi.': '按地名搜索；出发前请核对准确位置。',
+      'Chỉ đường trên Google Maps': '在 Google 地图上查路线',
+      '← Quay lại hành trình 3D': '← 返回 3D 游览',
+      'Xác nhận trước khi đi': '出发前请确认',
+      'Thông tin tham khảo': '参考资料',
+      'Tham khảo': '参考',
+      'Gợi ý của Dạo Việt': 'Dạo Việt 小建议',
+      'Giờ mở cửa': '开放时间',
+      'Vé và giá': '门票与价格',
+      'Ưu đãi và mức vé khác': '其他票种与优惠',
+      'Quy định và chi phí': '规定与费用',
+      'Đi lại và tiếp cận': '交通与到达',
+      'Lưu ý an toàn': '安全提示',
+      'Thời gian tham quan': '建议游览时长',
+      'Thông tin thực tế': '实用信息',
+      'Các nguồn ghi số 4–6 hoặc 6 Trần Phú; xác nhận địa chỉ trước khi đi.': '各来源记为 4—6 号或陈富街 6 号；出发前请核对地址。',
       'Đi chậm, nhìn kỹ': '慢下来，仔细看',
       'Đi chậm, nhìn kỹ.': '慢下来，仔细看。',
       'Dạo Việt — Đi chậm, nhìn kỹ.': 'Dạo Việt — 慢下来，仔细看。',
@@ -296,6 +332,24 @@ window.DV_I18N_STRINGS = {
     },
 
     ko: {
+
+      /* trang chi tiết: nhãn thực tế, liên kết bản đồ, gợi ý */
+      'Tìm theo tên địa danh; kiểm tra đúng vị trí trước khi đi.': '지명으로 검색한 뒤 방문 전에 정확한 위치를 확인하세요.',
+      'Chỉ đường trên Google Maps': 'Google 지도에서 길찾기',
+      '← Quay lại hành trình 3D': '← 3D 여행으로 돌아가기',
+      'Xác nhận trước khi đi': '방문 전 확인',
+      'Thông tin tham khảo': '참고 정보',
+      'Tham khảo': '참고',
+      'Gợi ý của Dạo Việt': 'Dạo Việt의 팁',
+      'Giờ mở cửa': '운영 시간',
+      'Vé và giá': '입장료와 요금',
+      'Ưu đãi và mức vé khác': '그 밖의 표와 할인',
+      'Quy định và chi phí': '규정과 비용',
+      'Đi lại và tiếp cận': '교통과 접근',
+      'Lưu ý an toàn': '안전 유의',
+      'Thời gian tham quan': '권장 관람 시간',
+      'Thông tin thực tế': '실용 정보',
+      'Các nguồn ghi số 4–6 hoặc 6 Trần Phú; xác nhận địa chỉ trước khi đi.': '자료마다 4~6번 또는 쩐푸 거리 6번으로 적혀 있습니다. 방문 전에 주소를 확인하세요.',
       'Đi chậm, nhìn kỹ': '천천히 걷고, 자세히 보기',
       'Đi chậm, nhìn kỹ.': '천천히 걷고, 자세히 보세요.',
       'Dạo Việt — Đi chậm, nhìn kỹ.': 'Dạo Việt — 천천히 걷고, 자세히 보세요.',
@@ -433,6 +487,24 @@ window.DV_I18N_STRINGS = {
     },
 
     ja: {
+
+      /* trang chi tiết: nhãn thực tế, liên kết bản đồ, gợi ý */
+      'Tìm theo tên địa danh; kiểm tra đúng vị trí trước khi đi.': '地名で検索し、出発前に正確な位置を確認してください。',
+      'Chỉ đường trên Google Maps': 'Google マップで経路を表示',
+      '← Quay lại hành trình 3D': '← 3D ツアーに戻る',
+      'Xác nhận trước khi đi': '出発前に確認を',
+      'Thông tin tham khảo': '参考情報',
+      'Tham khảo': '参考',
+      'Gợi ý của Dạo Việt': 'Dạo Việt のひとこと',
+      'Giờ mở cửa': '開館時間',
+      'Vé và giá': '入場料と料金',
+      'Ưu đãi và mức vé khác': 'その他の券と割引',
+      'Quy định và chi phí': '規則と費用',
+      'Đi lại và tiếp cận': 'アクセス',
+      'Lưu ý an toàn': '安全上の注意',
+      'Thời gian tham quan': '見学の目安時間',
+      'Thông tin thực tế': '実用情報',
+      'Các nguồn ghi số 4–6 hoặc 6 Trần Phú; xác nhận địa chỉ trước khi đi.': '資料により4〜6番、またはチャンフー通り6番とされています。出発前に住所を確認してください。',
       'Đi chậm, nhìn kỹ': 'ゆっくり歩いて、よく見る',
       'Đi chậm, nhìn kỹ.': 'ゆっくり歩いて、よく見ましょう。',
       'Dạo Việt — Đi chậm, nhìn kỹ.': 'Dạo Việt — ゆっくり歩いて、よく見ましょう。',

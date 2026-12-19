@@ -144,9 +144,9 @@ window.DV_INTERNATIONAL = {
     },
     'thap-quang-truong-tam-thang':{
       en:['Tam Thang Tower and Square','A landmark tower and public square beside Back Beach.','Use open public paths and respect barriers and event restrictions.'],
-      'zh-Hans':['三胜塔与广场','后滩旁的地标塔与公共广场。','请走开放的公共通道，遵守围栏和活动限制。'],
-      ko:['땀탕 타워와 광장','백비치 옆의 랜드마크 타워와 공공 광장입니다.','개방된 통로를 이용하고 통제 구역 및 행사 안내를 지키세요.'],
-      ja:['タムタン塔と広場','バックビーチに隣接したランドマークの塔と公共広場です。','開放された公共通路を使い、立入制限やイベント規制に従ってください。']
+      'zh-Hans':['胜三塔与广场','后滩旁的地标塔与公共广场。','请走开放的公共通道，遵守围栏和活动限制。'],
+      ko:['탕땀 타워와 광장','백비치 옆의 랜드마크 타워와 공공 광장입니다.','개방된 통로를 이용하고 통제 구역 및 행사 안내를 지키세요.'],
+      ja:['タンタム塔と広場','バックビーチに隣接したランドマークの塔と公共広場です。','開放された公共通路を使い、立入制限やイベント規制に従ってください。']
     },
     'bach-dinh':{
       en:['White Palace (Villa Blanche)','A French-style villa on Lon Mountain, noted for white walls and arched windows.','Check visiting hours, the current ticket price and photography rules before going.'],
