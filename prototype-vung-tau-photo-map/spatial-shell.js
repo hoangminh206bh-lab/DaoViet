@@ -8,7 +8,7 @@
   document.head.prepend(base);
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const entries = new Map();
-  const ids = new Set(['bai-sau','hai-dang-vung-tau','bach-dinh','bai-truoc','mui-nghinh-phong']);
+  const ids = new Set(['bai-sau','hai-dang-vung-tau','bach-dinh','bai-truoc','mui-nghinh-phong','dinh-than-thang-tam','thap-quang-truong-tam-thang','tuong-chua-kito-vua']);
   let shown = null, opening = false, closing = false, previousFocus = null, previousOverflow = '';
   let mapNodes = [];
   const delay = ms => new Promise(resolve => setTimeout(resolve,ms));
@@ -71,7 +71,7 @@
     return entry;
   }
   function warm(hrefs) {
-    if (navigator.connection?.saveData || /(^|-)2g$/.test(navigator.connection?.effectiveType || '') || shown || opening) return;
+    if (navigator.connection?.saveData || /(^|-)2g$/.test(navigator.connection?.effectiveType || '') || shown || opening || document.querySelector('.dv-spatial')) return;
     const wanted = hrefs.map(canonical).filter(Boolean);
     for (const entry of entries.values()) if (!wanted.some(t=>t.key===entry.key)) remove(entry);
     for (const href of hrefs.slice(0,2)) prepare(href);
@@ -111,9 +111,17 @@
       entry.frame.contentWindow.scrollTo(0,0);
       entry.frame.contentDocument.querySelector('#detail-main')?.focus({preventScroll:true});
     } catch {}
-    if (overlay && !motion.matches && overlay.animate) {
+    if (!motion.matches) {
       try {
-        await overlay.animate([{opacity:1},{opacity:0}],{duration:260,fill:'both',easing:'ease-out'}).finished;
+        if (overlay?.animate) {
+          await overlay.animate([{opacity:1},{opacity:0}],{duration:260,fill:'both',easing:'ease-out'}).finished;
+        } else {
+          // A missing/slow image must not make navigation cut abruptly.
+          const animation = entry.frame.animate([
+            {opacity:0,transform:'scale(1.065)'},{opacity:1,transform:'scale(1)'}
+          ],{duration:720,easing:'cubic-bezier(.2,.65,.25,1)',fill:'both'});
+          await animation.finished; animation.cancel();
+        }
       } catch {}
     }
     opening=false;
@@ -132,11 +140,13 @@
     setMapHidden(false);
     previousFocus?.focus({preventScroll:true});
   }
-  async function close(frameWindow, animate=true) {
+  async function close(frameWindow, fullFlight=true, pop=false) {
     if (!shown || shown.frame.contentWindow !== frameWindow || closing) return false;
     closing=true;
-    if (animate && !motion.matches) {
-      try { await shown.frame.animate([{opacity:1},{opacity:0}],{duration:260,fill:'both',easing:'ease-out'}).finished; }
+    if (!motion.matches) {
+      try { await shown.frame.animate(fullFlight ?
+        [{opacity:1},{opacity:0}] : [{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(1.065)'}],
+        {duration:fullFlight?260:720,fill:'both',easing:'ease-in-out'}).finished; }
       catch {}
     }
     if (shown) {
@@ -144,12 +154,12 @@
       hideNow();
     }
     closing=false;
-    if (history.state?.dvSpatialDetail) history.back();
+    if (!pop && history.state?.dvSpatialDetail) history.back();
     return true;
   }
   window.addEventListener('popstate', async event => {
     const href=event.state?.dvSpatialDetail;
-    if (!href) { hideNow(); return; }
+    if (!href) { if(shown && !closing) await close(shown.frame.contentWindow,false,true); return; }
     if (shown) hideNow();
     if (!(await open(href,{push:false}))) location.replace(href);
   });
