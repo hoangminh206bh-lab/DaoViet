@@ -71,7 +71,8 @@
       [/^Kéo để sắp xếp (.+); dùng phím mũi tên lên hoặc xuống$/, 'Drag to reorder $1; or use the up and down arrow keys'],
       [/^Xem nguồn (\d+): (.+)$/, 'View source $1: $2'],
       [/^Khám phá (.+) — (\d+) địa danh$/, 'Explore $1 — $2 places'],
-      [/^Mở hành trình 3D (.+)$/, 'Open the $1 3D journey']
+      [/^Mở hành trình 3D (.+)$/, 'Open the $1 3D journey'],
+      [/^(.+) · (\d+) điểm dừng\. Cuộn để khám phá ảnh, câu chuyện và thông tin tham quan\.$/, '$1 · $2 stops. Scroll to explore photos, stories and visiting details.']
     ],
     'zh-Hans': [
       [/^Ngày (\d+)$/, '第 $1 天'], [/^NGÀY (\d+)$/, '第 $1 天'],
@@ -95,7 +96,8 @@
       [/^Kéo để sắp xếp (.+); dùng phím mũi tên lên hoặc xuống$/, '拖动以排序 $1；也可使用上下方向键'],
       [/^Xem nguồn (\d+): (.+)$/, '查看来源 $1：$2'],
       [/^Khám phá (.+) — (\d+) địa danh$/, '探索 $1 — $2 个地点'],
-      [/^Mở hành trình 3D (.+)$/, '打开 $1 的 3D 之旅']
+      [/^Mở hành trình 3D (.+)$/, '打开 $1 的 3D 之旅'],
+      [/^(.+) · (\d+) điểm dừng\. Cuộn để khám phá ảnh, câu chuyện và thông tin tham quan\.$/, '$1 · $2 个停留点。向下滚动查看照片、故事与参观信息。']
     ],
     ko: [
       [/^Ngày (\d+)$/, '$1일차'], [/^NGÀY (\d+)$/, '$1일차'],
@@ -119,7 +121,8 @@
       [/^Kéo để sắp xếp (.+); dùng phím mũi tên lên hoặc xuống$/, '$1 순서 바꾸기: 끌어서 옮기거나 위아래 화살표 키를 사용하세요'],
       [/^Xem nguồn (\d+): (.+)$/, '출처 $1 보기: $2'],
       [/^Khám phá (.+) — (\d+) địa danh$/, '$1 둘러보기 — $2곳'],
-      [/^Mở hành trình 3D (.+)$/, '$1 3D 여정 열기']
+      [/^Mở hành trình 3D (.+)$/, '$1 3D 여정 열기'],
+      [/^(.+) · (\d+) điểm dừng\. Cuộn để khám phá ảnh, câu chuyện và thông tin tham quan\.$/, '$1 · $2곳. 스크롤해서 사진, 이야기, 방문 정보를 살펴보세요.']
     ],
     ja: [
       [/^Ngày (\d+)$/, '$1日目'], [/^NGÀY (\d+)$/, '$1日目'],
@@ -143,7 +146,8 @@
       [/^Kéo để sắp xếp (.+); dùng phím mũi tên lên hoặc xuống$/, '$1 をドラッグして並べ替え。上下の矢印キーも使えます'],
       [/^Xem nguồn (\d+): (.+)$/, '出典 $1 を見る：$2'],
       [/^Khám phá (.+) — (\d+) địa danh$/, '$1 を巡る — $2 か所'],
-      [/^Mở hành trình 3D (.+)$/, '$1 の 3D の旅を開く']
+      [/^Mở hành trình 3D (.+)$/, '$1 の 3D の旅を開く'],
+      [/^(.+) · (\d+) điểm dừng\. Cuộn để khám phá ảnh, câu chuyện và thông tin tham quan\.$/, '$1 · $2 か所。スクロールして写真、物語、見学情報をご覧ください。']
     ]
   };
   function byPattern(text) {

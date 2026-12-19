@@ -100,3 +100,15 @@ Kết quả: 0 vi phạm contrast ở 390, 768, 1366, 1440.
 1. Mở `data/i18n-pages.js`, thêm cặp `'Câu tiếng Việt': 'bản dịch'` vào đúng ngôn ngữ.
 2. Nếu câu có số thay đổi, thêm quy tắc vào `PATTERNS` trong `js/i18n.js`.
 3. Kiểm tra nhanh: mở trang với `?lang=ja`, xem chữ còn tiếng Việt không.
+
+## 8. Font chữ CJK và ảnh chụp kiểm thử
+
+- Không nhúng font CJK vào site (mỗi bộ chữ Hán/Nhật/Hàn 8–40 MB). `css/i18n.css` khai báo chuỗi dự phòng
+  theo hệ điều hành: `"Noto Sans JP", "Hiragino Sans", "Yu Gothic", Meiryo` cho tiếng Nhật;
+  `"Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic"` cho tiếng Hàn;
+  `"Noto Sans SC", "PingFang SC", "Microsoft YaHei"` cho tiếng Trung giản thể. Thiết bị thật có sẵn các font này.
+- Máy kiểm thử (Linux tối giản) **không có font CJK**, nên ảnh chụp mặc định hiện ô vuông. Các ảnh trong
+  `docs/handover/shots/` được chụp lại với font Noto tải riêng cho môi trường kiểm thử (không đưa vào site)
+  để kiểm tra bố cục khi chữ Nhật/Hàn/Trung dài ra: `planner-ja-1366.png`, `home-ja-390.png`,
+  `map-ko-1366.png`, `detail-zh-1366.png`, `tour-ja-390.png`.
+- Kết luận bố cục: không tràn ngang, không cắt chữ ở 390 px; tiêu đề Nhật xuống dòng đúng.
