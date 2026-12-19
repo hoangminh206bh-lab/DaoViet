@@ -1282,5 +1282,71 @@ window.DV_PLACE_CONTENT = {
    "Ảnh tư liệu Tượng Chúa Kitô Vua, chụp năm 2013.": "基督君王像资料照片，2013年拍摄。",
    "Ảnh tư liệu chụp từ trên cao; ngày chụp chưa xác nhận.": "俯拍资料照片；拍摄日期未确认。"
   }
+ },
+ "dinh-than-thang-tam": {
+  "en": {
+   "Cổng vào Đình Thắng Tam, ảnh tư liệu ngày 18 tháng 5 năm 2014.": "The entrance gate of Thắng Tam communal house, archive photo from 18 May 2014.",
+   "Ghé vào dịp lễ hội để thấy sinh hoạt tín ngưỡng, nhưng giữ khoảng cách với người đang cúng lễ.": "Visit during a festival to see religious life, but keep your distance from people who are making offerings.",
+   "Giờ đón khách chưa được xác nhận; hỏi Ban quản lý trước khi đến, nhất là khi muốn ghé vào ngày lễ.": "Visiting hours are not confirmed; ask the management board before you go, especially on festival days.",
+   "Lễ Nghinh Ông theo lịch âm, khoảng 16–18 tháng 8 hằng năm. Ngày cụ thể từng năm nên hỏi Ban quản lý.": "The Nghinh Ông festival follows the lunar calendar, around 16–18 August each year. Ask the management board for each year's exact dates.",
+   "Lịch lễ tính theo âm lịch; kiểm tra với Ban quản lý trước khi đến dự.": "Festival dates follow the lunar calendar; check with the management board before attending.",
+   "Quan sát mái ngói, sân đình và các khu mở cho khách; đọc biển giới thiệu nếu có.": "Look at the tiled roof, the courtyard and the areas open to visitors, and read the information boards if there are any.",
+   "Sân và ngôi Tiền Hiền của Đình Thắng Tam, mái ngói đỏ và tượng sư đá, ảnh chụp năm 2016.": "The courtyard and Tiền Hiền hall of Thắng Tam communal house, with red tiled roof and stone lion, photographed in 2016.",
+   "Ăn mặc lịch sự, giữ yên lặng và hỏi trước khi chụp ảnh trong khu thờ tự.": "Dress neatly, keep quiet, and ask before taking photos in the place of worship.",
+   "Ăn mặc lịch sự, nói khẽ và hỏi trước khi chụp ảnh tại khu thờ tự.": "Dress neatly, speak softly, and ask before taking photos at the place of worship.",
+   "Đình thần Thắng Tam nằm cùng các không gian thờ tự khác của làng biển, gồm Lăng Ông Nam Hải và Miếu Bà Ngũ Hành. Người đến xem nên phân biệt ba không gian này, thay vì chỉ ghé qua cổng đình.": "Thắng Tam communal house sits with other places of worship of the fishing village, including Lăng Ông Nam Hải (the whale tomb) and Miếu Bà Ngũ Hành. Visitors should tell the three apart rather than just passing the gate.",
+   "Đình thần Thắng Tam được công nhận là di tích lịch sử – văn hóa quốc gia ngày 25/3/1991 theo Quyết định 457 của Bộ Văn hóa – Thông tin.": "Thắng Tam communal house was recognised as a national historical and cultural monument on 25 March 1991 under Decision 457 of the Ministry of Culture and Information.",
+   "Đình được khởi dựng năm 1820; Lăng Ông Nam Hải tạo lập năm 1824 và Miếu Bà Ngũ Hành năm 1832.": "The communal house was founded in 1820, the Lăng Ông Nam Hải in 1824 and Miếu Bà Ngũ Hành in 1832.",
+   "Ảnh chụp năm 2016.": "Photographed in 2016.",
+   "Ảnh tư liệu năm 2014; đây là cổng vào đình.": "Archive photo from 2014; this is the entrance gate to the communal house."
+  },
+  "ja": {
+   "Cổng vào Đình Thắng Tam, ảnh tư liệu ngày 18 tháng 5 năm 2014.": "タンタム村の共同祭祀堂の入口門、2014年5月18日の記録写真。",
+   "Ghé vào dịp lễ hội để thấy sinh hoạt tín ngưỡng, nhưng giữ khoảng cách với người đang cúng lễ.": "祭りの時期に訪れると信仰の営みが見られますが、参拝している人とは距離を保ってください。",
+   "Giờ đón khách chưa được xác nhận; hỏi Ban quản lý trước khi đến, nhất là khi muốn ghé vào ngày lễ.": "受け入れ時間は確認されていません。特に祭日に訪れる場合は、事前に管理委員会へ問い合わせてください。",
+   "Lễ Nghinh Ông theo lịch âm, khoảng 16–18 tháng 8 hằng năm. Ngày cụ thể từng năm nên hỏi Ban quản lý.": "ニンオン祭は旧暦に従い、毎年8月16〜18日ごろに行われます。年の具体的な日付は管理委員会に確認してください。",
+   "Lịch lễ tính theo âm lịch; kiểm tra với Ban quản lý trước khi đến dự.": "祭礼の日程は旧暦で決まります。参列前に管理委員会へ確認してください。",
+   "Quan sát mái ngói, sân đình và các khu mở cho khách; đọc biển giới thiệu nếu có.": "瓦屋根、境内の庭、開放されている区域を見て回り、案内板があれば目を通しましょう。",
+   "Sân và ngôi Tiền Hiền của Đình Thắng Tam, mái ngói đỏ và tượng sư đá, ảnh chụp năm 2016.": "赤い瓦屋根と石獅子のあるタンタム共同祭祀堂の庭とティエンヒエン堂、2016年撮影。",
+   "Ăn mặc lịch sự, giữ yên lặng và hỏi trước khi chụp ảnh trong khu thờ tự.": "端正な服装で静かに過ごし、礼拝空間で写真を撮る前には許可を求めましょう。",
+   "Ăn mặc lịch sự, nói khẽ và hỏi trước khi chụp ảnh tại khu thờ tự.": "端正な服装で声をひそめ、礼拝空間で写真を撮る前には許可を求めましょう。",
+   "Đình thần Thắng Tam nằm cùng các không gian thờ tự khác của làng biển, gồm Lăng Ông Nam Hải và Miếu Bà Ngũ Hành. Người đến xem nên phân biệt ba không gian này, thay vì chỉ ghé qua cổng đình.": "タンタム共同祭祀堂は、ランオンnamハイ（クジラの廟）や五行母娘廟など、漁村の他の祭祀空間と並んでいます。門の前を通るだけでなく、三つの空間を見分けて訪れたいものです。",
+   "Đình thần Thắng Tam được công nhận là di tích lịch sử – văn hóa quốc gia ngày 25/3/1991 theo Quyết định 457 của Bộ Văn hóa – Thông tin.": "タンタム共同祭祀堂は1991年3月25日、文化情報省の決定457により国家歴史文化遺跡に認定されました。",
+   "Đình được khởi dựng năm 1820; Lăng Ông Nam Hải tạo lập năm 1824 và Miếu Bà Ngũ Hành năm 1832.": "祭祀堂は1820年に創建され、ランオンnamハイは1824年、五行母娘廟は1832年に設けられました。",
+   "Ảnh chụp năm 2016.": "2016年撮影。",
+   "Ảnh tư liệu năm 2014; đây là cổng vào đình.": "2014年の記録写真。祭祀堂の入口門です。"
+  },
+  "ko": {
+   "Cổng vào Đình Thắng Tam, ảnh tư liệu ngày 18 tháng 5 năm 2014.": "땀탕 마을 당의 입구 문, 2014년 5월 18일 자료 사진.",
+   "Ghé vào dịp lễ hội để thấy sinh hoạt tín ngưỡng, nhưng giữ khoảng cách với người đang cúng lễ.": "축제 때 들르면 신앙 생활을 볼 수 있지만, 제를 올리는 사람들과는 거리를 두세요.",
+   "Giờ đón khách chưa được xác nhận; hỏi Ban quản lý trước khi đến, nhất là khi muốn ghé vào ngày lễ.": "방문 시간은 확인되지 않았습니다. 특히 축일날 들르려면 방문 전에 관리위원회에 문의하세요.",
+   "Lễ Nghinh Ông theo lịch âm, khoảng 16–18 tháng 8 hằng năm. Ngày cụ thể từng năm nên hỏi Ban quản lý.": "응온 축제는 음력을 따르며 해마다 8월 16~18일 무렵에 열립니다. 해마다 정확한 날짜는 관리위원회에 확인하세요.",
+   "Lịch lễ tính theo âm lịch; kiểm tra với Ban quản lý trước khi đến dự.": "축제 일정은 음력으로 정해집니다. 참석 전에 관리위원회에 확인하세요.",
+   "Quan sát mái ngói, sân đình và các khu mở cho khách; đọc biển giới thiệu nếu có.": "기와지붕과 당의 마당, 개방된 구역을 둘러보고 안내판이 있으면 읽어 보세요.",
+   "Sân và ngôi Tiền Hiền của Đình Thắng Tam, mái ngói đỏ và tượng sư đá, ảnh chụp năm 2016.": "붉은 기와지붕과 돌사자가 있는 땀탕 마을 당의 마당과 띠엔히엔 당, 2016년 촬영.",
+   "Ăn mặc lịch sự, giữ yên lặng và hỏi trước khi chụp ảnh trong khu thờ tự.": "단정한 옷차림으로 조용히 하고, 예배 공간에서 사진을 찍기 전에 양해를 구하세요.",
+   "Ăn mặc lịch sự, nói khẽ và hỏi trước khi chụp ảnh tại khu thờ tự.": "단정한 옷차림으로 낮은 목소리로 말하고, 예배 공간에서 사진을 찍기 전에 양해를 구하세요.",
+   "Đình thần Thắng Tam nằm cùng các không gian thờ tự khác của làng biển, gồm Lăng Ông Nam Hải và Miếu Bà Ngũ Hành. Người đến xem nên phân biệt ba không gian này, thay vì chỉ ghé qua cổng đình.": "땀탕 마을 당은 남하이 고래 사당(랑 옹 남하이)과 오행 성모 사당(미에우 바 응우하인) 등 어촌의 다른 제례 공간과 나란히 있습니다. 방문객은 문 앞만 지나치지 말고 세 공간을 구별해 보는 것이 좋습니다.",
+   "Đình thần Thắng Tam được công nhận là di tích lịch sử – văn hóa quốc gia ngày 25/3/1991 theo Quyết định 457 của Bộ Văn hóa – Thông tin.": "땀탕 마을 당은 1991년 3월 25일 문화정보부 결정 457호로 국가 역사문화 유적으로 지정되었습니다.",
+   "Đình được khởi dựng năm 1820; Lăng Ông Nam Hải tạo lập năm 1824 và Miếu Bà Ngũ Hành năm 1832.": "당은 1820년에 세워졌고, 남하이 고래 사당은 1824년, 오행 성모 사당은 1832년에 만들어졌습니다.",
+   "Ảnh chụp năm 2016.": "2016년 촬영.",
+   "Ảnh tư liệu năm 2014; đây là cổng vào đình.": "2014년 자료 사진. 당의 입구 문입니다."
+  },
+  "zh-Hans": {
+   "Cổng vào Đình Thắng Tam, ảnh tư liệu ngày 18 tháng 5 năm 2014.": "三胜亭（Đình Thắng Tam）的入口门，2014年5月18日资料照片。",
+   "Ghé vào dịp lễ hội để thấy sinh hoạt tín ngưỡng, nhưng giữ khoảng cách với người đang cúng lễ.": "节庆时来访能看到信俗生活，但要与正在祭拜的人保持距离。",
+   "Giờ đón khách chưa được xác nhận; hỏi Ban quản lý trước khi đến, nhất là khi muốn ghé vào ngày lễ.": "接待时间尚未确认；到访前先问管理委员会，节日当天尤其如此。",
+   "Lễ Nghinh Ông theo lịch âm, khoảng 16–18 tháng 8 hằng năm. Ngày cụ thể từng năm nên hỏi Ban quản lý.": "迎翁节按农历举行，每年约在8月16—18日。具体日期请向管理委员会询问。",
+   "Lịch lễ tính theo âm lịch; kiểm tra với Ban quản lý trước khi đến dự.": "节庆日程按农历推算；前往参加前先与管理委员会确认。",
+   "Quan sát mái ngói, sân đình và các khu mở cho khách; đọc biển giới thiệu nếu có.": "看看瓦顶、亭院与对游客开放的区域，若有说明牌不妨读一读。",
+   "Sân và ngôi Tiền Hiền của Đình Thắng Tam, mái ngói đỏ và tượng sư đá, ảnh chụp năm 2016.": "三胜亭的庭院与先贤堂，红瓦顶与石狮，2016年拍摄。",
+   "Ăn mặc lịch sự, giữ yên lặng và hỏi trước khi chụp ảnh trong khu thờ tự.": "衣着整齐、保持安静，在礼拜空间拍照前先征得同意。",
+   "Ăn mặc lịch sự, nói khẽ và hỏi trước khi chụp ảnh tại khu thờ tự.": "衣着整齐、轻声说话，在礼拜空间拍照前先征得同意。",
+   "Đình thần Thắng Tam nằm cùng các không gian thờ tự khác của làng biển, gồm Lăng Ông Nam Hải và Miếu Bà Ngũ Hành. Người đến xem nên phân biệt ba không gian này, thay vì chỉ ghé qua cổng đình.": "三胜亭与渔村的其他祭祀空间相邻，包括南海翁陵与五行妈庙。来访者最好分清这三处，而不是只在亭门前经过。",
+   "Đình thần Thắng Tam được công nhận là di tích lịch sử – văn hóa quốc gia ngày 25/3/1991 theo Quyết định 457 của Bộ Văn hóa – Thông tin.": "三胜亭于1991年3月25日依文化信息部第457号决定被列为国家历史文化遗迹。",
+   "Đình được khởi dựng năm 1820; Lăng Ông Nam Hải tạo lập năm 1824 và Miếu Bà Ngũ Hành năm 1832.": "亭始建于1820年；南海翁陵建于1824年，五行妈庙建于1832年。",
+   "Ảnh chụp năm 2016.": "2016年拍摄。",
+   "Ảnh tư liệu năm 2014; đây là cổng vào đình.": "2014年资料照片；这是亭的入口门。"
+  }
  }
 };
