@@ -486,5 +486,63 @@ window.DV_PLACE_CONTENT = {
    "Góc nhìn khác, dòng thác đổ qua các bậc đá.": "另一角度：水流沿层叠岩石落下。",
    "Dòng thác Datanla đổ thành nhiều bậc đá giữa rừng": "林间分成多级岩阶落下的达坦拉瀑布"
   }
+ },
+ "thunglungtinhyeu": {
+  "en": {
+   "Thung lũng Tình Yêu là khu du lịch có hồ Đa Thiện, rừng thông, vườn hoa và xe điện nối các phân khu. Đây là điểm phù hợp cho nửa ngày hoặc cả buổi, nhất là khi đi cùng gia đình.": "Valley of Love is a park around Đa Thiện lake, with pine forest, flower gardens and a shuttle tram linking its sections. It suits half a day or a full outing, especially with family.",
+   "Dự trù khoảng 3–4 giờ cho phần tham quan chính": "Allow about 3–4 hours for the main visit",
+   "Đi xe điện đến khu xa trước; dành thời gian quay lại cổng thay vì đợi sát giờ mới tìm chuyến. Kiểm tra lịch xe tại khu khi đến.": "Take the tram to the far sections first, and leave time to get back to the gate instead of hunting for a ride at the last minute. Check the tram timetable on arrival.",
+   "Mức vé tham khảo tháng 03/2026: 250.000 đồng/người lớn, 150.000 đồng/trẻ em; trẻ dưới 1 m được miễn. Mức này chưa xác nhận hiện hành. Cầu kính, buffet và trò chơi có thể tính riêng; hỏi giá và giờ mở cửa tại cổng.": "Reference ticket prices from March 2026: VND 250,000 for adults and VND 150,000 for children, free under 1 m. These are not confirmed as current. The glass bridge, buffet and rides may be charged separately; ask about prices and opening hours at the gate.",
+   "Hồ Đa Thiện và các khu xa": "Đa Thiện lake and the far sections",
+   "Trọng tâm là hồ Đa Thiện, nơi có thuyền pedalo. Một số khu xa đi bằng xe điện, sau đó đi bộ thêm từ trạm vào. Nên hỏi từ trạm có dốc hay bậc thang không, nhất là khi đi cùng người lớn tuổi hoặc người đau gối.": "The centrepiece is Đa Thiện lake, where pedal boats run. Some far sections are reached by tram and then a short walk from the stop. Ask whether the path from the stop has slopes or steps, especially with older companions or anyone with knee trouble.",
+   "Dịch vụ tính riêng": "Services charged separately",
+   "Cầu kính Ngàn Thông, buffet và một số trò chơi có gói riêng, không nằm trong vé tham quan. Người không muốn trải nghiệm độ cao vẫn có thể tham quan đầy đủ các khu chính.": "The Ngàn Thông glass bridge, the buffet and some rides have their own packages and are not included in admission. Visitors who would rather avoid heights can still see all the main areas.",
+   "Ảnh tư liệu năm 2009.": "Archive photo, 2009.",
+   "Hồ Đa Thiện và rừng thông nhìn từ trên cao": "Đa Thiện lake and its pine forest from above",
+   "Hồ Đa Thiện giữa thung lũng và những triền thông.": "Đa Thiện lake between the valley and the pine slopes.",
+   "Toàn cảnh hồ Đa Thiện và rừng thông tại Thung lũng Tình Yêu": "Đa Thiện lake and the pine forest at Valley of Love"
+  },
+  "ja": {
+   "Thung lũng Tình Yêu là khu du lịch có hồ Đa Thiện, rừng thông, vườn hoa và xe điện nối các phân khu. Đây là điểm phù hợp cho nửa ngày hoặc cả buổi, nhất là khi đi cùng gia đình.": "愛の谷はダティエン湖を中心に、松林や花の庭、各区を結ぶ電気カートのある観光地です。半日から一日かけて回るのに向き、家族連れにも適しています。",
+   "Dự trù khoảng 3–4 giờ cho phần tham quan chính": "主要な見学には3〜4時間ほど見ておきましょう",
+   "Đi xe điện đến khu xa trước; dành thời gian quay lại cổng thay vì đợi sát giờ mới tìm chuyến. Kiểm tra lịch xe tại khu khi đến.": "まずカートで遠い区域へ行き、帰りの時間を確保しましょう。終了間際に乗り場を探すと慌てます。到着時にカートの時刻を確認してください。",
+   "Mức vé tham khảo tháng 03/2026: 250.000 đồng/người lớn, 150.000 đồng/trẻ em; trẻ dưới 1 m được miễn. Mức này chưa xác nhận hiện hành. Cầu kính, buffet và trò chơi có thể tính riêng; hỏi giá và giờ mở cửa tại cổng.": "2026年3月時点の参考料金：大人250,000ドン、子ども150,000ドン、1m未満は無料。現在の料金としては未確認です。ガラス橋、ビュッフェ、アトラクションは別料金の場合があるため、入口で料金と営業時間を確認してください。",
+   "Hồ Đa Thiện và các khu xa": "ダティエン湖と遠い区域",
+   "Trọng tâm là hồ Đa Thiện, nơi có thuyền pedalo. Một số khu xa đi bằng xe điện, sau đó đi bộ thêm từ trạm vào. Nên hỏi từ trạm có dốc hay bậc thang không, nhất là khi đi cùng người lớn tuổi hoặc người đau gối.": "中心はダティエン湖で、足こぎボートがあります。遠い区域へはカートで行き、停留所から少し歩きます。高齢の方や膝に不安がある方と一緒なら、停留所からの道に坂や階段がないか確認しましょう。",
+   "Dịch vụ tính riêng": "別料金のサービス",
+   "Cầu kính Ngàn Thông, buffet và một số trò chơi có gói riêng, không nằm trong vé tham quan. Người không muốn trải nghiệm độ cao vẫn có thể tham quan đầy đủ các khu chính.": "ガンソンのガラス橋、ビュッフェ、一部のアトラクションは独自のパック料金で、入場料には含まれません。高所が苦手でも主要な区域はすべて見学できます。",
+   "Ảnh tư liệu năm 2009.": "2009年の記録写真。",
+   "Hồ Đa Thiện và rừng thông nhìn từ trên cao": "上空から見たダティエン湖と松林",
+   "Hồ Đa Thiện giữa thung lũng và những triền thông.": "谷と松の斜面に挟まれたダティエン湖。",
+   "Toàn cảnh hồ Đa Thiện và rừng thông tại Thung lũng Tình Yêu": "愛の谷のダティエン湖と松林の全景"
+  },
+  "ko": {
+   "Thung lũng Tình Yêu là khu du lịch có hồ Đa Thiện, rừng thông, vườn hoa và xe điện nối các phân khu. Đây là điểm phù hợp cho nửa ngày hoặc cả buổi, nhất là khi đi cùng gia đình.": "사랑의 계곡은 다티엔 호수를 중심으로 소나무 숲과 꽃밭, 구역을 잇는 전동차가 있는 관광지입니다. 반나절이나 하루 일정으로 좋고, 가족과 함께라면 더욱 알맞습니다.",
+   "Dự trù khoảng 3–4 giờ cho phần tham quan chính": "주요 관람에는 3~4시간 정도를 잡으세요",
+   "Đi xe điện đến khu xa trước; dành thời gian quay lại cổng thay vì đợi sát giờ mới tìm chuyến. Kiểm tra lịch xe tại khu khi đến.": "먼 구역은 전동차로 먼저 다녀오고, 돌아올 시간을 남겨 두세요. 마감 직전에 차를 찾으면 서두르게 됩니다. 도착하면 전동차 시간표를 확인하세요.",
+   "Mức vé tham khảo tháng 03/2026: 250.000 đồng/người lớn, 150.000 đồng/trẻ em; trẻ dưới 1 m được miễn. Mức này chưa xác nhận hiện hành. Cầu kính, buffet và trò chơi có thể tính riêng; hỏi giá và giờ mở cửa tại cổng.": "2026년 3월 기준 참고 요금: 성인 250,000동, 어린이 150,000동, 1m 미만 무료. 현재 요금으로 확인된 것은 아닙니다. 유리다리와 뷔페, 놀이 시설은 별도 요금일 수 있으니 입구에서 요금과 운영 시간을 확인하세요.",
+   "Hồ Đa Thiện và các khu xa": "다티엔 호수와 먼 구역",
+   "Trọng tâm là hồ Đa Thiện, nơi có thuyền pedalo. Một số khu xa đi bằng xe điện, sau đó đi bộ thêm từ trạm vào. Nên hỏi từ trạm có dốc hay bậc thang không, nhất là khi đi cùng người lớn tuổi hoặc người đau gối.": "중심은 다티엔 호수이며 발보트가 있습니다. 일부 먼 구역은 전동차로 간 뒤 정류장에서 조금 걸어야 합니다. 어르신이나 무릎이 불편한 분과 함께라면 정류장에서 비탈이나 계단이 있는지 확인하세요.",
+   "Dịch vụ tính riêng": "별도 요금 서비스",
+   "Cầu kính Ngàn Thông, buffet và một số trò chơi có gói riêng, không nằm trong vé tham quan. Người không muốn trải nghiệm độ cao vẫn có thể tham quan đầy đủ các khu chính.": "응언통 유리다리, 뷔페, 일부 놀이 시설은 별도 상품이며 입장료에 포함되지 않습니다. 높은 곳이 부담스러워도 주요 구역은 모두 둘러볼 수 있습니다.",
+   "Ảnh tư liệu năm 2009.": "2009년 자료 사진.",
+   "Hồ Đa Thiện và rừng thông nhìn từ trên cao": "위에서 본 다티엔 호수와 소나무 숲",
+   "Hồ Đa Thiện giữa thung lũng và những triền thông.": "계곡과 소나무 비탈 사이의 다티엔 호수.",
+   "Toàn cảnh hồ Đa Thiện và rừng thông tại Thung lũng Tình Yêu": "사랑의 계곡 다티엔 호수와 소나무 숲 전경"
+  },
+  "zh-Hans": {
+   "Thung lũng Tình Yêu là khu du lịch có hồ Đa Thiện, rừng thông, vườn hoa và xe điện nối các phân khu. Đây là điểm phù hợp cho nửa ngày hoặc cả buổi, nhất là khi đi cùng gia đình.": "爱之谷是以多善湖为中心的景区，有松林、花园与连接各区的电瓶车。适合安排半天或一整天，尤其适合家庭出游。",
+   "Dự trù khoảng 3–4 giờ cho phần tham quan chính": "主要游览建议留出约3—4小时",
+   "Đi xe điện đến khu xa trước; dành thời gian quay lại cổng thay vì đợi sát giờ mới tìm chuyến. Kiểm tra lịch xe tại khu khi đến.": "先去较远的区域，再留出返回大门的时间，不要等到最后才找车。抵达时先看电瓶车时刻表。",
+   "Mức vé tham khảo tháng 03/2026: 250.000 đồng/người lớn, 150.000 đồng/trẻ em; trẻ dưới 1 m được miễn. Mức này chưa xác nhận hiện hành. Cầu kính, buffet và trò chơi có thể tính riêng; hỏi giá và giờ mở cửa tại cổng.": "2026年3月的参考票价：成人250,000越南盾，儿童150,000越南盾，1米以下免票。此价格未获现行确认。玻璃桥、自助餐与游乐项目可能另行收费，请在入口询问价格与开放时间。",
+   "Hồ Đa Thiện và các khu xa": "多善湖与较远区域",
+   "Trọng tâm là hồ Đa Thiện, nơi có thuyền pedalo. Một số khu xa đi bằng xe điện, sau đó đi bộ thêm từ trạm vào. Nên hỏi từ trạm có dốc hay bậc thang không, nhất là khi đi cùng người lớn tuổi hoặc người đau gối.": "核心是多善湖，湖上有脚踏船。部分较远区域需乘电瓶车，再从站点步行进入。同行有长者或膝盖不便者时，先问清站点到景点是否有坡道或台阶。",
+   "Dịch vụ tính riêng": "另行收费的服务",
+   "Cầu kính Ngàn Thông, buffet và một số trò chơi có gói riêng, không nằm trong vé tham quan. Người không muốn trải nghiệm độ cao vẫn có thể tham quan đầy đủ các khu chính.": "千松玻璃桥、自助餐与部分游乐项目单设套餐，不含在门票内。不愿体验高空的人仍可完整游览主要区域。",
+   "Ảnh tư liệu năm 2009.": "2009年资料照片。",
+   "Hồ Đa Thiện và rừng thông nhìn từ trên cao": "俯瞰多善湖与松林",
+   "Hồ Đa Thiện giữa thung lũng và những triền thông.": "山谷与松坡之间的多善湖。",
+   "Toàn cảnh hồ Đa Thiện và rừng thông tại Thung lũng Tình Yêu": "爱之谷多善湖与松林全景"
+  }
  }
 };
