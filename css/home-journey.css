@@ -21,6 +21,11 @@
 }
 
 /* ---------- The two halves ---------- */
+.journey-stage::before {
+  content:''; position:absolute; left:0; right:0; bottom:0;
+  height:clamp(90px,16vh,170px); z-index:2; pointer-events:none;
+  background:linear-gradient(180deg,rgba(11,16,38,0),rgba(11,16,38,.72));
+}
 .journey-panels { position:absolute; inset:0; display:flex; }
 .journey-panel { position:relative; flex:1 1 0; min-width:0; overflow:hidden; }
 .journey-frame { position:absolute; inset:0; }
@@ -91,7 +96,7 @@
 }
 .journey-horizon {
   position:absolute; z-index:1; top:0; bottom:0; left:50%;
-  width:min(52vw,720px);
+  width:min(40vw,560px);
   transform:translateX(-50%);
   pointer-events:none;
   /* Light only: a warm seam where mist meets sea, never a dark plate over the photos. */
@@ -99,9 +104,10 @@
     radial-gradient(52% 44% at 50% 52%,#f6c45333,#f6c45300 74%),
     linear-gradient(90deg,#fff6d800 0%,#fff6d81f 40%,#fff9ec4d 50%,#fff6d81f 60%,#fff6d800 100%);
   mix-blend-mode:screen;
-  -webkit-mask-image:radial-gradient(62% 88% at 50% 52%,#000 40%,#0000 100%);
-  mask-image:radial-gradient(62% 88% at 50% 52%,#000 40%,#0000 100%);
-  opacity:.7;
+  -webkit-mask-image:radial-gradient(58% 92% at 50% 52%,#000 22%,#0000 100%);
+  mask-image:radial-gradient(58% 92% at 50% 52%,#000 22%,#0000 100%);
+  filter:blur(10px);
+  opacity:.5;
 }
 
 /* ---------- Title over the seam ---------- */
@@ -118,9 +124,9 @@
   margin:.1em 0 0;
   font-family:'Playfair Display',Georgia,serif;
   font-weight:700;
-  font-size:clamp(3rem,6.5vw,7.6rem);
+  font-size:clamp(2.9rem,6.1vw,6.9rem);
   line-height:1;
-  letter-spacing:.045em;
+  letter-spacing:.03em;
   text-shadow:0 4px 30px #0b1026e6,0 1px 2px #0b1026cc;
 }
 .journey-kicker {
@@ -134,14 +140,15 @@
 }
 .journey-slogan {
   margin:.5rem 0 0;
-  font:italic 600 clamp(1.18rem,2.6vw,1.9rem)/1.3 'Playfair Display',Georgia,serif;
+  font:italic 600 clamp(1.1rem,2.2vw,1.62rem)/1.35 'Playfair Display',Georgia,serif;
   text-shadow:0 2px 10px #0b1026;
 }
 .journey-summary {
   margin:.7rem 0 0;
-  color:var(--quiet);
-  font-size:.85rem;
-  letter-spacing:.01em;
+  color:#d7e0ee;
+  font-size:.79rem;
+  letter-spacing:.07em;
+  text-transform:uppercase;
   text-shadow:0 2px 8px #0b1026;
 }
 
@@ -157,16 +164,17 @@
   margin:.15em 0 0;
   font-family:'Playfair Display',Georgia,serif;
   font-weight:700;
-  font-size:clamp(2rem,3.5vw,3.5rem);
+  font-size:clamp(1.95rem,3.2vw,3.15rem);
   line-height:1.05;
   letter-spacing:.005em;
   text-shadow:0 3px 22px #0b1026e6;
 }
 .journey-meta {
-  margin:.4rem 0 0;
+  margin:.45rem 0 0;
   color:#f6d58e;
-  font-size:.8rem;
+  font-size:.76rem;
   font-weight:700;
+  letter-spacing:.07em;
 }
 .journey-desc {
   margin:.55rem 0 0;
@@ -182,20 +190,22 @@
 .journey-actions--center { justify-content:center; margin-top:1.15rem; }
 .journey-cta {
   min-height:46px;
-  display:inline-flex; align-items:center; justify-content:center; gap:.35em;
-  padding:10px 16px;
-  border:1px solid #f2e7daa8;
-  border-radius:8px;
-  background:#11182bd9;
+  display:inline-flex; align-items:center; justify-content:center; gap:.4em;
+  padding:11px 18px;
+  border:1px solid #f2e7da66;
+  border-radius:999px;
+  background:transparent;
+  letter-spacing:.01em;
   color:var(--paper);
   text-decoration:none;
   font-size:.86rem;
   font-weight:700;
   transition:background-color .18s ease,border-color .18s ease,color .18s ease;
 }
-.journey-cta--primary { border-color:var(--accent); background:var(--accent); color:#17121e; }
+.journey-cta--primary { border-color:var(--accent); background:var(--accent); color:#17121e; font-weight:700; }
 .journey-cta--primary:hover { background:#ffda81; border-color:#ffda81; }
-.journey-cta--ghost:hover { border-color:var(--accent); color:#ffe6ad; }
+.journey-cta--ghost { background:rgba(8,12,26,.52); backdrop-filter:blur(4px); color:#fff9ef; }
+.journey-cta--ghost:hover { background:rgba(11,16,38,.5); border-color:var(--accent); color:#ffe6ad; }
 .journey-stage a:focus-visible { outline:3px solid #fff; outline-offset:3px; }
 
 .journey-scroll {

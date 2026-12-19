@@ -22,19 +22,25 @@
   <link rel="stylesheet" href="css/language-switch.css?v=20261218">
   <script defer src="js/language-switch.js?v=20261218"></script>
   <script>
-    /* Cinematic opening: 3.8s of decorative motion, never a gate for using the page.
-       Skipped for reduced motion and for repeat visits in the same session. */
+    /* Cinematic opening: 3.8s of decorative motion on every visit, including a reload.
+       It never blocks the page: buttons stay clickable while it plays.
+       Reduced motion skips it entirely. */
     (function () {
-      try {
-        var root = document.documentElement;
-        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        var seen = false;
-        try { seen = sessionStorage.getItem('dv-journey-20261219') === '1'; } catch (e) { seen = false; }
-        if (reduce || seen) return;
+      var root = document.documentElement;
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var timer = 0;
+      function play() {
+        if (reduce) { root.classList.remove('dv-cinema'); return; }
+        root.classList.remove('dv-cinema');
+        void root.getBoundingClientRect();
         root.classList.add('dv-cinema');
-        try { sessionStorage.setItem('dv-journey-20261219', '1'); } catch (e) {}
-        window.setTimeout(function () { root.classList.remove('dv-cinema'); }, 4200);
-      } catch (e) {}
+        clearTimeout(timer);
+        timer = window.setTimeout(function () { root.classList.remove('dv-cinema'); }, 4300);
+      }
+      play();
+      window.addEventListener('pageshow', function (event) {
+        if (event.persisted) play();
+      });
     }());
   </script>
 </head>

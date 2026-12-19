@@ -37,7 +37,8 @@
   <link rel="stylesheet" href="css/typography.css?v=20261216-major1">
   <link rel="stylesheet" href="css/favorites.css?v=20261216-j3">
   <link rel="stylesheet" href="css/region-hero.css?v=20261218-region-polish1">
-  <link rel="stylesheet" href="css/vung-tau-map.css?v=20261219-map1">
+  <link rel="stylesheet" href="css/photo-map.css?v=20261219-pmap1">
+  <link rel="stylesheet" href="css/spatial.css?v=20261219-spatial1">
   <link rel="stylesheet" href="css/language-switch.css?v=20261218">
   <script defer src="js/language-switch.js?v=20261218"></script>
 </head>
@@ -84,25 +85,32 @@
       <p id="filter-status" class="vt-status" role="status" aria-live="polite">Đang tải danh sách địa danh…</p>
       <div id="place-list" class="vt-grid" aria-label="Danh sách địa danh"></div>
     </section>
-    <section class="vt-map-section" id="ban-do" aria-labelledby="vt-map-title">
-      <details class="vt-map">
-        <summary class="vt-map-summary">
-          <span class="vt-map-summary-title" id="vt-map-title">Bản đồ 8 địa danh</span>
-          <span class="vt-map-summary-note">Mở sơ đồ để chọn điểm, xem ảnh và thêm vào lịch trình</span>
-        </summary>
-        <div class="vt-map-body">
-          <div class="vt-map-figure">
-            <img src="images/coastal/ban-do-noi.webp" width="480" height="720" loading="lazy" decoding="async"
-              alt="Sơ đồ bán đảo Vũng Tàu và tám điểm tham chiếu: Hải đăng, Tượng Chúa, Mũi Nghinh Phong, Bãi Sau, Tam Thắng, Đình Thắng Tam, Bãi Trước, Bạch Dinh.">
-            <div class="vt-map-pins" id="vt-map-pins"></div>
-          </div>
-          <div class="vt-map-panel">
-            <div class="vt-map-filters" id="vt-map-filters" role="group" aria-label="Lọc điểm trên bản đồ theo nhóm"></div>
-            <div class="vt-map-detail" id="vt-map-detail" aria-live="polite"></div>
-            <p class="vt-map-note">Sơ đồ dựng từ mô hình độ cao Copernicus DEM; vị trí các điểm là tương đối. Không phải tuyến đường, thời gian đi hay khoảng cách thực tế.</p>
-          </div>
+    <section class="vt-photo-map" id="ban-do" aria-labelledby="pmap-title">
+      <header class="pmap-head">
+        <div>
+          <p class="pmap-kicker">Bản đồ ảnh · 8 địa danh</p>
+          <h2 class="pmap-title" id="pmap-title">Một không gian, tám điểm dừng</h2>
+          <div class="pmap-views" role="group" aria-label="Chọn góc nhìn"></div>
         </div>
-      </details>
+        <p class="pmap-head-note">Ảnh flycam thật của bán đảo Vũng Tàu. Năm địa danh đã đối chiếu trên ảnh; ba địa danh còn lại mở ngay từ danh sách vì chưa xác định được trên các góc ảnh hiện có.</p>
+      </header>
+      <div class="pmap-shell" id="photo-map">
+        <div class="pmap-stage">
+          <div class="pmap-plane">
+            <img class="pmap-photo" src="images/photo-map/bai-sau-flycam.webp" width="1920" height="1080"
+              alt="Ảnh flycam nhìn dọc Bãi Sau tới Núi Nhỏ và mũi Nghinh Phong." fetchpriority="high" decoding="async">
+            <div class="pmap-pins"></div>
+          </div>
+          <div class="pmap-veil" aria-hidden="true"></div>
+          <button type="button" class="pmap-reset" id="pmap-reset">⤢ Toàn cảnh</button>
+          <p class="pmap-credit"></p>
+        </div>
+        <aside class="pmap-rail" aria-label="Danh sách địa danh trên bản đồ">
+          <div class="pmap-filters" role="group" aria-label="Lọc điểm trên bản đồ theo nhóm"></div>
+          <div class="pmap-panel" aria-live="polite"></div>
+          <ul class="pmap-list"></ul>
+        </aside>
+      </div>
     </section>
   </main>
   <footer class="vt-footer">
@@ -124,7 +132,9 @@
   <script defer src="js/personalization-core.js?v=20261216-j3"></script>
   <script defer src="js/favorites.js?v=20261216-j3"></script>
   <script defer src="js/vung-tau-overview.js?v=20261217-vt-flow2"></script>
-  <script defer src="js/vung-tau-map.js?v=20261219-map1"></script>
+  <script defer src="data/vung-tau-photo-scenes.js?v=20261219-pmap1"></script>
+  <script defer src="js/photo-map.js?v=20261219-pmap1"></script>
+  <script defer src="js/spatial-transition.js?v=20261219-spatial1"></script>
 <script>setTimeout(function(){var f=document.getElementById('filter-status');if(f&&/Đang tải/.test(f.textContent))f.textContent='Chưa tải được danh sách địa danh. Hãy tải lại trang.';},8000);</script>
 </body>
 </html>

@@ -17,7 +17,9 @@ for(const file of ['index.html','dalat.html','vung-tau.html','lap-ke-hoach.html'
 for(const p of places){const region=p.destinationId||'dalat';assert.match(read('dia-danh/'+region+'/'+p.id+'.html'),/src="js\/language-switch\.js\?/);}
 assert.doesNotMatch(read('index.html'),/href="hanh-trinh-ven-bien\.html"/);
 assert.doesNotMatch(read('vung-tau.html'),/href="hanh-trinh-ven-bien\.html"/);
-assert.match(read('vung-tau.html'),/class="vt-map"/);
+assert.match(read('vung-tau.html'),/id="photo-map"/);
+assert.match(read('vung-tau.html'),/data\/vung-tau-photo-scenes\.js/);
+assert.match(read('js/spatial-transition.js'),/from=photo-map/);
 assert.doesNotMatch(read('js/international-guide.js'),/hanh-trinh-ven-bien/);
 assert.doesNotMatch(read('js/international-guide.js'),/fetch\(|XMLHttpRequest|translate\.google/i);
 assert.match(read('js/international-guide.js'),/core\.STORAGE_KEY/);
