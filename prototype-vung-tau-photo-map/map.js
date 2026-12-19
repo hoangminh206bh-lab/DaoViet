@@ -231,7 +231,9 @@
       event, link:button, place, point:pointOf(place.id), viewport, camera, photo,
       detail, destination:destination.href
     });
-    if (!event.defaultPrevented) location.assign(destination.href);
+    if (!event.defaultPrevented) {
+      if (!(await window.DAO_VIET_SPATIAL_SHELL?.open(destination.href,{focus:button}))) location.assign(destination.href);
+    }
   }
   function placeButton(place, index, marker) {
     const button = create('button', marker ? 'pin' : 'stop-button');
@@ -328,6 +330,15 @@
     if (clearSelection) renderPlace(null, null, null, null, true);
     else for (const b of allButtons) b.setAttribute(b.classList.contains('pin') ? 'data-selected' : 'aria-pressed', String(b.dataset.place === current?.id));
     frame(true);
+    if (available && window.DAO_VIET_SPATIAL_SHELL) {
+      const selectedScene = scene;
+      const warm = () => {
+        if (scene !== selectedScene || requestedScene) return;
+        window.DAO_VIET_SPATIAL_SHELL.warm(data.places.filter(p=>pointOf(p.id)&&pilot(p)).map(p=>detailDestination(p).href));
+      };
+      if ('requestIdleCallback' in window) requestIdleCallback(warm,{timeout:1000});
+      else setTimeout(warm,250);
+    }
   }
   async function selectAngle(next) {
     if (requestedScene === next) return;
@@ -359,7 +370,7 @@
     }
   }
   function setup() {
-    detailLink.addEventListener('click', (event) => {
+    detailLink.addEventListener('click', async (event) => {
       if (!current || event.defaultPrevented || event.button !== 0 ||
           event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       try {
@@ -373,6 +384,10 @@
           event, link:detailLink, place:current, point:pointOf(current.id), viewport, camera, photo,
           detail:renderedDetailImage, destination:detailLink.href
         });
+        if (!event.defaultPrevented && window.DAO_VIET_SPATIAL_SHELL) {
+          event.preventDefault();
+          if (!(await window.DAO_VIET_SPATIAL_SHELL.open(detailLink.href,{focus:detailLink}))) location.assign(detailLink.href);
+        }
       }
     });
     reset.addEventListener('click', () => {
