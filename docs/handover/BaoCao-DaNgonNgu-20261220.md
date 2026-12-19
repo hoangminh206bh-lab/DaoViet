@@ -114,3 +114,40 @@ Kết quả: 0 vi phạm contrast ở 390, 768, 1366, 1440.
   để kiểm tra bố cục khi chữ Nhật/Hàn/Trung dài ra: `planner-ja-1366.png`, `home-ja-390.png`,
   `map-ko-1366.png`, `detail-zh-1366.png`, `tour-ja-390.png`.
 - Kết luận bố cục: không tràn ngang, không cắt chữ ở 390 px; tiêu đề Nhật xuống dòng đúng.
+
+## 9. Đợt 21/12 — bốn việc còn lại
+
+### Font CJK trên website thật
+- `js/i18n.js` chèn `<link>` Google Fonts **đúng bộ chữ của ngôn ngữ đang chọn**
+  (Noto Sans JP / KR / SC), chỉ khi ngôn ngữ đó được chọn; quay về tiếng Việt hoặc tiếng Anh thì gỡ.
+  Google Fonts chia file theo `unicode-range`, trình duyệt chỉ tải phần glyph thực dùng.
+- Font hệ thống vẫn đứng trước trong chuỗi (`Hiragino Sans`, `Yu Gothic`, `Apple SD Gothic Neo`,
+  `Malgun Gothic`, `PingFang SC`, `Microsoft YaHei`) nên máy đã có sẵn font bản địa không phải tải gì.
+- `css/typography.css` đặt `font-family:'Playfair Display'… !important` cho tiêu đề — chữ Hán/Nhật/Hàn
+  trong tiêu đề vì thế rơi vào font serif mặc định của máy, có máy không có glyph → ô vuông.
+  `css/i18n.css` nay ghi đè theo `:lang()` với chuỗi dự phòng CJK đúng bộ chữ.
+
+### international.html không còn ghi đè ngôn ngữ
+- Chỉ ghi `localStorage` khi người đọc **thực sự chọn** ngôn ngữ (có `?lang=` hoặc đổi ô chọn).
+  Mở trang hướng dẫn bằng tiếng Anh không còn kéo cả website sang tiếng Anh.
+
+### Nội dung dài 23 địa danh
+- Cơ chế mới: `data/place-content.js` + `js/place-content.js` (xem `BanDich-NoiDung-DiaDanh.md`).
+- Đã dịch đầy đủ: **Ga Đà Lạt**, **Thiền viện Trúc Lâm** (en · zh-Hans · ko · ja).
+- Tên địa danh đã dịch hiện dưới H1 để đối chiếu; khối tóm tắt ngắn tự ẩn khi đã có bản dịch đầy đủ.
+- 21 địa danh còn lại vẫn dùng khối tóm tắt + ghi chú "bản gốc tiếng Việt".
+
+### Nhãn còn sót trong tour 3D và bản đồ
+- `ĐIỂM DỪNG 01`, `Ảnh năm 2026`, `X · Ảnh tư liệu 2026`, `Dạo Việt · Thành phố biển`,
+  `Dạo Việt · Cao nguyên` — đã dịch (trước đây khoá viết hoa không khớp chữ trong HTML).
+- Chú thích/tiêu đề cảnh 3D và mô tả địa danh trên bản đồ là nội dung biên tập trong `data/`,
+  thuộc cùng lô dịch với trang chi tiết (đang tiếp tục).
+
+### Trang chủ (polish pass 2)
+- Giữ nguyên animation hai màn sương/biển và bố cục hai vùng đất trên một hàng.
+- Cột tiêu đề có quầng sáng riêng để chữ không nằm trên mép trời chói; nhịp chữ thoáng hơn,
+  tiêu đề nhỏ lại, phụ đề và dòng đếm địa danh giãn đúng cấp bậc.
+- Khối vùng đất có scrim hướng theo mép (trái/phải), tiêu đề và mô tả sáng, đều hơn trên cả hai ảnh.
+- Nút: cùng chiều cao 48px, cùng bán kính, bóng đổ mềm cho nút chính, ghost có nền mờ và viền sáng;
+  mũi tên ↗ nhích nhẹ khi hover. "Khám phá tiếp" thành nút viên thuốc.
+- Điện thoại: bỏ quầng tối thừa ở đỉnh, ảnh tan dần vào nền thay vì cắt ngang, tiêu đề vùng nhỏ lại.
