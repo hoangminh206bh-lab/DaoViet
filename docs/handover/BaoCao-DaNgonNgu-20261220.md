@@ -4,16 +4,19 @@ Nhánh `arena/64b563e4-daoviet`, tiếp từ checkpoint `5f3ce7a`. Không merge 
 
 ## 1. Cách hoạt động
 
-- `data/i18n-strings.js` + `data/i18n-pages.js`: từ điển bốn ngôn ngữ (en, zh-Hans, ko, ja).
+- `data/i18n-strings.js` + `data/i18n-pages.js`: từ điển bốn ngôn ngữ (en, zh-Hans, ko, ja),
+  **496 khoá mỗi ngôn ngữ** (zh-Hans 497).
   **Khoá là câu tiếng Việt gốc** đang có trong HTML/JS, giá trị là bản dịch đã biên tập tay.
 - `js/i18n.js`: thay chữ tại chỗ (text node, `aria-label`, `title`, `placeholder`, `alt`, `<title>`,
   `meta description`), đổi `<html lang>`, giữ nguyên câu chưa có bản dịch thay vì dịch máy.
-  - `MutationObserver`: dịch cả nội dung do JavaScript sinh ra sau khi tải (planner, bản đồ, yêu thích, liên hệ).
+  - `MutationObserver`: dịch cả nội dung do JavaScript sinh ra sau khi tải (planner, bản đồ, yêu thích, liên hệ),
+    gồm cả thuộc tính đổi muộn (`placeholder`, `aria-label`, `title`, `alt`) và nhãn của ô nhập — chữ người dùng gõ không bị chạm.
   - Mẫu câu có số (`Ngày 3`, `12 điểm`, `Điểm 1/8`, `Đang chuẩn bị hành trình… 40%`) xử lý bằng quy tắc riêng.
   - `data-dv-key` cho tiêu đề có thẻ `<em>` bên trong (ví dụ H1 của planner).
   - Không dịch: dữ liệu người dùng nhập, tên riêng tiếng Việt, tên tác giả, mã giấy phép, URL.
 - `js/detail-i18n.js`: trên 23 trang địa danh, chèn khối “bản dịch biên tập” (tên + mô tả + mẹo)
   lấy từ `data/international-guide.js`, kèm ghi chú rằng phần nội dung dài bên dưới là bản gốc tiếng Việt.
+- Ghi chú cũ “planner chỉ chạy tiếng Việt” (`js/planner-language-notice.js`) đã **gỡ bỏ** vì không còn đúng.
 - Chuyển ngôn ngữ **không tải lại trang**: đổi tại chỗ, cập nhật `?lang=` bằng `replaceState`,
   giữ nguyên trạng thái planner (ngày, điểm, ghi chú) và vị trí cuộn. Lựa chọn lưu ở
   `localStorage['dao-viet.language']` và mang theo khi chuyển trang.
@@ -38,10 +41,25 @@ Nhánh `arena/64b563e4-daoviet`, tiếp từ checkpoint `5f3ce7a`. Không merge 
 - Tên địa danh, tên tác giả, mã giấy phép, URL: giữ nguyên theo quy ước.
 - `international.html` vẫn là bản hướng dẫn song ngữ riêng; website chính nay tự dịch tại chỗ.
 
+## 3b. Sửa trong đợt rà soát cuối (20/12)
+
+- Dịch nhãn vùng: “Nhóm địa danh”, “Đường dẫn”, “Thông tin nhanh”, “Điều hướng”, “Danh sách địa danh”,
+  “Lọc địa danh theo nhóm”, “Mở menu điều hướng”, “Nhập tên địa danh…”, “Chưa nhập”.
+- Dịch nhãn động theo tên địa danh: “Lưu yêu thích: …”, “Xem chi tiết … · …”, “Mở không gian …”,
+  “Ghi chú cho …”, “Đưa … lên trước / xuống sau”, “Bỏ … khỏi Ngày n”, “Thay …”, “Kéo để sắp xếp …”,
+  “Xem nguồn n: …”, “Khám phá … — n địa danh”, “Mở hành trình 3D …”.
+- Dịch nhóm và hạng mục địa danh (Thiên nhiên và ngoài trời, Văn hóa và di sản, KIẾN TRÚC TÔN GIÁO…)
+  ở tầng hiển thị; dữ liệu gốc trong `data/*.js` không bị sửa.
+- Dịch phần giữ chỗ của planner (“Khoảng nghỉ, giờ hẹn…”, “Ghi chú riêng cho điểm này…”,
+  “Chọn địa danh làm mốc…”, “Chọn địa danh thay thế…”) và nhãn thanh dự toán.
+
 ## 4. Kiểm thử
 
 - Quét 4 ngôn ngữ × 9 trang × 2 kích thước (390/1440) = 72 lượt: `lang` đúng, ô chọn đúng,
   không tràn ngang, không lỗi JS.
+- Quét toàn bộ 30 URL trong sitemap ở tiếng Nhật và tiếng Hàn, lọc theo mẫu chữ Việt: không còn
+  chuỗi giao diện nào (nút, nhãn, aria-label, placeholder) sót tiếng Việt; phần còn lại là tên địa danh,
+  mô tả ảnh, nội dung biên tập dài và tên cơ quan trong ghi chú nguồn.
 - Chuyển ngôn ngữ tại chỗ trên planner: H1, tiêu đề trang, nhãn, ngày, tên chuyến mặc định đổi theo;
   tên người dùng nhập giữ nguyên.
 - Liên hệ: thông báo kiểm tra dữ liệu hiển thị đúng tiếng Anh/Nhật.

@@ -1443,3 +1443,239 @@
   };
   for (const code of Object.keys(extra)) Object.assign(base.strings[code] || (base.strings[code] = {}), extra[code]);
 })();
+
+/* Bổ sung: liên kết trang chi tiết, trạng thái planner, nhóm và hạng mục địa danh. */
+(function () {
+  if (!window.DV_I18N_STRINGS) return;
+  var S = window.DV_I18N_STRINGS.strings;
+  Object.assign(S["en"] || (S["en"] = {}), {
+ "Tìm trên bản đồ ↗": "Open in Google Maps ↗",
+ "Xem địa danh này trong 3D →": "See this place in 3D →",
+ "Gợi ý trải nghiệm của Dạo Việt": "Dạo Việt's visiting tip",
+ "Chưa tìm thấy điểm dừng": "No stops found yet",
+ "Lựa chọn sẽ được lưu trên trình duyệt này khi bạn thay đổi.": "Your choices are saved in this browser when you change them.",
+ "Biểu mẫu đã thay đổi nhưng kết quả này được giữ nguyên. Chọn “Xem gợi ý” để cập nhật.": "The form changed, but this result was kept. Choose “Show suggestions” to update it.",
+ "Toàn cảnh": "Full view",
+ "Khoảng nghỉ, giờ hẹn hoặc điều cần nhớ…": "Breaks, meeting times, anything to remember…",
+ "Thiên nhiên và ngoài trời": "Nature and the outdoors",
+ "Văn hóa, lịch sử và kiến trúc": "Culture, history and architecture",
+ "Dạo phố và không gian ven hồ": "Town walks and lakeside spaces",
+ "Ẩm thực và chợ đêm": "Food and the night market",
+ "Biển và dạo phố": "Sea and town walks",
+ "Cảnh quan và khám phá": "Scenery and discovery",
+ "Văn hóa và di sản": "Culture and heritage",
+ "BIỆT ĐIỆN LỊCH SỬ": "HISTORIC VILLA",
+ "CAO NGUYÊN VÀ ĐƯỜNG LÊN NÚI": "HIGHLANDS AND THE ROAD UP",
+ "DI TÍCH KIẾN TRÚC VÀ ĐƯỜNG SẮT": "ARCHITECTURE AND THE RAILWAY",
+ "HỒ NƯỚC VÀ KHU DU LỊCH QUỐC GIA": "LAKE AND NATIONAL PARK",
+ "HỒ NƯỚC VÀ KHU VUI CHƠI GIA ĐÌNH": "LAKE AND FAMILY PARK",
+ "KHÔNG GIAN THIỀN BÊN HỒ TUYỀN LÂM": "ZEN BY TUYỀN LÂM LAKE",
+ "KIẾN TRÚC BÊN HỒ": "ARCHITECTURE BY THE LAKE",
+ "KIẾN TRÚC TÔN GIÁO": "RELIGIOUS ARCHITECTURE",
+ "KIẾN TRÚC VÀ TÍN NGƯỠNG": "ARCHITECTURE AND BELIEF",
+ "MẶT NƯỚC GIỮA LÒNG ĐÀ LẠT": "WATER AT THE HEART OF ĐÀ LẠT",
+ "THÁC NƯỚC VÀ TRẢI NGHIỆM NGOÀI TRỜI": "WATERFALL AND THE OUTDOORS",
+ "VƯỜN HOA VÀ CẢNH QUAN": "FLOWER GARDEN AND SCENERY",
+ "ĐỒI CHÈ NGOẠI Ô": "TEA HILLS ON THE OUTSKIRTS",
+ "ẨM THỰC VÀ CHỢ ĐÊM": "FOOD AND THE NIGHT MARKET"
+});
+  Object.assign(S["zh-Hans"] || (S["zh-Hans"] = {}), {
+ "Tìm trên bản đồ ↗": "在地图中查看 ↗",
+ "Xem địa danh này trong 3D →": "在 3D 中查看此地 →",
+ "Gợi ý trải nghiệm của Dạo Việt": "Dạo Việt 的到访建议",
+ "Chưa tìm thấy điểm dừng": "尚未找到停留点",
+ "Lựa chọn sẽ được lưu trên trình duyệt này khi bạn thay đổi.": "更改后，选择会保存在此浏览器中。",
+ "Biểu mẫu đã thay đổi nhưng kết quả này được giữ nguyên. Chọn “Xem gợi ý” để cập nhật.": "表单已更改，但此结果保持不变。选择“查看建议”以更新。",
+ "Toàn cảnh": "全景",
+ "Khoảng nghỉ, giờ hẹn hoặc điều cần nhớ…": "休息、约定时间或需要记住的事…",
+ "Thiên nhiên và ngoài trời": "自然与户外",
+ "Văn hóa, lịch sử và kiến trúc": "文化、历史与建筑",
+ "Dạo phố và không gian ven hồ": "街区漫步与湖畔空间",
+ "Ẩm thực và chợ đêm": "美食与夜市",
+ "Biển và dạo phố": "大海与街区漫步",
+ "Cảnh quan và khám phá": "风景与探索",
+ "Văn hóa và di sản": "文化与遗产",
+ "BIỆT ĐIỆN LỊCH SỬ": "历史别墅",
+ "CAO NGUYÊN VÀ ĐƯỜNG LÊN NÚI": "高原与上山公路",
+ "DI TÍCH KIẾN TRÚC VÀ ĐƯỜNG SẮT": "建筑与铁路遗迹",
+ "HỒ NƯỚC VÀ KHU DU LỊCH QUỐC GIA": "湖泊与国家公园",
+ "HỒ NƯỚC VÀ KHU VUI CHƠI GIA ĐÌNH": "湖泊与家庭乐园",
+ "KHÔNG GIAN THIỀN BÊN HỒ TUYỀN LÂM": "泉林湖畔的禅意空间",
+ "KIẾN TRÚC BÊN HỒ": "湖畔建筑",
+ "KIẾN TRÚC TÔN GIÁO": "宗教建筑",
+ "KIẾN TRÚC VÀ TÍN NGƯỠNG": "建筑与信仰",
+ "MẶT NƯỚC GIỮA LÒNG ĐÀ LẠT": "大叻市中心的湖面",
+ "THÁC NƯỚC VÀ TRẢI NGHIỆM NGOÀI TRỜI": "瀑布与户外体验",
+ "VƯỜN HOA VÀ CẢNH QUAN": "花园与景观",
+ "ĐỒI CHÈ NGOẠI Ô": "郊外的茶园",
+ "ẨM THỰC VÀ CHỢ ĐÊM": "美食与夜市"
+});
+  Object.assign(S["ko"] || (S["ko"] = {}), {
+ "Tìm trên bản đồ ↗": "지도에서 보기 ↗",
+ "Xem địa danh này trong 3D →": "3D로 이 장소 보기 →",
+ "Gợi ý trải nghiệm của Dạo Việt": "Dạo Việt 방문 팁",
+ "Chưa tìm thấy điểm dừng": "아직 찾은 장소가 없습니다",
+ "Lựa chọn sẽ được lưu trên trình duyệt này khi bạn thay đổi.": "변경한 선택은 이 브라우저에 저장됩니다.",
+ "Biểu mẫu đã thay đổi nhưng kết quả này được giữ nguyên. Chọn “Xem gợi ý” để cập nhật.": "입력이 바뀌었지만 이 결과는 그대로입니다. “추천 보기”를 눌러 갱신하세요.",
+ "Toàn cảnh": "전체 보기",
+ "Khoảng nghỉ, giờ hẹn hoặc điều cần nhớ…": "휴식, 약속 시간, 기억할 일…",
+ "Thiên nhiên và ngoài trời": "자연과 야외",
+ "Văn hóa, lịch sử và kiến trúc": "문화, 역사, 건축",
+ "Dạo phố và không gian ven hồ": "거리 산책과 호숫가 공간",
+ "Ẩm thực và chợ đêm": "음식과 야시장",
+ "Biển và dạo phố": "바다와 거리 산책",
+ "Cảnh quan và khám phá": "풍경과 탐험",
+ "Văn hóa và di sản": "문화와 유산",
+ "BIỆT ĐIỆN LỊCH SỬ": "역사적 별장",
+ "CAO NGUYÊN VÀ ĐƯỜNG LÊN NÚI": "고원과 등산로",
+ "DI TÍCH KIẾN TRÚC VÀ ĐƯỜNG SẮT": "건축과 철도 유산",
+ "HỒ NƯỚC VÀ KHU DU LỊCH QUỐC GIA": "호수와 국립공원",
+ "HỒ NƯỚC VÀ KHU VUI CHƠI GIA ĐÌNH": "호수와 가족 공원",
+ "KHÔNG GIAN THIỀN BÊN HỒ TUYỀN LÂM": "뚜옌럼 호수 옆 선원",
+ "KIẾN TRÚC BÊN HỒ": "호숫가 건축",
+ "KIẾN TRÚC TÔN GIÁO": "종교 건축",
+ "KIẾN TRÚC VÀ TÍN NGƯỠNG": "건축과 신앙",
+ "MẶT NƯỚC GIỮA LÒNG ĐÀ LẠT": "달랏 중심의 호수",
+ "THÁC NƯỚC VÀ TRẢI NGHIỆM NGOÀI TRỜI": "폭포와 야외 체험",
+ "VƯỜN HOA VÀ CẢNH QUAN": "꽃밭과 경관",
+ "ĐỒI CHÈ NGOẠI Ô": "외곽의 차밭",
+ "ẨM THỰC VÀ CHỢ ĐÊM": "음식과 야시장"
+});
+  Object.assign(S["ja"] || (S["ja"] = {}), {
+ "Tìm trên bản đồ ↗": "地図で見る ↗",
+ "Xem địa danh này trong 3D →": "この場所を 3D で見る →",
+ "Gợi ý trải nghiệm của Dạo Việt": "Dạo Việt の訪問のヒント",
+ "Chưa tìm thấy điểm dừng": "まだ立ち寄り先が見つかりません",
+ "Lựa chọn sẽ được lưu trên trình duyệt này khi bạn thay đổi.": "変更した選択はこのブラウザに保存されます。",
+ "Biểu mẫu đã thay đổi nhưng kết quả này được giữ nguyên. Chọn “Xem gợi ý” để cập nhật.": "入力が変わりましたが、この結果はそのままです。「おすすめを見る」で更新してください。",
+ "Toàn cảnh": "全景",
+ "Khoảng nghỉ, giờ hẹn hoặc điều cần nhớ…": "休憩、待ち合わせ、覚えておくこと…",
+ "Thiên nhiên và ngoài trời": "自然と野外",
+ "Văn hóa, lịch sử và kiến trúc": "文化・歴史・建築",
+ "Dạo phố và không gian ven hồ": "街歩きと湖畔の空間",
+ "Ẩm thực và chợ đêm": "食とナイトマーケット",
+ "Biển và dạo phố": "海と街歩き",
+ "Cảnh quan và khám phá": "景色と探索",
+ "Văn hóa và di sản": "文化と遺産",
+ "BIỆT ĐIỆN LỊCH SỬ": "歴史的別荘",
+ "CAO NGUYÊN VÀ ĐƯỜNG LÊN NÚI": "高原と山道",
+ "DI TÍCH KIẾN TRÚC VÀ ĐƯỜNG SẮT": "建築と鉄道の遺産",
+ "HỒ NƯỚC VÀ KHU DU LỊCH QUỐC GIA": "湖と国立公園",
+ "HỒ NƯỚC VÀ KHU VUI CHƠI GIA ĐÌNH": "湖とファミリーパーク",
+ "KHÔNG GIAN THIỀN BÊN HỒ TUYỀN LÂM": "トゥエンラム湖畔の禅の空間",
+ "KIẾN TRÚC BÊN HỒ": "湖畔の建築",
+ "KIẾN TRÚC TÔN GIÁO": "宗教建築",
+ "KIẾN TRÚC VÀ TÍN NGƯỠNG": "建築と信仰",
+ "MẶT NƯỚC GIỮA LÒNG ĐÀ LẠT": "ダラット中心の水面",
+ "THÁC NƯỚC VÀ TRẢI NGHIỆM NGOÀI TRỜI": "滝と屋外体験",
+ "VƯỜN HOA VÀ CẢNH QUAN": "花の庭と景観",
+ "ĐỒI CHÈ NGOẠI Ô": "郊外の茶園",
+ "ẨM THỰC VÀ CHỢ ĐÊM": "食とナイトマーケット"
+});
+})();
+
+/* Bổ sung: nhãn động của planner và bản đồ. */
+(function () {
+  if (!window.DV_I18N_STRINGS) return;
+  var S = window.DV_I18N_STRINGS.strings;
+  Object.assign(S["en"] || (S["en"] = {}), {
+ "Tỷ lệ phần dự chi đang tính so với mức trần; không gồm khoản cần rà soát hoặc còn thiếu": "Share of the planned budget against the cap; excludes items to review or still missing",
+ "Ghi chú riêng cho điểm này…": "Your own note for this stop…",
+ "Chọn địa danh làm mốc…": "Choose a landmark…",
+ "Chọn địa danh thay thế…": "Choose a replacement place…"
+});
+  Object.assign(S["zh-Hans"] || (S["zh-Hans"] = {}), {
+ "Tỷ lệ phần dự chi đang tính so với mức trần; không gồm khoản cần rà soát hoặc còn thiếu": "已计入预算占上限的比例；不含待核对或尚缺的项目",
+ "Ghi chú riêng cho điểm này…": "为此停留点添加备注…",
+ "Chọn địa danh làm mốc…": "选择地标…",
+ "Chọn địa danh thay thế…": "选择替换地点…"
+});
+  Object.assign(S["ko"] || (S["ko"] = {}), {
+ "Tỷ lệ phần dự chi đang tính so với mức trần; không gồm khoản cần rà soát hoặc còn thiếu": "상한 대비 집계된 예산 비율입니다. 검토가 필요하거나 빠진 항목은 제외됩니다",
+ "Ghi chú riêng cho điểm này…": "이 장소에 남길 메모…",
+ "Chọn địa danh làm mốc…": "기준 지명 선택…",
+ "Chọn địa danh thay thế…": "대체 장소 선택…"
+});
+  Object.assign(S["ja"] || (S["ja"] = {}), {
+ "Tỷ lệ phần dự chi đang tính so với mức trần; không gồm khoản cần rà soát hoặc còn thiếu": "上限に対する計上済み予算の割合。要確認や未定の項目は含みません",
+ "Ghi chú riêng cho điểm này…": "この立ち寄り先のメモ…",
+ "Chọn địa danh làm mốc…": "目印の地名を選ぶ…",
+ "Chọn địa danh thay thế…": "代わりの場所を選ぶ…"
+});
+})();
+
+/* Bổ sung: nhãn vùng (landmark) và phần giữ chỗ của biểu mẫu. */
+(function () {
+  if (!window.DV_I18N_STRINGS) return;
+  var S = window.DV_I18N_STRINGS.strings;
+  Object.assign(S["en"] || (S["en"] = {}), {
+ "Nhóm địa danh": "Place groups",
+ "Đường dẫn": "Breadcrumb",
+ "Thông tin nhanh": "Quick facts",
+ "Chưa nhập": "Not entered"
+});
+  Object.assign(S["zh-Hans"] || (S["zh-Hans"] = {}), {
+ "Nhóm địa danh": "地点分组",
+ "Đường dẫn": "面包屑导航",
+ "Thông tin nhanh": "快速信息",
+ "Chưa nhập": "未填写"
+});
+  Object.assign(S["ko"] || (S["ko"] = {}), {
+ "Nhóm địa danh": "장소 그룹",
+ "Đường dẫn": "이동 경로",
+ "Thông tin nhanh": "한눈에 보기",
+ "Chưa nhập": "입력 없음"
+});
+  Object.assign(S["ja"] || (S["ja"] = {}), {
+ "Nhóm địa danh": "スポットのグループ",
+ "Đường dẫn": "パンくずリスト",
+ "Thông tin nhanh": "概要",
+ "Chưa nhập": "未入力"
+});
+})();
+
+/* Bổ sung: nhãn điều hướng, tìm kiếm, liên kết nguồn. */
+(function () {
+  if (!window.DV_I18N_STRINGS) return;
+  var S = window.DV_I18N_STRINGS.strings;
+  Object.assign(S["en"] || (S["en"] = {}), {
+ "Điều hướng": "Navigation",
+ "Điều hướng chính": "Main navigation",
+ "Điều hướng địa danh": "Place navigation",
+ "Lọc địa danh theo nhóm": "Filter places by group",
+ "Nhập tên địa danh…": "Search for a place…",
+ "Danh sách địa danh": "List of places",
+ "Mở danh sách yêu thích": "Open your saved places",
+ "Mở menu điều hướng": "Open the navigation menu"
+});
+  Object.assign(S["zh-Hans"] || (S["zh-Hans"] = {}), {
+ "Điều hướng": "导航",
+ "Điều hướng chính": "主导航",
+ "Điều hướng địa danh": "地点导航",
+ "Lọc địa danh theo nhóm": "按分组筛选地点",
+ "Nhập tên địa danh…": "输入地点名称…",
+ "Danh sách địa danh": "地点列表",
+ "Mở danh sách yêu thích": "打开收藏列表",
+ "Mở menu điều hướng": "打开导航菜单"
+});
+  Object.assign(S["ko"] || (S["ko"] = {}), {
+ "Điều hướng": "내비게이션",
+ "Điều hướng chính": "주요 내비게이션",
+ "Điều hướng địa danh": "장소 내비게이션",
+ "Lọc địa danh theo nhóm": "그룹별로 장소 필터",
+ "Nhập tên địa danh…": "장소 이름 입력…",
+ "Danh sách địa danh": "장소 목록",
+ "Mở danh sách yêu thích": "즐겨찾기 목록 열기",
+ "Mở menu điều hướng": "내비게이션 메뉴 열기"
+});
+  Object.assign(S["ja"] || (S["ja"] = {}), {
+ "Điều hướng": "ナビゲーション",
+ "Điều hướng chính": "メインナビゲーション",
+ "Điều hướng địa danh": "スポットのナビゲーション",
+ "Lọc địa danh theo nhóm": "グループでスポットを絞り込む",
+ "Nhập tên địa danh…": "スポット名を入力…",
+ "Danh sách địa danh": "スポット一覧",
+ "Mở danh sách yêu thích": "お気に入り一覧を開く",
+ "Mở menu điều hướng": "ナビゲーションメニューを開く"
+});
+})();

@@ -57,7 +57,21 @@
       [/^(\d+) người$/, '$1 people'],
       [/^Đang chuẩn bị hành trình… (\d+)%$/, 'Preparing the journey… $1%'],
       [/^ĐỊA DANH (\d+) \/ (\d+)$/, 'PLACE $1 / $2'],
-      [/^Điểm (\d+)\/(\d+) · .+$/, 'Stop $1/$2']
+      [/^Điểm (\d+)\/(\d+) · .+$/, 'Stop $1/$2'],
+      [/^Khám phá 3D — (\d+) địa danh$/, 'Explore in 3D — $1 places'],
+      [/^Đang xem tất cả (\d+) địa danh\.$/, 'Showing all $1 places.'],
+      [/^Lưu yêu thích: (.+)$/, 'Save to favourites: $1'],
+      [/^Xem chi tiết (.+) · (.+)$/, 'View details: $1 · $2'],
+      [/^Mở không gian (.+)$/, 'Open the 3D space for $1'],
+      [/^Ghi chú cho (.+)$/, 'Note for $1'],
+      [/^Đưa (.+) lên trước$/, 'Move $1 earlier'],
+      [/^Đưa (.+) xuống sau$/, 'Move $1 later'],
+      [/^Bỏ (.+) khỏi Ngày (\d+)$/, 'Remove $1 from day $2'],
+      [/^Thay (.+) bằng một địa danh khác trong cùng vùng$/, 'Replace $1 with another place in the same area'],
+      [/^Kéo để sắp xếp (.+); dùng phím mũi tên lên hoặc xuống$/, 'Drag to reorder $1; or use the up and down arrow keys'],
+      [/^Xem nguồn (\d+): (.+)$/, 'View source $1: $2'],
+      [/^Khám phá (.+) — (\d+) địa danh$/, 'Explore $1 — $2 places'],
+      [/^Mở hành trình 3D (.+)$/, 'Open the $1 3D journey']
     ],
     'zh-Hans': [
       [/^Ngày (\d+)$/, '第 $1 天'], [/^NGÀY (\d+)$/, '第 $1 天'],
@@ -67,7 +81,21 @@
       [/^(\d+) 人$/, '$1 人'],
       [/^Đang chuẩn bị hành trình… (\d+)%$/, '正在准备旅程… $1%'],
       [/^ĐỊA DANH (\d+) \/ (\d+)$/, '地点 $1 / $2'],
-      [/^Điểm (\d+)\/(\d+) · .+$/, '第 $1/$2 站']
+      [/^Điểm (\d+)\/(\d+) · .+$/, '第 $1/$2 站'],
+      [/^Khám phá 3D — (\d+) địa danh$/, '3D 探索 — $1 个地点'],
+      [/^Đang xem tất cả (\d+) địa danh\.$/, '正在显示全部 $1 个地点。'],
+      [/^Lưu yêu thích: (.+)$/, '收藏：$1'],
+      [/^Xem chi tiết (.+) · (.+)$/, '查看详情：$1 · $2'],
+      [/^Mở không gian (.+)$/, '打开 $1 的 3D 空间'],
+      [/^Ghi chú cho (.+)$/, '$1 的备注'],
+      [/^Đưa (.+) lên trước$/, '将 $1 上移'],
+      [/^Đưa (.+) xuống sau$/, '将 $1 下移'],
+      [/^Bỏ (.+) khỏi Ngày (\d+)$/, '从第 $2 天移除 $1'],
+      [/^Thay (.+) bằng một địa danh khác trong cùng vùng$/, '将 $1 换成同一区域的其他地点'],
+      [/^Kéo để sắp xếp (.+); dùng phím mũi tên lên hoặc xuống$/, '拖动以排序 $1；也可使用上下方向键'],
+      [/^Xem nguồn (\d+): (.+)$/, '查看来源 $1：$2'],
+      [/^Khám phá (.+) — (\d+) địa danh$/, '探索 $1 — $2 个地点'],
+      [/^Mở hành trình 3D (.+)$/, '打开 $1 的 3D 之旅']
     ],
     ko: [
       [/^Ngày (\d+)$/, '$1일차'], [/^NGÀY (\d+)$/, '$1일차'],
@@ -77,7 +105,21 @@
       [/^(\d+)명$/, '$1명'],
       [/^Đang chuẩn bị hành trình… (\d+)%$/, '여정 준비 중… $1%'],
       [/^ĐỊA DANH (\d+) \/ (\d+)$/, '장소 $1 / $2'],
-      [/^Điểm (\d+)\/(\d+) · .+$/, '$1/$2 지점']
+      [/^Điểm (\d+)\/(\d+) · .+$/, '$1/$2 지점'],
+      [/^Khám phá 3D — (\d+) địa danh$/, '3D로 둘러보기 — $1곳'],
+      [/^Đang xem tất cả (\d+) địa danh\.$/, '$1곳을 모두 보고 있습니다.'],
+      [/^Lưu yêu thích: (.+)$/, '즐겨찾기 저장: $1'],
+      [/^Xem chi tiết (.+) · (.+)$/, '$1 · $2 자세히 보기'],
+      [/^Mở không gian (.+)$/, '$1 3D 공간 열기'],
+      [/^Ghi chú cho (.+)$/, '$1 메모'],
+      [/^Đưa (.+) lên trước$/, '$1 위로 이동'],
+      [/^Đưa (.+) xuống sau$/, '$1 아래로 이동'],
+      [/^Bỏ (.+) khỏi Ngày (\d+)$/, '$2일차에서 $1 삭제'],
+      [/^Thay (.+) bằng một địa danh khác trong cùng vùng$/, '같은 지역의 다른 장소로 $1 교체'],
+      [/^Kéo để sắp xếp (.+); dùng phím mũi tên lên hoặc xuống$/, '$1 순서 바꾸기: 끌어서 옮기거나 위아래 화살표 키를 사용하세요'],
+      [/^Xem nguồn (\d+): (.+)$/, '출처 $1 보기: $2'],
+      [/^Khám phá (.+) — (\d+) địa danh$/, '$1 둘러보기 — $2곳'],
+      [/^Mở hành trình 3D (.+)$/, '$1 3D 여정 열기']
     ],
     ja: [
       [/^Ngày (\d+)$/, '$1日目'], [/^NGÀY (\d+)$/, '$1日目'],
@@ -87,7 +129,21 @@
       [/^(\d+)人$/, '$1人'],
       [/^Đang chuẩn bị hành trình… (\d+)%$/, '旅を準備中… $1%'],
       [/^ĐỊA DANH (\d+) \/ (\d+)$/, 'スポット $1 / $2'],
-      [/^Điểm (\d+)\/(\d+) · .+$/, '$1/$2 地点']
+      [/^Điểm (\d+)\/(\d+) · .+$/, '$1/$2 地点'],
+      [/^Khám phá 3D — (\d+) địa danh$/, '3D で見る — $1 か所'],
+      [/^Đang xem tất cả (\d+) địa danh\.$/, '全 $1 か所を表示中。'],
+      [/^Lưu yêu thích: (.+)$/, 'お気に入りに保存: $1'],
+      [/^Xem chi tiết (.+) · (.+)$/, '$1 · $2 の詳細を見る'],
+      [/^Mở không gian (.+)$/, '$1 の 3D 空間を開く'],
+      [/^Ghi chú cho (.+)$/, '$1 のメモ'],
+      [/^Đưa (.+) lên trước$/, '$1 を上へ移動'],
+      [/^Đưa (.+) xuống sau$/, '$1 を下へ移動'],
+      [/^Bỏ (.+) khỏi Ngày (\d+)$/, '$2 日目から $1 を外す'],
+      [/^Thay (.+) bằng một địa danh khác trong cùng vùng$/, '$1 を同じエリアの別の場所に替える'],
+      [/^Kéo để sắp xếp (.+); dùng phím mũi tên lên hoặc xuống$/, '$1 をドラッグして並べ替え。上下の矢印キーも使えます'],
+      [/^Xem nguồn (\d+): (.+)$/, '出典 $1 を見る：$2'],
+      [/^Khám phá (.+) — (\d+) địa danh$/, '$1 を巡る — $2 か所'],
+      [/^Mở hành trình 3D (.+)$/, '$1 の 3D の旅を開く']
     ]
   };
   function byPattern(text) {
@@ -100,15 +156,24 @@
     return undefined;
   }
 
+  /* Tra một chuỗi: đúng nguyên văn → mẫu có số → nhãn kèm số đếm ở cuối. */
+  function lookup(source) {
+    const d = dict();
+    if (d[source] !== undefined) return d[source];
+    const pat = byPattern(source);
+    if (pat !== undefined) return pat;
+    const counted = /^(.+?)\s*\((\d+)\)$/.exec(source);
+    if (counted && d[counted[1]] !== undefined) return d[counted[1]] + ' (' + counted[2] + ')';
+    const stacked = /^(.+?)\n(\d+)$/.exec(source);
+    if (stacked && d[stacked[1]] !== undefined) return d[stacked[1]] + '\n' + stacked[2];
+    return undefined;
+  }
+
   /* t('câu tiếng Việt', {n: 3}) — trả về bản dịch, thay {n} nếu có. */
   function t(source, vars) {
     if (typeof source !== 'string') return source;
     if (lang === 'vi') return interpolate(source, vars);
-    const hit = dict()[source];
-    if (hit === undefined) {
-      const pat = byPattern(source);
-      if (pat !== undefined) return interpolate(pat, vars);
-    }
+    const hit = lookup(source);
     return interpolate(hit === undefined ? source : hit, vars);
   }
   function interpolate(value, vars) {
@@ -121,7 +186,7 @@
     if (!raw) return;
     const trimmed = raw.trim();
     if (!trimmed || trimmed.length > 240) return;
-    const hit = dict()[trimmed] !== undefined ? dict()[trimmed] : byPattern(trimmed);
+    const hit = lookup(trimmed);
     if (hit === undefined) return;
     if (!textOrigin.has(node)) textOrigin.set(node, raw);
     const lead = raw.match(/^\s*/)[0];
@@ -133,7 +198,7 @@
     ATTRS.forEach((attr) => {
       const value = el.getAttribute && el.getAttribute(attr);
       if (!value) return;
-      const hit = dict()[value.trim()];
+      const hit = lookup(value.trim());
       if (hit === undefined) return;
       let box = attrOrigin.get(el);
       if (!box) { box = {}; attrOrigin.set(el, box); }
@@ -147,12 +212,15 @@
     if (root.nodeType === 3) { translateText(root); return; }
     if (root.nodeType !== 1 && root.nodeType !== 9 && root.nodeType !== 11) return;
     if (root.nodeType === 1) {
+      // Ô nhập: chỉ dịch nhãn/phần giữ chỗ, không chạm vào chữ người dùng gõ.
+      if (/^(INPUT|TEXTAREA|SELECT)$/.test(root.tagName)) translateAttrs(root);
       if (SKIP_TAGS.has(root.tagName)) return;
       if (root.hasAttribute('data-dv-key')) applyKey(root);
       if (root.hasAttribute('data-dv-raw')) return;
       if (root.classList && root.classList.contains('dv-language')) return;
       translateAttrs(root);
     }
+    if (root.querySelectorAll) root.querySelectorAll('input, textarea, select').forEach(translateAttrs);
     const doc = root.ownerDocument || root;
     const walker = doc.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
       acceptNode(node) {
@@ -307,10 +375,14 @@
           if (node.nodeType === 1 || node.nodeType === 3) walk(node);
         });
         if (record.type === 'characterData' && record.target.nodeType === 3) translateText(record.target);
+        if (record.type === 'attributes' && record.target.nodeType === 1) translateAttrs(record.target);
       });
       applying = false;
     });
-    observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+    observer.observe(document.body, {
+      childList: true, subtree: true, characterData: true,
+      attributes: true, attributeFilter: ATTRS
+    });
   }
 
   function boot() {
