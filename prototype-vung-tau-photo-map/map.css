@@ -37,7 +37,7 @@ h1,h2,p,figure { margin:0 }
 .map-bottom button { pointer-events:auto; background:#142e26; color:#fffaf0; border:1px solid #d5d7b6; padding:0 12px; min-height:44px; border-radius:999px; white-space:nowrap; font-size:.81rem }
 .pin-layer { position:absolute; inset:0 }
 .pin { position:absolute; z-index:1; display:flex; align-items:center; gap:7px; transform-origin:center; transform:translate(var(--pin-x,-50%),var(--pin-y,-50%)) scale(var(--pin-zoom,1)); padding:4px 10px 4px 4px; background:#15352cee; color:#fffaec; border:1px solid #f3e8bf; border-radius:999px; min-height:44px; max-width:175px; text-align:left; font-weight:720; white-space:nowrap; box-shadow:0 2px 10px #0b201aaa; font-size:.75rem }
-.pin[aria-pressed=true] { z-index:3; background:#f9e4aa; color:var(--ink); border-color:#fff6dc }
+.pin[data-selected=true] { z-index:3; background:#f9e4aa; color:var(--ink); border-color:#fff6dc }
 .pin:is(:hover,:focus-visible) { z-index:4 }
 .pin img,.pin-dot { border-radius:50%; width:34px; height:34px; flex:none; object-fit:cover; background:#dfce9b }
 .pin-dot { display:grid; place-items:center; color:var(--ink) }
