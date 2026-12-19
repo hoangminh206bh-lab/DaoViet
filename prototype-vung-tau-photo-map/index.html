@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#122521">
+  <meta name="description" content="Khám phá tám địa danh Vũng Tàu trên một ảnh toàn cảnh.">
+  <title>Vũng Tàu từ trên cao | Dạo Việt</title>
+  <link rel="stylesheet" href="map.css">
+  <script defer src="../data/vung-tau.js"></script>
+  <script defer src="../js/personalization-core.js"></script>
+  <script defer src="../js/favorites.js"></script>
+  <script defer src="scene.js"></script>
+  <script defer src="map.js"></script>
+</head>
+<body>
+  <a class="skip" href="#stops">Đến danh sách địa danh</a>
+  <header class="masthead">
+    <a class="brand" href="../index.html" aria-label="Dạo Việt, trang chủ">DẠO VIỆT</a>
+    <a class="back" href="../vung-tau.html"><span aria-hidden="true">←</span> Về Vũng Tàu</a>
+  </header>
+  <main class="layout">
+    <section id="photo-map" class="stage" aria-labelledby="map-title">
+      <div class="viewport" id="viewport">
+        <div class="camera" id="camera">
+          <img id="panorama" alt="" fetchpriority="high" draggable="false">
+          <div class="map-wash" aria-hidden="true"></div>
+          <div class="pin-layer" id="pins"></div>
+        </div>
+      </div>
+      <div class="map-title">
+        <p class="eyebrow">Bản đồ ảnh · Phố biển</p>
+        <h1 id="map-title">Vũng Tàu<br><em>từ trên cao</em></h1>
+      </div>
+      <div class="map-bottom">
+        <p id="frame-status">Ảnh toàn cảnh</p>
+        <button id="reset-view" type="button" hidden>Về toàn cảnh</button>
+      </div>
+      <p class="map-error" id="map-error" hidden>Chưa có ảnh nền. Bạn vẫn có thể mở các địa danh từ danh sách.</p>
+    </section>
+    <aside class="rail" aria-label="Khám phá địa danh">
+      <div class="intro" id="map-intro">
+        <p class="eyebrow">Tám địa danh</p>
+        <h2>Chạm để<br class="wide-break"> khám phá</h2>
+        <p>Chọn ảnh ghim để nhìn gần hơn, hoặc mở một địa danh từ danh sách.</p>
+      </div>
+      <section class="selection" id="selection" aria-labelledby="selected-title" hidden>
+        <div class="selection-head">
+          <div><p class="eyebrow" id="selected-group"></p><h2 id="selected-title"></h2></div>
+          <button type="button" id="toggle-detail" aria-expanded="true" aria-controls="selected-body">Thu gọn</button>
+        </div>
+        <div id="selected-body">
+          <figure class="place-image" id="place-image" hidden>
+            <img alt="" id="place-img" decoding="async">
+            <figcaption id="place-credit"></figcaption>
+          </figure>
+          <p id="selected-summary"></p>
+          <div class="actions">
+            <a class="action primary" id="detail-link">Xem chi tiết</a>
+            <span id="favorite-slot"></span>
+            <a class="action planner" id="planner-link">Thêm vào lịch trình</a>
+          </div>
+        </div>
+      </section>
+      <nav id="stops" class="stops" aria-label="Danh sách tám địa danh" tabindex="-1"></nav>
+      <p id="data-error" hidden>Chưa thể tải dữ liệu địa danh. <a href="../vung-tau.html">Mở trang Vũng Tàu</a>.</p>
+      <p class="dv-visually-hidden" id="map-announcement" role="status"></p>
+    </aside>
+  </main>
+  <footer class="footer">
+    <p id="scene-credit"></p>
+    <p>Ảnh toàn cảnh dùng để khám phá, không dùng để chỉ đường.</p>
+  </footer>
+  <noscript><p class="noscript">Bật JavaScript để chọn điểm trên ảnh, hoặc <a href="../vung-tau.html">khám phá các địa danh tại trang Vũng Tàu</a>.</p></noscript>
+</body>
+</html>
