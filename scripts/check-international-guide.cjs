@@ -13,8 +13,8 @@ for(const lang of ['en','zh-Hans','ko','ja']){
  assert.deepEqual(Object.keys(d.ui[lang]).sort(),Object.keys(d.ui.en).sort());
  for(const p of places){const v=d.places[p.id][lang];assert.equal(v.length,3,p.id+' '+lang);assert(v.every(x=>typeof x==='string'&&x.trim().length>0));}
 }
-for(const file of ['index.html','dalat.html','vung-tau.html','lap-ke-hoach.html','dalat-3d.html','hanh-trinh-ven-bien.html','lienhe.html','diadanh.html','vung-tau-diem-den.html'])assert.match(read(file),/src="js\/language-switch\.js\?/);
-for(const p of places){const region=p.destinationId||'dalat';assert.match(read('dia-danh/'+region+'/'+p.id+'.html'),/src="js\/language-switch\.js\?/);}
+for(const file of ['index.html','dalat.html','vung-tau.html','lap-ke-hoach.html','dalat-3d.html','hanh-trinh-ven-bien.html','lienhe.html','diadanh.html','vung-tau-diem-den.html'])assert.match(read(file),/src="js\/i18n\.js\?/);
+for(const p of places){const region=p.destinationId||'dalat';assert.match(read('dia-danh/'+region+'/'+p.id+'.html'),/src="js\/i18n\.js\?/);}
 assert.doesNotMatch(read('index.html'),/href="hanh-trinh-ven-bien\.html"/);
 assert.doesNotMatch(read('vung-tau.html'),/href="hanh-trinh-ven-bien\.html"/);
 assert.match(read('vung-tau.html'),/id="photo-map"/);

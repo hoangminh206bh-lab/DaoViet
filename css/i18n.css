@@ -32,16 +32,24 @@ body .vt-crumb-bar .dv-language{margin-left:8px}
   body .bar-actions .dv-language{margin-left:0;padding:0 4px}
 }
 
-/* Ghi chú trung thực khi trang tiếng Việt chưa có bản dịch đầy đủ. */
-.dv-language-note {
-  margin: 0 0 14px;
-  padding: 10px 14px;
-  border: 1px solid rgba(246, 196, 83, .35);
-  border-radius: 10px;
-  background: rgba(9, 15, 32, .72);
-  color: #dbe3f2;
-  font: 500 .82rem/1.5 'Be Vietnam Pro', system-ui, sans-serif;
+
+/* Ô chọn ngôn ngữ thu gọn: hiển thị mã ngôn ngữ khi thanh hẹp. */
+.dv-language-icon{font-size:15px;line-height:1;color:#f6c453}
+.dv-language-note{display:none}
+
+/* Bộ chữ theo ngôn ngữ: dùng font hệ thống có glyph CJK, không tải webfont nặng. */
+:lang(zh-Hans), :lang(zh){
+  font-family:'Be Vietnam Pro','PingFang SC','Hiragino Sans GB','Microsoft YaHei',
+    'Noto Sans SC','Source Han Sans SC',system-ui,sans-serif;
 }
-.dv-language-note strong { color: #f6c453; font-weight: 700; }
-.dv-language-note a { color: #ffe1a1; text-underline-offset: .18em; }
-.dv-language-note a:hover { color: #fff; }
+:lang(ko){
+  font-family:'Be Vietnam Pro','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',
+    'Source Han Sans KR',system-ui,sans-serif;
+}
+:lang(ja){
+  font-family:'Be Vietnam Pro','Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic',
+    'Noto Sans JP','Source Han Sans JP',system-ui,sans-serif;
+}
+:lang(zh-Hans) h1, :lang(zh-Hans) h2, :lang(ko) h1, :lang(ko) h2, :lang(ja) h1, :lang(ja) h2{
+  letter-spacing:.01em;
+}
