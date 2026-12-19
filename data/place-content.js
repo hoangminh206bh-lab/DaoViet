@@ -868,5 +868,151 @@ window.DV_PLACE_CONTENT = {
    "Ảnh tư liệu năm 2010, chợ đêm Đà Lạt.": "2010年资料照片，大叻夜市。",
    "Đông người đi chợ đêm Đà Lạt dưới ánh đèn": "灯光下人头攒动的大叻夜市"
   }
+ },
+ "bai-sau": {
+  "en": {
+   "Bãi Sau nằm dọc đường Thùy Vân, cạnh công viên ven biển. Có thể đi bộ dọc bờ rồi nối chuyến với quảng trường Tam Thắng.": "Bãi Sau runs along Thùy Vân street beside the seafront park. You can walk the shore and carry on to Tam Thắng square.",
+   "Bãi cát Bãi Sau có người chơi thả diều và mũi đất xa": "The sand at Bãi Sau with kite flyers and a headland in the distance",
+   "Bờ biển Bãi Sau gần Hòn Bà, Vũng Tàu.": "The Bãi Sau shoreline near Hòn Bà, Vũng Tàu.",
+   "Dự án chỉnh trang đường Thùy Vân khánh thành ngày 19/12/2025. Công viên ven biển kéo dài khoảng 3,2 km dọc Bãi Sau.": "The Thùy Vân road upgrade was inaugurated on 19 December 2025, with a seafront park running about 3.2 km along Bãi Sau.",
+   "Ghé buổi sớm nếu muốn ngắm bình minh trên mặt biển trước khi đông khách.": "Come early if you want sunrise over the water before the crowds.",
+   "Mang nước và đồ chống nắng.": "Bring water and sun protection.",
+   "Trước khi xuống nước, xem cờ cảnh báo tại lối xuống và làm theo hướng dẫn cứu hộ. Một số đoạn từng có ao xoáy và dòng chảy xa bờ; tránh nơi có cảnh báo hoặc khi thời tiết bất lợi.": "Before swimming, check the warning flags at the access point and follow the lifeguards' instructions. Some stretches have had rip currents and offshore flows; avoid flagged areas or rough weather.",
+   "Đi bộ về phía quảng trường Tam Thắng để nhìn lại dải bờ từ phía thành phố.": "Walk towards Tam Thắng square to look back at the shoreline from the city side.",
+   "Đi dọc công viên ven biển từ đầu tuyến Thùy Vân, rồi dừng ở đoạn bãi cát để nghe sóng.": "Follow the seafront park from the start of Thùy Vân, then stop on a sandy stretch to listen to the waves.",
+   "Ảnh tư liệu Bãi Sau gần Hòn Bà, tháng 4/2023, trước đợt chỉnh trang đường Thùy Vân.": "Archive photo of Bãi Sau near Hòn Bà, April 2023, before the Thùy Vân road upgrade.",
+   "Ảnh tư liệu Bãi Sau, chụp năm 2013.": "Archive photo of Bãi Sau, taken in 2013."
+  },
+  "ja": {
+   "Bãi Sau nằm dọc đường Thùy Vân, cạnh công viên ven biển. Có thể đi bộ dọc bờ rồi nối chuyến với quảng trường Tam Thắng.": "バイサウ海岸はトゥイヴァン通り沿い、海沿い公園の隣にあります。岸を歩いてそのままタムタン広場へ続けられます。",
+   "Bãi cát Bãi Sau có người chơi thả diều và mũi đất xa": "凧を揚げる人がいるバイサウの砂浜と遠くの岬",
+   "Bờ biển Bãi Sau gần Hòn Bà, Vũng Tàu.": "ホンバー付近のバイサウ海岸、ブンタウ。",
+   "Dự án chỉnh trang đường Thùy Vân khánh thành ngày 19/12/2025. Công viên ven biển kéo dài khoảng 3,2 km dọc Bãi Sau.": "トゥイヴァン通りの整備事業は2025年12月19日に完成し、海沿い公園がバイサウに沿って約3.2km続いています。",
+   "Ghé buổi sớm nếu muốn ngắm bình minh trên mặt biển trước khi đông khách.": "人の少ないうちに海の日の出を見たいなら朝早くに。",
+   "Mang nước và đồ chống nắng.": "水と日よけを持参しましょう。",
+   "Trước khi xuống nước, xem cờ cảnh báo tại lối xuống và làm theo hướng dẫn cứu hộ. Một số đoạn từng có ao xoáy và dòng chảy xa bờ; tránh nơi có cảnh báo hoặc khi thời tiết bất lợi.": "海に入る前に、降り口の警告旗を確認し、監視員の指示に従ってください。一部では離岸流や沖への流れが発生したことがあります。警告のある場所や天候の悪い日は避けましょう。",
+   "Đi bộ về phía quảng trường Tam Thắng để nhìn lại dải bờ từ phía thành phố.": "タムタン広場の方へ歩くと、市街側から海岸線を見返せます。",
+   "Đi dọc công viên ven biển từ đầu tuyến Thùy Vân, rồi dừng ở đoạn bãi cát để nghe sóng.": "トゥイヴァン通りの起点から海沿い公園を歩き、砂浜の区間で波の音に耳を澄ませましょう。",
+   "Ảnh tư liệu Bãi Sau gần Hòn Bà, tháng 4/2023, trước đợt chỉnh trang đường Thùy Vân.": "ホンバー付近のバイサウの記録写真、2023年4月、トゥイヴァン通り整備前。",
+   "Ảnh tư liệu Bãi Sau, chụp năm 2013.": "2013年撮影のバイサウの記録写真。"
+  },
+  "ko": {
+   "Bãi Sau nằm dọc đường Thùy Vân, cạnh công viên ven biển. Có thể đi bộ dọc bờ rồi nối chuyến với quảng trường Tam Thắng.": "바이사우 해변은 투이번 거리를 따라 해안 공원 옆에 있습니다. 해안을 걸은 뒤 땀탕 광장으로 이어 걸을 수 있습니다.",
+   "Bãi cát Bãi Sau có người chơi thả diều và mũi đất xa": "연을 날리는 사람들과 멀리 보이는 곶이 있는 바이사우 모래사장",
+   "Bờ biển Bãi Sau gần Hòn Bà, Vũng Tàu.": "혼바 근처 바이사우 해안, 붕따우.",
+   "Dự án chỉnh trang đường Thùy Vân khánh thành ngày 19/12/2025. Công viên ven biển kéo dài khoảng 3,2 km dọc Bãi Sau.": "투이번 거리 정비 사업은 2025년 12월 19일 준공되었고, 해안 공원이 바이사우를 따라 약 3.2km 이어집니다.",
+   "Ghé buổi sớm nếu muốn ngắm bình minh trên mặt biển trước khi đông khách.": "사람이 붐비기 전 바다 위 해돋이를 보려면 아침 일찍 오세요.",
+   "Mang nước và đồ chống nắng.": "물과 자외선 차단용품을 챙기세요.",
+   "Trước khi xuống nước, xem cờ cảnh báo tại lối xuống và làm theo hướng dẫn cứu hộ. Một số đoạn từng có ao xoáy và dòng chảy xa bờ; tránh nơi có cảnh báo hoặc khi thời tiết bất lợi.": "물에 들어가기 전에 진입로의 경고 깃발을 확인하고 안전요원의 안내를 따르세요. 일부 구간에는 이안류와 먼바다로 향하는 흐름이 있었습니다. 경고가 있는 곳이나 날씨가 나쁜 날은 피하세요.",
+   "Đi bộ về phía quảng trường Tam Thắng để nhìn lại dải bờ từ phía thành phố.": "땀탕 광장 쪽으로 걸으면 도시 쪽에서 해안선을 되돌아볼 수 있습니다.",
+   "Đi dọc công viên ven biển từ đầu tuyến Thùy Vân, rồi dừng ở đoạn bãi cát để nghe sóng.": "투이번 거리 시작 지점에서 해안 공원을 따라 걷다가 모래사장 구간에서 파도 소리를 들어 보세요.",
+   "Ảnh tư liệu Bãi Sau gần Hòn Bà, tháng 4/2023, trước đợt chỉnh trang đường Thùy Vân.": "혼바 근처 바이사우 자료 사진, 2023년 4월, 투이번 거리 정비 전.",
+   "Ảnh tư liệu Bãi Sau, chụp năm 2013.": "2013년에 촬영한 바이사우 자료 사진."
+  },
+  "zh-Hans": {
+   "Bãi Sau nằm dọc đường Thùy Vân, cạnh công viên ven biển. Có thể đi bộ dọc bờ rồi nối chuyến với quảng trường Tam Thắng.": "后滩沿 Thùy Vân 街展开，紧邻海滨公园。可以沿海岸步行，再一路走到三胜广场。",
+   "Bãi cát Bãi Sau có người chơi thả diều và mũi đất xa": "后滩沙滩上放风筝的人与远处的岬角",
+   "Bờ biển Bãi Sau gần Hòn Bà, Vũng Tàu.": "婆岛附近的后滩海岸，头顿。",
+   "Dự án chỉnh trang đường Thùy Vân khánh thành ngày 19/12/2025. Công viên ven biển kéo dài khoảng 3,2 km dọc Bãi Sau.": "Thùy Vân 街整治工程于2025年12月19日竣工，海滨公园沿后滩绵延约3.2公里。",
+   "Ghé buổi sớm nếu muốn ngắm bình minh trên mặt biển trước khi đông khách.": "想在人多之前看海上日出，就早点来。",
+   "Mang nước và đồ chống nắng.": "请带水和防晒用品。",
+   "Trước khi xuống nước, xem cờ cảnh báo tại lối xuống và làm theo hướng dẫn cứu hộ. Một số đoạn từng có ao xoáy và dòng chảy xa bờ; tránh nơi có cảnh báo hoặc khi thời tiết bất lợi.": "下水前先看入口处的警示旗，并听从救生员指引。部分岸段曾出现离岸流与向外海的水流；请避开有警示的位置或天气不佳时下水。",
+   "Đi bộ về phía quảng trường Tam Thắng để nhìn lại dải bờ từ phía thành phố.": "朝三胜广场走，就能从城市一侧回望海岸线。",
+   "Đi dọc công viên ven biển từ đầu tuyến Thùy Vân, rồi dừng ở đoạn bãi cát để nghe sóng.": "从 Thùy Vân 街起点沿海滨公园走，再在沙滩段停下听浪。",
+   "Ảnh tư liệu Bãi Sau gần Hòn Bà, tháng 4/2023, trước đợt chỉnh trang đường Thùy Vân.": "婆岛附近后滩的资料照片，2023年4月，整治 Thùy Vân 街之前。",
+   "Ảnh tư liệu Bãi Sau, chụp năm 2013.": "2013年拍摄的后滩资料照片。"
+  }
+ },
+ "bai-truoc": {
+  "en": {
+   "Bãi Trước nằm trong một vịnh nhỏ giữa Núi Lớn và Núi Nhỏ, sát khu phố. Thuyền neo trong vịnh và đường Quang Trung chạy dọc bờ, nên đi dạo ở đây dễ hơn là tìm một bãi tắm.": "Bãi Trước sits in a small bay between Núi Lớn (Big Mountain) and Núi Nhỏ (Small Mountain), right against the city. Boats anchor in the bay and Quang Trung street follows the shore, so this is easier for a stroll than for finding a swimming beach.",
+   "Bãi Trước phù hợp để dạo hơn là tắm; nếu muốn xuống nước, hãy chọn khu vực có cứu hộ và làm theo hướng dẫn tại chỗ.": "Bãi Trước suits walking more than swimming; if you do want to go in, choose a lifeguarded area and follow the local guidance.",
+   "Bãi biển Bãi Trước với dãy nhà cao tầng và sườn đồi xanh": "Bãi Trước with its row of high-rises and green hillside",
+   "Công viên Bãi Trước đang được chỉnh trang. Kế hoạch công bố tháng 11/2026 dự kiến đưa công viên vào phục vụ từ 1/1/2027; chưa có xác nhận đã mở lại.": "The Bãi Trước park is being refurbished. A plan published in November 2026 expected it to reopen on 1 January 2027, but reopening has not been confirmed.",
+   "Công viên Bãi Trước đang được chỉnh trang; chọn lối đi đang mở và tránh khu vực có rào chắn.": "The Bãi Trước park is under refurbishment; use the paths that are open and avoid fenced-off areas.",
+   "Nối với Bạch Dinh nếu đi theo hướng đường Trần Phú.": "Continue to Bạch Dinh if you head along Trần Phú street.",
+   "Tìm một chỗ thoáng cuối buổi chiều để ngắm mặt trời lặn trên vịnh.": "Find an open spot in the late afternoon to watch the sun set over the bay.",
+   "Vịnh Bãi Trước nhìn từ Núi Lớn, Vũng Tàu.": "Bãi Trước bay seen from Núi Lớn, Vũng Tàu.",
+   "Đi dọc đường Quang Trung để nhìn thuyền trong vịnh.": "Walk along Quang Trung street to see the boats in the bay.",
+   "Ảnh tư liệu Bãi Trước; ngày chụp chưa xác nhận, không mô tả hiện trạng sau chỉnh trang.": "Archive photo of Bãi Trước; the date is unconfirmed and it does not show the conditions after refurbishment.",
+   "Ảnh tư liệu nhìn Bãi Trước từ Núi Lớn, tháng 5/2022.": "Archive photo looking at Bãi Trước from Núi Lớn, May 2022."
+  },
+  "ja": {
+   "Bãi Trước nằm trong một vịnh nhỏ giữa Núi Lớn và Núi Nhỏ, sát khu phố. Thuyền neo trong vịnh và đường Quang Trung chạy dọc bờ, nên đi dạo ở đây dễ hơn là tìm một bãi tắm.": "フロントビーチはヌイロン山（大山）とヌイニョー山（小山）の間の小さな湾にあり、市街に接しています。湾内には船が停まり、クアンチュン通りが岸に沿って走るので、海水浴場を探すより散歩に向いています。",
+   "Bãi Trước phù hợp để dạo hơn là tắm; nếu muốn xuống nước, hãy chọn khu vực có cứu hộ và làm theo hướng dẫn tại chỗ.": "フロントビーチは泳ぐよりも散歩向きです。海に入る場合は監視員のいる区域を選び、現地の指示に従ってください。",
+   "Bãi biển Bãi Trước với dãy nhà cao tầng và sườn đồi xanh": "高層ビルの並びと緑の山腹を背にしたフロントビーチ",
+   "Công viên Bãi Trước đang được chỉnh trang. Kế hoạch công bố tháng 11/2026 dự kiến đưa công viên vào phục vụ từ 1/1/2027; chưa có xác nhận đã mở lại.": "フロントビーチ公園は改修中です。2026年11月に公表された計画では2027年1月1日からの供用が予定されていましたが、再開はまだ確認されていません。",
+   "Công viên Bãi Trước đang được chỉnh trang; chọn lối đi đang mở và tránh khu vực có rào chắn.": "フロントビーチ公園は改修中です。開いている通路を使い、柵のある区域には入らないでください。",
+   "Nối với Bạch Dinh nếu đi theo hướng đường Trần Phú.": "チャンフー通りの方向へ進めばバックディンへ続きます。",
+   "Tìm một chỗ thoáng cuối buổi chiều để ngắm mặt trời lặn trên vịnh.": "夕方には開けた場所を見つけて、湾に沈む夕日を眺めましょう。",
+   "Vịnh Bãi Trước nhìn từ Núi Lớn, Vũng Tàu.": "ヌイロン山から見たフロントビーチの湾、ブンタウ。",
+   "Đi dọc đường Quang Trung để nhìn thuyền trong vịnh.": "クアンチュン通りを歩けば、湾内の船が見えます。",
+   "Ảnh tư liệu Bãi Trước; ngày chụp chưa xác nhận, không mô tả hiện trạng sau chỉnh trang.": "フロントビーチの記録写真。撮影日は未確認で、改修後の現状を示すものではありません。",
+   "Ảnh tư liệu nhìn Bãi Trước từ Núi Lớn, tháng 5/2022.": "ヌイロン山からフロントビーチを望む記録写真、2022年5月。"
+  },
+  "ko": {
+   "Bãi Trước nằm trong một vịnh nhỏ giữa Núi Lớn và Núi Nhỏ, sát khu phố. Thuyền neo trong vịnh và đường Quang Trung chạy dọc bờ, nên đi dạo ở đây dễ hơn là tìm một bãi tắm.": "프론트 비치는 누이런 산(큰 산)과 누이뇨 산(작은 산) 사이의 작은 만에 있고 시가지와 맞닿아 있습니다. 만 안에는 배가 정박하고 꽝쭝 거리가 해안을 따라 나 있어, 해수욕장을 찾기보다 산책하기에 좋습니다.",
+   "Bãi Trước phù hợp để dạo hơn là tắm; nếu muốn xuống nước, hãy chọn khu vực có cứu hộ và làm theo hướng dẫn tại chỗ.": "프론트 비치는 물놀이보다 산책에 알맞습니다. 물에 들어가려면 안전요원이 있는 구역을 고르고 현장 안내를 따르세요.",
+   "Bãi biển Bãi Trước với dãy nhà cao tầng và sườn đồi xanh": "고층 건물과 푸른 산비탈이 뒤따르는 프론트 비치",
+   "Công viên Bãi Trước đang được chỉnh trang. Kế hoạch công bố tháng 11/2026 dự kiến đưa công viên vào phục vụ từ 1/1/2027; chưa có xác nhận đã mở lại.": "프론트 비치 공원은 정비 중입니다. 2026년 11월에 발표된 계획은 2027년 1월 1일부터 운영한다는 것이었지만, 재개장은 아직 확인되지 않았습니다.",
+   "Công viên Bãi Trước đang được chỉnh trang; chọn lối đi đang mở và tránh khu vực có rào chắn.": "프론트 비치 공원은 정비 중입니다. 열린 길을 이용하고 울타리가 있는 구역은 피하세요.",
+   "Nối với Bạch Dinh nếu đi theo hướng đường Trần Phú.": "쩐푸 거리 방향으로 가면 박딘까지 이어집니다.",
+   "Tìm một chỗ thoáng cuối buổi chiều để ngắm mặt trời lặn trên vịnh.": "늦은 오후에는 탁 트인 곳을 찾아 만 위로 지는 해를 보세요.",
+   "Vịnh Bãi Trước nhìn từ Núi Lớn, Vũng Tàu.": "누이런 산에서 본 프론트 비치 만, 붕따우.",
+   "Đi dọc đường Quang Trung để nhìn thuyền trong vịnh.": "꽝쭝 거리를 따라 걸으면 만 안의 배를 볼 수 있습니다.",
+   "Ảnh tư liệu Bãi Trước; ngày chụp chưa xác nhận, không mô tả hiện trạng sau chỉnh trang.": "프론트 비치 자료 사진. 촬영일은 확인되지 않았고 정비 후 현황을 보여 주지 않습니다.",
+   "Ảnh tư liệu nhìn Bãi Trước từ Núi Lớn, tháng 5/2022.": "누이런 산에서 프론트 비치를 바라본 자료 사진, 2022년 5월."
+  },
+  "zh-Hans": {
+   "Bãi Trước nằm trong một vịnh nhỏ giữa Núi Lớn và Núi Nhỏ, sát khu phố. Thuyền neo trong vịnh và đường Quang Trung chạy dọc bờ, nên đi dạo ở đây dễ hơn là tìm một bãi tắm.": "前滩位于大山与小山之间的小海湾里，紧贴市区。湾内停着船，光中街沿海岸延伸，所以这里更适合散步，而不是找一处海水浴场。",
+   "Bãi Trước phù hợp để dạo hơn là tắm; nếu muốn xuống nước, hãy chọn khu vực có cứu hộ và làm theo hướng dẫn tại chỗ.": "前滩更适合散步而非游泳；若要下水，请选择有救生的区域并听从现场指引。",
+   "Bãi biển Bãi Trước với dãy nhà cao tầng và sườn đồi xanh": "高层楼群与绿色山坡衬托下的前滩",
+   "Công viên Bãi Trước đang được chỉnh trang. Kế hoạch công bố tháng 11/2026 dự kiến đưa công viên vào phục vụ từ 1/1/2027; chưa có xác nhận đã mở lại.": "前滩公园正在整修。2026年11月公布的方案预计自2027年1月1日起启用，但是否已重开尚未确认。",
+   "Công viên Bãi Trước đang được chỉnh trang; chọn lối đi đang mở và tránh khu vực có rào chắn.": "前滩公园正在整修；请走开放的通路，避开围挡区域。",
+   "Nối với Bạch Dinh nếu đi theo hướng đường Trần Phú.": "沿陈富街方向走，可继续前往白亭。",
+   "Tìm một chỗ thoáng cuối buổi chiều để ngắm mặt trời lặn trên vịnh.": "傍晚找一处开阔地，看落日沉入海湾。",
+   "Vịnh Bãi Trước nhìn từ Núi Lớn, Vũng Tàu.": "从大山俯瞰前滩海湾，头顿。",
+   "Đi dọc đường Quang Trung để nhìn thuyền trong vịnh.": "沿光中街走，可看湾中停泊的船。",
+   "Ảnh tư liệu Bãi Trước; ngày chụp chưa xác nhận, không mô tả hiện trạng sau chỉnh trang.": "前滩资料照片；拍摄日期未确认，不反映整修后的现状。",
+   "Ảnh tư liệu nhìn Bãi Trước từ Núi Lớn, tháng 5/2022.": "从大山望向前的资料照片，2022年5月。"
+  }
+ },
+ "thap-quang-truong-tam-thang": {
+  "en": {
+   "Ghé lúc chiều muộn khi nắng dịu để ngắm quảng trường và biển.": "Come in the late afternoon when the sun softens, to see the square and the sea.",
+   "Nhìn tháp từ đường Thùy Vân và từ lối đi ven biển để so sánh hai góc nhìn.": "Look at the tower from Thùy Vân street and from the seafront path to compare the two views.",
+   "Tháp Tam Thắng nhìn từ phía quảng trường Vũng Tàu.": "Tam Thắng tower seen from the Vũng Tàu square.",
+   "Tháp Tam Thắng nhìn từ quảng trường, ảnh năm 2026.": "Tam Thắng tower seen from the square, 2026.",
+   "Tháp Tam Thắng đứng cạnh quảng trường bên Bãi Sau. Dáng các trụ hướng ra biển tạo điểm nhận diện trên tuyến dạo Thùy Vân.": "Tam Thắng tower stands beside the square by Bãi Sau. Its columns leaning seaward make it the landmark of the Thùy Vân promenade.",
+   "Tháp có 143 trụ với độ cao tăng dần, gợi hình ba mũi thuyền hướng ra biển.": "The tower has 143 columns of increasing height, suggesting three boat prows pointing out to sea.",
+   "Đi theo lối mở cho khách và tôn trọng khu vực có rào chắn hoặc sự kiện.": "Keep to the paths open to visitors and respect fenced-off areas or events."
+  },
+  "ja": {
+   "Ghé lúc chiều muộn khi nắng dịu để ngắm quảng trường và biển.": "日差しがやわらぐ夕方に訪れると、広場と海をゆっくり眺められます。",
+   "Nhìn tháp từ đường Thùy Vân và từ lối đi ven biển để so sánh hai góc nhìn.": "トゥイヴァン通りからと海沿いの道から、塔を二つの角度で見比べてみましょう。",
+   "Tháp Tam Thắng nhìn từ phía quảng trường Vũng Tàu.": "ブンタウの広場側から見たタムタンの塔。",
+   "Tháp Tam Thắng nhìn từ quảng trường, ảnh năm 2026.": "広場から見たタムタンの塔、2026年の写真。",
+   "Tháp Tam Thắng đứng cạnh quảng trường bên Bãi Sau. Dáng các trụ hướng ra biển tạo điểm nhận diện trên tuyến dạo Thùy Vân.": "タムタンの塔はバイサウ側の広場のそばに立っています。海へ向かって傾く柱の姿が、トゥイヴァン通りの散歩道の目印になっています。",
+   "Tháp có 143 trụ với độ cao tăng dần, gợi hình ba mũi thuyền hướng ra biển.": "塔は高さの異なる143本の柱でできており、海へ向かう三つの船首を思わせます。",
+   "Đi theo lối mở cho khách và tôn trọng khu vực có rào chắn hoặc sự kiện.": "見学者に開放された道を使い、柵やイベントのある区域には立ち入らないようにしましょう。"
+  },
+  "ko": {
+   "Ghé lúc chiều muộn khi nắng dịu để ngắm quảng trường và biển.": "햇살이 부드러워지는 늦은 오후에 오면 광장과 바다를 여유롭게 볼 수 있습니다.",
+   "Nhìn tháp từ đường Thùy Vân và từ lối đi ven biển để so sánh hai góc nhìn.": "투이번 거리와 해안 산책로에서 탑을 바라보며 두 각도를 비교해 보세요.",
+   "Tháp Tam Thắng nhìn từ phía quảng trường Vũng Tàu.": "붕따우 광장 쪽에서 본 땀탕 탑.",
+   "Tháp Tam Thắng nhìn từ quảng trường, ảnh năm 2026.": "광장에서 본 땀탕 탑, 2026년 사진.",
+   "Tháp Tam Thắng đứng cạnh quảng trường bên Bãi Sau. Dáng các trụ hướng ra biển tạo điểm nhận diện trên tuyến dạo Thùy Vân.": "땀탕 탑은 바이사우 쪽 광장 옆에 서 있습니다. 바다를 향해 기운 기둥들이 투이번 산책로의 이정표가 됩니다.",
+   "Tháp có 143 trụ với độ cao tăng dần, gợi hình ba mũi thuyền hướng ra biển.": "탑은 높이가 점점 달라지는 기둥 143개로 이루어져 바다를 향한 세 개의 뱃머리를 떠올리게 합니다.",
+   "Đi theo lối mở cho khách và tôn trọng khu vực có rào chắn hoặc sự kiện.": "방문객에게 열린 길을 이용하고 울타리나 행사가 있는 구역은 지켜 주세요."
+  },
+  "zh-Hans": {
+   "Ghé lúc chiều muộn khi nắng dịu để ngắm quảng trường và biển.": "傍晚阳光柔和时来，看广场与海都更从容。",
+   "Nhìn tháp từ đường Thùy Vân và từ lối đi ven biển để so sánh hai góc nhìn.": "从 Thùy Vân 街和海边步道分别看塔，比较两种视角。",
+   "Tháp Tam Thắng nhìn từ phía quảng trường Vũng Tàu.": "从头顿广场一侧看三胜塔。",
+   "Tháp Tam Thắng nhìn từ quảng trường, ảnh năm 2026.": "从广场看三胜塔，2026年拍摄。",
+   "Tháp Tam Thắng đứng cạnh quảng trường bên Bãi Sau. Dáng các trụ hướng ra biển tạo điểm nhận diện trên tuyến dạo Thùy Vân.": "三胜塔立在后滩一侧的广场旁。柱身向海倾斜的姿态，成了 Thùy Vân 漫步线上的标志。",
+   "Tháp có 143 trụ với độ cao tăng dần, gợi hình ba mũi thuyền hướng ra biển.": "塔由143根高度递升的柱子组成，形似三只望向大海的船头。",
+   "Đi theo lối mở cho khách và tôn trọng khu vực có rào chắn hoặc sự kiện.": "请走对游客开放的通路，尊重围挡或活动区域。"
+  }
  }
 };
