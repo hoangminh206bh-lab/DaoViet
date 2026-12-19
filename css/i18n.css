@@ -53,3 +53,31 @@ body .vt-crumb-bar .dv-language{margin-left:8px}
 :lang(zh-Hans) h1, :lang(zh-Hans) h2, :lang(ko) h1, :lang(ko) h2, :lang(ja) h1, :lang(ja) h2{
   letter-spacing:.01em;
 }
+
+/* Bản dịch ngắn trên trang chi tiết, đặt ngay dưới phần mở đầu. */
+.dv-detail-translation {
+  margin: 22px auto 6px;
+  max-width: 62ch;
+  padding: 16px 18px;
+  border: 1px solid rgba(246, 196, 83, .3);
+  border-radius: 14px;
+  background: rgba(12, 20, 38, .72);
+  color: #e8eefa;
+}
+.dv-detail-translation h2 {
+  margin: 0 0 8px;
+  font: 700 .72rem/1.2 'Be Vietnam Pro', system-ui, sans-serif;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #f6c453;
+}
+.dv-detail-translation p { margin: 0 0 8px; }
+.dv-detail-translation > p:first-of-type { font-size: 1.02rem; }
+.dv-detail-translation-tip { color: #cfd8ea; }
+.dv-detail-translation-note {
+  margin: 0;
+  font-size: .78rem;
+  color: #a9b4c9;
+  border-top: 1px solid rgba(255, 255, 255, .08);
+  padding-top: 8px;
+}

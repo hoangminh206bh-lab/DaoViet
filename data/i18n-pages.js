@@ -791,8 +791,7 @@
       'Ngày bắt đầu chưa chọn': 'Start date not set',
       'Bình quân/người: chưa tính.': 'Average per person: not calculated yet.',
       'Thêm điểm dừng để xem ước tính thời lượng và cảnh báo theo ngày.':
-        'Add stops to see time estimates and warnings for each day.',
-      'Chưa có điểm dừng · {n} ngày': 'No stops yet · {n} days'
+        'Add stops to see time estimates and warnings for each day.'
     },
     'zh-Hans': {
       'Chưa có điểm dừng.': '尚无停留点。',
@@ -827,6 +826,156 @@
     'zh-Hans': {'Đang xếp tay. Gợi ý là tuỳ chọn; các điểm bạn tự chọn sẽ được giữ lại.': '手动模式。推荐是可选的，你自己选的点会保留。'},
     ko: {'Đang xếp tay. Gợi ý là tuỳ chọn; các điểm bạn tự chọn sẽ được giữ lại.': '수동 모드입니다. 추천은 선택 사항이며 직접 고른 장소는 유지됩니다.'},
     ja: {'Đang xếp tay. Gợi ý là tuỳ chọn; các điểm bạn tự chọn sẽ được giữ lại.': '手動モードです。提案は任意で、自分で選んだ場所は残ります。'}
+  };
+  for (const code of Object.keys(extra)) Object.assign(base.strings[code] || (base.strings[code] = {}), extra[code]);
+})();
+
+(function () {
+  const base = window.DV_I18N_STRINGS;
+  if (!base || !base.strings) return;
+  const extra = {
+    en: {
+      'Bản dịch biên tập': 'Edited translation',
+      'Phần nội dung dài bên dưới là bản gốc tiếng Việt.':
+        'The longer content below is the original Vietnamese text.',
+      'Thiên nhiên, núi rừng': 'Nature and mountains',
+      'Cảnh đẹp, chụp ảnh': 'Views and photography',
+      'Yên tĩnh, thư giãn': 'Quiet and relaxing',
+      'Phiêu lưu, khám phá': 'Adventure and exploring',
+      'Văn hóa, lịch sử': 'Culture and history',
+      'Ẩm thực, đời sống': 'Food and daily life',
+      'Dạo phố và không gian ven hồ': 'Town walks and lakeside space',
+      'Ẩm thực và chợ đêm': 'Food and the night market',
+      'Núi, đồi chè, thác, thung lũng, hồ rừng và vườn hoa — sáu cảnh quan ngoại thành khác nhau.':
+        'Mountains, tea hills, a waterfall, a valley, a forest lake and a flower garden — six different landscapes outside town.',
+      'Bảy điểm kể những lớp kiến trúc, tín ngưỡng và lịch sử đô thị Đà Lạt.':
+        'Seven places tracing the architecture, beliefs and urban history of Da Lat.',
+      'Một điểm dạo giữa trung tâm, nơi mặt nước và nhịp phố cùng hiện diện.':
+        'One walk in the centre, where the water and the town meet.',
+      'Một điểm trải nghiệm ẩm thực và hoạt động chợ vào buổi tối.':
+        'One stop for food and evening market life.',
+      'Biển và dạo phố': 'Sea and town walks',
+      'Cảnh quan và khám phá': 'Landscape and discovery',
+      'Văn hóa và di sản': 'Culture and heritage',
+      'Chọn nhóm để lọc. Một địa danh có thể thuộc nhiều nhóm.':
+        'Filter by theme. A place can belong to more than one.',
+      'DẠO VIỆT · HIGHLANDS': 'DẠO VIỆT · HIGHLANDS',
+      'DẠO VIỆT · THÀNH PHỐ BIỂN': 'DẠO VIỆT · COASTAL CITY',
+      'Xem 15 địa danh': 'See 15 places',
+      'Xem 8 địa danh': 'See 8 places',
+      '15 địa danh Đà Lạt': '15 places in Da Lat',
+      '8 địa danh Vũng Tàu': '8 places in Vung Tau',
+      '15 địa danh · 4 nhóm trải nghiệm': '15 places · 4 experience themes',
+      '8 địa danh · 3 nhóm trải nghiệm': '8 places · 3 experience themes',
+      'Bản đồ 8 điểm': 'Map of the 8 places'
+    },
+    'zh-Hans': {
+      'Bản dịch biên tập': '编辑译文',
+      'Phần nội dung dài bên dưới là bản gốc tiếng Việt.':
+        '下方较长的内容为越南语原文。',
+      'Thiên nhiên, núi rừng': '自然与山林',
+      'Cảnh đẹp, chụp ảnh': '风景与摄影',
+      'Yên tĩnh, thư giãn': '安静放松',
+      'Phiêu lưu, khám phá': '探险与发现',
+      'Văn hóa, lịch sử': '文化与历史',
+      'Ẩm thực, đời sống': '美食与生活',
+      'Dạo phố và không gian ven hồ': '街区漫步与湖畔',
+      'Ẩm thực và chợ đêm': '美食与夜市',
+      'Núi, đồi chè, thác, thung lũng, hồ rừng và vườn hoa — sáu cảnh quan ngoại thành khác nhau.':
+        '山、茶园、瀑布、山谷、森林湖与花园——六种不同的郊外景观。',
+      'Bảy điểm kể những lớp kiến trúc, tín ngưỡng và lịch sử đô thị Đà Lạt.':
+        '七处地点讲述大叻的建筑、信仰与城市历史。',
+      'Một điểm dạo giữa trung tâm, nơi mặt nước và nhịp phố cùng hiện diện.':
+        '市中心的一处漫步点，水面与街市同在。',
+      'Một điểm trải nghiệm ẩm thực và hoạt động chợ vào buổi tối。':
+        '一处体验美食与夜市生活的地点。',
+      'Một điểm trải nghiệm ẩm thực và hoạt động chợ vào buổi tối.':
+        '一处体验美食与夜市生活的地点。',
+      'Biển và dạo phố': '海边与街区漫步',
+      'Cảnh quan và khám phá': '景观与探索',
+      'Văn hóa và di sản': '文化与遗产',
+      'Chọn nhóm để lọc. Một địa danh có thể thuộc nhiều nhóm.':
+        '按主题筛选。一个地点可以属于多个主题。',
+      'DẠO VIỆT · HIGHLANDS': 'DẠO VIỆT · 高原',
+      'DẠO VIỆT · THÀNH PHỐ BIỂN': 'DẠO VIỆT · 海滨城市',
+      'Xem 15 địa danh': '查看 15 个地点',
+      'Xem 8 địa danh': '查看 8 个地点',
+      '15 địa danh Đà Lạt': '大叻 15 个地点',
+      '8 địa danh Vũng Tàu': '头顿 8 个地点',
+      '15 địa danh · 4 nhóm trải nghiệm': '15 个地点 · 4 个体验主题',
+      '8 địa danh · 3 nhóm trải nghiệm': '8 个地点 · 3 个体验主题',
+      'Bản đồ 8 điểm': '8 个地点的地图'
+    },
+    ko: {
+      'Bản dịch biên tập': '편집 번역',
+      'Phần nội dung dài bên dưới là bản gốc tiếng Việt.':
+        '아래의 긴 내용은 베트남어 원문입니다.',
+      'Thiên nhiên, núi rừng': '자연과 산',
+      'Cảnh đẹp, chụp ảnh': '풍경과 사진',
+      'Yên tĩnh, thư giãn': '조용하고 여유',
+      'Phiêu lưu, khám phá': '모험과 탐험',
+      'Văn hóa, lịch sử': '문화와 역사',
+      'Ẩm thực, đời sống': '음식과 생활',
+      'Dạo phố và không gian ven hồ': '시내 산책과 호숫가',
+      'Ẩm thực và chợ đêm': '음식과 야시장',
+      'Núi, đồi chè, thác, thung lũng, hồ rừng và vườn hoa — sáu cảnh quan ngoại thành khác nhau.':
+        '산, 차밭, 폭포, 계곡, 숲속 호수, 꽃밭 — 교외의 서로 다른 여섯 풍경.',
+      'Bảy điểm kể những lớp kiến trúc, tín ngưỡng và lịch sử đô thị Đà Lạt.':
+        '달랏의 건축과 신앙, 도시 역사를 보여 주는 일곱 곳.',
+      'Một điểm dạo giữa trung tâm, nơi mặt nước và nhịp phố cùng hiện diện.':
+        '물과 거리가 함께 있는 중심가의 산책 지점.',
+      'Một điểm trải nghiệm ẩm thực và hoạt động chợ vào buổi tối.':
+        '음식과 저녁 시장을 경험하는 한 곳.',
+      'Biển và dạo phố': '바다와 시내 산책',
+      'Cảnh quan và khám phá': '풍경과 탐험',
+      'Văn hóa và di sản': '문화와 유산',
+      'Chọn nhóm để lọc. Một địa danh có thể thuộc nhiều nhóm.':
+        '테마로 걸러 보세요. 한 장소가 여러 테마에 속할 수 있습니다.',
+      'DẠO VIỆT · HIGHLANDS': 'DẠO VIỆT · 고원',
+      'DẠO VIỆT · THÀNH PHỐ BIỂN': 'DẠO VIỆT · 해안 도시',
+      'Xem 15 địa danh': '장소 15곳 보기',
+      'Xem 8 địa danh': '장소 8곳 보기',
+      '15 địa danh Đà Lạt': '달랏 장소 15곳',
+      '8 địa danh Vũng Tàu': '붕따우 장소 8곳',
+      '15 địa danh · 4 nhóm trải nghiệm': '장소 15곳 · 체험 테마 4가지',
+      '8 địa danh · 3 nhóm trải nghiệm': '장소 8곳 · 체험 테마 3가지',
+      'Bản đồ 8 điểm': '8곳 지도'
+    },
+    ja: {
+      'Bản dịch biên tập': '編集された翻訳',
+      'Phần nội dung dài bên dưới là bản gốc tiếng Việt.':
+        '以下の長い本文はベトナム語の原文です。',
+      'Thiên nhiên, núi rừng': '自然と山',
+      'Cảnh đẹp, chụp ảnh': '景色と写真',
+      'Yên tĩnh, thư giãn': '静けさと休息',
+      'Phiêu lưu, khám phá': '冒険と発見',
+      'Văn hóa, lịch sử': '文化と歴史',
+      'Ẩm thực, đời sống': '食と暮らし',
+      'Dạo phố và không gian ven hồ': '街歩きと湖畔',
+      'Ẩm thực và chợ đêm': '食と夜市',
+      'Núi, đồi chè, thác, thung lũng, hồ rừng và vườn hoa — sáu cảnh quan ngoại thành khác nhau.':
+        '山、茶畑、滝、谷、森の湖、花園 — 郊外の六つの異なる風景。',
+      'Bảy điểm kể những lớp kiến trúc, tín ngưỡng và lịch sử đô thị Đà Lạt.':
+        'ダラットの建築、信仰、都市の歴史を伝える七つの場所。',
+      'Một điểm dạo giữa trung tâm, nơi mặt nước và nhịp phố cùng hiện diện.':
+        '水と街が重なる中心部の散歩スポット。',
+      'Một điểm trải nghiệm ẩm thực và hoạt động chợ vào buổi tối.':
+        '食事と夜の市場を体験する一か所。',
+      'Biển và dạo phố': '海と街歩き',
+      'Cảnh quan và khám phá': '景観と発見',
+      'Văn hóa và di sản': '文化と遺産',
+      'Chọn nhóm để lọc. Một địa danh có thể thuộc nhiều nhóm.':
+        'テーマで絞り込めます。ひとつの場所が複数のテーマに属することもあります。',
+      'DẠO VIỆT · HIGHLANDS': 'DẠO VIỆT · 高原',
+      'DẠO VIỆT · THÀNH PHỐ BIỂN': 'DẠO VIỆT · 海辺の町',
+      'Xem 15 địa danh': '15 か所を見る',
+      'Xem 8 địa danh': '8 か所を見る',
+      '15 địa danh Đà Lạt': 'ダラットの 15 か所',
+      '8 địa danh Vũng Tàu': 'ブンタウの 8 か所',
+      '15 địa danh · 4 nhóm trải nghiệm': '15 か所 · 4 つの体験テーマ',
+      '8 địa danh · 3 nhóm trải nghiệm': '8 か所 · 3 つの体験テーマ',
+      'Bản đồ 8 điểm': '8 か所の地図'
+    }
   };
   for (const code of Object.keys(extra)) Object.assign(base.strings[code] || (base.strings[code] = {}), extra[code]);
 })();
