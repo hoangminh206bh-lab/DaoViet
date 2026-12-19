@@ -420,5 +420,71 @@ window.DV_PLACE_CONTENT = {
    "Dinh Bảo Đại III.": "保大第三宫。",
    "Dinh Bảo Đại III giữa hàng cây xanh": "绿树环绕的保大第三宫"
   }
+ },
+ "datanla": {
+  "en": {
+   "Thác Datanla nằm trên đèo Prenn, dọc Quốc lộ 20. Lối đi giữa rừng thông dẫn xuống khu vực thác; khu du lịch còn có các trò vận động riêng.": "Datanla waterfall sits on the Prenn pass along Highway 20. A path through pine forest leads down to the falls, and the site also runs adventure activities of its own.",
+   "Thác 1 đổ từ ghềnh cao hơn 20 m": "Falls 1 drops from a ledge more than 20 m high",
+   "Đường đi bộ xuống Thác 1 khoảng 1 km với 200 bậc thang": "The walk down to Falls 1 is about 1 km with 200 steps",
+   "Có xe trượt, zipline 1.500 m và canyoning": "There is an alpine coaster, a 1,500 m zipline and canyoning",
+   "Nếu chỉ muốn xem thác, đi bộ là đủ. Nếu muốn ngồi xe trượt, cần mua thêm vé xe trượt ngoài vé tham quan Thác 1.": "If you only want to see the falls, walking is enough. To ride the coaster you need a coaster ticket on top of the Falls 1 admission.",
+   "Theo bảng giá của đơn vị vận hành Dalattourist: vé tham quan Thác 1 là 80.000 đồng/người lớn và 50.000 đồng/trẻ em; xe trượt Thác 1 là 130.000 đồng/người lớn và 90.000 đồng/trẻ em, chưa gồm vé tham quan; xe trượt Thác 3 là 250.000 đồng/người lớn, đã gồm vé tham quan. Giá và giờ nhận khách có thể thay đổi; kiểm tra với đơn vị vận hành trước khi đặt.": "According to the operator Dalattourist's price list: Falls 1 admission is VND 80,000 for adults and VND 50,000 for children; the Falls 1 coaster is VND 130,000 for adults and VND 90,000 for children, not including admission; the Falls 3 coaster is VND 250,000 for adults and includes admission. Prices and opening times can change; check with the operator before booking.",
+   "Thác và lối xuống": "The falls and the way down",
+   "Lối đi xuống Thác 1 xuyên rừng thông và có nhiều bậc; nghỉ dọc đường khi cần. Khách có thể đi bộ hoặc hỏi tại quầy về xe trượt.": "The path down to Falls 1 runs through pine forest and has many steps; rest along the way as needed. You can walk down, or ask at the counter about the coaster.",
+   "Trò chơi trên cao và trên nước": "Rides in the air and on the water",
+   "Xe trượt Thác 1, Thác 3, hành trình trên cao, zipline và canyoning có điều kiện riêng về chiều cao, cân nặng hoặc sức khỏe. Hỏi nhân viên trước khi mua vé và bắt đầu hoạt động.": "The Falls 1 and Falls 3 coasters, the high ropes course, zipline and canyoning each have their own height, weight or health requirements. Ask staff before buying a ticket and setting off.",
+   "Một góc thác và cầu đi bộ tại Datanla.": "A corner of the falls and the footbridge at Datanla.",
+   "Thác Datanla đổ qua ghềnh đá bên lối cầu gỗ": "Datanla waterfall pouring over a rock ledge beside the wooden bridge",
+   "Góc nhìn khác, dòng thác đổ qua các bậc đá.": "Another angle, the water falling over stepped rocks.",
+   "Dòng thác Datanla đổ thành nhiều bậc đá giữa rừng": "Datanla's water falling in several rocky tiers amid the forest"
+  },
+  "ja": {
+   "Thác Datanla nằm trên đèo Prenn, dọc Quốc lộ 20. Lối đi giữa rừng thông dẫn xuống khu vực thác; khu du lịch còn có các trò vận động riêng.": "ダタンラの滝は国道20号沿いのプレン峠にあります。松林の道を下ると滝に着き、敷地内には別料金のアウトドア体験もあります。",
+   "Thác 1 đổ từ ghềnh cao hơn 20 m": "第1の滝は高さ20m余りの岩場から落ちます",
+   "Đường đi bộ xuống Thác 1 khoảng 1 km với 200 bậc thang": "第1の滝までの道は約1km、200段の階段",
+   "Có xe trượt, zipline 1.500 m và canyoning": "アルペンコースター、1,500mのジップライン、キャニオニングあり",
+   "Nếu chỉ muốn xem thác, đi bộ là đủ. Nếu muốn ngồi xe trượt, cần mua thêm vé xe trượt ngoài vé tham quan Thác 1.": "滝を見るだけなら歩けば十分です。コースターに乗る場合は、第1の滝の入場料とは別にコースター券が必要です。",
+   "Theo bảng giá của đơn vị vận hành Dalattourist: vé tham quan Thác 1 là 80.000 đồng/người lớn và 50.000 đồng/trẻ em; xe trượt Thác 1 là 130.000 đồng/người lớn và 90.000 đồng/trẻ em, chưa gồm vé tham quan; xe trượt Thác 3 là 250.000 đồng/người lớn, đã gồm vé tham quan. Giá và giờ nhận khách có thể thay đổi; kiểm tra với đơn vị vận hành trước khi đặt.": "運営会社ダラットツーリストの料金表によると、第1の滝の入場料は大人80,000ドン、子ども50,000ドン。第1の滝のコースターは大人130,000ドン、子ども90,000ドン（入場料別）。第3の滝のコースターは大人250,000ドンで入場料込みです。料金と受付時間は変わることがあるため、予約前に運営会社へ確認してください。",
+   "Thác và lối xuống": "滝と下り道",
+   "Lối đi xuống Thác 1 xuyên rừng thông và có nhiều bậc; nghỉ dọc đường khi cần. Khách có thể đi bộ hoặc hỏi tại quầy về xe trượt.": "第1の滝へ下る道は松林を抜け、階段が多いので必要に応じて休みながら進みましょう。歩いて下ることも、窓口でコースターについて尋ねることもできます。",
+   "Trò chơi trên cao và trên nước": "高所と水のアクティビティ",
+   "Xe trượt Thác 1, Thác 3, hành trình trên cao, zipline và canyoning có điều kiện riêng về chiều cao, cân nặng hoặc sức khỏe. Hỏi nhân viên trước khi mua vé và bắt đầu hoạt động.": "第1・第3の滝のコースター、高所コース、ジップライン、キャニオニングには、身長・体重・健康面の条件があります。チケット購入と体験の前にスタッフへ確認してください。",
+   "Một góc thác và cầu đi bộ tại Datanla.": "ダタンラの滝と歩道橋の一角。",
+   "Thác Datanla đổ qua ghềnh đá bên lối cầu gỗ": "木の橋のそば、岩場を流れ落ちるダタンラの滝",
+   "Góc nhìn khác, dòng thác đổ qua các bậc đá.": "別角度から、岩の段を伝う滝。",
+   "Dòng thác Datanla đổ thành nhiều bậc đá giữa rừng": "森の中で幾段もの岩を伝うダタンラの滝"
+  },
+  "ko": {
+   "Thác Datanla nằm trên đèo Prenn, dọc Quốc lộ 20. Lối đi giữa rừng thông dẫn xuống khu vực thác; khu du lịch còn có các trò vận động riêng.": "닷딴라 폭포는 20번 국도 프렌 고갯길에 있습니다. 소나무 숲길을 내려가면 폭포가 나오고, 부지 안에는 별도 체험 활동도 있습니다.",
+   "Thác 1 đổ từ ghềnh cao hơn 20 m": "1번 폭포는 20m가 넘는 바위턱에서 떨어집니다",
+   "Đường đi bộ xuống Thác 1 khoảng 1 km với 200 bậc thang": "1번 폭포까지 걷는 길은 약 1km, 계단 200개",
+   "Có xe trượt, zipline 1.500 m và canyoning": "알파인 코스터, 1,500m 집라인, 캐녀닝이 있습니다",
+   "Nếu chỉ muốn xem thác, đi bộ là đủ. Nếu muốn ngồi xe trượt, cần mua thêm vé xe trượt ngoài vé tham quan Thác 1.": "폭포만 보려면 걸어가면 됩니다. 코스터를 타려면 1번 폭포 입장료와 별도로 코스터 표를 사야 합니다.",
+   "Theo bảng giá của đơn vị vận hành Dalattourist: vé tham quan Thác 1 là 80.000 đồng/người lớn và 50.000 đồng/trẻ em; xe trượt Thác 1 là 130.000 đồng/người lớn và 90.000 đồng/trẻ em, chưa gồm vé tham quan; xe trượt Thác 3 là 250.000 đồng/người lớn, đã gồm vé tham quan. Giá và giờ nhận khách có thể thay đổi; kiểm tra với đơn vị vận hành trước khi đặt.": "운영사 달랏투어리스트의 요금표에 따르면 1번 폭포 입장료는 성인 80,000동, 어린이 50,000동입니다. 1번 폭포 코스터는 성인 130,000동, 어린이 90,000동으로 입장료는 별도입니다. 3번 폭포 코스터는 성인 250,000동이며 입장료가 포함됩니다. 요금과 운영 시간은 달라질 수 있으니 예약 전에 운영사에 확인하세요.",
+   "Thác và lối xuống": "폭포와 내려가는 길",
+   "Lối đi xuống Thác 1 xuyên rừng thông và có nhiều bậc; nghỉ dọc đường khi cần. Khách có thể đi bộ hoặc hỏi tại quầy về xe trượt.": "1번 폭포로 내려가는 길은 소나무 숲을 지나며 계단이 많으니 필요하면 쉬어 가세요. 걸어 내려가거나 매표소에서 코스터를 문의할 수 있습니다.",
+   "Trò chơi trên cao và trên nước": "공중과 물 위의 액티비티",
+   "Xe trượt Thác 1, Thác 3, hành trình trên cao, zipline và canyoning có điều kiện riêng về chiều cao, cân nặng hoặc sức khỏe. Hỏi nhân viên trước khi mua vé và bắt đầu hoạt động.": "1번·3번 폭포 코스터, 고공 코스, 집라인, 캐녀닝은 키와 몸무게, 건강 조건이 각각 다릅니다. 표를 사고 체험을 시작하기 전에 직원에게 확인하세요.",
+   "Một góc thác và cầu đi bộ tại Datanla.": "닷딴라 폭포와 보행교의 한 모습.",
+   "Thác Datanla đổ qua ghềnh đá bên lối cầu gỗ": "나무다리 옆 바위턱을 넘어 떨어지는 닷딴라 폭포",
+   "Góc nhìn khác, dòng thác đổ qua các bậc đá.": "다른 각도에서 본, 바위 단을 타고 흐르는 폭포.",
+   "Dòng thác Datanla đổ thành nhiều bậc đá giữa rừng": "숲속에서 여러 바위 단으로 떨어지는 닷딴라 폭포"
+  },
+  "zh-Hans": {
+   "Thác Datanla nằm trên đèo Prenn, dọc Quốc lộ 20. Lối đi giữa rừng thông dẫn xuống khu vực thác; khu du lịch còn có các trò vận động riêng.": "达坦拉瀑布位于20号公路的普伦山口。穿过松林的小路通向瀑布，园区内另有户外项目。",
+   "Thác 1 đổ từ ghềnh cao hơn 20 m": "一号瀑布从20多米高的岩坎落下",
+   "Đường đi bộ xuống Thác 1 khoảng 1 km với 200 bậc thang": "通往一号瀑布的步道约1公里、200级台阶",
+   "Có xe trượt, zipline 1.500 m và canyoning": "设有滑道车、1,500米滑索与溪降",
+   "Nếu chỉ muốn xem thác, đi bộ là đủ. Nếu muốn ngồi xe trượt, cần mua thêm vé xe trượt ngoài vé tham quan Thác 1.": "只想看瀑布，步行即可。若要坐滑道车，需在一号瀑布门票之外另购滑道车票。",
+   "Theo bảng giá của đơn vị vận hành Dalattourist: vé tham quan Thác 1 là 80.000 đồng/người lớn và 50.000 đồng/trẻ em; xe trượt Thác 1 là 130.000 đồng/người lớn và 90.000 đồng/trẻ em, chưa gồm vé tham quan; xe trượt Thác 3 là 250.000 đồng/người lớn, đã gồm vé tham quan. Giá và giờ nhận khách có thể thay đổi; kiểm tra với đơn vị vận hành trước khi đặt.": "据运营方 Dalattourist 的价目表：一号瀑布门票成人80,000越南盾、儿童50,000越南盾；一号瀑布滑道车成人130,000越南盾、儿童90,000越南盾，不含门票；三号瀑布滑道车成人250,000越南盾，含门票。价格与接待时间可能变动，预订前请向运营方确认。",
+   "Thác và lối xuống": "瀑布与下行路",
+   "Lối đi xuống Thác 1 xuyên rừng thông và có nhiều bậc; nghỉ dọc đường khi cần. Khách có thể đi bộ hoặc hỏi tại quầy về xe trượt.": "通往一号瀑布的路穿过松林、台阶较多，可按需沿途休息。既可步行，也可到售票处询问滑道车。",
+   "Trò chơi trên cao và trên nước": "空中与水上项目",
+   "Xe trượt Thác 1, Thác 3, hành trình trên cao, zipline và canyoning có điều kiện riêng về chiều cao, cân nặng hoặc sức khỏe. Hỏi nhân viên trước khi mua vé và bắt đầu hoạt động.": "一号、三号瀑布滑道车、高空线路、滑索与溪降各有身高、体重或健康条件。购票和开始前请向工作人员确认。",
+   "Một góc thác và cầu đi bộ tại Datanla.": "达坦拉瀑布与步行桥一角。",
+   "Thác Datanla đổ qua ghềnh đá bên lối cầu gỗ": "木桥旁从岩坎倾泻的达坦拉瀑布",
+   "Góc nhìn khác, dòng thác đổ qua các bậc đá.": "另一角度：水流沿层叠岩石落下。",
+   "Dòng thác Datanla đổ thành nhiều bậc đá giữa rừng": "林间分成多级岩阶落下的达坦拉瀑布"
+  }
  }
 };
