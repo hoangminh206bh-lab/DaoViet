@@ -768,5 +768,59 @@ window.DV_PLACE_CONTENT = {
    "Ảnh tư liệu năm 2011, Chùa Linh Phước.": "2011年资料照片，灵福寺。",
    "Chùa Linh Phước với mái tháp và đắp khảm sành nhiều màu": "彩色镶嵌与塔顶并存的灵福寺"
   }
+ },
+ "domainemarie": {
+  "en": {
+   "Domaine de Marie, còn gọi là Nhà thờ Mai Anh hay Lãnh địa Đức Bà, nằm trên đồi Mai Anh ở số 1 Ngô Quyền. Mặt tiền tường hồng, cửa sổ tròn và mái ngói dốc là nét dễ nhận. Đây cũng là nơi có tu viện Nữ Tử Bác Ái Vinh Sơn.": "Domaine de Marie, also called the Mai Anh church or the Lady's Domain, stands on Mai Anh hill at 1 Ngô Quyền. It is easily recognised by its pink walls, round windows and steep tiled roof, and it is also home to a convent of the Daughters of Charity of Saint Vincent de Paul.",
+   "Buổi sáng thường có ánh sáng dịu để ngắm mặt tiền. Giữ yên lặng, không đứng chắn lối và tránh chụp ảnh tạo dáng trong thánh đường.": "Mornings usually give softer light for the facade. Keep quiet, do not block the way, and avoid posed photos inside the chapel.",
+   "Khảo sát ngày 05/10/2026 ghi giờ tham quan 07:00–17:00, giờ tiếp khách 08:00–11:00 và 14:00–16:00; lịch Thánh lễ ngày thường và thứ Bảy lúc 17:00, Chủ Nhật lúc 05:45, 08:00 và 16:30. Lịch lễ khác giờ tham quan và có thể đổi; xác nhận với giáo xứ, nhất là dịp lễ.": "A survey on 5 October 2026 recorded visiting hours of 07:00–17:00, reception hours of 08:00–11:00 and 14:00–16:00, and Mass at 17:00 on weekdays and Saturdays and at 05:45, 08:00 and 16:30 on Sundays. Service times differ from visiting hours and can change; confirm with the parish, especially on feast days.",
+   "Mặt tiền và hai nhánh cầu thang": "The facade and the twin stairs",
+   "Mặt tiền có khối tường hồng, cửa sổ tròn, mái ngói dốc và hai nhánh cầu thang đối xứng. Đứng lùi ra sân sẽ thấy đủ hình khối mà không cần lên bậc thang.": "The facade has a pink wall mass, round windows, a steep tiled roof and two symmetrical flights of stairs. Stand back in the yard to take in the whole composition without climbing the steps.",
+   "Một khuôn viên nhiều khu": "One compound, several parts",
+   "Khuôn viên gồm thánh đường, các dãy nhà tu viện và khu vườn. Không phải không gian nào cũng mở cho khách, nên khách chỉ vào những khu được cho phép.": "The compound holds the chapel, convent buildings and gardens. Not every space is open to visitors, so keep to the areas you are allowed into.",
+   "Mặt đứng nhà thờ Domaine de Marie.": "The facade of Domaine de Marie.",
+   "Mặt trước Nhà thờ Domaine de Marie tại Đà Lạt": "The front of Domaine de Marie in Đà Lạt",
+   "Ảnh tư liệu năm 2012, mặt đứng nhà thờ Domaine de Marie.": "Archive photo, 2012: the facade of Domaine de Marie.",
+   "Mặt đứng nhà thờ màu hồng Domaine de Marie với cửa vòm và cầu thang": "The pink facade of Domaine de Marie with arched windows and stairs"
+  },
+  "ja": {
+   "Domaine de Marie, còn gọi là Nhà thờ Mai Anh hay Lãnh địa Đức Bà, nằm trên đồi Mai Anh ở số 1 Ngô Quyền. Mặt tiền tường hồng, cửa sổ tròn và mái ngói dốc là nét dễ nhận. Đây cũng là nơi có tu viện Nữ Tử Bác Ái Vinh Sơn.": "ドメーヌ・ド・マリーはマイアイン教会、あるいは「聖母の領地」とも呼ばれ、ゴクエン通り1番のマイアインの丘にあります。ピンクの壁、丸窓、急勾配の瓦屋根が目印で、ヴィンセンシオ・ア・パウロ愛徳姉妹会の修道院も置かれています。",
+   "Buổi sáng thường có ánh sáng dịu để ngắm mặt tiền. Giữ yên lặng, không đứng chắn lối và tránh chụp ảnh tạo dáng trong thánh đường.": "午前中は光がやわらかく、正面を眺めるのに向いています。静かにし、通路をふさがず、聖堂内でのポーズ写真は控えてください。",
+   "Khảo sát ngày 05/10/2026 ghi giờ tham quan 07:00–17:00, giờ tiếp khách 08:00–11:00 và 14:00–16:00; lịch Thánh lễ ngày thường và thứ Bảy lúc 17:00, Chủ Nhật lúc 05:45, 08:00 và 16:30. Lịch lễ khác giờ tham quan và có thể đổi; xác nhận với giáo xứ, nhất là dịp lễ.": "2026年10月5日の調査では、見学時間7:00〜17:00、受付8:00〜11:00と14:00〜16:00、ミサは平日と土曜が17:00、日曜が5:45、8:00、16:30でした。ミサの時間は見学時間とは別で変わることもあるため、特に祝日は小教区に確認してください。",
+   "Mặt tiền và hai nhánh cầu thang": "正面と左右の階段",
+   "Mặt tiền có khối tường hồng, cửa sổ tròn, mái ngói dốc và hai nhánh cầu thang đối xứng. Đứng lùi ra sân sẽ thấy đủ hình khối mà không cần lên bậc thang.": "正面はピンクの壁、丸窓、急な瓦屋根、左右対称の階段で構成されています。階段を上らずとも、庭から少し下がれば全体の形がよく見えます。",
+   "Một khuôn viên nhiều khu": "いくつもの区域からなる敷地",
+   "Khuôn viên gồm thánh đường, các dãy nhà tu viện và khu vườn. Không phải không gian nào cũng mở cho khách, nên khách chỉ vào những khu được cho phép.": "敷地には聖堂、修道院の建物、庭園があります。すべてが公開されているわけではないので、許可された区域だけを見学してください。",
+   "Mặt đứng nhà thờ Domaine de Marie.": "ドメーヌ・ド・マリーの正面。",
+   "Mặt trước Nhà thờ Domaine de Marie tại Đà Lạt": "ダラットのドメーヌ・ド・マリーの正面",
+   "Ảnh tư liệu năm 2012, mặt đứng nhà thờ Domaine de Marie.": "2012年の記録写真、ドメーヌ・ド・マリーの正面。",
+   "Mặt đứng nhà thờ màu hồng Domaine de Marie với cửa vòm và cầu thang": "アーチ窓と階段のあるピンク色のドメーヌ・ド・マリー正面"
+  },
+  "ko": {
+   "Domaine de Marie, còn gọi là Nhà thờ Mai Anh hay Lãnh địa Đức Bà, nằm trên đồi Mai Anh ở số 1 Ngô Quyền. Mặt tiền tường hồng, cửa sổ tròn và mái ngói dốc là nét dễ nhận. Đây cũng là nơi có tu viện Nữ Tử Bác Ái Vinh Sơn.": "도멘 드 마리는 마이아인 성당 또는 '성모의 영지'라고도 불리며 응오꾸옌 거리 1번 마이아인 언덕에 있습니다. 분홍 벽과 둥근 창, 가파른 기와지붕이 눈에 띄고, 빈센트 드 폴 자비의 딸 수도회 수도원도 함께 있습니다.",
+   "Buổi sáng thường có ánh sáng dịu để ngắm mặt tiền. Giữ yên lặng, không đứng chắn lối và tránh chụp ảnh tạo dáng trong thánh đường.": "오전에는 빛이 부드러워 정면을 보기 좋습니다. 조용히 하고 통로를 막지 말며, 성당 안에서는 포즈 사진을 삼가세요.",
+   "Khảo sát ngày 05/10/2026 ghi giờ tham quan 07:00–17:00, giờ tiếp khách 08:00–11:00 và 14:00–16:00; lịch Thánh lễ ngày thường và thứ Bảy lúc 17:00, Chủ Nhật lúc 05:45, 08:00 và 16:30. Lịch lễ khác giờ tham quan và có thể đổi; xác nhận với giáo xứ, nhất là dịp lễ.": "2026년 10월 5일 조사에서 관람 시간은 7:00~17:00, 접수 시간은 8:00~11:00과 14:00~16:00, 미사는 평일과 토요일 17:00, 일요일 5:45, 8:00, 16:30이었습니다. 미사 시간은 관람 시간과 다르고 바뀔 수 있으니, 특히 축일에는 본당에 확인하세요.",
+   "Mặt tiền và hai nhánh cầu thang": "정면과 양쪽 계단",
+   "Mặt tiền có khối tường hồng, cửa sổ tròn, mái ngói dốc và hai nhánh cầu thang đối xứng. Đứng lùi ra sân sẽ thấy đủ hình khối mà không cần lên bậc thang.": "정면은 분홍 벽과 둥근 창, 가파른 기와지붕, 좌우 대칭 계단으로 이루어집니다. 계단을 오르지 않아도 마당에서 조금 물러서면 전체 형태가 잘 보입니다.",
+   "Một khuôn viên nhiều khu": "여러 구역으로 된 경내",
+   "Khuôn viên gồm thánh đường, các dãy nhà tu viện và khu vườn. Không phải không gian nào cũng mở cho khách, nên khách chỉ vào những khu được cho phép.": "경내에는 성당과 수도원 건물, 정원이 있습니다. 모든 공간이 개방된 것은 아니므로 허용된 구역만 둘러보세요.",
+   "Mặt đứng nhà thờ Domaine de Marie.": "도멘 드 마리 정면.",
+   "Mặt trước Nhà thờ Domaine de Marie tại Đà Lạt": "달랏 도멘 드 마리 성당 정면",
+   "Ảnh tư liệu năm 2012, mặt đứng nhà thờ Domaine de Marie.": "2012년 자료 사진, 도멘 드 마리 정면.",
+   "Mặt đứng nhà thờ màu hồng Domaine de Marie với cửa vòm và cầu thang": "아치 창과 계단이 있는 분홍빛 도멘 드 마리 정면"
+  },
+  "zh-Hans": {
+   "Domaine de Marie, còn gọi là Nhà thờ Mai Anh hay Lãnh địa Đức Bà, nằm trên đồi Mai Anh ở số 1 Ngô Quyền. Mặt tiền tường hồng, cửa sổ tròn và mái ngói dốc là nét dễ nhận. Đây cũng là nơi có tu viện Nữ Tử Bác Ái Vinh Sơn.": "玛丽庄园又称梅英教堂或“圣母领地”，位于吴权街1号的梅英山上。粉色墙面、圆窗与陡斜的瓦顶十分醒目；这里也是圣文生仁爱女修会的修院所在。",
+   "Buổi sáng thường có ánh sáng dịu để ngắm mặt tiền. Giữ yên lặng, không đứng chắn lối và tránh chụp ảnh tạo dáng trong thánh đường.": "上午光线较柔和，适合欣赏正立面。请保持安静，不要挡住通道，也不要在教堂内摆拍。",
+   "Khảo sát ngày 05/10/2026 ghi giờ tham quan 07:00–17:00, giờ tiếp khách 08:00–11:00 và 14:00–16:00; lịch Thánh lễ ngày thường và thứ Bảy lúc 17:00, Chủ Nhật lúc 05:45, 08:00 và 16:30. Lịch lễ khác giờ tham quan và có thể đổi; xác nhận với giáo xứ, nhất là dịp lễ.": "2026年10月5日实地记录：参观时间7:00—17:00，接待时间8:00—11:00与14:00—16:00；平日与周六弥撒在17:00，周日弥撒在5:45、8:00与16:30。弥撒时间与参观时间不同，且可能调整；节庆期间尤其请向堂区确认。",
+   "Mặt tiền và hai nhánh cầu thang": "正立面与两侧楼梯",
+   "Mặt tiền có khối tường hồng, cửa sổ tròn, mái ngói dốc và hai nhánh cầu thang đối xứng. Đứng lùi ra sân sẽ thấy đủ hình khối mà không cần lên bậc thang.": "正立面由粉色墙体、圆窗、陡斜瓦顶与左右对称的两道楼梯组成。站在院子里稍往后退，不动脚步也能看清整体。",
+   "Một khuôn viên nhiều khu": "一座院区，多个分区",
+   "Khuôn viên gồm thánh đường, các dãy nhà tu viện và khu vườn. Không phải không gian nào cũng mở cho khách, nên khách chỉ vào những khu được cho phép.": "院区内有教堂、修院房舍与花园，并非所有空间都对外开放，请只在获准的区域参观。",
+   "Mặt đứng nhà thờ Domaine de Marie.": "玛丽庄园教堂正立面。",
+   "Mặt trước Nhà thờ Domaine de Marie tại Đà Lạt": "大叻玛丽庄园教堂的正面",
+   "Ảnh tư liệu năm 2012, mặt đứng nhà thờ Domaine de Marie.": "2012年资料照片，玛丽庄园教堂正立面。",
+   "Mặt đứng nhà thờ màu hồng Domaine de Marie với cửa vòm và cầu thang": "粉色立面、拱窗与楼梯的玛丽庄园教堂"
+  }
  }
 };
