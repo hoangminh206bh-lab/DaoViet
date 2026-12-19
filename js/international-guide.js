@@ -51,6 +51,8 @@
     if(view==='favorites')return 'index.html#favorites-panel';
     return region?region+'.html':'index.html';
   }
+  // ?lang=vi là trang tiếng Việt, không phải bản dịch: đưa về đúng trang tương ứng.
+  if(search.get('lang')==='vi'){location.replace(viHref());return;}
   const languageSelect=document.getElementById('intl-language');
   languageSelect.value=language;languageSelect.setAttribute('aria-label',t.language);
   languageSelect.addEventListener('change',()=>{

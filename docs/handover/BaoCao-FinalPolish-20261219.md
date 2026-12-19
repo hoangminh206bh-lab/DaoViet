@@ -61,8 +61,9 @@ Chi tiết nguồn, ảnh gốc và cách đối chiếu: `docs/handover/Nguon-A
 2. Camera tiến vào điểm; lớp phủ mở rộng từ đúng vị trí ghim; tiêu đề địa danh hiện lên — **1,95 s**.
 3. Trang chi tiết đã sơn sẵn lớp nền tối, hiện ra trong 0,5 s, tiêu đề nhận focus cho trình đọc màn hình (không vẽ viền).
 4. Nút “← Các địa danh Vũng Tàu”: **1,75 s** ngược lại rồi `history.back()` → bản đồ khôi phục góc nhìn, điểm chọn, bộ lọc, vị trí cuộn.
-5. `prefers-reduced-motion`: đi thẳng (đo 206 ms đi, 171 ms về), không dựng lớp phủ.
-6. Back/Forward của trình duyệt và reload trang chi tiết đều khôi phục đúng trạng thái; `pageshow` dọn lớp phủ khi trang được lấy từ bfcache.
+5. Khi về, ghim vừa xem giữ trạng thái “đang xem” (viền sáng, `aria-current`), thẻ thông tin và mức phóng vẫn đúng như lúc rời.
+6. `prefers-reduced-motion`: đi thẳng (đo 206 ms đi, 171 ms về), không dựng lớp phủ.
+7. Back/Forward của trình duyệt và reload trang chi tiết đều khôi phục đúng trạng thái; `pageshow` dọn lớp phủ khi trang được lấy từ bfcache.
 
 ## 4. Trang chủ
 
@@ -77,6 +78,7 @@ Chi tiết nguồn, ảnh gốc và cách đối chiếu: `docs/handover/Nguon-A
 
 - Năm ngôn ngữ: vi / en / zh-Hans / ko / ja, chọn từ mọi trang chính.
 - Bản hướng dẫn dịch `international.html` + `js/international-guide.js` + `data/international-guide.js`: trang chủ, hai trang tổng quan theo vùng, **23 địa danh** (tên, mô tả, mẹo), yêu thích, nút mở planner, liên hệ.
+- `international.html?lang=vi` (đường dẫn không hợp lệ cho bản dịch) tự chuyển về đúng trang tiếng Việt tương ứng thay vì hiện tiếng Anh.
 - Lựa chọn ngôn ngữ **được ghi nhớ** (`localStorage['dao-viet.language']`), phản ánh đúng trong ô chọn, mang theo `?lang` khi sang trang khác; chọn “Tiếng Việt” thì xoá ghi nhớ.
 - Trang tiếng Việt **chưa dịch xong** hiện ghi chú đúng ngôn ngữ đang chọn + liên kết mở bản dịch (không giả vờ đã dịch).
 - Bộ chữ dự phòng CJK theo `:lang()` (PingFang/Microsoft YaHei/Noto Sans SC, Apple SD Gothic Neo/Malgun Gothic, Hiragino/Yu Gothic) để tránh ô vuông trên thiết bị thật.
@@ -112,8 +114,8 @@ Lý do: khối lượng dịch thật (không dùng máy dịch ngoài) cho 23 t
 | `scripts/check-*.cjs` + `test-*.cjs` | PASS toàn bộ |
 | `scripts/stage-pages.py` | PASS — 159 tệp runtime, 30 URL sitemap |
 
-Video (Chromium thật, quay màn hình thật, không dựng lại):
-`docs/handover/media/home-desk.mp4` (mở + reload), `home-mob.mp4`, `spatial-desk.mp4`, `spatial-mob.mp4` (kèm bản `.webm`).
+Video (Chromium thật, quay màn hình thật, không dựng lại; thời lượng khớp thời gian thực):
+`docs/handover/media/home-desk.mp4` (mở + reload, 7,8 s), `home-mob.mp4` (8,2 s), `spatial-desk.mp4` (15,4 s: bản đồ → camera tiến → trang chi tiết → cuộn → trở về → bản đồ khôi phục), `spatial-mob.mp4` (10,6 s, chọn từ danh sách); mỗi cảnh có bản `.webm`.
 
 ## 7. Lỗi đã sửa trong đợt này
 
@@ -126,6 +128,8 @@ Video (Chromium thật, quay màn hình thật, không dựng lại):
 7. `aside` trong `section` vi phạm landmark (axe) → `role="group"`.
 8. Viền focus hiện trên tiêu đề sau khi “đến nơi”.
 9. Thiếu bộ chữ CJK dự phòng → thêm `:lang()` stack.
+10. Quay lại bản đồ không đánh dấu ghim vừa xem → thêm trạng thái “đang xem”.
+11. `?lang=vi` rơi về tiếng Anh → chuyển về trang tiếng Việt.
 
 ## 8. Chưa xác minh / giới hạn
 

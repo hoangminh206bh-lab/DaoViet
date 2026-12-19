@@ -173,3 +173,12 @@
 @media (prefers-reduced-motion: reduce) {
   .pmap-plane { transition: none !important; }
 }
+
+/* Ghim đang chọn: vòng sáng để thấy ngay mình vừa ở đâu khi quay về bản đồ. */
+.pmap-pin.is-current {
+  border-color: #fff9ef;
+  background: rgba(246, 196, 83, .96);
+  color: #1d1608;
+  box-shadow: 0 0 0 3px rgba(246, 196, 83, .35), 0 10px 24px rgba(6, 16, 25, .45);
+}
+.pmap-pin.is-current .pmap-pin-dot { background: #1d1608; color: #f6c453; }

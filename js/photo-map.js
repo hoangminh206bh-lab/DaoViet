@@ -194,6 +194,15 @@
       pinNodes.set(place.id, button);
       button.hidden = activeGroup !== 'all' && place.groupIds.indexOf(activeGroup) === -1;
     });
+    markCurrentPin();
+  }
+
+  function markCurrentPin() {
+    pinNodes.forEach(function (node, id) {
+      var on = id === activeId;
+      node.classList.toggle('is-current', on);
+      node.setAttribute('aria-current', on ? 'true' : 'false');
+    });
   }
 
   function renderViews() {
@@ -290,6 +299,7 @@
     listNodes.forEach(function (entry, id) {
       entry.button.setAttribute('aria-current', id === activeId ? 'true' : 'false');
     });
+    markCurrentPin();
     if (activeId) renderPanel(placeById(activeId));
     else renderPanel(null);
   }
