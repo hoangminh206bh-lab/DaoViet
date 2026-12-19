@@ -1162,5 +1162,125 @@ window.DV_PLACE_CONTENT = {
    "Ảnh tư liệu chụp năm 2010.": "2010年拍摄的资料照片。",
    "Ảnh tư liệu năm 2012.": "2012年资料照片。"
   }
+ },
+ "mui-nghinh-phong": {
+  "en": {
+   "Không vượt rào, không xuống bãi vắng và không xuống nước ở nơi không có chỉ dẫn.": "Do not cross barriers, go down to empty beaches or enter the water where there is no guidance.",
+   "Mũi Nghinh Phong là một mũi đá nhô ra biển gần Tượng Chúa Kitô Vua. Đứng ở lối được phép, bạn thấy đường bờ, sóng và sườn núi ở hai phía.": "Mũi Nghinh Phong is a rocky headland reaching into the sea near the Christ the King statue. From the permitted path you see the shoreline, the waves and the mountainside on both sides.",
+   "Mũi Nghinh Phong nhìn từ khu vực Tượng Chúa Kitô Vua, ảnh tư liệu năm 2010.": "Mũi Nghinh Phong seen from the Christ the King statue area, archive photo from 2010.",
+   "Ngắm đường bờ từ lối đi được phép và giữ khoảng cách với mép đá.": "Watch the shoreline from the permitted path and keep away from the rock edge.",
+   "Nếu đi cùng chuyến lên Tượng Chúa, dành riêng một khoảng thời gian cho mũi đất vì phần leo bậc đã tốn sức.": "If you combine it with the climb to the statue, set aside separate time for the headland, since the steps already take effort.",
+   "Tránh các lối đá ướt; dừng lại nếu gió mạnh hoặc trời mưa.": "Avoid wet rock paths; stop if the wind picks up or it rains.",
+   "Đường bờ đá và bãi cát dưới chân Mũi Nghinh Phong nhìn từ trên cao.": "The rocky shore and sand below Mũi Nghinh Phong seen from above.",
+   "Ảnh chụp ngày 2/5/2026, nhìn từ trên cao.": "Photographed on 2 May 2026, seen from above.",
+   "Ảnh tư liệu chụp năm 2010; góc nhìn từ Tượng Chúa.": "Archive photo taken in 2010; the view from the statue."
+  },
+  "ja": {
+   "Không vượt rào, không xuống bãi vắng và không xuống nước ở nơi không có chỉ dẫn.": "柵を越えず、人のいない浜辺に下りず、指示のない場所で海に入らないでください。",
+   "Mũi Nghinh Phong là một mũi đá nhô ra biển gần Tượng Chúa Kitô Vua. Đứng ở lối được phép, bạn thấy đường bờ, sóng và sườn núi ở hai phía.": "ギンフォン岬はキリスト王像の近くで海に突き出した岩の岬です。許可された道に立てば、両側に海岸線、波、山腹が見えます。",
+   "Mũi Nghinh Phong nhìn từ khu vực Tượng Chúa Kitô Vua, ảnh tư liệu năm 2010.": "キリスト王像のあたりから見たギンフォン岬、2010年の記録写真。",
+   "Ngắm đường bờ từ lối đi được phép và giữ khoảng cách với mép đá.": "海岸線は許可された道から眺め、岩の縁には近づかないでください。",
+   "Nếu đi cùng chuyến lên Tượng Chúa, dành riêng một khoảng thời gian cho mũi đất vì phần leo bậc đã tốn sức.": "キリスト像へ上るのと同じ日に回るなら、階段だけでも体力を使うので、岬のための時間を別に取っておきましょう。",
+   "Tránh các lối đá ướt; dừng lại nếu gió mạnh hoặc trời mưa.": "濡れた岩の道は避け、風が強いときや雨のときは引き返してください。",
+   "Đường bờ đá và bãi cát dưới chân Mũi Nghinh Phong nhìn từ trên cao.": "上空から見たギンフォン岬のふもとの岩海岸と砂浜。",
+   "Ảnh chụp ngày 2/5/2026, nhìn từ trên cao.": "2026年5月2日撮影、上空から。",
+   "Ảnh tư liệu chụp năm 2010; góc nhìn từ Tượng Chúa.": "2010年撮影の記録写真。キリスト像からの眺め。"
+  },
+  "ko": {
+   "Không vượt rào, không xuống bãi vắng và không xuống nước ở nơi không có chỉ dẫn.": "울타리를 넘지 말고, 한적한 해변으로 내려가지 말며, 안내가 없는 곳에서는 물에 들어가지 마세요.",
+   "Mũi Nghinh Phong là một mũi đá nhô ra biển gần Tượng Chúa Kitô Vua. Đứng ở lối được phép, bạn thấy đường bờ, sóng và sườn núi ở hai phía.": "응인퐁 곶은 그리스도 왕상 근처 바다로 뻗은 바위 곶입니다. 허용된 길에 서면 양쪽으로 해안선과 파도, 산비탈이 보입니다.",
+   "Mũi Nghinh Phong nhìn từ khu vực Tượng Chúa Kitô Vua, ảnh tư liệu năm 2010.": "그리스도 왕상 부근에서 본 응인퐁 곶, 2010년 자료 사진.",
+   "Ngắm đường bờ từ lối đi được phép và giữ khoảng cách với mép đá.": "해안선은 허용된 길에서 바라보고 바위 끝에서는 거리를 두세요.",
+   "Nếu đi cùng chuyến lên Tượng Chúa, dành riêng một khoảng thời gian cho mũi đất vì phần leo bậc đã tốn sức.": "그리스도상 오르기와 같은 날 함께 본다면 계단 오르기에 힘이 들기 때문에 곶을 위한 시간을 따로 두세요.",
+   "Tránh các lối đá ướt; dừng lại nếu gió mạnh hoặc trời mưa.": "젖은 바위길은 피하고, 바람이 세거나 비가 오면 멈추세요.",
+   "Đường bờ đá và bãi cát dưới chân Mũi Nghinh Phong nhìn từ trên cao.": "위에서 본 응인퐁 곶 아래의 바위 해안과 모래사장.",
+   "Ảnh chụp ngày 2/5/2026, nhìn từ trên cao.": "2026년 5월 2일 촬영, 위에서 바라본 모습.",
+   "Ảnh tư liệu chụp năm 2010; góc nhìn từ Tượng Chúa.": "2010년에 촬영한 자료 사진. 그리스도상에서 본 시각."
+  },
+  "zh-Hans": {
+   "Không vượt rào, không xuống bãi vắng và không xuống nước ở nơi không có chỉ dẫn.": "不要翻越围栏，不要下到无人的沙滩，也不要在没有指引的地方下水。",
+   "Mũi Nghinh Phong là một mũi đá nhô ra biển gần Tượng Chúa Kitô Vua. Đứng ở lối được phép, bạn thấy đường bờ, sóng và sườn núi ở hai phía.": "迎风角是基督君王像附近伸入海中的岩石岬角。站在允许通行的路上，两侧的海岸线、浪与山坡尽收眼底。",
+   "Mũi Nghinh Phong nhìn từ khu vực Tượng Chúa Kitô Vua, ảnh tư liệu năm 2010.": "从基督君王像一带望迎风角，2010年资料照片。",
+   "Ngắm đường bờ từ lối đi được phép và giữ khoảng cách với mép đá.": "请在允许通行的路上观海，与岩石边缘保持距离。",
+   "Nếu đi cùng chuyến lên Tượng Chúa, dành riêng một khoảng thời gian cho mũi đất vì phần leo bậc đã tốn sức.": "若与登基督像安排在同一次行程，请为岬角另留时间，因为登阶已颇费体力。",
+   "Tránh các lối đá ướt; dừng lại nếu gió mạnh hoặc trời mưa.": "避开湿滑的岩石小路；风大或下雨时及时止步。",
+   "Đường bờ đá và bãi cát dưới chân Mũi Nghinh Phong nhìn từ trên cao.": "俯瞰迎风角脚下的岩石海岸与沙滩。",
+   "Ảnh chụp ngày 2/5/2026, nhìn từ trên cao.": "2026年5月2日拍摄，俯视视角。",
+   "Ảnh tư liệu chụp năm 2010; góc nhìn từ Tượng Chúa.": "2010年拍摄的资料照片；自基督像一侧取景。"
+  }
+ },
+ "tuong-chua-kito-vua": {
+  "en": {
+   "Chọn giày bám tốt, mang nước và mặc trang phục kín đáo khi vào khu thờ tự.": "Wear shoes with good grip, carry water, and dress modestly when entering the place of worship.",
+   "Các bài du lịch năm 2026 ghi giờ tham quan 7:00–17:00, có nghỉ trưa; lịch cụ thể giữa các nguồn khác nhau. Trung tâm Hành hương chưa xác nhận khung giờ này, nên liên hệ trước khi đến.": "2026 travel articles give visiting hours of 7:00–17:00 with a midday break, but the sources differ on the details. The pilgrimage centre has not confirmed these hours, so get in touch before you go.",
+   "Gần 900 bậc đá từ chân núi lên khu tượng, theo Trung tâm Hành hương. Bên trong tượng có 133 bậc xoắn ốc hẹp, đi một chiều.": "According to the pilgrimage centre, almost 900 stone steps lead from the foot of the mountain to the statue. Inside the statue is a narrow one-way spiral stair of 133 steps.",
+   "Khoảng 1–2 giờ để leo bộ và tham quan.": "About 1–2 hours to climb and look around.",
+   "Liên kết chỉ đường do Trung tâm Hành hương Chúa Kitô Vua đặt trên trang của Trung tâm.": "The directions link is placed by the Christ the King Pilgrimage Centre on its own site.",
+   "Nếu có Thánh lễ hoặc hoạt động hành hương, nên kiểm tra lịch của Trung tâm trước khi đi.": "If a Mass or pilgrimage event is scheduled, check the centre's calendar before you go.",
+   "Nếu vào bên trong tượng, làm theo hướng dẫn của Trung tâm; không cần leo tiếp nếu thấy không thoải mái.": "If you go inside the statue, follow the centre's instructions and stop climbing if you feel uneasy.",
+   "Tượng Chúa Kitô Vua giữa cây cỏ trên đồi": "The Christ the King statue among the hillside vegetation",
+   "Tượng Chúa Kitô Vua từ trên cao, phía sau là sườn núi và phố Vũng Tàu.": "The Christ the King statue from above, with the mountainside and the town of Vũng Tàu behind.",
+   "Tượng Chúa Kitô Vua đứng trên Núi Nhỏ, hướng ra biển. Lối lên qua nhiều bậc đá; chỉ vào bên trong tượng khi Trung tâm Hành hương cho phép.": "The Christ the King statue stands on Núi Nhỏ (Small Mountain) facing the sea. The way up is a long flight of stone steps, and you may go inside the statue only when the pilgrimage centre allows it.",
+   "Tượng cao 32 m, sải tay 18,4 m.": "The statue is 32 m tall with an arm span of 18.4 m.",
+   "Ăn mặc lịch sự, kín đáo khi vào Trung tâm; làm theo hướng dẫn tại chỗ nếu muốn vào bên trong tượng.": "Dress neatly and modestly at the centre, and follow on-site guidance if you want to go inside the statue.",
+   "Đi chậm và nghỉ ở các điểm dọc lối lên, nơi có thể nhìn xuống phố.": "Go slowly and rest at the points along the way up where you can look down on the town.",
+   "Đường đá trơn khi mưa; VUTAGO khuyên hạn chế đi vào mùa mưa.": "The stone path is slippery in the rain; VUTAGO advises against going in the rainy season.",
+   "Ảnh tư liệu Tượng Chúa Kitô Vua, chụp năm 2013.": "Archive photo of the Christ the King statue, taken in 2013.",
+   "Ảnh tư liệu chụp từ trên cao; ngày chụp chưa xác nhận.": "Archive photo taken from above; the date is unconfirmed."
+  },
+  "ja": {
+   "Chọn giày bám tốt, mang nước và mặc trang phục kín đáo khi vào khu thờ tự.": "滑りにくい靴を選び、水を持ち、礼拝の場所では肌を隠す服装で。",
+   "Các bài du lịch năm 2026 ghi giờ tham quan 7:00–17:00, có nghỉ trưa; lịch cụ thể giữa các nguồn khác nhau. Trung tâm Hành hương chưa xác nhận khung giờ này, nên liên hệ trước khi đến.": "2026年の旅行記事では見学時間が7:00〜17:00、昼休みありとされていますが、細かい時間は資料ごとに異なります。巡礼センターはこの時間を確認していないため、訪れる前に連絡してください。",
+   "Gần 900 bậc đá từ chân núi lên khu tượng, theo Trung tâm Hành hương. Bên trong tượng có 133 bậc xoắn ốc hẹp, đi một chiều.": "巡礼センターによれば、ふもとから像のある区域まで石段が約900段あります。像の内部には幅の狭い一方通行の螺旋階段が133段あります。",
+   "Khoảng 1–2 giờ để leo bộ và tham quan.": "徒歩での上りと見学に1〜2時間ほど。",
+   "Liên kết chỉ đường do Trung tâm Hành hương Chúa Kitô Vua đặt trên trang của Trung tâm.": "道順のリンクはキリスト王巡礼センターが自らのサイトに設置したものです。",
+   "Nếu có Thánh lễ hoặc hoạt động hành hương, nên kiểm tra lịch của Trung tâm trước khi đi.": "ミサや巡礼行事がある場合は、出発前にセンターの予定を確認しましょう。",
+   "Nếu vào bên trong tượng, làm theo hướng dẫn của Trung tâm; không cần leo tiếp nếu thấy không thoải mái.": "像の内部に入る場合はセンターの指示に従い、不安を感じたら上るのをやめてください。",
+   "Tượng Chúa Kitô Vua giữa cây cỏ trên đồi": "丘の草木の中に立つキリスト王像",
+   "Tượng Chúa Kitô Vua từ trên cao, phía sau là sườn núi và phố Vũng Tàu.": "上空から見たキリスト王像、背後に山腹とブンタウの町。",
+   "Tượng Chúa Kitô Vua đứng trên Núi Nhỏ, hướng ra biển. Lối lên qua nhiều bậc đá; chỉ vào bên trong tượng khi Trung tâm Hành hương cho phép.": "キリスト王像はヌイニョー山（小山）の上に海を向いて立っています。上り道は長い石段で、像の内部に入れるのは巡礼センターが認めたときだけです。",
+   "Tượng cao 32 m, sải tay 18,4 m.": "像の高さは32m、両腕の幅は18.4m。",
+   "Ăn mặc lịch sự, kín đáo khi vào Trung tâm; làm theo hướng dẫn tại chỗ nếu muốn vào bên trong tượng.": "センターでは端正で肌を隠す服装を。像の内部に入りたい場合は現地の案内に従ってください。",
+   "Đi chậm và nghỉ ở các điểm dọc lối lên, nơi có thể nhìn xuống phố.": "ゆっくり上り、途中の町を見下ろせる場所で休みましょう。",
+   "Đường đá trơn khi mưa; VUTAGO khuyên hạn chế đi vào mùa mưa.": "雨の日は石の道が滑ります。VUTAGO は雨季の訪問を控えるよう勧めています。",
+   "Ảnh tư liệu Tượng Chúa Kitô Vua, chụp năm 2013.": "キリスト王像の記録写真、2013年撮影。",
+   "Ảnh tư liệu chụp từ trên cao; ngày chụp chưa xác nhận.": "上空から撮った記録写真。撮影日は未確認。"
+  },
+  "ko": {
+   "Chọn giày bám tốt, mang nước và mặc trang phục kín đáo khi vào khu thờ tự.": "미끄러지지 않는 신발을 신고 물을 챙기며, 예배 공간에서는 단정하게 몸을 가리는 옷을 입으세요.",
+   "Các bài du lịch năm 2026 ghi giờ tham quan 7:00–17:00, có nghỉ trưa; lịch cụ thể giữa các nguồn khác nhau. Trung tâm Hành hương chưa xác nhận khung giờ này, nên liên hệ trước khi đến.": "2026년 여행 기사들은 관람 시간을 7:00~17:00, 점심 휴식 있음으로 적었지만 세부 일정은 자료마다 다릅니다. 순례 센터가 이 시간을 확인해 주지 않았으니 방문 전에 연락하세요.",
+   "Gần 900 bậc đá từ chân núi lên khu tượng, theo Trung tâm Hành hương. Bên trong tượng có 133 bậc xoắn ốc hẹp, đi một chiều.": "순례 센터에 따르면 산기슭에서 상이 있는 곳까지 돌계단이 약 900개입니다. 상 내부에는 폭이 좁은 일방통행 나선 계단 133개가 있습니다.",
+   "Khoảng 1–2 giờ để leo bộ và tham quan.": "걸어 올라가 둘러보는 데 1~2시간쯤 걸립니다.",
+   "Liên kết chỉ đường do Trung tâm Hành hương Chúa Kitô Vua đặt trên trang của Trung tâm.": "길 안내 링크는 그리스도 왕 순례 센터가 자체 사이트에 올린 것입니다.",
+   "Nếu có Thánh lễ hoặc hoạt động hành hương, nên kiểm tra lịch của Trung tâm trước khi đi.": "미사나 순례 행사가 있으면 출발 전에 센터 일정을 확인하세요.",
+   "Nếu vào bên trong tượng, làm theo hướng dẫn của Trung tâm; không cần leo tiếp nếu thấy không thoải mái.": "상 내부에 들어가면 센터 안내를 따르고, 불편하면 더 오르지 않아도 됩니다.",
+   "Tượng Chúa Kitô Vua giữa cây cỏ trên đồi": "언덕의 풀과 나무 사이에 선 그리스도 왕상",
+   "Tượng Chúa Kitô Vua từ trên cao, phía sau là sườn núi và phố Vũng Tàu.": "위에서 본 그리스도 왕상, 뒤로 산비탈과 붕따우 시내가 보입니다.",
+   "Tượng Chúa Kitô Vua đứng trên Núi Nhỏ, hướng ra biển. Lối lên qua nhiều bậc đá; chỉ vào bên trong tượng khi Trung tâm Hành hương cho phép.": "그리스도 왕상은 누이뇨 산(작은 산) 위에서 바다를 향해 서 있습니다. 오르는 길은 긴 돌계단이며, 상 내부는 순례 센터가 허용할 때만 들어갈 수 있습니다.",
+   "Tượng cao 32 m, sải tay 18,4 m.": "상 높이 32m, 양팔 너비 18.4m.",
+   "Ăn mặc lịch sự, kín đáo khi vào Trung tâm; làm theo hướng dẫn tại chỗ nếu muốn vào bên trong tượng.": "센터에서는 단정하고 몸을 가리는 옷을 입고, 상 내부에 들어가려면 현장 안내를 따르세요.",
+   "Đi chậm và nghỉ ở các điểm dọc lối lên, nơi có thể nhìn xuống phố.": "천천히 오르고, 시내를 내려다볼 수 있는 길목에서 쉬어 가세요.",
+   "Đường đá trơn khi mưa; VUTAGO khuyên hạn chế đi vào mùa mưa.": "비가 오면 돌길이 미끄럽습니다. 부따고(VUTAGO)는 우기에 방문을 줄이도록 권합니다.",
+   "Ảnh tư liệu Tượng Chúa Kitô Vua, chụp năm 2013.": "그리스도 왕상 자료 사진, 2013년 촬영.",
+   "Ảnh tư liệu chụp từ trên cao; ngày chụp chưa xác nhận.": "위에서 촬영한 자료 사진. 촬영일 미확인."
+  },
+  "zh-Hans": {
+   "Chọn giày bám tốt, mang nước và mặc trang phục kín đáo khi vào khu thờ tự.": "请穿抓地好的鞋、带水，进入礼拜场所时衣着端庄。",
+   "Các bài du lịch năm 2026 ghi giờ tham quan 7:00–17:00, có nghỉ trưa; lịch cụ thể giữa các nguồn khác nhau. Trung tâm Hành hương chưa xác nhận khung giờ này, nên liên hệ trước khi đến.": "2026年的旅游文章记录参观时间为7:00—17:00、中午有休息，但各来源的具体安排不同。朝圣中心尚未确认这一时段，出发前请先联系。",
+   "Gần 900 bậc đá từ chân núi lên khu tượng, theo Trung tâm Hành hương. Bên trong tượng có 133 bậc xoắn ốc hẹp, đi một chiều.": "据朝圣中心，从山脚到雕像区有近900级石阶。雕像内部是133级狭窄的单向螺旋梯。",
+   "Khoảng 1–2 giờ để leo bộ và tham quan.": "步行上山与参观约需1—2小时。",
+   "Liên kết chỉ đường do Trung tâm Hành hương Chúa Kitô Vua đặt trên trang của Trung tâm.": "路线链接由基督君王朝圣中心放在其官网页面上。",
+   "Nếu có Thánh lễ hoặc hoạt động hành hương, nên kiểm tra lịch của Trung tâm trước khi đi.": "若遇弥撒或朝圣活动，出发前请查看中心日程。",
+   "Nếu vào bên trong tượng, làm theo hướng dẫn của Trung tâm; không cần leo tiếp nếu thấy không thoải mái.": "若要进入雕像内部，请听从中心指引；感到不适就不必继续上攀。",
+   "Tượng Chúa Kitô Vua giữa cây cỏ trên đồi": "山坡草木间的基督君王像",
+   "Tượng Chúa Kitô Vua từ trên cao, phía sau là sườn núi và phố Vũng Tàu.": "俯瞰基督君王像，背后是山坡与头顿市区。",
+   "Tượng Chúa Kitô Vua đứng trên Núi Nhỏ, hướng ra biển. Lối lên qua nhiều bậc đá; chỉ vào bên trong tượng khi Trung tâm Hành hương cho phép.": "基督君王像立在小山上，面向大海。上山是一长段石阶；只有朝圣中心允许时才能进入雕像内部。",
+   "Tượng cao 32 m, sải tay 18,4 m.": "像高32米，双臂展开18.4米。",
+   "Ăn mặc lịch sự, kín đáo khi vào Trung tâm; làm theo hướng dẫn tại chỗ nếu muốn vào bên trong tượng.": "在中心请衣着整齐端庄；想进入雕像内部则听从现场指引。",
+   "Đi chậm và nghỉ ở các điểm dọc lối lên, nơi có thể nhìn xuống phố.": "慢慢上，沿途找可以俯瞰市区的地方歇一歇。",
+   "Đường đá trơn khi mưa; VUTAGO khuyên hạn chế đi vào mùa mưa.": "雨天石路较滑；VUTAGO 建议雨季减少前往。",
+   "Ảnh tư liệu Tượng Chúa Kitô Vua, chụp năm 2013.": "基督君王像资料照片，2013年拍摄。",
+   "Ảnh tư liệu chụp từ trên cao; ngày chụp chưa xác nhận.": "俯拍资料照片；拍摄日期未确认。"
+  }
  }
 };
