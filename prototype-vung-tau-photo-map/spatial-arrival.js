@@ -50,7 +50,7 @@
         return;
       }
       const w = document.documentElement.clientWidth, h = document.documentElement.clientHeight;
-      if (!w || !h) return;
+      if (!w || !h) { if(shell) { event.preventDefault(); shell.close(window,false); } return; }
       const overlay = node('div','dv-spatial dv-spatial-reverse');
       overlay.setAttribute('aria-hidden','true');
       const original = node('img','dv-spatial-panorama');
@@ -84,7 +84,7 @@
       const decoded = img => img.complete && img.naturalWidth ? Promise.resolve(true) :
         img.decode?.().then(()=>Boolean(img.naturalWidth),()=>false) || Promise.resolve(false);
       const ready=await Promise.race([Promise.all([decoded(original),decoded(landing)]).then(results=>results.every(Boolean)),
-        new Promise(resolve=>setTimeout(()=>resolve(false),380))]);
+        new Promise(resolve=>setTimeout(()=>resolve(false),850))]);
       if (returning!==flight || flight.committed) return;
       if (!ready) { flight.go(); return; }
       try {
