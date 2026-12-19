@@ -17,6 +17,7 @@
   const allButtons = [];
   const markerButtons = [];
   let current = null;
+  let entering = false;
   let renderedDetailImage = null;
   let available = false;
   const detailLink = get('detail-link');
@@ -206,44 +207,44 @@
     return url;
   }
   async function enterPin(event, place, button) {
-    if (!available || !pointOf(place.id) || !pilot(place)) {
-      selectPlace(place, button);
-      return;
-    }
-    const destination = detailDestination(place, true);
-    const seq = ++request;
-    requestedScene = null;
+    if (entering || document.querySelector('.dv-spatial')) return;
+    entering = true;
     try {
-      history.replaceState({...history.state, dvPhotoMap:{
-        place:current?.id || null, angle:scenes.indexOf(scene), y:scrollY,
-        collapsed:get('selected-body').hidden
-      }}, '');
-    } catch {}
-    const media = placeMedia(place);
-    const thumb = button.querySelector('img');
-    // Normally the thumbnail is already decoded. Never wait on a poor connection
-    // just to play decoration; a real detail page is always the destination.
-    const detail = thumb?.complete && thumb.naturalWidth ? thumb :
-      media && !motion.matches ? await Promise.race([preload('../' + media.file),
-        new Promise(resolve => setTimeout(() => resolve(null), 180))]) : null;
-    if (seq !== request) return;
-    window.DAO_VIET_SPATIAL.run({
-      event, link:button, place, point:pointOf(place.id), viewport, camera, photo,
-      detail, destination:destination.href
-    });
-    if (!event.defaultPrevented) {
-      if (!(await window.DAO_VIET_SPATIAL_SHELL?.open(destination.href,{focus:button}))) location.assign(destination.href);
-    }
+      // A list tap is a destination, not an instruction to find another pin.
+      const next = scenes.find(s => s.points?.[place.id]);
+      if (next && next !== scene) await selectAngle(next);
+      const destination = detailDestination(place, true);
+      try {
+        history.replaceState({...history.state, dvPhotoMap:{
+          place:current?.id || null, angle:scenes.indexOf(scene), y:scrollY,
+          collapsed:get('selected-body').hidden
+        }}, '');
+      } catch {}
+      const media = placeMedia(place);
+      const marker = markerButtons.find(m => m.button.dataset.place === place.id)?.button;
+      const thumb = (marker || button).querySelector('img');
+      const shell = window.DAO_VIET_SPATIAL_SHELL;
+      shell?.prepare(destination.href);
+      const detail = thumb?.complete && thumb.naturalWidth ? thumb :
+        media && !motion.matches ? await Promise.race([preload('../' + media.file),
+          new Promise(resolve => setTimeout(() => resolve(null), 500))]) : null;
+      window.DAO_VIET_SPATIAL.run({
+        event, link:button.isConnected?button:(marker || document.querySelector('.stop-button[data-place=+place.id+]')), place, point:available?pointOf(place.id):null, viewport, camera, photo,
+        detail, destination:destination.href
+      });
+      if (!event.defaultPrevented) {
+        if (!(await shell?.open(destination.href,{focus:button.isConnected?button:(marker || document.querySelector('.stop-button[data-place=+place.id+]'))}))) location.assign(destination.href);
+      }
+    } finally { entering = false; }
   }
   function placeButton(place, index, marker) {
     const button = create('button', marker ? 'pin' : 'stop-button');
     button.type = 'button';
     button.dataset.place = place.id;
     if (!marker) {
-      button.setAttribute('aria-pressed','false');
-      button.setAttribute('aria-controls','selection');
+      button.setAttribute('aria-label','Khám phá ' + place.name);
     }
-    button.setAttribute('aria-label',marker ? 'Khám phá ' + place.name : place.name);
+    button.setAttribute('aria-label','Khám phá ' + place.name);
     const number = String(index + 1).padStart(2,'0');
     if (marker) {
       const media = placeMedia(place);
@@ -271,7 +272,7 @@
     };
     button.addEventListener('focus', warm, {once:true});
     button.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse') warm(); });
-    button.addEventListener('click', event => marker ? enterPin(event, place, button) : selectPlace(place, button));
+    button.addEventListener('click', event => enterPin(event, place, button));
     allButtons.push(button);
     return button;
   }
@@ -280,7 +281,7 @@
     nav.replaceChildren();
     const groups = [
       ['Có ghim trên ảnh', (place) => mappable && pointOf(place.id)],
-      ['Chỉ trong danh sách', (place) => !mappable || !pointOf(place.id)]
+      ['Khám phá các điểm khác · chạm để vào thẳng', (place) => !mappable || !pointOf(place.id)]
     ];
     for (const [label, filter] of groups) {
       const places = data.places.filter(filter);
@@ -291,6 +292,11 @@
       for (const place of places) {
         const row = create('li');
         row.append(placeButton(place,data.places.indexOf(place),false));
+        const quick = create('button','stop-quick','Xem nhanh');
+        quick.type='button';
+        quick.setAttribute('aria-label','Xem nhanh '+place.name);
+        quick.addEventListener('click',()=>selectPlace(place,quick));
+        row.append(quick);
         list.append(row);
       }
       section.append(list);
