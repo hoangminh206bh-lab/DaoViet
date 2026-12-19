@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#122521">
-  <meta name="description" content="Khám phá tám địa danh Vũng Tàu trên một ảnh toàn cảnh.">
+  <meta name="description" content="Khám phá tám địa danh Vũng Tàu qua những góc ảnh toàn cảnh thật.">
   <title>Vũng Tàu từ trên cao | Dạo Việt</title>
   <link rel="stylesheet" href="map.css">
   <script defer src="../data/vung-tau.js"></script>
@@ -45,6 +45,11 @@
         <h2>Chạm để<br class="wide-break"> khám phá</h2>
         <p>Chọn ảnh ghim để nhìn gần hơn, hoặc mở một địa danh từ danh sách.</p>
       </div>
+      <section class="map-angles" id="angles" aria-labelledby="angle-title" hidden>
+        <h3 class="stop-label" id="angle-title">Góc nhìn</h3>
+        <div id="angle-buttons"></div>
+        <p id="map-feedback" role="status"></p>
+      </section>
       <section class="selection" id="selection" aria-labelledby="selected-title" hidden>
         <div class="selection-head">
           <div><p class="eyebrow" id="selected-group"></p><h2 id="selected-title"></h2></div>
@@ -55,6 +60,7 @@
             <img alt="" id="place-img" decoding="async">
             <figcaption id="place-credit"></figcaption>
           </figure>
+          <p id="place-image-error" hidden>Chưa tải được ảnh của địa danh này.</p>
           <p id="selected-summary"></p>
           <div class="actions">
             <a class="action primary" id="detail-link">Xem chi tiết</a>

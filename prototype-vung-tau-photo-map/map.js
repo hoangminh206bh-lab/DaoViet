@@ -2,10 +2,16 @@
   'use strict';
   const get = (id) => document.getElementById(id);
   const data = window.DAO_VIET_VUNG_TAU?.VUNG_TAU_DATA;
-  const scene = window.DAO_VIET_PHOTO_SCENE || {};
+  const scenes = window.DAO_VIET_PHOTO_SCENES || [window.DAO_VIET_PHOTO_SCENE || {}];
+  let scene = scenes[0];
+  let request = 0;
+  let requestedScene = null;
+  const angleButtons = [];
+  const preloads = new Map();
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const viewport = get('viewport');
   const camera = get('camera');
-  const photo = get('panorama');
+  let photo = get('panorama');
   const stage = get('photo-map');
   const reset = get('reset-view');
   const allButtons = [];
@@ -30,6 +36,22 @@
     } catch { return document.createTextNode(label); }
   };
   const placeMedia = (place) => (place.media || []).find((item) => item.rightsStatus === 'approved' && item.file);
+  function preload(src) {
+    if (preloads.has(src)) return preloads.get(src);
+    const promise = new Promise((resolve) => {
+      const img = new Image();
+      const finish = (value) => { clearTimeout(timer); resolve(value); };
+      const timer = setTimeout(() => finish(null), 5000);
+      img.onerror = () => finish(null);
+      img.src = src;
+      if (typeof img.decode === 'function') img.decode().then(() => finish(img), () => finish(null));
+      else if (img.complete) finish(img.naturalWidth ? img : null);
+      else img.onload = () => finish(img);
+    });
+    preloads.set(src, promise);
+    promise.then((img) => { if (!img) preloads.delete(src); });
+    return promise;
+  }
   const pointOf = (id) => {
     const p = scene.points && Object.hasOwn(scene.points, id) ? scene.points[id] : null;
     if (!p || !Number.isFinite(p.x) || !Number.isFinite(p.y) || p.x < 0 || p.x > 1 || p.y < 0 || p.y > 1) return null;
@@ -80,13 +102,30 @@
     get('toggle-detail').textContent = expanded ? 'Thu gọn' : 'Mở thông tin';
     get('selected-body').hidden = !expanded;
   }
-  function renderPlace(place, sourceButton) {
+  async function selectPlace(place, sourceButton) {
+    if (place === current && requestedScene === null) {
+      // A second click on the already displayed place cancels any pending swap.
+      ++request;
+      get('map-feedback').textContent = '';
+      if (place) toggleBody(true);
+      return;
+    }
+    requestedScene = null;
+    const seq = ++request;
+    get('map-feedback').textContent = '';
+    const media = place && placeMedia(place);
+    if (media) get('map-announcement').textContent = 'Đang tải ảnh địa danh.';
+    const img = media ? await preload('../' + media.file) : null;
+    if (seq !== request) return;
+    renderPlace(place, sourceButton, media, img);
+  }
+  function renderPlace(place, sourceButton, media, img, immediate = false) {
     current = place;
     get('map-intro').hidden = Boolean(place);
     get('selection').hidden = !place;
     reset.hidden = !place;
     for (const b of allButtons) b.setAttribute('aria-pressed', String(b.dataset.place === place?.id));
-    frame();
+    if (!immediate) frame();
     if (!place) {
       get('map-announcement').textContent = 'Đã trở về toàn cảnh.';
       return;
@@ -94,12 +133,15 @@
     get('selected-group').textContent = data.groups.find((group) => group.id === place.groupIds[0])?.name || 'Vũng Tàu';
     get('selected-title').textContent = place.name;
     get('selected-summary').textContent = place.content.introduction;
-    const media = placeMedia(place);
-    get('place-image').hidden = !media;
-    if (media) {
-      const img = get('place-img');
+    get('place-image').hidden = !img;
+    get('place-image-error').hidden = !media || Boolean(img);
+    if (img) {
+      // Replace with the already decoded node in the same render as the title.
+      const old = get('place-img');
+      img.id = 'place-img';
       img.alt = media.alt || place.name;
-      img.src = '../' + media.file;
+      img.decoding = 'async';
+      if (old !== img) old.replaceWith(img);
       const credit = get('place-credit');
       credit.replaceChildren(webLink(media.author || 'Nguồn ảnh', media.sourceUrl));
       if (media.license) credit.append(' · ', webLink(media.license, media.licenseUrl));
@@ -145,7 +187,13 @@
       button.append(badge);
     }
     button.append(create('span','stop-name',place.name));
-    button.addEventListener('click', () => renderPlace(place, button));
+    const warm = () => {
+      const media = placeMedia(place);
+      if (media) preload('../' + media.file);
+    };
+    button.addEventListener('focus', warm, {once:true});
+    button.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse') warm(); });
+    button.addEventListener('click', () => selectPlace(place, button));
     allButtons.push(button);
     return button;
   }
@@ -171,50 +219,104 @@
       nav.append(section);
     }
   }
-  function setup() {
-    reset.addEventListener('click', () => {
-      renderPlace(null);
-      get('stops').focus({ preventScroll:true });
-    });
-    get('toggle-detail').addEventListener('click', () => toggleBody(get('selected-body').hidden));
-    if (!data?.places?.length) {
-      get('data-error').hidden = false;
-      return;
+  function renderScene(clearSelection = true) {
+    get('map-error').hidden = available;
+    allButtons.length = 0;
+    markerButtons.length = 0;
+    const pins = get('pins');
+    pins.replaceChildren();
+    makeStops(available);
+    if (available) {
+      for (const [index, place] of data.places.entries()) {
+        const point = pointOf(place.id);
+        if (!point) continue;
+        const button = placeButton(place, index, true);
+        button.style.left = point.x * 100 + '%';
+        button.style.top = point.y * 100 + '%';
+        markerButtons.push({button, point});
+        pins.append(button);
+      }
     }
-    makeStops(Boolean(scene.src));
+    get('frame-status').textContent = available
+      ? markerButtons.length + '/' + data.places.length + ' điểm định vị trên ảnh'
+      : 'Chưa có ảnh toàn cảnh';
     const credit = get('scene-credit');
+    credit.replaceChildren();
     if (scene.author) {
       credit.append('Ảnh nền: ', webLink(scene.author, scene.sourceUrl));
       if (scene.license) credit.append(' · ', webLink(scene.license, scene.licenseUrl));
       if (scene.originalUrl) credit.append(' · ', webLink('Tệp gốc', scene.originalUrl));
       if (scene.note) credit.append(' · ' + scene.note);
     }
-    const failed = () => {
-      available = false;
-      get('map-error').hidden = false;
-      get('frame-status').textContent = 'Chưa có ảnh toàn cảnh';
-      get('pins').replaceChildren();
-      makeStops(false);
-    };
-    if (!scene.src) { failed(); return; }
-    for (const [index, place] of data.places.entries()) {
-      const point = pointOf(place.id);
-      if (!point) continue;
-      const button = placeButton(place, index, true);
-      button.style.left = point.x * 100 + '%';
-      button.style.top = point.y * 100 + '%';
-      markerButtons.push({button, point});
-      get('pins').append(button);
+    angleButtons.forEach((button, i) => button.setAttribute('aria-pressed', String(scenes[i] === scene)));
+    if (clearSelection) renderPlace(null, null, null, null, true);
+    else for (const b of allButtons) b.setAttribute('aria-pressed', String(b.dataset.place === current?.id));
+    frame(true);
+  }
+  async function selectAngle(next) {
+    if (requestedScene === next) return;
+    const seq = ++request;
+    requestedScene = next;
+    get('map-feedback').textContent = '';
+    if (scene === next && available) { requestedScene = null; return; }
+    get('map-feedback').textContent = 'Đang tải góc nhìn…';
+    const img = await preload(next.src);
+    if (seq !== request) return;
+    requestedScene = null;
+    if (!img) {
+      get('map-feedback').textContent = 'Chưa tải được góc nhìn này. Mời thử lại.';
+      return;
     }
-    if (markerButtons.length === 1) get('frame-status').textContent = '01 điểm định vị trên ảnh';
-    else get('frame-status').textContent = markerButtons.length + '/' + data.places.length + ' điểm định vị trên ảnh';
-    photo.alt = scene.alt || 'Toàn cảnh bán đảo Vũng Tàu';
-    photo.addEventListener('load', () => {
-      available = true;
-      frame(true);
-    }, {once:true});
-    photo.addEventListener('error', failed, {once:true});
-    photo.src = scene.src;
+    get('map-feedback').textContent = '';
+    scene = next;
+    available = true;
+    img.id = 'panorama';
+    img.alt = scene.alt;
+    img.draggable = false;
+    photo.replaceWith(img);
+    photo = img;
+    renderScene();
+    if (!motion.matches) photo.animate([{opacity:.72},{opacity:1}], {duration:220,easing:'ease-out'});
+    get('map-announcement').textContent = 'Đã mở góc nhìn ' + scene.label + '.';
+    if (matchMedia('(max-width: 820px)').matches && stage.getBoundingClientRect().bottom < 140) {
+      stage.scrollIntoView({block:'start', behavior:'instant'});
+    }
+  }
+  function setup() {
+    reset.addEventListener('click', () => {
+      selectPlace(null);
+      get('stops').focus({preventScroll:true});
+    });
+    get('toggle-detail').addEventListener('click', () => toggleBody(get('selected-body').hidden));
+    if (!data?.places?.length) {
+      get('data-error').hidden = false;
+      return;
+    }
+    if (scenes.length > 1) {
+      const angles = get('angle-buttons');
+      for (const option of scenes) {
+        const button = create('button', '', option.label);
+        button.type = 'button';
+        button.setAttribute('aria-pressed', String(option === scene));
+        button.addEventListener('click', () => selectAngle(option));
+        angles.append(button);
+        angleButtons.push(button);
+      }
+      get('angles').hidden = false;
+    }
+    makeStops(false);
+    if (!scene.src) { renderScene(); return; }
+    const initial = photo;
+    const finish = (ok) => {
+      if (initial !== photo) return;
+      available = ok;
+      // An action while the first image was loading must not lose its detail.
+      renderScene(false);
+    };
+    initial.alt = scene.alt || 'Toàn cảnh Vũng Tàu';
+    initial.addEventListener('load', () => finish(true), {once:true});
+    initial.addEventListener('error', () => finish(false), {once:true});
+    initial.src = scene.src;
     new ResizeObserver(() => frame(true)).observe(viewport);
   }
   setup();
