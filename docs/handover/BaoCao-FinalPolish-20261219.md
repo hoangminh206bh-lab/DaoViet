@@ -135,7 +135,7 @@ Video (Chromium thật, quay màn hình thật, không dựng lại; thời lư�
 
 - **Chưa có ảnh flycam 4K duy nhất bao quát cả bán đảo**: ba địa danh chưa có ghim, ba góc nhìn thay vì một. Cần chủ dự án cung cấp ảnh/video 4K có quyền dùng để nâng cấp.
 - Vị trí ghim được đối chiếu thủ công trên ảnh gốc; chưa có phép chiếu địa lý (không cần cho mục đích khám phá).
-- Planner còn **10 nút/nhãn chữ dưới 4,5:1** (màu của giao diện planner đã duyệt, không tự đổi). Chi tiết: `.hero-copy > .eyebrow`, `#active-day-kicker`, `#day-visit-summary`, `#missing-costs`, `#budget-details > summary`, `.privacy-card p`, footer.
+- ~~Planner còn 10 nút/nhãn dưới 4,5:1~~ → **đã sửa ngày 20/12/2026** bằng cách hạ độ sáng token chữ mờ, giữ nguyên bảng màu. Xem `BaoCao-DaNgonNgu-20261220.md` mục 5.
 - Trong sandbox không có font CJK và bị chặn Google Fonts, nên ảnh chụp tiếng Hàn/Nhật/Trung hiện ô vuông; nội dung UTF-8 đúng, thiết bị thật có font hệ thống.
 - Chưa kiểm trên Safari/Firefox thật (chỉ Chromium trong sandbox).
 

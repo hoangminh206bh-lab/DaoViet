@@ -1,0 +1,84 @@
+# Dạo Việt — Hệ thống đa ngôn ngữ (đợt 20/12/2026)
+
+Nhánh `arena/64b563e4-daoviet`, tiếp từ checkpoint `5f3ce7a`. Không merge `main`.
+
+## 1. Cách hoạt động
+
+- `data/i18n-strings.js` + `data/i18n-pages.js`: từ điển bốn ngôn ngữ (en, zh-Hans, ko, ja).
+  **Khoá là câu tiếng Việt gốc** đang có trong HTML/JS, giá trị là bản dịch đã biên tập tay.
+- `js/i18n.js`: thay chữ tại chỗ (text node, `aria-label`, `title`, `placeholder`, `alt`, `<title>`,
+  `meta description`), đổi `<html lang>`, giữ nguyên câu chưa có bản dịch thay vì dịch máy.
+  - `MutationObserver`: dịch cả nội dung do JavaScript sinh ra sau khi tải (planner, bản đồ, yêu thích, liên hệ).
+  - Mẫu câu có số (`Ngày 3`, `12 điểm`, `Điểm 1/8`, `Đang chuẩn bị hành trình… 40%`) xử lý bằng quy tắc riêng.
+  - `data-dv-key` cho tiêu đề có thẻ `<em>` bên trong (ví dụ H1 của planner).
+  - Không dịch: dữ liệu người dùng nhập, tên riêng tiếng Việt, tên tác giả, mã giấy phép, URL.
+- `js/detail-i18n.js`: trên 23 trang địa danh, chèn khối “bản dịch biên tập” (tên + mô tả + mẹo)
+  lấy từ `data/international-guide.js`, kèm ghi chú rằng phần nội dung dài bên dưới là bản gốc tiếng Việt.
+- Chuyển ngôn ngữ **không tải lại trang**: đổi tại chỗ, cập nhật `?lang=` bằng `replaceState`,
+  giữ nguyên trạng thái planner (ngày, điểm, ghi chú) và vị trí cuộn. Lựa chọn lưu ở
+  `localStorage['dao-viet.language']` và mang theo khi chuyển trang.
+
+## 2. Phạm vi đã dịch
+
+| Khu vực | Trạng thái |
+|---|---|
+| Header, điều hướng, chân trang, nút dùng chung | Đủ 4 ngôn ngữ |
+| Trang chủ: hero, hai vùng đất, gợi ý sở thích, yêu thích, địa danh nổi bật | Đủ 4 ngôn ngữ (phần chữ giao diện; mô tả địa danh lấy từ dữ liệu tiếng Việt) |
+| Tổng quan Đà Lạt / Vũng Tàu: tiêu đề, đếm, nhóm, bộ lọc | Đủ 4 ngôn ngữ |
+| Planner: 3 bước, mọi nhãn, lựa chọn, cảnh báo, dự toán, chia sẻ, lưu cục bộ | Đủ 4 ngôn ngữ (≈130 chuỗi + mẫu câu có số) |
+| Liên hệ: nhãn, lựa chọn chủ đề, thông báo lỗi/thành công khi gửi | Đủ 4 ngôn ngữ |
+| Bản đồ ảnh Vũng Tàu: tiêu đề, góc nhìn, bộ lọc, panel, ghi công, “chưa định vị” | Đủ 4 ngôn ngữ |
+| Tour 3D Đà Lạt, hành trình ven biển, lướt 3D Vũng Tàu | Giao diện đủ 4 ngôn ngữ; tiêu đề cảnh và phụ đề ảnh là nội dung biên tập tiếng Việt |
+| 23 trang chi tiết | Giao diện + khối bản dịch ngắn đủ 4 ngôn ngữ; bài dài giữ tiếng Việt và có ghi chú |
+
+## 3. Phần còn tiếng Việt (nói rõ, không tuyên bố khác)
+
+- Bài biên tập dài của 23 địa danh (trải nghiệm, chuẩn bị, nguồn) — bản dịch ngắn nằm ở đầu trang.
+- Tiêu đề cảnh trong tour 3D và phụ đề ảnh tư liệu.
+- Tên địa danh, tên tác giả, mã giấy phép, URL: giữ nguyên theo quy ước.
+- `international.html` vẫn là bản hướng dẫn song ngữ riêng; website chính nay tự dịch tại chỗ.
+
+## 4. Kiểm thử
+
+- Quét 4 ngôn ngữ × 9 trang × 2 kích thước (390/1440) = 72 lượt: `lang` đúng, ô chọn đúng,
+  không tràn ngang, không lỗi JS.
+- Chuyển ngôn ngữ tại chỗ trên planner: H1, tiêu đề trang, nhãn, ngày, tên chuyến mặc định đổi theo;
+  tên người dùng nhập giữ nguyên.
+- Liên hệ: thông báo kiểm tra dữ liệu hiển thị đúng tiếng Anh/Nhật.
+- Bản đồ: mở một địa danh và quay lại bằng tiếng Nhật — chuyển cảnh hai chiều vẫn chạy, trạng thái khôi phục.
+- axe-core 0 vi phạm ở 390/1440 trên trang chủ, bản đồ, trang chi tiết, planner (sau khi sửa contrast).
+- `qa-site-browser.cjs`: PASS 30 URL × 2 kích thước; toàn bộ `check-*.cjs`/`test-*.cjs` PASS;
+  `stage-pages.py` PASS.
+
+## 5. Sửa contrast planner (giữ bảng màu)
+
+Chỉ hạ độ sáng của các token chữ mờ, không đổi tông:
+
+| Chỗ | Cũ | Mới |
+|---|---|---|
+| `.hero .eyebrow` | `#8e5e77` | `#6f4459` |
+| `.eyebrow` | `#687666` | `#4d5c4c` |
+| `.field-hint` | `#5f665b` | `#4a5147` |
+| `.missing-costs` | `#8e6b5c` | `#6f4e40` |
+| `.privacy-card p` | `#5f6b5d` | `#47543f` |
+| `.add-day-button`, summary | `#58745c` | `#45624a` |
+| `.day-tab.is-active span` | `#5f715d` | `#47573f` |
+| `.active-day-kicker` | `#886f5e` | `#6b5140` |
+| `.page-footer` | `#5f665b` | `#474e44` |
+| `.day-visit-summary` | `#6d694f` | `#57533a` |
+
+Kết quả: 0 vi phạm contrast ở 390, 768, 1366, 1440.
+
+## 6. Trang chủ sau animation
+
+- Điểm nối sương – biển: thêm dải chuyển mờ 8% ở mép trong mỗi vùng, ranh giới mềm hơn.
+- Vùng chữ có quầng tối tỏa rộng phía sau, chữ tách khỏi vùng biển sáng mà không thành “khối hộp”.
+- Điện thoại: tiêu đề vùng nhỏ lại theo bề rộng, hai vùng vẫn cùng một hàng, cả hai nút hiện
+  (Khám phá + Hành trình 3D), không còn chữ chạm mép hay mất nút.
+- 390 / 768 / 1366: không tràn ngang.
+
+## 7. Cách thêm bản dịch mới
+
+1. Mở `data/i18n-pages.js`, thêm cặp `'Câu tiếng Việt': 'bản dịch'` vào đúng ngôn ngữ.
+2. Nếu câu có số thay đổi, thêm quy tắc vào `PATTERNS` trong `js/i18n.js`.
+3. Kiểm tra nhanh: mở trang với `?lang=ja`, xem chữ còn tiếng Việt không.
