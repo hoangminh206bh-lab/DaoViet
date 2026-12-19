@@ -594,5 +594,113 @@ window.DV_PLACE_CONTENT = {
    "Ảnh tư liệu năm 2011, Hồ Tuyền Lâm.": "2011年资料照片，泉林湖。",
    "Mặt hồ Tuyền Lâm phản chiếu rừng thông và đồi núi xa": "倒映松林与远山的泉林湖"
   }
+ },
+ "vuonhoa": {
+  "en": {
+   "Vườn hoa thành phố ở số 2 Trần Nhân Tông, phường Lâm Viên – Đà Lạt, do Công ty Cổ phần Dịch vụ Đô thị Đà Lạt quản lý. Đây là nơi trưng bày hoa và cây cảnh của thành phố.": "The city flower garden is at 2 Trần Nhân Tông in Lâm Viên ward, Đà Lạt, run by the Đà Lạt Urban Services joint-stock company. It is where the city displays its flowers and ornamental plants.",
+   "Đi một vòng ngắn nếu chỉ muốn ngắm hoa. Có thể ghép với một buổi đi dạo trong trung tâm thành phố.": "A short loop is enough if you only want to see the flowers, and it pairs easily with a walk through the city centre.",
+   "Biểu giá có hiệu lực từ 10/04/2023: người lớn 100.000 đồng, trẻ dưới 1,2 m 50.000 đồng, đã gồm thuế GTGT. Giá này chưa xác nhận hiện hành; hỏi tại quầy về vé và giờ mở cửa trong ngày.": "The price schedule effective 10 April 2023: VND 100,000 for adults and VND 50,000 for children under 1.2 m, VAT included. This is not confirmed as current; ask at the counter about tickets and today's opening hours.",
+   "Luống hoa và lối đi": "Flower beds and paths",
+   "Vườn có các luống hoa và lối đi bố trí sẵn. Đi theo lối là cách xem hết các khu mà không bước vào luống hoa.": "The garden has laid-out beds and paths. Following the paths lets you see every section without stepping into the beds.",
+   "Vườn hoa thành phố.": "The city flower garden.",
+   "Các luống hoa tại Vườn hoa thành phố Đà Lạt": "Flower beds at the Đà Lạt city flower garden",
+   "Ảnh tư liệu năm 2009, Vườn hoa thành phố Đà Lạt.": "Archive photo, 2009: the Đà Lạt city flower garden.",
+   "Cầu cổng cong bắc qua khóm hoa vàng trong Vườn hoa thành phố Đà Lạt": "The arched gateway bridge over yellow flowers at the Đà Lạt city flower garden"
+  },
+  "ja": {
+   "Vườn hoa thành phố ở số 2 Trần Nhân Tông, phường Lâm Viên – Đà Lạt, do Công ty Cổ phần Dịch vụ Đô thị Đà Lạt quản lý. Đây là nơi trưng bày hoa và cây cảnh của thành phố.": "市の花園はダラット市ラムビエン街区チャンニャントン通り2番にあり、ダラット都市サービス株式会社が管理しています。市の花と観賞植物を展示する場所です。",
+   "Đi một vòng ngắn nếu chỉ muốn ngắm hoa. Có thể ghép với một buổi đi dạo trong trung tâm thành phố.": "花を見るだけなら短い周回で十分です。市内中心部の散歩と組み合わせるのもおすすめです。",
+   "Biểu giá có hiệu lực từ 10/04/2023: người lớn 100.000 đồng, trẻ dưới 1,2 m 50.000 đồng, đã gồm thuế GTGT. Giá này chưa xác nhận hiện hành; hỏi tại quầy về vé và giờ mở cửa trong ngày.": "2023年4月10日からの料金表：大人100,000ドン、身長1.2m未満の子ども50,000ドン（VAT込み）。現在の料金としては未確認です。当日の券と開園時間は窓口で確認してください。",
+   "Luống hoa và lối đi": "花壇と園路",
+   "Vườn có các luống hoa và lối đi bố trí sẵn. Đi theo lối là cách xem hết các khu mà không bước vào luống hoa.": "園内には花壇と園路が整備されています。園路に沿って歩けば、花壇に入らずにすべての区域を見て回れます。",
+   "Vườn hoa thành phố.": "市の花園。",
+   "Các luống hoa tại Vườn hoa thành phố Đà Lạt": "ダラット市花園の花壇",
+   "Ảnh tư liệu năm 2009, Vườn hoa thành phố Đà Lạt.": "2009年の記録写真、ダラット市花園。",
+   "Cầu cổng cong bắc qua khóm hoa vàng trong Vườn hoa thành phố Đà Lạt": "ダラット市花園の黄い花の上に架かるアーチ門の橋"
+  },
+  "ko": {
+   "Vườn hoa thành phố ở số 2 Trần Nhân Tông, phường Lâm Viên – Đà Lạt, do Công ty Cổ phần Dịch vụ Đô thị Đà Lạt quản lý. Đây là nơi trưng bày hoa và cây cảnh của thành phố.": "시 꽃정원은 달랏 람비엔 구 찐년똥 거리 2번에 있으며 달랏도시서비스 주식회사가 관리합니다. 시의 꽃과 관상수를 전시하는 곳입니다.",
+   "Đi một vòng ngắn nếu chỉ muốn ngắm hoa. Có thể ghép với một buổi đi dạo trong trung tâm thành phố.": "꽃만 보려면 짧게 한 바퀴 돌면 충분합니다. 시내 산책과 함께 묶어도 좋습니다.",
+   "Biểu giá có hiệu lực từ 10/04/2023: người lớn 100.000 đồng, trẻ dưới 1,2 m 50.000 đồng, đã gồm thuế GTGT. Giá này chưa xác nhận hiện hành; hỏi tại quầy về vé và giờ mở cửa trong ngày.": "2023년 4월 10일부터 적용된 요금표: 성인 100,000동, 키 1.2m 미만 어린이 50,000동(VAT 포함). 현재 요금으로 확인된 것은 아닙니다. 당일 표와 개장 시간은 매표소에서 확인하세요.",
+   "Luống hoa và lối đi": "꽃밭과 산책로",
+   "Vườn có các luống hoa và lối đi bố trí sẵn. Đi theo lối là cách xem hết các khu mà không bước vào luống hoa.": "정원에는 꽃밭과 산책로가 잘 조성되어 있습니다. 길을 따라 걸으면 꽃밭에 들어가지 않고도 모든 구역을 볼 수 있습니다.",
+   "Vườn hoa thành phố.": "시 꽃정원.",
+   "Các luống hoa tại Vườn hoa thành phố Đà Lạt": "달랏 시 꽃정원의 꽃밭",
+   "Ảnh tư liệu năm 2009, Vườn hoa thành phố Đà Lạt.": "2009년 자료 사진, 달랏 시 꽃정원.",
+   "Cầu cổng cong bắc qua khóm hoa vàng trong Vườn hoa thành phố Đà Lạt": "달랏 시 꽃정원의 노란 꽃 위로 놓인 아치형 문 다리"
+  },
+  "zh-Hans": {
+   "Vườn hoa thành phố ở số 2 Trần Nhân Tông, phường Lâm Viên – Đà Lạt, do Công ty Cổ phần Dịch vụ Đô thị Đà Lạt quản lý. Đây là nơi trưng bày hoa và cây cảnh của thành phố.": "市花园位于大叻市林荫坊陈仁宗街2号，由大叻城市服务股份公司管理，是这座城市展示花卉与观赏植物的地方。",
+   "Đi một vòng ngắn nếu chỉ muốn ngắm hoa. Có thể ghép với một buổi đi dạo trong trung tâm thành phố.": "只想赏花的话，绕一小圈就够；也很适合与市中心的散步安排在一起。",
+   "Biểu giá có hiệu lực từ 10/04/2023: người lớn 100.000 đồng, trẻ dưới 1,2 m 50.000 đồng, đã gồm thuế GTGT. Giá này chưa xác nhận hiện hành; hỏi tại quầy về vé và giờ mở cửa trong ngày.": "自2023年4月10日起的价目：成人100,000越南盾，身高1.2米以下儿童50,000越南盾，已含增值税。此价格未获现行确认；当天门票与开放时间请到售票处询问。",
+   "Luống hoa và lối đi": "花坛与步道",
+   "Vườn có các luống hoa và lối đi bố trí sẵn. Đi theo lối là cách xem hết các khu mà không bước vào luống hoa.": "园内花坛与步道都已规划整齐。沿步道走，既能看遍各区，又不必踏进花坛。",
+   "Vườn hoa thành phố.": "市花园。",
+   "Các luống hoa tại Vườn hoa thành phố Đà Lạt": "大叻市花园的花坛",
+   "Ảnh tư liệu năm 2009, Vườn hoa thành phố Đà Lạt.": "2009年资料照片，大叻市花园。",
+   "Cầu cổng cong bắc qua khóm hoa vàng trong Vườn hoa thành phố Đà Lạt": "大叻市花园中跨过黄色花丛的拱门桥"
+  }
+ },
+ "nhathotho": {
+  "en": {
+   "Nhà thờ Chính tòa Đà Lạt, dân địa phương gọi là nhà thờ Con Gà, là nhà thờ chính tòa của Giáo phận Đà Lạt. Tháp chuông là dấu hiệu dễ nhận trong khu trung tâm; cột thu lôi trên đỉnh tháp đúc hình con gà.": "Đà Lạt Cathedral, known locally as the Chicken Church, is the cathedral of the Đà Lạt diocese. Its bell tower is an easy landmark in the centre, and the lightning rod on top is cast in the shape of a chicken.",
+   "Tháp chuông cao 47 m, nhà thờ dài 65 m": "The bell tower is 47 m tall and the church is 65 m long",
+   "Cửa chính hướng về núi Lang Biang": "The main door faces Lang Biang mountain",
+   "Đứng ở sân trước để nhìn mặt đứng và tháp chuông. Nếu nhà thờ đang mở và không có nghi lễ, có thể vào trong; giữ yên lặng và không chắn lối người đi lễ.": "Stand in the forecourt to see the facade and bell tower. If the church is open and no service is running you may go in; keep quiet and do not block the way for worshippers.",
+   "Đây là nơi thờ tự đang hoạt động. Giờ tham quan và lịch lễ theo thông báo của Giáo phận; trong dịp lễ, ưu tiên người dự lễ. Xem thông báo của Giáo phận hoặc hỏi tại nhà thờ trước khi đến.": "This is an active place of worship. Visiting hours and service times follow the diocese's announcements, and worshippers have priority during services. Check the diocese's notices or ask at the church before you go.",
+   "Mặt đứng và cửa kính màu": "The facade and stained glass",
+   "Giáo phận mô tả công trình có bố cục đối xứng theo lối cổ điển. Phần áp mái có 70 tấm kính màu do Pháp chế tạo, thể hiện các cảnh Tin Mừng và chân dung các thánh. Trên tường có các phù điêu do nhà điêu khắc Xuân Thi thực hiện.": "The diocese describes the building as symmetrically composed in a classical manner. The clerestory holds 70 stained-glass panels made in France showing Gospel scenes and portraits of saints, and the walls carry reliefs by the sculptor Xuân Thi.",
+   "Tên gọi và lịch sử": "The name and its history",
+   "Công trình khởi công năm 1931 với tước hiệu Thánh Nicola Bari, sau đổi thành tước hiệu Đức Maria Mẹ Thiên Chúa. Cột thu lôi trên đỉnh tháp đúc theo hình con gà, và đó là lý do nhà thờ có tên Con Gà.": "Construction began in 1931 under the title of Saint Nicholas of Bari and was later changed to Mary, Mother of God. The lightning rod atop the tower is cast as a chicken, which is why the church is called the Chicken Church.",
+   "Nhà thờ Chính tòa.": "The cathedral.",
+   "Tháp chuông Nhà thờ Chính tòa Đà Lạt": "The bell tower of Đà Lạt Cathedral",
+   "Ảnh tư liệu năm 2006, Nhà thờ Chính tòa Đà Lạt.": "Archive photo, 2006: Đà Lạt Cathedral.",
+   "Tháp chuông màu đỏ gạch của Nhà thờ Chính tòa Đà Lạt dưới bầu trời xanh": "The brick-red bell tower of Đà Lạt Cathedral against a blue sky"
+  },
+  "ja": {
+   "Nhà thờ Chính tòa Đà Lạt, dân địa phương gọi là nhà thờ Con Gà, là nhà thờ chính tòa của Giáo phận Đà Lạt. Tháp chuông là dấu hiệu dễ nhận trong khu trung tâm; cột thu lôi trên đỉnh tháp đúc hình con gà.": "ダラット大聖堂は地元で「鶏の教会」と呼ばれ、ダラット教区の司教座聖堂です。鐘塔は中心部の目印になり、塔の頂上の避雷針は鶏の形に鋳られています。",
+   "Tháp chuông cao 47 m, nhà thờ dài 65 m": "鐘塔は高さ47m、聖堂は長さ65m",
+   "Cửa chính hướng về núi Lang Biang": "正面扉はランギアン山の方向を向いています",
+   "Đứng ở sân trước để nhìn mặt đứng và tháp chuông. Nếu nhà thờ đang mở và không có nghi lễ, có thể vào trong; giữ yên lặng và không chắn lối người đi lễ.": "前庭から正面と鐘塔を眺めましょう。開いていて典礼中でなければ中に入れます。静かにし、礼拝者の通路をふさがないようにしてください。",
+   "Đây là nơi thờ tự đang hoạt động. Giờ tham quan và lịch lễ theo thông báo của Giáo phận; trong dịp lễ, ưu tiên người dự lễ. Xem thông báo của Giáo phận hoặc hỏi tại nhà thờ trước khi đến.": "現役の礼拝場所です。見学時間と典礼の予定は教区のお知らせに従い、典礼中は参列者が優先されます。訪れる前に教区のお知らせを見るか、教会で確認してください。",
+   "Mặt đứng và cửa kính màu": "正面とステンドグラス",
+   "Giáo phận mô tả công trình có bố cục đối xứng theo lối cổ điển. Phần áp mái có 70 tấm kính màu do Pháp chế tạo, thể hiện các cảnh Tin Mừng và chân dung các thánh. Trên tường có các phù điêu do nhà điêu khắc Xuân Thi thực hiện.": "教区によれば、建物は古典的な对称構成です。高窓にはフランス製のステンドグラス70枚がはめ込まれ、福音の場面や聖人の肖像が描かれています。壁面には彫刻家スアンティによる浮彫があります。",
+   "Tên gọi và lịch sử": "名前と歴史",
+   "Công trình khởi công năm 1931 với tước hiệu Thánh Nicola Bari, sau đổi thành tước hiệu Đức Maria Mẹ Thiên Chúa. Cột thu lôi trên đỉnh tháp đúc theo hình con gà, và đó là lý do nhà thờ có tên Con Gà.": "1931年にバーリの聖ニコラオス名で着工し、後に「神の母マリア」の称号に改められました。塔の頂上の避雷針が鶏の形に鋳られていることから、「鶏の教会」と呼ばれています。",
+   "Nhà thờ Chính tòa.": "大聖堂。",
+   "Tháp chuông Nhà thờ Chính tòa Đà Lạt": "ダラット大聖堂の鐘塔",
+   "Ảnh tư liệu năm 2006, Nhà thờ Chính tòa Đà Lạt.": "2006年の記録写真、ダラット大聖堂。",
+   "Tháp chuông màu đỏ gạch của Nhà thờ Chính tòa Đà Lạt dưới bầu trời xanh": "青空の下、れんが色の鐘塔が立つダラット大聖堂"
+  },
+  "ko": {
+   "Nhà thờ Chính tòa Đà Lạt, dân địa phương gọi là nhà thờ Con Gà, là nhà thờ chính tòa của Giáo phận Đà Lạt. Tháp chuông là dấu hiệu dễ nhận trong khu trung tâm; cột thu lôi trên đỉnh tháp đúc hình con gà.": "달랏 대성당은 현지에서 '닭 성당'이라 불리며 달랏 교구의 주교좌 성당입니다. 종탑은 중심가의 이정표 역할을 하고, 탑 꼭대기의 피뢰침은 닭 모양으로 주조되었습니다.",
+   "Tháp chuông cao 47 m, nhà thờ dài 65 m": "종탑 높이 47m, 성당 길이 65m",
+   "Cửa chính hướng về núi Lang Biang": "정문은 랑비앙 산을 향합니다",
+   "Đứng ở sân trước để nhìn mặt đứng và tháp chuông. Nếu nhà thờ đang mở và không có nghi lễ, có thể vào trong; giữ yên lặng và không chắn lối người đi lễ.": "앞뜰에 서서 정면과 종탑을 바라보세요. 문이 열려 있고 예식이 없으면 안으로 들어갈 수 있습니다. 조용히 하고 미사 참석자의 통로를 막지 마세요.",
+   "Đây là nơi thờ tự đang hoạt động. Giờ tham quan và lịch lễ theo thông báo của Giáo phận; trong dịp lễ, ưu tiên người dự lễ. Xem thông báo của Giáo phận hoặc hỏi tại nhà thờ trước khi đến.": "현재도 예배가 이루어지는 곳입니다. 관람 시간과 예식 일정은 교구 공지를 따르며, 예식 중에는 참석자가 우선입니다. 방문 전에 교구 공지를 보거나 성당에 문의하세요.",
+   "Mặt đứng và cửa kính màu": "정면과 스테인드글라스",
+   "Giáo phận mô tả công trình có bố cục đối xứng theo lối cổ điển. Phần áp mái có 70 tấm kính màu do Pháp chế tạo, thể hiện các cảnh Tin Mừng và chân dung các thánh. Trên tường có các phù điêu do nhà điêu khắc Xuân Thi thực hiện.": "교구 설명에 따르면 건물은 고전적인 대칭 구성을 따릅니다. 높은 창에는 프랑스에서 만든 스테인드글라스 70장이 들어가 복음 장면과 성인 초상을 보여 주고, 벽면에는 조각가 쑤언티의 부조가 있습니다.",
+   "Tên gọi và lịch sử": "이름과 역사",
+   "Công trình khởi công năm 1931 với tước hiệu Thánh Nicola Bari, sau đổi thành tước hiệu Đức Maria Mẹ Thiên Chúa. Cột thu lôi trên đỉnh tháp đúc theo hình con gà, và đó là lý do nhà thờ có tên Con Gà.": "1931년 바리의 성 니콜라오 명칭으로 착공했고 이후 '하느님의 어머니 마리아'로 바뀌었습니다. 탑 꼭대기의 피뢰침이 닭 모양으로 주조되어 '닭 성당'이라는 이름이 붙었습니다.",
+   "Nhà thờ Chính tòa.": "대성당.",
+   "Tháp chuông Nhà thờ Chính tòa Đà Lạt": "달랏 대성당의 종탑",
+   "Ảnh tư liệu năm 2006, Nhà thờ Chính tòa Đà Lạt.": "2006년 자료 사진, 달랏 대성당.",
+   "Tháp chuông màu đỏ gạch của Nhà thờ Chính tòa Đà Lạt dưới bầu trời xanh": "푸른 하늘 아래 붉은 벽돌빛 종탑이 보이는 달랏 대성당"
+  },
+  "zh-Hans": {
+   "Nhà thờ Chính tòa Đà Lạt, dân địa phương gọi là nhà thờ Con Gà, là nhà thờ chính tòa của Giáo phận Đà Lạt. Tháp chuông là dấu hiệu dễ nhận trong khu trung tâm; cột thu lôi trên đỉnh tháp đúc hình con gà.": "大叻主教座堂被当地人称作“公鸡教堂”，是大叻教区的主教座堂。钟楼是市中心容易辨认的地标，塔顶的避雷针铸成公鸡形状。",
+   "Tháp chuông cao 47 m, nhà thờ dài 65 m": "钟楼高47米，教堂长65米",
+   "Cửa chính hướng về núi Lang Biang": "正门朝向朗边山",
+   "Đứng ở sân trước để nhìn mặt đứng và tháp chuông. Nếu nhà thờ đang mở và không có nghi lễ, có thể vào trong; giữ yên lặng và không chắn lối người đi lễ.": "站在前庭观看正面与钟楼。若教堂开放且没有礼仪，可以入内；请保持安静，不要挡住参礼者的通道。",
+   "Đây là nơi thờ tự đang hoạt động. Giờ tham quan và lịch lễ theo thông báo của Giáo phận; trong dịp lễ, ưu tiên người dự lễ. Xem thông báo của Giáo phận hoặc hỏi tại nhà thờ trước khi đến.": "这里是仍在使用的宗教场所。参观时间与礼仪安排以教区公告为准，礼仪期间参礼者优先。前往之前请查看教区公告或向教堂询问。",
+   "Mặt đứng và cửa kính màu": "正立面与彩绘玻璃",
+   "Giáo phận mô tả công trình có bố cục đối xứng theo lối cổ điển. Phần áp mái có 70 tấm kính màu do Pháp chế tạo, thể hiện các cảnh Tin Mừng và chân dung các thánh. Trên tường có các phù điêu do nhà điêu khắc Xuân Thi thực hiện.": "据教区介绍，这座建筑采用古典对称布局。高窗嵌有70块法国制造的彩绘玻璃，描绘福音场景与圣人肖像；墙面上有雕塑家春诗创作的浮雕。",
+   "Tên gọi và lịch sử": "名称与历史",
+   "Công trình khởi công năm 1931 với tước hiệu Thánh Nicola Bari, sau đổi thành tước hiệu Đức Maria Mẹ Thiên Chúa. Cột thu lôi trên đỉnh tháp đúc theo hình con gà, và đó là lý do nhà thờ có tên Con Gà.": "工程于1931年以巴里圣尼古拉之名动工，后改为“天主之母玛利亚”名号。塔顶的避雷针铸成公鸡形状，教堂因此得名“公鸡教堂”。",
+   "Nhà thờ Chính tòa.": "主教座堂。",
+   "Tháp chuông Nhà thờ Chính tòa Đà Lạt": "大叻主教座堂的钟楼",
+   "Ảnh tư liệu năm 2006, Nhà thờ Chính tòa Đà Lạt.": "2006年资料照片，大叻主教座堂。",
+   "Tháp chuông màu đỏ gạch của Nhà thờ Chính tòa Đà Lạt dưới bầu trời xanh": "蓝天下的砖红色钟楼——大叻主教座堂"
+  }
  }
 };
