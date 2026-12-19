@@ -55,8 +55,10 @@ Nhánh `arena/64b563e4-daoviet`, tiếp từ checkpoint `5f3ce7a`. Không merge 
 
 ## 4. Kiểm thử
 
-- Quét 4 ngôn ngữ × 9 trang × 2 kích thước (390/1440) = 72 lượt: `lang` đúng, ô chọn đúng,
-  không tràn ngang, không lỗi JS.
+- Quét 30 URL sitemap × 5 ngôn ngữ (vi, en, zh-Hans, ko, ja) × 2 bề rộng (390/1440) = **300 lượt**:
+  `lang` đúng, ô chọn đúng, không tràn ngang, **0 lỗi JS**. Ngoại lệ duy nhất là `international.html`:
+  trang này cố ý đặt tiếng Anh và ghi lựa chọn vào `localStorage`, nên các trang mở sau đó trong cùng
+  phiên duyệt sẽ ở tiếng Anh — đúng ý đồ (người đọc bản hướng dẫn tiếng Anh quay lại site bằng tiếng Anh).
 - Quét toàn bộ 30 URL trong sitemap ở tiếng Nhật và tiếng Hàn, lọc theo mẫu chữ Việt: không còn
   chuỗi giao diện nào (nút, nhãn, aria-label, placeholder) sót tiếng Việt; phần còn lại là tên địa danh,
   mô tả ảnh, nội dung biên tập dài và tên cơ quan trong ghi chú nguồn.
