@@ -308,5 +308,63 @@ window.DV_PLACE_CONTENT = {
    "Núi Langbiang trên cao nguyên Đà Lạt.": "大叻高原上的朗边山。",
    "Núi Langbiang nhìn từ xa giữa màu xanh cao nguyên": "高原绿意中远望朗边山"
   }
+ },
+ "caudat": {
+  "en": {
+   "Đồi chè Cầu Đất thuộc phường Xuân Trường – Đà Lạt, cách trung tâm Đà Lạt khoảng 20 km về phía đông nam. Những hàng chè chạy theo triền cao nguyên tạo nên cảnh quan nông nghiệp rộng mở.": "Cầu Đất tea hills lie in Xuân Trường ward, about 20 km south-east of central Đà Lạt. Rows of tea follow the plateau slopes and make a wide-open farmed landscape.",
+   "Sở trà Cầu Đất thành lập năm 1927": "Cầu Đất tea estate founded in 1927",
+   "Diện tích trồng chè khoảng 230 ha": "About 230 ha planted with tea",
+   "Cầu Đất là vùng canh tác; đi theo lối dành cho khách và không vào khu sản xuất nếu chưa được phép. Hỏi cơ sở mình định ghé về lối vào, chỗ gửi xe và hoạt động đang tổ chức.": "Cầu Đất is working farmland: keep to the visitor paths and stay out of production areas unless you are invited. Ask the place you plan to visit about its entrance, parking and what is running that day.",
+   "Những luống chè trên cao": "Tea rows up high",
+   "Đồi ở độ cao khoảng 1.600 m. Vào buổi sáng, tùy thời tiết, mây có thể phủ thung lũng; đi theo lối dành cho khách và không bước vào luống chè.": "The hills sit at about 1,600 m. In the morning, weather permitting, cloud can fill the valley; stay on the visitor path and do not step into the tea rows.",
+   "Từ sở trà thuộc địa đến nông trường": "From colonial estate to state farm",
+   "Đầu những năm 1930, trà đen Cầu Đất được xuất khẩu sang Đức, Pháp và Hà Lan. Từ 1960 đến 1975, sở trà do các thương gia người Hoa quản lý; sau năm 1975, nông trường được giao cho Công ty Chè Lâm Đồng.": "In the early 1930s Cầu Đất black tea was exported to Germany, France and the Netherlands. From 1960 to 1975 the estate was run by Chinese merchants; after 1975 the farm passed to the Lâm Đồng Tea Company.",
+   "Một góc đồi chè Cầu Đất.": "A corner of the Cầu Đất tea hills.",
+   "Đồi chè Cầu Đất dưới bầu trời xanh và mây trắng": "Cầu Đất tea hills under blue sky and white cloud",
+   "Đồi chè Cầu Đất nhìn qua những luống chè và con đường quanh sườn đồi.": "Cầu Đất tea hills seen across the rows and the road around the slope.",
+   "Các luống chè xanh uốn theo triền đồi ở Cầu Đất, Đà Lạt": "Green tea rows curving along the hillside at Cầu Đất, Đà Lạt"
+  },
+  "ja": {
+   "Đồi chè Cầu Đất thuộc phường Xuân Trường – Đà Lạt, cách trung tâm Đà Lạt khoảng 20 km về phía đông nam. Những hàng chè chạy theo triền cao nguyên tạo nên cảnh quan nông nghiệp rộng mở.": "カウダットの茶園はスアンチュオン坊にあり、ダラット中心部から南東へ約20kmです。高原の斜面に沿って茶の列が続き、広々とした農地の風景をつくっています。",
+   "Sở trà Cầu Đất thành lập năm 1927": "1927年にカウダット茶園が設立",
+   "Diện tích trồng chè khoảng 230 ha": "茶の栽培面積は約230ha",
+   "Cầu Đất là vùng canh tác; đi theo lối dành cho khách và không vào khu sản xuất nếu chưa được phép. Hỏi cơ sở mình định ghé về lối vào, chỗ gửi xe và hoạt động đang tổ chức.": "カウダットは現役の農地です。参観者用の道を歩き、許可なく生産区域に入らないでください。訪問先には入口、駐車場、その日の見学内容を事前に確認しましょう。",
+   "Những luống chè trên cao": "高いところの茶の畝",
+   "Đồi ở độ cao khoảng 1.600 m. Vào buổi sáng, tùy thời tiết, mây có thể phủ thung lũng; đi theo lối dành cho khách và không bước vào luống chè.": "丘の標高は約1,600m。朝は天候次第で谷が雲に覆われることがあります。参観者用の道を歩き、茶の畝に入らないでください。",
+   "Từ sở trà thuộc địa đến nông trường": "植民地時代の茶園から国営農場へ",
+   "Đầu những năm 1930, trà đen Cầu Đất được xuất khẩu sang Đức, Pháp và Hà Lan. Từ 1960 đến 1975, sở trà do các thương gia người Hoa quản lý; sau năm 1975, nông trường được giao cho Công ty Chè Lâm Đồng.": "1930年代初め、カウダットの紅茶はドイツ、フランス、オランダへ輸出されていました。1960年から1975年は華僑の商人が茶園を管理し、1975年以降はラムドン茶会社に引き継がれました。",
+   "Một góc đồi chè Cầu Đất.": "カウダット茶園の一角。",
+   "Đồi chè Cầu Đất dưới bầu trời xanh và mây trắng": "青空と白い雲の下のカウダット茶園",
+   "Đồi chè Cầu Đất nhìn qua những luống chè và con đường quanh sườn đồi.": "茶の畝と斜面の道越しに見るカウダット茶園。",
+   "Các luống chè xanh uốn theo triền đồi ở Cầu Đất, Đà Lạt": "ダラット、カウダットの丘に沿って曲がる緑の茶の畝"
+  },
+  "ko": {
+   "Đồi chè Cầu Đất thuộc phường Xuân Trường – Đà Lạt, cách trung tâm Đà Lạt khoảng 20 km về phía đông nam. Những hàng chè chạy theo triền cao nguyên tạo nên cảnh quan nông nghiệp rộng mở.": "까우닷 차밭은 쑤언쯔엉 방에 있으며 달랏 중심가에서 남동쪽으로 약 20km 떨어져 있습니다. 고원 비탈을 따라 이어진 차나무 줄이 넓은 농경 풍경을 만듭니다.",
+   "Sở trà Cầu Đất thành lập năm 1927": "1927년 까우닷 차 농장 설립",
+   "Diện tích trồng chè khoảng 230 ha": "차 재배 면적 약 230ha",
+   "Cầu Đất là vùng canh tác; đi theo lối dành cho khách và không vào khu sản xuất nếu chưa được phép. Hỏi cơ sở mình định ghé về lối vào, chỗ gửi xe và hoạt động đang tổ chức.": "까우닷은 실제 농경지입니다. 방문객 길로만 다니고 허가 없이 생산 구역에 들어가지 마세요. 방문할 곳에 입구와 주차, 그날의 체험 프로그램을 미리 문의하세요.",
+   "Những luống chè trên cao": "높은 곳의 차밭 두둑",
+   "Đồi ở độ cao khoảng 1.600 m. Vào buổi sáng, tùy thời tiết, mây có thể phủ thung lũng; đi theo lối dành cho khách và không bước vào luống chè.": "언덕은 해발 약 1,600m입니다. 아침에는 날씨에 따라 계곡이 구름으로 덮이기도 합니다. 방문객 길로 다니고 차밭 두둑에 들어가지 마세요.",
+   "Từ sở trà thuộc địa đến nông trường": "식민지 시대 차 농장에서 국영 농장으로",
+   "Đầu những năm 1930, trà đen Cầu Đất được xuất khẩu sang Đức, Pháp và Hà Lan. Từ 1960 đến 1975, sở trà do các thương gia người Hoa quản lý; sau năm 1975, nông trường được giao cho Công ty Chè Lâm Đồng.": "1930년대 초 까우닷 홍차는 독일, 프랑스, 네덜란드로 수출되었습니다. 1960년부터 1975년까지는 화교 상인이 농장을 운영했고, 1975년 이후에는 람동 차 회사가 맡았습니다.",
+   "Một góc đồi chè Cầu Đất.": "까우닷 차밭의 한 모퉁이.",
+   "Đồi chè Cầu Đất dưới bầu trời xanh và mây trắng": "푸른 하늘과 흰 구름 아래 까우닷 차밭",
+   "Đồi chè Cầu Đất nhìn qua những luống chè và con đường quanh sườn đồi.": "차밭 두둑과 비탈길 너머로 본 까우닷 차밭.",
+   "Các luống chè xanh uốn theo triền đồi ở Cầu Đất, Đà Lạt": "달랏 까우닷의 언덕을 따라 굽어 있는 초록 차밭"
+  },
+  "zh-Hans": {
+   "Đồi chè Cầu Đất thuộc phường Xuân Trường – Đà Lạt, cách trung tâm Đà Lạt khoảng 20 km về phía đông nam. Những hàng chè chạy theo triền cao nguyên tạo nên cảnh quan nông nghiệp rộng mở.": "茶美（Cầu Đất）茶园位于春长坊，距大叻市中心东南约20公里。成行的茶树顺着高原坡地铺展，形成开阔的农业景观。",
+   "Sở trà Cầu Đất thành lập năm 1927": "茶美茶场于1927年设立",
+   "Diện tích trồng chè khoảng 230 ha": "种茶面积约230公顷",
+   "Cầu Đất là vùng canh tác; đi theo lối dành cho khách và không vào khu sản xuất nếu chưa được phép. Hỏi cơ sở mình định ghé về lối vào, chỗ gửi xe và hoạt động đang tổ chức.": "茶美是仍在耕作的农地，请走游客步道，未获允许不要进入生产区。出发前向打算造访的茶场询问入口、停车与当天可参加的活动。",
+   "Những luống chè trên cao": "高处的茶行",
+   "Đồi ở độ cao khoảng 1.600 m. Vào buổi sáng, tùy thời tiết, mây có thể phủ thung lũng; đi theo lối dành cho khách và không bước vào luống chè.": "山丘海拔约1,600米。清晨视天气，云雾可能漫入山谷；请走游客步道，不要踏入茶行。",
+   "Từ sở trà thuộc địa đến nông trường": "从殖民时期茶场到国营农场",
+   "Đầu những năm 1930, trà đen Cầu Đất được xuất khẩu sang Đức, Pháp và Hà Lan. Từ 1960 đến 1975, sở trà do các thương gia người Hoa quản lý; sau năm 1975, nông trường được giao cho Công ty Chè Lâm Đồng.": "1930年代初，茶美的红茶出口到德国、法国和荷兰。1960年至1975年由华商经营；1975年后农场交由林同茶叶公司管理。",
+   "Một góc đồi chè Cầu Đất.": "茶美茶园一角。",
+   "Đồi chè Cầu Đất dưới bầu trời xanh và mây trắng": "蓝天白云下的茶美茶园",
+   "Đồi chè Cầu Đất nhìn qua những luống chè và con đường quanh sườn đồi.": "越过茶行与山坡小路望向茶美茶园。",
+   "Các luống chè xanh uốn theo triền đồi ở Cầu Đất, Đà Lạt": "大叻茶美顺坡蜿蜒的绿色茶行"
+  }
  }
 };
