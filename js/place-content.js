@@ -118,11 +118,37 @@
     walk(map);
   }
 
+  /* Nhiều trang (danh sách, tour 3D, bản đồ) dựng thẻ địa danh sau khi trang
+     tải xong, nên theo dõi DOM thay vì chỉ chạy một lần. Tạm ngắt theo dõi
+     trong lúc thay chữ để chính việc thay chữ không kích hoạt vòng lặp. */
+  var pending = 0;
+  function schedule() {
+    if (pending) return;
+    pending = setTimeout(function () {
+      pending = 0;
+      apply();
+    }, 120);
+  }
+  var observer = null;
+  if (window.MutationObserver) {
+    observer = new MutationObserver(function (records) {
+      for (var i = 0; i < records.length; i += 1) {
+        if (records[i].addedNodes && records[i].addedNodes.length) { schedule(); return; }
+      }
+    });
+  }
+
+  function run() {
+    if (observer) observer.disconnect();
+    apply();
+    if (observer && document.body) observer.observe(document.body, { childList: true, subtree: true });
+  }
+
   // Hai bộ render dựng nội dung bằng JS sau khi trang tải xong.
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply);
-  else apply();
-  window.addEventListener('load', apply);
-  document.addEventListener('dv:language', apply);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+  else run();
+  window.addEventListener('load', run);
+  document.addEventListener('dv:language', run);
   // Nội dung có thể được dựng lại khi danh sách yêu thích thay đổi.
-  document.addEventListener('dv:favorites', apply);
+  document.addEventListener('dv:favorites', run);
 })();
