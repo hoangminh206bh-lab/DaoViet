@@ -123,12 +123,21 @@
     return out;
   }
 
+  /* Chỉ trả nguyên bản khi đổi ngôn ngữ. Chạy lại nhiều lần (thẻ địa danh dựng
+     sau khi tải) chỉ dịch những câu còn là tiếng Việt, nên không ghi đè lẫn
+     nhau với bộ dịch giao diện và không sinh vòng lặp thay chữ. */
+  var appliedLang = null;
+
   function apply() {
     if (off) return;
     var id = document.body && document.body.dataset ? document.body.dataset.placeId : '';
     var lang = currentLang();
-    restore();
-    if (!lang || lang === 'vi') return;
+    if (!lang) return;
+    if (lang !== appliedLang) {
+      restore();
+      appliedLang = lang;
+    }
+    if (lang === 'vi') return;
     var map = id
       ? (window.DV_PLACE_CONTENT && window.DV_PLACE_CONTENT[id] && window.DV_PLACE_CONTENT[id][lang])
       : mergedMap(lang);

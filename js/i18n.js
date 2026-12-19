@@ -235,6 +235,9 @@
     if (!textOrigin.has(node)) textOrigin.set(node, raw);
     const lead = raw.match(/^\s*/)[0];
     const tail = raw.match(/\s*$/)[0];
+    // Bản dịch trùng nguyên văn (tên riêng giữ nguyên) thì không ghi lại: ghi lại
+    // đúng chuỗi cũ sẽ phát sinh mutation mới và có thể lặp vô hạn.
+    if (lead + hit + tail === raw) return;
     node.nodeValue = lead + hit + tail;
   }
 

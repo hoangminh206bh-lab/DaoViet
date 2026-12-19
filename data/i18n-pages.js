@@ -1842,12 +1842,10 @@
   Object.assign(S["en"] || (S["en"] = {}), {
  "Hải đăng": "Lighthouse",
  "Tượng Chúa": "Christ statue",
- "Tam Thắng": "Tam Thắng",
- "Đình Thắng Tam": "Thang Tam house",
+  "Đình Thắng Tam": "Thang Tam house",
  "Bãi Trước": "Front Beach",
  "Bãi Sau": "Back Beach",
- "Bạch Dinh": "Bạch Dinh",
- "Trên cao · Núi Nhỏ": "Up high · Núi Nhỏ",
+  "Trên cao · Núi Nhỏ": "Up high · Núi Nhỏ",
  "Trên đỉnh Núi Nhỏ": "On the summit of Núi Nhỏ",
  "Nơi đất gặp biển": "Where land meets sea",
  "Dọc bờ biển phía đông": "Along the eastern shore",
@@ -1933,5 +1931,61 @@
  "Qua sân và những mái ngói, câu chuyện của cư dân làng biển hiện ra qua không gian tín ngưỡng. Đây là nơi thờ tự đang hoạt động; ghé với sự tôn trọng và giữ yên tĩnh.": "境内と瓦屋根を通して、漁村の人々の物語が信仰の空間に表れます。現役の祭祀の場なので、敬意をもって静かに訪れてください。",
  "Nhìn từ Núi Lớn, bờ vịnh ôm sát những dãy phố và thuyền neo. Bức ảnh năm 2022 là một lát cắt của ký ức bờ biển, không phải thông báo hiện trạng công viên.": "ヌイロン山から見ると、湾の縁が並ぶ家々と停泊する船を抱き込んでいます。2022年の写真は海辺の記憶の一片であり、公園の現在の様子を示すものではありません。",
  "Ở sườn Núi Lớn, nhịp khám phá chậm lại. Từ sân trước, có thể thấy hàng cửa vòm, lan can và các mặt của biệt thự trắng. Vịnh Bãi Trước nằm về phía dưới sườn đồi.": "ヌイロン山の山腹では歩みがゆっくりになります。前庭からはアーチ窓、手すり、白い邸宅のいくつもの面が見え、丘の下にフロントビーチの湾が広がります。"
+});
+  /* trang lên kế hoạch: phần giải thích và nhãn số liệu */
+  Object.assign(S["en"] || (S["en"] = {}), {
+ "Chưa đặt mức trần. Gợi ý chỉ dùng giá nguồn hoặc khoản bạn đã nhập; khoản chưa biết vẫn để trống.": "No cap set. Suggestions use source prices or the amounts you entered only; anything unknown stays blank.",
+ "Thứ tự trong lịch là do bạn chọn. Google Maps mở từng chặng; Dạo Việt không tính đường bộ hoặc thời gian lái xe. Ước tính tham quan tại điểm được ghi riêng và không gồm thời gian di chuyển.": "The order in the schedule is your choice. Google Maps opens each leg; Dạo Việt does not calculate road distance or driving time. Time estimates at a stop are noted separately and exclude travel.",
+ "Tóm tắt gồm tên chuyến, vùng/ngày, điểm dừng và ghi chú bạn nhập; không lấy điểm xuất phát, chỗ nghỉ, ngân sách, nhiên liệu hay sở thích. Hãy kiểm tra tên và ghi chú trước khi chia sẻ.": "The summary contains the trip name, region and days, the stops and the notes you entered; it leaves out your starting point, accommodation, budget, fuel and interests. Check the name and notes before sharing.",
+ "Điểm và thứ tự do bạn tự xếp. Dạo Việt không xác minh giờ mở cửa, giá, pin hoặc tuyến đường.": "You choose the places and the order. Dạo Việt does not verify opening hours, prices, pins or routes.",
+ "Chưa nhập/đối chiếu (không tính là miễn phí): đi lại (không gồm nhiên liệu), nhiên liệu, phí đường & gửi xe, lưu trú (tổng), vé tham quan, dịch vụ / hoạt động, ăn uống, dự phòng, khoản khác.": "Not entered or checked (blank is not treated as free): transport (excluding fuel), fuel, road and parking fees, accommodation (total), admission, services and activities, food, contingency, other.",
+ "Chưa nhập/đối chiếu: đi lại (không gồm nhiên liệu), nhiên liệu, phí đường & gửi xe, lưu trú (tổng), vé tham quan, dịch vụ / hoạt động, ăn uống, dự phòng, khoản khác. Khoản trống không được tính là 0 đồng.": "Not entered or checked: transport (excluding fuel), fuel, road and parking fees, accommodation (total), admission, services and activities, food, contingency, other. A blank line is not counted as zero.",
+ "Không đăng nhập, không xin vị trí. Kế hoạch và các con số do bạn nhập chỉ lưu cục bộ trên trình duyệt này.": "No sign-in, no location request. The plan and the figures you enter are stored only in this browser.",
+ "Không tự suy đoán giá, phòng trống, giờ mở cửa, quãng đường bộ hoặc thời gian di chuyển.": "It does not guess prices, room availability, opening hours, walking distance or travel time.",
+ "Không đưa điểm xuất phát, chỗ nghỉ, ngân sách, nhiên liệu hay sở thích vào bản tóm tắt. Tên chuyến và ghi chú bạn tự nhập vẫn có thể chứa thông tin riêng; hãy xem lại nội dung bên dưới trước khi chia sẻ.": "Your starting point, accommodation, budget, fuel and interests are left out of the summary. The trip name and notes you type may still contain personal details, so review the content below before sharing.",
+ "Các lựa chọn cùng vùng được xếp theo sở thích và độ gần tham khảo. Pin không phải đường vào.": "Options in the same region are ordered by your interests and approximate closeness. A pin is not an entrance.",
+ "chưa có số liệu": "no figures yet"
+});
+  /* trang lên kế hoạch: phần giải thích và nhãn số liệu */
+  Object.assign(S["zh-Hans"] || (S["zh-Hans"] = {}), {
+ "Chưa đặt mức trần. Gợi ý chỉ dùng giá nguồn hoặc khoản bạn đã nhập; khoản chưa biết vẫn để trống.": "尚未设定上限。建议只用来源价格或你已填写的金额；未知项留空。",
+ "Thứ tự trong lịch là do bạn chọn. Google Maps mở từng chặng; Dạo Việt không tính đường bộ hoặc thời gian lái xe. Ước tính tham quan tại điểm được ghi riêng và không gồm thời gian di chuyển.": "行程顺序由你安排。Google 地图逐段打开；Dạo Việt 不计算陆路距离或驾驶时间。景点停留时间是单独标注的，不含路上时间。",
+ "Tóm tắt gồm tên chuyến, vùng/ngày, điểm dừng và ghi chú bạn nhập; không lấy điểm xuất phát, chỗ nghỉ, ngân sách, nhiên liệu hay sở thích. Hãy kiểm tra tên và ghi chú trước khi chia sẻ.": "摘要包含行程名称、地区与天数、停留点和你填写的备注；不含出发地、住宿、预算、油费与偏好。分享前请先核对名称与备注。",
+ "Điểm và thứ tự do bạn tự xếp. Dạo Việt không xác minh giờ mở cửa, giá, pin hoặc tuyến đường.": "地点与顺序由你排定。Dạo Việt 不核实开放时间、价格、地图标记或路线。",
+ "Chưa nhập/đối chiếu (không tính là miễn phí): đi lại (không gồm nhiên liệu), nhiên liệu, phí đường & gửi xe, lưu trú (tổng), vé tham quan, dịch vụ / hoạt động, ăn uống, dự phòng, khoản khác.": "未填写或未核对（空项不等于免费）：交通（不含油费）、油费、过路与停车费、住宿（合计）、门票、服务与活动、餐饮、备用金、其他。",
+ "Chưa nhập/đối chiếu: đi lại (không gồm nhiên liệu), nhiên liệu, phí đường & gửi xe, lưu trú (tổng), vé tham quan, dịch vụ / hoạt động, ăn uống, dự phòng, khoản khác. Khoản trống không được tính là 0 đồng.": "未填写或未核对：交通（不含油费）、油费、过路与停车费、住宿（合计）、门票、服务与活动、餐饮、备用金、其他。空项不按 0 计。",
+ "Không đăng nhập, không xin vị trí. Kế hoạch và các con số do bạn nhập chỉ lưu cục bộ trên trình duyệt này.": "无需登录，也不索取位置。计划与你填写的数字只保存在本浏览器。",
+ "Không tự suy đoán giá, phòng trống, giờ mở cửa, quãng đường bộ hoặc thời gian di chuyển.": "不猜测价格、空房、开放时间、步行距离或通行时间。",
+ "Không đưa điểm xuất phát, chỗ nghỉ, ngân sách, nhiên liệu hay sở thích vào bản tóm tắt. Tên chuyến và ghi chú bạn tự nhập vẫn có thể chứa thông tin riêng; hãy xem lại nội dung bên dưới trước khi chia sẻ.": "摘要不含出发地、住宿、预算、油费与偏好。你输入的行程名称与备注仍可能含私人信息，分享前请先查看下方内容。",
+ "Các lựa chọn cùng vùng được xếp theo sở thích và độ gần tham khảo. Pin không phải đường vào.": "同一地区的选项按你的兴趣与大致远近排序。地图标记并不等于入口。",
+ "chưa có số liệu": "暂无数字"
+});
+  /* trang lên kế hoạch: phần giải thích và nhãn số liệu */
+  Object.assign(S["ko"] || (S["ko"] = {}), {
+ "Chưa đặt mức trần. Gợi ý chỉ dùng giá nguồn hoặc khoản bạn đã nhập; khoản chưa biết vẫn để trống.": "상한을 정하지 않았습니다. 제안은 출처 가격이나 직접 입력한 금액만 사용하며, 모르는 항목은 비워 둡니다.",
+ "Thứ tự trong lịch là do bạn chọn. Google Maps mở từng chặng; Dạo Việt không tính đường bộ hoặc thời gian lái xe. Ước tính tham quan tại điểm được ghi riêng và không gồm thời gian di chuyển.": "일정 순서는 직접 정합니다. Google 지도는 구간별로 열리며, Dạo Việt은 육로 거리나 운전 시간을 계산하지 않습니다. 지점의 관람 예상 시간은 따로 표시되며 이동 시간은 포함하지 않습니다.",
+ "Tóm tắt gồm tên chuyến, vùng/ngày, điểm dừng và ghi chú bạn nhập; không lấy điểm xuất phát, chỗ nghỉ, ngân sách, nhiên liệu hay sở thích. Hãy kiểm tra tên và ghi chú trước khi chia sẻ.": "요약에는 여행 이름, 지역과 일수, 들르는 곳, 직접 입력한 메모가 담기며 출발지, 숙소, 예산, 연료, 관심사는 포함되지 않습니다. 공유 전에 이름과 메모를 확인하세요.",
+ "Điểm và thứ tự do bạn tự xếp. Dạo Việt không xác minh giờ mở cửa, giá, pin hoặc tuyến đường.": "장소와 순서는 직접 정합니다. Dạo Việt은 운영 시간, 가격, 지도 핀, 경로를 확인해 주지 않습니다.",
+ "Chưa nhập/đối chiếu (không tính là miễn phí): đi lại (không gồm nhiên liệu), nhiên liệu, phí đường & gửi xe, lưu trú (tổng), vé tham quan, dịch vụ / hoạt động, ăn uống, dự phòng, khoản khác.": "입력하지 않았거나 확인하지 않은 항목(빈칸은 무료가 아님): 교통(연료 제외), 연료, 통행료와 주차비, 숙박(합계), 입장료, 서비스와 활동, 식비, 예비비, 기타.",
+ "Chưa nhập/đối chiếu: đi lại (không gồm nhiên liệu), nhiên liệu, phí đường & gửi xe, lưu trú (tổng), vé tham quan, dịch vụ / hoạt động, ăn uống, dự phòng, khoản khác. Khoản trống không được tính là 0 đồng.": "입력하지 않았거나 확인하지 않은 항목: 교통(연료 제외), 연료, 통행료와 주차비, 숙박(합계), 입장료, 서비스와 활동, 식비, 예비비, 기타. 빈칸은 0동으로 계산하지 않습니다.",
+ "Không đăng nhập, không xin vị trí. Kế hoạch và các con số do bạn nhập chỉ lưu cục bộ trên trình duyệt này.": "로그인도, 위치 요청도 없습니다. 계획과 입력한 숫자는 이 브라우저에만 저장됩니다.",
+ "Không tự suy đoán giá, phòng trống, giờ mở cửa, quãng đường bộ hoặc thời gian di chuyển.": "가격, 빈방, 운영 시간, 도보 거리, 이동 시간을 추측하지 않습니다.",
+ "Không đưa điểm xuất phát, chỗ nghỉ, ngân sách, nhiên liệu hay sở thích vào bản tóm tắt. Tên chuyến và ghi chú bạn tự nhập vẫn có thể chứa thông tin riêng; hãy xem lại nội dung bên dưới trước khi chia sẻ.": "요약에는 출발지, 숙소, 예산, 연료, 관심사가 들어가지 않습니다. 직접 입력한 여행 이름과 메모에는 개인 정보가 남을 수 있으니 공유 전에 아래 내용을 확인하세요.",
+ "Các lựa chọn cùng vùng được xếp theo sở thích và độ gần tham khảo. Pin không phải đường vào.": "같은 지역의 선택지는 관심사와 대략적인 거리에 따라 정렬됩니다. 지도 핀이 곧 입구는 아닙니다.",
+ "chưa có số liệu": "아직 숫자 없음"
+});
+  /* trang lên kế hoạch: phần giải thích và nhãn số liệu */
+  Object.assign(S["ja"] || (S["ja"] = {}), {
+ "Chưa đặt mức trần. Gợi ý chỉ dùng giá nguồn hoặc khoản bạn đã nhập; khoản chưa biết vẫn để trống.": "上限は未設定です。提案は出典の価格か入力済みの金額だけを使い、不明な項目は空欄のままにします。",
+ "Thứ tự trong lịch là do bạn chọn. Google Maps mở từng chặng; Dạo Việt không tính đường bộ hoặc thời gian lái xe. Ước tính tham quan tại điểm được ghi riêng và không gồm thời gian di chuyển.": "順番はご自身で決められます。Google マップは区間ごとに開き、Dạo Việt は陸路の距離や運転時間を計算しません。滞在時間の目安は別に示し、移動時間は含みません。",
+ "Tóm tắt gồm tên chuyến, vùng/ngày, điểm dừng và ghi chú bạn nhập; không lấy điểm xuất phát, chỗ nghỉ, ngân sách, nhiên liệu hay sở thích. Hãy kiểm tra tên và ghi chú trước khi chia sẻ.": "概要には旅の名前、地域と日数、立ち寄り先、入力したメモが入り、出発地・宿・予算・燃料・興味は含みません。共有前に名前とメモを確認してください。",
+ "Điểm và thứ tự do bạn tự xếp. Dạo Việt không xác minh giờ mở cửa, giá, pin hoặc tuyến đường.": "場所と順番はご自身で並べます。Dạo Việt は開館時間、価格、ピン、経路を確認するものではありません。",
+ "Chưa nhập/đối chiếu (không tính là miễn phí): đi lại (không gồm nhiên liệu), nhiên liệu, phí đường & gửi xe, lưu trú (tổng), vé tham quan, dịch vụ / hoạt động, ăn uống, dự phòng, khoản khác.": "未入力・未確認（空欄は無料ではありません）：移動（燃料を除く）、燃料、通行料・駐車料、宿泊（合計）、入場料、サービス・体験、食事、予備費、その他。",
+ "Chưa nhập/đối chiếu: đi lại (không gồm nhiên liệu), nhiên liệu, phí đường & gửi xe, lưu trú (tổng), vé tham quan, dịch vụ / hoạt động, ăn uống, dự phòng, khoản khác. Khoản trống không được tính là 0 đồng.": "未入力・未確認：移動（燃料を除く）、燃料、通行料・駐車料、宿泊（合計）、入場料、サービス・体験、食事、予備費、その他。空欄は0ドンとして計算しません。",
+ "Không đăng nhập, không xin vị trí. Kế hoạch và các con số do bạn nhập chỉ lưu cục bộ trên trình duyệt này.": "ログインも位置情報の要求もありません。計画と入力した数値はこのブラウザにだけ保存されます。",
+ "Không tự suy đoán giá, phòng trống, giờ mở cửa, quãng đường bộ hoặc thời gian di chuyển.": "価格、空室、開館時間、徒歩距離、移動時間を推測することはありません。",
+ "Không đưa điểm xuất phát, chỗ nghỉ, ngân sách, nhiên liệu hay sở thích vào bản tóm tắt. Tên chuyến và ghi chú bạn tự nhập vẫn có thể chứa thông tin riêng; hãy xem lại nội dung bên dưới trước khi chia sẻ.": "出発地、宿、予算、燃料、興味は概要に含みません。入力した旅の名前やメモには個人的な情報が残ることがあるため、共有前に下の内容を確認してください。",
+ "Các lựa chọn cùng vùng được xếp theo sở thích và độ gần tham khảo. Pin không phải đường vào.": "同じ地域の候補は興味とおおよその近さで並びます。ピンは入口ではありません。",
+ "chưa có số liệu": "数値なし"
 });
 })();
