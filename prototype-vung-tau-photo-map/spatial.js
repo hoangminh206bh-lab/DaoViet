@@ -34,7 +34,7 @@
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     if (active) { event.preventDefault(); return; }
     if (!ids.has(place?.id) || !point || !detail?.complete || !detail.naturalWidth || !photo.naturalWidth ||
-        motion.matches || !('onpagereveal' in window) || !Element.prototype.animate ||
+        motion.matches || (!window.DAO_VIET_SPATIAL_SHELL && !('onpagereveal' in window)) || !Element.prototype.animate ||
         !CSS.supports('clip-path', 'inset(0px round 1px)')) return;
 
     const w = document.documentElement.clientWidth, h = document.documentElement.clientHeight;
@@ -99,26 +99,36 @@
         my:shown?my:wideY+fy*picture.height*cover, fx, fy, selected});
     }
     overlay.append(landing,shade,caption);
-    // A real href remains usable without the effect. Skip on an unavailable
-    // image instead of holding up navigation while waiting for the network.
-    if (!original.complete || !original.naturalWidth || !landing.complete || !landing.naturalWidth) return;
+    // Decode the actual animation layers asynchronously; a cached src can
+    // still be incomplete in the same JavaScript task it is assigned.
     event.preventDefault();
     const details = new URL(destination);
     details.searchParams.set('spatial','1');
-    const startTime = performance.now();
+    const shell = window.DAO_VIET_SPATIAL_SHELL;
+    shell?.prepare(details.href);
     active = {
       overlay, link, committed:false,
-      go() {
+      async go() {
         if (!active || active.committed) return;
         active.committed = true;
         clearTimeout(active.timer);
         // If navigation is intercepted/cancelled, restore controls rather
         // than leave a pointer-blocking overlay indefinitely.
         active.watchdog = setTimeout(reset, 9000);
+        if (shell && await shell.open(details.href,{overlay:overlay.isConnected?overlay:null,focus:link})) { reset(); return; }
         location.assign(details.href);
       }
     };
-    try {
+    const flight = active;
+    const decoded = img => img.complete && img.naturalWidth ? Promise.resolve(true) :
+      img.decode?.().then(()=>Boolean(img.naturalWidth),()=>false) || Promise.resolve(false);
+    async function startFlight() {
+      const ready = await Promise.race([Promise.all([decoded(original),decoded(landing)]).then(results=>results.every(Boolean)),
+        new Promise(resolve=>setTimeout(()=>resolve(false),380))]);
+      if (active !== flight || flight.committed) return;
+      if (!ready) { flight.go(); return; }
+      const startTime = performance.now();
+      try {
       document.body.append(overlay);
       const ease = 'cubic-bezier(.42,.04,.22,1)';
       const animate = (el, frames, duration, delay=0, easing=ease) =>
@@ -137,9 +147,9 @@
       animate(shade,[{opacity:0},{opacity:1}],550,1300);
       animate(caption,[{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'translateY(0)'}],470,1530);
       active.timer = setTimeout(() => active?.go(),Math.max(0,2050-(performance.now()-startTime)));
-    } catch {
-      active.go();
+      } catch { flight.go(); }
     }
+    startFlight();
   }
   window.DAO_VIET_SPATIAL = {ids, run};
 })();
