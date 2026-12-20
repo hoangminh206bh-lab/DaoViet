@@ -1,7 +1,7 @@
 /*
  * Browser QA toàn sitemap: mở mọi trang trong sitemap.xml trên Chromium thật,
  * ở desktop và mobile, rồi kiểm tra lỗi JavaScript, tài nguyên nội bộ lỗi,
- * tràn ngang, tiêu đề và các luồng chính (30 địa danh, handoff planner, tour 3D).
+ * tràn ngang, tiêu đề và các luồng chính (35 địa danh, handoff planner, tour 3D).
  *
  *   DV_BASE_URL=http://127.0.0.1:4189/ CHROME_BIN=/path/to/chrome \
  *     node scripts/qa-site-browser.cjs
@@ -39,7 +39,7 @@ const problems = [];
     if (r.url().startsWith(base) && r.status() >= 400) bad.push(current.path + ' → ' + r.status() + ' ' + r.url());
   });
 
-  assert.equal(paths.length, 37, 'sitemap có 37 URL');
+  assert.equal(paths.length, 42, 'sitemap có 42 URL');
   assert(paths.includes('dalat-3d.html') && paths.includes('lap-ke-hoach.html'));
 
   for (const [width, height] of viewports) {
@@ -63,7 +63,7 @@ const problems = [];
     }
   }
 
-  /* ---------- Luồng chính: 30 địa danh, handoff, tour 3D ---------- */
+  /* ---------- Luồng chính: 35 địa danh, handoff, tour 3D ---------- */
   current.path = 'planner catalog';
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(base + 'lap-ke-hoach.html', { waitUntil: 'load' });
@@ -75,10 +75,10 @@ const problems = [];
     body: document.body.innerText.includes('Lên kế hoạch')
   }));
   assert(planner.body, 'trang kế hoạch hiển thị nội dung');
-  assert.equal(planner.places, 30, 'planner liệt kê đủ 30 địa danh (có ' + planner.places + ')');
-  assert(/30/.test(planner.countLabel), 'nhãn đếm địa danh đúng (có "' + planner.countLabel + '")');
-  assert.equal(planner.regions.filter(r => r === 'Đà Lạt').length, 19, 'planner có 19 địa danh Đà Lạt');
-  assert.equal(planner.regions.filter(r => r === 'Vũng Tàu').length, 11, 'planner có 11 địa danh Vũng Tàu');
+  assert.equal(planner.places, 35, 'planner liệt kê đủ 35 địa danh (có ' + planner.places + ')');
+  assert(/35/.test(planner.countLabel), 'nhãn đếm địa danh đúng (có "' + planner.countLabel + '")');
+  assert.equal(planner.regions.filter(r => r === 'Đà Lạt').length, 21, 'planner có 21 địa danh Đà Lạt');
+  assert.equal(planner.regions.filter(r => r === 'Vũng Tàu').length, 14, 'planner có 14 địa danh Vũng Tàu');
 
   current.path = 'planner handoff';
   const handoff = base + 'lap-ke-hoach.html?add=dalat:xuanhuong';
@@ -112,7 +112,7 @@ const problems = [];
   assert(saved.stored.includes(saved.key), 'lưu được ' + saved.key + ' vào localStorage');
 
   /* ---------- dynamic detail pages ---------- */
-  for (const url of ['diadanh.html?id=xuanhuong&from=3d', 'vung-tau-diem-den.html?id=bai-sau', 'diadanh.html?id=bao-tang-lam-dong', 'diadanh.html?id=cap-treo-da-lat', 'vung-tau-diem-den.html?id=nha-lon-long-son', 'diadanh.html?id=thac-prenn', 'diadanh.html?id=thung-lung-vang', 'vung-tau-diem-den.html?id=ho-may-park', 'vung-tau-diem-den.html?id=thich-ca-phat-dai', 'diadanh.html?id=khong-ton-tai']) {
+  for (const url of ['diadanh.html?id=xuanhuong&from=3d', 'vung-tau-diem-den.html?id=bai-sau', 'diadanh.html?id=bao-tang-lam-dong', 'diadanh.html?id=cap-treo-da-lat', 'vung-tau-diem-den.html?id=nha-lon-long-son', 'diadanh.html?id=thac-prenn', 'diadanh.html?id=thung-lung-vang', 'vung-tau-diem-den.html?id=ho-may-park', 'vung-tau-diem-den.html?id=thich-ca-phat-dai', 'diadanh.html?id=ho-than-tho', 'diadanh.html?id=chua-linh-son', 'vung-tau-diem-den.html?id=bao-tang-ba-ria-vung-tau', 'vung-tau-diem-den.html?id=xom-chai-long-son', 'vung-tau-diem-den.html?id=hon-ba', 'diadanh.html?id=khong-ton-tai']) {
     current.path = url;
     await page.goto(base + url, { waitUntil: 'load' });
     await page.waitForTimeout(500);
@@ -138,5 +138,5 @@ const problems = [];
   assert.deepEqual(errors, [], 'không có lỗi JavaScript');
   assert.deepEqual(bad, [], 'không có tài nguyên nội bộ lỗi');
   assert.deepEqual(problems, [], 'không có tràn ngang');
-  console.log('PASS: 37 URL sitemap ở 390×844 và 1440×900; 30 địa danh; handoff planner; lưu yêu thích; 9 trang chi tiết động (gồm 7 địa danh Gói 01–02); tour 3D 15 địa danh; không lỗi JS, không 404 nội bộ, không tràn ngang.');
+  console.log('PASS: 42 URL sitemap ở 390×844 và 1440×900; 35 địa danh; handoff planner; lưu yêu thích; 14 trang chi tiết động (gồm 12 địa danh Gói 01–03); tour 3D 15 địa danh; không lỗi JS, không 404 nội bộ, không tràn ngang.');
 })().catch(e => { console.error('FAIL at ' + (e && e.message) + '\n' + JSON.stringify({ errors, bad, problems }, null, 2)); process.exit(1); });

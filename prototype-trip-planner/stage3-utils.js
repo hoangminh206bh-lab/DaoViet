@@ -49,7 +49,12 @@
     'dalat:thac-prenn': { visitMinutes: [60, 90], recommendedTime: 'Ban ngày, sau khi kiểm tra lối tham quan được mở', effort: 'Vừa' },
     'dalat:thung-lung-vang': { visitMinutes: [90, 150], recommendedTime: 'Ban ngày; dự trù thêm thời gian di chuyển từ trung tâm', effort: 'Vừa' },
     'vung-tau:ho-may-park': { visitMinutes: [180, 240], recommendedTime: 'Ban ngày; hỏi giờ cáp treo và giờ khu trò chơi trước', effort: 'Vừa' },
-    'vung-tau:thich-ca-phat-dai': { visitMinutes: [45, 90], recommendedTime: 'Ban ngày, ngoài giờ lễ; hỏi lịch mở tại chỗ', effort: 'Vừa' }
+    'vung-tau:thich-ca-phat-dai': { visitMinutes: [45, 90], recommendedTime: 'Ban ngày, ngoài giờ lễ; hỏi lịch mở tại chỗ', effort: 'Vừa' },
+    'dalat:ho-than-tho': { visitMinutes: [30, 60], recommendedTime: 'Buổi sáng sớm; kiểm tra giờ mở cổng khu du lịch trước', effort: 'Nhẹ' },
+    'dalat:chua-linh-son': { visitMinutes: [30, 60], recommendedTime: 'Ngoài giờ lễ; giữ yên tĩnh trong khuôn viên chùa', effort: 'Nhẹ' },
+    'vung-tau:bao-tang-ba-ria-vung-tau': { visitMinutes: [45, 90], recommendedTime: 'Ban ngày, sau khi kiểm tra giờ mở cửa của bảo tàng', effort: 'Nhẹ' },
+    'vung-tau:xom-chai-long-son': { visitMinutes: [120, 180], recommendedTime: 'Ban ngày; hỏi giờ phà và đơn vị đón khách trước khi ra đảo', effort: 'Vừa' },
+    'vung-tau:hon-ba': { visitMinutes: [120, 240], recommendedTime: 'Chỉ đi khi thuỷ triều và đơn vị vận chuyển cho phép; không mặc định trong lịch', effort: 'Cao' }
   };
 
   function finiteNumber(value, allowZero) {

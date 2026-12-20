@@ -40,6 +40,10 @@
       {
         "id": "vui-choi-giai-tri",
         "name": "Vui chơi và giải trí"
+      },
+      {
+        "id": "am-thuc-doi-song",
+        "name": "Ẩm thực và đời sống địa phương"
       }
     ],
     "places": [
@@ -1708,6 +1712,370 @@
         ],
         "recommendationReason": "Các lớp công trình theo sườn Núi Lớn cho thấy Vũng Tàu ngoài bãi biển, ở một nhịp đi chậm hơn."
       }
+,
+      {
+        "id": "bao-tang-ba-ria-vung-tau",
+        "destinationId": "vung-tau",
+        "name": "Bảo tàng Bà Rịa – Vũng Tàu",
+        "mapsSearch": {
+          "query": "Bảo tàng Bà Rịa - Vũng Tàu, số 4 Trần Phú",
+          "note": "Liên kết tìm theo tên và địa chỉ; kiểm tra lối vào chính trước khi đi."
+        },
+        "groupIds": [
+          "van-hoa-di-san"
+        ],
+        "content": {
+          "copyType": "editorial_draft",
+          "introduction": "Nằm trên đường Trần Phú, bảo tàng kể lại lịch sử và đời sống vùng biển qua các bộ sưu tập khảo cổ, văn hóa và nghệ thuật.",
+          "distinctiveness": "Theo cổng du lịch địa phương, bảo tàng khánh thành ngày 11/07/2020 và tập hợp hiện vật khảo cổ, văn hóa, lịch sử của vùng đất ven biển. Đây là điểm bổ sung cho hành trình ngoài trời khi muốn hiểu thêm về đất và người Vũng Tàu.",
+          "experiences": [
+            "Dành một chặng riêng để xem các chủ đề trưng bày về khảo cổ, văn hóa và lịch sử của vùng.",
+            "Đọc phần giới thiệu từng bộ sưu tập trước khi xem hiện vật để nối được bối cảnh địa phương.",
+            "Coi bảo tàng là lựa chọn thay thế khi trời mưa hoặc nắng gắt, thay vì chỉ ngắm cảnh ngoài trời."
+          ],
+          "preparation": [
+            "Kiểm tra lịch tham quan trên trang của bảo tàng trước khi đi; các trang hiện chưa công bố cùng một khung giờ.",
+            "Hỏi quy định chụp ảnh trong phòng trưng bày, nhất là khu có hiện vật gốc.",
+            "Đi bộ trong khuôn viên và giữ khoảng cách với hiện vật trưng bày ngoài trời."
+          ]
+        },
+        "location": {
+          "address": {
+            "text": "Số 4 Trần Phú, phường 1, TP. Hồ Chí Minh",
+            "sourceIds": [
+              "baotangbrvt_lien_he",
+              "visitvungtau_bao_tang_brvt"
+            ],
+            "verification": {
+              "status": "source_checked",
+              "checkedOn": "2026-12-20",
+              "note": "Số nhà theo trang liên hệ của bảo tàng và cổng du lịch; lối vào cụ thể chưa xác minh."
+            }
+          },
+          "coordinates": {
+            "latitude": 10.35054,
+            "longitude": 107.06968,
+            "pointType": "attraction",
+            "sourceIds": [
+              "osm_bao_tang_brvt"
+            ],
+            "verification": {
+              "status": "source-backed",
+              "checkedOn": "2026-12-20",
+              "note": "Tâm tòa nhà theo OSM way 580493869; chỉ pin tham khảo, không phải cổng."
+            }
+          }
+        },
+        "facts": [
+          {
+            "id": "baotang-brvt-khanh-thanh",
+            "text": "Bảo tàng khánh thành ngày 11/07/2020 theo cổng du lịch địa phương.",
+            "kind": "source_fact",
+            "sourceIds": [
+              "visitvungtau_bao_tang_brvt"
+            ],
+            "verification": {
+              "status": "source_checked",
+              "checkedOn": "2026-12-20"
+            }
+          },
+          {
+            "id": "baotang-brvt-dia-chi",
+            "text": "Địa chỉ: số 4 Trần Phú, phường 1, TP. Hồ Chí Minh.",
+            "kind": "source_fact",
+            "sourceIds": [
+              "baotangbrvt_lien_he"
+            ],
+            "verification": {
+              "status": "source_checked",
+              "checkedOn": "2026-12-20"
+            }
+          },
+          {
+            "id": "baotang-brvt-gio",
+            "text": "Giờ mở cửa chưa chốt: trang giờ mở cửa của bảo tàng chưa đối chiếu được lịch hiện hành — hỏi trực tiếp trước khi đi.",
+            "kind": "editorial_hint",
+            "sourceIds": [],
+            "verification": {
+              "status": "editorial_research",
+              "checkedOn": "2026-12-20"
+            }
+          }
+        ],
+        "media": [
+          {
+            "role": "primary",
+            "file": "images/vung-tau/bao-tang-ba-ria-vung-tau.webp",
+            "alt": "Tòa nhà Bảo tàng Bà Rịa – Vũng Tàu màu sáng, mặt cong và dãy cửa kính, nền trời xanh.",
+            "width": 1600,
+            "height": 1200,
+            "originalWidth": 4032,
+            "originalHeight": 3024,
+            "author": "Xuanphuocle",
+            "workTitle": "Ba Ria - Vung Tau museum 030324.jpg",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ba_Ria_-_Vung_Tau_museum_030324.jpg",
+            "license": "CC0 1.0",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "rightsStatus": "approved",
+            "sourceIds": [
+              "commons_bao_tang_brvt"
+            ],
+            "year": "2024",
+            "note": "Ảnh chụp ngày 03/03/2024 từ phía trước tòa nhà; không cho biết lịch trưng bày hiện nay.",
+            "verification": {
+              "status": "verified",
+              "checkedOn": "2026-12-20",
+              "note": "Đối chiếu hồ sơ Wikimedia Commons: tác giả, ngày chụp và thẻ giấy phép khớp; ảnh chuyển WebP, giữ toàn khung, không cắt."
+            }
+          }
+        ],
+        "sources": [
+          "visitvungtau_bao_tang_brvt",
+          "baotangbrvt_lien_he",
+          "baotangbrvt_gio_mo_cua_2026",
+          "osm_bao_tang_brvt",
+          "commons_bao_tang_brvt"
+        ],
+        "verification": {
+          "status": "editorial_research",
+          "checkedOn": "2026-12-20",
+          "note": "Nội dung biên tập theo ba nguồn trong hồ sơ Gói 03; giờ mở cửa và giá vé để trống vì các trang của bảo tàng chưa đồng nhất. Toạ độ là tâm tòa nhà, không phải cổng."
+        },
+        "interests": [
+          "van-hoa",
+          "yen-tinh"
+        ],
+        "recommendationReason": "Một chặng trong nhà để hiểu lớp khảo cổ, văn hóa và lịch sử của vùng biển, khác với các điểm ngắm cảnh ngoài trời."
+      },
+      {
+        "id": "xom-chai-long-son",
+        "destinationId": "vung-tau",
+        "name": "Xóm chài Long Sơn",
+        "mapsSearch": {
+          "query": "Xóm chài Long Sơn, Vũng Tàu",
+          "note": "Liên kết tìm theo tên khu vực; chưa xác minh bến hay đơn vị đón khách cụ thể."
+        },
+        "groupIds": [
+          "am-thuc-doi-song"
+        ],
+        "content": {
+          "copyType": "editorial_draft",
+          "introduction": "Ở vùng nước lợ Long Sơn, nghề nuôi thủy sản và những nhà bè mở ra một cách tìm hiểu khác về đời sống, món ăn và sinh kế của cư dân ven biển.",
+          "distinctiveness": "Tư liệu của ngành du lịch ghi nhận nghề nuôi hàu, sò, cá trên vùng nước lợ gắn với các mô hình tham quan, chế biến và ẩm thực nhà bè ở xã đảo Long Sơn. Đây là khu vực trải nghiệm, không phải một quán cụ thể, và không phải mọi bè đều đón khách.",
+          "experiences": [
+            "Tìm hiểu cách người dân nuôi hàu, sò, cá trên vùng nước lợ trước khi ngồi vào bàn ăn.",
+            "Chọn cơ sở tiếp khách rõ ràng, hỏi trước món và cách di chuyển bằng tàu nếu cần ra bè.",
+            "Đi dạo khu vực bến và quan sát sinh hoạt buổi sớm thay vì chỉ dừng ở bữa ăn."
+          ],
+          "preparation": [
+            "Không tự ý bước lên bè nuôi khi chưa được người trông coi đồng ý; đây là không gian sản xuất.",
+            "Hỏi rõ chi phí tàu, món ăn và khung giờ trước khi tham gia để tránh phát sinh.",
+            "Không mặc định mọi bè đều đón khách; kiểm tra thông tin của từng cơ sở."
+          ]
+        },
+        "location": {
+          "address": {
+            "text": "Xã đảo Long Sơn, TP. Hồ Chí Minh",
+            "sourceIds": [
+              "nongthon_xom_chai_long_son"
+            ],
+            "verification": {
+              "status": "source_checked",
+              "checkedOn": "2026-12-20",
+              "note": "Phạm vi khu vực theo tư liệu du lịch nông thôn; bến và đơn vị đón khách chưa xác minh."
+            }
+          }
+        },
+        "facts": [
+          {
+            "id": "xom-chai-long-son-khu-vuc",
+            "text": "Khu vực xã đảo Long Sơn, nơi có nghề nuôi thủy sản trên vùng nước lợ và các nhà bè phục vụ ăn uống.",
+            "kind": "source_fact",
+            "sourceIds": [
+              "nongthon_xom_chai_long_son"
+            ],
+            "verification": {
+              "status": "source_checked",
+              "checkedOn": "2026-12-20"
+            }
+          },
+          {
+            "id": "xom-chai-long-son-gio-gia",
+            "text": "Không niêm yết giờ và giá chung: hỏi trực tiếp cơ sở tiếp khách trước khi đi.",
+            "kind": "editorial_hint",
+            "sourceIds": [],
+            "verification": {
+              "status": "editorial_research",
+              "checkedOn": "2026-12-20"
+            }
+          }
+        ],
+        "media": [
+          {
+            "role": "primary",
+            "file": "images/vung-tau/xom-chai-long-son.webp",
+            "alt": "Những nhà bè nuôi cá và tàu thuyền xếp dọc mặt nước ở vùng Long Sơn, phía sau là hàng cây.",
+            "width": 1600,
+            "height": 1200,
+            "originalWidth": 4608,
+            "originalHeight": 3456,
+            "author": "Bùi Thụy Đào Nguyên",
+            "workTitle": "Bè cá Long Sơn.jpg",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:B%C3%A8_c%C3%A1_Long_S%C6%A1n.jpg",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "rightsStatus": "approved",
+            "sourceIds": [
+              "commons_xom_chai_long_son"
+            ],
+            "year": "2013",
+            "note": "Ảnh tư liệu chụp ngày 18/08/2013, chỉ mô tả bè nuôi cá — không phải nhà hàng và không đại diện hiện trạng năm 2026.",
+            "verification": {
+              "status": "verified",
+              "checkedOn": "2026-12-20",
+              "note": "Đối chiếu hồ sơ Wikimedia Commons: tác giả, ngày chụp và thẻ giấy phép khớp; ảnh chuyển WebP, giữ toàn khung, không cắt."
+            }
+          }
+        ],
+        "sources": [
+          "nongthon_xom_chai_long_son",
+          "langbelongson_cha_va",
+          "commons_xom_chai_long_son"
+        ],
+        "verification": {
+          "status": "editorial_research",
+          "checkedOn": "2026-12-20",
+          "note": "Không có toạ độ đã xác minh cho bến hoặc đơn vị đón khách; chỉ dùng tìm kiếm theo tên khu vực. Ảnh là bè nuôi cá năm 2013."
+        },
+        "interests": [
+          "am-thuc",
+          "van-hoa"
+        ],
+        "recommendationReason": "Một cách hiểu Vũng Tàu qua sinh kế và bữa ăn của cư dân vùng nước lợ, không lặp lại các điểm ngắm cảnh."
+      },
+      {
+        "id": "hon-ba",
+        "destinationId": "vung-tau",
+        "name": "Hòn Bà",
+        "mapsSearch": {
+          "query": "Hòn Bà, Vũng Tàu",
+          "note": "Liên kết tìm theo tên; toạ độ đảo không phải điểm xuất phát hay lối đi bộ."
+        },
+        "groupIds": [
+          "canh-quan-kham-pha"
+        ],
+        "content": {
+          "copyType": "editorial_draft",
+          "introduction": "Hòn Bà là đảo đá nhỏ ngoài Bãi Sau, gắn với ngôi miếu và cảnh quan con đường đá chỉ hiện ra khi thủy triều xuống.",
+          "distinctiveness": "Có thể ngắm đảo từ đất liền mà không cần ra đảo. Miếu trên đảo gắn với tín ngưỡng biển của cư dân địa phương, còn bờ đá và mặt nước tạo một cảnh quan riêng của vùng.",
+          "experiences": [
+            "Ngắm đảo và miếu từ bờ hoặc từ các điểm cao gần Mũi Nghinh Phong, không cần vượt biển.",
+            "Quan sát con đường đá và bãi đá khi thủy triều xuống thấp, đúng khung nước rút.",
+            "Tìm hiểu tín ngưỡng biển gắn với miếu trên đảo qua phần giới thiệu tại chỗ."
+          ],
+          "preparation": [
+            "Xem dự báo thủy triều và cảnh báo tại chỗ; chỉ đi khi được phép và thấy an toàn, quay lại trước khi nước dâng.",
+            "Không đi theo lịch rằm cố định và không lập lịch vượt biển mặc định.",
+            "Nếu chưa xác định được điều kiện, chỉ quan sát từ bờ và giữ khoảng cách với mép đá."
+          ]
+        },
+        "location": {
+          "address": {
+            "text": "Ngoài Bãi Sau, gần Mũi Nghinh Phong, TP. Hồ Chí Minh",
+            "sourceIds": [
+              "visitvungtau_hon_ba"
+            ],
+            "verification": {
+              "status": "source_checked",
+              "checkedOn": "2026-12-20",
+              "note": "Vị trí tương đối theo cổng du lịch; không phải địa chỉ lối vào."
+            }
+          },
+          "coordinates": {
+            "latitude": 10.32387,
+            "longitude": 107.08931,
+            "pointType": "area_reference",
+            "sourceIds": [
+              "osm_hon_ba"
+            ],
+            "verification": {
+              "status": "source-backed",
+              "checkedOn": "2026-12-20",
+              "note": "Đại diện hình học đảo theo OSM way 121194575; không phải điểm xuất phát hay lối đi bộ."
+            }
+          }
+        },
+        "facts": [
+          {
+            "id": "hon-ba-vi-tri",
+            "text": "Đảo đá nhỏ nằm ngoài Bãi Sau, gần Mũi Nghinh Phong.",
+            "kind": "source_fact",
+            "sourceIds": [
+              "visitvungtau_hon_ba"
+            ],
+            "verification": {
+              "status": "source_checked",
+              "checkedOn": "2026-12-20"
+            }
+          },
+          {
+            "id": "hon-ba-thuy-trieu",
+            "text": "Điều kiện ra đảo phụ thuộc thủy triều; cần xem cảnh báo và chỉ đi khi được phép.",
+            "kind": "source_fact",
+            "sourceIds": [
+              "visitvungtau_thuy_trieu_hon_ba"
+            ],
+            "verification": {
+              "status": "source_checked",
+              "checkedOn": "2026-12-20"
+            }
+          }
+        ],
+        "media": [
+          {
+            "role": "primary",
+            "file": "images/vung-tau/hon-ba.webp",
+            "alt": "Hòn Bà nhìn từ trên cao: đảo đá nhỏ có ngôi miếu, phía sau là mặt biển rộng và đường ven biển.",
+            "width": 1600,
+            "height": 1200,
+            "originalWidth": 3648,
+            "originalHeight": 2736,
+            "author": "BrightRaven",
+            "workTitle": "Vung Tau Hon Ba.JPG",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vung_Tau_Hon_Ba.JPG",
+            "license": "CC BY 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+            "rightsStatus": "approved",
+            "sourceIds": [
+              "commons_hon_ba"
+            ],
+            "year": "2012",
+            "note": "Ảnh chụp ngày 29/08/2012 từ khu vực tượng Chúa; không dùng vị trí máy ảnh làm pin và không cho biết điều kiện thủy triều hiện nay.",
+            "verification": {
+              "status": "verified",
+              "checkedOn": "2026-12-20",
+              "note": "Đối chiếu hồ sơ Wikimedia Commons: tác giả, ngày chụp và thẻ giấy phép khớp; ảnh chuyển WebP, giữ toàn khung, không cắt."
+            }
+          }
+        ],
+        "sources": [
+          "visitvungtau_hon_ba",
+          "hcm_portal_mieu_hon_ba",
+          "visitvungtau_thuy_trieu_hon_ba",
+          "osm_hon_ba",
+          "commons_hon_ba"
+        ],
+        "verification": {
+          "status": "editorial_research",
+          "checkedOn": "2026-12-20",
+          "note": "Toạ độ là đại diện hình học đảo, không phải điểm xuất phát; điều kiện ra đảo luôn phải kiểm tra tại chỗ."
+        },
+        "interests": [
+          "thien-nhien",
+          "chup-anh"
+        ],
+        "recommendationReason": "Một điểm ngắm biển có câu chuyện tín ngưỡng, kèm lưu ý an toàn rõ ràng về thủy triều."
+      }
     ],
     "sources": [
       {
@@ -2393,6 +2761,111 @@
         "url": "https://commons.wikimedia.org/wiki/File:Ch%C3%B9a_Thi%E1%BB%81n_L%C3%A2m_T%E1%BB%B1_%28c%E1%BB%95ng_v%C3%A0o_Th%C3%ADch_Ca_Ph%E1%BA%ADt_%C4%90%C3%A0i%29%2C_V%C5%A9ng_T%C3%A0u%2C_ng%C3%A0y_19_th%C3%A1ng_5_n%C4%83m_2014_%281%29.jpg",
         "checkedOn": "2026-12-20",
         "scope": "Hồ sơ ảnh: tác giả Phương Huy, chụp 2014-05-19, CC BY-SA 4.0; ảnh cổng có băng rôn lễ Phật đản 2014, không phải sự kiện hiện tại."
+      }
+,
+      {
+        "id": "visitvungtau_bao_tang_brvt",
+        "title": "Bảo tàng Bà Rịa – Vũng Tàu — Cổng du lịch Vũng Tàu",
+        "publisher": "visitvungtau.travel",
+        "url": "https://visitvungtau.travel/vi/bao-tang-vung-tau-4338",
+        "checkedOn": "2026-12-20",
+        "scope": "Địa chỉ, thời điểm khánh thành 11/07/2020 và chủ đề trưng bày."
+      },
+      {
+        "id": "baotangbrvt_lien_he",
+        "title": "Bảo tàng Bà Rịa – Vũng Tàu — Liên hệ",
+        "publisher": "baotangbrvt.org.vn",
+        "url": "https://www.baotangbrvt.org.vn/lien-he/",
+        "checkedOn": "2026-12-20",
+        "scope": "Địa chỉ số 4 Trần Phú của đơn vị quản lý."
+      },
+      {
+        "id": "baotangbrvt_gio_mo_cua_2026",
+        "title": "Bảo tàng Bà Rịa – Vũng Tàu — Giờ mở cửa",
+        "publisher": "baotangbrvt.org.vn",
+        "url": "https://baotangbrvt.org.vn/gio-mo-cua/",
+        "checkedOn": "2026-12-20",
+        "scope": "Trang giờ mở cửa của bảo tàng; chưa đối chiếu được lịch hiện hành nên không đặt giờ cố định."
+      },
+      {
+        "id": "osm_bao_tang_brvt",
+        "title": "Bảo tàng Bà Rịa – Vũng Tàu — OpenStreetMap way 580493869",
+        "publisher": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/580493869",
+        "checkedOn": "2026-12-20",
+        "scope": "Tâm tòa nhà bảo tàng; chỉ pin tham khảo, không phải cổng hay lối vào."
+      },
+      {
+        "id": "commons_bao_tang_brvt",
+        "title": "Ba Ria - Vung Tau museum 030324.jpg — Wikimedia Commons",
+        "publisher": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:Ba_Ria_-_Vung_Tau_museum_030324.jpg",
+        "checkedOn": "2026-12-20",
+        "scope": "Hồ sơ ảnh: tác giả Xuanphuocle, chụp 2024-03-03, giấy phép CC0 1.0."
+      },
+      {
+        "id": "nongthon_xom_chai_long_son",
+        "title": "Xóm chài Long Sơn và làng nghề mức một nắng Phước Tỉnh — mô hình du lịch nông nghiệp ven biển",
+        "publisher": "nongthon.vietnamtourism.gov.vn",
+        "url": "https://nongthon.vietnamtourism.gov.vn/xom-chai-long-son-va-lang-nghe-muc-mot-nang-phuoc-tinh-mo-hinh-du-lich-nong-nghiep-nong-thon-tieu-bieu-vung-ven-bien-vung-tau/",
+        "checkedOn": "2026-12-20",
+        "scope": "Nghề nuôi hàu, sò, cá trên vùng nước lợ và các mô hình tham quan, ẩm thực nhà bè ở Long Sơn."
+      },
+      {
+        "id": "langbelongson_cha_va",
+        "title": "Làng bè Long Sơn — Chà vá",
+        "publisher": "langbelongson.com",
+        "url": "https://langbelongson.com/cha-va",
+        "checkedOn": "2026-12-20",
+        "scope": "Ví dụ một đơn vị tiếp khách tại khu vực; không mặc định đại diện toàn vùng."
+      },
+      {
+        "id": "commons_xom_chai_long_son",
+        "title": "Bè cá Long Sơn.jpg — Wikimedia Commons",
+        "publisher": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:B%C3%A8_c%C3%A1_Long_S%C6%A1n.jpg",
+        "checkedOn": "2026-12-20",
+        "scope": "Hồ sơ ảnh: tác giả Bùi Thụy Đào Nguyên, chụp 2013-08-18, giấy phép CC BY-SA 3.0."
+      },
+      {
+        "id": "visitvungtau_hon_ba",
+        "title": "Hòn Bà Vũng Tàu — Cổng du lịch Vũng Tàu",
+        "publisher": "visitvungtau.travel",
+        "url": "https://visitvungtau.travel/vi/hon-ba-vung-tau-4290",
+        "checkedOn": "2026-12-20",
+        "scope": "Vị trí đảo ngoài Bãi Sau, miếu trên đảo và cảnh quan bờ đá."
+      },
+      {
+        "id": "hcm_portal_mieu_hon_ba",
+        "title": "Miếu Hòn Bà — Cổng du lịch TP. Hồ Chí Minh",
+        "publisher": "hello.hochiminhcity.gov.vn",
+        "url": "https://hello.hochiminhcity.gov.vn/vi/discover/mieu-hon-ba",
+        "checkedOn": "2026-12-20",
+        "scope": "Tín ngưỡng biển gắn với miếu trên đảo."
+      },
+      {
+        "id": "visitvungtau_thuy_trieu_hon_ba",
+        "title": "Lịch nước rút Hòn Bà — thời điểm an toàn và lưu ý",
+        "publisher": "visitvungtau.travel",
+        "url": "https://visitvungtau.travel/vi/lich-nuoc-rut-hon-ba-vung-tau-thoi-diem-an-toan-va-luu-y-18551",
+        "checkedOn": "2026-12-20",
+        "scope": "Điều kiện đi ra đảo phụ thuộc thủy triều; cần xem cảnh báo và chỉ đi khi được phép."
+      },
+      {
+        "id": "osm_hon_ba",
+        "title": "Hòn Bà — OpenStreetMap way 121194575",
+        "publisher": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/121194575",
+        "checkedOn": "2026-12-20",
+        "scope": "Đại diện hình học đảo; không phải điểm xuất phát hay lối đi bộ."
+      },
+      {
+        "id": "commons_hon_ba",
+        "title": "Vung Tau Hon Ba.JPG — Wikimedia Commons",
+        "publisher": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:Vung_Tau_Hon_Ba.JPG",
+        "checkedOn": "2026-12-20",
+        "scope": "Hồ sơ ảnh: tác giả BrightRaven, chụp 2012-08-29, giấy phép CC BY 3.0."
       }
     ]
   };

@@ -1,4 +1,4 @@
-/* J1 catalog audit: 30 approved destinations, shared interest IDs, reason coverage, and image scope. */
+/* J1 catalog audit: 35 approved destinations, shared interest IDs, reason coverage, and image scope. */
 'use strict';
 
 const assert = require('node:assert/strict');
@@ -25,11 +25,11 @@ const assertImage = (regionId, place, image, credit) => {
   check(Boolean(credit?.author && credit?.sourceUrl && credit?.license), `${regionId}:${place.id} image needs the existing author/source/license record`);
 };
 
-check(dalat.length === 19, `Expected 19 Dalat places, got ${dalat.length}`);
+check(dalat.length === 21, `Expected 21 Dalat places, got ${dalat.length}`);
 check(context.window.GROUPS.length === 4, `Expected 4 Dalat groups, got ${context.window.GROUPS.length}`);
-check(vungTau.places.length === 11, `Expected 11 Vung Tau places, got ${vungTau.places.length}`);
-check(vungTau.groups.length === 4, `Expected 4 Vung Tau groups, got ${vungTau.groups.length}`);
-check(all.length === 30, `Expected 30 places, got ${all.length}`);
+check(vungTau.places.length === 14, `Expected 14 Vung Tau places, got ${vungTau.places.length}`);
+check(vungTau.groups.length === 5, `Expected 5 Vung Tau groups, got ${vungTau.groups.length}`);
+check(all.length === 35, `Expected 35 places, got ${all.length}`);
 check(JSON.stringify(core.INTEREST_IDS) === JSON.stringify(EXPECTED_INTERESTS), 'The catalog must keep exactly the seven approved shared IDs in stable order');
 check(new Set(all.map((place) => `${place.regionId}:${place.id}`)).size === all.length, 'Region-scoped place keys must be unique');
 
@@ -56,10 +56,13 @@ check(!vtById.get('tuong-chua-kito-vua').interests.includes('thien-nhien'), 'Tư
 check(vtById.get('bai-truoc').interests.includes('yen-tinh'), 'Bãi Trước retains its approved yen-tinh tag');
 check(/giờ vắng/i.test(vtById.get('bai-truoc').recommendationReason), 'Bãi Trước yen-tinh reason must be limited to quieter hours');
 check(!/công viên/i.test(vtById.get('bai-truoc').recommendationReason), 'Bãi Trước reason must not claim a park is open');
-check(!vungTau.places.some((place) => place.interests.includes('am-thuc')), 'Vũng Tàu may have no am-thuc matches; do not infer tags from nearby restaurants');
+// Gói 03: chỉ Xóm chài Long Sơn được gắn am-thuc vì nội dung nói về nhà bè và nghề nuôi thủy sản;
+// không suy tag am-thuc cho các điểm khác chỉ vì có quán ăn gần đó.
+check(JSON.stringify(vungTau.places.filter((place) => place.interests.includes('am-thuc')).map((place) => place.id)) === JSON.stringify(['xom-chai-long-son']),
+  'Only Xóm chài Long Sơn may carry am-thuc in Vũng Tàu');
 
 if (fail.length) {
   console.error('FAIL\n' + fail.join('\n'));
   process.exit(1);
 }
-console.log('PASS: audited all 30 places; 7 shared IDs; 19/4 Dalat and 11/4 Vung Tau; 30 reasons and credited images; approved Vung Tau tag corrections.');
+console.log('PASS: audited all 35 places; 7 shared IDs; 21/4 Dalat and 14/5 Vung Tau; 35 reasons and credited images; approved Vung Tau tag corrections.');
