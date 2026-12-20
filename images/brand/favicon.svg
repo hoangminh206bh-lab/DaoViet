@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Dạo Việt">
+  <rect width="64" height="64" rx="14" fill="#0b1026"/>
+  <circle cx="41" cy="22" r="8" fill="#f6c453"/>
+  <path d="M6 44 L20 27 L32 41 L41 31 L58 49 V64 H6 Z" fill="#1c2a52"/>
+  <path d="M6 46 C16 40 24 50 34 45 C44 40 52 47 58 44 V58 H6 Z" fill="#f6c453" opacity=".92"/>
+  <path d="M6 52 C16 47 25 55 35 51 C44 47 52 52 58 50 V58 H6 Z" fill="#0b1026" opacity=".55"/>
+</svg>
