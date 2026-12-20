@@ -142,7 +142,7 @@
 .pmap-thumb-wrap figcaption { color: #9fb0c7; font-size: .72rem; }
 .pmap-no-pins { color: #cdd7e6; font-size: .8rem; margin: 0; }
 .pmap-no-pins[hidden] { display: none !important; }
-.pmap-thumb { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 9px; margin-bottom: 10px; background: #0b1330; }
+.pmap-thumb { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 9px; margin-bottom: 10px; background: #0b1330; }
 .pmap-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
 .pmap-open {
   display: inline-flex; align-items: center; justify-content: center; gap: .4em;
@@ -179,7 +179,12 @@
 .pmap-reset:hover { background: rgba(246, 196, 83, .92); color: #1d1608; }
 .pmap-reset:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 
-.pmap-credit { font-size: .6rem; }
+/* Ghi công trên ảnh nhỏ khó đọc: đặt trên nền mờ ngay trong khung, không cắt chữ. */
+.pmap-credit {
+  left: 6px; right: 6px; bottom: 6px; font-size: .6rem; line-height: 1.4;
+  background: rgba(7, 12, 24, .68); border-radius: 8px; padding: 4px 7px;
+  -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+}
 }
 
 @media (prefers-reduced-motion: reduce) {
