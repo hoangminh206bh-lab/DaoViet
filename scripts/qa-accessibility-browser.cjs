@@ -55,13 +55,36 @@ const results = [];
   const axeSource = fs.readFileSync(axePath, 'utf8');
   const context = await browser.newContext();
   await context.route('**/*', r => (r.request().url().startsWith(base) ? r.continue() : r.abort()));
-  const page = await context.newPage();
+  let page = await context.newPage();
   page.setDefaultTimeout(20000);
+
+  /* Trang dùng cho toàn bộ lượt quét (32 trang × 2 cỡ + bàn phím + tour 3D). Sau vài chục
+     lượt, tiến trình render của Chromium có lúc chậm hẳn và `load` vượt 20 s dù trang chỉ
+     nặng ~1 s khi mở riêng. Gặp lỗi điều hướng thì mở trang mới trong cùng context rồi thử
+     lại một lần — vẫn giữ route chặn tên miền ngoài và localStorage của lượt chạy. */
+  async function gotoWithRetry(target, attempt = 0) {
+    try {
+      return await page.goto(target, { waitUntil: 'load' });
+    } catch (error) {
+      if (attempt >= 1) throw error;
+      const fresh = await context.newPage();
+      fresh.setDefaultTimeout(20000);
+      /* Trang mới phải giữ đúng cỡ khung nhìn đang đo, nếu không phép đo rơi về 1280×720
+         và các thành phần phụ thuộc chiều cao (chấm điều hướng tour 3D) bị báo sai. */
+      try {
+        const size = page.viewportSize();
+        if (size) await fresh.setViewportSize(size);
+      } catch (e) { /* trang cũ đã đóng: giữ cỡ mặc định */ }
+      await page.close();
+      page = fresh;
+      return gotoWithRetry(target, attempt + 1);
+    }
+  }
 
   for (const [width, height] of viewports) {
     await page.setViewportSize({ width, height });
     for (const [route, query] of pages) {
-      await page.goto(base + route + query, { waitUntil: 'load' });
+      await gotoWithRetry(base + route + query);
       if (/-3d\.html$/.test(route)) {
         await page.waitForFunction(() => document.getElementById('loader').classList.contains('done'));
         await page.waitForTimeout(400);
@@ -94,7 +117,7 @@ const results = [];
   for (const [width, height] of viewports) {
     await page.setViewportSize({ width, height });
     for (const route of keyboardPages) {
-      await page.goto(base + route, { waitUntil: 'load' });
+      await gotoWithRetry(base + route);
       await page.waitForTimeout(350);
       const structure = await page.evaluate(() => ({
         lang: document.documentElement.lang,
@@ -157,7 +180,7 @@ const results = [];
 
   // Menu mobile trên trang chủ: có tên, mở/đóng được bằng bàn phím.
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto(base + 'index.html', { waitUntil: 'load' });
+  await gotoWithRetry(base + 'index.html');
   await page.waitForTimeout(400);
   const menu = await page.evaluate(() => {
     const btn = document.querySelector('.bar-menu-toggle');
@@ -179,7 +202,7 @@ const results = [];
 
   // Tour 3D sau khi chọn một điểm dừng (trạng thái aria-current, bộ chọn).
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto(base + 'dalat-3d.html', { waitUntil: 'load' });
+  await gotoWithRetry(base + 'dalat-3d.html');
   await page.waitForFunction(() => document.getElementById('loader').classList.contains('done'));
   await page.locator('#dotsNav button').nth(4).click();
   // Chờ thẻ điểm dừng hiện xong (opacity 1, hết transition) để phép đo tương phản không
