@@ -185,7 +185,7 @@
     },
 
     'zh-Hans': {
-      'Núi, đồi chè, ba thác, thung lũng, hồ rừng, vườn hoa và tuyến cáp treo qua tán thông.': '山峦、茶园、三道瀑布、山谷、林中湖、花园，以及穿越松林的缆车。',
+      'Núi, đồi chè, hai thác, thung lũng, hồ rừng, vườn hoa và tuyến cáp treo qua tán thông.': '山峦、茶园、两道瀑布、山谷、林中湖、花园，以及穿越松林的缆车。',
       'Bỏ qua điều hướng, đến Lên kế hoạch chuyến đi': '跳过导航，前往规划行程',
       'Lưu trên thiết bị này': '保存在此设备',
       'LÊN KẾ HOẠCH': '规划', 'chuyến đi': '你的旅程',
@@ -690,7 +690,7 @@
       'Trang chi tiết:': '详情页：',
     },
     'ja': {
-      'Núi, đồi chè, ba thác, thung lũng, hồ rừng, vườn hoa và tuyến cáp treo qua tán thông.': '山、茶畑、三つの滝、渓谷、森の湖、花の庭、そして松林の上を通るロープウェイ。',
+      'Núi, đồi chè, hai thác, thung lũng, hồ rừng, vườn hoa và tuyến cáp treo qua tán thông.': '山、茶畑、二つの滝、渓谷、森の湖、花の庭、そして松林の上を通るロープウェイ。',
       'Cần bật JavaScript để dùng công cụ này. Trang khám phá địa danh vẫn dùng được từ trang chủ.': 'このツールには JavaScript が必要です。ホームからスポットは引き続き見られます。',
       'BƯỚC 1': 'ステップ 1',
       'BƯỚC 2 · TUỲ CHỌN': 'ステップ 2 · 任意',
@@ -1003,7 +1003,7 @@
   if (!base || !base.strings) return;
   const extra = {
     'en': {
-      'Núi, đồi chè, ba thác, thung lũng, hồ rừng, vườn hoa và tuyến cáp treo qua tán thông.': 'Mountains, tea hills, three waterfalls, a valley, a forest lake, a flower garden and a cable car above the pine canopy.',
+      'Núi, đồi chè, hai thác, thung lũng, hồ rừng, vườn hoa và tuyến cáp treo qua tán thông.': 'Mountains, tea hills, two waterfalls, a valley, a forest lake, a flower garden and a cable car above the pine canopy.',
       'Bạn vừa gửi hoặc thử gửi quá nhanh. Vui lòng chờ vài giây rồi thử lại; nội dung vẫn được giữ.': 'Your last message went out (or was tried) too quickly. Wait a few seconds and try again; your text is kept.',
       'Chưa thể gửi phản hồi. Hãy sao chép nội dung trước khi tải lại trang rồi thử lại.': 'I could not send the feedback. Copy your text before reloading, then try again.',
       'Chưa thể xác nhận phản hồi đã được gửi. Nội dung vẫn được giữ. Hãy chờ một lúc trước khi thử lại để tránh gửi trùng.': 'The message could not be confirmed as sent. Your text is kept. Wait a moment before retrying to avoid duplicates.',
@@ -1042,7 +1042,7 @@
       '♥ Đã lưu': '♥ 已保存',
     },
     'ko': {
-      'Núi, đồi chè, ba thác, thung lũng, hồ rừng, vườn hoa và tuyến cáp treo qua tán thông.': '산, 차밭, 세 개의 폭포, 계곡, 숲속 호수, 꽃 정원과 소나무 숲 위를 지나는 케이블카.',
+      'Núi, đồi chè, hai thác, thung lũng, hồ rừng, vườn hoa và tuyến cáp treo qua tán thông.': '산, 차밭, 두 개의 폭포, 계곡, 숲속 호수, 꽃 정원과 소나무 숲 위를 지나는 케이블카.',
       'Bạn vừa gửi hoặc thử gửi quá nhanh. Vui lòng chờ vài giây rồi thử lại; nội dung vẫn được giữ.': '너무 빠르게 보냈습니다. 몇 초 뒤 다시 시도하세요. 내용은 유지됩니다.',
       'Chưa thể gửi phản hồi. Hãy sao chép nội dung trước khi tải lại trang rồi thử lại.': '의견을 보내지 못했습니다. 내용을 복사한 뒤 새로 고침하고 다시 시도하세요.',
       'Chưa thể xác nhận phản hồi đã được gửi. Nội dung vẫn được giữ. Hãy chờ một lúc trước khi thử lại để tránh gửi trùng.': '전송 여부를 확인하지 못했습니다. 내용은 유지됩니다. 중복을 피하려면 잠시 뒤 다시 시도하세요.',
@@ -2059,5 +2059,39 @@
  "Núi Nhỏ": "ヌイニョー山（小山）",
  "Núi Lớn": "ヌイロン山（大山）",
  "Mũi đá": "岩の岬"
+});
+
+  /* Hotfix mobile: labels and catalog-only detail link. */
+  Object.assign(S["en"] || (S["en"] = {}), {
+  "Ba góc ảnh, năm điểm dừng": "Three photo views, five stops",
+  "Ba góc ảnh thực tế của Vũng Tàu. Năm địa danh có ghim; chín địa danh còn lại có thể mở từ danh sách.": "Three real views of Vung Tau. Five places have pins; the other nine open from the list.",
+  "Nhóm này chưa có địa danh được định vị trên ảnh. Chọn địa danh trong danh sách để xem chi tiết.": "No place in this group has been located on the photos yet. Choose a place from the list for details.",
+  "Xem trong danh mục Đà Lạt →": "See in the Da Lat catalog →",
+  "Nguồn ảnh": "Photo source",
+  "Ảnh tư liệu năm 2013.": "Archival photo from 2013."
+});
+  Object.assign(S["zh-Hans"] || (S["zh-Hans"] = {}), {
+  "Ba góc ảnh, năm điểm dừng": "三个照片视角，五个停留点",
+  "Ba góc ảnh thực tế của Vũng Tàu. Năm địa danh có ghim; chín địa danh còn lại có thể mở từ danh sách.": "头顿的三个真实照片视角。五个地点有标记，其余九个可从列表打开。",
+  "Nhóm này chưa có địa danh được định vị trên ảnh. Chọn địa danh trong danh sách để xem chi tiết.": "本组暂无已在照片上定位的地点。请从列表选择地点查看详情。",
+  "Xem trong danh mục Đà Lạt →": "在大叻目录中查看 →",
+  "Nguồn ảnh": "照片来源",
+  "Ảnh tư liệu năm 2013.": "2013 年资料照片。"
+});
+  Object.assign(S["ko"] || (S["ko"] = {}), {
+  "Ba góc ảnh, năm điểm dừng": "세 가지 사진 전망, 다섯 곳",
+  "Ba góc ảnh thực tế của Vũng Tàu. Năm địa danh có ghim; chín địa danh còn lại có thể mở từ danh sách.": "붕따우의 실제 사진 세 장입니다. 다섯 곳은 핀이 있고 나머지 아홉 곳은 목록에서 열 수 있습니다.",
+  "Nhóm này chưa có địa danh được định vị trên ảnh. Chọn địa danh trong danh sách để xem chi tiết.": "이 그룹에는 사진에서 위치를 확인한 장소가 아직 없습니다. 목록에서 장소를 선택해 자세히 보세요.",
+  "Xem trong danh mục Đà Lạt →": "달랏 목록에서 보기 →",
+  "Nguồn ảnh": "사진 출처",
+  "Ảnh tư liệu năm 2013.": "2013년 자료 사진."
+});
+  Object.assign(S["ja"] || (S["ja"] = {}), {
+  "Ba góc ảnh, năm điểm dừng": "3つの写真の視点、5つの立ち寄り先",
+  "Ba góc ảnh thực tế của Vũng Tàu. Năm địa danh có ghim; chín địa danh còn lại có thể mở từ danh sách.": "ブンタウの実際の写真3枚です。5か所にピンがあり、残る9か所は一覧から開けます。",
+  "Nhóm này chưa có địa danh được định vị trên ảnh. Chọn địa danh trong danh sách để xem chi tiết.": "このグループには写真上で位置を確認した場所がまだありません。一覧から場所を選んで詳細をご覧ください。",
+  "Xem trong danh mục Đà Lạt →": "ダラットの一覧で見る →",
+  "Nguồn ảnh": "写真の出典",
+  "Ảnh tư liệu năm 2013.": "2013年の資料写真。"
 });
 })();

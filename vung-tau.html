@@ -37,11 +37,11 @@
   <link rel="stylesheet" href="css/typography.css?v=20261216-major1">
   <link rel="stylesheet" href="css/favorites.css?v=20261216-j3">
   <link rel="stylesheet" href="css/region-hero.css?v=20261218-region-polish1">
-  <link rel="stylesheet" href="css/photo-map.css?v=20261219-pmap1">
+  <link rel="stylesheet" href="css/photo-map.css?v=20261220-mobile1">
   <link rel="stylesheet" href="css/spatial.css?v=20261219-spatial1">
   <link rel="stylesheet" href="css/i18n.css?v=20261221cjk">
   <script defer src="data/i18n-strings.js?v=20261220b"></script>
-  <script defer src="data/i18n-pages.js?v=20261220-g3b"></script>
+  <script defer src="data/i18n-pages.js?v=20261220-mobile1"></script>
   <script defer src="js/i18n.js?v=20261220c"></script>
   <script defer src="data/international-guide.js?v=20261220-g3b"></script>
   <script defer src="data/place-content.js?v=20261220-g3b"></script>
@@ -114,10 +114,10 @@
       <header class="pmap-head">
         <div>
           <p class="pmap-kicker">Bản đồ ảnh · 5 điểm đã đối chiếu</p>
-          <h2 class="pmap-title" id="pmap-title">Một không gian, năm điểm dừng</h2>
+          <h2 class="pmap-title" id="pmap-title">Ba góc ảnh, năm điểm dừng</h2>
           <div class="pmap-views" role="group" aria-label="Chọn góc nhìn"></div>
         </div>
-        <p class="pmap-head-note">Ảnh flycam thật của bán đảo Vũng Tàu. Năm địa danh đã đối chiếu trên ảnh; chín địa danh còn lại mở ngay từ danh sách vì chưa xác định được trên các góc ảnh hiện có.</p>
+        <p class="pmap-head-note">Ba góc ảnh thực tế của Vũng Tàu. Năm địa danh có ghim; chín địa danh còn lại có thể mở từ danh sách.</p>
       </header>
       <div class="pmap-shell" id="photo-map">
         <div class="pmap-stage">
@@ -132,6 +132,7 @@
         </div>
         <div class="pmap-rail" role="group" aria-label="Danh sách địa danh trên bản đồ">
           <div class="pmap-filters" role="group" aria-label="Lọc điểm trên bản đồ theo nhóm"></div>
+          <p class="pmap-no-pins" hidden>Nhóm này chưa có địa danh được định vị trên ảnh. Chọn địa danh trong danh sách để xem chi tiết.</p>
           <div class="pmap-panel" aria-live="polite"></div>
           <ul class="pmap-list"></ul>
         </div>
@@ -158,7 +159,7 @@
   <script defer src="js/favorites.js?v=20261216-j3"></script>
   <script defer src="js/vung-tau-overview.js?v=20261220-hotfix1"></script>
   <script defer src="data/vung-tau-photo-scenes.js?v=20261219-pmap1"></script>
-  <script defer src="js/photo-map.js?v=20261220-hotfix1"></script>
+  <script defer src="js/photo-map.js?v=20261220-mobile1"></script>
   <script defer src="js/spatial-transition.js?v=20261220-hotfix1"></script>
 <script>setTimeout(function(){var f=document.getElementById('filter-status');if(f&&/Đang tải/.test(f.textContent))f.textContent='Chưa tải được danh sách địa danh. Hãy tải lại trang.';},8000);</script>
 </body>
