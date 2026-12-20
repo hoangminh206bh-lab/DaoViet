@@ -70,7 +70,8 @@
     if (window.DAO_VIET_FAVORITES) window.DAO_VIET_FAVORITES.refresh();
     if (groupTour) {
       groupTour.href = 'dalat-3d.html' + (activeGroup !== 'all' ? '?group='+encodeURIComponent(activeGroup):'');
-      groupTour.textContent = 'Khám phá 3D — ' + (activeGroup !== 'all' ? data.places.filter((place) => place.groupIds.includes(activeGroup)).length : data.places.length) + ' địa danh';
+      const tourPlaces = data.places.filter(place => place.tour !== false && (activeGroup === 'all' || place.groupIds.includes(activeGroup)));
+      groupTour.textContent = 'Khám phá 3D — ' + tourPlaces.length + ' địa danh';
     }
     status.textContent = activeGroup === 'all'
       ? `Đang xem tất cả ${uniquePlaces.length} địa danh.`

@@ -373,7 +373,7 @@
     var saved = null;
     try { saved = JSON.parse(sessionStorage.getItem('dv:photoMapState') || 'null'); } catch (error) { saved = null; }
     var placeParam = stateParams.get('place');
-    var sceneParam = Number(stateParams.get('view'));
+    var sceneParam = stateParams.has('view') ? Number(stateParams.get('view')) : NaN;
     if (placeParam && placeById(placeParam)) activeId = placeParam;
     if (!activeId && saved && saved.place && placeById(saved.place)) activeId = saved.place;
     if (Number.isInteger(sceneParam) && scenes[sceneParam]) sceneIndex = sceneParam;

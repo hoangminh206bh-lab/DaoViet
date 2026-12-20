@@ -48,16 +48,16 @@
   const plannerHref=p=>'lap-ke-hoach.html?add='+encodeURIComponent(p.key)+'&lang='+encodeURIComponent(language);
   const mapsHref=p=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.vi+', '+(p.region==='dalat'?'Đà Lạt':'Vũng Tàu')+', Việt Nam');
   function viHref(){
-    if(selected)return detailHref(selected);
-    if(view==='planner')return 'lap-ke-hoach.html?lang='+encodeURIComponent(language);
-    if(view==='three')return 'dalat-3d.html';
-    if(view==='coastal')return 'vung-tau.html#ban-do';
-    if(view==='contact')return 'lienhe.html';
-    if(view==='favorites')return 'index.html#favorites-panel';
-    return region?region+'.html':'index.html';
+    if(selected)return detailHref(selected)+'?lang=vi';
+    if(view==='planner')return 'lap-ke-hoach.html?lang=vi';
+    if(view==='three')return 'dalat-3d.html?lang=vi';
+    if(view==='coastal')return 'vung-tau.html?lang=vi#ban-do';
+    if(view==='contact')return 'lienhe.html?lang=vi';
+    if(view==='favorites')return 'index.html?lang=vi#favorites-panel';
+    return (region?region+'.html':'index.html')+'?lang=vi';
   }
   // ?lang=vi là trang tiếng Việt, không phải bản dịch: đưa về đúng trang tương ứng.
-  if(search.get('lang')==='vi'){location.replace(viHref());return;}
+  if(search.get('lang')==='vi'){try{localStorage.setItem('dao-viet.language','vi');}catch{}location.replace(viHref());return;}
   const languageSelect=document.getElementById('intl-language');
   languageSelect.value=language;languageSelect.setAttribute('aria-label',t.language);
   languageSelect.addEventListener('change',()=>{
@@ -117,7 +117,7 @@
     const caveat=p.id==='tuong-chua-kito-vua'||p.id==='thap-quang-truong-tam-thang';
     const credit=credits(p);
     const noticeText=caveat?'<p class="intl-muted">'+e(t.rightsNote)+'</p>':'';
-    main.innerHTML='<div class="intl-wrap intl-page-head"><a href="'+e(route({region:p.region}))+'">'+e(t.back)+' · '+e(regionNames[p.region])+'</a></div><section class="intl-wrap intl-detail"><div><p class="intl-kicker">'+e(regionNames[p.region])+'</p><h1>'+e(p.name)+'</h1><p class="intl-local-name">'+e(t.localName)+': <span lang="vi">'+e(p.vi)+'</span></p><p>'+e(p.desc)+'</p><h2>'+e(t.tip)+'</h2><p>'+e(p.tip)+'</p><p class="intl-muted">'+e(t.check)+'</p><div class="intl-actions">'+btn(t.add,plannerHref(p),true)+favorite(p)+btn(t.map,mapsHref(p))+'</div><p class="intl-muted">'+e(t.mapNote)+'</p>'+notice()+'<div class="intl-actions">'+btn(t.details,detailHref(p))+'</div></div><figure>'+photo(p,false)+'<figcaption>'+e(t.photoNote)+'</figcaption>'+(credit?'<details class="intl-details"><summary>'+e(t.sources)+'</summary><ul>'+credit+'</ul>'+noticeText+'</details>':'')+'</figure></section>';
+    main.innerHTML='<div class="intl-wrap intl-page-head"><a href="'+e(route({region:p.region}))+'">'+e(t.back)+' · '+e(regionNames[p.region])+'</a></div><section class="intl-wrap intl-detail"><div><p class="intl-kicker">'+e(regionNames[p.region])+'</p><h1>'+e(p.name)+'</h1><p class="intl-local-name">'+e(t.localName)+': <span lang="vi">'+e(p.vi)+'</span></p><p>'+e(p.desc)+'</p><h2>'+e(t.tip)+'</h2><p>'+e(p.tip)+'</p><p class="intl-muted">'+e(t.check)+'</p><div class="intl-actions">'+btn(t.add,plannerHref(p),true)+favorite(p)+btn(t.map,mapsHref(p))+'</div><p class="intl-muted">'+e(t.mapNote)+'</p>'+notice()+'<div class="intl-actions">'+btn(t.details,detailHref(p)+'?lang=vi')+'</div></div><figure>'+photo(p,false)+'<figcaption>'+e(t.photoNote)+'</figcaption>'+(credit?'<details class="intl-details"><summary>'+e(t.sources)+'</summary><ul>'+credit+'</ul>'+noticeText+'</details>':'')+'</figure></section>';
     footer([p]);
   }
   function coast(){
@@ -148,7 +148,14 @@
     syncFavorites();document.dispatchEvent(new Event('intl-favorites-change'));
   });
   window.addEventListener('storage',syncFavorites);window.addEventListener('pageshow',syncFavorites);
-  if(catalog.length!==23){main.innerHTML=pageHead(t.noData)+ '<div class="intl-wrap intl-section">'+btn(t.switchOriginal,'index.html')+'</div>';footer();return;}
+  // Đối chiếu dữ liệu thật và bản dịch theo ID, không khóa số địa danh theo từng đợt.
+  const catalogIds=new Set(catalog.map(p=>p.id));
+  const translatedIds=Object.keys(data.places||{});
+  const completeCatalog=rawDalat.length>0 && rawVT.length>0 &&
+    catalogIds.size===catalog.length && catalogIds.size===translatedIds.length &&
+    translatedIds.every(id=>catalogIds.has(id)) &&
+    catalog.every(p=>{const v=data.places[p.id]?.[language];return Array.isArray(v)&&v.length===3&&v.every(s=>typeof s==='string'&&s.trim());});
+  if(!completeCatalog){main.innerHTML=pageHead(t.noData)+ '<div class="intl-wrap intl-section">'+btn(t.switchOriginal,'index.html?lang=vi')+'</div>';footer();return;}
   if(placeId)detail();else if(view==='coastal')coast();else if(view==='favorites'||region)list();else if(view)utility();else home();
   syncFavorites();
 })();
