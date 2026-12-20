@@ -1,0 +1,221 @@
+{
+  "schema": "dao-viet.place-package/1",
+  "generatedAt": "2026-12-20",
+  "region": {
+    "id": "dalat",
+    "name": "Đà Lạt",
+    "nameEn": "Da Lat",
+    "catalogFile": "data/dalat.js"
+  },
+  "groups": [
+    {
+      "id": "nature",
+      "name": "Thiên nhiên và ngoài trời"
+    }
+  ],
+  "places": [
+    {
+      "id": "thac-prenn",
+      "name": "Thác Prenn",
+      "stop": "lm-18",
+      "groupIds": [
+        "nature"
+      ],
+      "lead": "Dưới chân đèo Prenn, dòng nước trải qua vách đá và rừng cây tạo nên một khoảng dừng khác với những con phố trên cao nguyên.",
+      "facts": [
+        "Khu vực chân đèo Prenn, Lâm Đồng",
+        "Giờ mở cửa và giá vé có nguồn chưa thống nhất — kiểm tra trước khi đi"
+      ],
+      "sections": [
+        {
+          "id": "diem-khac-biet",
+          "title": "Điểm khác biệt",
+          "text": "Thác nằm ở cửa ngõ phía nam Đà Lạt, gần chân đèo Prenn. Cảnh nước đổ qua vách đá rộng là điểm chính để quan sát, chụp ảnh và cảm nhận địa hình cao nguyên."
+        },
+        {
+          "id": "den-au-lac",
+          "title": "Đền thờ Âu Lạc trong khu vực",
+          "text": "Trong khu vực còn có Đền thờ Âu Lạc, gắn với hoạt động tưởng niệm các Vua Hùng. Đây là một góc văn hóa bổ sung, không nên nhầm với các khu vui chơi hay dịch vụ nghỉ dưỡng."
+        },
+        {
+          "id": "goi-y",
+          "title": "Gợi ý tham quan",
+          "text": "Nên dành một chặng riêng để ngắm thác, chọn khu vực và lối tham quan được phép mở. Không coi ảnh năm 2015 là hiện trạng của khu du lịch hôm nay. Kiểm tra thông báo của đơn vị quản lý trước khi khởi hành; giờ, vé và lối vào có thể thay đổi. Có thể cân nhắc ghép với một điểm ở phía nam Đà Lạt, nhưng hãy kiểm tra đường đi thực tế."
+        }
+      ],
+      "interests": [
+        "thien-nhien",
+        "chup-anh"
+      ],
+      "recommendationReason": "Vách đá rộng và dòng nước dưới tán cây cho thấy địa hình cao nguyên ở cửa ngõ phía nam, khác hẳn cảnh phố trên cao.",
+      "experienceNote": "Đi trong khung có ánh sáng để thấy rõ vách đá; kiểm tra lối tham quan được phép mở tại chỗ.",
+      "location": {
+        "mapsSearch": {
+          "query": "Thác Prenn, Đà Lạt",
+          "note": "Liên kết tìm theo tên, không phải toạ độ đã xác minh."
+        },
+        "coordinates": {
+          "latitude": 11.87652,
+          "longitude": 108.4701,
+          "pointType": "attraction",
+          "sourceIds": [
+            "osm_thac_prenn"
+          ],
+          "verification": {
+            "status": "source-backed",
+            "checkedOn": "2026-12-20",
+            "note": "OSM node 4096525696 là vị trí dòng thác; chỉ pin tham khảo, không phải cổng hay bãi xe."
+          }
+        }
+      },
+      "media": [
+        {
+          "role": "hero",
+          "file": "images/detail-secondary-2/thac-prenn.webp",
+          "width": 1600,
+          "height": 1063,
+          "alt": "Dòng thác Prenn đổ từ vách đá dưới tán cây.",
+          "caption": "Thác Prenn, ảnh tư liệu tháng 6/2015.",
+          "author": "Prenn",
+          "workTitle": "Thác Prenn, 062015.jpg",
+          "sourceLabel": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Th%C3%A1c_Prenn%2C_062015.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "modification": "Chuyển JPG gốc thành WebP, cạnh dài 1600 px, giữ tỷ lệ và toàn khung; không chỉnh màu, không xóa chữ.",
+          "rightsStatus": "approved"
+        }
+      ],
+      "sources": [],
+      "verification": {
+        "status": "source-backed",
+        "checkedOn": "2026-12-20",
+        "note": "OSM node 4096525696 là vị trí dòng thác; chỉ pin tham khảo, không phải cổng hay bãi xe."
+      },
+      "seo": {
+        "title": "Thác Prenn — Đà Lạt | Dạo Việt",
+        "description": "Dưới chân đèo Prenn, dòng nước trải qua vách đá và rừng cây tạo nên một khoảng dừng khác với những con phố trên cao nguyên."
+      },
+      "translations": {
+        "en": {
+          "name": "Prenn Falls",
+          "note": "Bản dịch đầy đủ nằm trong data/place-content.js và data/international-guide.js."
+        },
+        "ja": {
+          "name": "プレン滝",
+          "note": "Bản dịch đầy đủ nằm trong data/place-content.js và data/international-guide.js."
+        },
+        "ko": {
+          "name": "프렌 폭포",
+          "note": "Bản dịch đầy đủ nằm trong data/place-content.js và data/international-guide.js."
+        },
+        "zh-Hans": {
+          "name": "普伦瀑布",
+          "note": "Bản dịch đầy đủ nằm trong data/place-content.js và data/international-guide.js."
+        }
+      }
+    },
+    {
+      "id": "thung-lung-vang",
+      "name": "Thung lũng Vàng",
+      "stop": "lm-19",
+      "groupIds": [
+        "nature"
+      ],
+      "lead": "Ở vùng Đankia – Suối Vàng, rừng thông và mặt nước tạo thành một không gian dạo chơi giữa cảnh quan cao nguyên.",
+      "facts": [
+        "Khu vực Đankia – Suối Vàng, Lâm Đồng",
+        "Cách trung tâm Đà Lạt một chặng xe — dự trù thời gian di chuyển"
+      ],
+      "sections": [
+        {
+          "id": "diem-khac-biet",
+          "title": "Điểm khác biệt",
+          "text": "Thung lũng Vàng nằm về phía tây bắc trung tâm Đà Lạt, gần khu vực Đankia – Suối Vàng. Cảnh quan kết hợp rừng thông, hồ nước và những khoảng vườn được bố trí trong khu du lịch."
+        },
+        {
+          "id": "mat-nuoc",
+          "title": "Thân thông, mặt hồ và lối dạo",
+          "text": "Điểm đáng chú ý là sự tương phản giữa thân thông, mặt hồ và những lối dạo. Khác với hồ Xuân Hương trong đô thị, nơi này thích hợp cho một chặng ngắm thiên nhiên ở vùng rìa."
+        },
+        {
+          "id": "goi-y",
+          "title": "Gợi ý tham quan",
+          "text": "Dành thời gian đi bộ trong phạm vi đón khách. Không mặc định đường đến cây thông cô đơn, đồi cỏ hồng hay bờ hồ tự phát là một phần của khu tham quan. Do nằm ngoài trung tâm, nên dự trù thời gian di chuyển và xem lại điều kiện đường sá, giờ nhận khách, giá vé trước chuyến đi."
+        }
+      ],
+      "interests": [
+        "thien-nhien",
+        "yen-tinh",
+        "chup-anh"
+      ],
+      "recommendationReason": "Mặt hồ lặng và hàng thông ven bờ tạo khoảng dạo yên tĩnh, khác nhịp phố quanh hồ Xuân Hương.",
+      "experienceNote": "Đi bộ theo lối trong phạm vi đón khách; hỏi lối và giờ tại chỗ thay vì đi theo đường mòn tự phát.",
+      "location": {
+        "mapsSearch": {
+          "query": "Khu du lịch Thung lũng Vàng, Đà Lạt",
+          "note": "Liên kết tìm theo tên, không phải toạ độ đã xác minh."
+        },
+        "coordinates": {
+          "latitude": 12.00631,
+          "longitude": 108.38094,
+          "pointType": "attraction",
+          "sourceIds": [
+            "commons_thung_lung_vang"
+          ],
+          "verification": {
+            "status": "source-backed",
+            "checkedOn": "2026-12-20",
+            "note": "Tọa độ đại diện khu du lịch theo Commons category (12°00′22.7″N, 108°22′51.4″E); không phải cổng."
+          }
+        }
+      },
+      "media": [
+        {
+          "role": "hero",
+          "file": "images/detail-secondary-2/thung-lung-vang.webp",
+          "width": 1600,
+          "height": 1200,
+          "alt": "Hồ nước, hàng thông và các lối dạo ở Thung lũng Vàng.",
+          "caption": "Thung lũng Vàng, ảnh tư liệu đăng năm 2013.",
+          "author": "Nhà khoa học (Wikipedia tiếng Việt)",
+          "workTitle": "Thung lũng vàng.jpg",
+          "sourceLabel": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thung_l%C5%A9ng_v%C3%A0ng.jpg",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "modification": "Chuyển JPG gốc thành WebP, cạnh dài 1600 px, giữ tỷ lệ và toàn khung; không chỉnh màu, không xóa chữ.",
+          "rightsStatus": "approved"
+        }
+      ],
+      "sources": [],
+      "verification": {
+        "status": "source-backed",
+        "checkedOn": "2026-12-20",
+        "note": "Tọa độ đại diện khu du lịch theo Commons category (12°00′22.7″N, 108°22′51.4″E); không phải cổng."
+      },
+      "seo": {
+        "title": "Thung lũng Vàng — Đà Lạt | Dạo Việt",
+        "description": "Ở vùng Đankia – Suối Vàng, rừng thông và mặt nước tạo thành một không gian dạo chơi giữa cảnh quan cao nguyên."
+      },
+      "translations": {
+        "en": {
+          "name": "Golden Valley",
+          "note": "Bản dịch đầy đủ nằm trong data/place-content.js và data/international-guide.js."
+        },
+        "ja": {
+          "name": "ゴールデンバレー",
+          "note": "Bản dịch đầy đủ nằm trong data/place-content.js và data/international-guide.js."
+        },
+        "ko": {
+          "name": "황금 계곡",
+          "note": "Bản dịch đầy đủ nằm trong data/place-content.js và data/international-guide.js."
+        },
+        "zh-Hans": {
+          "name": "金色山谷",
+          "note": "Bản dịch đầy đủ nằm trong data/place-content.js và data/international-guide.js."
+        }
+      }
+    }
+  ]
+}

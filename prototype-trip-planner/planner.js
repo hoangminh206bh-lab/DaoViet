@@ -25,7 +25,8 @@
     { id: 'yen-tinh', label: 'Yên tĩnh' },
     { id: 'phieu-luu', label: 'Phiêu lưu' },
     { id: 'van-hoa', label: 'Văn hoá' },
-    { id: 'am-thuc', label: 'Ẩm thực' }
+    { id: 'am-thuc', label: 'Ẩm thực' },
+    { id: 'vui-choi', label: 'Vui chơi' }
   ];
   var INTEREST_LABELS = Object.create(null);
   INTERESTS.forEach(function (item) { INTEREST_LABELS[item.id] = item.label; });

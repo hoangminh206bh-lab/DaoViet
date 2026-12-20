@@ -23,7 +23,7 @@ const catalog = dalatPlaces.map((place) => ({
   name: place.name,
   ...coordinateUtils.readPlaceCoordinates(place, VUNG_TAU_DATA.sources),
 })));
-assert.equal(catalog.length, 26, 'the planner reads the actual catalog of 17 Dalat and 9 Vung Tau places');
+assert.equal(catalog.length, 30, 'the planner reads the actual catalog of 19 Dalat and 11 Vung Tau places');
 // Tuyến cáp treo Đà Lạt chưa có toạ độ đã đối chiếu trong gói dữ liệu chính thức, nên nó
 // được phép thiếu pin tham khảo. Mọi địa danh còn lại vẫn phải có nguồn toạ độ.
 const NO_SOURCE_COORDINATE = ['dalat:cap-treo-da-lat'];
@@ -31,10 +31,10 @@ const pinned = catalog.filter((place) => !NO_SOURCE_COORDINATE.includes(place.ke
 assert.equal(catalog.length - pinned.length, 1, 'exactly one catalog entry intentionally has no reference pin');
 
 const sourceBackedReferences = catalog.filter((place) => place.referenceCoordinates?.status === 'source-backed');
-assert.equal(sourceBackedReferences.length, 25, '25 of the 26 catalog destinations have source-backed reference coordinates');
-assert.equal(catalog.filter((place) => place.referenceCoordinates).length, 25, 'only the documented cable-car entry lacks a reference coordinate');
+assert.equal(sourceBackedReferences.length, 29, '29 of the 30 catalog destinations have source-backed reference coordinates');
+assert.equal(catalog.filter((place) => place.referenceCoordinates).length, 29, 'only the documented cable-car entry lacks a reference coordinate');
 assert.equal(catalog.filter((place) => place.accessPoint).length, 0, 'no unverified entrances are presented as access points');
-assert.equal(catalog.filter((place) => place.coordinates?.status === 'source-backed').length, 25, 'source-backed references are available only as labeled reference anchors');
+assert.equal(catalog.filter((place) => place.coordinates?.status === 'source-backed').length, 29, 'source-backed references are available only as labeled reference anchors');
 assert.equal(catalog.filter((place) => place.coordinates?.status === 'verified').length, 0, 'none of the catalog locations is promoted to verified');
 assert.deepEqual(
   catalog.filter((place) => !place.referenceCoordinates).map((place) => place.key),
@@ -159,4 +159,4 @@ assert.doesNotMatch(planner.slice(externalRouteStart, externalRouteEnd), /coordi
 assert.match(html, /không phải quãng đường bộ hoặc thời gian lái xe/i);
 assert.match(html, /không xác nhận lối vào/i);
 
-console.log('PASS: 26 real catalog places (25 with a source-backed pin) resolve to source-backed references; Cầu Đất/Lang Biang keep the requested attraction pointType and EPSG:6960 WGS 84 conversion; Haversine, proximity sort, cluster and preliminary-order helpers accept references; accessPoint stays empty and external Maps links remain name-based.');
+console.log('PASS: 30 real catalog places (29 with a source-backed pin) resolve to source-backed references; Cầu Đất/Lang Biang keep the requested attraction pointType and EPSG:6960 WGS 84 conversion; Haversine, proximity sort, cluster and preliminary-order helpers accept references; accessPoint stays empty and external Maps links remain name-based.');

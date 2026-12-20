@@ -2,7 +2,7 @@
    Chạy: node scripts/check-destinations-count.cjs */
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const root = path.resolve(__dirname, '..');
-const EXPECTED = { dalatPlaces: 17, dalatGroups: 4, vungTauPlaces: 9, vungTauGroups: 3, total: 26 };
+const EXPECTED = { dalatPlaces: 19, dalatGroups: 4, vungTauPlaces: 11, vungTauGroups: 4, total: 30 };
 const ctx = { window: {}, console }; vm.createContext(ctx);
 for (const f of ['data/dalat.js', 'data/vung-tau.js']) vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8'), ctx);
 const fail = [];

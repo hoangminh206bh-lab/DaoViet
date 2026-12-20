@@ -1,5 +1,5 @@
 /*
- * Dữ liệu 9 địa danh Vũng Tàu (8 địa danh đợt G + Nhà Lớn Long Sơn từ Gói 01 của Dot). Trang chủ nạp module khi cần; giữ schema namespaced,
+ * Dữ liệu 11 địa danh Vũng Tàu (8 địa danh đợt G + Nhà Lớn Long Sơn từ Gói 01 + Hồ Mây Park và Thích Ca Phật Đài từ Gói 02 của Dot). Trang chủ nạp module khi cần; giữ schema namespaced,
  * không ghi đè global Đà Lạt. Ảnh, URL và nội dung đã duyệt được giữ nguyên.
  */
 (function registerVungTauModule(root, factory) {
@@ -36,6 +36,10 @@
       {
         "id": "van-hoa-di-san",
         "name": "Văn hóa và di sản"
+      },
+      {
+        "id": "vui-choi-giai-tri",
+        "name": "Vui chơi và giải trí"
       }
     ],
     "places": [
@@ -1457,6 +1461,253 @@
         ],
         "recommendationReason": "Quần thể cho thấy cách một cộng đồng lập làng và giữ nếp sinh hoạt tín ngưỡng, khác với tuyến dạo bán đảo."
       }
+,
+      {
+        "id": "ho-may-park",
+        "destinationId": "vung-tau",
+        "name": "Hồ Mây Park",
+        "mapsSearch": {
+          "query": "Ga cáp treo Hồ Mây Park, 1A Trần Phú, Vũng Tàu",
+          "note": "Liên kết tìm theo tên ga dưới chân Núi Lớn, không phải toạ độ công viên trên núi; kiểm tra lối vào và giờ chạy trước khi đi."
+        },
+        "groupIds": [
+          "vui-choi-giai-tri"
+        ],
+        "content": {
+          "copyType": "editorial_draft",
+          "introduction": "Từ phố biển lên Núi Lớn bằng cáp treo, Hồ Mây mang đến một góc nhìn Vũng Tàu từ trên cao cùng các lựa chọn vui chơi có vé.",
+          "distinctiveness": "Khu du lịch nằm trên Núi Lớn. Tuyến cáp treo xuất phát từ đường Trần Phú mang đến góc nhìn khác với việc đi dạo dọc Bãi Trước.",
+          "experiences": [
+            "Đi cáp treo từ ga dưới chân núi để thấy thành phố thu nhỏ dần phía sau.",
+            "Đơn vị vận hành phân biệt vé ngắm cảnh Royal Garden và vé tham quan vui chơi trọn gói; chọn theo nhu cầu thật, không mặc định mọi người phải mua cùng một gói.",
+            "Nếu muốn kết hợp vui chơi và ngắm cảnh, chừa một buổi và đọc giới hạn chiều cao, điều kiện vận hành, lịch của từng hoạt động khi đặt vé."
+          ],
+          "preparation": [
+            "Xem trang vé chính thức trước khi tính ngân sách; bảng giá và khuyến mãi thay đổi theo thời điểm.",
+            "Không coi ảnh cáp treo năm 2011 là ảnh thiết bị hiện nay.",
+            "Hỏi giờ chạy cáp treo và giờ khu trò chơi tại chỗ; hai khung giờ này khác nhau."
+          ]
+        },
+        "location": {
+          "address": {
+            "text": "Ga cáp treo dưới chân Núi Lớn, 1A Trần Phú, phường Vũng Tàu, TP. Hồ Chí Minh",
+            "sourceIds": [
+              "hcm_portal_ho_may_park"
+            ],
+            "verification": {
+              "status": "source_checked",
+              "checkedOn": "2026-12-20",
+              "note": "Địa chỉ theo cổng du lịch thành phố; lối vào ga và bãi xe chưa xác minh."
+            }
+          },
+          "coordinates": {
+            "latitude": 10.35947,
+            "longitude": 107.06765,
+            "pointType": "attraction",
+            "sourceIds": [
+              "osm_ho_may_park"
+            ],
+            "verification": {
+              "status": "source-backed",
+              "checkedOn": "2026-12-20",
+              "note": "OSM node 7403730668 đại diện công viên trên núi; không phải ga dưới chân núi và không dùng để dẫn xe tới."
+            }
+          }
+        },
+        "facts": [
+          {
+            "id": "ho-may-park-hours",
+            "text": "Khung giờ công bố ngày 20/12/2026: 08:00–22:00, khu trò chơi 08:00–18:00; kiểm tra lại trước khi đi.",
+            "kind": "source_fact",
+            "sourceIds": [
+              "homaypark_ve_2026",
+              "homaypark_tron_goi"
+            ],
+            "verification": {
+              "status": "source_checked",
+              "checkedOn": "2026-12-20"
+            }
+          },
+          {
+            "id": "ho-may-park-price",
+            "text": "Có vé ngắm cảnh Royal Garden và vé trọn gói vui chơi; giá thay đổi theo loại vé, chiều cao và khuyến mãi nên không đưa vào dự toán.",
+            "kind": "source_fact",
+            "sourceIds": [
+              "homaypark_ve_2026"
+            ],
+            "verification": {
+              "status": "source_checked",
+              "checkedOn": "2026-12-20"
+            }
+          }
+        ],
+        "media": [
+          {
+            "role": "primary",
+            "file": "images/vung-tau/ho-may-park.webp",
+            "alt": "Cabin cáp treo trên sườn Núi Lớn tại Vũng Tàu.",
+            "width": 1600,
+            "height": 1200,
+            "originalWidth": 2592,
+            "originalHeight": 1944,
+            "author": "Phó Nháy",
+            "workTitle": "Cable cars to Cloud Lake Theme Park in Vung Tau.jpg",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cable_cars_to_Cloud_Lake_Theme_Park_in_Vung_Tau.jpg",
+            "license": "Public domain (PD-user)",
+            "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-user",
+            "rightsStatus": "approved",
+            "sourceIds": [
+              "commons_ho_may_park"
+            ],
+            "year": "2011",
+            "note": "Ảnh tư liệu năm 2011 của tuyến cáp treo, không xác nhận trang thiết bị hay lịch hiện nay.",
+            "verification": {
+              "status": "verified",
+              "checkedOn": "2026-12-20",
+              "note": "Đối chiếu hồ sơ Commons: tác giả, ngày chụp và thẻ giấy phép khớp; ảnh chuyển WebP, giữ toàn khung."
+            }
+          }
+        ],
+        "sources": [
+          "homaypark_ve_2026",
+          "homaypark_tron_goi",
+          "hcm_portal_ho_may_park",
+          "osm_ho_may_park",
+          "commons_ho_may_park"
+        ],
+        "verification": {
+          "status": "editorial_research",
+          "checkedOn": "2026-12-20",
+          "note": "Đối chiếu nguồn công khai ngày 20/12/2026, chưa gọi điện hay mua vé; toạ độ là điểm đại diện công viên trên núi, không phải ga dưới. Giá không đưa vào dự toán."
+        },
+        "interests": [
+          "vui-choi",
+          "thien-nhien",
+          "chup-anh"
+        ],
+        "recommendationReason": "Cáp treo lên Núi Lớn cho góc nhìn thành phố từ trên cao, khác hẳn một buổi dạo dọc Bãi Trước."
+      },
+      {
+        "id": "thich-ca-phat-dai",
+        "destinationId": "vung-tau",
+        "name": "Thích Ca Phật Đài",
+        "mapsSearch": {
+          "query": "Thích Ca Phật Đài, Trần Phú, Vũng Tàu",
+          "note": "Tìm theo tên điểm; toạ độ trong dữ liệu là điểm tham khảo khu vực, không phải cổng."
+        },
+        "groupIds": [
+          "van-hoa-di-san"
+        ],
+        "content": {
+          "copyType": "editorial_draft",
+          "introduction": "Trên triền Núi Lớn, quần thể Thích Ca Phật Đài là một điểm dừng tìm hiểu kiến trúc và không gian Phật giáo của thành phố biển.",
+          "distinctiveness": "Theo cổng du lịch địa phương, quần thể được xây dựng từ năm 1961 và khánh thành năm 1963. Các lớp công trình phân bố theo sườn núi, kết hợp không gian thờ tự, tượng và bảo tháp.",
+          "experiences": [
+            "Đi qua cổng rồi quan sát cách cảnh quan và công trình tôn giáo nối tiếp nhau theo sườn núi.",
+            "Đây là cách tìm hiểu Vũng Tàu khác với bãi biển: nhịp đi chậm, nhiều bậc và khoảng lặng.",
+            "Giữ yên lặng ở nơi hành lễ và hỏi trước khi chụp ảnh trong khu thờ tự."
+          ],
+          "preparation": [
+            "Chọn trang phục lịch sự khi vào khu thờ tự.",
+            "Có bậc dốc nên cân nhắc sức khỏe và khả năng đi bộ của cả nhóm.",
+            "Không mặc định mọi khu vực đều đón khách cùng giờ; tra tên điểm trên bản đồ và xác nhận lịch mở tại chỗ."
+          ]
+        },
+        "location": {
+          "address": {
+            "text": "Đường Trần Phú, Vũng Tàu, TP. Hồ Chí Minh",
+            "sourceIds": [
+              "visitvungtau_thich_ca_phat_dai"
+            ],
+            "verification": {
+              "status": "source_checked",
+              "checkedOn": "2026-12-20",
+              "note": "Tên đường theo cổng du lịch; số nhà và cổng chưa xác minh."
+            }
+          },
+          "coordinates": {
+            "latitude": 10.37406,
+            "longitude": 107.07079,
+            "pointType": "attraction",
+            "sourceIds": [
+              "osm_thich_ca_phat_dai"
+            ],
+            "verification": {
+              "status": "source-backed",
+              "checkedOn": "2026-12-20",
+              "note": "OSM way 270569236 là Thiền Lâm Tự trong khu vực; điểm tham khảo gần quần thể, không xác nhận cổng."
+            }
+          }
+        },
+        "facts": [
+          {
+            "id": "thich-ca-phat-dai-build",
+            "text": "Quần thể xây từ năm 1961 và khánh thành năm 1963 theo cổng du lịch Vũng Tàu.",
+            "kind": "source_fact",
+            "sourceIds": [
+              "visitvungtau_thich_ca_phat_dai"
+            ],
+            "verification": {
+              "status": "source_checked",
+              "checkedOn": "2026-12-20"
+            }
+          },
+          {
+            "id": "thich-ca-phat-dai-hours",
+            "text": "Giờ mở cửa và giá vé chưa có nguồn rõ — hỏi tại chỗ trước khi lên.",
+            "kind": "source_fact",
+            "sourceIds": [
+              "visitvungtau_thich_ca_phat_dai"
+            ],
+            "verification": {
+              "status": "source_checked",
+              "checkedOn": "2026-12-20"
+            }
+          }
+        ],
+        "media": [
+          {
+            "role": "primary",
+            "file": "images/vung-tau/thich-ca-phat-dai.webp",
+            "alt": "Cổng Thích Ca Phật Đài với băng rôn lễ Phật đản năm 2014.",
+            "width": 1600,
+            "height": 1200,
+            "originalWidth": 2048,
+            "originalHeight": 1536,
+            "author": "Phương Huy",
+            "workTitle": "Chùa Thiền Lâm Tự (cổng vào Thích Ca Phật Đài), 19-5-2014 (1).jpg",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ch%C3%B9a_Thi%E1%BB%81n_L%C3%A2m_T%E1%BB%B1_%28c%E1%BB%95ng_v%C3%A0o_Th%C3%ADch_Ca_Ph%E1%BA%ADt_%C4%90%C3%A0i%29%2C_V%C5%A9ng_T%C3%A0u%2C_ng%C3%A0y_19_th%C3%A1ng_5_n%C4%83m_2014_%281%29.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "rightsStatus": "approved",
+            "sourceIds": [
+              "commons_thich_ca_phat_dai"
+            ],
+            "year": "2014",
+            "note": "Ảnh tư liệu cổng có băng rôn lễ Phật đản 2014; không phải sự kiện hiện tại và không cho biết hiện trạng hôm nay.",
+            "verification": {
+              "status": "verified",
+              "checkedOn": "2026-12-20",
+              "note": "Đối chiếu hồ sơ Commons: tác giả, ngày chụp, giấy phép khớp; không cắt, không xoá chữ trên băng rôn."
+            }
+          }
+        ],
+        "sources": [
+          "visitvungtau_thich_ca_phat_dai",
+          "osm_thich_ca_phat_dai",
+          "commons_thich_ca_phat_dai"
+        ],
+        "verification": {
+          "status": "editorial_research",
+          "checkedOn": "2026-12-20",
+          "note": "Đối chiếu nguồn công khai, chưa đi thực địa; giờ mở cửa và giá vé đang để trống vì chưa có nguồn rõ. Ảnh là cổng chụp năm 2014, đã ghi chú băng rôn."
+        },
+        "interests": [
+          "van-hoa",
+          "yen-tinh"
+        ],
+        "recommendationReason": "Các lớp công trình theo sườn Núi Lớn cho thấy Vũng Tàu ngoài bãi biển, ở một nhịp đi chậm hơn."
+      }
     ],
     "sources": [
       {
@@ -2078,6 +2329,70 @@
         "url": "https://commons.wikimedia.org/wiki/File:%C4%90%E1%BB%81n_%C3%94ng_Tr%E1%BA%A7n.jpg",
         "checkedOn": "2026-12-20",
         "scope": "Hồ sơ ảnh: tác giả Bùi Thụy Đào Nguyên, chụp 2013-08-18, giấy phép CC BY-SA 3.0."
+      },
+      {
+        "id": "homaypark_ve_2026",
+        "title": "Hồ Mây Park — bảng vé 2026",
+        "publisher": "homaypark.com",
+        "url": "https://homaypark.com/ve-ho-may-park/",
+        "checkedOn": "2026-12-20",
+        "scope": "Đơn vị vận hành: khung giờ và các loại vé; giá niêm yết khác dữ liệu tổng hợp. Chưa mua thử vé."
+      },
+      {
+        "id": "homaypark_tron_goi",
+        "title": "Hồ Mây Park — vé tham quan vui chơi trọn gói",
+        "publisher": "homaypark.com",
+        "url": "https://homaypark.com/san-pham/ve-tham-quan-vui-choi-tron-goi-ho-may-park/",
+        "checkedOn": "2026-12-20",
+        "scope": "Đơn vị vận hành: giờ, điều kiện chiều cao, lịch và khuyến mãi; chưa mua thử vé."
+      },
+      {
+        "id": "hcm_portal_ho_may_park",
+        "title": "Hồ Mây Park — Cổng du lịch TP. Hồ Chí Minh",
+        "publisher": "hello.hochiminhcity.gov.vn",
+        "url": "https://hello.hochiminhcity.gov.vn/vi/discover/ho-may-park",
+        "checkedOn": "2026-12-20",
+        "scope": "Địa chỉ, trục cáp treo và loại hình khu du lịch."
+      },
+      {
+        "id": "osm_ho_may_park",
+        "title": "Hồ Mây Park — OpenStreetMap node 7403730668",
+        "publisher": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/7403730668",
+        "checkedOn": "2026-12-20",
+        "scope": "Đại diện công viên trên Núi Lớn; không phải ga cáp treo dưới chân núi, không dùng để dẫn xe tới."
+      },
+      {
+        "id": "commons_ho_may_park",
+        "title": "Cable cars to Cloud Lake Theme Park in Vung Tau — Wikimedia Commons",
+        "publisher": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:Cable_cars_to_Cloud_Lake_Theme_Park_in_Vung_Tau.jpg",
+        "checkedOn": "2026-12-20",
+        "scope": "Hồ sơ ảnh: tác giả Phó Nháy, chụp 2011-08-19, PD-user; ảnh tư liệu tuyến cáp treo, không phải hiện trạng thiết bị."
+      },
+      {
+        "id": "visitvungtau_thich_ca_phat_dai",
+        "title": "Thích Ca Phật Đài — Cổng du lịch Vũng Tàu",
+        "publisher": "visitvungtau.travel",
+        "url": "https://visitvungtau.travel/vi/thich-ca-phat-dai-4358",
+        "checkedOn": "2026-12-20",
+        "scope": "Năm xây dựng/khánh thành, bối cảnh kiến trúc và vị trí; không công bố giờ mở cửa rõ."
+      },
+      {
+        "id": "osm_thich_ca_phat_dai",
+        "title": "Thiền Lâm Tự — OpenStreetMap way 270569236",
+        "publisher": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/270569236",
+        "checkedOn": "2026-12-20",
+        "scope": "Vị trí tham khảo khu vực chùa trong quần thể; không xác nhận cổng hay lối vào."
+      },
+      {
+        "id": "commons_thich_ca_phat_dai",
+        "title": "Chùa Thiền Lâm Tự (cổng vào Thích Ca Phật Đài), 2014 — Wikimedia Commons",
+        "publisher": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:Ch%C3%B9a_Thi%E1%BB%81n_L%C3%A2m_T%E1%BB%B1_%28c%E1%BB%95ng_v%C3%A0o_Th%C3%ADch_Ca_Ph%E1%BA%ADt_%C4%90%C3%A0i%29%2C_V%C5%A9ng_T%C3%A0u%2C_ng%C3%A0y_19_th%C3%A1ng_5_n%C4%83m_2014_%281%29.jpg",
+        "checkedOn": "2026-12-20",
+        "scope": "Hồ sơ ảnh: tác giả Phương Huy, chụp 2014-05-19, CC BY-SA 4.0; ảnh cổng có băng rôn lễ Phật đản 2014, không phải sự kiện hiện tại."
       }
     ]
   };

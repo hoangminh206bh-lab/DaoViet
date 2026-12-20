@@ -32,8 +32,8 @@ const allPlaces = dalat.map((place) => ({
 const placeByKey = new Map(allPlaces.map((place) => [place.key, place]));
 const fixture = JSON.parse(fs.readFileSync(path.join(root, 'prototype-trip-planner/fixtures/stage3-itineraries.json'), 'utf8'));
 
-assert.equal(allPlaces.length, 26, 'all 17 Da Lat and 9 Vung Tau catalog places remain available');
-assert.equal(allPlaces.filter((place) => place.referenceCoordinates?.status === 'source-backed').length, 25, 'the Stage 3 work retains all 25 source-backed reference pins (the Da Lat cable-car entry has no verified coordinates in the official package)');
+assert.equal(allPlaces.length, 30, 'all 19 Da Lat and 11 Vung Tau catalog places remain available');
+assert.equal(allPlaces.filter((place) => place.referenceCoordinates?.status === 'source-backed').length, 29, 'the Stage 3 work retains all 29 source-backed reference pins (the Da Lat cable-car entry has no verified coordinates in the official package)');
 assert.equal(allPlaces.filter((place) => place.accessPoint).length, 0, 'no reference location is promoted to an access point');
 assert.equal(
   JSON.stringify(Object.keys(stage3.VISIT_GUIDANCE).sort()),
@@ -138,4 +138,4 @@ assert.match(html, /Không có tên khách sạn, giá, đánh giá hoặc phòn
 assert.match(html, /không dùng khoảng cách chim bay thay đường lái xe/i);
 assert.match(html, /Mỗi người/);
 
-console.log('PASS: Stage 3 catalog coverage 26/26; one eligible ticket; cost math, unknown-state handling, shared/per-person conversion, rooms × nights, user-entered road-distance fuel, lodging clusters, on-site estimates, density/distance warnings, and required UI controls.');
+console.log('PASS: Stage 3 catalog coverage 30/30; one eligible ticket; cost math, unknown-state handling, shared/per-person conversion, rooms × nights, user-entered road-distance fuel, lodging clusters, on-site estimates, density/distance warnings, and required UI controls.');

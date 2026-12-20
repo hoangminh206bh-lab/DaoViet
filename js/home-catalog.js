@@ -8,7 +8,8 @@
     { id: 'yen-tinh', label: 'Yên tĩnh, thư giãn' },
     { id: 'phieu-luu', label: 'Phiêu lưu, khám phá' },
     { id: 'van-hoa', label: 'Văn hóa, lịch sử' },
-    { id: 'am-thuc', label: 'Ẩm thực, đời sống' }
+    { id: 'am-thuc', label: 'Ẩm thực, đời sống' },
+    { id: 'vui-choi', label: 'Vui chơi, giải trí' }
   ];
   var INTEREST_IDS = INTERESTS.map(function (item) { return item.id; });
   var scriptPromises = Object.create(null);

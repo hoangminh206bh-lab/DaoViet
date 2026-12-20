@@ -218,7 +218,7 @@ function verifyAllSurfacesAndSeo() {
     const dir = path.join(ROOT, 'dia-danh', region);
     for (const file of fs.readdirSync(dir).filter((name) => name.endsWith('.html'))) generated.push({ region, file, html: fs.readFileSync(path.join(dir, file), 'utf8') });
   }
-  assert.equal(generated.length, 26, 'all approved static detail SEO URLs should be generated');
+  assert.equal(generated.length, 30, 'all approved static detail SEO URLs should be generated');
   for (const item of generated) {
     assert.match(item.html, new RegExp('data-favorite-region="' + item.region + '"'));
     assert.match(item.html, /data-favorite-place-id="[a-z0-9-]+"/);
@@ -278,7 +278,7 @@ function verifyAllSurfacesAndSeo() {
   assert.match(homeStyles, /\.bar-menu-toggle \{ display:inline-flex;[^}]*width:48px; min-width:48px; min-height:48px;/, 'hamburger must have a 48px touch area');
   assert.match(homeStyles, /\.bar-nav a \{ width:100%; min-height:48px;/, 'collapsed menu links should have touch-friendly rows');
   assert.match(homeStyles, /@media \(min-width:901px\)[\s\S]*?\.bar-nav \{ display:flex; \}[\s\S]*?\.bar-menu-toggle \{ display:none; \}/, 'desktop should retain the full navigation and hide the hamburger');
-  console.log('PASS: featured, overview, dynamic details, all 26 SEO pages, footer disclosure order/divider, shared scripts, and responsive favorite styles are wired.');
+  console.log('PASS: featured, overview, dynamic details, all 30 SEO pages, footer disclosure order/divider, shared scripts, and responsive favorite styles are wired.');
 }
 
 verifyMigrationAndNoDuplicates();

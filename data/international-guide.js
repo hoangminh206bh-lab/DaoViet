@@ -9,38 +9,38 @@ window.DV_INTERNATIONAL = {
   ui: {
     en: {
       storageBlocked:'Storage is blocked; changes may only last while this page is open.', rightsNote:'The photo license does not establish separate rights in the work depicted.',
-      language:'Language', home:'Home', regions:'Destinations', title:'Vietnam, at your own pace', tagline:'From misty highlands to the coast', intro:'Discover 26 carefully selected places in Da Lat and Vung Tau. Find places you want to visit, save them and start planning your independent trip.',
+      language:'Language', home:'Home', regions:'Destinations', title:'Vietnam, at your own pace', tagline:'From misty highlands to the coast', intro:'Discover 30 carefully selected places in Da Lat and Vung Tau. Find places you want to visit, save them and start planning your independent trip.',
       explore:'Explore destinations', all:'All destinations', dalat:'Da Lat', vt:'Vung Tau', dalatDesc:'Pine forests, lakes, tea hills and heritage in the Central Highlands.', vtDesc:'Rocky headlands, beaches and the heritage of a coastal city.',
       places:'Places to visit', search:'Search destinations', searchPlaceholder:'Search in your language or Vietnamese…', noResults:'No matching places. Try another name.', count:'places', place:'Destination', localName:'Vietnamese name · useful for maps and signs', tip:'Before you go', details:'Full original article (Vietnamese)', map:'Find on Google Maps', mapNote:'Search by name, not a verified entrance or a road route.',
       add:'Add to trip planner', saved:'Saved', favorite:'Save to favorites', remove:'Remove from favorites', favorites:'Favorites', emptyFavorites:'No saved places yet.', storageNote:'Favorites are stored on this device only.', planner:'Trip planner', plannerDesc:'Build a day-by-day itinerary, reorder stops, enter your budget and open map links. The existing full planner is still in Vietnamese. Your selected place is carried into it.', openPlanner:'Open planner (Vietnamese)', plannerSteps:'Choose a destination and dates, pick interests, then generate or manually edit your days. The budget includes only known or entered amounts. Road distances, live hotel availability and current prices are not provided.', plannerNotice:'Planner controls and detailed source articles are currently in Vietnamese. This international guide is a concise translated edition, not a full translation of every tool.',
-      three:'Da Lat 3D journey', threeDesc:'An optional visual journey through Da Lat. Its controls and stories are in Vietnamese.', coast:'Coastal journey', coastDesc:'Explore Vung Tau as a peninsula through three perspectives, rather than a list of attractions.', coastOpen:'Open coastal experience (Vietnamese)', threeOpen:'Open 3D experience (Vietnamese)', ridge:'Hills and headlands', ridgeDesc:'See the relationship between Nho Mountain and the rocky cape.', shore:'Two sides of the coast', shoreDesc:'Compare the open eastern beach and the sheltered western bay.', heritage:'Coastal heritage', heritageDesc:'Compare the village worship spaces and the hillside villa.', fullCoast:'See all nine Vung Tau destinations', noRoute:'The themes are for exploration, not verified driving or walking routes.',
+      three:'Da Lat 3D journey', threeDesc:'An optional visual journey through Da Lat. Its controls and stories are in Vietnamese.', coast:'Coastal journey', coastDesc:'Explore Vung Tau as a peninsula through three perspectives, rather than a list of attractions.', coastOpen:'Open coastal experience (Vietnamese)', threeOpen:'Open 3D experience (Vietnamese)', ridge:'Hills and headlands', ridgeDesc:'See the relationship between Nho Mountain and the rocky cape.', shore:'Two sides of the coast', shoreDesc:'Compare the open eastern beach and the sheltered western bay.', heritage:'Coastal heritage', heritageDesc:'Compare the village worship spaces and the hillside villa.', fullCoast:'See all eleven Vung Tau destinations', noRoute:'The themes are for exploration, not verified driving or walking routes.',
       sources:'Photo credits and sources', heroCredits:'Cover photos', photoNote:'Photos reused from the original catalog; archival images may not show current conditions.', check:'Check current opening hours, fees, weather and access directly before travelling.', back:'Back', contact:'Contact Dạo Việt (Vietnamese)', motto:'Travel slowly, look closely.', switchOriginal:'Vietnamese original', unknown:'Destination not found. Return to the destination list.', noData:'The destination catalog could not load. Reload or open the Vietnamese site.', countResults:'Matching places'
     },
     'zh-Hans': {
       storageBlocked:'浏览器已禁止本地存储，修改可能仅在当前页面有效。', rightsNote:'照片许可不代表已取得照片中艺术作品的独立授权。',
-      language:'语言',home:'首页',regions:'目的地',title:'按自己的节奏探索越南',tagline:'从云雾高原到海滨',intro:'探索大叻与头顿的26处精选景点，挑选心仪地点、收藏并规划自由行。',
+      language:'语言',home:'首页',regions:'目的地',title:'按自己的节奏探索越南',tagline:'从云雾高原到海滨',intro:'探索大叻与头顿的30处精选景点，挑选心仪地点、收藏并规划自由行。',
       explore:'探索目的地',all:'全部目的地',dalat:'大叻',vt:'头顿',dalatDesc:'中央高原的松林、湖泊、茶山与文化遗产。',vtDesc:'岩石海角、海滩与海滨城市的历史遗产。',
       places:'必访景点',search:'搜索景点',searchPlaceholder:'输入中文、英文或越南语地名…',noResults:'没有匹配的景点，请尝试其他名称。',count:'处景点',place:'景点',localName:'越南语地名 · 方便查地图和路标',tip:'出发前须知',details:'越南语完整原文',map:'在 Google 地图搜索',mapNote:'按地名搜索，并非已核实的入口或道路路线。',
       add:'添加到行程规划',saved:'已收藏',favorite:'收藏景点',remove:'取消收藏',favorites:'收藏夹',emptyFavorites:'暂无收藏。',storageNote:'收藏仅保存在此设备。',planner:'行程规划',plannerDesc:'逐天安排景点、调整顺序、输入预算并打开地图链接。现有完整规划工具仍为越南语，所选景点可带入其中。',openPlanner:'打开规划工具（越南语）',plannerSteps:'选择目的地、日期和兴趣，再生成或手动编辑行程。预算仅统计已有数据或自行输入的金额；不提供道路距离、实时房态或实时价格。',plannerNotice:'目前规划工具和详细原文仍为越南语。本国际指南提供精简译文，并非所有功能的完整翻译。',
-      three:'大叻 3D 之旅',threeDesc:'可选的大叻视觉之旅，操作界面和故事使用越南语。',coast:'海滨探访之旅',coastDesc:'从三个角度认识头顿半岛，而非逐个浏览景点列表。',coastOpen:'打开海滨体验（越南语）',threeOpen:'打开 3D 体验（越南语）',ridge:'山丘与海角',ridgeDesc:'观察小山与岩石海角之间的关系。',shore:'两侧海岸',shoreDesc:'比较开阔的东侧海滩与西侧海湾。',heritage:'海滨历史遗产',heritageDesc:'对比渔村祭祀空间与山坡别墅。',fullCoast:'查看头顿全部九处景点',noRoute:'主题仅用于探索，不是经过核实的驾车或步行路线。',
+      three:'大叻 3D 之旅',threeDesc:'可选的大叻视觉之旅，操作界面和故事使用越南语。',coast:'海滨探访之旅',coastDesc:'从三个角度认识头顿半岛，而非逐个浏览景点列表。',coastOpen:'打开海滨体验（越南语）',threeOpen:'打开 3D 体验（越南语）',ridge:'山丘与海角',ridgeDesc:'观察小山与岩石海角之间的关系。',shore:'两侧海岸',shoreDesc:'比较开阔的东侧海滩与西侧海湾。',heritage:'海滨历史遗产',heritageDesc:'对比渔村祭祀空间与山坡别墅。',fullCoast:'查看头顿全部十一处景点',noRoute:'主题仅用于探索，不是经过核实的驾车或步行路线。',
       sources:'图片署名与来源',heroCredits:'封面照片',photoNote:'照片来自原始景点资料库；历史照片可能与当前情况不同。',check:'出行前请自行确认开放时间、门票、天气和入口。',back:'返回',contact:'联系 Dạo Việt（越南语）',motto:'慢慢走，仔细看。',switchOriginal:'越南语原版',unknown:'未找到景点，请返回景点列表。',noData:'景点资料加载失败，请重新加载或打开越南语网站。',countResults:'匹配景点'
     },
     ko: {
       storageBlocked:'브라우저가 저장을 차단하여 변경 사항이 이 페이지에서만 유지될 수 있습니다.', rightsNote:'사진 라이선스는 사진 속 작품에 대한 별도의 권리를 보장하지 않습니다.',
-      language:'언어',home:'홈',regions:'여행지',title:'나만의 속도로 만나는 베트남',tagline:'안개 낀 고원에서 바닷가까지',intro:'달랏과 붕따우의 엄선된 26곳을 둘러보고, 가고 싶은 장소를 저장해 자유여행을 준비하세요.',
+      language:'언어',home:'홈',regions:'여행지',title:'나만의 속도로 만나는 베트남',tagline:'안개 낀 고원에서 바닷가까지',intro:'달랏과 붕따우의 엄선된 30곳을 둘러보고, 가고 싶은 장소를 저장해 자유여행을 준비하세요.',
       explore:'여행지 둘러보기',all:'모든 여행지',dalat:'달랏',vt:'붕따우',dalatDesc:'중부 고원의 소나무 숲, 호수, 차밭과 문화유산.',vtDesc:'바위 곶, 해변, 그리고 해안 도시의 역사.',
       places:'가볼 만한 곳',search:'여행지 검색',searchPlaceholder:'한국어 또는 베트남어 지명 검색…',noResults:'일치하는 장소가 없습니다. 다른 이름을 검색해 보세요.',count:'곳',place:'여행지',localName:'베트남어 지명 · 지도와 표지판 확인용',tip:'방문 전 확인',details:'베트남어 원문 전체 보기',map:'Google 지도에서 검색',mapNote:'이름으로 검색하며, 확인된 입구나 도로 경로가 아닙니다.',
       add:'여행 일정에 추가',saved:'저장됨',favorite:'즐겨찾기 추가',remove:'즐겨찾기 삭제',favorites:'즐겨찾기',emptyFavorites:'저장한 장소가 없습니다.',storageNote:'즐겨찾기는 이 기기에만 저장됩니다.',planner:'여행 일정 계획',plannerDesc:'날짜별 일정을 만들고 장소 순서를 변경하며 예산을 입력하고 지도 링크를 엽니다. 기존 전체 계획 도구는 아직 베트남어이며 선택한 장소가 전달됩니다.',openPlanner:'계획 도구 열기 (베트남어)',plannerSteps:'목적지와 날짜, 관심사를 선택한 후 일정을 생성하거나 직접 편집하세요. 예산은 확인되거나 입력한 금액만 합산합니다. 도로 거리, 실시간 숙소 공실이나 가격은 제공하지 않습니다.',plannerNotice:'일정 계획 도구와 상세 원문은 현재 베트남어입니다. 국제판은 간략한 번역 가이드이며 모든 기능의 완전한 번역은 아닙니다.',
-      three:'달랏 3D 여행',threeDesc:'선택형 달랏 시각 여행입니다. 조작과 이야기 내용은 베트남어입니다.',coast:'해안 탐방',coastDesc:'관광지 목록이 아니라 세 가지 시선으로 붕따우 반도를 살펴보세요.',coastOpen:'해안 체험 열기 (베트남어)',threeOpen:'3D 체험 열기 (베트남어)',ridge:'산과 바위 곶',ridgeDesc:'누이뇨 산과 바위 곶의 관계를 살펴보세요.',shore:'두 해안',shoreDesc:'동쪽의 열린 해변과 서쪽의 만을 비교하세요.',heritage:'해안 도시의 유산',heritageDesc:'어촌의 제례 공간과 언덕의 별장을 비교하세요.',fullCoast:'붕따우 9곳 모두 보기',noRoute:'테마는 탐방을 위한 것으로 확인된 차량 또는 도보 경로가 아닙니다.',
+      three:'달랏 3D 여행',threeDesc:'선택형 달랏 시각 여행입니다. 조작과 이야기 내용은 베트남어입니다.',coast:'해안 탐방',coastDesc:'관광지 목록이 아니라 세 가지 시선으로 붕따우 반도를 살펴보세요.',coastOpen:'해안 체험 열기 (베트남어)',threeOpen:'3D 체험 열기 (베트남어)',ridge:'산과 바위 곶',ridgeDesc:'누이뇨 산과 바위 곶의 관계를 살펴보세요.',shore:'두 해안',shoreDesc:'동쪽의 열린 해변과 서쪽의 만을 비교하세요.',heritage:'해안 도시의 유산',heritageDesc:'어촌의 제례 공간과 언덕의 별장을 비교하세요.',fullCoast:'붕따우 11곳 모두 보기',noRoute:'테마는 탐방을 위한 것으로 확인된 차량 또는 도보 경로가 아닙니다.',
       sources:'사진 출처 및 저작자',heroCredits:'표지 사진',photoNote:'기존 자료의 사진을 사용합니다. 과거 사진은 현재와 다를 수 있습니다.',check:'여행 전 운영 시간, 요금, 날씨와 출입 가능 여부를 직접 확인하세요.',back:'뒤로',contact:'Dạo Việt 문의 (베트남어)',motto:'천천히 걷고 자세히 바라보기.',switchOriginal:'베트남어 원본',unknown:'장소를 찾을 수 없습니다. 목록으로 돌아가세요.',noData:'여행지 자료를 불러오지 못했습니다. 새로고침하거나 베트남어 사이트를 열어 주세요.',countResults:'검색 결과'
     },
     ja: {
       storageBlocked:'ブラウザーが保存をブロックしているため、変更はこのページを開いている間だけ有効な場合があります。', rightsNote:'写真のライセンスは、写っている作品に関する別個の権利を保証するものではありません。',
-      language:'言語',home:'ホーム',regions:'旅行先',title:'自分のペースでベトナムへ',tagline:'霧の高原から海辺へ',intro:'ダラットとブンタウの厳選26スポットを巡り、気になる場所を保存して個人旅行を計画しましょう。',
+      language:'言語',home:'ホーム',regions:'旅行先',title:'自分のペースでベトナムへ',tagline:'霧の高原から海辺へ',intro:'ダラットとブンタウの厳選30スポットを巡り、気になる場所を保存して個人旅行を計画しましょう。',
       explore:'旅行先を探す',all:'すべての旅行先',dalat:'ダラット',vt:'ブンタウ',dalatDesc:'中部高原の松林、湖、茶畑と文化遺産。',vtDesc:'岩の岬、ビーチ、海辺の街の歴史。',
       places:'おすすめスポット',search:'スポットを検索',searchPlaceholder:'日本語またはベトナム語の地名で検索…',noResults:'一致するスポットがありません。別の名前で検索してください。',count:'スポット',place:'スポット',localName:'ベトナム語の地名 · 地図や標識の確認用',tip:'訪問前の注意',details:'詳しい原文（ベトナム語）',map:'Google マップで検索',mapNote:'地名で検索します。確認済みの入口や道路経路ではありません。',
       add:'旅程に追加',saved:'保存済み',favorite:'お気に入りに追加',remove:'お気に入りから削除',favorites:'お気に入り',emptyFavorites:'保存したスポットはありません。',storageNote:'お気に入りはこの端末のみに保存します。',planner:'旅程プランナー',plannerDesc:'日別の旅程を作成し、順序や予算を調整し、地図リンクを開けます。既存の詳細プランナーは現在ベトナム語ですが、選択した場所を引き継ぎます。',openPlanner:'プランナーを開く（ベトナム語）',plannerSteps:'旅行先、日数、興味を選び、旅程を提案させるか手動で編集します。予算には確認済み・入力済みの金額のみを含めます。道路距離、宿泊施設の空室や最新価格は提供しません。',plannerNotice:'現在、詳細プランナーと記事原文はベトナム語です。この国際版は要点を翻訳したガイドであり、すべての機能の完全な翻訳ではありません。',
-      three:'ダラット 3D の旅',threeDesc:'ダラットの任意のビジュアル体験です。操作と解説はベトナム語です。',coast:'海辺の散策',coastDesc:'観光地の一覧ではなく、三つの視点でブンタウ半島を見つめます。',coastOpen:'海辺の体験を開く（ベトナム語）',threeOpen:'3D 体験を開く（ベトナム語）',ridge:'山と岩の岬',ridgeDesc:'ヌイニョ山と岩の岬のつながりを眺めます。',shore:'二つの海岸',shoreDesc:'東の開けた海岸と西の湾を比較します。',heritage:'海辺の歴史遺産',heritageDesc:'漁村の信仰施設と丘の別荘の違いを見つけます。',fullCoast:'ブンタウの全9スポットを見る',noRoute:'テーマは探索のためのもので、確認済みの車・徒歩ルートではありません。',
+      three:'ダラット 3D の旅',threeDesc:'ダラットの任意のビジュアル体験です。操作と解説はベトナム語です。',coast:'海辺の散策',coastDesc:'観光地の一覧ではなく、三つの視点でブンタウ半島を見つめます。',coastOpen:'海辺の体験を開く（ベトナム語）',threeOpen:'3D 体験を開く（ベトナム語）',ridge:'山と岩の岬',ridgeDesc:'ヌイニョ山と岩の岬のつながりを眺めます。',shore:'二つの海岸',shoreDesc:'東の開けた海岸と西の湾を比較します。',heritage:'海辺の歴史遺産',heritageDesc:'漁村の信仰施設と丘の別荘の違いを見つけます。',fullCoast:'ブンタウの全11スポットを見る',noRoute:'テーマは探索のためのもので、確認済みの車・徒歩ルートではありません。',
       sources:'写真のクレジットと出典',heroCredits:'カバー写真',photoNote:'元の資料の写真を使用しています。過去の写真は現在の様子と異なる場合があります。',check:'出発前に営業時間、料金、天候、入口を直接ご確認ください。',back:'戻る',contact:'Dạo Việt へのお問い合わせ（ベトナム語）',motto:'ゆっくり歩き、じっくり見る。',switchOriginal:'ベトナム語の原版',unknown:'スポットが見つかりません。旅行先一覧へ戻ってください。',noData:'旅行先の情報を読み込めませんでした。再読み込みするかベトナム語版を開いてください。',countResults:'検索結果'
     }
   },
@@ -171,6 +171,34 @@ window.DV_INTERNATIONAL = {
       'zh-Hans':['龙山大会馆','龙山岛上依山而建的社区建筑群，始建于 1910 至 1929 年，至今仍用于祭祀。','着装庄重，拍摄祭祀区域前先征得同意，并现场确认开放时间。'],
       ko:['롱선 대가옥','롱선 섬 언덕에 1910~1929년에 조성된 공동체 건축군으로 지금도 제례 공간으로 사용됩니다.','단정한 복장을 갖추고 제례 공간 촬영 전에 양해를 구하며, 운영 시간은 현장에서 확인하세요.'],
       ja:['ロンソン大邸宅','ロンソン島の丘に1910〜1929年に築かれた共同体の建物群で、現在も祭祀の場として使われています。','服装を整え、祭祀空間の撮影は事前に許可を求め、開館時間は現地で確認してください。']
+    },
+    'thac-prenn':{
+      vi: ["Thác Prenn"],
+      en:['Prenn Falls','A waterfall over a wide rock face at the foot of Prenn Pass, at the southern gateway to Da Lat.','Hours and tickets differ between sources; check the operator’s notices before setting out.'],
+      'zh-Hans':['普伦瀑布','位于大叻南侧门户、普伦山口脚下的岩壁瀑布。','开放时间与票价各来源不一致；出发前请查看管理单位公告。'],
+      ko:['프렌 폭포','달랏 남쪽 관문, 프렌 고개 아래의 넓은 암벽 폭포입니다.','운영 시간과 요금은 자료마다 다르니 출발 전에 관리 기관 공지를 확인하세요.'],
+      ja:['プレン滝','ダラット南の入口、プレン峠の麓にある広い岩壁の滝です。','開園時間と料金は資料により異なります。出発前に管理者の告知を確認してください。']
+    },
+    'thung-lung-vang':{
+      vi: ["Thung lũng Vàng"],
+      en:['Golden Valley','Pine forest, a lake and walking paths in the Dankia–Suoi Vang area, outside central Da Lat.','Allow for travel time; ask on site about paths and hours instead of following informal trails.'],
+      'zh-Hans':['金色山谷','位于大叻市郊丹基亚—金溪一带，松林、湖水与步道相连。','请预留交通时间；路线与时间现场询问，不要走自发小径。'],
+      ko:['황금 계곡','달랏 외곽 단키아–수오이방 일대의 소나무 숲과 호수, 산책로입니다.','이동 시간을 넉넉히 두고, 임의 샛길 대신 현장에서 길과 시간을 확인하세요.'],
+      ja:['ゴールデンバレー','ダラット郊外ダンキア・スオイヴァン周辺の松林、湖、散策路です。','移動時間を見込み、勝手道ではなく現地で道と時間を尋ねてください。']
+    },
+    'ho-may-park':{
+      vi: ["Hồ Mây Park"],
+      en:['Ho May Park','A cable car from Tran Phu Street up Nui Lon, with views over Vung Tau and ticketed attractions.','Ticket types, height limits and hours vary; check the official ticket page and ask on site.'],
+      'zh-Hans':['湖云乐园','从陈富路乘缆车上大山，可俯瞰头顿并体验需购票的游乐项目。','票种、身高限制与时间会变动；请看官方票务页面并现场确认。'],
+      ko:['호마이 파크','쩐푸 거리에서 케이블카로 누이런 산에 올라 붕따우를 내려다보고 유료 놀이 시설을 이용하는 곳입니다.','권종과 신장 제한, 시간이 달라지므로 공식 권종 페이지를 보고 현장에서 확인하세요.'],
+      ja:['ホーメイ・パーク','チャン・フー通りからケーブルカーでヌイロン山へ上がり、ブンタウを見下ろしながら有料の遊戯施設も楽しめます。','券種・身長制限・時間は変わります。公式の券ページを見て現地で確認してください。']
+    },
+    'thich-ca-phat-dai':{
+      vi: ["Thích Ca Phật Đài"],
+      en:['Thich Ca Phat Dai','A Buddhist complex on the slopes of Nui Lon, built from 1961 and inaugurated in 1963.','Dress respectfully, keep quiet at worship areas and confirm opening times on site.'],
+      'zh-Hans':['释迦佛台','位于大山山坡的佛教建筑群，自 1961 年兴建、1963 年落成。','着装庄重，礼拜区保持安静，开放时间请现场确认。'],
+      ko:['틱까팟다이','누이런 산비탈에 1961년 착공해 1963년 완공된 불교 건축군입니다.','단정한 복장을 갖추고 예배 구역에서는 조용히 하며, 개방 시간은 현장에서 확인하세요.'],
+      ja:['ティックカー・ファットダイ','ヌイロン山の斜面に1961年に着工し1963年に落成した仏教施設です。','服装を整え、礼拝エリアでは静かにし、開門時間は現地で確認してください。']
     },
     'bai-sau':{
       vi: ["Bãi Sau"],

@@ -1,0 +1,570 @@
+DẠO VIỆT — GÓI 02: BÀN GIAO TRỰC TIẾP CHO ARENA (20/12/2026)
+Đợt 2: 4 địa danh mới, 2 Đà Lạt + 2 Vũng Tàu, và ảnh bìa cáp treo còn thiếu trong Gói 01.
+Nếu PR #35 vẫn đang có 26 địa danh (17+9), sau nhập thành 30 (19+11), sitemap dự kiến 37 URL nếu không đổi phạm vi khác. Phải lấy số từ dữ liệu thực tế, không giả định HEAD hay sửa số mù.
+1. Làm trên nhánh arena/64b563e4-daoviet hiện tại, cập nhật PR #35 nếu vẫn mở, không merge/push main khi chưa có duyệt đợt này. Kiểm trạng thái refs trước khi sửa, giữ checkpoint.
+2. Đọc JSON dưới đây như gói biên tập tương tự Gói 01; ĐÂY KHÔNG PHẢI JSON đã validate theo schema dao-viet.place-package/1. Chuyển sang schema thực tế, validate, giữ slug/ID không trùng, map interests/nhóm theo taxonomy thực tế. Nếu chưa có nhóm Vui chơi và giải trí ở Vũng Tàu, tạo nhóm mới và dịch đủ; không tạo nhóm mới chỉ để cân số. Không ghi đè dữ liệu 26 điểm hiện có.
+3. 5 WebP gửi rời, không ZIP; đặt đúng thư mục ảnh của repo và ghi công/nguồn/giấy phép. Kiểm filename, dimensions, SHA-256; tất cả ảnh mới đã tải JPG gốc, chuyển WebP, mở xem bằng mắt, kiểm decode và hash. Các ảnh đều là ảnh tư liệu 2011–2015 (ngày chụp Thung lũng Vàng chưa biết, đăng 2013); không phải ảnh hiện trạng năm 2026. Không cắt/xóa chữ, không sửa nội dung. Không thay ảnh khác ngầm. Ảnh Thích Ca là cổng chụp có băng rôn 2014, ghi chú rõ; nếu không đáp ứng chuẩn thị giác hoặc quyền riêng của chủ thể, giữ địa danh chờ duyệt ảnh, không đưa công khai bằng ảnh tạm. Ảnh Hồ Mây là cáp treo, không phải ảnh rộng hiện trạng công viên.
+4. Ảnh thứ 5 là cap-treo-da-lat-bia.webp của Gói 01 (hash khớp gói gốc); khôi phục bìa cho ID cap-treo-da-lat, không thêm thành địa danh mới. Đối chiếu metadata nguyên bản trong repairGoi01.
+5. Tọa độ đều là điểm tham khảo có nguồn, không phải tọa độ cửa vào và không gán verified. Dùng mapSearch để tìm đích chỉ đường; không nhầm vị trí công viên trên Núi Lớn với ga dưới. Không thêm pin flycam hoặc cảnh 3D cho địa danh mới; giữ tour 15 điểm, bản đồ ảnh, animation, trang chủ, ngôn ngữ và planner hiện có. Không đưa hành trình ven biển/tour Vũng Tàu cũ trở lại sitemap.
+6. Hoàn thiện 5 ngôn ngữ: đã gợi ý tên/lead 4 bản dịch nhưng CHƯA dịch toàn bộ đoạn dài, caption, alt, facts và UI động. Arena dịch nốt, rà tự nhiên, không tự thêm dữ kiện; giữ tiếng Việt khi trở lại và tránh MutationObserver loop. Đảm bảo bài dài dịch thật, trang động và trang sinh lại vẫn dịch. Nguồn/ghi công giữ tên gốc.
+7. Chỉ hiển thị thông tin giờ/giá có nguồn và ngày đối chiếu. Hồ Mây có bảng giá 2026 nhưng giá thay đổi theo vé, chiều cao và khuyến mãi; không tự đưa vào tổng dự toán. Chỗ thiếu giờ/vé: để null, hiện hướng dẫn kiểm tra trước khi đi, không dùng 0đ. Không kết luận đang mở tại thời điểm thực tế vì chưa gọi hoặc đi thực địa.
+8. Tích hợp từng vùng trọn gói: trang chi tiết + sitemap/canonical + danh mục + tìm kiếm/nhóm + yêu thích + planner thủ công/tự động + bộ dịch + fallback khi tắt JS; kiểm 320/390/1366 hoặc 1440, nav/back, 5 ngôn ngữ, lỗi JS/404, no horizontal overflow, regression 3D và map. Kiểm toàn bộ ảnh trong gói, chỉ commit các file cần thiết. Chưa phát hành nếu có lỗi. Báo commit/PR, PASS/FAIL thật, link preview và thiếu sót. Không tuyên bố đã test thiết bị thật nếu chỉ browser giả lập.
+9. Vạn Thành và Xóm Lưới tạm chưa đưa vào vì thiếu ảnh đúng địa danh có quyền tái sử dụng. Đây là thay thế chủ động bằng Thung lũng Vàng và Thích Ca Phật Đài. Để đợt sau nghiên cứu nhóm ẩm thực và vui chơi. Không triển khai vùng mới.
+===== dia-danh.json =====
+{
+  "kind": "du-lieu-bien-tap-cho-Arena",
+  "dateChecked": "2026-12-20",
+  "regions": [
+    "dalat",
+    "vung-tau"
+  ],
+  "integrationStatus": "chua-tich-hop",
+  "places": [
+    {
+      "id": "thac-prenn",
+      "regionId": "dalat",
+      "name": "Thác Prenn",
+      "suggestedGroup": "Thiên nhiên và ngoài trời",
+      "interests": [
+        "thien-nhien",
+        "chup-anh"
+      ],
+      "summary": "Dưới chân đèo Prenn, dòng nước trải qua vách đá và rừng cây tạo nên một khoảng dừng khác với những con phố trên cao nguyên.",
+      "sections": [
+        {
+          "heading": "Điểm khác biệt",
+          "paragraphs": [
+            "Thác nằm ở cửa ngõ phía nam Đà Lạt, gần chân đèo Prenn. Cảnh nước đổ qua vách đá rộng là điểm chính để quan sát, chụp ảnh và cảm nhận địa hình cao nguyên.",
+            "Trong khu vực còn có Đền thờ Âu Lạc, gắn với hoạt động tưởng niệm các Vua Hùng. Đây là một góc văn hóa bổ sung, không nên nhầm với các khu vui chơi hay dịch vụ nghỉ dưỡng."
+          ]
+        },
+        {
+          "heading": "Gợi ý tham quan",
+          "paragraphs": [
+            "Nên dành một chặng riêng để ngắm thác, chọn khu vực và lối tham quan được phép mở. Không coi ảnh năm 2015 là hiện trạng của khu du lịch hôm nay.",
+            "Kiểm tra thông báo của đơn vị quản lý trước khi khởi hành; giờ, vé và lối vào có thể thay đổi. Có thể cân nhắc ghép với một điểm ở phía nam Đà Lạt, nhưng hãy kiểm tra đường đi thực tế."
+          ]
+        }
+      ],
+      "location": {
+        "address": "Khu vực chân đèo Prenn, Lâm Đồng",
+        "coordinates": {
+          "latitude": 11.87652,
+          "longitude": 108.4701,
+          "kind": "attraction_reference",
+          "source": "https://mapcarta.com/N4096525696",
+          "notAnEntrance": true,
+          "verification": "source-backed",
+          "note": "OSM node 4096525696, vị trí dòng thác; không dùng làm tọa độ cổng/bãi xe."
+        },
+        "mapSearch": "Thác Prenn, Đà Lạt"
+      },
+      "visitorInfo": {
+        "hours": null,
+        "price": null,
+        "checkedOn": "2026-12-20",
+        "note": "Nguồn cổng Đà Lạt và Festival Hoa ghi giờ khác nhau. Không đặt giờ/giá cố định hoặc tự động cộng vé; chưa xác nhận các dịch vụ hiện tại."
+      },
+      "references": [
+        {
+          "title": "Cổng du lịch Đà Lạt",
+          "url": "https://dalat.vn/en/thacprenn",
+          "scope": "Vị trí, bối cảnh thác; thông tin giá/giờ có thể cũ",
+          "accessedOn": "2026-12-20"
+        },
+        {
+          "title": "Festival Hoa Đà Lạt – thông tin cần biết",
+          "url": "https://festivalhoadalat.lamdong.gov.vn/thong-tin-can-biet/",
+          "scope": "Danh sách điểm du lịch; giờ khác cổng Đà Lạt",
+          "accessedOn": "2026-12-20"
+        },
+        {
+          "title": "Công an tỉnh Lâm Đồng",
+          "url": "https://congan.lamdong.gov.vn/dam-bao-an-ninh-an-toan-le-hoi-gio-to-hung-vuong-tai-den-tho-au-lac-N5946.aspx",
+          "scope": "Hoạt động lễ tại Đền thờ Âu Lạc năm 2026",
+          "accessedOn": "2026-12-20"
+        },
+        {
+          "title": "Mapcarta / OpenStreetMap",
+          "url": "https://mapcarta.com/N4096525696",
+          "scope": "Điểm tham khảo của thác; OSM node 4096525696",
+          "accessedOn": "2026-12-20"
+        }
+      ],
+      "images": [
+        {
+          "role": "cover",
+          "file": "anh/thac-prenn-bia.webp",
+          "width": 1600,
+          "height": 1063,
+          "bytes": 205716,
+          "sha256": "297007513928ed7230a4e15e43bcc6f555c3d9f5a1ccf527e60550cf4b22f925",
+          "sourceImageName": "Thác Prenn, 062015.jpg",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Th%C3%A1c_Prenn%2C_062015.jpg",
+          "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Th%C3%A1c_Prenn%2C_062015.jpg",
+          "sourceFileDimensions": [
+            2456,
+            1632
+          ],
+          "downloadedInputDimensions": [
+            2456,
+            1632
+          ],
+          "originalSha1": "9f3762d02c33d22b0eef6b8bb4c15ef3bc08ab59",
+          "author": "Prenn",
+          "captureDate": "2015-06-10",
+          "originalUploadDate": null,
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "alt": "Dòng thác Prenn đổ từ vách đá dưới tán cây.",
+          "note": "Ảnh tư liệu năm 2015, không xác nhận hiện trạng công trình hay lối đi.",
+          "changes": "Chuyển JPG gốc thành WebP, cạnh dài 1600 px, giữ tỷ lệ và toàn khung; không chỉnh màu, không xóa chữ.",
+          "rightsNote": "Giấy phép của ảnh được đối chiếu ở hồ sơ Commons; giữ nguyên ghi công và giấy phép tương ứng cho ảnh dẫn xuất; không suy ra quyền độc lập của chủ thể trong ảnh."
+        }
+      ],
+      "translations": {
+        "en": {
+          "name": "Prenn Falls",
+          "lead": "At the foot of Prenn Pass, water flows over a wide rock face framed by forest."
+        },
+        "zh-Hans": {
+          "name": "普伦瀑布",
+          "lead": "普伦山口脚下，水流越过岩壁，四周林木环绕。"
+        },
+        "ko": {
+          "name": "프렌 폭포",
+          "lead": "프렌 고개 아래, 숲으로 둘러싸인 넓은 암벽을 따라 물이 떨어집니다."
+        },
+        "ja": {
+          "name": "プレン滝",
+          "lead": "プレン峠の麓で、森に囲まれた広い岩壁を水が流れ落ちます。"
+        }
+      },
+      "planner": {
+        "suggestedDurationMinutes": 90,
+        "durationNote": "Ước lượng biên tập để người dùng điều chỉnh; không phải thời gian đo/giờ hoạt động.",
+        "admissionPrice": null,
+        "tour": false,
+        "photoMapPin": null
+      },
+      "verification": {
+        "status": "source-backed",
+        "checkedOn": "2026-12-20",
+        "note": "Đối chiếu nguồn công khai, chưa đi thực địa; tọa độ tham khảo không phải cổng."
+      }
+    },
+    {
+      "id": "thung-lung-vang",
+      "regionId": "dalat",
+      "name": "Thung lũng Vàng",
+      "suggestedGroup": "Thiên nhiên và ngoài trời",
+      "interests": [
+        "thien-nhien",
+        "yen-tinh",
+        "chup-anh"
+      ],
+      "summary": "Ở vùng Đankia – Suối Vàng, rừng thông và mặt nước tạo thành một không gian dạo chơi giữa cảnh quan cao nguyên.",
+      "sections": [
+        {
+          "heading": "Điểm khác biệt",
+          "paragraphs": [
+            "Thung lũng Vàng nằm về phía tây bắc trung tâm Đà Lạt, gần khu vực Đankia – Suối Vàng. Cảnh quan kết hợp rừng thông, hồ nước và những khoảng vườn được bố trí trong khu du lịch.",
+            "Điểm đáng chú ý là sự tương phản giữa thân thông, mặt hồ và những lối dạo. Khác với hồ Xuân Hương trong đô thị, nơi này thích hợp cho một chặng ngắm thiên nhiên ở vùng rìa."
+          ]
+        },
+        {
+          "heading": "Gợi ý tham quan",
+          "paragraphs": [
+            "Dành thời gian đi bộ trong phạm vi đón khách. Không mặc định đường đến cây thông cô đơn, đồi cỏ hồng hay bờ hồ tự phát là một phần của khu tham quan.",
+            "Do nằm ngoài trung tâm, nên dự trù thời gian di chuyển và xem lại điều kiện đường sá, giờ nhận khách, giá vé trước chuyến đi."
+          ]
+        }
+      ],
+      "location": {
+        "address": "Khu vực Đankia – Suối Vàng, Lâm Đồng",
+        "coordinates": {
+          "latitude": 12.00631,
+          "longitude": 108.38094,
+          "kind": "attraction_reference",
+          "source": "https://commons.wikimedia.org/wiki/Category:Golden_Valley,_Da_Lat",
+          "notAnEntrance": true,
+          "verification": "source-backed",
+          "note": "Tọa độ đại diện khu du lịch theo Commons category (12°00′22.7″N, 108°22′51.4″E); không phải cổng. Không dùng OSM node 4293297115 vì đó là artwork."
+        },
+        "mapSearch": "Khu du lịch Thung lũng Vàng, Đà Lạt"
+      },
+      "visitorInfo": {
+        "hours": null,
+        "price": null,
+        "checkedOn": "2026-12-20",
+        "note": "Chưa xác nhận lịch mở và biểu giá hiện hành; không ghép điểm ngoài trung tâm vào một tuyến đi bộ."
+      },
+      "references": [
+        {
+          "title": "Cổng du lịch Đà Lạt",
+          "url": "https://dalat.vn/vi/thunglungvang",
+          "scope": "Đọc kết quả lập chỉ mục về vị trí và loại hình; mở lại không thành công trong lượt này",
+          "accessedOn": "2026-12-20"
+        },
+        {
+          "title": "Go Vietnam Travel",
+          "url": "https://govietnam.travel/destination/vang-valley/",
+          "scope": "Cảnh quan, vị trí khu Đankia – Suối Vàng",
+          "accessedOn": "2026-12-20"
+        },
+        {
+          "title": "Wikimedia Commons – Golden Valley, Da Lat",
+          "url": "https://commons.wikimedia.org/wiki/Category:Golden_Valley,_Da_Lat",
+          "scope": "Tọa độ tham khảo khu du lịch; không phải lối vào",
+          "accessedOn": "2026-12-20"
+        }
+      ],
+      "images": [
+        {
+          "role": "cover",
+          "file": "anh/thung-lung-vang-bia.webp",
+          "width": 1600,
+          "height": 1200,
+          "bytes": 281888,
+          "sha256": "2e7f343be463d5b714381a81ee388b7dacd4f9ff30c92cf2e6dd7b5f58a8a559",
+          "sourceImageName": "Thung lũng vàng.jpg",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thung_l%C5%A9ng_v%C3%A0ng.jpg",
+          "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/25/Thung_l%C5%A9ng_v%C3%A0ng.jpg",
+          "sourceFileDimensions": [
+            2816,
+            2112
+          ],
+          "downloadedInputDimensions": [
+            2816,
+            2112
+          ],
+          "originalSha1": "d3946c157deace6220f6def9250fca875bdd3f7b",
+          "author": "Nhà khoa học (Wikipedia tiếng Việt)",
+          "captureDate": null,
+          "originalUploadDate": "2013-07-20",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "alt": "Hồ nước, hàng thông và các lối dạo ở Thung lũng Vàng.",
+          "note": "Ảnh tư liệu đăng năm 2013, chưa xác định ngày chụp; không mô tả dịch vụ đang mở.",
+          "changes": "Chuyển JPG gốc thành WebP, cạnh dài 1600 px, giữ tỷ lệ và toàn khung; không chỉnh màu, không xóa chữ.",
+          "rightsNote": "Giấy phép của ảnh được đối chiếu ở hồ sơ Commons; giữ nguyên ghi công và giấy phép tương ứng cho ảnh dẫn xuất; không suy ra quyền độc lập của chủ thể trong ảnh."
+        }
+      ],
+      "translations": {
+        "en": {
+          "name": "Golden Valley",
+          "lead": "Pine forests and water shape a leisurely landscape near the Dankia–Suoi Vang area."
+        },
+        "zh-Hans": {
+          "name": "金色山谷",
+          "lead": "在丹基亚—金溪一带，松林与湖水构成适合漫步的高原景观。"
+        },
+        "ko": {
+          "name": "황금 계곡",
+          "lead": "단키아–수오이방 일대의 소나무 숲과 물길이 여유로운 산책 풍경을 만듭니다."
+        },
+        "ja": {
+          "name": "ゴールデンバレー",
+          "lead": "ダンキア・スオイヴァン周辺の松林と水辺が、ゆっくり散策できる風景をつくります。"
+        }
+      },
+      "planner": {
+        "suggestedDurationMinutes": 120,
+        "durationNote": "Ước lượng biên tập để người dùng điều chỉnh; không phải thời gian đo/giờ hoạt động.",
+        "admissionPrice": null,
+        "tour": false,
+        "photoMapPin": null
+      },
+      "verification": {
+        "status": "source-backed",
+        "checkedOn": "2026-12-20",
+        "note": "Đối chiếu nguồn công khai, chưa đi thực địa; tọa độ tham khảo không phải cổng."
+      }
+    },
+    {
+      "id": "ho-may-park",
+      "regionId": "vung-tau",
+      "name": "Hồ Mây Park",
+      "suggestedGroup": "Vui chơi và giải trí",
+      "interests": [
+        "vui-choi",
+        "thien-nhien",
+        "chup-anh"
+      ],
+      "summary": "Từ phố biển lên Núi Lớn bằng cáp treo, Hồ Mây mang đến một góc nhìn Vũng Tàu từ trên cao cùng các lựa chọn vui chơi có vé.",
+      "sections": [
+        {
+          "heading": "Điểm khác biệt",
+          "paragraphs": [
+            "Khu du lịch nằm trên Núi Lớn. Tuyến cáp treo xuất phát từ đường Trần Phú mang đến góc nhìn khác với việc đi dạo dọc Bãi Trước.",
+            "Đơn vị vận hành phân biệt vé ngắm cảnh Royal Garden và vé tham quan vui chơi trọn gói. Vì vậy hãy chọn theo nhu cầu thật, không mặc định mọi người phải mua cùng một gói."
+          ]
+        },
+        {
+          "heading": "Gợi ý tham quan",
+          "paragraphs": [
+            "Nên chừa một buổi nếu muốn kết hợp vui chơi và ngắm cảnh. Đọc giới hạn chiều cao, điều kiện vận hành và lịch của từng hoạt động khi đặt vé.",
+            "Bảng giá và khuyến mãi thay đổi theo thời điểm; xem trang vé chính thức trước khi tính ngân sách. Không coi ảnh cáp treo năm 2011 là ảnh thiết bị hiện nay."
+          ]
+        }
+      ],
+      "location": {
+        "address": "Ga cáp treo dưới chân Núi Lớn, 1A Trần Phú, phường Vũng Tàu, TP. Hồ Chí Minh",
+        "coordinates": {
+          "latitude": 10.35947,
+          "longitude": 107.06765,
+          "kind": "attraction_reference",
+          "source": "https://mapcarta.com/N7403730668",
+          "notAnEntrance": true,
+          "verification": "source-backed",
+          "note": "OSM node 7403730668 đại diện công viên trên núi; không dẫn xe tới tọa độ này, dùng tìm theo tên ga dưới chân núi."
+        },
+        "mapSearch": "Ga cáp treo Hồ Mây Park, 1A Trần Phú, Vũng Tàu"
+      },
+      "visitorInfo": {
+        "hours": "08:00–22:00; khu trò chơi 08:00–18:00 (theo trang vận hành, đối chiếu 20/12/2026; kiểm tra lại trước khi đi)",
+        "price": null,
+        "checkedOn": "2026-12-20",
+        "note": "Nguồn vận hành công bố 8:00–22:00, trò chơi 8:00–18:00 tại ngày đối chiếu. Giá trọn gói niêm yết 500.000/250.000 VND; Royal Garden 100.000/50.000 VND; phân hạng chiều cao, khuyến mãi riêng; nguồn tổng hợp còn có giá khác. Không đặt mặc định vào tổng dự toán. Chưa xác minh bằng điện thoại hoặc mua vé."
+      },
+      "references": [
+        {
+          "title": "Hồ Mây Park – bảng vé 2026",
+          "url": "https://homaypark.com/ve-ho-may-park/",
+          "scope": "Đơn vị vận hành: khung giờ, các loại vé; giá niêm yết khác dữ liệu tổng hợp",
+          "accessedOn": "2026-12-20"
+        },
+        {
+          "title": "Hồ Mây Park – vé trọn gói",
+          "url": "https://homaypark.com/san-pham/ve-tham-quan-vui-choi-tron-goi-ho-may-park/",
+          "scope": "Đơn vị vận hành: giờ, điều kiện chiều cao, lịch và khuyến mãi; chưa mua thử vé",
+          "accessedOn": "2026-12-20"
+        },
+        {
+          "title": "Cổng du lịch TP. Hồ Chí Minh",
+          "url": "https://hello.hochiminhcity.gov.vn/vi/discover/ho-may-park",
+          "scope": "Địa chỉ, trục cáp treo, loại hình",
+          "accessedOn": "2026-12-20"
+        },
+        {
+          "title": "Mapcarta / OpenStreetMap",
+          "url": "https://mapcarta.com/N7403730668",
+          "scope": "Vị trí đại diện công viên, không phải ga dưới",
+          "accessedOn": "2026-12-20"
+        }
+      ],
+      "images": [
+        {
+          "role": "cover",
+          "file": "anh/ho-may-park-bia.webp",
+          "width": 1600,
+          "height": 1200,
+          "bytes": 253360,
+          "sha256": "52218e07d7acb3454f8035c9746d066f4bcbaa6ea8a35631a8a4e33602bd1711",
+          "sourceImageName": "Cable cars to Cloud Lake Theme Park in Vung Tau.jpg",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cable_cars_to_Cloud_Lake_Theme_Park_in_Vung_Tau.jpg",
+          "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Cable_cars_to_Cloud_Lake_Theme_Park_in_Vung_Tau.jpg",
+          "sourceFileDimensions": [
+            2592,
+            1944
+          ],
+          "downloadedInputDimensions": [
+            2592,
+            1944
+          ],
+          "originalSha1": "b85a62f9d1f0d6df407ad032889f2901ff9668f1",
+          "author": "Phó Nháy",
+          "captureDate": "2011-08-19",
+          "originalUploadDate": null,
+          "license": "Public domain (PD-user)",
+          "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-user",
+          "alt": "Cabin cáp treo trên sườn Núi Lớn tại Vũng Tàu.",
+          "note": "Ảnh tư liệu năm 2011 của tuyến cáp treo, không xác nhận trang thiết bị hoặc lịch hiện nay.",
+          "changes": "Chuyển JPG gốc thành WebP, cạnh dài 1600 px, giữ tỷ lệ và toàn khung; không chỉnh màu, không xóa chữ.",
+          "rightsNote": "Giấy phép của ảnh được đối chiếu ở hồ sơ Commons; giữ nguyên ghi công và giấy phép tương ứng cho ảnh dẫn xuất; không suy ra quyền độc lập của chủ thể trong ảnh."
+        }
+      ],
+      "translations": {
+        "en": {
+          "name": "Ho May Park",
+          "lead": "A cable car takes visitors from the coastal city up Nui Lon for views and ticketed attractions."
+        },
+        "zh-Hans": {
+          "name": "湖云乐园",
+          "lead": "乘坐缆车从海边城市登上大山，欣赏高处景色，并体验需购票的游乐项目。"
+        },
+        "ko": {
+          "name": "호마이 파크",
+          "lead": "해안 도시에서 케이블카를 타고 누이런 산에 올라 전망과 유료 놀이시설을 즐길 수 있습니다."
+        },
+        "ja": {
+          "name": "ホーメイ・パーク",
+          "lead": "海辺の街からケーブルカーでヌイロン山へ上がり、眺望や有料の遊戯施設を楽しめます。"
+        }
+      },
+      "planner": {
+        "suggestedDurationMinutes": 240,
+        "durationNote": "Ước lượng biên tập để người dùng điều chỉnh; không phải thời gian đo/giờ hoạt động.",
+        "admissionPrice": null,
+        "tour": false,
+        "photoMapPin": null
+      },
+      "verification": {
+        "status": "source-backed",
+        "checkedOn": "2026-12-20",
+        "note": "Đối chiếu nguồn công khai, chưa đi thực địa; tọa độ tham khảo không phải cổng."
+      }
+    },
+    {
+      "id": "thich-ca-phat-dai",
+      "regionId": "vung-tau",
+      "name": "Thích Ca Phật Đài",
+      "suggestedGroup": "Văn hóa và di sản",
+      "interests": [
+        "van-hoa",
+        "yen-tinh"
+      ],
+      "summary": "Trên triền Núi Lớn, quần thể Thích Ca Phật Đài là một điểm dừng tìm hiểu kiến trúc và không gian Phật giáo của thành phố biển.",
+      "sections": [
+        {
+          "heading": "Điểm khác biệt",
+          "paragraphs": [
+            "Theo cổng du lịch địa phương, quần thể được xây dựng từ năm 1961 và khánh thành năm 1963. Các lớp công trình phân bố theo sườn núi, kết hợp không gian thờ tự, tượng và bảo tháp.",
+            "Điểm này mang đến một cách tìm hiểu Vũng Tàu khác với bãi biển: đi qua cổng, quan sát cách cảnh quan và công trình tôn giáo nối tiếp nhau."
+          ]
+        },
+        {
+          "heading": "Gợi ý tham quan",
+          "paragraphs": [
+            "Chọn trang phục lịch sự, giữ yên lặng ở nơi hành lễ, và hỏi trước khi chụp ảnh trong khu thờ tự. Có bậc dốc nên cân nhắc sức khỏe và khả năng đi bộ.",
+            "Không mặc định mọi khu vực đều đón khách cùng giờ. Tra tên điểm trên bản đồ và xác nhận lịch mở tại chỗ."
+          ]
+        }
+      ],
+      "location": {
+        "address": "Đường Trần Phú, Vũng Tàu, TP. Hồ Chí Minh",
+        "coordinates": {
+          "latitude": 10.37406,
+          "longitude": 107.07079,
+          "kind": "attraction_reference",
+          "source": "https://mapcarta.com/W270569236",
+          "notAnEntrance": true,
+          "verification": "source-backed",
+          "note": "OSM way 270569236 là Thiền Lâm Tự thuộc khu vực Thích Ca Phật Đài; điểm tham khảo gần quần thể, không xác nhận cổng."
+        },
+        "mapSearch": "Thích Ca Phật Đài, Trần Phú, Vũng Tàu"
+      },
+      "visitorInfo": {
+        "hours": null,
+        "price": null,
+        "checkedOn": "2026-12-20",
+        "note": "Cổng du lịch không công bố giờ rõ; chưa xác nhận giá hay quy định lối vào. Không ghi miễn phí nếu chưa xác minh."
+      },
+      "references": [
+        {
+          "title": "Cổng du lịch Vũng Tàu",
+          "url": "https://visitvungtau.travel/vi/thich-ca-phat-dai-4358",
+          "scope": "Năm xây dựng/khánh thành, bối cảnh kiến trúc và vị trí",
+          "accessedOn": "2026-12-20"
+        },
+        {
+          "title": "Mapcarta / OpenStreetMap – Thiền Lâm Tự",
+          "url": "https://mapcarta.com/W270569236",
+          "scope": "Tọa độ tham khảo khu vực chùa, không phải cổng",
+          "accessedOn": "2026-12-20"
+        }
+      ],
+      "images": [
+        {
+          "role": "cover",
+          "file": "anh/thich-ca-phat-dai-bia.webp",
+          "width": 1600,
+          "height": 1200,
+          "bytes": 331176,
+          "sha256": "a7f848a1dba28dbd369ab4e9f809cd327e6732388c336aab3484b69594ec0dd5",
+          "sourceImageName": "Chùa Thiền Lâm Tự (cổng vào Thích Ca Phật Đài), Vũng Tàu, ngày 19 tháng 5 năm 2014 (1).jpg",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ch%C3%B9a_Thi%E1%BB%81n_L%C3%A2m_T%E1%BB%B1_%28c%E1%BB%95ng_v%C3%A0o_Th%C3%ADch_Ca_Ph%E1%BA%ADt_%C4%90%C3%A0i%29%2C_V%C5%A9ng_T%C3%A0u%2C_ng%C3%A0y_19_th%C3%A1ng_5_n%C4%83m_2014_%281%29.jpg",
+          "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/19/Ch%C3%B9a_Thi%E1%BB%81n_L%C3%A2m_T%E1%BB%B1_%28c%E1%BB%95ng_v%C3%A0o_Th%C3%ADch_Ca_Ph%E1%BA%ADt_%C4%90%C3%A0i%29%2C_V%C5%A9ng_T%C3%A0u%2C_ng%C3%A0y_19_th%C3%A1ng_5_n%C4%83m_2014_%281%29.jpg",
+          "sourceFileDimensions": [
+            2048,
+            1536
+          ],
+          "downloadedInputDimensions": [
+            2048,
+            1536
+          ],
+          "originalSha1": "82dd9d09ee6a486f22ee61032bb0a80556b52d2a",
+          "author": "Phương Huy",
+          "captureDate": "2014-05-19",
+          "originalUploadDate": null,
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "alt": "Cổng Thích Ca Phật Đài với băng rôn lễ Phật đản năm 2014.",
+          "note": "Ảnh tư liệu cổng có băng rôn năm 2014, không phải sự kiện hiện tại; không lấy ảnh tượng trung tâm chưa rõ quyền độc lập.",
+          "changes": "Chuyển JPG gốc thành WebP, cạnh dài 1600 px, giữ tỷ lệ và toàn khung; không chỉnh màu, không xóa chữ.",
+          "rightsNote": "Giấy phép của ảnh được đối chiếu ở hồ sơ Commons; giữ nguyên ghi công và giấy phép tương ứng cho ảnh dẫn xuất; không suy ra quyền độc lập của chủ thể trong ảnh."
+        }
+      ],
+      "translations": {
+        "en": {
+          "name": "Thich Ca Phat Dai",
+          "lead": "A Buddhist complex on the slopes of Nui Lon, offering a different view of the coastal city through religious architecture."
+        },
+        "zh-Hans": {
+          "name": "释迦佛台",
+          "lead": "位于大山山坡的佛教建筑群，从宗教建筑的角度认识海滨城市。"
+        },
+        "ko": {
+          "name": "틱까팟다이",
+          "lead": "누이런 산비탈의 불교 건축군으로, 해안 도시의 또 다른 면모를 만날 수 있습니다."
+        },
+        "ja": {
+          "name": "ティックカー・ファットダイ",
+          "lead": "ヌイロン山の斜面に広がる仏教施設で、宗教建築から海辺の街の別の一面を知ることができます。"
+        }
+      },
+      "planner": {
+        "suggestedDurationMinutes": 75,
+        "durationNote": "Ước lượng biên tập để người dùng điều chỉnh; không phải thời gian đo/giờ hoạt động.",
+        "admissionPrice": null,
+        "tour": false,
+        "photoMapPin": null
+      },
+      "verification": {
+        "status": "source-backed",
+        "checkedOn": "2026-12-20",
+        "note": "Đối chiếu nguồn công khai, chưa đi thực địa; tọa độ tham khảo không phải cổng."
+      }
+    }
+  ],
+  "repairGoi01": {
+    "placeId": "cap-treo-da-lat",
+    "image": {
+      "role": "cover",
+      "file": "anh/cap-treo-da-lat-bia.webp",
+      "width": 1280,
+      "height": 853,
+      "bytes": 149094,
+      "sha256": "ab2b773d7217c69084aedc51894920e093ae25fb7e4ff166b2686d6c70c94635",
+      "sourceImageName": "Cable_car,_Da_Lat.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cable_car%2C_Da_Lat.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Cable_car%2C_Da_Lat.jpg",
+      "sourceFileDimensions": [
+        2000,
+        1333
+      ],
+      "downloadedInputDimensions": [
+        1280,
+        853
+      ],
+      "author": "Anastasia Zhebyuk",
+      "captureDate": "2011-01",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "alt": "Cabin xanh trên tuyến cáp treo, với rừng thông và nhà cửa Đà Lạt phía sau.",
+      "note": "Ảnh tư liệu; lấy bản 1280 px chính thức trên Commons, không phải JPG gốc.",
+      "changes": "Đổi kích thước nếu cần, nén WebP; không crop, không xóa chữ."
+    },
+    "note": "Ảnh bìa thiếu ở Gói 01; khôi phục đúng bản gốc đã gửi, giữ ảnh góc nhìn làm ảnh phụ nếu phù hợp. Không tạo địa danh trùng."
+  }
+}

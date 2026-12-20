@@ -1558,5 +1558,349 @@ window.DV_PLACE_CONTENT = {
   "Lối nhìn về cổng Đền Ông Trần, phía trước là lối đi và hàng cây hai bên.": "望向翁陈庙正门的视角，前方是通道，两侧有树木。",
   "Xã Long Sơn, TP. Hồ Chí Minh": "胡志明市龙山社"
  }
+},
+ "thac-prenn": {
+ "en": {
+  "Thác Prenn": "Prenn Falls",
+  "THÁC VÀ KHU DU LỊCH CHÂN ĐÈO": "FALLS AND ROADSIDE PARK AT THE PASS",
+  "Dòng nước qua vách đá ở cửa ngõ phía nam Đà Lạt": "Water over a rock face at the southern gateway to Da Lat",
+  "Dưới chân đèo Prenn, dòng nước trải qua vách đá và rừng cây tạo nên một khoảng dừng khác với những con phố trên cao nguyên.": "At the foot of Prenn Pass, water flows over a wide rock face framed by forest — a different kind of stop from the streets up on the plateau.",
+  "Khu vực chân đèo Prenn, Lâm Đồng": "Prenn Pass area, Lam Dong",
+  "Giờ mở cửa và giá vé có nguồn chưa thống nhất — kiểm tra trước khi đi": "Opening hours and ticket prices differ between sources — check before you go",
+  "Điểm khác biệt": "What makes it different",
+  "Thác nằm ở cửa ngõ phía nam Đà Lạt, gần chân đèo Prenn. Cảnh nước đổ qua vách đá rộng là điểm chính để quan sát, chụp ảnh và cảm nhận địa hình cao nguyên.": "The falls sit at the southern gateway to Da Lat, near the foot of Prenn Pass. Water running over a broad rock face is the main thing to watch, photograph and use to read the plateau’s terrain.",
+  "Đền thờ Âu Lạc trong khu vực": "Au Lac Shrine in the same area",
+  "Trong khu vực còn có Đền thờ Âu Lạc, gắn với hoạt động tưởng niệm các Vua Hùng. Đây là một góc văn hóa bổ sung, không nên nhầm với các khu vui chơi hay dịch vụ nghỉ dưỡng.": "The area also holds the Au Lac Shrine, linked to commemorations of the Hung Kings. It is a cultural stop on the side, not a theme park or resort service.",
+  "Gợi ý tham quan": "Visiting tips",
+  "Nên dành một chặng riêng để ngắm thác, chọn khu vực và lối tham quan được phép mở. Không coi ảnh năm 2015 là hiện trạng của khu du lịch hôm nay. Kiểm tra thông báo của đơn vị quản lý trước khi khởi hành; giờ, vé và lối vào có thể thay đổi. Có thể cân nhắc ghép với một điểm ở phía nam Đà Lạt, nhưng hãy kiểm tra đường đi thực tế.": "Set aside a separate stretch to see the falls, and stay on the sections and paths that are open. Do not read a 2015 photograph as the state of the site today. Check the operator’s notices before setting out; hours, tickets and entrances can change. Pairing it with another place south of Da Lat is possible, but check the actual road first.",
+  "Dòng thác Prenn đổ từ vách đá dưới tán cây.": "The Prenn falls running down a rock face under the trees.",
+  "Thác Prenn, ảnh tư liệu tháng 6/2015.": "Prenn Falls, archive photograph from June 2015.",
+  "Vách đá rộng và dòng nước dưới tán cây cho thấy địa hình cao nguyên ở cửa ngõ phía nam, khác hẳn cảnh phố trên cao.": "A wide rock face and water under the trees show the plateau’s terrain at its southern gateway, far from the streets above.",
+  "Đi trong khung có ánh sáng để thấy rõ vách đá; kiểm tra lối tham quan được phép mở tại chỗ.": "Go in good light to see the rock face; check on site which paths are open."
+ },
+ "ja": {
+  "Thác Prenn": "プレン滝",
+  "THÁC VÀ KHU DU LỊCH CHÂN ĐÈO": "峠の麓の滝と観光地",
+  "Dòng nước qua vách đá ở cửa ngõ phía nam Đà Lạt": "ダラット南の入口で、岩壁を流れ落ちる水",
+  "Dưới chân đèo Prenn, dòng nước trải qua vách đá và rừng cây tạo nên một khoảng dừng khác với những con phố trên cao nguyên.": "プレン峠の麓では、森に囲まれた広い岩壁を水が流れ落ちます。高原の街なかとはひと味違う立ち寄り先です。",
+  "Khu vực chân đèo Prenn, Lâm Đồng": "ラムドン省プレン峠の麓",
+  "Giờ mở cửa và giá vé có nguồn chưa thống nhất — kiểm tra trước khi đi": "開園時間と入場料は資料により異なります — 出発前に確認を",
+  "Điểm khác biệt": "ここならではの点",
+  "Thác nằm ở cửa ngõ phía nam Đà Lạt, gần chân đèo Prenn. Cảnh nước đổ qua vách đá rộng là điểm chính để quan sát, chụp ảnh và cảm nhận địa hình cao nguyên.": "滝はダラット南の入口、プレン峠の麓近くにあります。広い岩壁を流れる水は、眺め、写真、そして高原の地形を感じるための主役です。",
+  "Đền thờ Âu Lạc trong khu vực": "同じ区域のアウラック祠",
+  "Trong khu vực còn có Đền thờ Âu Lạc, gắn với hoạt động tưởng niệm các Vua Hùng. Đây là một góc văn hóa bổ sung, không nên nhầm với các khu vui chơi hay dịch vụ nghỉ dưỡng.": "同じ区域には、フン王を記念する行事と結びついたアウラック祠があります。遊園地やリゾート施設とは別の、文化的な立ち寄り先です。",
+  "Gợi ý tham quan": "見学のヒント",
+  "Nên dành một chặng riêng để ngắm thác, chọn khu vực và lối tham quan được phép mở. Không coi ảnh năm 2015 là hiện trạng của khu du lịch hôm nay. Kiểm tra thông báo của đơn vị quản lý trước khi khởi hành; giờ, vé và lối vào có thể thay đổi. Có thể cân nhắc ghép với một điểm ở phía nam Đà Lạt, nhưng hãy kiểm tra đường đi thực tế.": "滝を見る時間を別に取り、開放されている区域と通路だけを歩いてください。2015年の写真を現在の状態と受け取らないようにしましょう。出発前に管理者の告知を確認してください。時間、券、入口は変わる場合があります。ダラット南の別の地点と組み合わせることもできますが、実際の道路状況を確かめてください。",
+  "Dòng thác Prenn đổ từ vách đá dưới tán cây.": "木々の下、岩壁を流れ落ちるプレン滝。",
+  "Thác Prenn, ảnh tư liệu tháng 6/2015.": "プレン滝、2015年6月の資料写真。",
+  "Vách đá rộng và dòng nước dưới tán cây cho thấy địa hình cao nguyên ở cửa ngõ phía nam, khác hẳn cảnh phố trên cao.": "広い岩壁と木陰の水は、高原の南の入口の地形を伝えています。街なかの風景とは異なります。",
+  "Đi trong khung có ánh sáng để thấy rõ vách đá; kiểm tra lối tham quan được phép mở tại chỗ.": "光の良い時間に訪れると岩壁がよく見えます。開放されている通路は現地で確認してください。"
+ },
+ "ko": {
+  "Thác Prenn": "프렌 폭포",
+  "THÁC VÀ KHU DU LỊCH CHÂN ĐÈO": "고갯길 아래 폭포와 관광지",
+  "Dòng nước qua vách đá ở cửa ngõ phía nam Đà Lạt": "달랏 남쪽 관문에서 암벽을 타고 흐르는 물",
+  "Dưới chân đèo Prenn, dòng nước trải qua vách đá và rừng cây tạo nên một khoảng dừng khác với những con phố trên cao nguyên.": "프렌 고개 아래에서는 숲에 둘러싸인 넓은 암벽을 따라 물이 흘러내립니다. 고원 위 거리와는 다른 종류의 쉼표입니다.",
+  "Khu vực chân đèo Prenn, Lâm Đồng": "럼동성 프렌 고개 일대",
+  "Giờ mở cửa và giá vé có nguồn chưa thống nhất — kiểm tra trước khi đi": "운영 시간과 입장료는 자료마다 다릅니다 — 출발 전에 확인하세요",
+  "Điểm khác biệt": "이곳만의 특징",
+  "Thác nằm ở cửa ngõ phía nam Đà Lạt, gần chân đèo Prenn. Cảnh nước đổ qua vách đá rộng là điểm chính để quan sát, chụp ảnh và cảm nhận địa hình cao nguyên.": "폭포는 달랏 남쪽 관문, 프렌 고개 아래에 있습니다. 넓은 암벽을 타고 흐르는 물이 바라보고 사진을 찍고 고원의 지형을 느끼는 중심입니다.",
+  "Đền thờ Âu Lạc trong khu vực": "같은 구역의 아우락 사당",
+  "Trong khu vực còn có Đền thờ Âu Lạc, gắn với hoạt động tưởng niệm các Vua Hùng. Đây là một góc văn hóa bổ sung, không nên nhầm với các khu vui chơi hay dịch vụ nghỉ dưỡng.": "같은 구역에는 훙왕을 기리는 행사와 이어지는 아우락 사당이 있습니다. 놀이공원이나 휴양 서비스와는 다른, 곁들이는 문화 지점입니다.",
+  "Gợi ý tham quan": "관람 팁",
+  "Nên dành một chặng riêng để ngắm thác, chọn khu vực và lối tham quan được phép mở. Không coi ảnh năm 2015 là hiện trạng của khu du lịch hôm nay. Kiểm tra thông báo của đơn vị quản lý trước khi khởi hành; giờ, vé và lối vào có thể thay đổi. Có thể cân nhắc ghép với một điểm ở phía nam Đà Lạt, nhưng hãy kiểm tra đường đi thực tế.": "폭포를 보는 시간을 따로 두고, 개방된 구역과 길만 이용하세요. 2015년 사진을 오늘의 모습으로 받아들이지 마세요. 출발 전에 관리 기관의 공지를 확인하세요. 시간과 표, 입구는 바뀔 수 있습니다. 달랏 남쪽의 다른 지점과 묶을 수 있지만 실제 도로 상황을 먼저 확인하세요.",
+  "Dòng thác Prenn đổ từ vách đá dưới tán cây.": "나무 그늘 아래 암벽을 타고 흐르는 프렌 폭포.",
+  "Thác Prenn, ảnh tư liệu tháng 6/2015.": "프렌 폭포, 2015년 6월 자료 사진.",
+  "Vách đá rộng và dòng nước dưới tán cây cho thấy địa hình cao nguyên ở cửa ngõ phía nam, khác hẳn cảnh phố trên cao.": "넓은 암벽과 나무 그늘 아래의 물이 고원 남쪽 관문의 지형을 보여 줍니다.",
+  "Đi trong khung có ánh sáng để thấy rõ vách đá; kiểm tra lối tham quan được phép mở tại chỗ.": "빛이 좋은 시간에 가면 암벽이 잘 보입니다. 개방된 길은 현장에서 확인하세요."
+ },
+ "zh-Hans": {
+  "Thác Prenn": "普伦瀑布",
+  "THÁC VÀ KHU DU LỊCH CHÂN ĐÈO": "山口脚下的瀑布与景区",
+  "Dòng nước qua vách đá ở cửa ngõ phía nam Đà Lạt": "水流越过岩壁，位于大叻南侧门户",
+  "Dưới chân đèo Prenn, dòng nước trải qua vách đá và rừng cây tạo nên một khoảng dừng khác với những con phố trên cao nguyên.": "在普伦山口脚下，水流越过被林木环绕的宽阔岩壁，是与高原街上漫步不同的停留方式。",
+  "Khu vực chân đèo Prenn, Lâm Đồng": "林同省普伦山口一带",
+  "Giờ mở cửa và giá vé có nguồn chưa thống nhất — kiểm tra trước khi đi": "开放时间与票价各来源不一致——出发前请确认",
+  "Điểm khác biệt": "不同之处",
+  "Thác nằm ở cửa ngõ phía nam Đà Lạt, gần chân đèo Prenn. Cảnh nước đổ qua vách đá rộng là điểm chính để quan sát, chụp ảnh và cảm nhận địa hình cao nguyên.": "瀑布位于大叻南侧门户、普伦山口脚下。水流漫过宽阔岩壁，是观察、拍照与感受高原地形的主要看点。",
+  "Đền thờ Âu Lạc trong khu vực": "同区域的瓯雒祠",
+  "Trong khu vực còn có Đền thờ Âu Lạc, gắn với hoạt động tưởng niệm các Vua Hùng. Đây là một góc văn hóa bổ sung, không nên nhầm với các khu vui chơi hay dịch vụ nghỉ dưỡng.": "这一带还有与雄王纪念活动相关的瓯雒祠。这是顺带一看的文化角落，不是游乐区或度假服务。",
+  "Gợi ý tham quan": "参观建议",
+  "Nên dành một chặng riêng để ngắm thác, chọn khu vực và lối tham quan được phép mở. Không coi ảnh năm 2015 là hiện trạng của khu du lịch hôm nay. Kiểm tra thông báo của đơn vị quản lý trước khi khởi hành; giờ, vé và lối vào có thể thay đổi. Có thể cân nhắc ghép với một điểm ở phía nam Đà Lạt, nhưng hãy kiểm tra đường đi thực tế.": "为看瀑布单独留一段时间，只走开放的区域与通道。不要把 2015 年的照片当作今天的现状。出发前查看管理单位的公告；时间、票价与入口都可能变动。可与大叻南侧的另一个地点搭配，但先确认实际路况。",
+  "Dòng thác Prenn đổ từ vách đá dưới tán cây.": "树荫下沿岩壁倾泻的普伦瀑布。",
+  "Thác Prenn, ảnh tư liệu tháng 6/2015.": "普伦瀑布，2015 年 6 月资料照片。",
+  "Vách đá rộng và dòng nước dưới tán cây cho thấy địa hình cao nguyên ở cửa ngõ phía nam, khác hẳn cảnh phố trên cao.": "宽阔的岩壁与树荫下的水流，呈现高原南侧门户的地形，与高处的街景不同。",
+  "Đi trong khung có ánh sáng để thấy rõ vách đá; kiểm tra lối tham quan được phép mở tại chỗ.": "在光线好的时段前往更容易看清岩壁；开放通道请现场确认。"
+ }
+},
+ "thung-lung-vang": {
+ "en": {
+  "Thung lũng Vàng": "Golden Valley",
+  "THUNG LŨNG VÀ HỒ TRONG RỪNG THÔNG": "VALLEY AND FOREST LAKE",
+  "Rừng thông và mặt nước ở vùng Đankia – Suối Vàng": "Pine forest and water in the Dankia – Suoi Vang area",
+  "Ở vùng Đankia – Suối Vàng, rừng thông và mặt nước tạo thành một không gian dạo chơi giữa cảnh quan cao nguyên.": "In the Dankia – Suoi Vang area, pine forest and water make a place for strolling through the highland landscape.",
+  "Khu vực Đankia – Suối Vàng, Lâm Đồng": "Dankia – Suoi Vang area, Lam Dong",
+  "Cách trung tâm Đà Lạt một chặng xe — dự trù thời gian di chuyển": "One drive from central Da Lat — allow for travel time",
+  "Điểm khác biệt": "What makes it different",
+  "Thung lũng Vàng nằm về phía tây bắc trung tâm Đà Lạt, gần khu vực Đankia – Suối Vàng. Cảnh quan kết hợp rừng thông, hồ nước và những khoảng vườn được bố trí trong khu du lịch.": "Golden Valley lies north-west of central Da Lat, near the Dankia – Suoi Vang area. Pine forest, a lake and laid-out garden beds come together inside the tourist site.",
+  "Thân thông, mặt hồ và lối dạo": "Pine trunks, the lake and the paths",
+  "Điểm đáng chú ý là sự tương phản giữa thân thông, mặt hồ và những lối dạo. Khác với hồ Xuân Hương trong đô thị, nơi này thích hợp cho một chặng ngắm thiên nhiên ở vùng rìa.": "What stands out is the contrast between pine trunks, the lake surface and the walking paths. Unlike Xuan Huong Lake in town, this suits a stretch of nature-watching on the edge of the city.",
+  "Gợi ý tham quan": "Visiting tips",
+  "Dành thời gian đi bộ trong phạm vi đón khách. Không mặc định đường đến cây thông cô đơn, đồi cỏ hồng hay bờ hồ tự phát là một phần của khu tham quan. Do nằm ngoài trung tâm, nên dự trù thời gian di chuyển và xem lại điều kiện đường sá, giờ nhận khách, giá vé trước chuyến đi.": "Spend time walking within the area open to visitors. Do not assume that the road to the lonely pine, the pink-grass hill or a casual lake shore is part of the site. Because it is outside the centre, allow for travel time and check road conditions, opening hours and ticket prices before the trip.",
+  "Hồ nước, hàng thông và các lối dạo ở Thung lũng Vàng.": "Lake water, rows of pines and walking paths at Golden Valley.",
+  "Thung lũng Vàng, ảnh tư liệu đăng năm 2013.": "Golden Valley, archive photograph posted in 2013.",
+  "Mặt hồ lặng và hàng thông ven bờ tạo khoảng dạo yên tĩnh, khác nhịp phố quanh hồ Xuân Hương.": "A still lake and pines along the shore make a quiet walk, unlike the streets around Xuan Huong Lake.",
+  "Đi bộ theo lối trong phạm vi đón khách; hỏi lối và giờ tại chỗ thay vì đi theo đường mòn tự phát.": "Walk the paths inside the visitor area; ask on site about routes and hours instead of following informal trails."
+ },
+ "ja": {
+  "Thung lũng Vàng": "ゴールデンバレー",
+  "THUNG LŨNG VÀ HỒ TRONG RỪNG THÔNG": "渓谷と森の湖",
+  "Rừng thông và mặt nước ở vùng Đankia – Suối Vàng": "ダンキア・スオイヴァン周辺の松林と水辺",
+  "Ở vùng Đankia – Suối Vàng, rừng thông và mặt nước tạo thành một không gian dạo chơi giữa cảnh quan cao nguyên.": "ダンキア・スオイヴァン周辺では、松林と水辺が高原の風景のなかを散策できる場所をつくっています。",
+  "Khu vực Đankia – Suối Vàng, Lâm Đồng": "ラムドン省ダンキア・スオイヴァン周辺",
+  "Cách trung tâm Đà Lạt một chặng xe — dự trù thời gian di chuyển": "ダラット中心部から車で一区間 — 移動時間を見込んで",
+  "Điểm khác biệt": "ここならではの点",
+  "Thung lũng Vàng nằm về phía tây bắc trung tâm Đà Lạt, gần khu vực Đankia – Suối Vàng. Cảnh quan kết hợp rừng thông, hồ nước và những khoảng vườn được bố trí trong khu du lịch.": "ゴールデンバレーはダラット中心部の北西、ダンキア・スオイヴァン周辺にあります。松林、湖、整えられた庭が観光地のなかで重なっています。",
+  "Thân thông, mặt hồ và lối dạo": "松の幹、湖面、散策路",
+  "Điểm đáng chú ý là sự tương phản giữa thân thông, mặt hồ và những lối dạo. Khác với hồ Xuân Hương trong đô thị, nơi này thích hợp cho một chặng ngắm thiên nhiên ở vùng rìa.": "印象的なのは、松の幹と湖面、散策路の対比です。市街地のスアンフオン湖とは異なり、街の縁で自然を眺める一区間に適しています。",
+  "Gợi ý tham quan": "見学のヒント",
+  "Dành thời gian đi bộ trong phạm vi đón khách. Không mặc định đường đến cây thông cô đơn, đồi cỏ hồng hay bờ hồ tự phát là một phần của khu tham quan. Do nằm ngoài trung tâm, nên dự trù thời gian di chuyển và xem lại điều kiện đường sá, giờ nhận khách, giá vé trước chuyến đi.": "受け入れ範囲のなかを歩いて過ごしてください。一本松やピンクグラスの丘、勝手な湖岸への道が観光地の一部だとは決めつけないように。中心部から離れているので、移動時間を見込み、道路状況・受け入れ時間・料金を出発前に確認しましょう。",
+  "Hồ nước, hàng thông và các lối dạo ở Thung lũng Vàng.": "ゴールデンバレーの湖、松並木、散策路。",
+  "Thung lũng Vàng, ảnh tư liệu đăng năm 2013.": "ゴールデンバレー、2013年公開の資料写真。",
+  "Mặt hồ lặng và hàng thông ven bờ tạo khoảng dạo yên tĩnh, khác nhịp phố quanh hồ Xuân Hương.": "静かな湖面と岸の松並木が静かな散策をつくり、スアンフオン湖周辺の街のリズムとは異なります。",
+  "Đi bộ theo lối trong phạm vi đón khách; hỏi lối và giờ tại chỗ thay vì đi theo đường mòn tự phát.": "受け入れ範囲の道を歩き、勝手道ではなく現地で道と時間を尋ねてください。"
+ },
+ "ko": {
+  "Thung lũng Vàng": "황금 계곡",
+  "THUNG LŨNG VÀ HỒ TRONG RỪNG THÔNG": "계곡과 숲속 호수",
+  "Rừng thông và mặt nước ở vùng Đankia – Suối Vàng": "단키아–수오이방 일대의 소나무 숲과 물",
+  "Ở vùng Đankia – Suối Vàng, rừng thông và mặt nước tạo thành một không gian dạo chơi giữa cảnh quan cao nguyên.": "단키아–수오이방 일대에서는 소나무 숲과 물이 어우러져 고원 풍경 속을 걷는 공간을 이룹니다.",
+  "Khu vực Đankia – Suối Vàng, Lâm Đồng": "럼동성 단키아–수오이방 일대",
+  "Cách trung tâm Đà Lạt một chặng xe — dự trù thời gian di chuyển": "달랏 중심가에서 차로 한 구간 — 이동 시간을 넉넉히",
+  "Điểm khác biệt": "이곳만의 특징",
+  "Thung lũng Vàng nằm về phía tây bắc trung tâm Đà Lạt, gần khu vực Đankia – Suối Vàng. Cảnh quan kết hợp rừng thông, hồ nước và những khoảng vườn được bố trí trong khu du lịch.": "황금 계곡은 달랏 중심가 북서쪽, 단키아–수오이방 일대에 있습니다. 소나무 숲과 호수, 가꾸어진 정원이 관광지 안에서 함께 이어집니다.",
+  "Thân thông, mặt hồ và lối dạo": "소나무 줄기와 호수, 산책로",
+  "Điểm đáng chú ý là sự tương phản giữa thân thông, mặt hồ và những lối dạo. Khác với hồ Xuân Hương trong đô thị, nơi này thích hợp cho một chặng ngắm thiên nhiên ở vùng rìa.": "눈에 띄는 것은 소나무 줄기와 호수 면, 산책로의 대비입니다. 도심의 쑤언흐엉 호수와 달리 도시 외곽에서 자연을 바라보는 구간에 알맞습니다.",
+  "Gợi ý tham quan": "관람 팁",
+  "Dành thời gian đi bộ trong phạm vi đón khách. Không mặc định đường đến cây thông cô đơn, đồi cỏ hồng hay bờ hồ tự phát là một phần của khu tham quan. Do nằm ngoài trung tâm, nên dự trù thời gian di chuyển và xem lại điều kiện đường sá, giờ nhận khách, giá vé trước chuyến đi.": "관람 구역 안에서 걸으며 시간을 보내세요. 외로운 소나무, 분홍 억새 언덕, 임의의 호숫가 길이 관광지의 일부라고 가정하지 마세요. 중심가에서 떨어져 있으니 이동 시간을 두고 도로 상황, 운영 시간, 요금을 출발 전에 확인하세요.",
+  "Hồ nước, hàng thông và các lối dạo ở Thung lũng Vàng.": "황금 계곡의 호수와 소나무 줄, 산책로.",
+  "Thung lũng Vàng, ảnh tư liệu đăng năm 2013.": "황금 계곡, 2013년에 공개된 자료 사진.",
+  "Mặt hồ lặng và hàng thông ven bờ tạo khoảng dạo yên tĩnh, khác nhịp phố quanh hồ Xuân Hương.": "잔잔한 호수와 호숫가 소나무가 조용한 산책을 만들며, 쑤언흐엉 호수 주변의 거리 리듬과 다릅니다.",
+  "Đi bộ theo lối trong phạm vi đón khách; hỏi lối và giờ tại chỗ thay vì đi theo đường mòn tự phát.": "관람 구역 안의 길로 걷고, 임의의 샛길 대신 현장에서 길과 시간을 물어보세요."
+ },
+ "zh-Hans": {
+  "Thung lũng Vàng": "金色山谷",
+  "THUNG LŨNG VÀ HỒ TRONG RỪNG THÔNG": "山谷与林中湖",
+  "Rừng thông và mặt nước ở vùng Đankia – Suối Vàng": "丹基亚—金溪一带的松林与水",
+  "Ở vùng Đankia – Suối Vàng, rừng thông và mặt nước tạo thành một không gian dạo chơi giữa cảnh quan cao nguyên.": "在丹基亚—金溪一带，松林与水面构成可在高原景致中漫步的空间。",
+  "Khu vực Đankia – Suối Vàng, Lâm Đồng": "林同省丹基亚—金溪一带",
+  "Cách trung tâm Đà Lạt một chặng xe — dự trù thời gian di chuyển": "距大叻市中心一段车程——请预留交通时间",
+  "Điểm khác biệt": "不同之处",
+  "Thung lũng Vàng nằm về phía tây bắc trung tâm Đà Lạt, gần khu vực Đankia – Suối Vàng. Cảnh quan kết hợp rừng thông, hồ nước và những khoảng vườn được bố trí trong khu du lịch.": "金色山谷位于大叻市中心西北，靠近丹基亚—金溪一带。松林、湖水与布置过的园圃在景区内连成一片。",
+  "Thân thông, mặt hồ và lối dạo": "松干、湖面与步道",
+  "Điểm đáng chú ý là sự tương phản giữa thân thông, mặt hồ và những lối dạo. Khác với hồ Xuân Hương trong đô thị, nơi này thích hợp cho một chặng ngắm thiên nhiên ở vùng rìa.": "值得留意的是松干、湖面与步道之间的对比。与市内的春香湖不同，这里适合在城市边缘走一段自然景致。",
+  "Gợi ý tham quan": "参观建议",
+  "Dành thời gian đi bộ trong phạm vi đón khách. Không mặc định đường đến cây thông cô đơn, đồi cỏ hồng hay bờ hồ tự phát là một phần của khu tham quan. Do nằm ngoài trung tâm, nên dự trù thời gian di chuyển và xem lại điều kiện đường sá, giờ nhận khách, giá vé trước chuyến đi.": "在接待范围内步行活动。不要把通往孤独松树、粉红草地山坡或随意湖岸的小路当作景区的一部分。由于在市区之外，请预留交通时间，并在出发前确认路况、开放时间与票价。",
+  "Hồ nước, hàng thông và các lối dạo ở Thung lũng Vàng.": "金色山谷的湖水、成排松树与步道。",
+  "Thung lũng Vàng, ảnh tư liệu đăng năm 2013.": "金色山谷，2013 年发布的资料照片。",
+  "Mặt hồ lặng và hàng thông ven bờ tạo khoảng dạo yên tĩnh, khác nhịp phố quanh hồ Xuân Hương.": "平静的湖面与岸边松树形成安静的散步，与春香湖周边的街区节奏不同。",
+  "Đi bộ theo lối trong phạm vi đón khách; hỏi lối và giờ tại chỗ thay vì đi theo đường mòn tự phát.": "沿接待范围内的步道行走；路线与时间请现场询问，不要走自发形成的小径。"
+ }
+},
+ "ho-may-park": {
+ "en": {
+  "Hồ Mây Park": "Ho May Park",
+  "Từ phố biển lên Núi Lớn bằng cáp treo, Hồ Mây mang đến một góc nhìn Vũng Tàu từ trên cao cùng các lựa chọn vui chơi có vé.": "A cable car from the seaside city up Nui Lon, Ho May offers a view of Vung Tau from above along with ticketed attractions.",
+  "Khu du lịch nằm trên Núi Lớn. Tuyến cáp treo xuất phát từ đường Trần Phú mang đến góc nhìn khác với việc đi dạo dọc Bãi Trước.": "The site sits on Nui Lon. The cable car leaves from Tran Phu Street and gives a different angle from walking along Bai Truoc.",
+  "Đi cáp treo từ ga dưới chân núi để thấy thành phố thu nhỏ dần phía sau.": "Ride the cable car from the lower station and watch the city shrink behind you.",
+  "Đơn vị vận hành phân biệt vé ngắm cảnh Royal Garden và vé tham quan vui chơi trọn gói; chọn theo nhu cầu thật, không mặc định mọi người phải mua cùng một gói.": "The operator sells a Royal Garden sightseeing ticket and an all-inclusive ride-and-play ticket separately; choose by what you actually want, not by assuming everyone buys the same package.",
+  "Nếu muốn kết hợp vui chơi và ngắm cảnh, chừa một buổi và đọc giới hạn chiều cao, điều kiện vận hành, lịch của từng hoạt động khi đặt vé.": "If you want both rides and views, set aside an afternoon and read the height limits, operating conditions and schedule of each activity when booking.",
+  "Xem trang vé chính thức trước khi tính ngân sách; bảng giá và khuyến mãi thay đổi theo thời điểm.": "Open the official ticket page before budgeting; prices and promotions change over time.",
+  "Không coi ảnh cáp treo năm 2011 là ảnh thiết bị hiện nay.": "Do not read a 2011 photograph of the cable car as today’s equipment.",
+  "Hỏi giờ chạy cáp treo và giờ khu trò chơi tại chỗ; hai khung giờ này khác nhau.": "Ask on site for the cable-car hours and the ride area’s hours; the two windows differ.",
+  "Khung giờ công bố ngày 20/12/2026: 08:00–22:00, khu trò chơi 08:00–18:00; kiểm tra lại trước khi đi.": "Hours published on 20/12/2026: 08:00–22:00, rides 08:00–18:00; check again before you go.",
+  "Có vé ngắm cảnh Royal Garden và vé trọn gói vui chơi; giá thay đổi theo loại vé, chiều cao và khuyến mãi nên không đưa vào dự toán.": "There is a Royal Garden sightseeing ticket and an all-inclusive play ticket; prices vary by ticket type, height and promotion, so they are not part of the cost estimate.",
+  "Cabin cáp treo trên sườn Núi Lớn tại Vũng Tàu.": "A cable-car cabin on the slope of Nui Lon in Vung Tau.",
+  "Ga cáp treo dưới chân Núi Lớn, 1A Trần Phú, phường Vũng Tàu, TP. Hồ Chí Minh": "Lower cable-car station at the foot of Nui Lon, 1A Tran Phu, Vung Tau ward, Ho Chi Minh City"
+ },
+ "ja": {
+  "Hồ Mây Park": "ホーメイ・パーク",
+  "Từ phố biển lên Núi Lớn bằng cáp treo, Hồ Mây mang đến một góc nhìn Vũng Tàu từ trên cao cùng các lựa chọn vui chơi có vé.": "海辺の街からケーブルカーでヌイロン山へ上がるホーメイは、高所からのブンタウの眺めと有料の遊戯施設を提供します。",
+  "Khu du lịch nằm trên Núi Lớn. Tuyến cáp treo xuất phát từ đường Trần Phú mang đến góc nhìn khác với việc đi dạo dọc Bãi Trước.": "施設はヌイロン山の上にあります。チャン・フー通りから出るケーブルカーは、バイチュオック沿いの散歩とは違う角度を見せてくれます。",
+  "Đi cáp treo từ ga dưới chân núi để thấy thành phố thu nhỏ dần phía sau.": "麓の駅からケーブルカーに乗ると、街が背後で小さくなっていくのが分かります。",
+  "Đơn vị vận hành phân biệt vé ngắm cảnh Royal Garden và vé tham quan vui chơi trọn gói; chọn theo nhu cầu thật, không mặc định mọi người phải mua cùng một gói.": "運営会社はロイヤルガーデンの展望券と、乗車と遊戯が含まれる込み券を分けています。全員が同じ券を買うと決めつけず、自分の目的で選んでください。",
+  "Nếu muốn kết hợp vui chơi và ngắm cảnh, chừa một buổi và đọc giới hạn chiều cao, điều kiện vận hành, lịch của từng hoạt động khi đặt vé.": "遊びと眺めの両方を求めるなら半日を確保し、予約時に各施設の身長制限、運行条件、日程を確認してください。",
+  "Xem trang vé chính thức trước khi tính ngân sách; bảng giá và khuyến mãi thay đổi theo thời điểm.": "予算を立てる前に公式の券ページを見てください。料金とキャンペーンは時期で変わります。",
+  "Không coi ảnh cáp treo năm 2011 là ảnh thiết bị hiện nay.": "2011年のケーブルカーの写真を現在の設備と受け取らないでください。",
+  "Hỏi giờ chạy cáp treo và giờ khu trò chơi tại chỗ; hai khung giờ này khác nhau.": "ケーブルカーの運行時間と遊戯エリアの時間は現地で確認してください。二つの時間帯は異なります。",
+  "Khung giờ công bố ngày 20/12/2026: 08:00–22:00, khu trò chơi 08:00–18:00; kiểm tra lại trước khi đi.": "2026年12月20日時点の公表時間は08:00〜22:00、遊戯エリアは08:00〜18:00。出発前に再確認を。",
+  "Có vé ngắm cảnh Royal Garden và vé trọn gói vui chơi; giá thay đổi theo loại vé, chiều cao và khuyến mãi nên không đưa vào dự toán.": "ロイヤルガーデンの展望券と込み券があり、料金は券種、身長、キャンペーンで変わります。そのため費用の見積もりには入れていません。",
+  "Cabin cáp treo trên sườn Núi Lớn tại Vũng Tàu.": "ブンタウ、ヌイロン山の斜面を進むケーブルカーのゴンドラ。",
+  "Ga cáp treo dưới chân Núi Lớn, 1A Trần Phú, phường Vũng Tàu, TP. Hồ Chí Minh": "ヌイロン山の麓にあるケーブルカーの駅、ホーチミン市ブンタウ街区チャン・フー通り1A"
+ },
+ "ko": {
+  "Hồ Mây Park": "호마이 파크",
+  "Từ phố biển lên Núi Lớn bằng cáp treo, Hồ Mây mang đến một góc nhìn Vũng Tàu từ trên cao cùng các lựa chọn vui chơi có vé.": "해안 도시에서 케이블카를 타고 누이런 산에 오르는 호마이는 높은 곳에서 본 붕따우 풍경과 유료 놀이 시설을 함께 제공합니다.",
+  "Khu du lịch nằm trên Núi Lớn. Tuyến cáp treo xuất phát từ đường Trần Phú mang đến góc nhìn khác với việc đi dạo dọc Bãi Trước.": "시설은 누이런 산 위에 있습니다. 쩐푸 거리에서 출발하는 케이블카는 바이쯕을 따라 걷는 것과 다른 각도를 보여 줍니다.",
+  "Đi cáp treo từ ga dưới chân núi để thấy thành phố thu nhỏ dần phía sau.": "산 아래 정류장에서 케이블카를 타면 도시가 뒤로 점점 작아집니다.",
+  "Đơn vị vận hành phân biệt vé ngắm cảnh Royal Garden và vé tham quan vui chơi trọn gói; chọn theo nhu cầu thật, không mặc định mọi người phải mua cùng một gói.": "운영사는 로열 가든 전망권과 탑승·놀이가 포함된 패키지권을 따로 판매합니다. 모두 같은 권종을 산다고 가정하지 말고 실제 필요로 고르세요.",
+  "Nếu muốn kết hợp vui chơi và ngắm cảnh, chừa một buổi và đọc giới hạn chiều cao, điều kiện vận hành, lịch của từng hoạt động khi đặt vé.": "놀이와 전망을 함께 원하면 반나절을 비우고, 예약할 때 각 시설의 신장 제한과 운영 조건, 일정을 확인하세요.",
+  "Xem trang vé chính thức trước khi tính ngân sách; bảng giá và khuyến mãi thay đổi theo thời điểm.": "예산을 잡기 전에 공식 권종 페이지를 보세요. 요금과 프로모션은 시기에 따라 달라집니다.",
+  "Không coi ảnh cáp treo năm 2011 là ảnh thiết bị hiện nay.": "2011년 케이블카 사진을 오늘의 설비로 받아들이지 마세요.",
+  "Hỏi giờ chạy cáp treo và giờ khu trò chơi tại chỗ; hai khung giờ này khác nhau.": "케이블카 운행 시간과 놀이 구역 시간은 현장에서 확인하세요. 두 시간대가 다릅니다.",
+  "Khung giờ công bố ngày 20/12/2026: 08:00–22:00, khu trò chơi 08:00–18:00; kiểm tra lại trước khi đi.": "2026년 12월 20일 공개된 시간은 08:00–22:00, 놀이 구역은 08:00–18:00입니다. 출발 전에 다시 확인하세요.",
+  "Có vé ngắm cảnh Royal Garden và vé trọn gói vui chơi; giá thay đổi theo loại vé, chiều cao và khuyến mãi nên không đưa vào dự toán.": "로열 가든 전망권과 놀이 패키지권이 있고, 요금은 권종과 신장, 프로모션에 따라 달라 예산에 넣지 않았습니다.",
+  "Cabin cáp treo trên sườn Núi Lớn tại Vũng Tàu.": "붕따우 누이런 산비탈을 지나는 케이블카 캐빈.",
+  "Ga cáp treo dưới chân Núi Lớn, 1A Trần Phú, phường Vũng Tàu, TP. Hồ Chí Minh": "누이런 산 아래 케이블카 정류장, 호찌민시 붕따우 프엉 쩐푸 1A"
+ },
+ "zh-Hans": {
+  "Hồ Mây Park": "湖云乐园",
+  "Từ phố biển lên Núi Lớn bằng cáp treo, Hồ Mây mang đến một góc nhìn Vũng Tàu từ trên cao cùng các lựa chọn vui chơi có vé.": "从海滨城市乘缆车上大山，湖云带来高处看头顿的视角，以及需要购票的游乐项目。",
+  "Khu du lịch nằm trên Núi Lớn. Tuyến cáp treo xuất phát từ đường Trần Phú mang đến góc nhìn khác với việc đi dạo dọc Bãi Trước.": "园区位于大山之上。缆车从陈富路出发，与沿海滨前滩散步是完全不同的角度。",
+  "Đi cáp treo từ ga dưới chân núi để thấy thành phố thu nhỏ dần phía sau.": "从山下站乘缆车，看城市在身后渐渐缩小。",
+  "Đơn vị vận hành phân biệt vé ngắm cảnh Royal Garden và vé tham quan vui chơi trọn gói; chọn theo nhu cầu thật, không mặc định mọi người phải mua cùng một gói.": "运营方把皇家花园观光票与含乘坐和游乐的套票分开出售；按实际需要选择，不要假定所有人都买同一种票。",
+  "Nếu muốn kết hợp vui chơi và ngắm cảnh, chừa một buổi và đọc giới hạn chiều cao, điều kiện vận hành, lịch của từng hoạt động khi đặt vé.": "若想兼顾游乐与观景，留出半天，并在订票时阅读每个项目的身高限制、运行条件与日程。",
+  "Xem trang vé chính thức trước khi tính ngân sách; bảng giá và khuyến mãi thay đổi theo thời điểm.": "计算预算前先看官方票务页面；价格与优惠会随时间变化。",
+  "Không coi ảnh cáp treo năm 2011 là ảnh thiết bị hiện nay.": "不要把 2011 年的缆车照片当作现在的设备。",
+  "Hỏi giờ chạy cáp treo và giờ khu trò chơi tại chỗ; hai khung giờ này khác nhau.": "缆车运行时间与游乐区时间请现场询问；两个时段并不相同。",
+  "Khung giờ công bố ngày 20/12/2026: 08:00–22:00, khu trò chơi 08:00–18:00; kiểm tra lại trước khi đi.": "2026 年 12 月 20 日公布的时间为 08:00–22:00，游乐区 08:00–18:00；出发前请再确认。",
+  "Có vé ngắm cảnh Royal Garden và vé trọn gói vui chơi; giá thay đổi theo loại vé, chiều cao và khuyến mãi nên không đưa vào dự toán.": "有皇家花园观光票与游乐套票；价格随票种、身高与优惠变化，因此未计入预算。",
+  "Cabin cáp treo trên sườn Núi Lớn tại Vũng Tàu.": "头顿大山山坡上的缆车车厢。",
+  "Ga cáp treo dưới chân Núi Lớn, 1A Trần Phú, phường Vũng Tàu, TP. Hồ Chí Minh": "大山脚下的缆车站，胡志明市头顿坊陈富路 1A"
+ }
+},
+ "thich-ca-phat-dai": {
+ "en": {
+  "Thích Ca Phật Đài": "Thich Ca Phat Dai",
+  "Trên triền Núi Lớn, quần thể Thích Ca Phật Đài là một điểm dừng tìm hiểu kiến trúc và không gian Phật giáo của thành phố biển.": "On the slopes of Nui Lon, the Thich Ca Phat Dai complex is a stop for reading the Buddhist architecture and spaces of this seaside city.",
+  "Theo cổng du lịch địa phương, quần thể được xây dựng từ năm 1961 và khánh thành năm 1963. Các lớp công trình phân bố theo sườn núi, kết hợp không gian thờ tự, tượng và bảo tháp.": "According to the local tourism portal, the complex was built from 1961 and inaugurated in 1963. Its layers of buildings follow the mountainside, combining worship spaces, statues and a stupa.",
+  "Đi qua cổng rồi quan sát cách cảnh quan và công trình tôn giáo nối tiếp nhau theo sườn núi.": "Walk in through the gate, then watch how landscape and religious buildings follow one another up the slope.",
+  "Đây là cách tìm hiểu Vũng Tàu khác với bãi biển: nhịp đi chậm, nhiều bậc và khoảng lặng.": "This is a way to read Vung Tau away from the beach: a slower pace, many steps and stretches of quiet.",
+  "Giữ yên lặng ở nơi hành lễ và hỏi trước khi chụp ảnh trong khu thờ tự.": "Keep quiet where people are worshipping, and ask before photographing inside the worship areas.",
+  "Chọn trang phục lịch sự khi vào khu thờ tự.": "Dress respectfully when entering the worship areas.",
+  "Có bậc dốc nên cân nhắc sức khỏe và khả năng đi bộ của cả nhóm.": "There are steep steps, so weigh the fitness and walking ability of everyone in the group.",
+  "Không mặc định mọi khu vực đều đón khách cùng giờ; tra tên điểm trên bản đồ và xác nhận lịch mở tại chỗ.": "Do not assume every area admits visitors at the same hours; look the place up on a map and confirm opening times on site.",
+  "Quần thể xây từ năm 1961 và khánh thành năm 1963 theo cổng du lịch Vũng Tàu.": "The complex was built from 1961 and inaugurated in 1963 according to the Vung Tau tourism portal.",
+  "Giờ mở cửa và giá vé chưa có nguồn rõ — hỏi tại chỗ trước khi lên.": "Opening hours and ticket prices have no clear source yet — ask on site before going up.",
+  "Cổng Thích Ca Phật Đài với băng rôn lễ Phật đản năm 2014.": "The gate of Thich Ca Phat Dai with a 2014 Vesak banner.",
+  "Đường Trần Phú, Vũng Tàu, TP. Hồ Chí Minh": "Tran Phu Street, Vung Tau, Ho Chi Minh City"
+ },
+ "ja": {
+  "Thích Ca Phật Đài": "ティックカー・ファットダイ",
+  "Trên triền Núi Lớn, quần thể Thích Ca Phật Đài là một điểm dừng tìm hiểu kiến trúc và không gian Phật giáo của thành phố biển.": "ヌイロン山の斜面にあるティックカー・ファットダイは、この海辺の街の仏教建築と空間を読み解くための立ち寄り先です。",
+  "Theo cổng du lịch địa phương, quần thể được xây dựng từ năm 1961 và khánh thành năm 1963. Các lớp công trình phân bố theo sườn núi, kết hợp không gian thờ tự, tượng và bảo tháp.": "地元の観光ポータルによると、施設は1961年に着工し1963年に落成しました。建物は山の斜面に層をなして並び、礼拝空間、像、仏塔が組み合わさっています。",
+  "Đi qua cổng rồi quan sát cách cảnh quan và công trình tôn giáo nối tiếp nhau theo sườn núi.": "門をくぐり、景観と宗教建築が斜面に沿って続いていく様子を眺めてください。",
+  "Đây là cách tìm hiểu Vũng Tàu khác với bãi biển: nhịp đi chậm, nhiều bậc và khoảng lặng.": "これは海辺とは違うブンタウの読み方です。歩みはゆっくりで、階段が多く、静かな区間があります。",
+  "Giữ yên lặng ở nơi hành lễ và hỏi trước khi chụp ảnh trong khu thờ tự.": "礼拝の場では静かにし、礼拝エリアで撮影する前に許可を求めてください。",
+  "Chọn trang phục lịch sự khi vào khu thờ tự.": "礼拝エリアに入るときは端正な服装を選んでください。",
+  "Có bậc dốc nên cân nhắc sức khỏe và khả năng đi bộ của cả nhóm.": "急な階段があるため、同行者の体力と歩行能力を考慮してください。",
+  "Không mặc định mọi khu vực đều đón khách cùng giờ; tra tên điểm trên bản đồ và xác nhận lịch mở tại chỗ.": "すべての区域が同じ時間に受け入れているとは決めつけず、地図で場所を調べ、開門時間は現地で確認してください。",
+  "Quần thể xây từ năm 1961 và khánh thành năm 1963 theo cổng du lịch Vũng Tàu.": "ブンタウ観光ポータルによると、施設は1961年に着工し1963年に落成しました。",
+  "Giờ mở cửa và giá vé chưa có nguồn rõ — hỏi tại chỗ trước khi lên.": "開門時間と入場料は明確な出典がまだありません — 上る前に現地で尋ねてください。",
+  "Cổng Thích Ca Phật Đài với băng rôn lễ Phật đản năm 2014.": "2014年の仏誕祭の横断幕が掛かるティックカー・ファットダイの門。",
+  "Đường Trần Phú, Vũng Tàu, TP. Hồ Chí Minh": "ホーチミン市ブンタウ、チャン・フー通り"
+ },
+ "ko": {
+  "Thích Ca Phật Đài": "틱까팟다이",
+  "Trên triền Núi Lớn, quần thể Thích Ca Phật Đài là một điểm dừng tìm hiểu kiến trúc và không gian Phật giáo của thành phố biển.": "누이런 산비탈의 틱까팟다이는 이 해안 도시의 불교 건축과 공간을 읽어 보는 장소입니다.",
+  "Theo cổng du lịch địa phương, quần thể được xây dựng từ năm 1961 và khánh thành năm 1963. Các lớp công trình phân bố theo sườn núi, kết hợp không gian thờ tự, tượng và bảo tháp.": "지역 관광 포털에 따르면 이 건축군은 1961년에 시작해 1963년에 완공되었습니다. 건물들이 산비탈을 따라 층을 이루며 예배 공간, 불상, 탑이 어우러집니다.",
+  "Đi qua cổng rồi quan sát cách cảnh quan và công trình tôn giáo nối tiếp nhau theo sườn núi.": "문을 지나 들어가 산비탈을 따라 풍경과 종교 건축이 이어지는 방식을 살펴보세요.",
+  "Đây là cách tìm hiểu Vũng Tàu khác với bãi biển: nhịp đi chậm, nhiều bậc và khoảng lặng.": "해변과 다른 방식으로 붕따우를 읽는 길입니다. 걸음은 느리고 계단이 많으며 조용한 구간이 있습니다.",
+  "Giữ yên lặng ở nơi hành lễ và hỏi trước khi chụp ảnh trong khu thờ tự.": "예배하는 곳에서는 조용히 하고, 예배 구역에서 사진을 찍기 전에 양해를 구하세요.",
+  "Chọn trang phục lịch sự khi vào khu thờ tự.": "예배 구역에 들어갈 때는 단정한 복장을 갖추세요.",
+  "Có bậc dốc nên cân nhắc sức khỏe và khả năng đi bộ của cả nhóm.": "가파른 계단이 있으니 일행의 체력과 보행 능력을 고려하세요.",
+  "Không mặc định mọi khu vực đều đón khách cùng giờ; tra tên điểm trên bản đồ và xác nhận lịch mở tại chỗ.": "모든 구역이 같은 시간에 개방된다고 가정하지 말고, 지도에서 위치를 찾고 개방 시간은 현장에서 확인하세요.",
+  "Quần thể xây từ năm 1961 và khánh thành năm 1963 theo cổng du lịch Vũng Tàu.": "붕따우 관광 포털에 따르면 건축군은 1961년에 시작해 1963년에 완공되었습니다.",
+  "Giờ mở cửa và giá vé chưa có nguồn rõ — hỏi tại chỗ trước khi lên.": "개방 시간과 입장료는 아직 출처가 분명하지 않습니다 — 올라가기 전에 현장에서 확인하세요.",
+  "Cổng Thích Ca Phật Đài với băng rôn lễ Phật đản năm 2014.": "2014년 부처님 오신 날 현수막이 걸린 틱까팟다이 정문.",
+  "Đường Trần Phú, Vũng Tàu, TP. Hồ Chí Minh": "호찌민시 붕따우 쩐푸 거리"
+ },
+ "zh-Hans": {
+  "Thích Ca Phật Đài": "释迦佛台",
+  "Trên triền Núi Lớn, quần thể Thích Ca Phật Đài là một điểm dừng tìm hiểu kiến trúc và không gian Phật giáo của thành phố biển.": "位于大山山坡的释迦佛台建筑群，是了解这座海滨城市佛教建筑与空间的停留点。",
+  "Theo cổng du lịch địa phương, quần thể được xây dựng từ năm 1961 và khánh thành năm 1963. Các lớp công trình phân bố theo sườn núi, kết hợp không gian thờ tự, tượng và bảo tháp.": "据当地旅游门户，建筑群自 1961 年兴建，1963 年落成。建筑沿山坡层层分布，结合礼拜空间、佛像与佛塔。",
+  "Đi qua cổng rồi quan sát cách cảnh quan và công trình tôn giáo nối tiếp nhau theo sườn núi.": "进门后观察景观与宗教建筑如何沿山坡依次相接。",
+  "Đây là cách tìm hiểu Vũng Tàu khác với bãi biển: nhịp đi chậm, nhiều bậc và khoảng lặng.": "这是在海滩之外认识头顿的方式：脚步更慢，台阶较多，也有安静的段落。",
+  "Giữ yên lặng ở nơi hành lễ và hỏi trước khi chụp ảnh trong khu thờ tự.": "在礼拜之处保持安静，在礼拜区拍照前先征得同意。",
+  "Chọn trang phục lịch sự khi vào khu thờ tự.": "进入礼拜区时请着装庄重。",
+  "Có bậc dốc nên cân nhắc sức khỏe và khả năng đi bộ của cả nhóm.": "有陡峭台阶，请考虑同行者的体力与行走能力。",
+  "Không mặc định mọi khu vực đều đón khách cùng giờ; tra tên điểm trên bản đồ và xác nhận lịch mở tại chỗ.": "不要假定各区在同一时间开放；在地图上查找该地，并现场确认开放时间。",
+  "Quần thể xây từ năm 1961 và khánh thành năm 1963 theo cổng du lịch Vũng Tàu.": "据头顿旅游门户，建筑群自 1961 年兴建，1963 年落成。",
+  "Giờ mở cửa và giá vé chưa có nguồn rõ — hỏi tại chỗ trước khi lên.": "开放时间与票价尚无明确来源——上山前请现场询问。",
+  "Cổng Thích Ca Phật Đài với băng rôn lễ Phật đản năm 2014.": "挂有 2014 年佛诞节横幅的释迦佛台大门。",
+  "Đường Trần Phú, Vũng Tàu, TP. Hồ Chí Minh": "胡志明市头顿陈富路"
+ }
 }
 };
+
+/* Gói 02 bổ sung ảnh bìa cho tuyến cáp treo: thêm bản dịch alt/caption mới mà không đụng
+   vào các chuỗi cũ trong cùng gói. */
+(function () {
+  var pack = window.DV_PLACE_CONTENT && window.DV_PLACE_CONTENT["cap-treo-da-lat"];
+  if (!pack) return;
+  var add = {
+   "en": {
+    "Cabin xanh trên tuyến cáp treo, phía sau là rừng thông và nhà cửa Đà Lạt.": "A blue cabin on the cable car, with pine forest and Da Lat rooftops behind.",
+    "Cabin cáp treo phía trên rừng thông Đà Lạt, ảnh tư liệu tháng 1/2011.": "Cable-car cabin above the pines of Da Lat, archive photograph from January 2011."
+   },
+   "ja": {
+    "Cabin xanh trên tuyến cáp treo, phía sau là rừng thông và nhà cửa Đà Lạt.": "ケーブルカーの青いゴンドラ。背後にダラットの松林と家並みが見えます。",
+    "Cabin cáp treo phía trên rừng thông Đà Lạt, ảnh tư liệu tháng 1/2011.": "ダラットの松林の上を行くケーブルカーのゴンドラ、2011年1月の資料写真。"
+   },
+   "ko": {
+    "Cabin xanh trên tuyến cáp treo, phía sau là rừng thông và nhà cửa Đà Lạt.": "케이블카의 파란 캐빈, 뒤로 달랏의 소나무 숲과 집들이 보입니다.",
+    "Cabin cáp treo phía trên rừng thông Đà Lạt, ảnh tư liệu tháng 1/2011.": "달랏 소나무 숲 위를 지나는 케이블카 캐빈, 2011년 1월 자료 사진."
+   },
+   "zh-Hans": {
+    "Cabin xanh trên tuyến cáp treo, phía sau là rừng thông và nhà cửa Đà Lạt.": "缆车上的蓝色车厢，背后是大叻的松林与房屋。",
+    "Cabin cáp treo phía trên rừng thông Đà Lạt, ảnh tư liệu tháng 1/2011.": "大叻松林上方的缆车车厢，2011 年 1 月资料照片。"
+   }
+  };
+  Object.keys(add).forEach(function (lang) {
+    pack[lang] = pack[lang] || {};
+    Object.keys(add[lang]).forEach(function (key) { pack[lang][key] = add[lang][key]; });
+  });
+})();
+
+/* Gói 02 — ghi chú ảnh tư liệu của hai địa danh Vũng Tàu mới. */
+(function () {
+  var pack = window.DV_PLACE_CONTENT;
+  if (!pack) return;
+  var add = {
+ "ho-may-park": {
+ "en": {
+  "Ảnh tư liệu năm 2011 của tuyến cáp treo, không xác nhận trang thiết bị hay lịch hiện nay.": "Archive photo of the cable car from 2011; it does not confirm today’s equipment or schedule."
+ },
+ "ja": {
+  "Ảnh tư liệu năm 2011 của tuyến cáp treo, không xác nhận trang thiết bị hay lịch hiện nay.": "2011年のケーブルカーの資料写真です。現在の設備や運行日程を示すものではありません。"
+ },
+ "ko": {
+  "Ảnh tư liệu năm 2011 của tuyến cáp treo, không xác nhận trang thiết bị hay lịch hiện nay.": "2011년 케이블카 자료 사진입니다. 현재 설비나 운행 일정을 뜻하지 않습니다."
+ },
+ "zh-Hans": {
+  "Ảnh tư liệu năm 2011 của tuyến cáp treo, không xác nhận trang thiết bị hay lịch hiện nay.": "2011 年缆车的资料照片，不能说明现在的设备或运行日程。"
+ }
+},
+ "thich-ca-phat-dai": {
+ "en": {
+  "Ảnh tư liệu cổng có băng rôn lễ Phật đản 2014; không phải sự kiện hiện tại và không cho biết hiện trạng hôm nay.": "Archive photo of the gate with a 2014 Vesak banner; it is not a current event and does not show the site today."
+ },
+ "ja": {
+  "Ảnh tư liệu cổng có băng rôn lễ Phật đản 2014; không phải sự kiện hiện tại và không cho biết hiện trạng hôm nay.": "2014年の仏誕祭の横断幕がある門の資料写真です。現在の催しではなく、今日の様子を示すものでもありません。"
+ },
+ "ko": {
+  "Ảnh tư liệu cổng có băng rôn lễ Phật đản 2014; không phải sự kiện hiện tại và không cho biết hiện trạng hôm nay.": "2014년 부처님 오신 날 현수막이 걸린 정문의 자료 사진입니다. 지금의 행사가 아니며 오늘의 모습을 보여 주지 않습니다."
+ },
+ "zh-Hans": {
+  "Ảnh tư liệu cổng có băng rôn lễ Phật đản 2014; không phải sự kiện hiện tại và không cho biết hiện trạng hôm nay.": "挂有 2014 年佛诞节横幅的大门的资料照片；不是当前活动，也不代表今天的现状。"
+ }
+}
+};
+  Object.keys(add).forEach(function (id) {
+    pack[id] = pack[id] || {};
+    Object.keys(add[id]).forEach(function (lang) {
+      pack[id][lang] = pack[id][lang] || {};
+      Object.keys(add[id][lang]).forEach(function (key) { pack[id][lang][key] = add[id][lang][key]; });
+    });
+  });
+})();

@@ -1,4 +1,4 @@
-/* J1 catalog audit: 26 approved destinations, shared interest IDs, reason coverage, and image scope. */
+/* J1 catalog audit: 30 approved destinations, shared interest IDs, reason coverage, and image scope. */
 'use strict';
 
 const assert = require('node:assert/strict');
@@ -7,7 +7,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const core = require('../js/personalization-core.js');
 
-const EXPECTED_INTERESTS = ['thien-nhien', 'chup-anh', 'yen-tinh', 'phieu-luu', 'van-hoa', 'am-thuc'];
+const EXPECTED_INTERESTS = ['thien-nhien', 'chup-anh', 'yen-tinh', 'phieu-luu', 'van-hoa', 'am-thuc', 'vui-choi'];
 const root = path.resolve(__dirname, '..');
 const context = { window: {}, console };
 vm.createContext(context);
@@ -25,12 +25,12 @@ const assertImage = (regionId, place, image, credit) => {
   check(Boolean(credit?.author && credit?.sourceUrl && credit?.license), `${regionId}:${place.id} image needs the existing author/source/license record`);
 };
 
-check(dalat.length === 17, `Expected 17 Dalat places, got ${dalat.length}`);
+check(dalat.length === 19, `Expected 19 Dalat places, got ${dalat.length}`);
 check(context.window.GROUPS.length === 4, `Expected 4 Dalat groups, got ${context.window.GROUPS.length}`);
-check(vungTau.places.length === 9, `Expected 9 Vung Tau places, got ${vungTau.places.length}`);
-check(vungTau.groups.length === 3, `Expected 3 Vung Tau groups, got ${vungTau.groups.length}`);
-check(all.length === 26, `Expected 26 places, got ${all.length}`);
-check(JSON.stringify(core.INTEREST_IDS) === JSON.stringify(EXPECTED_INTERESTS), 'The catalog must keep exactly the six approved shared IDs in stable order');
+check(vungTau.places.length === 11, `Expected 11 Vung Tau places, got ${vungTau.places.length}`);
+check(vungTau.groups.length === 4, `Expected 4 Vung Tau groups, got ${vungTau.groups.length}`);
+check(all.length === 30, `Expected 30 places, got ${all.length}`);
+check(JSON.stringify(core.INTEREST_IDS) === JSON.stringify(EXPECTED_INTERESTS), 'The catalog must keep exactly the seven approved shared IDs in stable order');
 check(new Set(all.map((place) => `${place.regionId}:${place.id}`)).size === all.length, 'Region-scoped place keys must be unique');
 
 for (const place of all) {
@@ -62,4 +62,4 @@ if (fail.length) {
   console.error('FAIL\n' + fail.join('\n'));
   process.exit(1);
 }
-console.log('PASS: audited all 26 places; 6 shared IDs; 17/4 Dalat and 9/3 Vung Tau; 26 reasons and credited images; approved Vung Tau tag corrections.');
+console.log('PASS: audited all 30 places; 7 shared IDs; 19/4 Dalat and 11/4 Vung Tau; 30 reasons and credited images; approved Vung Tau tag corrections.');

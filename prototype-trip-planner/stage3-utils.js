@@ -45,7 +45,11 @@
     'vung-tau:mui-nghinh-phong': { visitMinutes: [45, 90], recommendedTime: 'Sáng hoặc chiều khi thời tiết và gió thuận', effort: 'Vừa' },
     'vung-tau:tuong-chua-kito-vua': { visitMinutes: [90, 150], recommendedTime: 'Buổi sáng, nếu Trung tâm mở đón khách', effort: 'Cao' },
     'vung-tau:dinh-than-thang-tam': { visitMinutes: [45, 75], recommendedTime: 'Ban ngày; tránh làm gián đoạn nghi lễ', effort: 'Nhẹ' },
-    'vung-tau:nha-lon-long-son': { visitMinutes: [60, 120], recommendedTime: 'Ban ngày; hỏi người trông coi về giờ và lối vào', effort: 'Nhẹ đến vừa' }
+    'vung-tau:nha-lon-long-son': { visitMinutes: [60, 120], recommendedTime: 'Ban ngày; hỏi người trông coi về giờ và lối vào', effort: 'Nhẹ đến vừa' },
+    'dalat:thac-prenn': { visitMinutes: [60, 90], recommendedTime: 'Ban ngày, sau khi kiểm tra lối tham quan được mở', effort: 'Vừa' },
+    'dalat:thung-lung-vang': { visitMinutes: [90, 150], recommendedTime: 'Ban ngày; dự trù thêm thời gian di chuyển từ trung tâm', effort: 'Vừa' },
+    'vung-tau:ho-may-park': { visitMinutes: [180, 240], recommendedTime: 'Ban ngày; hỏi giờ cáp treo và giờ khu trò chơi trước', effort: 'Vừa' },
+    'vung-tau:thich-ca-phat-dai': { visitMinutes: [45, 90], recommendedTime: 'Ban ngày, ngoài giờ lễ; hỏi lịch mở tại chỗ', effort: 'Vừa' }
   };
 
   function finiteNumber(value, allowZero) {

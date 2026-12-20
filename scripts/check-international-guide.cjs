@@ -6,7 +6,7 @@ const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const ctx=vm.createContext({});ctx.window=ctx;
 for(const file of ['data/dalat.js','data/vung-tau.js','data/international-guide.js'])vm.runInContext(read(file),ctx);
 const d=ctx.DV_INTERNATIONAL, places=[...ctx.DA_LAT_DETAILS,...ctx.DAO_VIET_VUNG_TAU.VUNG_TAU_DATA.places];
-assert.equal(places.length,26);
+assert.equal(places.length,30);
 assert.deepEqual(Array.from(d.languages,x=>x[0]),['vi','en','zh-Hans','ko','ja']);
 assert.deepEqual(Object.keys(d.places).sort(),places.map(p=>p.id).sort());
 for(const lang of ['en','zh-Hans','ko','ja']){
@@ -24,4 +24,4 @@ assert.doesNotMatch(read('js/international-guide.js'),/hanh-trinh-ven-bien/);
 assert.doesNotMatch(read('js/international-guide.js'),/fetch\(|XMLHttpRequest|translate\.google/i);
 assert.match(read('js/international-guide.js'),/core\.STORAGE_KEY/);
 assert.match(read('sitemap.xml'),/\/international\.html<\/loc>/);
-console.log('PASS: 5 locale choices, 26 catalog identities × 4 translated names, descriptions and practical notes; route and shared-storage checks.');
+console.log('PASS: 5 locale choices, 30 catalog identities × 4 translated names, descriptions and practical notes; route and shared-storage checks.');

@@ -80,7 +80,7 @@
       'Đo chim bay': 'Measure straight-line', 'Gợi ý thứ tự sơ bộ': 'Suggest a rough order',
       'Mở Google Maps': 'Open Google Maps', 'Áp dụng thứ tự sơ bộ': 'Apply the rough order',
       'Chia sẻ tóm tắt': 'Share a summary', 'In lịch': 'Print plan', 'Tải JSON': 'Download JSON',
-      'Thêm địa danh & yêu thích': 'Add places & favorites', '26 địa danh': '26 places',
+      'Thêm địa danh & yêu thích': 'Add places & favorites', '30 địa danh': '30 places',
       'Chọn điểm dừng': 'Choose a stop',
       'Thêm điểm vào ngày đang chọn. Thứ tự do bạn sắp xếp.':
         'Adds to the selected day. You decide the order.',
@@ -168,7 +168,7 @@
         'to send feedback and see the status after sending.',
 
       /* bản đồ ảnh */
-      'Bản đồ ảnh · 8 địa danh': 'Photo map · 8 places',
+      'Bản đồ ảnh · 11 địa danh': 'Photo map · 11 places',
       'Một không gian, tám điểm dừng': 'One scene, eight stops',
       'Toàn cảnh': 'Overview',
       'Tất cả (8)': 'All (8)',
@@ -185,6 +185,7 @@
     },
 
     'zh-Hans': {
+      'Núi, đồi chè, ba thác, thung lũng, hồ rừng, vườn hoa và tuyến cáp treo qua tán thông.': '山峦、茶园、三道瀑布、山谷、林中湖、花园，以及穿越松林的缆车。',
       'Bỏ qua điều hướng, đến Lên kế hoạch chuyến đi': '跳过导航，前往规划行程',
       'Lưu trên thiết bị này': '保存在此设备',
       'LÊN KẾ HOẠCH': '规划', 'chuyến đi': '你的旅程',
@@ -240,7 +241,7 @@
         '按住 Ctrl（Windows/Linux）或 Command（Mac）可多选。顺序仍由你安排。',
       'Mở Google Maps': '打开 Google 地图', 'Áp dụng thứ tự sơ bộ': '应用初步顺序',
       'Chia sẻ tóm tắt': '分享摘要', 'In lịch': '打印行程', 'Tải JSON': '下载 JSON',
-      'Thêm địa danh & yêu thích': '添加地点与收藏', '26 địa danh': '26 个地点',
+      'Thêm địa danh & yêu thích': '添加地点与收藏', '30 địa danh': '30 个地点',
       'Chọn điểm dừng': '选择停留点',
       'Thêm điểm vào ngày đang chọn. Thứ tự do bạn sắp xếp.':
         '加入所选日期。顺序由你安排。',
@@ -310,7 +311,7 @@
       'trang liên hệ': '联系页面',
       'để gửi phản hồi và xem trạng thái sau khi bấm gửi.':
         '发送留言并查看发送后的状态。',
-      'Bản đồ ảnh · 8 địa danh': '图片地图 · 8 个地点',
+      'Bản đồ ảnh · 11 địa danh': '图片地图 · 11 个地点',
       'Một không gian, tám điểm dừng': '一个场景，八个停留点',
       'Toàn cảnh': '全景',
       'Tất cả (8)': '全部（8）',
@@ -396,7 +397,7 @@
       'Đo chim bay': '직선 거리 측정', 'Gợi ý thứ tự sơ bộ': '대략 순서 제안',
       'Mở Google Maps': 'Google 지도 열기', 'Áp dụng thứ tự sơ bộ': '대략 순서 적용',
       'Chia sẻ tóm tắt': '요약 공유', 'In lịch': '일정 인쇄', 'Tải JSON': 'JSON 내려받기',
-      'Thêm địa danh & yêu thích': '장소와 즐겨찾기 추가', '26 địa danh': '장소 26곳',
+      'Thêm địa danh & yêu thích': '장소와 즐겨찾기 추가', '30 địa danh': '장소 30곳',
       'Chọn điểm dừng': '장소 고르기',
       'Thêm điểm vào ngày đang chọn. Thứ tự do bạn sắp xếp.':
         '선택한 날짜에 추가됩니다. 순서는 직접 정하세요.',
@@ -482,7 +483,7 @@
       'để gửi phản hồi và xem trạng thái sau khi bấm gửi.':
         '메시지를 보내고 전송 후 상태를 확인하세요.',
 
-      'Bản đồ ảnh · 8 địa danh': '사진 지도 · 장소 8곳',
+      'Bản đồ ảnh · 11 địa danh': '사진 지도 · 장소 11곳',
       'Một không gian, tám điểm dừng': '하나의 장면, 여덟 곳',
       'Toàn cảnh': '전체 보기',
       'Tất cả (8)': '전체 (8)',
@@ -553,7 +554,7 @@
         'Ctrl（Windows/Linux）または Command（Mac）で複数選べます。順番は自分で決められます。',
       'Mở Google Maps': 'Google マップを開く', 'Áp dụng thứ tự sơ bộ': 'その順番を適用',
       'Chia sẻ tóm tắt': '概要を共有', 'In lịch': '旅程を印刷', 'Tải JSON': 'JSON を保存',
-      'Thêm địa danh & yêu thích': 'スポットとお気に入りを追加', '26 địa danh': '26 か所',
+      'Thêm địa danh & yêu thích': 'スポットとお気に入りを追加', '30 địa danh': '30 か所',
       'Chọn điểm dừng': '立ち寄り先を選ぶ',
       'Thêm điểm vào ngày đang chọn. Thứ tự do bạn sắp xếp.':
         '選択中の日に追加します。順番は自分で決められます。',
@@ -621,7 +622,7 @@
       'trang liên hệ': 'お問い合わせページ',
       'để gửi phản hồi và xem trạng thái sau khi bấm gửi.':
         'を開いて意見を送り、送信後の状態を確認してください。',
-      'Bản đồ ảnh · 8 địa danh': '写真マップ · 8 か所',
+      'Bản đồ ảnh · 11 địa danh': '写真マップ · 11 か所',
       'Một không gian, tám điểm dừng': 'ひとつの景色、8つの立ち寄り先',
       'Toàn cảnh': '全体表示',
       'Tất cả (8)': 'すべて（8）',
@@ -689,6 +690,7 @@
       'Trang chi tiết:': '详情页：',
     },
     'ja': {
+      'Núi, đồi chè, ba thác, thung lũng, hồ rừng, vườn hoa và tuyến cáp treo qua tán thông.': '山、茶畑、三つの滝、渓谷、森の湖、花の庭、そして松林の上を通るロープウェイ。',
       'Cần bật JavaScript để dùng công cụ này. Trang khám phá địa danh vẫn dùng được từ trang chủ.': 'このツールには JavaScript が必要です。ホームからスポットは引き続き見られます。',
       'BƯỚC 1': 'ステップ 1',
       'BƯỚC 2 · TUỲ CHỌN': 'ステップ 2 · 任意',
@@ -857,17 +859,19 @@
       'Biển và dạo phố': 'Sea and town walks',
       'Cảnh quan và khám phá': 'Landscape and discovery',
       'Văn hóa và di sản': 'Culture and heritage',
+      'Vui chơi và giải trí': 'Play and entertainment',
+      'Vui chơi, giải trí': 'Play and entertainment',
       'Chọn nhóm để lọc. Một địa danh có thể thuộc nhiều nhóm.':
         'Filter by theme. A place can belong to more than one.',
       'DẠO VIỆT · HIGHLANDS': 'DẠO VIỆT · HIGHLANDS',
       'DẠO VIỆT · THÀNH PHỐ BIỂN': 'DẠO VIỆT · COASTAL CITY',
-      'Xem 17 địa danh': 'See 17 places',
-      'Xem 9 địa danh': 'See 9 places',
-      '17 địa danh Đà Lạt': '17 places in Da Lat',
-      '9 địa danh Vũng Tàu': '9 places in Vung Tau',
-      '17 địa danh · 4 nhóm trải nghiệm': '17 places · 4 experience themes',
-      '9 địa danh · 3 nhóm trải nghiệm': '9 places · 3 experience themes',
-      'Bản đồ 8 điểm': 'Map of the 8 places'
+      'Xem 19 địa danh': 'See 19 places',
+      'Xem 11 địa danh': 'See 11 places',
+      '19 địa danh Đà Lạt': '19 places in Da Lat',
+      '11 địa danh Vũng Tàu': '11 places in Vung Tau',
+      '19 địa danh · 4 nhóm trải nghiệm': '19 places · 4 experience themes',
+      '11 địa danh · 4 nhóm trải nghiệm': '11 places · 4 experience themes',
+      'Bản đồ 11 điểm': 'Map of the 11 places'
     },
     'zh-Hans': {
       'Bản dịch biên tập': '编辑译文',
@@ -894,17 +898,19 @@
       'Biển và dạo phố': '海边与街区漫步',
       'Cảnh quan và khám phá': '景观与探索',
       'Văn hóa và di sản': '文化与遗产',
+      'Vui chơi và giải trí': '游乐与娱乐',
+      'Vui chơi, giải trí': '游乐与娱乐',
       'Chọn nhóm để lọc. Một địa danh có thể thuộc nhiều nhóm.':
         '按主题筛选。一个地点可以属于多个主题。',
       'DẠO VIỆT · HIGHLANDS': 'DẠO VIỆT · 高原',
       'DẠO VIỆT · THÀNH PHỐ BIỂN': 'DẠO VIỆT · 海滨城市',
-      'Xem 17 địa danh': '查看 17 个地点',
-      'Xem 9 địa danh': '查看 9 个地点',
-      '17 địa danh Đà Lạt': '大叻 17 个地点',
-      '9 địa danh Vũng Tàu': '头顿 9 个地点',
-      '17 địa danh · 4 nhóm trải nghiệm': '17 个地点 · 4 个体验主题',
-      '9 địa danh · 3 nhóm trải nghiệm': '9 个地点 · 3 个体验主题',
-      'Bản đồ 8 điểm': '8 个地点的地图'
+      'Xem 19 địa danh': '查看 19 个地点',
+      'Xem 11 địa danh': '查看 11 个地点',
+      '19 địa danh Đà Lạt': '大叻 19 个地点',
+      '11 địa danh Vũng Tàu': '头顿 11 个地点',
+      '19 địa danh · 4 nhóm trải nghiệm': '19 个地点 · 4 个体验主题',
+      '11 địa danh · 4 nhóm trải nghiệm': '11 个地点 · 4 个体验主题',
+      'Bản đồ 11 điểm': '11 个地点的地图'
     },
     ko: {
       'Bản dịch biên tập': '편집 번역',
@@ -929,17 +935,19 @@
       'Biển và dạo phố': '바다와 시내 산책',
       'Cảnh quan và khám phá': '풍경과 탐험',
       'Văn hóa và di sản': '문화와 유산',
+      'Vui chơi và giải trí': '놀이와 여가',
+      'Vui chơi, giải trí': '놀이와 여가',
       'Chọn nhóm để lọc. Một địa danh có thể thuộc nhiều nhóm.':
         '테마로 걸러 보세요. 한 장소가 여러 테마에 속할 수 있습니다.',
       'DẠO VIỆT · HIGHLANDS': 'DẠO VIỆT · 고원',
       'DẠO VIỆT · THÀNH PHỐ BIỂN': 'DẠO VIỆT · 해안 도시',
-      'Xem 17 địa danh': '장소 17곳 보기',
-      'Xem 9 địa danh': '장소 9곳 보기',
-      '17 địa danh Đà Lạt': '달랏 장소 17곳',
-      '9 địa danh Vũng Tàu': '붕따우 장소 9곳',
-      '17 địa danh · 4 nhóm trải nghiệm': '장소 17곳 · 체험 테마 4가지',
-      '9 địa danh · 3 nhóm trải nghiệm': '장소 9곳 · 체험 테마 3가지',
-      'Bản đồ 8 điểm': '8곳 지도'
+      'Xem 19 địa danh': '장소 19곳 보기',
+      'Xem 11 địa danh': '장소 11곳 보기',
+      '19 địa danh Đà Lạt': '달랏 장소 19곳',
+      '11 địa danh Vũng Tàu': '붕따우 장소 11곳',
+      '19 địa danh · 4 nhóm trải nghiệm': '장소 19곳 · 체험 테마 4가지',
+      '11 địa danh · 4 nhóm trải nghiệm': '장소 11곳 · 체험 테마 4가지',
+      'Bản đồ 11 điểm': '11곳 지도'
     },
     ja: {
       'Bản dịch biên tập': '編集された翻訳',
@@ -964,17 +972,19 @@
       'Biển và dạo phố': '海と街歩き',
       'Cảnh quan và khám phá': '景観と発見',
       'Văn hóa và di sản': '文化と遺産',
+      'Vui chơi và giải trí': '遊びと娯楽',
+      'Vui chơi, giải trí': '遊びと娯楽',
       'Chọn nhóm để lọc. Một địa danh có thể thuộc nhiều nhóm.':
         'テーマで絞り込めます。ひとつの場所が複数のテーマに属することもあります。',
       'DẠO VIỆT · HIGHLANDS': 'DẠO VIỆT · 高原',
       'DẠO VIỆT · THÀNH PHỐ BIỂN': 'DẠO VIỆT · 海辺の町',
-      'Xem 17 địa danh': '17 か所を見る',
-      'Xem 9 địa danh': '9 か所を見る',
-      '17 địa danh Đà Lạt': 'ダラットの 17 か所',
-      '9 địa danh Vũng Tàu': 'ブンタウの 9 か所',
-      '17 địa danh · 4 nhóm trải nghiệm': '17 か所 · 4 つの体験テーマ',
-      '9 địa danh · 3 nhóm trải nghiệm': '9 か所 · 3 つの体験テーマ',
-      'Bản đồ 8 điểm': '8 か所の地図'
+      'Xem 19 địa danh': '19 か所を見る',
+      'Xem 11 địa danh': '11 か所を見る',
+      '19 địa danh Đà Lạt': 'ダラットの 19 か所',
+      '11 địa danh Vũng Tàu': 'ブンタウの 11 か所',
+      '19 địa danh · 4 nhóm trải nghiệm': '19 か所 · 4 つの体験テーマ',
+      '11 địa danh · 4 nhóm trải nghiệm': '11 か所 · 4 つの体験テーマ',
+      'Bản đồ 11 điểm': '11 か所の地図'
     }
   };
   for (const code of Object.keys(extra)) Object.assign(base.strings[code] || (base.strings[code] = {}), extra[code]);
@@ -985,6 +995,7 @@
   if (!base || !base.strings) return;
   const extra = {
     'en': {
+      'Núi, đồi chè, ba thác, thung lũng, hồ rừng, vườn hoa và tuyến cáp treo qua tán thông.': 'Mountains, tea hills, three waterfalls, a valley, a forest lake, a flower garden and a cable car above the pine canopy.',
       'Bạn vừa gửi hoặc thử gửi quá nhanh. Vui lòng chờ vài giây rồi thử lại; nội dung vẫn được giữ.': 'Your last message went out (or was tried) too quickly. Wait a few seconds and try again; your text is kept.',
       'Chưa thể gửi phản hồi. Hãy sao chép nội dung trước khi tải lại trang rồi thử lại.': 'I could not send the feedback. Copy your text before reloading, then try again.',
       'Chưa thể xác nhận phản hồi đã được gửi. Nội dung vẫn được giữ. Hãy chờ một lúc trước khi thử lại để tránh gửi trùng.': 'The message could not be confirmed as sent. Your text is kept. Wait a moment before retrying to avoid duplicates.',
@@ -1023,6 +1034,7 @@
       '♥ Đã lưu': '♥ 已保存',
     },
     'ko': {
+      'Núi, đồi chè, ba thác, thung lũng, hồ rừng, vườn hoa và tuyến cáp treo qua tán thông.': '산, 차밭, 세 개의 폭포, 계곡, 숲속 호수, 꽃 정원과 소나무 숲 위를 지나는 케이블카.',
       'Bạn vừa gửi hoặc thử gửi quá nhanh. Vui lòng chờ vài giây rồi thử lại; nội dung vẫn được giữ.': '너무 빠르게 보냈습니다. 몇 초 뒤 다시 시도하세요. 내용은 유지됩니다.',
       'Chưa thể gửi phản hồi. Hãy sao chép nội dung trước khi tải lại trang rồi thử lại.': '의견을 보내지 못했습니다. 내용을 복사한 뒤 새로 고침하고 다시 시도하세요.',
       'Chưa thể xác nhận phản hồi đã được gửi. Nội dung vẫn được giữ. Hãy chờ một lúc trước khi thử lại để tránh gửi trùng.': '전송 여부를 확인하지 못했습니다. 내용은 유지됩니다. 중복을 피하려면 잠시 뒤 다시 시도하세요.',
