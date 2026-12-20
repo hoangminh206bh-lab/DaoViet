@@ -1,5 +1,10 @@
 # Ảnh nền và phạm vi định vị
 
+> **Từ 2026-12-20:** bản thử trong thư mục này dùng mã nguồn **Panorama V6** với một ảnh duy nhất
+> (`assets/hai-bo-bien.webp`, 4000 × 2000) chưa có trong repo vì giấy phép chưa rõ — xem `assets/README.md`.
+> Tài liệu dưới đây giữ nguyên hồ sơ nguồn của **hệ ba góc ảnh** đang chạy ở `vung-tau.html`
+> (`js/photo-map.js`); không xoá nguồn cũ và không dùng các toạ độ này cho ảnh V6.
+
 - Nền: ảnh đại diện video flycam **Aerial View of Vung Tau Beachfront Cityscape**, Toàn BDS ([@toanbds668](https://www.pexels.com/@toanbds668/)), Pexels ID 33769104, đăng tháng 9/2025. Ngày quay không xác nhận. Dùng ảnh đại diện 1920×1080, chuyển WebP, không thay đổi phối cảnh hoặc ghép cảnh.
 - [Hồ sơ video](https://www.pexels.com/video/aerial-view-of-vung-tau-beachfront-cityscape-33769104/) · [Ảnh đại diện 1920×1080](https://images.pexels.com/videos/33769104/vung-tau-city-33769104.jpeg?auto=compress&w=1920) · [Tải video từ Pexels](https://www.pexels.com/download/video/33769104/) · [Giấy phép Pexels](https://www.pexels.com/license/).
 - Bãi Sau: ghim trên phần bãi cát dọc đường Thùy Vân. Mũi Nghinh Phong: ghim trên phần mũi đất phía sau Hòn Bà ở đầu xa ảnh; đối chiếu đường bờ, đường trên mũi và công trình nhỏ trên đỉnh với [góc flycam cận cảnh cùng tác giả](https://www.pexels.com/video/scenic-aerial-view-of-vung-tau-peninsula-33768206/). Không gắn ghim lên Hòn Bà.

@@ -22,6 +22,7 @@
     clearTimeout(returning.timer);
     clearTimeout(returning.watchdog);
     returning.overlay.remove();
+    returning.clip?.cancel();
     returning = null;
   }
   if (from && back) {
@@ -33,6 +34,8 @@
     if (params.get('returnCollapsed') === '1') map.searchParams.set('collapsed','1');
     const y = Number(params.get('returnY'));
     if (params.has('returnY') && Number.isFinite(y) && y >= 0) map.searchParams.set('y',String(y));
+    const view = params.get('returnView');
+    if (view && /^[0-9.,-]{1,100}$/.test(view)) map.searchParams.set('view',view);
     back.href = map.href;
     back.textContent = '← Trở về bản đồ ảnh';
     if (point && !motion.matches) {
@@ -40,44 +43,46 @@
       panorama.src = new URL('prototype-vung-tau-photo-map/' + scene.src, document.baseURI).href;
       panorama.decode?.().catch(() => {});
     }
-    back.addEventListener('click', async event => {
-      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      if (returning) { event.preventDefault(); return; }
+    const playBack = async (event, pop=false) => {
+      if (event && (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) return;
+      if (returning) { event?.preventDefault(); return; }
       const hero = document.querySelector('#detail-media img, #static-intro .dv-detail-image img');
       if (motion.matches || !point || !panorama?.complete || !panorama.naturalWidth ||
           !hero?.complete || !hero.naturalWidth || !Element.prototype.animate || (!shell && !('onpagereveal' in window))) {
-        if (shell) { event.preventDefault(); shell.close(window,false); }
+        if (shell) { event?.preventDefault(); shell.close(window,false,pop); }
         return;
       }
       const w = document.documentElement.clientWidth, h = document.documentElement.clientHeight;
-      if (!w || !h) { if(shell) { event.preventDefault(); shell.close(window,false); } return; }
+      if (!w || !h) { if(shell) { event?.preventDefault(); shell.close(window,false,pop); } return; }
       const overlay = node('div','dv-spatial dv-spatial-reverse');
       overlay.setAttribute('aria-hidden','true');
       const original = node('img','dv-spatial-panorama');
       original.src = panorama.src;
       original.alt = '';
       original.style.filter = 'brightness(1.045) contrast(1.035) saturate(1.045)';
+      const saved = shell && parent.DAO_VIET_MAP_RETURN_RECT?.();
       const fit = Math.max(w/panorama.naturalWidth,h/panorama.naturalHeight);
-      const iw = panorama.naturalWidth*fit, ih = panorama.naturalHeight*fit;
+      const iw = saved?.width || panorama.naturalWidth*fit, ih = saved?.height || panorama.naturalHeight*fit;
       original.style.width = iw+'px';
       original.style.height = ih+'px';
-      const zoom = 1.65;
+      const cover = Math.max(w/iw,h/ih);
+      const zoom = Math.max(cover,Math.min(cover*1.16,panorama.naturalWidth / iw * 1.12));
       const near = xy(clamp(w*.52-point.x*iw*zoom,w-iw*zoom,0),
         clamp(h*.48-point.y*ih*zoom,h-ih*zoom,0),zoom);
-      const wide = xy((w-iw)*(scene.mobileCenterX ?? .5),(h-ih)*.5);
+      const wide = saved ? xy(saved.left,saved.top) : xy((w-iw)*.5,(h-ih)*.5);
       const landing = node('img','dv-spatial-destination');
       landing.src = hero.currentSrc || hero.src;
       landing.alt = '';
       if (id === 'hai-dang-vung-tau') landing.style.setProperty('--dv-subject','34%');
       overlay.append(original,landing);
-      event.preventDefault();
+      event?.preventDefault();
       const href = back.href;
       returning = {overlay, committed:false, go() {
         if (!returning || returning.committed) return;
         returning.committed = true;
         clearTimeout(returning.timer);
         returning.watchdog = setTimeout(reset,9000);
-        if (shell) shell.close(window,overlay.isConnected);
+        if (shell) shell.close(window,overlay.isConnected,pop);
         else location.assign(href);
       }};
       const flight=returning;
@@ -97,9 +102,12 @@
         animate(landing,[{opacity:1,transform:'scale(1)'},{opacity:1,transform:'scale(1.035)',offset:.23},
           {opacity:0,transform:'scale(1.08)'}],850);
         animate(original,[{transform:near},{transform:wide}],1320,380,'cubic-bezier(.20,.60,.25,1)');
+        if (saved) returning.clip = shell.clipReturn(window,saved.clip);
         returning.timer = setTimeout(() => returning?.go(),1740);
       } catch { returning.go(); }
-    });
+    };
+    back.addEventListener('click',playBack);
+    if (shell) window.DAO_VIET_EMBEDDED_BACK = playBack;
   }
   if (shell) {
     window.DAO_VIET_EMBEDDED_RESET = reset;
@@ -124,11 +132,11 @@
           link.target === '_blank' || link.hasAttribute('download')) return;
       const url = new URL(link.href);
       if (url.origin === location.origin && url.pathname === location.pathname && url.hash) {
-        event.preventDefault();
+        event?.preventDefault();
         const target = document.getElementById(decodeURIComponent(url.hash.slice(1)));
         if (target) { const disclosure=target.closest('details'); if(disclosure) disclosure.open=true; target.scrollIntoView(); }
       } else {
-        event.preventDefault();
+        event?.preventDefault();
         parent.location.assign(url.href);
       }
     });
@@ -144,7 +152,7 @@
   motion.addEventListener?.('change', () => { if (motion.matches) returning?.go(); });
   window.addEventListener('keydown', event => {
     if (returning && !returning.committed && event.key === 'Escape') {
-      event.preventDefault(); reset(); back?.focus({preventScroll:true});
+      event?.preventDefault(); reset(); back?.focus({preventScroll:true});
     }
   });
   window.addEventListener('pagereveal', (event) => {

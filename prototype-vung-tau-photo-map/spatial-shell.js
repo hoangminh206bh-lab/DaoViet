@@ -21,6 +21,9 @@
     frameUrl.searchParams.set('from','photo-map');
     frameUrl.searchParams.set('angle',angle);
     frameUrl.searchParams.set('embedded','1');
+    for (const key of ['returnPlace','returnY','returnCollapsed','returnView']) {
+      if (url.searchParams.has(key)) frameUrl.searchParams.set(key,url.searchParams.get(key));
+    }
     return {key:id+':'+angle,id,url:frameUrl.href};
   };
   function remove(entry) {
@@ -159,10 +162,23 @@
   }
   window.addEventListener('popstate', async event => {
     const href=event.state?.dvSpatialDetail;
-    if (!href) { if(shown && !closing) await close(shown.frame.contentWindow,false,true); return; }
+    if (!href) {
+      if (shown && !closing) {
+        const frame = shown.frame.contentWindow;
+        if (frame.DAO_VIET_EMBEDDED_BACK) frame.DAO_VIET_EMBEDDED_BACK(null,true);
+        else await close(frame,false,true);
+      }
+      return;
+    }
     if (shown) hideNow();
     if (!(await open(href,{push:false}))) location.replace(href);
   });
+  function clipReturn(frameWindow, clip) {
+    if (shown?.frame.contentWindow !== frameWindow) return;
+    const animation = shown.frame.animate([{clipPath:'inset(0px round 0px)'},{clipPath:clip}],
+      {duration:480,delay:1210,fill:'both',easing:'cubic-bezier(.42,.04,.22,1)'});
+    return animation;
+  }
   function ready(frameWindow, id) {
     for (const entry of entries.values()) {
       if (entry.frame.contentWindow === frameWindow && entry.id===id) {
@@ -170,5 +186,5 @@
       }
     }
   }
-  window.DAO_VIET_SPATIAL_SHELL={prepare,warm,open,close,ready};
+  window.DAO_VIET_SPATIAL_SHELL={prepare,warm,open,close,ready,clipReturn};
 })();

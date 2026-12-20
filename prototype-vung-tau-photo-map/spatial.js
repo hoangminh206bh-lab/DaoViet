@@ -35,14 +35,14 @@
     if (active) { event.preventDefault(); return; }
     if (!ids.has(place?.id) || !point || !detail?.complete || !detail.naturalWidth || !photo.naturalWidth ||
         motion.matches || (!window.DAO_VIET_SPATIAL_SHELL && !('onpagereveal' in window)) || !Element.prototype.animate ||
-        !CSS.supports('clip-path', 'inset(0px round 1px)')) return;
+        !CSS.supports('clip-path', 'inset(0px round 1px)')) return false;
 
     const w = document.documentElement.clientWidth, h = document.documentElement.clientHeight;
     const vp = viewport.getBoundingClientRect(), picture = photo.getBoundingClientRect();
     const left = clamp(vp.left,0,w), right = clamp(vp.right,0,w);
     const top = clamp(vp.top,0,h), bottom = clamp(vp.bottom,0,h);
     const shown = right - left > 40 && bottom - top > 64;
-    if (!w || !h || !picture.width || !picture.height) return;
+    if (!w || !h || !picture.width || !picture.height) return false;
     const overlay = node('div','dv-spatial');
     overlay.setAttribute('aria-hidden','true');
     const original = node('img','dv-spatial-panorama');
@@ -64,7 +64,7 @@
     caption.append(captionLabel,name);
 
     const cover = Math.max(w/picture.width,h/picture.height);
-    const zoom = Math.max(cover,Math.min(cover*1.85,Math.max(cover*1.24,photo.naturalWidth / picture.width * 1.30)));
+    const zoom = Math.max(cover,Math.min(cover*1.16,photo.naturalWidth / picture.width * 1.12));
     const aimX = clamp(w*.52 - point.x*picture.width*zoom,w-picture.width*zoom,0);
     const aimY = clamp(h*.48 - point.y*picture.height*zoom,h-picture.height*zoom,0);
     // If the panel is below the fold, open the real panorama without simulating
@@ -150,6 +150,7 @@
       } catch { flight.go(); }
     }
     startFlight();
+    return true;
   }
   window.DAO_VIET_SPATIAL = {ids, run};
 })();

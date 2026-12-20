@@ -1,0 +1,41 @@
+{
+  "previewVersion": 6,
+  "sourceCommit": "667ed221103ab87aa4b0d6c24d2bcdef0af98b3e",
+  "imageSize": {
+    "width": 4000,
+    "height": 2000
+  },
+  "coordinateSystem": "Normalized image coordinates from top-left; not latitude/longitude or entrance locations.",
+  "points": {
+    "bai-sau": {
+      "x": 0.65,
+      "y": 0.541,
+      "pixelX": 2600,
+      "pixelY": 1082
+    },
+    "bai-truoc": {
+      "x": 0.273,
+      "y": 0.53,
+      "pixelX": 1092,
+      "pixelY": 1060
+    },
+    "hai-dang-vung-tau": {
+      "x": 0.35,
+      "y": 0.668,
+      "pixelX": 1400,
+      "pixelY": 1336
+    },
+    "mui-nghinh-phong": {
+      "x": 0.94,
+      "y": 0.572,
+      "pixelX": 3760,
+      "pixelY": 1144
+    }
+  },
+  "listOnly": [
+    "bach-dinh",
+    "dinh-than-thang-tam",
+    "thap-quang-truong-tam-thang",
+    "tuong-chua-kito-vua"
+  ]
+}

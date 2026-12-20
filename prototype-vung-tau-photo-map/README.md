@@ -1,6 +1,24 @@
-# Bản đồ ảnh Vũng Tàu · bản thử độc lập
-- Chạy từ thư mục gốc kho (ví dụ, `python3 -m http.server 4173`), mở `/prototype-vung-tau-photo-map/`. Không thay đổi entry point hiện tại.
-- Dùng dữ liệu tám địa danh và nút yêu thích hiện có. Lịch trình mở đường dẫn `lap-ke-hoach.html?add=vung-tau:ID` hiện có; không chỉnh dữ liệu hoặc planner.
-- `scene.js` khai báo `src`, `width`, `height`, `alt`, `author`, `sourceUrl`, `originalUrl`, `license`, `licenseUrl`, `note` và `points`. Mỗi điểm phải được kiểm chứng trên chính ảnh gốc: `{x,y}` là tọa độ 0–1 tính từ mép trái và mép trên; quy đổi theo chiều rộng và chiều cao toàn ảnh. Loại điểm không xác định khỏi `points`, không suy luận bằng cách nội suy vĩ độ/kinh độ. `mobileCenterX` (0–1, mặc định 0.5) điều chỉnh khung cắt ngang ban đầu nếu cần.
-- Khung cắt mobile có thể giấu một số ghim; danh sách luôn mở được đủ tám điểm. Chọn điểm ngoài ảnh làm panel đổi thông tin nhưng không tạo tọa độ giả.
-- Bản đồ này không dùng để chỉ đường.
+# Bản đồ ảnh Vũng Tàu · Panorama V6 (bản thử độc lập)
+
+Mã nguồn lấy nguyên văn từ bàn giao `docs/handover/panorama-v6-source/` (commit `667ed221` của V6,
+bản trích `611cdac`), **một không gian thống nhất** thay cho hệ ba góc ảnh cũ.
+
+- Chạy từ thư mục gốc kho (`python3 -m http.server 4189 --bind 127.0.0.1`), mở `/prototype-vung-tau-photo-map/`.
+  Trang `noindex, nofollow`, không có trong sitemap và không được liên kết từ trang sản phẩm.
+- Ảnh nền `assets/hai-bo-bien.webp` (4000 × 2000) **chưa có trong repo** vì giấy phép chưa xác minh:
+  xem `assets/README.md` và `../docs/handover/panorama-v6-source/QUYEN-ANH.md`. Thiếu ảnh thì trang
+  hiện thông báo "Chưa có ảnh nền" và danh sách vẫn mở được mọi địa danh.
+- `scene.js` khai báo một cảnh duy nhất (`DAO_VIET_PHOTO_SCENE`): `src`, `width`, `height`, `alt`,
+  `author`, `sourceUrl`, `originalUrl`, `license`, `licenseUrl`, `note` và `points`.
+  Toạ độ `{x,y}` là 0–1 tính từ mép trái/mép trên của chính ảnh nguồn, đối chiếu theo
+  `docs/handover/panorama-v6-source/pin-v6.json`; không suy toạ độ từ vĩ độ/kinh độ.
+- `DAO_VIET_PHOTO_SCENES` chỉ còn **một** phần tử: V6 thay thế hệ ba góc, không phải góc thứ tư.
+- Bốn ghim đã đối chiếu: Bãi Sau, Bãi Trước, Hải đăng, Mũi Nghinh Phong. Mười địa danh còn lại
+  chỉ có trong danh sách và mở trực tiếp, không tạo toạ độ giả.
+- Điều khiển: kéo, pinch, nút `−`/`+`/`↺`, phím `+`, `-`, `Home`, phím mũi tên khi đã phóng to.
+  Chuyển cảnh sang trang chi tiết dùng `spatial.js` + `spatial-shell.js`, tôn trọng
+  `prefers-reduced-motion`; quay lại bằng `?place=…&view=zoom,x,y` (hoặc nút Back) khôi phục góc nhìn.
+- Kiểm thử: `node scripts/test-panorama-v6-source.cjs` (tĩnh) và
+  `DV_BASE_URL=http://127.0.0.1:4189/ CHROME_BIN=… node scripts/qa-panorama-v6-browser.cjs` (trình duyệt,
+  chèn ảnh giả 4000 × 2000 qua route interception).
+- Bản đồ dùng để khám phá, không dùng để chỉ đường.

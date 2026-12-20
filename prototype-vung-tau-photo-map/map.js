@@ -2,11 +2,8 @@
   'use strict';
   const get = (id) => document.getElementById(id);
   const data = window.DAO_VIET_VUNG_TAU?.VUNG_TAU_DATA;
-  const scenes = window.DAO_VIET_PHOTO_SCENES || [window.DAO_VIET_PHOTO_SCENE || {}];
-  let scene = scenes[0];
+  const scene = window.DAO_VIET_PHOTO_SCENE || {};
   let request = 0;
-  let requestedScene = null;
-  const angleButtons = [];
   const preloads = new Map();
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const viewport = get('viewport');
@@ -17,32 +14,68 @@
   const allButtons = [];
   const markerButtons = [];
   let current = null;
-  let entering = false;
   let renderedDetailImage = null;
   let available = false;
   const detailLink = get('detail-link');
   const stateParams = new URLSearchParams(location.search);
+  const savedView = (stateParams.get('view') || '').split(',').map(Number);
   const initialState = history.state?.dvPhotoMap || {
-    place: stateParams.get('place'), angle: Number(stateParams.get('angle') || 0),
-    y: stateParams.has('y') ? Math.max(0, Number(stateParams.get('y'))) : null,
-    collapsed: stateParams.get('collapsed') === '1'
+    place: stateParams.get('place'), collapsed: stateParams.get('collapsed') === '1',
+    y: stateParams.has('y') ? Number(stateParams.get('y')) : null,
+    manual: savedView.length === 3 && savedView.every(Number.isFinite)
+      ? {zoom:savedView[0],x:savedView[1],y:savedView[2]} : null
   };
-  const initialAngle = Number.isInteger(initialState.angle) && scenes[initialState.angle] ? initialState.angle : 0;
-  scene = scenes[initialAngle];
-  const pilot = (place) => window.DAO_VIET_SPATIAL?.ids.has(place?.id);
-  const prefetched = new Set();
-  const warmDetail = () => {
-    if (!pilot(current) || !available || !pointOf(current.id) || motion.matches || navigator.connection?.saveData ||
-      /(^|-)2g$/.test(navigator.connection?.effectiveType || '')) return;
-    const url = new URL(detailLink.href);
-    url.searchParams.set('spatial','1');
-    if (prefetched.has(url.href)) return;
-    const prefetch = create('link');
-    prefetch.rel = 'prefetch';
-    prefetch.href = url.href;
-    prefetched.add(url.href);
-    document.head.append(prefetch);
+  const shell = window.DAO_VIET_SPATIAL_SHELL;
+  let entering = false;
+  const plainClick = event => !event.defaultPrevented && event.button === 0 &&
+    !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
+  const destinationFor = (place, returnState) => {
+    const url = new URL('../dia-danh/vung-tau/' + encodeURIComponent(place.id) + '.html', document.baseURI);
+    url.searchParams.set('from','photo-map');
+    url.searchParams.set('angle','0');
+    if (returnState) {
+      url.searchParams.set('returnPlace',returnState.place || 'overview');
+      url.searchParams.set('returnY',String(Math.round(returnState.y)));
+      if (returnState.collapsed) url.searchParams.set('returnCollapsed','1');
+      if (returnState.manual) {
+        const {zoom,x,y} = returnState.manual;
+        url.searchParams.set('returnView',[zoom,x,y].map(v=>v.toFixed(6)).join(','));
+      }
+    }
+    return url;
   };
+  window.DAO_VIET_MAP_RETURN_RECT = () => {
+    const w = document.documentElement.clientWidth, h = document.documentElement.clientHeight;
+    const r = viewport.getBoundingClientRect(), p = photo.getBoundingClientRect();
+    const left = Math.max(0,r.left), right = Math.min(w,r.right);
+    const top = Math.max(0,r.top), bottom = Math.min(h,r.bottom);
+    if (right-left<40 || bottom-top<64 || !p.width) return null;
+    return {left:p.left,top:p.top,width:p.width,height:p.height,
+      clip:`inset(${top}px ${w-right}px ${h-bottom}px ${left}px round 16px)`};
+  };
+  async function enter(event, place, link) {
+    if (!plainClick(event)) return;
+    event.preventDefault();
+    if (entering || document.querySelector('.dv-spatial,.dv-detail-frame.is-visible')) return;
+    entering = true;
+    try {
+      const state = {place:current?.id || null,y:scrollY,manual,collapsed:get('selected-body').hidden};
+      const url = destinationFor(place,state);
+      try { history.replaceState({...history.state,dvPhotoMap:state},''); } catch {}
+      shell?.prepare(url.href);
+      const point = available ? pointOf(place.id) : null;
+      const media = placeMedia(place);
+      const detail = point && !motion.matches && media
+        ? (current === place && renderedDetailImage) || await Promise.race([
+            preload('../'+media.file), new Promise(resolve=>setTimeout(()=>resolve(null),650))
+          ]) : null;
+      const flight = window.DAO_VIET_SPATIAL?.run({
+        event:{button:0,preventDefault(){}}, link, place, point, viewport, camera, photo,
+        detail, destination:url.href
+      });
+      if (!flight && !(await shell?.open(url.href,{focus:link}))) location.assign(url.href);
+    } finally { entering = false; }
+  }
   const create = (tag, className, text) => {
     const node = document.createElement(tag);
     if (className) node.className = className;
@@ -83,19 +116,27 @@
     return p;
   };
   const clamp = (value, lo, hi) => Math.max(lo, Math.min(value, hi));
-  function frame(immediate = false) {
+  let cameraFrame;
+  let manual = null;
+  const centerWithin = (size, length, proposed) => length <= size ? (size-length)*.5 : clamp(proposed,size-length,0);
+  function frame(immediate = false, gesture = false) {
     if (!available) return;
     const w = viewport.clientWidth;
     const h = viewport.clientHeight;
     if (!w || !h) return;
-    const fit = Math.max(w / photo.naturalWidth, h / photo.naturalHeight);
+    const fit = Math.min(w / photo.naturalWidth, h / photo.naturalHeight);
     const sw = photo.naturalWidth * fit, sh = photo.naturalHeight * fit;
     const p = current && pointOf(current.id);
-    // A single CSS transform keeps the image and pin anchors on the same plane.
-    const zoom = p ? 1.24 : 1;
-    const tx = p ? clamp(w * .5 - p.x * sw * zoom, w - sw * zoom, 0) : clamp((w - sw) * (scene.mobileCenterX ?? .5), w - sw, 0);
-    const ty = p ? clamp(h * .60 - p.y * sh * zoom, h - sh * zoom, 0) : (h - sh) * .5;
+    const max = clamp(1.10 / fit,1,2.2);
+    const zoom = clamp(manual?.zoom ?? (p ? 1.32 : 1), 1,max);
+    const fx = manual?.x ?? p?.x ?? .5, fy = manual?.y ?? p?.y ?? .5;
+    const tx = centerWithin(w,sw*zoom,w*.5-fx*sw*zoom);
+    const ty = centerWithin(h,sh*zoom,h*.5-fy*sh*zoom);
+    cameraFrame = {w,h,sw,sh,tx,ty,zoom,max};
     if (immediate) camera.classList.add('no-transition');
+    get('zoom-in').disabled = zoom >= max-.001;
+    get('zoom-out').disabled = zoom <= 1.001;
+    reset.disabled = !current && zoom <= 1.001;
     camera.style.setProperty('--scene-w', sw + 'px');
     camera.style.setProperty('--scene-h', sh + 'px');
     camera.style.setProperty('--shift-x', tx + 'px');
@@ -120,7 +161,7 @@
       button.tabIndex = entirelyOutside ? -1 : 0;
       button.setAttribute('aria-hidden', String(entirelyOutside));
     }
-    if (immediate) requestAnimationFrame(() => requestAnimationFrame(() => camera.classList.remove('no-transition')));
+    if (immediate && !gesture) requestAnimationFrame(() => requestAnimationFrame(() => camera.classList.remove('no-transition')));
   }
   function toggleBody(expanded) {
     get('toggle-detail').setAttribute('aria-expanded', String(expanded));
@@ -128,16 +169,13 @@
     get('selected-body').hidden = !expanded;
   }
   async function selectPlace(place, sourceButton) {
-    if (place === current && requestedScene === null) {
+    if (place && place === current) {
       // A second click on the already displayed place cancels any pending swap.
       ++request;
-      get('map-feedback').textContent = '';
       if (place) toggleBody(true);
       return;
     }
-    requestedScene = null;
     const seq = ++request;
-    get('map-feedback').textContent = '';
     const media = place && placeMedia(place);
     if (media) get('map-announcement').textContent = 'Đang tải ảnh địa danh.';
     const img = media ? await preload('../' + media.file) : null;
@@ -146,13 +184,13 @@
   }
   function renderPlace(place, sourceButton, media, img, immediate = false) {
     current = place;
+    if (!immediate) manual = null;
     // A failed decode can leave the previous image in the hidden figure.
     // Only the image committed alongside this selection can enter the effect.
     renderedDetailImage = place ? img : null;
     get('map-intro').hidden = Boolean(place);
     get('selection').hidden = !place;
-    reset.hidden = !place;
-    for (const b of allButtons) b.setAttribute(b.classList.contains('pin') ? 'data-selected' : 'aria-pressed', String(b.dataset.place === place?.id));
+    for (const b of allButtons) b.setAttribute('aria-pressed', String(b.dataset.place === place?.id));
     if (!immediate) frame();
     if (!place) {
       get('map-announcement').textContent = 'Đã trở về toàn cảnh.';
@@ -175,13 +213,7 @@
       if (media.license) credit.append(' · ', webLink(media.license, media.licenseUrl));
       if (media.year) credit.append(' · ' + media.year);
     }
-    const detailUrl = new URL('../dia-danh/vung-tau/' + encodeURIComponent(place.id) + '.html', document.baseURI);
-    if (pilot(place)) {
-      detailUrl.searchParams.set('from','photo-map');
-      detailUrl.searchParams.set('angle',String(scenes.indexOf(scene)));
-    }
-    detailLink.href = detailUrl.href;
-    if (pilot(place)) warmDetail();
+    detailLink.href = destinationFor(place).href;
     const planner = new URL('../lap-ke-hoach.html', document.baseURI);
     planner.searchParams.set('add', 'vung-tau:' + place.id);
     get('planner-link').href = planner.href;
@@ -193,58 +225,13 @@
       get('selection').scrollIntoView({block:'nearest', behavior:'instant'});
     }
   }
-  function detailDestination(place, direct = false) {
-    const url = new URL('../dia-danh/vung-tau/' + encodeURIComponent(place.id) + '.html', document.baseURI);
-    if (pilot(place)) {
-      url.searchParams.set('from','photo-map');
-      url.searchParams.set('angle', String(scenes.indexOf(scene)));
-      if (direct) {
-        url.searchParams.set('returnPlace', current?.id || 'overview');
-        url.searchParams.set('returnY', String(Math.round(scrollY)));
-        if (current && get('selected-body').hidden) url.searchParams.set('returnCollapsed','1');
-      }
-    }
-    return url;
-  }
-  async function enterPin(event, place, button) {
-    if (entering || document.querySelector('.dv-spatial')) return;
-    entering = true;
-    try {
-      // A list tap is a destination, not an instruction to find another pin.
-      const next = scenes.find(s => s.points?.[place.id]);
-      if (next && next !== scene) await selectAngle(next);
-      const destination = detailDestination(place, true);
-      try {
-        history.replaceState({...history.state, dvPhotoMap:{
-          place:current?.id || null, angle:scenes.indexOf(scene), y:scrollY,
-          collapsed:get('selected-body').hidden
-        }}, '');
-      } catch {}
-      const media = placeMedia(place);
-      const marker = markerButtons.find(m => m.button.dataset.place === place.id)?.button;
-      const thumb = (marker || button).querySelector('img');
-      const shell = window.DAO_VIET_SPATIAL_SHELL;
-      shell?.prepare(destination.href);
-      const detail = thumb?.complete && thumb.naturalWidth ? thumb :
-        media && !motion.matches ? await Promise.race([preload('../' + media.file),
-          new Promise(resolve => setTimeout(() => resolve(null), 500))]) : null;
-      window.DAO_VIET_SPATIAL.run({
-        event, link:button.isConnected?button:(marker || document.querySelector('.stop-button[data-place=+place.id+]')), place, point:available?pointOf(place.id):null, viewport, camera, photo,
-        detail, destination:destination.href
-      });
-      if (!event.defaultPrevented) {
-        if (!(await shell?.open(destination.href,{focus:button.isConnected?button:(marker || document.querySelector('.stop-button[data-place=+place.id+]'))}))) location.assign(destination.href);
-      }
-    } finally { entering = false; }
-  }
   function placeButton(place, index, marker) {
     const button = create('button', marker ? 'pin' : 'stop-button');
     button.type = 'button';
     button.dataset.place = place.id;
-    if (!marker) {
-      button.setAttribute('aria-label','Khám phá ' + place.name);
-    }
-    button.setAttribute('aria-label','Khám phá ' + place.name);
+    button.setAttribute('aria-pressed','false');
+    button.setAttribute('aria-controls','selection');
+    button.setAttribute('aria-label',place.name);
     const number = String(index + 1).padStart(2,'0');
     if (marker) {
       const media = placeMedia(place);
@@ -272,7 +259,7 @@
     };
     button.addEventListener('focus', warm, {once:true});
     button.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse') warm(); });
-    button.addEventListener('click', event => enterPin(event, place, button));
+    button.addEventListener('click', (event) => marker ? enter(event,place,button) : selectPlace(place,button));
     allButtons.push(button);
     return button;
   }
@@ -281,7 +268,7 @@
     nav.replaceChildren();
     const groups = [
       ['Có ghim trên ảnh', (place) => mappable && pointOf(place.id)],
-      ['Khám phá các điểm khác · chạm để vào thẳng', (place) => !mappable || !pointOf(place.id)]
+      ['Mở trực tiếp · chưa có ghim', (place) => !mappable || !pointOf(place.id)]
     ];
     for (const [label, filter] of groups) {
       const places = data.places.filter(filter);
@@ -291,12 +278,16 @@
       const list = create('ul','stop-list');
       for (const place of places) {
         const row = create('li');
-        row.append(placeButton(place,data.places.indexOf(place),false));
-        const quick = create('button','stop-quick','Xem nhanh');
-        quick.type='button';
-        quick.setAttribute('aria-label','Xem nhanh '+place.name);
-        quick.addEventListener('click',()=>selectPlace(place,quick));
-        row.append(quick);
+        if (mappable && pointOf(place.id)) row.append(placeButton(place,data.places.indexOf(place),false));
+        else {
+          const link = create('a','stop-button stop-direct',place.name);
+          link.href = destinationFor(place).href;
+          link.addEventListener('click',event=>enter(event,place,link));
+          const arrow = create('span','stop-arrow','↗');
+          arrow.setAttribute('aria-hidden','true');
+          link.append(arrow);
+          row.append(link);
+        }
         list.append(row);
       }
       section.append(list);
@@ -305,6 +296,7 @@
   }
   function renderScene(clearSelection = true) {
     get('map-error').hidden = available;
+    get('view-controls').hidden = !available;
     allButtons.length = 0;
     markerButtons.length = 0;
     const pins = get('pins');
@@ -329,101 +321,111 @@
     if (scene.author) {
       credit.append('Ảnh nền: ', webLink(scene.author, scene.sourceUrl));
       if (scene.license) credit.append(' · ', webLink(scene.license, scene.licenseUrl));
-      if (scene.originalUrl) credit.append(' · ', webLink('Tệp gốc', scene.originalUrl));
+      if (scene.originalUrl) credit.append(' · ', webLink('Bản ảnh trên trang nguồn', scene.originalUrl));
       if (scene.note) credit.append(' · ' + scene.note);
     }
-    angleButtons.forEach((button, i) => button.setAttribute('aria-pressed', String(scenes[i] === scene)));
     if (clearSelection) renderPlace(null, null, null, null, true);
-    else for (const b of allButtons) b.setAttribute(b.classList.contains('pin') ? 'data-selected' : 'aria-pressed', String(b.dataset.place === current?.id));
+    else for (const b of allButtons) b.setAttribute('aria-pressed', String(b.dataset.place === current?.id));
     frame(true);
-    if (available && window.DAO_VIET_SPATIAL_SHELL) {
-      const selectedScene = scene;
-      const warm = () => {
-        if (scene !== selectedScene || requestedScene) return;
-        window.DAO_VIET_SPATIAL_SHELL.warm(data.places.filter(p=>pointOf(p.id)&&pilot(p)).map(p=>detailDestination(p).href));
-      };
-      if ('requestIdleCallback' in window) requestIdleCallback(warm,{timeout:1000});
-      else setTimeout(warm,250);
-    }
   }
-  async function selectAngle(next) {
-    if (requestedScene === next) return;
-    const seq = ++request;
-    requestedScene = next;
-    get('map-feedback').textContent = '';
-    if (scene === next && available) { requestedScene = null; return; }
-    get('map-feedback').textContent = 'Đang tải góc nhìn…';
-    const img = await preload(next.src);
-    if (seq !== request) return;
-    requestedScene = null;
-    if (!img) {
-      get('map-feedback').textContent = 'Chưa tải được góc nhìn này. Mời thử lại.';
-      return;
-    }
-    get('map-feedback').textContent = '';
-    scene = next;
-    available = true;
-    img.id = 'panorama';
-    img.alt = scene.alt;
-    img.draggable = false;
-    photo.replaceWith(img);
-    photo = img;
-    renderScene();
-    if (!motion.matches) photo.animate([{opacity:.72},{opacity:1}], {duration:220,easing:'ease-out'});
-    get('map-announcement').textContent = 'Đã mở góc nhìn ' + scene.label + '.';
-    if (matchMedia('(max-width: 820px)').matches && stage.getBoundingClientRect().bottom < 140) {
-      stage.scrollIntoView({block:'start', behavior:'instant'});
-    }
+  function zoomAt(z, px, py, immediate = false, imagePoint = null) {
+    const f = cameraFrame;
+    if (!f) return;
+    z = clamp(z,1,f.max);
+    px ??= f.w*.5;
+    py ??= f.h*.5;
+    const x = imagePoint?.x ?? (px-f.tx)/(f.sw*f.zoom);
+    const y = imagePoint?.y ?? (py-f.ty)/(f.sh*f.zoom);
+    const tx = centerWithin(f.w,f.sw*z,px-x*f.sw*z);
+    const ty = centerWithin(f.h,f.sh*z,py-y*f.sh*z);
+    manual = {zoom:z,x:(f.w*.5-tx)/(f.sw*z),y:(f.h*.5-ty)/(f.sh*z)};
+    frame(immediate,immediate);
+  }
+  function setupPan() {
+    const pointers = new Map();
+    let gesture, blockClick = 0;
+    const loc = (e) => {
+      const r=viewport.getBoundingClientRect();
+      return {x:e.clientX-r.left,y:e.clientY-r.top};
+    };
+    const pair = () => {
+      const [a,b] = [...pointers.values()];
+      return b ? {x:(a.x+b.x)*.5,y:(a.y+b.y)*.5,d:Math.hypot(a.x-b.x,a.y-b.y)} : a;
+    };
+    const start = () => {
+      const p = pair(), f = cameraFrame;
+      if (!p || !f) { gesture = null; return; }
+      gesture = {...p, zoom:f.zoom, image:{x:(p.x-f.tx)/(f.sw*f.zoom),y:(p.y-f.ty)/(f.sh*f.zoom)},moved:false};
+    };
+    viewport.addEventListener('pointerdown',(e) => {
+      if (!cameraFrame || e.button !== 0 || pointers.size >= 2) return;
+      pointers.set(e.pointerId,loc(e)); start();
+    });
+    viewport.addEventListener('pointermove',(e) => {
+      if (!pointers.has(e.pointerId) || !gesture) return;
+      pointers.set(e.pointerId,loc(e));
+      const p=pair();
+      const moved = Math.hypot(p.x-gesture.x,p.y-gesture.y) > 6 || (p.d && Math.abs(p.d-gesture.d)>5);
+      if (!gesture.moved && !moved) return;
+      if (pointers.size===1 && cameraFrame.zoom===1) return;
+      gesture.moved = true;
+      if (!viewport.hasPointerCapture(e.pointerId)) {
+        try { viewport.setPointerCapture(e.pointerId); } catch { /* pointer already ended */ }
+      }
+      const z = p.d ? gesture.zoom * p.d / Math.max(gesture.d,1) : gesture.zoom;
+      zoomAt(z,p.x,p.y,true,gesture.image);
+    });
+    const end=(e) => {
+      if (!pointers.delete(e.pointerId)) return;
+      if (gesture?.moved) blockClick=performance.now()+350;
+      if (pointers.size) start();
+      else { gesture=null; camera.classList.remove('no-transition'); }
+    };
+    window.addEventListener('pointerup',end);
+    window.addEventListener('pointercancel',end);
+    viewport.addEventListener('click',(e) => {
+      if (e.detail && performance.now()<blockClick) {e.preventDefault();e.stopPropagation();}
+    },true);
+    const by=(factor) => {if(cameraFrame) zoomAt(cameraFrame.zoom*factor);};
+    get('zoom-in').addEventListener('click',() => by(1.35));
+    get('zoom-out').addEventListener('click',() => by(1/1.35));
+    viewport.addEventListener('keydown',(e) => {
+      const f=cameraFrame;
+      if (e.target!==viewport || !f) return;
+      if (e.key==='+' || e.key==='=') by(1.35);
+      else if (e.key==='-') by(1/1.35);
+      else if (e.key==='Home') reset.click();
+      else if (['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key) && f.zoom>1) {
+        zoomAt(f.zoom,f.w*.5 + (e.key==='ArrowLeft'?80:e.key==='ArrowRight'?-80:0),
+          f.h*.5 + (e.key==='ArrowUp'?65:e.key==='ArrowDown'?-65:0),false,
+          {x:(f.w*.5-f.tx)/(f.sw*f.zoom),y:(f.h*.5-f.ty)/(f.sh*f.zoom)});
+      } else return;
+      e.preventDefault();
+    });
   }
   function setup() {
-    detailLink.addEventListener('click', async (event) => {
-      if (!current || event.defaultPrevented || event.button !== 0 ||
-          event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      try {
-        history.replaceState({...history.state, dvPhotoMap:{
-          place:current.id, angle:scenes.indexOf(scene), y:scrollY,
-          collapsed:get('selected-body').hidden
-        }}, '');
-      } catch { /* A blocked history state must not block the link. */ }
-      if (available && pilot(current) && requestedScene === null && get('selected-title').textContent === current.name) {
-        window.DAO_VIET_SPATIAL.run({
-          event, link:detailLink, place:current, point:pointOf(current.id), viewport, camera, photo,
-          detail:renderedDetailImage, destination:detailLink.href
-        });
-        if (!event.defaultPrevented && window.DAO_VIET_SPATIAL_SHELL) {
-          event.preventDefault();
-          if (!(await window.DAO_VIET_SPATIAL_SHELL.open(detailLink.href,{focus:detailLink}))) location.assign(detailLink.href);
-        }
-      }
-    });
+    detailLink.addEventListener('click',event=>{ if (current) enter(event,current,detailLink); });
     reset.addEventListener('click', () => {
+      manual = null;
       selectPlace(null);
-      get('stops').focus({preventScroll:true});
     });
     get('toggle-detail').addEventListener('click', () => toggleBody(get('selected-body').hidden));
     if (!data?.places?.length) {
       get('data-error').hidden = false;
       return;
     }
-    if (scenes.length > 1) {
-      const angles = get('angle-buttons');
-      for (const option of scenes) {
-        const button = create('button', '', option.label);
-        button.type = 'button';
-        button.setAttribute('aria-pressed', String(option === scene));
-        button.addEventListener('click', () => selectAngle(option));
-        angles.append(button);
-        angleButtons.push(button);
-      }
-      get('angles').hidden = false;
-    }
     makeStops(false);
+    const m = initialState.manual;
+    if (m && [m.zoom,m.x,m.y].every(Number.isFinite)) manual = m;
+    if (Number.isFinite(initialState.y)) requestAnimationFrame(() => scrollTo({top:initialState.y,behavior:'instant'}));
     const restore = data.places.find((place) => place.id === initialState.place);
     if (restore) {
       const media = placeMedia(restore);
       const seq = request;
       (media ? preload('../' + media.file) : Promise.resolve(null)).then((image) => {
         if (request !== seq) return;
+        const m = initialState.manual;
+        if (m && [m.zoom,m.x,m.y].every(Number.isFinite)) manual = m;
         renderPlace(restore, null, media, image, true);
         if (initialState.collapsed) toggleBody(false);
         frame(true);
@@ -439,13 +441,13 @@
       available = ok;
       // An action while the first image was loading must not lose its detail.
       renderScene(false);
-      if (!restore && Number.isFinite(initialState.y)) requestAnimationFrame(() => scrollTo({top:initialState.y,behavior:'instant'}));
     };
     initial.alt = scene.alt || 'Toàn cảnh Vũng Tàu';
     initial.addEventListener('load', () => finish(true), {once:true});
     initial.addEventListener('error', () => finish(false), {once:true});
     initial.src = scene.src;
     new ResizeObserver(() => frame(true)).observe(viewport);
+    setupPan();
   }
   setup();
 })();
