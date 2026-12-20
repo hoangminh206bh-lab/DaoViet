@@ -2,6 +2,19 @@
 (function () {
   'use strict';
 
+  /* Tên chuyến mặc định đi theo ngôn ngữ đang chọn; tên người dùng nhập thì giữ nguyên. */
+  var DEFAULT_TITLES = ['Hành trình mới', 'New trip', '新行程', '새 여행', '新しい旅'];
+  function defaultTripTitle() {
+    var i18n = window.DV_I18N;
+    return i18n && i18n.t ? i18n.t('Hành trình mới') : 'Hành trình mới';
+  }
+  document.addEventListener('dv:language', function () {
+    var input = document.getElementById('trip-name');
+    if (!input) return;
+    if (DEFAULT_TITLES.indexOf(input.value.trim()) === -1) return;
+    input.value = defaultTripTitle();
+  });
+
   var STORAGE_KEY = 'dao-viet.trip-planner.v1';
   var MAX_SAVED_TRIPS = 30;
   var MAX_DAYS = 14;
@@ -522,7 +535,7 @@
   function createEmptyTrip(interests) {
     return {
       id: '',
-      title: 'Hành trình mới',
+      title: defaultTripTitle(),
       destination: 'dalat',
       origin: '',
       startDate: '',
@@ -570,7 +583,7 @@
     if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return createEmptyTrip(personalization.interests);
     var clean = createEmptyTrip([]);
     clean.id = /^[a-z0-9_-]{1,80}$/i.test(raw.id || '') ? raw.id : '';
-    clean.title = safeString(raw.title, 80).trim() || 'Hành trình mới';
+    clean.title = safeString(raw.title, 80).trim() || defaultTripTitle();
     clean.destination = Object.prototype.hasOwnProperty.call(DESTINATIONS, raw.destination) ? raw.destination : 'dalat';
     clean.origin = safeString(raw.origin, 180).trim();
     clean.startDate = /^\d{4}-\d{2}-\d{2}$/.test(raw.startDate || '') ? raw.startDate : '';
@@ -3424,7 +3437,7 @@
   }
 
   function syncPlanBasics() {
-    current.title = safeString(nodes.tripName.value, 80).trim() || 'Hành trình mới';
+    current.title = safeString(nodes.tripName.value, 80).trim() || defaultTripTitle();
     current.destination = Object.prototype.hasOwnProperty.call(DESTINATIONS, nodes.destination.value) ? nodes.destination.value : 'dalat';
     current.origin = safeString(nodes.origin.value, 180).trim();
     current.startDate = nodes.startDate.value;
@@ -3617,7 +3630,7 @@
   function saveCurrentTrip() {
     syncPlanBasics();
     captureDatanlaFormState();
-    var title = current.title.trim() || 'Hành trình mới';
+    var title = current.title.trim() || defaultTripTitle();
     current.title = title;
     if (!current.id) current.id = randomId();
     var copy = sanitizeTrip(current);

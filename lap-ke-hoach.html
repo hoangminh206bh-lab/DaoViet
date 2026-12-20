@@ -11,16 +11,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="prototype-trip-planner/planner.css?v=20261218-planner-readability1">
-  <link rel="stylesheet" href="css/language-switch.css?v=20261218">
-  <script defer src="js/language-switch.js?v=20261218"></script>
-  <script defer src="js/planner-language-notice.js?v=20261219-lang1"></script>
-  <style>
-    .planner-language-notice{margin:0 0 18px;padding:14px 16px;border:1px solid #b9c4b5;border-radius:12px;background:#f2f0e6;color:#33402f}
-    .planner-language-notice h2{margin:0 0 6px;font-size:1.05rem;color:#2c3a2a}
-    .planner-language-notice p{margin:0 0 8px;font-size:.88rem;line-height:1.5}
-    .planner-language-notice .planner-language-note{font-size:.8rem;color:#4d5a4a}
-    .planner-language-notice .button{min-height:44px}
-  </style>
+  <link rel="stylesheet" href="css/i18n.css?v=20261221cjk">
+  <script defer src="data/i18n-strings.js?v=20261220b"></script>
+  <script defer src="data/i18n-pages.js?v=20261220c"></script>
+  <script defer src="js/i18n.js?v=20261220c"></script>
 </head>
 <body>
   <a class="skip-link" href="#trip-planner">Bỏ qua điều hướng, đến Lên kế hoạch chuyến đi</a>
@@ -40,7 +34,7 @@
       <section class="hero" aria-labelledby="page-title">
         <div class="hero-copy">
           <p class="eyebrow">DẠO VIỆT <span class="eyebrow-slash">/</span> LÊN KẾ HOẠCH</p>
-          <h1 id="page-title">Lên kế hoạch <em>chuyến đi</em></h1>
+          <h1 id="page-title" data-dv-key="plannerTitle">Lên kế hoạch <em>chuyến đi</em></h1>
           <p class="hero-intro">Chọn nơi đến, thêm sở thích nếu muốn, rồi nhận lịch trình có thể chỉnh sửa. Bản nháp chỉ lưu trên thiết bị này.</p>
         </div>
       </section>

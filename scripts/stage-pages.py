@@ -36,7 +36,7 @@ VENDOR_ASSETS = {
 REQUIRED = ENTRY_PAGES | PLANNER_ASSETS | VENDOR_ASSETS | {'robots.txt', 'sitemap.xml'}
 DETAIL = re.compile(r'dia-danh/(dalat|vung-tau)/[a-z0-9-]+\.html')
 CODE = re.compile(r'(?:css/[a-z0-9-]+\.css|(?:data|js)/[a-z0-9-]+\.js)')
-PHOTO = re.compile(r'images/(?:(?:detail-photos|detail-secondary(?:-2)?|final|vung-tau)/[a-z0-9-]+|love-valley-sourced)\.webp')
+PHOTO = re.compile(r'images/(?:(?:detail-photos|detail-secondary(?:-2)?|final|vung-tau|photo-map)/[a-z0-9-]+|love-valley-sourced)\.webp')
 CSS_URL = re.compile(r'url\(\s*(?:"([^"]+)"|\x27([^\x27]+)\x27|([^\x27"\s)]+))\s*\)', re.I)
 PHOTO_LITERAL = re.compile(r"""['"]((?:\./)?images/[^'"\n]+\.(?:webp|jpe?g|png))['"]""", re.I)
 

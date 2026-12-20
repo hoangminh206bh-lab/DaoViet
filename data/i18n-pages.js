@@ -1,0 +1,2043 @@
+/* Bản dịch cho planner, bản đồ ảnh, tour 3D, liên hệ và trang chi tiết.
+ * Gộp vào từ điển gốc (data/i18n-strings.js) — khoá vẫn là câu tiếng Việt. */
+(() => {
+  const base = window.DV_I18N_STRINGS;
+  if (!base || !base.strings) return;
+  const add = {
+    en: {
+      /* planner */
+      'Bỏ qua điều hướng, đến Lên kế hoạch chuyến đi': 'Skip navigation, go to Plan your trip',
+      'Lưu trên thiết bị này': 'Saved on this device',
+      'LÊN KẾ HOẠCH': 'PLAN',
+      'chuyến đi': 'your trip',
+      'Chọn nơi đến, thêm sở thích nếu muốn, rồi nhận lịch trình có thể chỉnh sửa. Bản nháp chỉ lưu trên thiết bị này.':
+        'Choose where to go, add interests if you like, then get an itinerary you can edit. The draft stays on this device.',
+      'Cần bật JavaScript để dùng công cụ này. Trang khám phá địa danh vẫn dùng được từ trang chủ.':
+        'This tool needs JavaScript. You can still explore places from the home page.',
+      'BƯỚC 1': 'STEP 1', 'BƯỚC 2 · TUỲ CHỌN': 'STEP 2 · OPTIONAL', 'BƯỚC 3': 'STEP 3',
+      'Thông tin chuyến đi': 'Trip details',
+      'Điểm đến': 'Destination',
+      'Tự chọn ở cả hai vùng': 'Pick places in both regions myself',
+      'Bạn có thể đổi vùng bất cứ lúc nào; lịch đã xếp sẽ được giữ nguyên.':
+        'You can change region any time; what is already scheduled stays.',
+      'Số người': 'Travelers', 'Số ngày': 'Days',
+      'Tên chuyến, ngày đi và tuỳ chọn khác': 'Trip name, start date and more',
+      'Tên chuyến đi': 'Trip name', 'Ngày bắt đầu': 'Start date',
+      'Điểm xuất phát': 'Starting point',
+      'Không dùng GPS/geocoding; điểm này chỉ gửi sang Google Maps khi bạn chủ động mở chỉ đường.':
+        'No GPS or geocoding; this point is only sent to Google Maps when you open directions.',
+      'Phương tiện chính': 'Main transport',
+      'Xe máy': 'Motorbike', 'Ô tô / taxi': 'Car / taxi', 'Phương tiện công cộng': 'Public transport',
+      'Đi bộ': 'Walking', 'Xe đạp': 'Bicycle',
+      'Ngân sách tối đa · cả nhóm': 'Budget cap · whole group', 'VND · tuỳ chọn': 'VND · optional',
+      'Lịch chỉ so sánh chi phí đã biết; khoản trống không được xem là 0 hay bảo đảm nằm trong mức này.':
+        'The plan only compares known costs; blank items are not zero and do not prove you stay under the cap.',
+      'Sở thích': 'Interests', 'Chọn sở thích và nhịp đi': 'Pick interests and pace',
+      'Chưa có sở thích': 'No interests yet', 'Cân bằng': 'Balanced',
+      'Bạn có thể bỏ qua để dùng nhịp cân bằng. Các lựa chọn ở đây chỉ áp dụng cho chuyến đi này.':
+        'You can skip this and use the balanced pace. Choices here apply to this trip only.',
+      'Sở thích đã lưu trên Dạo Việt có thể dùng để gợi ý; thay đổi trong chuyến đi này không ghi đè hồ sơ chung.':
+        'Saved interests can inform suggestions; changes here do not overwrite your profile.',
+      'Nạp sở thích đã lưu': 'Load saved interests',
+      'Nhịp đi mong muốn': 'Preferred pace',
+      'Thong thả': 'Relaxed', 'Ít điểm, nhiều khoảng nghỉ': 'Fewer stops, more breaks',
+      'Chừa thời gian phát sinh': 'Leave room for the unexpected',
+      'Nhiều trải nghiệm': 'Packed', 'Vẫn cần tự cân nhắc sức': 'Still pace yourself',
+      'Nhận lịch trình': 'Get an itinerary', 'Tạo lịch gợi ý': 'Suggest a plan',
+      'Tôi muốn tự xếp': 'I want to arrange it myself',
+      'Đang xếp tay. Gợi ý không xoá điểm bạn đã tự chọn; bạn có thể đổi sang xếp tay bất cứ lúc nào.':
+        'Manual mode. Suggestions never delete your own picks; you can switch back any time.',
+      'Nhập ngân sách để so sánh phần chi phí đã biết.': 'Enter a budget to compare known costs.',
+      'HÀNH TRÌNH CỦA BẠN': 'YOUR ITINERARY', 'LƯU CỤC BỘ': 'SAVED LOCALLY',
+      'GỢI Ý CÓ THỂ CHỈNH SỬA': 'SUGGESTIONS YOU CAN EDIT',
+      'Lịch trình': 'Itinerary', 'Thêm ngày': 'Add day',
+      'Chưa có điểm dừng': 'No stops yet', 'Ngày chưa chọn': 'No day selected',
+      '＋ Thêm điểm dừng hoặc yêu thích': '＋ Add a stop or a favorite',
+      'Làm mới gợi ý ngày này': 'Refresh this day',
+      'Thêm điểm dừng để xem ước tính thời lượng và cảnh báo.':
+        'Add a stop to see time estimates and warnings.',
+      'Ghi chú trong ngày': 'Notes for this day',
+      'Ngày này chưa có điểm dừng.': 'This day has no stops yet.',
+      'Tạo lịch gợi ý hoặc thêm địa danh vào ngày đang chọn.':
+        'Suggest a plan, or add a place to the selected day.',
+      'Chỗ nghỉ & điểm xuất phát hôm nay': 'Where you stay & today’s starting point',
+      'Tìm khu lưu trú quanh lịch hôm nay': 'Find a base near today’s plan',
+      'Thêm điểm dừng để nhận gợi ý khu vực.': 'Add a stop to get an area suggestion.',
+      'Khu vực tìm kiếm': 'Search area', 'gợi ý từ điểm đã chọn': 'suggested from your stops',
+      'Tìm chỗ nghỉ trên Google Maps': 'Find a stay on Google Maps',
+      'Tìm phòng trên Booking.com': 'Find rooms on Booking.com',
+      'Chỗ nghỉ bạn đã chọn / điểm xuất phát hôm nay': 'Your stay / today’s starting point',
+      'Mở chặng tới điểm đầu': 'Open the leg to the first stop',
+      'Dùng chỗ nghỉ này làm điểm đầu cho mọi ngày': 'Use this stay as the start of every day',
+      'Tuỳ chọn tuyến & bản đồ': 'Route options & map',
+      'Đo và sắp xếp chặng': 'Measure and order legs',
+      'Chưa có dữ liệu tuyến': 'No route data yet',
+      'A · Điểm đi': 'A · From', 'B · Điểm đến': 'B · To',
+      'Chọn điểm trong ngày…': 'Choose a stop in the day…',
+      'Đi qua (tuỳ chọn, chọn nhiều điểm trong ngày)': 'Via (optional, pick several stops)',
+      'Giữ Ctrl (Windows/Linux) hoặc Command (Mac) để chọn nhiều điểm. Thứ tự trên lịch vẫn do bạn tự sắp xếp.':
+        'Hold Ctrl (Windows/Linux) or Command (Mac) to pick several. You still set the order.',
+      'Đo chim bay': 'Measure straight-line', 'Gợi ý thứ tự sơ bộ': 'Suggest a rough order',
+      'Mở Google Maps': 'Open Google Maps', 'Áp dụng thứ tự sơ bộ': 'Apply the rough order',
+      'Chia sẻ tóm tắt': 'Share a summary', 'In lịch': 'Print plan', 'Tải JSON': 'Download JSON',
+      'Thêm địa danh & yêu thích': 'Add places & favorites', '23 địa danh': '23 places',
+      'Chọn điểm dừng': 'Choose a stop',
+      'Thêm điểm vào ngày đang chọn. Thứ tự do bạn sắp xếp.':
+        'Adds to the selected day. You decide the order.',
+      'Yêu thích đã lưu': 'Saved favorites',
+      'Không có yêu thích để thêm': 'No favorites to add',
+      '✦ Hợp sở thích': '✦ Matches your interests',
+      'VỊ TRÍ THAM KHẢO CÓ NGUỒN': 'SOURCED REFERENCE LOCATION',
+      'So sánh độ gần': 'Compare distances', 'ước tính chim bay': 'straight-line estimate',
+      'Sắp xếp từ điểm mốc': 'Sort from an anchor', 'Chọn địa danh làm mốc…': 'Choose an anchor place…',
+      'Sắp gần nhất trước': 'Nearest first', 'Khôi phục': 'Restore',
+      'Gợi ý cụm gần nhau · ≤5 km': 'Nearby cluster · ≤5 km',
+      'Đang tải địa danh…': 'Loading places…',
+      'Tìm theo tên · kiểm tra đúng pin trước khi đi': 'Search by name · check the pin before you go',
+      'Chưa thấy điểm phù hợp.': 'No matching stop yet.',
+      'Thử đổi từ khoá hoặc bộ lọc để xem các địa danh khác.':
+        'Try another keyword or filter to see other places.',
+      'Xoá bộ lọc': 'Clear filters',
+      'Bản đồ điểm đến': 'Map of the places',
+      'PIN THAM KHẢO CÓ NGUỒN · KHÔNG ĐỒNG NGHĨA LỐI VÀO': 'SOURCED REFERENCE PIN · NOT AN ENTRANCE',
+      'Kiểm tra pin': 'Check the pin',
+      'Đang trong lịch': 'In your plan',
+      'Vị trí tham khảo source-backed · không nhất thiết là lối vào':
+        'Sourced reference location · not necessarily the entrance',
+      'Lối vào/điểm tiếp cận đã xác minh': 'Verified entrance',
+      'Đường chim bay · không phải đường bộ': 'Straight line · not a road route',
+      'Mở trang địa danh để đọc nội dung, ảnh và nguồn tham khảo hiện có.':
+        'Open the place page for text, photos and current sources.',
+      'CHI PHÍ ĐÃ BIẾT': 'KNOWN COSTS', 'Dự toán': 'Budget estimate',
+      'Tổng các khoản đã có số liệu': 'Total of items with numbers',
+      'Chưa có số liệu': 'No numbers yet', 'Chưa tính bình quân': 'No per-person figure yet',
+      'Chưa đặt mức trần': 'No cap set',
+      'Khoản chưa có số liệu được để trống, không tính là miễn phí.':
+        'Items without numbers stay blank and are not counted as free.',
+      'Cập nhật theo đầu vào hiện tại': 'Update from current inputs', 'Giữ số cũ': 'Keep old numbers',
+      'Chi tiết các khoản & cách tính': 'Cost lines & how they are worked out',
+      'Đi lại, chưa gồm nhiên liệu': 'Transport, fuel not included',
+      'Nhiên liệu': 'Fuel', 'Phí đường & gửi xe': 'Tolls & parking',
+      'Lưu trú · tổng tiền phòng': 'Stay · total room cost', 'Vé tham quan': 'Tickets',
+      'Dịch vụ / hoạt động': 'Services / activities', 'Ăn uống': 'Food & drink',
+      'Dự phòng': 'Buffer', 'Khoản khác': 'Other',
+      'Ước tính phòng, nếu cần': 'Room estimate, if useful',
+      'Số phòng': 'Rooms', 'Số đêm': 'Nights', 'Giá / phòng / đêm': 'Price / room / night',
+      'Chưa nhập giá phòng.': 'No room price entered yet.',
+      'Ghi tổng phòng × đêm vào Lưu trú': 'Write rooms × nights into Stay',
+      'Vé có nguồn kiểm chứng': 'Tickets with checked sources',
+      'Theo danh mục': 'By category', 'Dùng giá vé chuẩn (đ/người)': 'Use the standard ticket price (VND/person)',
+      'TRÊN THIẾT BỊ NÀY': 'ON THIS DEVICE', 'Kế hoạch đã lưu': 'Saved plans',
+      'Mở một kế hoạch': 'Open a plan', 'Chưa có kế hoạch đã lưu': 'No saved plan yet',
+      'Mở': 'Open', 'Xoá bản lưu': 'Delete the saved copy', 'Lưu kế hoạch này': 'Save this plan',
+      '＋ Chuyến đi mới': '＋ New trip',
+      'Bản nháp được lưu riêng trên trình duyệt này.': 'The draft is saved in this browser only.',
+      'Riêng tư theo mặc định': 'Private by default',
+      'CHỈ NHỮNG GÌ BẠN CHỌN': 'ONLY WHAT YOU CHOOSE',
+      'Chia sẻ lịch trình': 'Share the itinerary', 'Sao chép nội dung': 'Copy the text',
+      'Mở bảng chia sẻ': 'Open the share sheet',
+      'THAY MỘT ĐIỂM · KHÔNG ĐỔI CÁC ĐIỂM KHÁC': 'SWAP ONE STOP · THE OTHERS STAY',
+      'Chọn địa danh thay thế': 'Choose a replacement', 'Địa danh thay thế': 'Replacement place',
+      'Thay điểm này': 'Replace this stop', 'Huỷ': 'Cancel',
+      'Người lớn': 'Adult', 'Trẻ em theo hạng giá': 'Child (by price tier)',
+      'Nhập số khách để xem phép tính.': 'Enter the number of guests to see the maths.',
+
+      /* liên hệ */
+      '← Về trang chủ Dạo Việt': '← Dạo Việt home',
+      'KẾT NỐI VỚI DẠO VIỆT': 'GET IN TOUCH WITH DẠO VIỆT',
+      'Liên hệ với Dạo Việt': 'Contact Dạo Việt',
+      'Có góp ý, báo lỗi hoặc muốn phản ánh về hình ảnh? Gửi tin nhắn cho Dạo Việt tại đây.':
+        'Have a suggestion, a bug or a photo concern? Send Dạo Việt a message here.',
+      'Để trống mục này': 'Leave this field empty',
+      'Họ và tên': 'Full name', 'Email': 'Email',
+      'Bạn muốn liên hệ về việc gì?': 'What is this about?',
+      'Chọn một nội dung': 'Choose a topic',
+      'Góp ý nội dung': 'Content feedback', 'Báo lỗi website': 'Website bug',
+      'Thông tin địa danh': 'Place information',
+      'Hình ảnh / ghi công / yêu cầu gỡ ảnh': 'Photos / credit / removal request',
+      'Khác': 'Other', 'Nội dung': 'Message',
+      'Thông tin bạn cung cấp chỉ được sử dụng để tiếp nhận và xử lý phản hồi. Vui lòng không gửi mật khẩu hoặc thông tin cá nhân nhạy cảm.':
+        'Your details are used only to receive and handle this message. Please do not send passwords or sensitive personal data.',
+      'Biểu mẫu chưa gửi được vì trình duyệt đang tắt JavaScript. Hãy bật JavaScript rồi thử lại.':
+        'The form cannot send because JavaScript is off. Turn it on and try again.',
+      'LIÊN HỆ DẠO VIỆT': 'CONTACT DẠO VIỆT',
+      'Gửi phản hồi cho Dạo Việt': 'Send feedback to Dạo Việt',
+      'Hãy mở': 'Open the',
+      'trang liên hệ': 'contact page',
+      'để gửi phản hồi và xem trạng thái sau khi bấm gửi.':
+        'to send feedback and see the status after sending.',
+
+      /* bản đồ ảnh */
+      'Bản đồ ảnh · 8 địa danh': 'Photo map · 8 places',
+      'Một không gian, tám điểm dừng': 'One scene, eight stops',
+      'Toàn cảnh': 'Overview',
+      'Tất cả (8)': 'All (8)',
+      'Biển và dạo phố (3)': 'Sea & town walks (3)',
+      'Cảnh quan và khám phá (3)': 'Landscape & discovery (3)',
+      'Văn hoá và di sản (3)': 'Culture & heritage (3)',
+      'Bước vào không gian': 'Step into the scene',
+      'Chọn một địa danh ở danh sách hoặc trên ảnh để xem ảnh, mô tả ngắn và mở trang chi tiết.':
+        'Pick a place from the list or the photo to see its image, a short description and the detail page.',
+      'trên ảnh': 'on the photo', 'chưa định vị': 'not located',
+      'Đã đối chiếu trên ảnh: ': 'Checked on the photo: ',
+      'Chưa định vị được trên các ảnh hiện có.': 'Not located in the available views.',
+      'Trang chi tiết:': 'Detail page:'
+    },
+
+    'zh-Hans': {
+      'Bỏ qua điều hướng, đến Lên kế hoạch chuyến đi': '跳过导航，前往规划行程',
+      'Lưu trên thiết bị này': '保存在此设备',
+      'LÊN KẾ HOẠCH': '规划', 'chuyến đi': '你的旅程',
+      'Chọn nơi đến, thêm sở thích nếu muốn, rồi nhận lịch trình có thể chỉnh sửa. Bản nháp chỉ lưu trên thiết bị này.':
+        '选择目的地，按需添加兴趣，然后获得可编辑的行程。草稿只保存在此设备。',
+      'Thông tin chuyến đi': '行程信息', 'Điểm đến': '目的地',
+      'Tự chọn ở cả hai vùng': '自行选择两个地区的地点',
+      'Bạn có thể đổi vùng bất cứ lúc nào; lịch đã xếp sẽ được giữ nguyên.':
+        '随时可以切换地区，已排好的内容会保留。',
+      'Tên chuyến, ngày đi và tuỳ chọn khác': '行程名称、出发日期等',
+      'Tên chuyến đi': '行程名称', 'Ngày bắt đầu': '出发日期',
+      'Điểm xuất phát': '出发地点',
+      'Không dùng GPS/geocoding; điểm này chỉ gửi sang Google Maps khi bạn chủ động mở chỉ đường.':
+        '不使用 GPS 或地理编码；只有你主动打开导航时才会发送到 Google 地图。',
+      'Xe máy': '摩托车', 'Ô tô / taxi': '汽车 / 出租车', 'Phương tiện công cộng': '公共交通',
+      'Đi bộ': '步行', 'Xe đạp': '自行车',
+      'Ngân sách tối đa · cả nhóm': '预算上限 · 全组', 'VND · tuỳ chọn': '越南盾 · 可选',
+      'Lịch chỉ so sánh chi phí đã biết; khoản trống không được xem là 0 hay bảo đảm nằm trong mức này.':
+        '行程只比较已知费用；空白项不等于 0，也不保证在预算内。',
+      'Chưa có sở thích': '暂无兴趣', 'Cân bằng': '均衡',
+      'Bạn có thể bỏ qua để dùng nhịp cân bằng. Các lựa chọn ở đây chỉ áp dụng cho chuyến đi này.':
+        '可以跳过，使用均衡节奏。此处的选择只用于本次行程。',
+      'Nhịp đi mong muốn': '理想节奏',
+      'Thong thả': '轻松', 'Ít điểm, nhiều khoảng nghỉ': '少几个点，多些休息',
+      'Chừa thời gian phát sinh': '留出机动时间',
+      'Nhiều trải nghiệm': '丰富体验', 'Vẫn cần tự cân nhắc sức': '仍需量力而行',
+      'Nhận lịch trình': '获取行程', 'Tạo lịch gợi ý': '生成建议行程',
+      'Tôi muốn tự xếp': '我想自己安排',
+      'Đang xếp tay. Gợi ý không xoá điểm bạn đã tự chọn; bạn có thể đổi sang xếp tay bất cứ lúc nào.':
+        '手动模式。推荐不会删除你已选的点，随时可切回手动。',
+      'HÀNH TRÌNH CỦA BẠN': '你的行程', 'LƯU CỤC BỘ': '本地保存',
+      'GỢI Ý CÓ THỂ CHỈNH SỬA': '可编辑的建议',
+      'Lịch trình': '行程', 'Thêm ngày': '添加一天',
+      'Chưa có điểm dừng': '还没有停留点', 'Ngày chưa chọn': '未选择日期',
+      '＋ Thêm điểm dừng hoặc yêu thích': '＋ 添加停留点或收藏',
+      'Làm mới gợi ý ngày này': '刷新这一天的建议',
+      'Thêm điểm dừng để xem ước tính thời lượng và cảnh báo.':
+        '添加停留点即可查看时长估计与提醒。',
+      'Tìm khu lưu trú quanh lịch hôm nay': '查找今天行程附近的住宿',
+      'Khu vực tìm kiếm': '搜索区域', 'gợi ý từ điểm đã chọn': '根据所选地点推荐',
+      'Tìm chỗ nghỉ trên Google Maps': '在 Google 地图上查找住宿',
+      'Tìm phòng trên Booking.com': '在 Booking.com 查找房间',
+      'Chỗ nghỉ bạn đã chọn / điểm xuất phát hôm nay': '你的住宿 / 今天的出发地',
+      'Mở chặng tới điểm đầu': '打开到第一站的路线',
+      'Dùng chỗ nghỉ này làm điểm đầu cho mọi ngày': '以这处住宿作为每天的起点',
+      'Tuỳ chọn tuyến & bản đồ': '路线选项与地图',
+      'Đo và sắp xếp chặng': '测量并排序各段',
+      'Chưa có dữ liệu tuyến': '暂无路线数据',
+      'A · Điểm đi': 'A · 起点', 'B · Điểm đến': 'B · 终点',
+      'Chọn điểm trong ngày…': '选择当天的地点…',
+      'Đi qua (tuỳ chọn, chọn nhiều điểm trong ngày)': '途经（可选，可多选）',
+      'Giữ Ctrl (Windows/Linux) hoặc Command (Mac) để chọn nhiều điểm. Thứ tự trên lịch vẫn do bạn tự sắp xếp.':
+        '按住 Ctrl（Windows/Linux）或 Command（Mac）可多选。顺序仍由你安排。',
+      'Mở Google Maps': '打开 Google 地图', 'Áp dụng thứ tự sơ bộ': '应用初步顺序',
+      'Chia sẻ tóm tắt': '分享摘要', 'In lịch': '打印行程', 'Tải JSON': '下载 JSON',
+      'Thêm địa danh & yêu thích': '添加地点与收藏', '23 địa danh': '23 个地点',
+      'Chọn điểm dừng': '选择停留点',
+      'Thêm điểm vào ngày đang chọn. Thứ tự do bạn sắp xếp.':
+        '加入所选日期。顺序由你安排。',
+      'Không có yêu thích để thêm': '没有可添加的收藏',
+      '✦ Hợp sở thích': '✦ 符合你的兴趣',
+      'VỊ TRÍ THAM KHẢO CÓ NGUỒN': '有来源的参考位置',
+      'So sánh độ gần': '比较距离', 'ước tính chim bay': '直线估计',
+      'Sắp xếp từ điểm mốc': '按基准点排序', 'Chọn địa danh làm mốc…': '选择基准地点…',
+      'Sắp gần nhất trước': '最近的优先', 'Khôi phục': '恢复',
+      'Gợi ý cụm gần nhau · ≤5 km': '邻近成组 · ≤5 公里',
+      'Đang tải địa danh…': '正在载入地点…',
+      'Tìm theo tên · kiểm tra đúng pin trước khi đi': '按名称搜索 · 出发前核对位置',
+      'Thử đổi từ khoá hoặc bộ lọc để xem các địa danh khác.':
+        '换个关键词或筛选条件看看其他地点。',
+      'Bản đồ điểm đến': '地点地图',
+      'PIN THAM KHẢO CÓ NGUỒN · KHÔNG ĐỒNG NGHĨA LỐI VÀO': '有来源的参考标记 · 并非入口',
+      'Kiểm tra pin': '核对标记',
+      'Đang trong lịch': '已在行程中',
+      'Vị trí tham khảo source-backed · không nhất thiết là lối vào':
+        '有来源的参考位置 · 不一定是入口',
+      'Lối vào/điểm tiếp cận đã xác minh': '已核实的入口',
+      'Đường chim bay · không phải đường bộ': '直线 · 非道路路线',
+      'Mở trang địa danh để đọc nội dung, ảnh và nguồn tham khảo hiện có.':
+        '打开地点页查看文字、照片和现有来源。',
+      'Tổng các khoản đã có số liệu': '已有数字的项目合计',
+      'Chưa có số liệu': '暂无数字', 'Chưa tính bình quân': '尚无人均数字',
+      'Chưa đặt mức trần': '未设上限',
+      'Khoản chưa có số liệu được để trống, không tính là miễn phí.':
+        '没有数字的项目留空，不算免费。',
+      'Chi tiết các khoản & cách tính': '费用明细与计算方式',
+      'Đi lại, chưa gồm nhiên liệu': '交通（不含油费）',
+      'Nhiên liệu': '油费', 'Phí đường & gửi xe': '过路费与停车费',
+      'Lưu trú · tổng tiền phòng': '住宿 · 房费合计', 'Vé tham quan': '门票',
+      'Dịch vụ / hoạt động': '服务 / 活动', 'Ăn uống': '餐饮',
+      'Dự phòng': '备用金', 'Khoản khác': '其他',
+      'Ước tính phòng, nếu cần': '房费估算（可选）',
+      'Số phòng': '房间数', 'Số đêm': '晚数', 'Giá / phòng / đêm': '每间每晚价格',
+      'Vé có nguồn kiểm chứng': '有来源可核的门票',
+      'Theo danh mục': '按类别', 'Dùng giá vé chuẩn (đ/người)': '使用标准票价（越南盾/人）',
+      'TRÊN THIẾT BỊ NÀY': '在此设备上', 'Kế hoạch đã lưu': '已保存的计划',
+      'Mở một kế hoạch': '打开计划', 'Chưa có kế hoạch đã lưu': '还没有保存的计划',
+      'Mở': '打开', 'Xoá bản lưu': '删除保存的版本', 'Lưu kế hoạch này': '保存此计划',
+      '＋ Chuyến đi mới': '＋ 新行程',
+      'CHỈ NHỮNG GÌ BẠN CHỌN': '只有你选择的内容',
+      'Chia sẻ lịch trình': '分享行程', 'Sao chép nội dung': '复制内容',
+      'Mở bảng chia sẻ': '打开分享面板',
+      'THAY MỘT ĐIỂM · KHÔNG ĐỔI CÁC ĐIỂM KHÁC': '替换一个点 · 其他不变',
+      'Chọn địa danh thay thế': '选择替换地点', 'Địa danh thay thế': '替换的地点',
+      'Thay điểm này': '替换此点', 'Huỷ': '取消',
+      'Người lớn': '成人', 'Trẻ em theo hạng giá': '儿童（按票价档）',
+      '← Về trang chủ Dạo Việt': '← Dạo Việt 首页',
+      'KẾT NỐI VỚI DẠO VIỆT': '与 Dạo Việt 联系',
+      'Liên hệ với Dạo Việt': '联系 Dạo Việt',
+      'Có góp ý, báo lỗi hoặc muốn phản ánh về hình ảnh? Gửi tin nhắn cho Dạo Việt tại đây.':
+        '有建议、错误报告或照片问题？在这里给 Dạo Việt 留言。',
+      'Họ và tên': '姓名', 'Email': '电子邮箱',
+      'Bạn muốn liên hệ về việc gì?': '你想咨询什么？',
+      'Chọn một nội dung': '选择一个主题',
+      'Góp ý nội dung': '内容建议', 'Báo lỗi website': '网站错误',
+      'Thông tin địa danh': '地点信息',
+      'Hình ảnh / ghi công / yêu cầu gỡ ảnh': '照片 / 署名 / 移除请求',
+      'Khác': '其他', 'Nội dung': '留言',
+      'Thông tin bạn cung cấp chỉ được sử dụng để tiếp nhận và xử lý phản hồi. Vui lòng không gửi mật khẩu hoặc thông tin cá nhân nhạy cảm.':
+        '你的信息仅用于接收和处理此留言。请勿发送密码或敏感个人信息。',
+      'Gửi phản hồi cho Dạo Việt': '向 Dạo Việt 发送留言',
+      'Hãy mở': '请打开',
+      'trang liên hệ': '联系页面',
+      'để gửi phản hồi và xem trạng thái sau khi bấm gửi.':
+        '发送留言并查看发送后的状态。',
+      'Bản đồ ảnh · 8 địa danh': '图片地图 · 8 个地点',
+      'Một không gian, tám điểm dừng': '一个场景，八个停留点',
+      'Toàn cảnh': '全景',
+      'Tất cả (8)': '全部（8）',
+      'Biển và dạo phố (3)': '海边与街区漫步（3）',
+      'Cảnh quan và khám phá (3)': '景观与探索（3）',
+      'Văn hoá và di sản (3)': '文化与遗产（3）',
+      'Bước vào không gian': '走进场景',
+      'Chọn một địa danh ở danh sách hoặc trên ảnh để xem ảnh, mô tả ngắn và mở trang chi tiết.':
+        '从列表或照片中选择地点，查看图片、简介并打开详情页。',
+      'Đã đối chiếu trên ảnh: ': '已在照片上核对：',
+    },
+
+    ko: {
+      'Bỏ qua điều hướng, đến Lên kế hoạch chuyến đi': '탐색 건너뛰고 여행 계획으로 이동',
+      'Lưu trên thiết bị này': '이 기기에 저장됨',
+      'LÊN KẾ HOẠCH': '계획', 'chuyến đi': '여행',
+      'Chọn nơi đến, thêm sở thích nếu muốn, rồi nhận lịch trình có thể chỉnh sửa. Bản nháp chỉ lưu trên thiết bị này.':
+        '목적지를 고르고 원하면 관심사를 더한 뒤 수정 가능한 일정을 받으세요. 초안은 이 기기에만 저장됩니다.',
+      'Cần bật JavaScript để dùng công cụ này. Trang khám phá địa danh vẫn dùng được từ trang chủ.':
+        '이 도구는 JavaScript가 필요합니다. 홈에서 장소는 계속 둘러볼 수 있습니다.',
+      'BƯỚC 1': '1단계', 'BƯỚC 2 · TUỲ CHỌN': '2단계 · 선택', 'BƯỚC 3': '3단계',
+      'Thông tin chuyến đi': '여행 정보', 'Điểm đến': '목적지',
+      'Tự chọn ở cả hai vùng': '두 지역에서 직접 고르기',
+      'Bạn có thể đổi vùng bất cứ lúc nào; lịch đã xếp sẽ được giữ nguyên.':
+        '언제든 지역을 바꿀 수 있고, 이미 짠 일정은 유지됩니다.',
+      'Số người': '인원', 'Số ngày': '일수',
+      'Tên chuyến, ngày đi và tuỳ chọn khác': '여행 이름, 시작일 등',
+      'Tên chuyến đi': '여행 이름', 'Ngày bắt đầu': '시작일',
+      'Điểm xuất phát': '출발 지점',
+      'Không dùng GPS/geocoding; điểm này chỉ gửi sang Google Maps khi bạn chủ động mở chỉ đường.':
+        'GPS나 지오코딩을 쓰지 않습니다. 길찾기를 열 때만 Google 지도로 전송됩니다.',
+      'Phương tiện chính': '주요 이동 수단',
+      'Xe máy': '오토바이', 'Ô tô / taxi': '자동차 / 택시', 'Phương tiện công cộng': '대중교통',
+      'Đi bộ': '도보', 'Xe đạp': '자전거',
+      'Ngân sách tối đa · cả nhóm': '예산 상한 · 일행 전체', 'VND · tuỳ chọn': 'VND · 선택',
+      'Lịch chỉ so sánh chi phí đã biết; khoản trống không được xem là 0 hay bảo đảm nằm trong mức này.':
+        '아는 비용만 비교합니다. 빈 항목은 0이 아니며 예산 안이라는 보장도 아닙니다.',
+      'Sở thích': '관심사', 'Chọn sở thích và nhịp đi': '관심사와 속도 고르기',
+      'Chưa có sở thích': '관심사 없음', 'Cân bằng': '균형',
+      'Bạn có thể bỏ qua để dùng nhịp cân bằng. Các lựa chọn ở đây chỉ áp dụng cho chuyến đi này.':
+        '건너뛰면 균형 속도가 적용됩니다. 여기 선택은 이번 여행에만 적용됩니다.',
+      'Sở thích đã lưu trên Dạo Việt có thể dùng để gợi ý; thay đổi trong chuyến đi này không ghi đè hồ sơ chung.':
+        '저장된 관심사는 추천에 쓰일 수 있지만, 이번 변경은 프로필을 덮어쓰지 않습니다.',
+      'Nạp sở thích đã lưu': '저장된 관심사 불러오기',
+      'Nhịp đi mong muốn': '원하는 속도',
+      'Thong thả': '여유롭게', 'Ít điểm, nhiều khoảng nghỉ': '적게 보고 많이 쉬기',
+      'Chừa thời gian phát sinh': '변수 대비 시간 두기',
+      'Nhiều trải nghiệm': '알차게', 'Vẫn cần tự cân nhắc sức': '체력은 스스로 조절',
+      'Nhận lịch trình': '일정 받기', 'Tạo lịch gợi ý': '추천 일정 만들기',
+      'Tôi muốn tự xếp': '직접 짜겠습니다',
+      'Đang xếp tay. Gợi ý không xoá điểm bạn đã tự chọn; bạn có thể đổi sang xếp tay bất cứ lúc nào.':
+        '수동 모드입니다. 추천은 직접 고른 장소를 지우지 않으며 언제든 바꿀 수 있습니다.',
+      'Nhập ngân sách để so sánh phần chi phí đã biết.': '예산을 입력하면 아는 비용과 비교합니다.',
+      'HÀNH TRÌNH CỦA BẠN': '나의 일정', 'LƯU CỤC BỘ': '로컬 저장',
+      'GỢI Ý CÓ THỂ CHỈNH SỬA': '수정 가능한 추천',
+      'Lịch trình': '일정', 'Thêm ngày': '일자 추가',
+      'Chưa có điểm dừng': '아직 들를 곳 없음', 'Ngày chưa chọn': '선택한 날짜 없음',
+      '＋ Thêm điểm dừng hoặc yêu thích': '＋ 장소나 즐겨찾기 추가',
+      'Làm mới gợi ý ngày này': '이 날 추천 새로 고침',
+      'Thêm điểm dừng để xem ước tính thời lượng và cảnh báo.':
+        '장소를 추가하면 소요 시간과 주의 사항을 볼 수 있습니다.',
+      'Ghi chú trong ngày': '그날 메모',
+      'Ngày này chưa có điểm dừng.': '이 날은 아직 장소가 없습니다.',
+      'Tạo lịch gợi ý hoặc thêm địa danh vào ngày đang chọn.':
+        '추천 일정을 만들거나 선택한 날짜에 장소를 추가하세요.',
+      'Chỗ nghỉ & điểm xuất phát hôm nay': '숙소와 오늘의 출발지',
+      'Tìm khu lưu trú quanh lịch hôm nay': '오늘 일정 근처 숙소 찾기',
+      'Thêm điểm dừng để nhận gợi ý khu vực.': '장소를 추가하면 검색 지역을 제안합니다.',
+      'Khu vực tìm kiếm': '검색 지역', 'gợi ý từ điểm đã chọn': '선택한 장소 기준 제안',
+      'Tìm chỗ nghỉ trên Google Maps': 'Google 지도에서 숙소 찾기',
+      'Tìm phòng trên Booking.com': 'Booking.com에서 객실 찾기',
+      'Chỗ nghỉ bạn đã chọn / điểm xuất phát hôm nay': '내 숙소 / 오늘의 출발지',
+      'Mở chặng tới điểm đầu': '첫 장소까지 경로 열기',
+      'Dùng chỗ nghỉ này làm điểm đầu cho mọi ngày': '이 숙소를 매일의 출발지로 사용',
+      'Tuỳ chọn tuyến & bản đồ': '경로 옵션과 지도',
+      'Đo và sắp xếp chặng': '구간 측정과 정렬',
+      'Chưa có dữ liệu tuyến': '경로 데이터 없음',
+      'A · Điểm đi': 'A · 출발', 'B · Điểm đến': 'B · 도착',
+      'Chọn điểm trong ngày…': '그날 장소 선택…',
+      'Đi qua (tuỳ chọn, chọn nhiều điểm trong ngày)': '경유(선택, 여러 곳 가능)',
+      'Giữ Ctrl (Windows/Linux) hoặc Command (Mac) để chọn nhiều điểm. Thứ tự trên lịch vẫn do bạn tự sắp xếp.':
+        'Ctrl(Windows/Linux) 또는 Command(Mac)으로 여러 곳을 고르세요. 순서는 직접 정합니다.',
+      'Đo chim bay': '직선 거리 측정', 'Gợi ý thứ tự sơ bộ': '대략 순서 제안',
+      'Mở Google Maps': 'Google 지도 열기', 'Áp dụng thứ tự sơ bộ': '대략 순서 적용',
+      'Chia sẻ tóm tắt': '요약 공유', 'In lịch': '일정 인쇄', 'Tải JSON': 'JSON 내려받기',
+      'Thêm địa danh & yêu thích': '장소와 즐겨찾기 추가', '23 địa danh': '장소 23곳',
+      'Chọn điểm dừng': '장소 고르기',
+      'Thêm điểm vào ngày đang chọn. Thứ tự do bạn sắp xếp.':
+        '선택한 날짜에 추가됩니다. 순서는 직접 정하세요.',
+      'Yêu thích đã lưu': '저장한 즐겨찾기',
+      'Không có yêu thích để thêm': '추가할 즐겨찾기 없음',
+      '✦ Hợp sở thích': '✦ 관심사와 맞음',
+      'VỊ TRÍ THAM KHẢO CÓ NGUỒN': '출처 있는 참고 위치',
+      'So sánh độ gần': '거리 비교', 'ước tính chim bay': '직선 추정',
+      'Sắp xếp từ điểm mốc': '기준점에서 정렬', 'Chọn địa danh làm mốc…': '기준 장소 선택…',
+      'Sắp gần nhất trước': '가까운 순', 'Khôi phục': '복원',
+      'Gợi ý cụm gần nhau · ≤5 km': '인접 묶음 · 5km 이내',
+      'Đang tải địa danh…': '장소 불러오는 중…',
+      'Tìm theo tên · kiểm tra đúng pin trước khi đi': '이름으로 검색 · 출발 전 위치 확인',
+      'Chưa thấy điểm phù hợp.': '맞는 장소가 아직 없습니다.',
+      'Thử đổi từ khoá hoặc bộ lọc để xem các địa danh khác.':
+        '다른 검색어나 필터로 다른 장소를 보세요.',
+      'Xoá bộ lọc': '필터 지우기',
+      'Bản đồ điểm đến': '장소 지도',
+      'PIN THAM KHẢO CÓ NGUỒN · KHÔNG ĐỒNG NGHĨA LỐI VÀO': '출처 있는 참고 핀 · 입구 아님',
+      'Kiểm tra pin': '핀 확인',
+      'Đang trong lịch': '일정에 포함됨',
+      'Vị trí tham khảo source-backed · không nhất thiết là lối vào':
+        '출처 있는 참고 위치 · 입구와 다를 수 있음',
+      'Lối vào/điểm tiếp cận đã xác minh': '확인된 입구',
+      'Đường chim bay · không phải đường bộ': '직선 · 도로 경로 아님',
+      'Mở trang địa danh để đọc nội dung, ảnh và nguồn tham khảo hiện có.':
+        '장소 페이지에서 글, 사진, 출처를 확인하세요.',
+      'CHI PHÍ ĐÃ BIẾT': '알려진 비용', 'Dự toán': '비용 추정',
+      'Tổng các khoản đã có số liệu': '숫자가 있는 항목 합계',
+      'Chưa có số liệu': '숫자 없음', 'Chưa tính bình quân': '1인당 금액 없음',
+      'Chưa đặt mức trần': '상한 없음',
+      'Khoản chưa có số liệu được để trống, không tính là miễn phí.':
+        '숫자가 없는 항목은 비워 두며 무료로 계산하지 않습니다.',
+      'Cập nhật theo đầu vào hiện tại': '현재 입력으로 갱신', 'Giữ số cũ': '이전 숫자 유지',
+      'Chi tiết các khoản & cách tính': '항목별 비용과 계산 방식',
+      'Đi lại, chưa gồm nhiên liệu': '이동(연료 제외)',
+      'Nhiên liệu': '연료', 'Phí đường & gửi xe': '통행료·주차비',
+      'Lưu trú · tổng tiền phòng': '숙박 · 객실 총액', 'Vé tham quan': '입장권',
+      'Dịch vụ / hoạt động': '서비스 / 활동', 'Ăn uống': '식비',
+      'Dự phòng': '예비비', 'Khoản khác': '기타',
+      'Ước tính phòng, nếu cần': '객실비 추정(선택)',
+      'Số phòng': '객실 수', 'Số đêm': '숙박일', 'Giá / phòng / đêm': '객실 1박 요금',
+      'Chưa nhập giá phòng.': '객실 요금이 아직 없습니다.',
+      'Ghi tổng phòng × đêm vào Lưu trú': '객실 × 숙박일을 숙박비에 반영',
+      'Vé có nguồn kiểm chứng': '출처가 확인된 입장권',
+      'Theo danh mục': '카테고리별', 'Dùng giá vé chuẩn (đ/người)': '표준 요금 사용(동/인)',
+      'TRÊN THIẾT BỊ NÀY': '이 기기에서', 'Kế hoạch đã lưu': '저장한 계획',
+      'Mở một kế hoạch': '계획 열기', 'Chưa có kế hoạch đã lưu': '저장한 계획 없음',
+      'Mở': '열기', 'Xoá bản lưu': '저장본 삭제', 'Lưu kế hoạch này': '이 계획 저장',
+      '＋ Chuyến đi mới': '＋ 새 여행',
+      'Bản nháp được lưu riêng trên trình duyệt này.': '초안은 이 브라우저에만 저장됩니다.',
+      'Riêng tư theo mặc định': '기본이 비공개',
+      'CHỈ NHỮNG GÌ BẠN CHỌN': '당신이 고른 것만',
+      'Chia sẻ lịch trình': '일정 공유', 'Sao chép nội dung': '내용 복사',
+      'Mở bảng chia sẻ': '공유 시트 열기',
+      'THAY MỘT ĐIỂM · KHÔNG ĐỔI CÁC ĐIỂM KHÁC': '한 곳 교체 · 나머지는 그대로',
+      'Chọn địa danh thay thế': '대체 장소 선택', 'Địa danh thay thế': '대체 장소',
+      'Thay điểm này': '이 장소 교체', 'Huỷ': '취소',
+      'Người lớn': '성인', 'Trẻ em theo hạng giá': '어린이(요금 등급별)',
+      'Nhập số khách để xem phép tính.': '인원을 입력하면 계산을 볼 수 있습니다.',
+
+      '← Về trang chủ Dạo Việt': '← Dạo Việt 홈',
+      'KẾT NỐI VỚI DẠO VIỆT': 'DẠO VIỆT에 문의하기',
+      'Liên hệ với Dạo Việt': 'Dạo Việt 문의',
+      'Có góp ý, báo lỗi hoặc muốn phản ánh về hình ảnh? Gửi tin nhắn cho Dạo Việt tại đây.':
+        '제안이나 오류, 사진 관련 문의가 있나요? 여기에서 Dạo Việt에 메시지를 보내세요.',
+      'Để trống mục này': '비워 두세요',
+      'Họ và tên': '이름', 'Email': '이메일',
+      'Bạn muốn liên hệ về việc gì?': '어떤 내용인가요?',
+      'Chọn một nội dung': '주제 선택',
+      'Góp ý nội dung': '콘텐츠 의견', 'Báo lỗi website': '웹사이트 오류',
+      'Thông tin địa danh': '장소 정보',
+      'Hình ảnh / ghi công / yêu cầu gỡ ảnh': '사진 / 출처 표기 / 삭제 요청',
+      'Khác': '기타', 'Nội dung': '내용',
+      'Thông tin bạn cung cấp chỉ được sử dụng để tiếp nhận và xử lý phản hồi. Vui lòng không gửi mật khẩu hoặc thông tin cá nhân nhạy cảm.':
+        '보내주신 정보는 이 문의를 접수하고 처리하는 데만 사용됩니다. 비밀번호나 민감한 개인정보는 보내지 마세요.',
+      'Biểu mẫu chưa gửi được vì trình duyệt đang tắt JavaScript. Hãy bật JavaScript rồi thử lại.':
+        '브라우저에서 JavaScript가 꺼져 있어 전송할 수 없습니다. 켠 뒤 다시 시도하세요.',
+      'LIÊN HỆ DẠO VIỆT': 'DẠO VIỆT 문의',
+      'Gửi phản hồi cho Dạo Việt': 'Dạo Việt에 의견 보내기',
+      'Hãy mở': '열어 주세요:',
+      'trang liên hệ': '문의 페이지',
+      'để gửi phản hồi và xem trạng thái sau khi bấm gửi.':
+        '메시지를 보내고 전송 후 상태를 확인하세요.',
+
+      'Bản đồ ảnh · 8 địa danh': '사진 지도 · 장소 8곳',
+      'Một không gian, tám điểm dừng': '하나의 장면, 여덟 곳',
+      'Toàn cảnh': '전체 보기',
+      'Tất cả (8)': '전체 (8)',
+      'Biển và dạo phố (3)': '바다와 시내 산책 (3)',
+      'Cảnh quan và khám phá (3)': '풍경과 탐험 (3)',
+      'Văn hoá và di sản (3)': '문화와 유산 (3)',
+      'Bước vào không gian': '장면 속으로',
+      'Chọn một địa danh ở danh sách hoặc trên ảnh để xem ảnh, mô tả ngắn và mở trang chi tiết.':
+        '목록이나 사진에서 장소를 골라 사진, 짧은 설명, 상세 페이지를 보세요.',
+      'trên ảnh': '사진에 있음', 'chưa định vị': '위치 미확인',
+      'Đã đối chiếu trên ảnh: ': '사진에서 확인한 위치: ',
+      'Chưa định vị được trên các ảnh hiện có.': '현재 사진에서는 위치를 확인하지 못했습니다.',
+      'Trang chi tiết:': '상세 페이지:'
+    },
+
+    ja: {
+      'Bỏ qua điều hướng, đến Lên kế hoạch chuyến đi': 'ナビゲーションを飛ばして旅の計画へ',
+      'Lưu trên thiết bị này': 'この端末に保存',
+      'LÊN KẾ HOẠCH': '計画', 'chuyến đi': '旅',
+      'Chọn nơi đến, thêm sở thích nếu muốn, rồi nhận lịch trình có thể chỉnh sửa. Bản nháp chỉ lưu trên thiết bị này.':
+        '行き先を選び、必要なら興味を加えて、編集できる旅程を受け取れます。下書きはこの端末にのみ保存されます。',
+      'Thông tin chuyến đi': '旅の情報', 'Điểm đến': '目的地',
+      'Tự chọn ở cả hai vùng': '2つの地域から自分で選ぶ',
+      'Bạn có thể đổi vùng bất cứ lúc nào; lịch đã xếp sẽ được giữ nguyên.':
+        '地域はいつでも変更でき、組んだ予定はそのまま残ります。',
+      'Tên chuyến, ngày đi và tuỳ chọn khác': '旅の名前、出発日など',
+      'Tên chuyến đi': '旅の名前', 'Ngày bắt đầu': '出発日',
+      'Điểm xuất phát': '出発地点',
+      'Không dùng GPS/geocoding; điểm này chỉ gửi sang Google Maps khi bạn chủ động mở chỉ đường.':
+        'GPS やジオコーディングは使いません。経路を開いたときだけ Google マップに送られます。',
+      'Xe máy': 'バイク', 'Ô tô / taxi': '車 / タクシー', 'Phương tiện công cộng': '公共交通',
+      'Đi bộ': '徒歩', 'Xe đạp': '自転車',
+      'Ngân sách tối đa · cả nhóm': '予算上限 · グループ全体', 'VND · tuỳ chọn': 'VND · 任意',
+      'Lịch chỉ so sánh chi phí đã biết; khoản trống không được xem là 0 hay bảo đảm nằm trong mức này.':
+        '分かっている費用だけを比べます。空欄は 0 ではなく、予算内である保証でもありません。',
+      'Chưa có sở thích': '興味は未設定', 'Cân bằng': 'バランス',
+      'Bạn có thể bỏ qua để dùng nhịp cân bằng. Các lựa chọn ở đây chỉ áp dụng cho chuyến đi này.':
+        '飛ばせばバランスのペースになります。ここでの選択はこの旅だけに適用されます。',
+      'Nhịp đi mong muốn': '希望するペース',
+      'Thong thả': 'ゆったり', 'Ít điểm, nhiều khoảng nghỉ': '少なめに、休憩多め',
+      'Chừa thời gian phát sinh': '余裕を持たせる',
+      'Nhiều trải nghiệm': 'たっぷり体験', 'Vẫn cần tự cân nhắc sức': '体力は自分で調整',
+      'Nhận lịch trình': '旅程を受け取る', 'Tạo lịch gợi ý': '提案を作る',
+      'Tôi muốn tự xếp': '自分で組みたい',
+      'Đang xếp tay. Gợi ý không xoá điểm bạn đã tự chọn; bạn có thể đổi sang xếp tay bất cứ lúc nào.':
+        '手動モードです。提案が自分で選んだ場所を消すことはなく、いつでも切り替えられます。',
+      'HÀNH TRÌNH CỦA BẠN': 'あなたの旅程', 'LƯU CỤC BỘ': '端末に保存',
+      'GỢI Ý CÓ THỂ CHỈNH SỬA': '編集できる提案',
+      'Lịch trình': '旅程', 'Thêm ngày': '日を追加',
+      'Chưa có điểm dừng': '立ち寄り先はまだありません', 'Ngày chưa chọn': '日付が未選択',
+      '＋ Thêm điểm dừng hoặc yêu thích': '＋ 立ち寄り先やお気に入りを追加',
+      'Làm mới gợi ý ngày này': 'この日の提案を作り直す',
+      'Thêm điểm dừng để xem ước tính thời lượng và cảnh báo.':
+        '立ち寄り先を追加すると所要時間と注意点が見られます。',
+      'Tìm khu lưu trú quanh lịch hôm nay': '今日の予定周辺で宿を探す',
+      'Tìm chỗ nghỉ trên Google Maps': 'Google マップで宿を探す',
+      'Tìm phòng trên Booking.com': 'Booking.com で部屋を探す',
+      'Chỗ nghỉ bạn đã chọn / điểm xuất phát hôm nay': '選んだ宿 / 今日の出発地',
+      'Mở chặng tới điểm đầu': '最初の場所までの経路を開く',
+      'Dùng chỗ nghỉ này làm điểm đầu cho mọi ngày': 'この宿を毎日の出発地にする',
+      'Tuỳ chọn tuyến & bản đồ': '経路オプションと地図',
+      'Đo và sắp xếp chặng': '区間を測って並べる',
+      'Chưa có dữ liệu tuyến': '経路データなし',
+      'A · Điểm đi': 'A · 出発', 'B · Điểm đến': 'B · 到着',
+      'Chọn điểm trong ngày…': 'その日の場所を選択…',
+      'Đi qua (tuỳ chọn, chọn nhiều điểm trong ngày)': '経由（任意・複数可）',
+      'Giữ Ctrl (Windows/Linux) hoặc Command (Mac) để chọn nhiều điểm. Thứ tự trên lịch vẫn do bạn tự sắp xếp.':
+        'Ctrl（Windows/Linux）または Command（Mac）で複数選べます。順番は自分で決められます。',
+      'Mở Google Maps': 'Google マップを開く', 'Áp dụng thứ tự sơ bộ': 'その順番を適用',
+      'Chia sẻ tóm tắt': '概要を共有', 'In lịch': '旅程を印刷', 'Tải JSON': 'JSON を保存',
+      'Thêm địa danh & yêu thích': 'スポットとお気に入りを追加', '23 địa danh': '23 か所',
+      'Chọn điểm dừng': '立ち寄り先を選ぶ',
+      'Thêm điểm vào ngày đang chọn. Thứ tự do bạn sắp xếp.':
+        '選択中の日に追加します。順番は自分で決められます。',
+      'Không có yêu thích để thêm': '追加できるお気に入りがありません',
+      '✦ Hợp sở thích': '✦ 興味に合う',
+      'VỊ TRÍ THAM KHẢO CÓ NGUỒN': '出典のある参考位置',
+      'So sánh độ gần': '距離を比べる', 'ước tính chim bay': '直線の推定',
+      'Sắp xếp từ điểm mốc': '基準地点から並べる', 'Chọn địa danh làm mốc…': '基準のスポットを選択…',
+      'Sắp gần nhất trước': '近い順', 'Khôi phục': '元に戻す',
+      'Gợi ý cụm gần nhau · ≤5 km': '近接クラスタ · 5km 以内',
+      'Đang tải địa danh…': 'スポットを読み込み中…',
+      'Tìm theo tên · kiểm tra đúng pin trước khi đi': '名前で検索 · 出発前に位置を確認',
+      'Bản đồ điểm đến': 'スポットの地図',
+      'PIN THAM KHẢO CÓ NGUỒN · KHÔNG ĐỒNG NGHĨA LỐI VÀO': '出典のある参考ピン · 入口ではありません',
+      'Kiểm tra pin': 'ピンを確認',
+      'Đang trong lịch': '旅程に入っています',
+      'Vị trí tham khảo source-backed · không nhất thiết là lối vào':
+        '出典のある参考位置 · 入口とは限りません',
+      'Lối vào/điểm tiếp cận đã xác minh': '確認済みの入口',
+      'Đường chim bay · không phải đường bộ': '直線 · 道路経路ではありません',
+      'Mở trang địa danh để đọc nội dung, ảnh và nguồn tham khảo hiện có.':
+        'スポットのページで文章、写真、出典を確認できます。',
+      'Tổng các khoản đã có số liệu': '数値がある項目の合計',
+      'Chưa có số liệu': '数値なし', 'Chưa tính bình quân': '1人あたりは未計算',
+      'Chưa đặt mức trần': '上限未設定',
+      'Khoản chưa có số liệu được để trống, không tính là miễn phí.':
+        '数値のない項目は空欄のままで、無料としては数えません。',
+      'Chi tiết các khoản & cách tính': '費用の内訳と計算方法',
+      'Đi lại, chưa gồm nhiên liệu': '移動（燃料別）',
+      'Nhiên liệu': '燃料', 'Phí đường & gửi xe': '通行料・駐車料',
+      'Lưu trú · tổng tiền phòng': '宿泊 · 室料合計', 'Vé tham quan': '入場料',
+      'Dịch vụ / hoạt động': 'サービス / 体験', 'Ăn uống': '食事',
+      'Dự phòng': '予備費', 'Khoản khác': 'その他',
+      'Ước tính phòng, nếu cần': '室料の見積もり（任意）',
+      'Số phòng': '部屋数', 'Số đêm': '泊数', 'Giá / phòng / đêm': '1室1泊の料金',
+      'Vé có nguồn kiểm chứng': '出典を確認した入場料',
+      'Theo danh mục': 'カテゴリ別', 'Dùng giá vé chuẩn (đ/người)': '標準料金を使う（ドン/人）',
+      'TRÊN THIẾT BỊ NÀY': 'この端末で', 'Kế hoạch đã lưu': '保存した計画',
+      'Mở một kế hoạch': '計画を開く', 'Chưa có kế hoạch đã lưu': '保存した計画はありません',
+      'Mở': '開く', 'Xoá bản lưu': '保存版を削除', 'Lưu kế hoạch này': 'この計画を保存',
+      '＋ Chuyến đi mới': '＋ 新しい旅',
+      'CHỈ NHỮNG GÌ BẠN CHỌN': 'あなたが選んだものだけ',
+      'Chia sẻ lịch trình': '旅程を共有', 'Sao chép nội dung': '内容をコピー',
+      'Mở bảng chia sẻ': '共有シートを開く',
+      'THAY MỘT ĐIỂM · KHÔNG ĐỔI CÁC ĐIỂM KHÁC': '1か所だけ入れ替え · 他はそのまま',
+      'Chọn địa danh thay thế': '代わりのスポットを選ぶ', 'Địa danh thay thế': '代わりのスポット',
+      'Thay điểm này': 'この場所を入れ替え', 'Huỷ': 'キャンセル',
+      'Người lớn': '大人', 'Trẻ em theo hạng giá': '子ども（料金区分）',
+      '← Về trang chủ Dạo Việt': '← Dạo Việt ホーム',
+      'KẾT NỐI VỚI DẠO VIỆT': 'DẠO VIỆT へのお問い合わせ',
+      'Liên hệ với Dạo Việt': 'Dạo Việt へのお問い合わせ',
+      'Có góp ý, báo lỗi hoặc muốn phản ánh về hình ảnh? Gửi tin nhắn cho Dạo Việt tại đây.':
+        'ご意見、不具合、写真についての連絡はこちらから Dạo Việt へお送りください。',
+      'Họ và tên': 'お名前', 'Email': 'メールアドレス',
+      'Bạn muốn liên hệ về việc gì?': 'お問い合わせの内容は？',
+      'Chọn một nội dung': '内容を選ぶ',
+      'Góp ý nội dung': '内容への意見', 'Báo lỗi website': 'サイトの不具合',
+      'Thông tin địa danh': 'スポット情報',
+      'Hình ảnh / ghi công / yêu cầu gỡ ảnh': '写真 / クレジット / 削除依頼',
+      'Khác': 'その他', 'Nội dung': '内容',
+      'Thông tin bạn cung cấp chỉ được sử dụng để tiếp nhận và xử lý phản hồi. Vui lòng không gửi mật khẩu hoặc thông tin cá nhân nhạy cảm.':
+        'いただいた情報はお問い合わせの受付と対応にのみ使います。パスワードや機微な個人情報は送らないでください。',
+      'Gửi phản hồi cho Dạo Việt': 'Dạo Việt に意見を送る',
+      'Hãy mở': '開いてください：',
+      'trang liên hệ': 'お問い合わせページ',
+      'để gửi phản hồi và xem trạng thái sau khi bấm gửi.':
+        'を開いて意見を送り、送信後の状態を確認してください。',
+      'Bản đồ ảnh · 8 địa danh': '写真マップ · 8 か所',
+      'Một không gian, tám điểm dừng': 'ひとつの景色、8つの立ち寄り先',
+      'Toàn cảnh': '全体表示',
+      'Tất cả (8)': 'すべて（8）',
+      'Biển và dạo phố (3)': '海と街歩き（3）',
+      'Cảnh quan và khám phá (3)': '景観と発見（3）',
+      'Văn hoá và di sản (3)': '文化と遺産（3）',
+      'Bước vào không gian': '景色に入る',
+      'Chọn một địa danh ở danh sách hoặc trên ảnh để xem ảnh, mô tả ngắn và mở trang chi tiết.':
+        '一覧または写真からスポットを選ぶと、写真と短い説明、詳細ページを開けます。',
+      'Đã đối chiếu trên ảnh: ': '写真で確認した位置：',
+    }
+  };
+
+  for (const code of Object.keys(add)) {
+    if (!base.strings[code]) base.strings[code] = {};
+    Object.assign(base.strings[code], add[code]);
+  }
+})();
+
+(function () {
+  const base = window.DV_I18N_STRINGS;
+  if (!base || !base.strings) return;
+  const fill = {
+    'zh-Hans': {
+      'Cần bật JavaScript để dùng công cụ này. Trang khám phá địa danh vẫn dùng được từ trang chủ.': '此工具需要 JavaScript。你仍可从首页浏览地点。',
+      'BƯỚC 1': '第 1 步',
+      'BƯỚC 2 · TUỲ CHỌN': '第 2 步（可选）',
+      'BƯỚC 3': '第 3 步',
+      'Số người': '人数',
+      'Số ngày': '天数',
+      'Phương tiện chính': '主要交通方式',
+      'Sở thích': '兴趣',
+      'Chọn sở thích và nhịp đi': '选择兴趣与节奏',
+      'Sở thích đã lưu trên Dạo Việt có thể dùng để gợi ý; thay đổi trong chuyến đi này không ghi đè hồ sơ chung.': '已保存的兴趣可用于推荐；本次修改不会覆盖你的档案。',
+      'Nạp sở thích đã lưu': '载入已保存的兴趣',
+      'Nhập ngân sách để so sánh phần chi phí đã biết.': '输入预算以比较已知费用。',
+      'Ghi chú trong ngày': '当天备注',
+      'Ngày này chưa có điểm dừng.': '这一天还没有停留点。',
+      'Tạo lịch gợi ý hoặc thêm địa danh vào ngày đang chọn.': '生成建议行程，或把地点加入所选日期。',
+      'Chỗ nghỉ & điểm xuất phát hôm nay': '住宿与今天的出发地',
+      'Thêm điểm dừng để nhận gợi ý khu vực.': '添加停留点后会推荐搜索区域。',
+      'Khu vực tìm kiếm': '搜索区域',
+      'gợi ý từ điểm đã chọn': '根据所选地点推荐',
+      'Đo chim bay': '直线测量',
+      'Gợi ý thứ tự sơ bộ': '建议初步顺序',
+      'Yêu thích đã lưu': '已保存的收藏',
+      'Chưa thấy điểm phù hợp.': '还没有匹配的停留点。',
+      'Thử đổi từ khoá hoặc bộ lọc để xem các địa danh khác.': '换个关键词或筛选条件看看其他地点。',
+      'Xoá bộ lọc': '清除筛选',
+      'CHI PHÍ ĐÃ BIẾT': '已知费用',
+      'Dự toán': '费用估算',
+      'Cập nhật theo đầu vào hiện tại': '按当前输入更新',
+      'Giữ số cũ': '保留原数字',
+      'Chưa nhập giá phòng.': '尚未输入房价。',
+      'Ghi tổng phòng × đêm vào Lưu trú': '把房间数 × 晚数写入住宿',
+      'Bản nháp được lưu riêng trên trình duyệt này.': '草稿仅保存在此浏览器。',
+      'Riêng tư theo mặc định': '默认私密',
+      'Nhập số khách để xem phép tính.': '输入人数即可查看计算。',
+      'Để trống mục này': '请留空',
+      'Biểu mẫu chưa gửi được vì trình duyệt đang tắt JavaScript. Hãy bật JavaScript rồi thử lại.': '浏览器关闭了 JavaScript，表单无法发送。请开启后重试。',
+      'LIÊN HỆ DẠO VIỆT': '联系 DẠO VIỆT',
+      'trên ảnh': '在照片上',
+      'chưa định vị': '未定位',
+      'Chưa định vị được trên các ảnh hiện có.': '现有视角中未能定位。',
+      'Trang chi tiết:': '详情页：',
+    },
+    'ja': {
+      'Cần bật JavaScript để dùng công cụ này. Trang khám phá địa danh vẫn dùng được từ trang chủ.': 'このツールには JavaScript が必要です。ホームからスポットは引き続き見られます。',
+      'BƯỚC 1': 'ステップ 1',
+      'BƯỚC 2 · TUỲ CHỌN': 'ステップ 2 · 任意',
+      'BƯỚC 3': 'ステップ 3',
+      'Số người': '人数',
+      'Số ngày': '日数',
+      'Phương tiện chính': '主な移動手段',
+      'Sở thích': '興味',
+      'Chọn sở thích và nhịp đi': '興味とペースを選ぶ',
+      'Sở thích đã lưu trên Dạo Việt có thể dùng để gợi ý; thay đổi trong chuyến đi này không ghi đè hồ sơ chung.': '保存した興味は提案に使えますが、この変更でプロフィールは上書きされません。',
+      'Nạp sở thích đã lưu': '保存した興味を読み込む',
+      'Nhập ngân sách để so sánh phần chi phí đã biết.': '予算を入力すると既知の費用と比較できます。',
+      'Ghi chú trong ngày': 'この日のメモ',
+      'Ngày này chưa có điểm dừng.': 'この日はまだ立ち寄り先がありません。',
+      'Tạo lịch gợi ý hoặc thêm địa danh vào ngày đang chọn.': '提案を作るか、選択中の日にスポットを追加してください。',
+      'Chỗ nghỉ & điểm xuất phát hôm nay': '宿と今日の出発地',
+      'Thêm điểm dừng để nhận gợi ý khu vực.': '立ち寄り先を追加すると検索エリアを提案します。',
+      'Khu vực tìm kiếm': '検索エリア',
+      'gợi ý từ điểm đã chọn': '選んだ場所からの提案',
+      'Đo chim bay': '直線距離を測る',
+      'Gợi ý thứ tự sơ bộ': 'おおよその順番を提案',
+      'Yêu thích đã lưu': '保存したお気に入り',
+      'Chưa thấy điểm phù hợp.': '該当する立ち寄り先がまだありません。',
+      'Thử đổi từ khoá hoặc bộ lọc để xem các địa danh khác.': '別のキーワードや絞り込みで他のスポットを見てください。',
+      'Xoá bộ lọc': '絞り込みを解除',
+      'CHI PHÍ ĐÃ BIẾT': 'わかっている費用',
+      'Dự toán': '費用の見積もり',
+      'Cập nhật theo đầu vào hiện tại': '現在の入力で更新',
+      'Giữ số cũ': '以前の数値を残す',
+      'Chưa nhập giá phòng.': '室料はまだ未入力です。',
+      'Ghi tổng phòng × đêm vào Lưu trú': '部屋数 × 泊数を宿泊費に反映',
+      'Bản nháp được lưu riêng trên trình duyệt này.': '下書きはこのブラウザにのみ保存されます。',
+      'Riêng tư theo mặc định': '既定で非公開',
+      'Nhập số khách để xem phép tính.': '人数を入力すると計算が見られます。',
+      'Để trống mục này': '空欄のままにしてください',
+      'Biểu mẫu chưa gửi được vì trình duyệt đang tắt JavaScript. Hãy bật JavaScript rồi thử lại.': 'ブラウザで JavaScript が無効のため送信できません。有効にしてから再度お試しください。',
+      'LIÊN HỆ DẠO VIỆT': 'DẠO VIỆT へのお問い合わせ',
+      'trên ảnh': '写真内',
+      'chưa định vị': '位置未確認',
+      'Chưa định vị được trên các ảnh hiện có.': '現在の写真では位置を確認できませんでした。',
+      'Trang chi tiết:': '詳細ページ：',
+    },
+  };
+  for (const code of Object.keys(fill)) Object.assign(base.strings[code] || (base.strings[code] = {}), fill[code]);
+})();
+
+(function () {
+  const base = window.DV_I18N_STRINGS;
+  if (!base || !base.strings) return;
+  const extra = {
+    en: {
+      '__plannerTitle__': 'Plan your <em>trip</em>',
+      'Chưa chọn sở thích': 'No interests selected',
+      'Hành trình mới': 'New trip',
+      'Bỏ ước tính Datanla': 'Remove the Datanla estimate',
+      'Thêm ngày': 'Add day',
+      'Xoá': 'Delete',
+      'Lưu': 'Save',
+      'Đóng': 'Close',
+      'Mở rộng': 'Expand',
+      'Thu gọn': 'Collapse'
+    },
+    'zh-Hans': {
+      '__plannerTitle__': '规划<em>你的旅程</em>',
+      'Chưa chọn sở thích': '尚未选择兴趣',
+      'Hành trình mới': '新行程',
+      'Bỏ ước tính Datanla': '移除 Datanla 估算',
+      'Thêm ngày': '添加一天',
+      'Xoá': '删除', 'Lưu': '保存', 'Đóng': '关闭',
+      'Mở rộng': '展开', 'Thu gọn': '收起'
+    },
+    ko: {
+      '__plannerTitle__': '여행 <em>계획</em>',
+      'Chưa chọn sở thích': '선택한 관심사 없음',
+      'Hành trình mới': '새 여행',
+      'Bỏ ước tính Datanla': '달라트란이 추정치 삭제 대신 Datanla 추정치 삭제',
+      'Thêm ngày': '일자 추가',
+      'Xoá': '삭제', 'Lưu': '저장', 'Đóng': '닫기',
+      'Mở rộng': '펼치기', 'Thu gọn': '접기'
+    },
+    ja: {
+      '__plannerTitle__': '旅の<em>計画</em>',
+      'Chưa chọn sở thích': '興味は未選択',
+      'Hành trình mới': '新しい旅',
+      'Bỏ ước tính Datanla': 'Datanla の見積もりを削除',
+      'Thêm ngày': '日を追加',
+      'Xoá': '削除', 'Lưu': '保存', 'Đóng': '閉じる',
+      'Mở rộng': '展開', 'Thu gọn': '折りたたむ'
+    }
+  };
+  for (const code of Object.keys(extra)) Object.assign(base.strings[code] || (base.strings[code] = {}), extra[code]);
+})();
+
+(function () {
+  const base = window.DV_I18N_STRINGS;
+  if (!base || !base.strings) return;
+  const extra = {
+    en: {
+      'Chưa có điểm dừng.': 'No stops yet.',
+      'Ngày bắt đầu chưa chọn': 'Start date not set',
+      'Bình quân/người: chưa tính.': 'Average per person: not calculated yet.',
+      'Thêm điểm dừng để xem ước tính thời lượng và cảnh báo theo ngày.':
+        'Add stops to see time estimates and warnings for each day.'
+    },
+    'zh-Hans': {
+      'Chưa có điểm dừng.': '尚无停留点。',
+      'Ngày bắt đầu chưa chọn': '未选择出发日期',
+      'Bình quân/người: chưa tính.': '人均：尚未计算。',
+      'Thêm điểm dừng để xem ước tính thời lượng và cảnh báo theo ngày.':
+        '添加停留点即可查看每天的时间估计和提醒。'
+    },
+    ko: {
+      'Chưa có điểm dừng.': '아직 장소가 없습니다.',
+      'Ngày bắt đầu chưa chọn': '시작일 미선택',
+      'Bình quân/người: chưa tính.': '1인 평균: 아직 계산하지 않음.',
+      'Thêm điểm dừng để xem ước tính thời lượng và cảnh báo theo ngày.':
+        '장소를 추가하면 날짜별 소요 시간과 주의 사항을 볼 수 있습니다.'
+    },
+    ja: {
+      'Chưa có điểm dừng.': '立ち寄り先はまだありません。',
+      'Ngày bắt đầu chưa chọn': '出発日が未選択',
+      'Bình quân/người: chưa tính.': '1人あたり：まだ計算していません。',
+      'Thêm điểm dừng để xem ước tính thời lượng và cảnh báo theo ngày.':
+        '立ち寄り先を追加すると、日ごとの所要時間と注意点が見られます。'
+    }
+  };
+  for (const code of Object.keys(extra)) Object.assign(base.strings[code] || (base.strings[code] = {}), extra[code]);
+})();
+
+(function () {
+  const base = window.DV_I18N_STRINGS;
+  if (!base || !base.strings) return;
+  const extra = {
+    en: {'Đang xếp tay. Gợi ý là tuỳ chọn; các điểm bạn tự chọn sẽ được giữ lại.': 'Manual mode. Suggestions are optional; the stops you pick yourself are kept.'},
+    'zh-Hans': {'Đang xếp tay. Gợi ý là tuỳ chọn; các điểm bạn tự chọn sẽ được giữ lại.': '手动模式。推荐是可选的，你自己选的点会保留。'},
+    ko: {'Đang xếp tay. Gợi ý là tuỳ chọn; các điểm bạn tự chọn sẽ được giữ lại.': '수동 모드입니다. 추천은 선택 사항이며 직접 고른 장소는 유지됩니다.'},
+    ja: {'Đang xếp tay. Gợi ý là tuỳ chọn; các điểm bạn tự chọn sẽ được giữ lại.': '手動モードです。提案は任意で、自分で選んだ場所は残ります。'}
+  };
+  for (const code of Object.keys(extra)) Object.assign(base.strings[code] || (base.strings[code] = {}), extra[code]);
+})();
+
+(function () {
+  const base = window.DV_I18N_STRINGS;
+  if (!base || !base.strings) return;
+  const extra = {
+    en: {
+      'Bản dịch biên tập': 'Edited translation',
+      'Phần nội dung dài bên dưới là bản gốc tiếng Việt.':
+        'The longer content below is the original Vietnamese text.',
+      'Thiên nhiên, núi rừng': 'Nature and mountains',
+      'Cảnh đẹp, chụp ảnh': 'Views and photography',
+      'Yên tĩnh, thư giãn': 'Quiet and relaxing',
+      'Phiêu lưu, khám phá': 'Adventure and exploring',
+      'Văn hóa, lịch sử': 'Culture and history',
+      'Ẩm thực, đời sống': 'Food and daily life',
+      'Dạo phố và không gian ven hồ': 'Town walks and lakeside space',
+      'Ẩm thực và chợ đêm': 'Food and the night market',
+      'Núi, đồi chè, thác, thung lũng, hồ rừng và vườn hoa — sáu cảnh quan ngoại thành khác nhau.':
+        'Mountains, tea hills, a waterfall, a valley, a forest lake and a flower garden — six different landscapes outside town.',
+      'Bảy điểm kể những lớp kiến trúc, tín ngưỡng và lịch sử đô thị Đà Lạt.':
+        'Seven places tracing the architecture, beliefs and urban history of Da Lat.',
+      'Một điểm dạo giữa trung tâm, nơi mặt nước và nhịp phố cùng hiện diện.':
+        'One walk in the centre, where the water and the town meet.',
+      'Một điểm trải nghiệm ẩm thực và hoạt động chợ vào buổi tối.':
+        'One stop for food and evening market life.',
+      'Biển và dạo phố': 'Sea and town walks',
+      'Cảnh quan và khám phá': 'Landscape and discovery',
+      'Văn hóa và di sản': 'Culture and heritage',
+      'Chọn nhóm để lọc. Một địa danh có thể thuộc nhiều nhóm.':
+        'Filter by theme. A place can belong to more than one.',
+      'DẠO VIỆT · HIGHLANDS': 'DẠO VIỆT · HIGHLANDS',
+      'DẠO VIỆT · THÀNH PHỐ BIỂN': 'DẠO VIỆT · COASTAL CITY',
+      'Xem 15 địa danh': 'See 15 places',
+      'Xem 8 địa danh': 'See 8 places',
+      '15 địa danh Đà Lạt': '15 places in Da Lat',
+      '8 địa danh Vũng Tàu': '8 places in Vung Tau',
+      '15 địa danh · 4 nhóm trải nghiệm': '15 places · 4 experience themes',
+      '8 địa danh · 3 nhóm trải nghiệm': '8 places · 3 experience themes',
+      'Bản đồ 8 điểm': 'Map of the 8 places'
+    },
+    'zh-Hans': {
+      'Bản dịch biên tập': '编辑译文',
+      'Phần nội dung dài bên dưới là bản gốc tiếng Việt.':
+        '下方较长的内容为越南语原文。',
+      'Thiên nhiên, núi rừng': '自然与山林',
+      'Cảnh đẹp, chụp ảnh': '风景与摄影',
+      'Yên tĩnh, thư giãn': '安静放松',
+      'Phiêu lưu, khám phá': '探险与发现',
+      'Văn hóa, lịch sử': '文化与历史',
+      'Ẩm thực, đời sống': '美食与生活',
+      'Dạo phố và không gian ven hồ': '街区漫步与湖畔',
+      'Ẩm thực và chợ đêm': '美食与夜市',
+      'Núi, đồi chè, thác, thung lũng, hồ rừng và vườn hoa — sáu cảnh quan ngoại thành khác nhau.':
+        '山、茶园、瀑布、山谷、森林湖与花园——六种不同的郊外景观。',
+      'Bảy điểm kể những lớp kiến trúc, tín ngưỡng và lịch sử đô thị Đà Lạt.':
+        '七处地点讲述大叻的建筑、信仰与城市历史。',
+      'Một điểm dạo giữa trung tâm, nơi mặt nước và nhịp phố cùng hiện diện.':
+        '市中心的一处漫步点，水面与街市同在。',
+      'Một điểm trải nghiệm ẩm thực và hoạt động chợ vào buổi tối。':
+        '一处体验美食与夜市生活的地点。',
+      'Một điểm trải nghiệm ẩm thực và hoạt động chợ vào buổi tối.':
+        '一处体验美食与夜市生活的地点。',
+      'Biển và dạo phố': '海边与街区漫步',
+      'Cảnh quan và khám phá': '景观与探索',
+      'Văn hóa và di sản': '文化与遗产',
+      'Chọn nhóm để lọc. Một địa danh có thể thuộc nhiều nhóm.':
+        '按主题筛选。一个地点可以属于多个主题。',
+      'DẠO VIỆT · HIGHLANDS': 'DẠO VIỆT · 高原',
+      'DẠO VIỆT · THÀNH PHỐ BIỂN': 'DẠO VIỆT · 海滨城市',
+      'Xem 15 địa danh': '查看 15 个地点',
+      'Xem 8 địa danh': '查看 8 个地点',
+      '15 địa danh Đà Lạt': '大叻 15 个地点',
+      '8 địa danh Vũng Tàu': '头顿 8 个地点',
+      '15 địa danh · 4 nhóm trải nghiệm': '15 个地点 · 4 个体验主题',
+      '8 địa danh · 3 nhóm trải nghiệm': '8 个地点 · 3 个体验主题',
+      'Bản đồ 8 điểm': '8 个地点的地图'
+    },
+    ko: {
+      'Bản dịch biên tập': '편집 번역',
+      'Phần nội dung dài bên dưới là bản gốc tiếng Việt.':
+        '아래의 긴 내용은 베트남어 원문입니다.',
+      'Thiên nhiên, núi rừng': '자연과 산',
+      'Cảnh đẹp, chụp ảnh': '풍경과 사진',
+      'Yên tĩnh, thư giãn': '조용하고 여유',
+      'Phiêu lưu, khám phá': '모험과 탐험',
+      'Văn hóa, lịch sử': '문화와 역사',
+      'Ẩm thực, đời sống': '음식과 생활',
+      'Dạo phố và không gian ven hồ': '시내 산책과 호숫가',
+      'Ẩm thực và chợ đêm': '음식과 야시장',
+      'Núi, đồi chè, thác, thung lũng, hồ rừng và vườn hoa — sáu cảnh quan ngoại thành khác nhau.':
+        '산, 차밭, 폭포, 계곡, 숲속 호수, 꽃밭 — 교외의 서로 다른 여섯 풍경.',
+      'Bảy điểm kể những lớp kiến trúc, tín ngưỡng và lịch sử đô thị Đà Lạt.':
+        '달랏의 건축과 신앙, 도시 역사를 보여 주는 일곱 곳.',
+      'Một điểm dạo giữa trung tâm, nơi mặt nước và nhịp phố cùng hiện diện.':
+        '물과 거리가 함께 있는 중심가의 산책 지점.',
+      'Một điểm trải nghiệm ẩm thực và hoạt động chợ vào buổi tối.':
+        '음식과 저녁 시장을 경험하는 한 곳.',
+      'Biển và dạo phố': '바다와 시내 산책',
+      'Cảnh quan và khám phá': '풍경과 탐험',
+      'Văn hóa và di sản': '문화와 유산',
+      'Chọn nhóm để lọc. Một địa danh có thể thuộc nhiều nhóm.':
+        '테마로 걸러 보세요. 한 장소가 여러 테마에 속할 수 있습니다.',
+      'DẠO VIỆT · HIGHLANDS': 'DẠO VIỆT · 고원',
+      'DẠO VIỆT · THÀNH PHỐ BIỂN': 'DẠO VIỆT · 해안 도시',
+      'Xem 15 địa danh': '장소 15곳 보기',
+      'Xem 8 địa danh': '장소 8곳 보기',
+      '15 địa danh Đà Lạt': '달랏 장소 15곳',
+      '8 địa danh Vũng Tàu': '붕따우 장소 8곳',
+      '15 địa danh · 4 nhóm trải nghiệm': '장소 15곳 · 체험 테마 4가지',
+      '8 địa danh · 3 nhóm trải nghiệm': '장소 8곳 · 체험 테마 3가지',
+      'Bản đồ 8 điểm': '8곳 지도'
+    },
+    ja: {
+      'Bản dịch biên tập': '編集された翻訳',
+      'Phần nội dung dài bên dưới là bản gốc tiếng Việt.':
+        '以下の長い本文はベトナム語の原文です。',
+      'Thiên nhiên, núi rừng': '自然と山',
+      'Cảnh đẹp, chụp ảnh': '景色と写真',
+      'Yên tĩnh, thư giãn': '静けさと休息',
+      'Phiêu lưu, khám phá': '冒険と発見',
+      'Văn hóa, lịch sử': '文化と歴史',
+      'Ẩm thực, đời sống': '食と暮らし',
+      'Dạo phố và không gian ven hồ': '街歩きと湖畔',
+      'Ẩm thực và chợ đêm': '食と夜市',
+      'Núi, đồi chè, thác, thung lũng, hồ rừng và vườn hoa — sáu cảnh quan ngoại thành khác nhau.':
+        '山、茶畑、滝、谷、森の湖、花園 — 郊外の六つの異なる風景。',
+      'Bảy điểm kể những lớp kiến trúc, tín ngưỡng và lịch sử đô thị Đà Lạt.':
+        'ダラットの建築、信仰、都市の歴史を伝える七つの場所。',
+      'Một điểm dạo giữa trung tâm, nơi mặt nước và nhịp phố cùng hiện diện.':
+        '水と街が重なる中心部の散歩スポット。',
+      'Một điểm trải nghiệm ẩm thực và hoạt động chợ vào buổi tối.':
+        '食事と夜の市場を体験する一か所。',
+      'Biển và dạo phố': '海と街歩き',
+      'Cảnh quan và khám phá': '景観と発見',
+      'Văn hóa và di sản': '文化と遺産',
+      'Chọn nhóm để lọc. Một địa danh có thể thuộc nhiều nhóm.':
+        'テーマで絞り込めます。ひとつの場所が複数のテーマに属することもあります。',
+      'DẠO VIỆT · HIGHLANDS': 'DẠO VIỆT · 高原',
+      'DẠO VIỆT · THÀNH PHỐ BIỂN': 'DẠO VIỆT · 海辺の町',
+      'Xem 15 địa danh': '15 か所を見る',
+      'Xem 8 địa danh': '8 か所を見る',
+      '15 địa danh Đà Lạt': 'ダラットの 15 か所',
+      '8 địa danh Vũng Tàu': 'ブンタウの 8 か所',
+      '15 địa danh · 4 nhóm trải nghiệm': '15 か所 · 4 つの体験テーマ',
+      '8 địa danh · 3 nhóm trải nghiệm': '8 か所 · 3 つの体験テーマ',
+      'Bản đồ 8 điểm': '8 か所の地図'
+    }
+  };
+  for (const code of Object.keys(extra)) Object.assign(base.strings[code] || (base.strings[code] = {}), extra[code]);
+})();
+
+(function () {
+  const base = window.DV_I18N_STRINGS;
+  if (!base || !base.strings) return;
+  const extra = {
+    'en': {
+      'Bạn vừa gửi hoặc thử gửi quá nhanh. Vui lòng chờ vài giây rồi thử lại; nội dung vẫn được giữ.': 'Your last message went out (or was tried) too quickly. Wait a few seconds and try again; your text is kept.',
+      'Chưa thể gửi phản hồi. Hãy sao chép nội dung trước khi tải lại trang rồi thử lại.': 'I could not send the feedback. Copy your text before reloading, then try again.',
+      'Chưa thể xác nhận phản hồi đã được gửi. Nội dung vẫn được giữ. Hãy chờ một lúc trước khi thử lại để tránh gửi trùng.': 'The message could not be confirmed as sent. Your text is kept. Wait a moment before retrying to avoid duplicates.',
+      'Gửi phản hồi thành công! Cảm ơn bạn đã đóng góp ý kiến giúp Dạo Việt ngày càng hoàn thiện.': 'Feedback sent. Thank you for helping Dạo Việt improve.',
+      'Không thể gửi phản hồi. Nội dung vẫn được giữ để bạn thử lại. Nếu lỗi tiếp diễn, hãy báo cho Dạo Việt.': 'Feedback could not be sent. Your text is kept so you can retry. If it keeps failing, tell Dạo Việt.',
+      'Không thể gửi từ trình duyệt này. Hãy mở trang bằng trình duyệt thông thường; nội dung vẫn được giữ.': 'This browser cannot send the form. Open the page in a normal browser; your text is kept.',
+      'Không thể gửi yêu cầu này. Vui lòng thử lại sau.': 'This request could not be sent. Please try again later.',
+      'Thiết bị đang mất kết nối mạng. Nội dung vẫn được giữ. Hãy kết nối lại rồi thử gửi.': 'The device is offline. Your text is kept. Reconnect and try again.',
+      'Tạm thời không thể gửi phản hồi. Nội dung vẫn được giữ. Vui lòng thử lại sau.': 'Feedback cannot be sent right now. Your text is kept. Please try again later.',
+      'Vui lòng kiểm tra lại họ tên, email, loại liên hệ và nội dung.': 'Please check the name, email, topic and message.',
+      'Đang gửi phản hồi…': 'Sending feedback…',
+      'Đang gửi…': 'Sending…',
+      'Đã lưu vào Danh sách yêu thích.': 'Saved to your favorites.',
+      'Đã bỏ lưu khỏi Danh sách yêu thích.': 'Removed from your favorites.',
+      'Trình duyệt đang chặn lưu trữ; thay đổi chỉ được giữ tạm trong trang này.': 'The browser is blocking storage; changes only last while this page is open.',
+      'Đã lưu': 'Saved',
+      '♥ Đã lưu': '♥ Saved',
+    },
+    'zh-Hans': {
+      'Bạn vừa gửi hoặc thử gửi quá nhanh. Vui lòng chờ vài giây rồi thử lại; nội dung vẫn được giữ.': '发送过于频繁。请等几秒后重试；内容会保留。',
+      'Chưa thể gửi phản hồi. Hãy sao chép nội dung trước khi tải lại trang rồi thử lại.': '无法发送留言。请先复制内容，再重载页面重试。',
+      'Chưa thể xác nhận phản hồi đã được gửi. Nội dung vẫn được giữ. Hãy chờ một lúc trước khi thử lại để tránh gửi trùng.': '无法确认留言是否已发送。内容会保留。请稍后再试，以免重复发送。',
+      'Gửi phản hồi thành công! Cảm ơn bạn đã đóng góp ý kiến giúp Dạo Việt ngày càng hoàn thiện.': '留言已发送。感谢你帮助 Dạo Việt 改进。',
+      'Không thể gửi phản hồi. Nội dung vẫn được giữ để bạn thử lại. Nếu lỗi tiếp diễn, hãy báo cho Dạo Việt.': '无法发送留言。内容会保留以便重试。若一直失败，请告知 Dạo Việt。',
+      'Không thể gửi từ trình duyệt này. Hãy mở trang bằng trình duyệt thông thường; nội dung vẫn được giữ.': '此浏览器无法发送表单。请用普通浏览器打开页面；内容会保留。',
+      'Không thể gửi yêu cầu này. Vui lòng thử lại sau.': '无法发送此请求。请稍后再试。',
+      'Thiết bị đang mất kết nối mạng. Nội dung vẫn được giữ. Hãy kết nối lại rồi thử gửi.': '设备已断网。内容会保留。请联网后重试。',
+      'Tạm thời không thể gửi phản hồi. Nội dung vẫn được giữ. Vui lòng thử lại sau.': '暂时无法发送留言。内容会保留。请稍后再试。',
+      'Vui lòng kiểm tra lại họ tên, email, loại liên hệ và nội dung.': '请检查姓名、电子邮箱、主题和内容。',
+      'Đang gửi phản hồi…': '正在发送留言…',
+      'Đang gửi…': '正在发送…',
+      'Đã lưu vào Danh sách yêu thích.': '已保存到收藏。',
+      'Đã bỏ lưu khỏi Danh sách yêu thích.': '已从收藏中移除。',
+      'Trình duyệt đang chặn lưu trữ; thay đổi chỉ được giữ tạm trong trang này.': '浏览器阻止了存储；改动仅在本次打开期间有效。',
+      'Đã lưu': '已保存',
+      '♥ Đã lưu': '♥ 已保存',
+    },
+    'ko': {
+      'Bạn vừa gửi hoặc thử gửi quá nhanh. Vui lòng chờ vài giây rồi thử lại; nội dung vẫn được giữ.': '너무 빠르게 보냈습니다. 몇 초 뒤 다시 시도하세요. 내용은 유지됩니다.',
+      'Chưa thể gửi phản hồi. Hãy sao chép nội dung trước khi tải lại trang rồi thử lại.': '의견을 보내지 못했습니다. 내용을 복사한 뒤 새로 고침하고 다시 시도하세요.',
+      'Chưa thể xác nhận phản hồi đã được gửi. Nội dung vẫn được giữ. Hãy chờ một lúc trước khi thử lại để tránh gửi trùng.': '전송 여부를 확인하지 못했습니다. 내용은 유지됩니다. 중복을 피하려면 잠시 뒤 다시 시도하세요.',
+      'Gửi phản hồi thành công! Cảm ơn bạn đã đóng góp ý kiến giúp Dạo Việt ngày càng hoàn thiện.': '의견을 보냈습니다. Dạo Việt을 개선하는 데 도움을 주셔서 감사합니다.',
+      'Không thể gửi phản hồi. Nội dung vẫn được giữ để bạn thử lại. Nếu lỗi tiếp diễn, hãy báo cho Dạo Việt.': '의견을 보내지 못했습니다. 내용은 유지되니 다시 시도하세요. 계속 실패하면 Dạo Việt에 알려 주세요.',
+      'Không thể gửi từ trình duyệt này. Hãy mở trang bằng trình duyệt thông thường; nội dung vẫn được giữ.': '이 브라우저에서는 보낼 수 없습니다. 일반 브라우저로 페이지를 여세요. 내용은 유지됩니다.',
+      'Không thể gửi yêu cầu này. Vui lòng thử lại sau.': '이 요청을 보낼 수 없습니다. 잠시 뒤 다시 시도하세요.',
+      'Thiết bị đang mất kết nối mạng. Nội dung vẫn được giữ. Hãy kết nối lại rồi thử gửi.': '기기가 오프라인입니다. 내용은 유지됩니다. 연결한 뒤 다시 시도하세요.',
+      'Tạm thời không thể gửi phản hồi. Nội dung vẫn được giữ. Vui lòng thử lại sau.': '지금은 의견을 보낼 수 없습니다. 내용은 유지됩니다. 잠시 뒤 다시 시도하세요.',
+      'Vui lòng kiểm tra lại họ tên, email, loại liên hệ và nội dung.': '이름, 이메일, 주제, 내용을 확인하세요.',
+      'Đang gửi phản hồi…': '의견 보내는 중…',
+      'Đang gửi…': '보내는 중…',
+      'Đã lưu vào Danh sách yêu thích.': '즐겨찾기에 저장했습니다.',
+      'Đã bỏ lưu khỏi Danh sách yêu thích.': '즐겨찾기에서 뺐습니다.',
+      'Trình duyệt đang chặn lưu trữ; thay đổi chỉ được giữ tạm trong trang này.': '브라우저가 저장을 막고 있습니다. 변경은 이 페이지를 여는 동안만 유지됩니다.',
+      'Đã lưu': '저장됨',
+      '♥ Đã lưu': '♥ 저장됨',
+    },
+    'ja': {
+      'Bạn vừa gửi hoặc thử gửi quá nhanh. Vui lòng chờ vài giây rồi thử lại; nội dung vẫn được giữ.': '送信が早すぎます。数秒待ってからもう一度お試しください。内容は保持されます。',
+      'Chưa thể gửi phản hồi. Hãy sao chép nội dung trước khi tải lại trang rồi thử lại.': '意見を送れませんでした。内容をコピーしてから再読み込みし、もう一度お試しください。',
+      'Chưa thể xác nhận phản hồi đã được gửi. Nội dung vẫn được giữ. Hãy chờ một lúc trước khi thử lại để tránh gửi trùng.': '送信できたか確認できませんでした。内容は保持されます。重複を避けるため少し待ってから再試行してください。',
+      'Gửi phản hồi thành công! Cảm ơn bạn đã đóng góp ý kiến giúp Dạo Việt ngày càng hoàn thiện.': '意見を送信しました。Dạo Việt の改善にご協力いただきありがとうございます。',
+      'Không thể gửi phản hồi. Nội dung vẫn được giữ để bạn thử lại. Nếu lỗi tiếp diễn, hãy báo cho Dạo Việt.': '意見を送れませんでした。内容は保持されているので再試行してください。繰り返し失敗する場合は Dạo Việt までお知らせください。',
+      'Không thể gửi từ trình duyệt này. Hãy mở trang bằng trình duyệt thông thường; nội dung vẫn được giữ.': 'このブラウザからは送信できません。通常のブラウザでページを開いてください。内容は保持されます。',
+      'Không thể gửi yêu cầu này. Vui lòng thử lại sau.': 'このリクエストを送信できませんでした。しばらくしてから再試行してください。',
+      'Thiết bị đang mất kết nối mạng. Nội dung vẫn được giữ. Hãy kết nối lại rồi thử gửi.': '端末がオフラインです。内容は保持されます。接続してから再度お試しください。',
+      'Tạm thời không thể gửi phản hồi. Nội dung vẫn được giữ. Vui lòng thử lại sau.': '現在意見を送信できません。内容は保持されます。しばらくしてから再試行してください。',
+      'Vui lòng kiểm tra lại họ tên, email, loại liên hệ và nội dung.': 'お名前、メールアドレス、内容の種類、本文をご確認ください。',
+      'Đang gửi phản hồi…': '意見を送信中…',
+      'Đang gửi…': '送信中…',
+      'Đã lưu vào Danh sách yêu thích.': 'お気に入りに保存しました。',
+      'Đã bỏ lưu khỏi Danh sách yêu thích.': 'お気に入りから外しました。',
+      'Trình duyệt đang chặn lưu trữ; thay đổi chỉ được giữ tạm trong trang này.': 'ブラウザが保存をブロックしています。変更はこのページを開いている間だけ有効です。',
+      'Đã lưu': '保存済み',
+      '♥ Đã lưu': '♥ 保存済み',
+    },
+  };
+  for (const code of Object.keys(extra)) Object.assign(base.strings[code] || (base.strings[code] = {}), extra[code]);
+})();
+
+(function () {
+  const base = window.DV_I18N_STRINGS;
+  if (!base || !base.strings) return;
+  const extra = {
+    'en': {
+      '← Tổng quan Đà Lạt': '← Da Lat overview',
+      '← Tổng quan Vũng Tàu': '← Vung Tau overview',
+      'Du lịch ảo • Trải nghiệm 3D': 'Virtual tour • 3D experience',
+      'Khám phá phố núi theo nhịp của bạn': 'Explore the hill town at your own pace',
+      'Trang này đưa bạn đi qua': 'This page walks you through',
+      'Cuộn để đi tiếp ↓': 'Scroll to continue ↓',
+      'Cách khám phá và thông tin trước khi đi': 'How to explore, and what to know before you go',
+      'Camera theo nhịp cuộn': 'The camera follows your scroll',
+      'Mỗi lần cuộn, khung cảnh trượt sang nơi kế tiếp; dừng lại thì khung hình đứng yên.': 'Each scroll moves the scene to the next place; stop and the frame holds still.',
+      'Các': 'The',
+      'điểm dừng': 'stops',
+      'Ảnh, câu chuyện và thông tin tham quan của từng nơi.': 'Photos, stories and visiting details for each place.',
+      'Điều hướng linh hoạt': 'Flexible navigation',
+      'Cuộn chuột, vuốt màn hình, phím mũi tên hoặc bấm các chấm bên phải.': 'Scroll, swipe, use the arrow keys, or tap the dots on the right.',
+      'Mẹo trước khi đi': 'Before you go',
+      'Thời tiết, mùa hoa, món ăn và đường lên phố núi.': 'Weather, flower seasons, food and the road up to the hills.',
+      'Mở đầu': 'Intro',
+      'Bắt đầu hành trình': 'Start the journey',
+      'Sẵn sàng lên đường?': 'Ready to set off?',
+      'Hẹn bạn trên': 'See you in',
+      'phố núi': 'the hill town',
+      'Thời điểm đẹp': 'Best time',
+      'Mùa khô khoảng tháng 11 – 3. Cuối năm dã quỳ nở vàng; đầu năm có mai anh đào.': 'The dry season runs roughly November to March. Wild sunflowers bloom yellow late in the year; cherry blossoms appear early.',
+      'Thời tiết': 'Weather',
+      'Mát quanh năm, khoảng 15 – 25°C. Sáng sớm và tối khá lạnh, nhớ mang áo khoác.': 'Cool all year, around 15–25°C. Early mornings and evenings are chilly, so bring a jacket.',
+      'Ăn gì': 'What to eat',
+      'Bánh tráng nướng, lẩu gà lá é, bánh căn, sữa đậu nành nóng, dâu tây, atisô và cà phê.': 'Grilled rice paper, chicken hotpot with basil, rice cakes, hot soy milk, strawberries, artichoke and coffee.',
+      'Di chuyển': 'Getting around',
+      'Sân bay Liên Khương cách trung tâm ≈ 30 km; đi xe khách từ TP.HCM ≈ 300 km. Trong phố thuê xe máy hoặc taxi.': 'Lien Khuong airport is about 30 km from the centre; coaches from Ho Chi Minh City cover about 300 km. In town, rent a motorbike or take a taxi.',
+      '↑ Về điểm xuất phát': '↑ Back to the start',
+      'Danh sách địa danh →': 'List of places →',
+      'Nền trang Langbiang —': 'Langbiang background —',
+      'Nền cảnh 3D Quảng trường Lâm Viên —': '3D scene of Lam Vien Square —',
+      'Tour 3D cần JavaScript. Bạn vẫn có thể xem': 'The 3D tour needs JavaScript. You can still open',
+      'danh sách địa danh Đà Lạt': 'the list of Da Lat places',
+      'Bỏ qua phần mở đầu': 'Skip the intro',
+      'Về Vũng Tàu': 'Back to Vung Tau',
+      'Vũng Tàu · Hành trình ven biển': 'Vung Tau · Coastal journey',
+      'Từ đỉnh Núi Nhỏ': 'From the top of Nui Nho',
+      'ra biển': 'out to the sea',
+      'Cùng nhìn một bán đảo từ ba góc: địa hình nối núi với biển, nhịp sống dọc hai bờ và ký ức của phố biển.': 'See one peninsula from three angles: land meeting sea, daily life along both shores, and the memory of a coastal town.',
+      'Chọn góc khám phá': 'Choose an angle',
+      'Bắt đầu ở Hải đăng': 'Start at the lighthouse',
+      'Bản đồ': 'Map',
+      'Đọc không gian phố biển': 'Read the coastal town',
+      'Một bán đảo, ba góc nhìn': 'One peninsula, three views',
+      'Toàn cảnh': 'Overview',
+      'Núi và mũi đá': 'Hills and headlands',
+      'Hai bờ biển': 'Two shores',
+      'Ký ức phố biển': 'Memory of a coastal town',
+      'Đọc cả bán đảo': 'Read the whole peninsula',
+      'So sánh vùng đồi phía nam, bờ biển mở phía đông và vịnh được ôm phía tây. Hãy để ý nơi kiến trúc và địa hình gặp nhau.': 'Compare the southern hills, the open eastern shore and the bay cupped to the west. Notice where buildings meet the land.',
+      'Bắt đầu khám phá': 'Start exploring',
+      'Vị trí tham khảo từ catalog, chưa xác minh lối vào. Bản đồ không chỉ đường.': 'Reference locations from the catalogue, entrances not verified. The map does not give directions.',
+      'Nguồn địa hình': 'Terrain source',
+      'Biển Đông': 'East Sea',
+      'Trên cao · Núi Nhỏ': 'Up high · Nui Nho',
+      'Ngọn đèn': 'The lighthouse',
+      'trên núi': 'on the hill',
+      'Ảnh tư liệu năm 2012': 'Archive photo, 2012',
+      'Ảnh tư liệu năm 2013': 'Archive photo, 2013',
+      'Ảnh tư liệu năm 2016': 'Archive photo, 2016',
+      'Ảnh tư liệu năm 2022': 'Archive photo, 2022',
+      'Ảnh tư liệu năm 2023': 'Archive photo, 2023',
+      'Ảnh tư liệu năm 2026': 'Archive photo, 2026',
+      'Dấu xưa bên vịnh · Núi Lớn': 'Old traces by the bay · Nui Lon',
+      'Nhìn kỹ hàng cửa vòm.': 'Look closely at the arcade.',
+      'Lên kế hoạch cho chuyến đi của bạn.': 'Plan your own trip.',
+      'Chọn góc khám phá khác': 'Choose another angle',
+      'Lập kế hoạch chuyến đi': 'Plan a trip',
+      'Về danh sách địa danh': 'Back to the place list',
+      'Nguồn ảnh và bản đồ': 'Photo and map sources',
+      'Khung mở đầu:': 'Opening frame:',
+      'Lướt 3D Vũng Tàu': 'Vung Tau in 3D',
+      'Kéo hoặc vuốt ngang trên ảnh, lăn chuột hay dùng phím ← → để đổi điểm dừng.': 'Drag or swipe across the photo, scroll, or use the ← → keys to change stop.',
+      'Không tải được hành trình.': 'The journey could not load.',
+      'Xem các địa danh': 'See the places',
+      'Bật JavaScript để lướt hành trình, hoặc': 'Turn on JavaScript to glide through the journey, or',
+      'xem các địa danh': 'see the places',
+      'Xem chi tiết →': 'See details →',
+      '← Trước': '← Previous',
+      'Sau →': 'Next →',
+      'Trang chủ Dạo Việt': 'Dạo Việt home',
+    },
+    'zh-Hans': {
+      '← Tổng quan Đà Lạt': '← 大叻概览',
+      '← Tổng quan Vũng Tàu': '← 头顿概览',
+      'Du lịch ảo • Trải nghiệm 3D': '虚拟旅行 • 3D 体验',
+      'Khám phá phố núi theo nhịp của bạn': '按自己的节奏探索山城',
+      'Trang này đưa bạn đi qua': '本页带你走过',
+      'Cuộn để đi tiếp ↓': '滚动继续 ↓',
+      'Cách khám phá và thông tin trước khi đi': '如何浏览与出发前须知',
+      'Camera theo nhịp cuộn': '镜头跟随滚动',
+      'Mỗi lần cuộn, khung cảnh trượt sang nơi kế tiếp; dừng lại thì khung hình đứng yên.': '每次滚动，场景滑向下一处；停下时画面静止。',
+      'Các': '各个',
+      'điểm dừng': '停留点',
+      'Ảnh, câu chuyện và thông tin tham quan của từng nơi.': '每个地点的照片、故事和参观信息。',
+      'Điều hướng linh hoạt': '灵活浏览',
+      'Cuộn chuột, vuốt màn hình, phím mũi tên hoặc bấm các chấm bên phải.': '滚动、滑动、方向键，或点击右侧圆点。',
+      'Mẹo trước khi đi': '出发前小贴士',
+      'Thời tiết, mùa hoa, món ăn và đường lên phố núi.': '天气、花季、美食与上山的路。',
+      'Mở đầu': '开场',
+      'Bắt đầu hành trình': '开始旅程',
+      'Sẵn sàng lên đường?': '准备出发了吗？',
+      'Hẹn bạn trên': '与你相约',
+      'phố núi': '山城',
+      'Thời điểm đẹp': '最佳时节',
+      'Mùa khô khoảng tháng 11 – 3. Cuối năm dã quỳ nở vàng; đầu năm có mai anh đào.': '旱季约在 11 月至 3 月。年末野向日葵盛开成金色，年初有樱花。',
+      'Thời tiết': '天气',
+      'Mát quanh năm, khoảng 15 – 25°C. Sáng sớm và tối khá lạnh, nhớ mang áo khoác.': '全年凉爽，约 15–25°C。清晨和夜晚较冷，记得带外套。',
+      'Ăn gì': '吃什么',
+      'Bánh tráng nướng, lẩu gà lá é, bánh căn, sữa đậu nành nóng, dâu tây, atisô và cà phê.': '烤米纸、罗勒叶鸡火锅、小煎饼、热豆浆、草莓、洋蓟和咖啡。',
+      'Di chuyển': '交通',
+      'Sân bay Liên Khương cách trung tâm ≈ 30 km; đi xe khách từ TP.HCM ≈ 300 km. Trong phố thuê xe máy hoặc taxi.': '莲姜机场距市中心约 30 公里；从胡志明市乘大巴约 300 公里。市内可租摩托车或打车。',
+      '↑ Về điểm xuất phát': '↑ 回到起点',
+      'Danh sách địa danh →': '地点列表 →',
+      'Nền trang Langbiang —': 'Langbiang 背景 —',
+      'Nền cảnh 3D Quảng trường Lâm Viên —': '林苑广场 3D 场景 —',
+      'Tour 3D cần JavaScript. Bạn vẫn có thể xem': '3D 导览需要 JavaScript。你仍可以打开',
+      'danh sách địa danh Đà Lạt': '大叻地点列表',
+      'Bỏ qua phần mở đầu': '跳过开场',
+      'Về Vũng Tàu': '返回头顿',
+      'Vũng Tàu · Hành trình ven biển': '头顿 · 海岸旅程',
+      'Từ đỉnh Núi Nhỏ': '从小山山顶',
+      'ra biển': '走向大海',
+      'Cùng nhìn một bán đảo từ ba góc: địa hình nối núi với biển, nhịp sống dọc hai bờ và ký ức của phố biển.': '从三个角度认识同一个半岛：山海相接的地形、两岸的生活节奏，以及海滨城市的记忆。',
+      'Chọn góc khám phá': '选择视角',
+      'Bắt đầu ở Hải đăng': '从灯塔开始',
+      'Bản đồ': '地图',
+      'Đọc không gian phố biển': '读懂海滨空间',
+      'Một bán đảo, ba góc nhìn': '一个半岛，三种视角',
+      'Toàn cảnh': '全景',
+      'Núi và mũi đá': '山与岬角',
+      'Hai bờ biển': '两道海岸',
+      'Ký ức phố biển': '海滨城市的记忆',
+      'Đọc cả bán đảo': '纵览整个半岛',
+      'So sánh vùng đồi phía nam, bờ biển mở phía đông và vịnh được ôm phía tây. Hãy để ý nơi kiến trúc và địa hình gặp nhau.': '比较南部的丘陵、东侧开阔的海岸与西侧环抱的海湾。留意建筑与地形相接之处。',
+      'Bắt đầu khám phá': '开始探索',
+      'Vị trí tham khảo từ catalog, chưa xác minh lối vào. Bản đồ không chỉ đường.': '位置来自目录，入口未经核实。地图不提供导航。',
+      'Nguồn địa hình': '地形来源',
+      'Biển Đông': '东海',
+      'Trên cao · Núi Nhỏ': '高处 · 小山',
+      'Ngọn đèn': '灯塔',
+      'trên núi': '在山上',
+      'Ảnh tư liệu năm 2012': '资料照片，2012 年',
+      'Ảnh tư liệu năm 2013': '资料照片，2013 年',
+      'Ảnh tư liệu năm 2016': '资料照片，2016 年',
+      'Ảnh tư liệu năm 2022': '资料照片，2022 年',
+      'Ảnh tư liệu năm 2023': '资料照片，2023 年',
+      'Ảnh tư liệu năm 2026': '资料照片，2026 年',
+      'Dấu xưa bên vịnh · Núi Lớn': '湾畔旧迹 · 大山',
+      'Nhìn kỹ hàng cửa vòm.': '留意那一排拱门。',
+      'Lên kế hoạch cho chuyến đi của bạn.': '规划你的行程。',
+      'Chọn góc khám phá khác': '换个视角',
+      'Lập kế hoạch chuyến đi': '规划行程',
+      'Về danh sách địa danh': '返回地点列表',
+      'Nguồn ảnh và bản đồ': '照片与地图来源',
+      'Khung mở đầu:': '开场画面：',
+      'Lướt 3D Vũng Tàu': '头顿 3D',
+      'Kéo hoặc vuốt ngang trên ảnh, lăn chuột hay dùng phím ← → để đổi điểm dừng.': '在图片上拖动或滑动、滚轮，或用 ← → 键切换停留点。',
+      'Không tải được hành trình.': '无法载入旅程。',
+      'Xem các địa danh': '查看地点',
+      'Bật JavaScript để lướt hành trình, hoặc': '开启 JavaScript 即可浏览旅程，或',
+      'xem các địa danh': '查看地点',
+      'Xem chi tiết →': '查看详情 →',
+      '← Trước': '← 上一个',
+      'Sau →': '下一个 →',
+      'Trang chủ Dạo Việt': 'Dạo Việt 首页',
+    },
+    'ko': {
+      '← Tổng quan Đà Lạt': '← 달랏 개요',
+      '← Tổng quan Vũng Tàu': '← 붕따우 개요',
+      'Du lịch ảo • Trải nghiệm 3D': '가상 여행 • 3D 체험',
+      'Khám phá phố núi theo nhịp của bạn': '원하는 속도로 산간 도시를 둘러보세요',
+      'Trang này đưa bạn đi qua': '이 페이지는 당신을 안내합니다:',
+      'Cuộn để đi tiếp ↓': '스크롤해서 계속 ↓',
+      'Cách khám phá và thông tin trước khi đi': '둘러보는 방법과 출발 전 정보',
+      'Camera theo nhịp cuộn': '스크롤에 따라 움직이는 카메라',
+      'Mỗi lần cuộn, khung cảnh trượt sang nơi kế tiếp; dừng lại thì khung hình đứng yên.': '스크롤할 때마다 장면이 다음 곳으로 이동하고, 멈추면 화면이 그대로입니다.',
+      'Các': '각',
+      'điểm dừng': '장소',
+      'Ảnh, câu chuyện và thông tin tham quan của từng nơi.': '장소마다 사진, 이야기, 방문 정보가 있습니다.',
+      'Điều hướng linh hoạt': '유연한 탐색',
+      'Cuộn chuột, vuốt màn hình, phím mũi tên hoặc bấm các chấm bên phải.': '스크롤, 스와이프, 방향키, 또는 오른쪽 점을 누르세요.',
+      'Mẹo trước khi đi': '출발 전 팁',
+      'Thời tiết, mùa hoa, món ăn và đường lên phố núi.': '날씨, 꽃철, 음식, 산길 등.',
+      'Mở đầu': '시작',
+      'Bắt đầu hành trình': '여정 시작',
+      'Sẵn sàng lên đường?': '떠날 준비 되셨나요?',
+      'Hẹn bạn trên': '다시 만나요,',
+      'phố núi': '산간 도시',
+      'Thời điểm đẹp': '좋은 시기',
+      'Mùa khô khoảng tháng 11 – 3. Cuối năm dã quỳ nở vàng; đầu năm có mai anh đào.': '건기는 대략 11월–3월입니다. 연말에는 야생 해바라기가 노랗게 피고, 연초에는 벚꽃이 핍니다.',
+      'Thời tiết': '날씨',
+      'Mát quanh năm, khoảng 15 – 25°C. Sáng sớm và tối khá lạnh, nhớ mang áo khoác.': '연중 서늘하며 15–25°C 정도입니다. 아침저녁은 쌀쌀하니 겉옷을 챙기세요.',
+      'Ăn gì': '무엇을 먹을까',
+      'Bánh tráng nướng, lẩu gà lá é, bánh căn, sữa đậu nành nóng, dâu tây, atisô và cà phê.': '반짱느엉(구운 라이스페이퍼), 바질 닭전골, 반깐, 따뜻한 두유, 딸기, 아티초크, 커피.',
+      'Di chuyển': '이동',
+      'Sân bay Liên Khương cách trung tâm ≈ 30 km; đi xe khách từ TP.HCM ≈ 300 km. Trong phố thuê xe máy hoặc taxi.': '리엔크엉 공항은 시내에서 약 30km, 호찌민시에서 버스로 약 300km입니다. 시내에서는 오토바이를 빌리거나 택시를 이용하세요.',
+      '↑ Về điểm xuất phát': '↑ 처음으로',
+      'Danh sách địa danh →': '장소 목록 →',
+      'Nền trang Langbiang —': '랑비앙 배경 —',
+      'Nền cảnh 3D Quảng trường Lâm Viên —': '람비엔 광장 3D 장면 —',
+      'Tour 3D cần JavaScript. Bạn vẫn có thể xem': '3D 투어는 JavaScript가 필요합니다. 그래도 볼 수 있습니다:',
+      'danh sách địa danh Đà Lạt': '달랏 장소 목록',
+      'Bỏ qua phần mở đầu': '도입부 건너뛰기',
+      'Về Vũng Tàu': '붕따우로',
+      'Vũng Tàu · Hành trình ven biển': '붕따우 · 해안 여정',
+      'Từ đỉnh Núi Nhỏ': '누이노 꼭대기에서',
+      'ra biển': '바다로',
+      'Cùng nhìn một bán đảo từ ba góc: địa hình nối núi với biển, nhịp sống dọc hai bờ và ký ức của phố biển.': '하나의 반도를 세 각도로 봅니다. 산과 바다가 만나는 지형, 두 해안의 생활, 해안 도시의 기억.',
+      'Chọn góc khám phá': '시점 고르기',
+      'Bắt đầu ở Hải đăng': '등대에서 시작',
+      'Bản đồ': '지도',
+      'Đọc không gian phố biển': '해안 도시 읽기',
+      'Một bán đảo, ba góc nhìn': '반도 하나, 세 가지 시점',
+      'Toàn cảnh': '전체 보기',
+      'Núi và mũi đá': '산과 곶',
+      'Hai bờ biển': '두 해안',
+      'Ký ức phố biển': '해안 도시의 기억',
+      'Đọc cả bán đảo': '반도 전체 읽기',
+      'So sánh vùng đồi phía nam, bờ biển mở phía đông và vịnh được ôm phía tây. Hãy để ý nơi kiến trúc và địa hình gặp nhau.': '남쪽 구릉, 동쪽의 열린 해안, 서쪽의 감싸인 만을 비교해 보세요. 건축과 지형이 만나는 지점을 눈여겨보세요.',
+      'Bắt đầu khám phá': '탐험 시작',
+      'Vị trí tham khảo từ catalog, chưa xác minh lối vào. Bản đồ không chỉ đường.': '카탈로그의 참고 위치이며 입구는 확인되지 않았습니다. 지도는 길안내를 하지 않습니다.',
+      'Nguồn địa hình': '지형 출처',
+      'Biển Đông': '동해(남중국해)',
+      'Trên cao · Núi Nhỏ': '높은 곳 · 누이노',
+      'Ngọn đèn': '등대',
+      'trên núi': '산 위',
+      'Ảnh tư liệu năm 2012': '자료 사진, 2012년',
+      'Ảnh tư liệu năm 2013': '자료 사진, 2013년',
+      'Ảnh tư liệu năm 2016': '자료 사진, 2016년',
+      'Ảnh tư liệu năm 2022': '자료 사진, 2022년',
+      'Ảnh tư liệu năm 2023': '자료 사진, 2023년',
+      'Ảnh tư liệu năm 2026': '자료 사진, 2026년',
+      'Dấu xưa bên vịnh · Núi Lớn': '만의 옛 흔적 · 누이런',
+      'Nhìn kỹ hàng cửa vòm.': '아치 창문 줄을 자세히 보세요.',
+      'Lên kế hoạch cho chuyến đi của bạn.': '여행을 계획해 보세요.',
+      'Chọn góc khám phá khác': '다른 시점 고르기',
+      'Lập kế hoạch chuyến đi': '여행 계획',
+      'Về danh sách địa danh': '장소 목록으로',
+      'Nguồn ảnh và bản đồ': '사진·지도 출처',
+      'Khung mở đầu:': '오프닝 장면:',
+      'Lướt 3D Vũng Tàu': '붕따우 3D',
+      'Kéo hoặc vuốt ngang trên ảnh, lăn chuột hay dùng phím ← → để đổi điểm dừng.': '사진을 드래그하거나 스와이프하고, 휠을 굴리거나 ← → 키로 장소를 바꾸세요.',
+      'Không tải được hành trình.': '여정을 불러오지 못했습니다.',
+      'Xem các địa danh': '장소 보기',
+      'Bật JavaScript để lướt hành trình, hoặc': 'JavaScript를 켜면 여정을 볼 수 있습니다. 또는',
+      'xem các địa danh': '장소 보기',
+      'Xem chi tiết →': '자세히 보기 →',
+      '← Trước': '← 이전',
+      'Sau →': '다음 →',
+      'Trang chủ Dạo Việt': 'Dạo Việt 홈',
+    },
+    'ja': {
+      '← Tổng quan Đà Lạt': '← ダラット概要',
+      '← Tổng quan Vũng Tàu': '← ブンタウ概要',
+      'Du lịch ảo • Trải nghiệm 3D': 'バーチャル旅行 • 3D 体験',
+      'Khám phá phố núi theo nhịp của bạn': '自分のペースで山の街を巡る',
+      'Trang này đưa bạn đi qua': 'このページでは次の場所を巡ります：',
+      'Cuộn để đi tiếp ↓': 'スクロールして続ける ↓',
+      'Cách khám phá và thông tin trước khi đi': '巡り方と出発前の情報',
+      'Camera theo nhịp cuộn': 'スクロールに合わせて動くカメラ',
+      'Mỗi lần cuộn, khung cảnh trượt sang nơi kế tiếp; dừng lại thì khung hình đứng yên.': 'スクロールするたびに景色が次へ移り、止めれば画面は静止します。',
+      'Các': '各',
+      'điểm dừng': '立ち寄り先',
+      'Ảnh, câu chuyện và thông tin tham quan của từng nơi.': '各スポットの写真、物語、見学情報。',
+      'Điều hướng linh hoạt': '自由な操作',
+      'Cuộn chuột, vuốt màn hình, phím mũi tên hoặc bấm các chấm bên phải.': 'スクロール、スワイプ、矢印キー、右側のドットで操作できます。',
+      'Mẹo trước khi đi': '出発前のヒント',
+      'Thời tiết, mùa hoa, món ăn và đường lên phố núi.': '天気、花の季節、食べ物、山道のこと。',
+      'Mở đầu': '導入',
+      'Bắt đầu hành trình': '旅を始める',
+      'Sẵn sàng lên đường?': '出発の準備はできましたか？',
+      'Hẹn bạn trên': 'また会いましょう、',
+      'phố núi': '山の街',
+      'Thời điểm đẹp': '良い時期',
+      'Mùa khô khoảng tháng 11 – 3. Cuối năm dã quỳ nở vàng; đầu năm có mai anh đào.': '乾季はおおよそ11月〜3月。年末は野生のヒマワリが黄色く咲き、年明けには桜が咲きます。',
+      'Thời tiết': '天気',
+      'Mát quanh năm, khoảng 15 – 25°C. Sáng sớm và tối khá lạnh, nhớ mang áo khoác.': '年間を通して涼しく15〜25°C。朝晩は冷えるので上着をお持ちください。',
+      'Ăn gì': '何を食べる',
+      'Bánh tráng nướng, lẩu gà lá é, bánh căn, sữa đậu nành nóng, dâu tây, atisô và cà phê.': 'バインチャン・ヌオン（焼きライスペーパー）、バジル入り鶏鍋、バインカン、温かい豆乳、いちご、アーティチョーク、コーヒー。',
+      'Di chuyển': '移動',
+      'Sân bay Liên Khương cách trung tâm ≈ 30 km; đi xe khách từ TP.HCM ≈ 300 km. Trong phố thuê xe máy hoặc taxi.': 'リエンクオン空港は中心部から約30km、ホーチミン市からバスで約300km。市内はバイクを借りるかタクシーを利用します。',
+      '↑ Về điểm xuất phát': '↑ 最初へ戻る',
+      'Danh sách địa danh →': 'スポット一覧 →',
+      'Nền trang Langbiang —': 'ラン biang 背景 —',
+      'Nền cảnh 3D Quảng trường Lâm Viên —': 'ラムビエン広場の 3D シーン —',
+      'Tour 3D cần JavaScript. Bạn vẫn có thể xem': '3D ツアーには JavaScript が必要です。代わりにこちらをご覧ください：',
+      'danh sách địa danh Đà Lạt': 'ダラットのスポット一覧',
+      'Bỏ qua phần mở đầu': '導入をスキップ',
+      'Về Vũng Tàu': 'ブンタウへ戻る',
+      'Vũng Tàu · Hành trình ven biển': 'ブンタウ · 海辺の旅',
+      'Từ đỉnh Núi Nhỏ': 'ヌイニョーの頂から',
+      'ra biển': '海へ',
+      'Cùng nhìn một bán đảo từ ba góc: địa hình nối núi với biển, nhịp sống dọc hai bờ và ký ức của phố biển.': 'ひとつの半島を三つの視点で見ます。山と海が出会う地形、二つの岸の暮らし、海辺の町の記憶。',
+      'Chọn góc khám phá': '視点を選ぶ',
+      'Bắt đầu ở Hải đăng': '灯台から始める',
+      'Bản đồ': '地図',
+      'Đọc không gian phố biển': '海辺の町を読む',
+      'Một bán đảo, ba góc nhìn': 'ひとつの半島、三つの視点',
+      'Toàn cảnh': '全体',
+      'Núi và mũi đá': '山と岬',
+      'Hai bờ biển': '二つの海岸',
+      'Ký ức phố biển': '海辺の町の記憶',
+      'Đọc cả bán đảo': '半島全体を読む',
+      'So sánh vùng đồi phía nam, bờ biển mở phía đông và vịnh được ôm phía tây. Hãy để ý nơi kiến trúc và địa hình gặp nhau.': '南の丘陵、東の開けた海岸、西に抱かれた湾を比べます。建物と地形が出会う場所に注目してください。',
+      'Bắt đầu khám phá': '探索を始める',
+      'Vị trí tham khảo từ catalog, chưa xác minh lối vào. Bản đồ không chỉ đường.': '位置はカタログ由来の参考で、入口は未確認です。地図は経路案内をしません。',
+      'Nguồn địa hình': '地形の出典',
+      'Biển Đông': '東海（南シナ海）',
+      'Trên cao · Núi Nhỏ': '高台 · ヌイニョー',
+      'Ngọn đèn': '灯台',
+      'trên núi': '山の上',
+      'Ảnh tư liệu năm 2012': '記録写真 2012年',
+      'Ảnh tư liệu năm 2013': '記録写真 2013年',
+      'Ảnh tư liệu năm 2016': '記録写真 2016年',
+      'Ảnh tư liệu năm 2022': '記録写真 2022年',
+      'Ảnh tư liệu năm 2023': '記録写真 2023年',
+      'Ảnh tư liệu năm 2026': '記録写真 2026年',
+      'Dấu xưa bên vịnh · Núi Lớn': '湾のほとりの面影 · ヌイロン',
+      'Nhìn kỹ hàng cửa vòm.': 'アーチ窓の並びをよく見てください。',
+      'Lên kế hoạch cho chuyến đi của bạn.': '旅の計画を立てましょう。',
+      'Chọn góc khám phá khác': '別の視点を選ぶ',
+      'Lập kế hoạch chuyến đi': '旅の計画',
+      'Về danh sách địa danh': 'スポット一覧へ',
+      'Nguồn ảnh và bản đồ': '写真と地図の出典',
+      'Khung mở đầu:': '冒頭の画面：',
+      'Lướt 3D Vũng Tàu': 'ブンタウ 3D',
+      'Kéo hoặc vuốt ngang trên ảnh, lăn chuột hay dùng phím ← → để đổi điểm dừng.': '写真をドラッグ／スワイプ、ホイール、または ← → キーで立ち寄り先を変えられます。',
+      'Không tải được hành trình.': '旅を読み込めませんでした。',
+      'Xem các địa danh': 'スポットを見る',
+      'Bật JavaScript để lướt hành trình, hoặc': 'JavaScript を有効にすると旅を巡れます。または',
+      'xem các địa danh': 'スポットを見る',
+      'Xem chi tiết →': '詳細を見る →',
+      '← Trước': '← 前へ',
+      'Sau →': '次へ →',
+      'Trang chủ Dạo Việt': 'Dạo Việt ホーム',
+    },
+  };
+  for (const code of Object.keys(extra)) Object.assign(base.strings[code] || (base.strings[code] = {}), extra[code]);
+})();
+
+(function () {
+  const base = window.DV_I18N_STRINGS;
+  if (!base || !base.strings) return;
+  const extra = {
+    'en': {
+      'ĐÀ LẠT': 'DA LAT',
+      'DẠO VIỆT · 8 ĐIỂM DỪNG': 'DẠO VIỆT · 8 STOPS',
+      'Đọc chi tiết →': 'Read more →',
+      'Đọc chi tiết': 'Read more',
+    },
+    'zh-Hans': {
+      'ĐÀ LẠT': '大叻',
+      'DẠO VIỆT · 8 ĐIỂM DỪNG': 'DẠO VIỆT · 8 个停留点',
+      'Đọc chi tiết →': '阅读详情 →',
+      'Đọc chi tiết': '阅读详情',
+    },
+    'ko': {
+      'ĐÀ LẠT': '달랏',
+      'DẠO VIỆT · 8 ĐIỂM DỪNG': 'DẠO VIỆT · 장소 8곳',
+      'Đọc chi tiết →': '자세히 읽기 →',
+      'Đọc chi tiết': '자세히 읽기',
+    },
+    'ja': {
+      'ĐÀ LẠT': 'ダラット',
+      'DẠO VIỆT · 8 ĐIỂM DỪNG': 'DẠO VIỆT · 8 か所',
+      'Đọc chi tiết →': '詳しく読む →',
+      'Đọc chi tiết': '詳しく読む',
+    },
+  };
+  for (const code of Object.keys(extra)) Object.assign(base.strings[code] || (base.strings[code] = {}), extra[code]);
+})();
+
+/* Bổ sung: liên kết trang chi tiết, trạng thái planner, nhóm và hạng mục địa danh. */
+(function () {
+  if (!window.DV_I18N_STRINGS) return;
+  var S = window.DV_I18N_STRINGS.strings;
+  Object.assign(S["en"] || (S["en"] = {}), {
+ "Tìm trên bản đồ ↗": "Open in Google Maps ↗",
+ "Xem địa danh này trong 3D →": "See this place in 3D →",
+ "Gợi ý trải nghiệm của Dạo Việt": "Dạo Việt's visiting tip",
+ "Chưa tìm thấy điểm dừng": "No stops found yet",
+ "Lựa chọn sẽ được lưu trên trình duyệt này khi bạn thay đổi.": "Your choices are saved in this browser when you change them.",
+ "Biểu mẫu đã thay đổi nhưng kết quả này được giữ nguyên. Chọn “Xem gợi ý” để cập nhật.": "The form changed, but this result was kept. Choose “Show suggestions” to update it.",
+ "Toàn cảnh": "Full view",
+ "Khoảng nghỉ, giờ hẹn hoặc điều cần nhớ…": "Breaks, meeting times, anything to remember…",
+ "Thiên nhiên và ngoài trời": "Nature and the outdoors",
+ "Văn hóa, lịch sử và kiến trúc": "Culture, history and architecture",
+ "Dạo phố và không gian ven hồ": "Town walks and lakeside spaces",
+ "Ẩm thực và chợ đêm": "Food and the night market",
+ "Biển và dạo phố": "Sea and town walks",
+ "Cảnh quan và khám phá": "Scenery and discovery",
+ "Văn hóa và di sản": "Culture and heritage",
+ "BIỆT ĐIỆN LỊCH SỬ": "HISTORIC VILLA",
+ "CAO NGUYÊN VÀ ĐƯỜNG LÊN NÚI": "HIGHLANDS AND THE ROAD UP",
+ "DI TÍCH KIẾN TRÚC VÀ ĐƯỜNG SẮT": "ARCHITECTURE AND THE RAILWAY",
+ "HỒ NƯỚC VÀ KHU DU LỊCH QUỐC GIA": "LAKE AND NATIONAL PARK",
+ "HỒ NƯỚC VÀ KHU VUI CHƠI GIA ĐÌNH": "LAKE AND FAMILY PARK",
+ "KHÔNG GIAN THIỀN BÊN HỒ TUYỀN LÂM": "ZEN BY TUYỀN LÂM LAKE",
+ "KIẾN TRÚC BÊN HỒ": "ARCHITECTURE BY THE LAKE",
+ "KIẾN TRÚC TÔN GIÁO": "RELIGIOUS ARCHITECTURE",
+ "KIẾN TRÚC VÀ TÍN NGƯỠNG": "ARCHITECTURE AND BELIEF",
+ "MẶT NƯỚC GIỮA LÒNG ĐÀ LẠT": "WATER AT THE HEART OF ĐÀ LẠT",
+ "THÁC NƯỚC VÀ TRẢI NGHIỆM NGOÀI TRỜI": "WATERFALL AND THE OUTDOORS",
+ "VƯỜN HOA VÀ CẢNH QUAN": "FLOWER GARDEN AND SCENERY",
+ "ĐỒI CHÈ NGOẠI Ô": "TEA HILLS ON THE OUTSKIRTS",
+ "ẨM THỰC VÀ CHỢ ĐÊM": "FOOD AND THE NIGHT MARKET"
+});
+  Object.assign(S["zh-Hans"] || (S["zh-Hans"] = {}), {
+ "Tìm trên bản đồ ↗": "在地图中查看 ↗",
+ "Xem địa danh này trong 3D →": "在 3D 中查看此地 →",
+ "Gợi ý trải nghiệm của Dạo Việt": "Dạo Việt 的到访建议",
+ "Chưa tìm thấy điểm dừng": "尚未找到停留点",
+ "Lựa chọn sẽ được lưu trên trình duyệt này khi bạn thay đổi.": "更改后，选择会保存在此浏览器中。",
+ "Biểu mẫu đã thay đổi nhưng kết quả này được giữ nguyên. Chọn “Xem gợi ý” để cập nhật.": "表单已更改，但此结果保持不变。选择“查看建议”以更新。",
+ "Toàn cảnh": "全景",
+ "Khoảng nghỉ, giờ hẹn hoặc điều cần nhớ…": "休息、约定时间或需要记住的事…",
+ "Thiên nhiên và ngoài trời": "自然与户外",
+ "Văn hóa, lịch sử và kiến trúc": "文化、历史与建筑",
+ "Dạo phố và không gian ven hồ": "街区漫步与湖畔空间",
+ "Ẩm thực và chợ đêm": "美食与夜市",
+ "Biển và dạo phố": "大海与街区漫步",
+ "Cảnh quan và khám phá": "风景与探索",
+ "Văn hóa và di sản": "文化与遗产",
+ "BIỆT ĐIỆN LỊCH SỬ": "历史别墅",
+ "CAO NGUYÊN VÀ ĐƯỜNG LÊN NÚI": "高原与上山公路",
+ "DI TÍCH KIẾN TRÚC VÀ ĐƯỜNG SẮT": "建筑与铁路遗迹",
+ "HỒ NƯỚC VÀ KHU DU LỊCH QUỐC GIA": "湖泊与国家公园",
+ "HỒ NƯỚC VÀ KHU VUI CHƠI GIA ĐÌNH": "湖泊与家庭乐园",
+ "KHÔNG GIAN THIỀN BÊN HỒ TUYỀN LÂM": "泉林湖畔的禅意空间",
+ "KIẾN TRÚC BÊN HỒ": "湖畔建筑",
+ "KIẾN TRÚC TÔN GIÁO": "宗教建筑",
+ "KIẾN TRÚC VÀ TÍN NGƯỠNG": "建筑与信仰",
+ "MẶT NƯỚC GIỮA LÒNG ĐÀ LẠT": "大叻市中心的湖面",
+ "THÁC NƯỚC VÀ TRẢI NGHIỆM NGOÀI TRỜI": "瀑布与户外体验",
+ "VƯỜN HOA VÀ CẢNH QUAN": "花园与景观",
+ "ĐỒI CHÈ NGOẠI Ô": "郊外的茶园",
+ "ẨM THỰC VÀ CHỢ ĐÊM": "美食与夜市"
+});
+  Object.assign(S["ko"] || (S["ko"] = {}), {
+ "Tìm trên bản đồ ↗": "지도에서 보기 ↗",
+ "Xem địa danh này trong 3D →": "3D로 이 장소 보기 →",
+ "Gợi ý trải nghiệm của Dạo Việt": "Dạo Việt 방문 팁",
+ "Chưa tìm thấy điểm dừng": "아직 찾은 장소가 없습니다",
+ "Lựa chọn sẽ được lưu trên trình duyệt này khi bạn thay đổi.": "변경한 선택은 이 브라우저에 저장됩니다.",
+ "Biểu mẫu đã thay đổi nhưng kết quả này được giữ nguyên. Chọn “Xem gợi ý” để cập nhật.": "입력이 바뀌었지만 이 결과는 그대로입니다. “추천 보기”를 눌러 갱신하세요.",
+ "Toàn cảnh": "전체 보기",
+ "Khoảng nghỉ, giờ hẹn hoặc điều cần nhớ…": "휴식, 약속 시간, 기억할 일…",
+ "Thiên nhiên và ngoài trời": "자연과 야외",
+ "Văn hóa, lịch sử và kiến trúc": "문화, 역사, 건축",
+ "Dạo phố và không gian ven hồ": "거리 산책과 호숫가 공간",
+ "Ẩm thực và chợ đêm": "음식과 야시장",
+ "Biển và dạo phố": "바다와 거리 산책",
+ "Cảnh quan và khám phá": "풍경과 탐험",
+ "Văn hóa và di sản": "문화와 유산",
+ "BIỆT ĐIỆN LỊCH SỬ": "역사적 별장",
+ "CAO NGUYÊN VÀ ĐƯỜNG LÊN NÚI": "고원과 등산로",
+ "DI TÍCH KIẾN TRÚC VÀ ĐƯỜNG SẮT": "건축과 철도 유산",
+ "HỒ NƯỚC VÀ KHU DU LỊCH QUỐC GIA": "호수와 국립공원",
+ "HỒ NƯỚC VÀ KHU VUI CHƠI GIA ĐÌNH": "호수와 가족 공원",
+ "KHÔNG GIAN THIỀN BÊN HỒ TUYỀN LÂM": "뚜옌럼 호수 옆 선원",
+ "KIẾN TRÚC BÊN HỒ": "호숫가 건축",
+ "KIẾN TRÚC TÔN GIÁO": "종교 건축",
+ "KIẾN TRÚC VÀ TÍN NGƯỠNG": "건축과 신앙",
+ "MẶT NƯỚC GIỮA LÒNG ĐÀ LẠT": "달랏 중심의 호수",
+ "THÁC NƯỚC VÀ TRẢI NGHIỆM NGOÀI TRỜI": "폭포와 야외 체험",
+ "VƯỜN HOA VÀ CẢNH QUAN": "꽃밭과 경관",
+ "ĐỒI CHÈ NGOẠI Ô": "외곽의 차밭",
+ "ẨM THỰC VÀ CHỢ ĐÊM": "음식과 야시장"
+});
+  Object.assign(S["ja"] || (S["ja"] = {}), {
+ "Tìm trên bản đồ ↗": "地図で見る ↗",
+ "Xem địa danh này trong 3D →": "この場所を 3D で見る →",
+ "Gợi ý trải nghiệm của Dạo Việt": "Dạo Việt の訪問のヒント",
+ "Chưa tìm thấy điểm dừng": "まだ立ち寄り先が見つかりません",
+ "Lựa chọn sẽ được lưu trên trình duyệt này khi bạn thay đổi.": "変更した選択はこのブラウザに保存されます。",
+ "Biểu mẫu đã thay đổi nhưng kết quả này được giữ nguyên. Chọn “Xem gợi ý” để cập nhật.": "入力が変わりましたが、この結果はそのままです。「おすすめを見る」で更新してください。",
+ "Toàn cảnh": "全景",
+ "Khoảng nghỉ, giờ hẹn hoặc điều cần nhớ…": "休憩、待ち合わせ、覚えておくこと…",
+ "Thiên nhiên và ngoài trời": "自然と野外",
+ "Văn hóa, lịch sử và kiến trúc": "文化・歴史・建築",
+ "Dạo phố và không gian ven hồ": "街歩きと湖畔の空間",
+ "Ẩm thực và chợ đêm": "食とナイトマーケット",
+ "Biển và dạo phố": "海と街歩き",
+ "Cảnh quan và khám phá": "景色と探索",
+ "Văn hóa và di sản": "文化と遺産",
+ "BIỆT ĐIỆN LỊCH SỬ": "歴史的別荘",
+ "CAO NGUYÊN VÀ ĐƯỜNG LÊN NÚI": "高原と山道",
+ "DI TÍCH KIẾN TRÚC VÀ ĐƯỜNG SẮT": "建築と鉄道の遺産",
+ "HỒ NƯỚC VÀ KHU DU LỊCH QUỐC GIA": "湖と国立公園",
+ "HỒ NƯỚC VÀ KHU VUI CHƠI GIA ĐÌNH": "湖とファミリーパーク",
+ "KHÔNG GIAN THIỀN BÊN HỒ TUYỀN LÂM": "トゥエンラム湖畔の禅の空間",
+ "KIẾN TRÚC BÊN HỒ": "湖畔の建築",
+ "KIẾN TRÚC TÔN GIÁO": "宗教建築",
+ "KIẾN TRÚC VÀ TÍN NGƯỠNG": "建築と信仰",
+ "MẶT NƯỚC GIỮA LÒNG ĐÀ LẠT": "ダラット中心の水面",
+ "THÁC NƯỚC VÀ TRẢI NGHIỆM NGOÀI TRỜI": "滝と屋外体験",
+ "VƯỜN HOA VÀ CẢNH QUAN": "花の庭と景観",
+ "ĐỒI CHÈ NGOẠI Ô": "郊外の茶園",
+ "ẨM THỰC VÀ CHỢ ĐÊM": "食とナイトマーケット"
+});
+})();
+
+/* Bổ sung: nhãn động của planner và bản đồ. */
+(function () {
+  if (!window.DV_I18N_STRINGS) return;
+  var S = window.DV_I18N_STRINGS.strings;
+  Object.assign(S["en"] || (S["en"] = {}), {
+ "Tỷ lệ phần dự chi đang tính so với mức trần; không gồm khoản cần rà soát hoặc còn thiếu": "Share of the planned budget against the cap; excludes items to review or still missing",
+ "Ghi chú riêng cho điểm này…": "Your own note for this stop…",
+ "Chọn địa danh làm mốc…": "Choose a landmark…",
+ "Chọn địa danh thay thế…": "Choose a replacement place…"
+});
+  Object.assign(S["zh-Hans"] || (S["zh-Hans"] = {}), {
+ "Tỷ lệ phần dự chi đang tính so với mức trần; không gồm khoản cần rà soát hoặc còn thiếu": "已计入预算占上限的比例；不含待核对或尚缺的项目",
+ "Ghi chú riêng cho điểm này…": "为此停留点添加备注…",
+ "Chọn địa danh làm mốc…": "选择地标…",
+ "Chọn địa danh thay thế…": "选择替换地点…"
+});
+  Object.assign(S["ko"] || (S["ko"] = {}), {
+ "Tỷ lệ phần dự chi đang tính so với mức trần; không gồm khoản cần rà soát hoặc còn thiếu": "상한 대비 집계된 예산 비율입니다. 검토가 필요하거나 빠진 항목은 제외됩니다",
+ "Ghi chú riêng cho điểm này…": "이 장소에 남길 메모…",
+ "Chọn địa danh làm mốc…": "기준 지명 선택…",
+ "Chọn địa danh thay thế…": "대체 장소 선택…"
+});
+  Object.assign(S["ja"] || (S["ja"] = {}), {
+ "Tỷ lệ phần dự chi đang tính so với mức trần; không gồm khoản cần rà soát hoặc còn thiếu": "上限に対する計上済み予算の割合。要確認や未定の項目は含みません",
+ "Ghi chú riêng cho điểm này…": "この立ち寄り先のメモ…",
+ "Chọn địa danh làm mốc…": "目印の地名を選ぶ…",
+ "Chọn địa danh thay thế…": "代わりの場所を選ぶ…"
+});
+})();
+
+/* Bổ sung: nhãn vùng (landmark) và phần giữ chỗ của biểu mẫu. */
+(function () {
+  if (!window.DV_I18N_STRINGS) return;
+  var S = window.DV_I18N_STRINGS.strings;
+  Object.assign(S["en"] || (S["en"] = {}), {
+ "Nhóm địa danh": "Place groups",
+ "Đường dẫn": "Breadcrumb",
+ "Thông tin nhanh": "Quick facts",
+ "Chưa nhập": "Not entered"
+});
+  Object.assign(S["zh-Hans"] || (S["zh-Hans"] = {}), {
+ "Nhóm địa danh": "地点分组",
+ "Đường dẫn": "面包屑导航",
+ "Thông tin nhanh": "快速信息",
+ "Chưa nhập": "未填写"
+});
+  Object.assign(S["ko"] || (S["ko"] = {}), {
+ "Nhóm địa danh": "장소 그룹",
+ "Đường dẫn": "이동 경로",
+ "Thông tin nhanh": "한눈에 보기",
+ "Chưa nhập": "입력 없음"
+});
+  Object.assign(S["ja"] || (S["ja"] = {}), {
+ "Nhóm địa danh": "スポットのグループ",
+ "Đường dẫn": "パンくずリスト",
+ "Thông tin nhanh": "概要",
+ "Chưa nhập": "未入力"
+});
+})();
+
+/* Bổ sung: nhãn điều hướng, tìm kiếm, liên kết nguồn. */
+(function () {
+  if (!window.DV_I18N_STRINGS) return;
+  var S = window.DV_I18N_STRINGS.strings;
+  Object.assign(S["en"] || (S["en"] = {}), {
+ "Điều hướng": "Navigation",
+ "Điều hướng chính": "Main navigation",
+ "Điều hướng địa danh": "Place navigation",
+ "Lọc địa danh theo nhóm": "Filter places by group",
+ "Nhập tên địa danh…": "Search for a place…",
+ "Danh sách địa danh": "List of places",
+ "Mở danh sách yêu thích": "Open your saved places",
+ "Mở menu điều hướng": "Open the navigation menu"
+});
+  Object.assign(S["zh-Hans"] || (S["zh-Hans"] = {}), {
+ "Điều hướng": "导航",
+ "Điều hướng chính": "主导航",
+ "Điều hướng địa danh": "地点导航",
+ "Lọc địa danh theo nhóm": "按分组筛选地点",
+ "Nhập tên địa danh…": "输入地点名称…",
+ "Danh sách địa danh": "地点列表",
+ "Mở danh sách yêu thích": "打开收藏列表",
+ "Mở menu điều hướng": "打开导航菜单"
+});
+  Object.assign(S["ko"] || (S["ko"] = {}), {
+ "Điều hướng": "내비게이션",
+ "Điều hướng chính": "주요 내비게이션",
+ "Điều hướng địa danh": "장소 내비게이션",
+ "Lọc địa danh theo nhóm": "그룹별로 장소 필터",
+ "Nhập tên địa danh…": "장소 이름 입력…",
+ "Danh sách địa danh": "장소 목록",
+ "Mở danh sách yêu thích": "즐겨찾기 목록 열기",
+ "Mở menu điều hướng": "내비게이션 메뉴 열기"
+});
+  Object.assign(S["ja"] || (S["ja"] = {}), {
+ "Điều hướng": "ナビゲーション",
+ "Điều hướng chính": "メインナビゲーション",
+ "Điều hướng địa danh": "スポットのナビゲーション",
+ "Lọc địa danh theo nhóm": "グループでスポットを絞り込む",
+ "Nhập tên địa danh…": "スポット名を入力…",
+ "Danh sách địa danh": "スポット一覧",
+ "Mở danh sách yêu thích": "お気に入り一覧を開く",
+ "Mở menu điều hướng": "ナビゲーションメニューを開く"
+});
+})();
+
+/* Bổ sung: nhãn vùng viết hoa thường trong HTML (CSS mới viết hoa khi hiển thị). */
+(function () {
+  if (!window.DV_I18N_STRINGS) return;
+  var S = window.DV_I18N_STRINGS.strings;
+  Object.assign(S["en"] || (S["en"] = {}), {
+ "Dạo Việt · Thành phố biển": "Dạo Việt · Coastal city",
+ "Dạo Việt · Cao nguyên": "Dạo Việt · Highlands"
+});
+  Object.assign(S["zh-Hans"] || (S["zh-Hans"] = {}), {
+ "Dạo Việt · Thành phố biển": "Dạo Việt · 海滨城市",
+ "Dạo Việt · Cao nguyên": "Dạo Việt · 高原"
+});
+  Object.assign(S["ko"] || (S["ko"] = {}), {
+ "Dạo Việt · Thành phố biển": "Dạo Việt · 해안 도시",
+ "Dạo Việt · Cao nguyên": "Dạo Việt · 고원"
+});
+  Object.assign(S["ja"] || (S["ja"] = {}), {
+ "Dạo Việt · Thành phố biển": "Dạo Việt · 海辺の町",
+ "Dạo Việt · Cao nguyên": "Dạo Việt · 高原"
+});
+})();
+
+/* Bổ sung: nhãn mục thực tế, phản hồi và ghi công. */
+(function () {
+  if (!window.DV_I18N_STRINGS) return;
+  var S = window.DV_I18N_STRINGS.strings;
+  Object.assign(S["en"] || (S["en"] = {}), {
+ "Điểm được khen": "What visitors praise",
+ "Điểm chưa hài lòng": "What visitors found lacking",
+ "Nguồn:": "Source:",
+ "Giấy phép:": "Licence:",
+ "Thông tin thực tế": "Practical details"
+});
+  Object.assign(S["zh-Hans"] || (S["zh-Hans"] = {}), {
+ "Điểm được khen": "好评之处",
+ "Điểm chưa hài lòng": "不足之处",
+ "Nguồn:": "来源：",
+ "Giấy phép:": "许可：",
+ "Thông tin thực tế": "实用信息"
+});
+  Object.assign(S["ko"] || (S["ko"] = {}), {
+ "Điểm được khen": "좋았던 점",
+ "Điểm chưa hài lòng": "아쉬웠던 점",
+ "Nguồn:": "출처:",
+ "Giấy phép:": "라이선스:",
+ "Thông tin thực tế": "실용 정보"
+});
+  Object.assign(S["ja"] || (S["ja"] = {}), {
+ "Điểm được khen": "評価されている点",
+ "Điểm chưa hài lòng": "物足りない点",
+ "Nguồn:": "出典：",
+ "Giấy phép:": "ライセンス：",
+ "Thông tin thực tế": "実用情報"
+});
+  /* trang chủ, hai vùng, bản đồ ảnh, lộ trình ven biển, tour 3D */
+  Object.assign(S["en"] || (S["en"] = {}), {
+ "Qua hồ giữa phố, lên đồi chè, rồi dừng lại nghe gió trong rừng thông.": "Past the lake in the middle of town, up to the tea hills, then pause to hear the wind in the pines.",
+ "Theo bờ biển đến mũi đá, rồi nhìn phố từ ngọn hải đăng trên Núi Nhỏ.": "Follow the coast to the headland, then look down on the town from the lighthouse on Small Mountain.",
+ "Rừng thông trong sương, hồ giữa phố và những con dốc để dạo theo nhịp riêng.": "Pine forest in the mist, a lake in the middle of town and slopes to walk at your own pace.",
+ "Hoàng hôn trên biển, dải phản chiếu và những mỏm đá bên bờ phố biển.": "Sunset over the sea, reflected light and rocky outcrops beside a seaside town.",
+ "Lựa chọn chỉ lưu trên trình duyệt của bạn; Dạo Việt không gửi sở thích hay yêu thích đi nơi khác.": "Your choices stay in this browser only; Dạo Việt does not send your interests or favourites anywhere.",
+ "Ảnh flycam thật của bán đảo Vũng Tàu. Năm địa danh đã đối chiếu trên ảnh; ba địa danh còn lại mở ngay từ danh sách vì chưa xác định được trên các góc ảnh hiện có.": "A real flycam photo of the Vũng Tàu peninsula. Five places have been checked against the image; the other three open straight from the list because they could not be located in the available angles.",
+ "⤢ Toàn cảnh": "⤢ Full view",
+ "Giấy phép Pexels": "Pexels licence",
+ "Bãi Sau nhìn về Núi Nhỏ": "Bãi Sau looking towards Núi Nhỏ",
+ "Vũng Tàu — đi chậm, nhìn kỹ.": "Vũng Tàu — slow down, look closer.",
+ "DẠO VIỆT · 8 ĐIỂM DỪNG": "DẠO VIỆT · 8 STOPS",
+ "Mẹo du lịch": "Travel tips",
+ "Tiếp tục góc nhìn": "Continue to the next view",
+ "Chọn góc khám phá khác": "Choose another perspective",
+ "Đọc cả bán đảo": "Read the whole peninsula",
+ "So sánh vùng đồi phía nam, bờ biển mở phía đông và vịnh được ôm phía tây. Hãy để ý nơi kiến trúc và địa hình gặp nhau.": "Compare the southern hills, the open eastern shore and the bay held to the west. Notice where architecture and landform meet.",
+ "Từ trên cao xuống mép sóng": "From the heights to the water's edge",
+ "Ba điểm ở phía nam bán đảo giúp nhìn rõ sự tiếp nối giữa Núi Nhỏ và mũi đá. Hãy so sánh đường chân trời khi nhìn từ trên cao với đường bờ ở thấp hơn.": "Three stops in the south of the peninsula show how Núi Nhỏ runs on into the headland. Compare the skyline seen from above with the shoreline lower down.",
+ "Hai mặt của một thành phố biển": "Two faces of a seaside city",
+ "Bãi Sau mở ra biển phía đông, còn Bãi Trước nằm bên vịnh phía tây. So sánh cách không gian công cộng, đường dạo và mặt nước gặp nhau ở hai bờ.": "Bãi Sau opens to the eastern sea while Bãi Trước sits on the western bay. Compare how public space, promenades and water meet on the two shores.",
+ "Hai lớp ký ức của phố biển": "Two layers of memory in a seaside town",
+ "Từ không gian thờ tự của cộng đồng làng biển đến dinh thự trên sườn Núi Lớn: quan sát sự khác biệt giữa mái ngói, sân đình và hàng cửa vòm.": "From the communal worship space of a fishing village to a mansion on the slope of Núi Lớn: note the difference between tiled roofs, a courtyard and a row of arched windows.",
+ "Chọn một chủ đề để làm nổi các điểm trên bản đồ, rồi tiếp tục câu chuyện. Các số chỉ thứ tự nội dung, không phải tuyến đường đề xuất.": "Choose a theme to highlight places on the map, then carry on with the story. The numbers show the order of the content, not a suggested route."
+});
+  /* trang chủ, hai vùng, bản đồ ảnh, lộ trình ven biển, tour 3D */
+  Object.assign(S["zh-Hans"] || (S["zh-Hans"] = {}), {
+ "Qua hồ giữa phố, lên đồi chè, rồi dừng lại nghe gió trong rừng thông.": "穿过市中心的湖，上到茶园，再停下来听松林里的风声。",
+ "Theo bờ biển đến mũi đá, rồi nhìn phố từ ngọn hải đăng trên Núi Nhỏ.": "沿海岸走到岩岬，再从小山上的灯塔俯瞰城镇。",
+ "Rừng thông trong sương, hồ giữa phố và những con dốc để dạo theo nhịp riêng.": "雾中的松林、城中的湖，还有可以按自己步调漫步的坡道。",
+ "Hoàng hôn trên biển, dải phản chiếu và những mỏm đá bên bờ phố biển.": "海上落日、倒映的光带，以及海滨城镇岸边的礁石。",
+ "Lựa chọn chỉ lưu trên trình duyệt của bạn; Dạo Việt không gửi sở thích hay yêu thích đi nơi khác.": "你的选择只保存在本浏览器；Dạo Việt 不会把兴趣或收藏发送到别处。",
+ "Ảnh flycam thật của bán đảo Vũng Tàu. Năm địa danh đã đối chiếu trên ảnh; ba địa danh còn lại mở ngay từ danh sách vì chưa xác định được trên các góc ảnh hiện có.": "这是一张头顿半岛的真实航拍图。五个地点已在图上核对位置；另外三个因现有角度无法确认，可直接从列表打开。",
+ "⤢ Toàn cảnh": "⤢ 全景",
+ "Giấy phép Pexels": "Pexels 许可",
+ "Bãi Sau nhìn về Núi Nhỏ": "后滩望向小山",
+ "Vũng Tàu — đi chậm, nhìn kỹ.": "头顿——慢下来，仔细看。",
+ "DẠO VIỆT · 8 ĐIỂM DỪNG": "DẠO VIỆT · 8 个停留点",
+ "Mẹo du lịch": "旅行小贴士",
+ "Tiếp tục góc nhìn": "继续下一个视角",
+ "Chọn góc khám phá khác": "换一个探索视角",
+ "Đọc cả bán đảo": "读整座半岛",
+ "So sánh vùng đồi phía nam, bờ biển mở phía đông và vịnh được ôm phía tây. Hãy để ý nơi kiến trúc và địa hình gặp nhau.": "比较南部的丘陵、东侧开阔的海岸与西侧环抱的海湾，留意建筑与地形相交之处。",
+ "Từ trên cao xuống mép sóng": "从高处到浪边",
+ "Ba điểm ở phía nam bán đảo giúp nhìn rõ sự tiếp nối giữa Núi Nhỏ và mũi đá. Hãy so sánh đường chân trời khi nhìn từ trên cao với đường bờ ở thấp hơn.": "半岛南部的三个点能看清小山与岩岬如何相连。不妨把俯瞰的天际线与低处的海岸线作比较。",
+ "Hai mặt của một thành phố biển": "一座海滨城市的两面",
+ "Bãi Sau mở ra biển phía đông, còn Bãi Trước nằm bên vịnh phía tây. So sánh cách không gian công cộng, đường dạo và mặt nước gặp nhau ở hai bờ.": "后滩面向东侧大海，前滩位于西侧海湾。比较两岸公共空间、步道与水面相接的方式。",
+ "Hai lớp ký ức của phố biển": "海滨城镇的两层记忆",
+ "Từ không gian thờ tự của cộng đồng làng biển đến dinh thự trên sườn Núi Lớn: quan sát sự khác biệt giữa mái ngói, sân đình và hàng cửa vòm.": "从渔村社群的祭祀空间到大山山坡上的宅邸：留意瓦顶、亭院与拱窗之间的差别。",
+ "Chọn một chủ đề để làm nổi các điểm trên bản đồ, rồi tiếp tục câu chuyện. Các số chỉ thứ tự nội dung, không phải tuyến đường đề xuất.": "选择一个主题来凸显地图上的地点，再继续故事。数字只是内容顺序，不是建议路线。"
+});
+  /* trang chủ, hai vùng, bản đồ ảnh, lộ trình ven biển, tour 3D */
+  Object.assign(S["ko"] || (S["ko"] = {}), {
+ "Qua hồ giữa phố, lên đồi chè, rồi dừng lại nghe gió trong rừng thông.": "도심 한가운데 호수를 지나 차밭 언덕에 오르고, 소나무 숲의 바람 소리에 귀를 기울여 보세요.",
+ "Theo bờ biển đến mũi đá, rồi nhìn phố từ ngọn hải đăng trên Núi Nhỏ.": "해안을 따라 곶까지 걷고, 작은 산 위 등대에서 마을을 내려다보세요.",
+ "Rừng thông trong sương, hồ giữa phố và những con dốc để dạo theo nhịp riêng.": "안개 낀 소나무 숲, 도심의 호수, 그리고 자기 속도로 걸을 수 있는 비탈길.",
+ "Hoàng hôn trên biển, dải phản chiếu và những mỏm đá bên bờ phố biển.": "바다 위 노을과 반사된 빛, 해안 마을 가장자리의 바위들.",
+ "Lựa chọn chỉ lưu trên trình duyệt của bạn; Dạo Việt không gửi sở thích hay yêu thích đi nơi khác.": "선택은 이 브라우저에만 저장되며, Dạo Việt은 관심사나 즐겨찾기를 다른 곳으로 보내지 않습니다.",
+ "Ảnh flycam thật của bán đảo Vũng Tàu. Năm địa danh đã đối chiếu trên ảnh; ba địa danh còn lại mở ngay từ danh sách vì chưa xác định được trên các góc ảnh hiện có.": "붕따우 반도의 실제 드론 항공 사진입니다. 다섯 곳은 사진에서 위치를 대조했고, 나머지 세 곳은 현재 각도에서 확인할 수 없어 목록에서 바로 열 수 있습니다.",
+ "⤢ Toàn cảnh": "⤢ 전체 보기",
+ "Giấy phép Pexels": "Pexels 라이선스",
+ "Bãi Sau nhìn về Núi Nhỏ": "작은 산을 바라보는 바이사우",
+ "Vũng Tàu — đi chậm, nhìn kỹ.": "붕따우 — 천천히, 자세히.",
+ "DẠO VIỆT · 8 ĐIỂM DỪNG": "DẠO VIỆT · 8개 지점",
+ "Mẹo du lịch": "여행 팁",
+ "Tiếp tục góc nhìn": "다음 시각으로 이어가기",
+ "Chọn góc khám phá khác": "다른 시각 고르기",
+ "Đọc cả bán đảo": "반도 전체 읽기",
+ "So sánh vùng đồi phía nam, bờ biển mở phía đông và vịnh được ôm phía tây. Hãy để ý nơi kiến trúc và địa hình gặp nhau.": "남쪽의 언덕 지대, 동쪽의 열린 해안, 서쪽으로 감싸인 만을 비교해 보세요. 건축과 지형이 만나는 지점을 눈여겨보면 좋습니다.",
+ "Từ trên cao xuống mép sóng": "높은 곳에서 파도 끝까지",
+ "Ba điểm ở phía nam bán đảo giúp nhìn rõ sự tiếp nối giữa Núi Nhỏ và mũi đá. Hãy so sánh đường chân trời khi nhìn từ trên cao với đường bờ ở thấp hơn.": "반도 남쪽의 세 지점에서 작은 산이 곶으로 이어지는 모습을 볼 수 있습니다. 위에서 본 지평선과 낮은 곳의 해안선을 비교해 보세요.",
+ "Hai mặt của một thành phố biển": "한 해안 도시의 두 얼굴",
+ "Bãi Sau mở ra biển phía đông, còn Bãi Trước nằm bên vịnh phía tây. So sánh cách không gian công cộng, đường dạo và mặt nước gặp nhau ở hai bờ.": "바이사우는 동쪽 바다로 열려 있고 프론트 비치는 서쪽 만에 자리합니다. 두 해안에서 공공 공간과 산책로, 물이 만나는 방식을 비교해 보세요.",
+ "Hai lớp ký ức của phố biển": "해안 마을의 두 겹 기억",
+ "Từ không gian thờ tự của cộng đồng làng biển đến dinh thự trên sườn Núi Lớn: quan sát sự khác biệt giữa mái ngói, sân đình và hàng cửa vòm.": "어촌 공동체의 제례 공간에서 누이런 산 비탈의 저택까지: 기와지붕과 마을 당의 마당, 아치 창의 차이를 살펴보세요.",
+ "Chọn một chủ đề để làm nổi các điểm trên bản đồ, rồi tiếp tục câu chuyện. Các số chỉ thứ tự nội dung, không phải tuyến đường đề xuất.": "주제를 골라 지도 위 장소를 강조한 뒤 이야기를 이어가세요. 숫자는 내용 순서일 뿐 권장 경로가 아닙니다."
+});
+  /* trang chủ, hai vùng, bản đồ ảnh, lộ trình ven biển, tour 3D */
+  Object.assign(S["ja"] || (S["ja"] = {}), {
+ "Qua hồ giữa phố, lên đồi chè, rồi dừng lại nghe gió trong rừng thông.": "町の真ん中の湖を抜け、茶畑の丘へ上がり、松林の風の音に耳を澄ませてみましょう。",
+ "Theo bờ biển đến mũi đá, rồi nhìn phố từ ngọn hải đăng trên Núi Nhỏ.": "海岸沿いに岬まで歩き、小山の灯台から町を見下ろしましょう。",
+ "Rừng thông trong sương, hồ giữa phố và những con dốc để dạo theo nhịp riêng.": "霧の松林、町の真ん中の湖、そして自分の歩幅で歩ける坂道。",
+ "Hoàng hôn trên biển, dải phản chiếu và những mỏm đá bên bờ phố biển.": "海に沈む夕日と反射する光、海辺の町の岸辺の岩。",
+ "Lựa chọn chỉ lưu trên trình duyệt của bạn; Dạo Việt không gửi sở thích hay yêu thích đi nơi khác.": "選択はこのブラウザにだけ保存され、Dạo Việt が興味やお気に入りを外部へ送ることはありません。",
+ "Ảnh flycam thật của bán đảo Vũng Tàu. Năm địa danh đã đối chiếu trên ảnh; ba địa danh còn lại mở ngay từ danh sách vì chưa xác định được trên các góc ảnh hiện có.": "ブンタウ半島の実際の空撮写真です。5か所は写真上で位置を照合済み、残る3か所は現有のアングルでは確認できないため一覧から直接開けます。",
+ "⤢ Toàn cảnh": "⤢ 全景",
+ "Giấy phép Pexels": "Pexels ライセンス",
+ "Bãi Sau nhìn về Núi Nhỏ": "小山を望むバイサウ",
+ "Vũng Tàu — đi chậm, nhìn kỹ.": "ブンタウ — ゆっくり、よく見て。",
+ "DẠO VIỆT · 8 ĐIỂM DỪNG": "DẠO VIỆT · 8スポット",
+ "Mẹo du lịch": "旅のヒント",
+ "Tiếp tục góc nhìn": "次の視点へ進む",
+ "Chọn góc khám phá khác": "別の視点を選ぶ",
+ "Đọc cả bán đảo": "半島全体を読む",
+ "So sánh vùng đồi phía nam, bờ biển mở phía đông và vịnh được ôm phía tây. Hãy để ý nơi kiến trúc và địa hình gặp nhau.": "南の丘陵地、東の開けた海岸、西に抱かれた湾を比べてみましょう。建築と地形が出会う場所に注目してください。",
+ "Từ trên cao xuống mép sóng": "高みから波打ち際へ",
+ "Ba điểm ở phía nam bán đảo giúp nhìn rõ sự tiếp nối giữa Núi Nhỏ và mũi đá. Hãy so sánh đường chân trời khi nhìn từ trên cao với đường bờ ở thấp hơn.": "半島南部の3か所では、小山が岬へと続く様子がよく分かります。上から見たスカイラインと低い位置の海岸線を見比べてみてください。",
+ "Hai mặt của một thành phố biển": "海辺の町の二つの顔",
+ "Bãi Sau mở ra biển phía đông, còn Bãi Trước nằm bên vịnh phía tây. So sánh cách không gian công cộng, đường dạo và mặt nước gặp nhau ở hai bờ.": "バイサウは東の海に開け、フロントビーチは西の湾に面しています。二つの岸で公共空間、遊歩道、水面がどう出会うかを比べてみましょう。",
+ "Hai lớp ký ức của phố biển": "海辺の町の二層の記憶",
+ "Từ không gian thờ tự của cộng đồng làng biển đến dinh thự trên sườn Núi Lớn: quan sát sự khác biệt giữa mái ngói, sân đình và hàng cửa vòm.": "漁村の信仰の場からヌイロン山の山腹の邸宅まで、瓦屋根、境内の庭、アーチ窓の違いに注目してみましょう。",
+ "Chọn một chủ đề để làm nổi các điểm trên bản đồ, rồi tiếp tục câu chuyện. Các số chỉ thứ tự nội dung, không phải tuyến đường đề xuất.": "テーマを選ぶと地図上の地点が強調されます。そのまま物語を続けてください。数字は内容の順序で、推奨ルートではありません。"
+});
+  /* lộ trình ven biển: nhãn chương và đoạn văn */
+  Object.assign(S["en"] || (S["en"] = {}), {
+ "Hải đăng": "Lighthouse",
+ "Tượng Chúa": "Christ statue",
+  "Đình Thắng Tam": "Thang Tam house",
+ "Bãi Trước": "Front Beach",
+ "Bãi Sau": "Back Beach",
+  "Trên cao · Núi Nhỏ": "Up high · Núi Nhỏ",
+ "Trên đỉnh Núi Nhỏ": "On the summit of Núi Nhỏ",
+ "Nơi đất gặp biển": "Where land meets sea",
+ "Dọc bờ biển phía đông": "Along the eastern shore",
+ "Phố gặp biển · Thùy Vân": "Town meets sea · Thùy Vân",
+ "Vịnh phía tây": "The western bay",
+ "Từ chân tháp nhìn lên, thân tháp trắng nổi bật trên nền trời. Rời tầm mắt khỏi ngọn đèn, sườn Núi Nhỏ mở ra những khoảng nhìn xuống thành phố biển.": "Look up from the foot of the tower and the white shaft stands out against the sky. Lift your eyes from the lamp and the slope of Núi Nhỏ opens views down over the seaside city.",
+ "Từ những bậc đá trên sườn núi, góc nhìn dần mở ra về phía biển. Đây cũng là nơi hành hương: hãy giữ yên tĩnh và xem nội quy trước khi lên tượng.": "From the stone steps on the mountainside the view gradually opens to the sea. This is also a place of pilgrimage: keep quiet and read the rules before climbing to the statue.",
+ "Tầm nhìn mở ra theo đường bờ: đất nhô về phía biển, sóng trắng đứt thành từng vệt trên dải đá. Đây là lúc nhìn đường nét của bờ, không chỉ nhìn ra chân trời.": "The view follows the shoreline: land reaching into the sea, white surf breaking in streaks across the rocks. This is the moment to look at the shape of the coast, not only at the horizon.",
+ "Ở phía biển mở, bãi cát và những mỏm đá gần Hòn Bà tạo nên hai nhịp rất khác nhau. Ảnh tư liệu ghi lại một góc bờ trước đợt chỉnh trang Thùy Vân; xem thông tin điểm đến trước khi ghé.": "On the open sea side, the sand and the outcrops near Hòn Bà set two very different rhythms. The archive photo shows the shore before the Thùy Vân upgrade; check the place details before you go.",
+ "Những trụ trắng của Tháp Tam Thắng đứng giữa không gian quảng trường. Nhìn từ phía phố rồi từ phía biển sẽ thấy dáng công trình thay đổi theo góc nhìn.": "The white columns of Tam Thắng tower stand in the open square. Look from the town side, then from the sea side, and the structure changes shape with the angle.",
+ "Qua sân và những mái ngói, câu chuyện của cư dân làng biển hiện ra qua không gian tín ngưỡng. Đây là nơi thờ tự đang hoạt động; ghé với sự tôn trọng và giữ yên tĩnh.": "Through the courtyard and tiled roofs, the story of the fishing community shows in its place of worship. This is an active shrine; visit with respect and keep quiet.",
+ "Nhìn từ Núi Lớn, bờ vịnh ôm sát những dãy phố và thuyền neo. Bức ảnh năm 2022 là một lát cắt của ký ức bờ biển, không phải thông báo hiện trạng công viên.": "Seen from Núi Lớn, the bay's edge hugs the rows of houses and the anchored boats. The 2022 photo is a slice of seaside memory, not a statement of the park's current condition.",
+ "Ở sườn Núi Lớn, nhịp khám phá chậm lại. Từ sân trước, có thể thấy hàng cửa vòm, lan can và các mặt của biệt thự trắng. Vịnh Bãi Trước nằm về phía dưới sườn đồi.": "On the slope of Núi Lớn the pace slows. From the forecourt you can see the row of arched windows, the balustrade and the several faces of the white mansion, with Bãi Trước bay below the hillside."
+});
+  /* lộ trình ven biển: nhãn chương và đoạn văn */
+  Object.assign(S["zh-Hans"] || (S["zh-Hans"] = {}), {
+ "Hải đăng": "灯塔",
+ "Tượng Chúa": "基督像",
+ "Tam Thắng": "三胜",
+ "Đình Thắng Tam": "胜三亭",
+ "Bãi Trước": "前滩",
+ "Bãi Sau": "后滩",
+ "Bạch Dinh": "白宫",
+ "Trên cao · Núi Nhỏ": "高处 · 小山",
+ "Trên đỉnh Núi Nhỏ": "小山之巅",
+ "Nơi đất gặp biển": "陆地与海相遇之处",
+ "Dọc bờ biển phía đông": "沿东侧海岸",
+ "Phố gặp biển · Thùy Vân": "城与海相接 · Thùy Vân",
+ "Vịnh phía tây": "西侧海湾",
+ "Từ chân tháp nhìn lên, thân tháp trắng nổi bật trên nền trời. Rời tầm mắt khỏi ngọn đèn, sườn Núi Nhỏ mở ra những khoảng nhìn xuống thành phố biển.": "从塔下仰望，白色塔身在天幕上格外分明。把目光从灯上移开，小山的坡面便展开几处俯瞰海滨城市的视野。",
+ "Từ những bậc đá trên sườn núi, góc nhìn dần mở ra về phía biển. Đây cũng là nơi hành hương: hãy giữ yên tĩnh và xem nội quy trước khi lên tượng.": "从山坡的石阶上，视野渐渐向海面展开。这里也是朝圣之地：请保持安静，登像前先看规定。",
+ "Tầm nhìn mở ra theo đường bờ: đất nhô về phía biển, sóng trắng đứt thành từng vệt trên dải đá. Đây là lúc nhìn đường nét của bờ, không chỉ nhìn ra chân trời.": "视野顺着海岸展开：陆地伸向海面，白浪在岩带上断成一道道。此刻不妨看海岸的线条，而不只是远望天际。",
+ "Ở phía biển mở, bãi cát và những mỏm đá gần Hòn Bà tạo nên hai nhịp rất khác nhau. Ảnh tư liệu ghi lại một góc bờ trước đợt chỉnh trang Thùy Vân; xem thông tin điểm đến trước khi ghé.": "在开阔的外海一侧，沙滩与婆岛附近的礁石形成两种截然不同的节奏。资料照片记录的是 Thùy Vân 整治前的一角海岸；前往前请先查看景点信息。",
+ "Những trụ trắng của Tháp Tam Thắng đứng giữa không gian quảng trường. Nhìn từ phía phố rồi từ phía biển sẽ thấy dáng công trình thay đổi theo góc nhìn.": "三胜塔的白色柱群立在广场之中。先从城市一侧看，再到海边一侧看，会发现建筑的轮廓随视角而变化。",
+ "Qua sân và những mái ngói, câu chuyện của cư dân làng biển hiện ra qua không gian tín ngưỡng. Đây là nơi thờ tự đang hoạt động; ghé với sự tôn trọng và giữ yên tĩnh.": "穿过庭院与瓦顶，渔村居民的故事在祭祀空间里显现。这里是仍在使用的祭祀场所，请怀着尊重前来并保持安静。",
+ "Nhìn từ Núi Lớn, bờ vịnh ôm sát những dãy phố và thuyền neo. Bức ảnh năm 2022 là một lát cắt của ký ức bờ biển, không phải thông báo hiện trạng công viên.": "从大山望去，湾岸紧贴着成排的房舍与停泊的船只。2022年的照片只是海岸记忆的一个切片，并不代表公园如今的状况。",
+ "Ở sườn Núi Lớn, nhịp khám phá chậm lại. Từ sân trước, có thể thấy hàng cửa vòm, lan can và các mặt của biệt thự trắng. Vịnh Bãi Trước nằm về phía dưới sườn đồi.": "在大山山坡上，探索的节奏慢了下来。从庭院可以看见拱窗、栏杆与白色宅邸的几个立面，前滩海湾就在坡下。"
+});
+  /* lộ trình ven biển: nhãn chương và đoạn văn */
+  Object.assign(S["ko"] || (S["ko"] = {}), {
+ "Hải đăng": "등대",
+ "Tượng Chúa": "그리스도상",
+ "Tam Thắng": "땀탕",
+ "Đình Thắng Tam": "탕땀 마을 당",
+ "Bãi Trước": "프론트 비치",
+ "Bãi Sau": "바이사우",
+ "Bạch Dinh": "박딘",
+ "Trên cao · Núi Nhỏ": "높은 곳 · 누이뇨 산",
+ "Trên đỉnh Núi Nhỏ": "누이뇨 산 정상",
+ "Nơi đất gặp biển": "땅이 바다를 만나는 곳",
+ "Dọc bờ biển phía đông": "동쪽 해안을 따라",
+ "Phố gặp biển · Thùy Vân": "도시가 바다를 만나는 곳 · 투이번",
+ "Vịnh phía tây": "서쪽 만",
+ "Từ chân tháp nhìn lên, thân tháp trắng nổi bật trên nền trời. Rời tầm mắt khỏi ngọn đèn, sườn Núi Nhỏ mở ra những khoảng nhìn xuống thành phố biển.": "탑 아래에서 올려다보면 하얀 탑신이 하늘을 배경으로 또렷합니다. 등불에서 시선을 내리면 누이뇨 산 비탈이 바다 도시를 내려다보는 몇 개의 시야를 열어 줍니다.",
+ "Từ những bậc đá trên sườn núi, góc nhìn dần mở ra về phía biển. Đây cũng là nơi hành hương: hãy giữ yên tĩnh và xem nội quy trước khi lên tượng.": "산비탈 돌계단을 오르면 시야가 서서히 바다 쪽으로 열립니다. 이곳은 순례지이기도 하니 조용히 하고 상에 오르기 전에 규정을 확인하세요.",
+ "Tầm nhìn mở ra theo đường bờ: đất nhô về phía biển, sóng trắng đứt thành từng vệt trên dải đá. Đây là lúc nhìn đường nét của bờ, không chỉ nhìn ra chân trời.": "시야가 해안선을 따라 열립니다. 땅이 바다로 뻗고, 흰 파도가 바위 지대 위에서 줄무늬로 부서집니다. 지평선만 보지 말고 해안의 선을 살펴볼 시간입니다.",
+ "Ở phía biển mở, bãi cát và những mỏm đá gần Hòn Bà tạo nên hai nhịp rất khác nhau. Ảnh tư liệu ghi lại một góc bờ trước đợt chỉnh trang Thùy Vân; xem thông tin điểm đến trước khi ghé.": "탁 트인 바다 쪽에서 모래사장과 혼바 근처의 바위들은 서로 다른 두 리듬을 만듭니다. 자료 사진은 투이번 거리 정비 전 해안의 한 모습이며, 방문 전에 장소 정보를 확인하세요.",
+ "Những trụ trắng của Tháp Tam Thắng đứng giữa không gian quảng trường. Nhìn từ phía phố rồi từ phía biển sẽ thấy dáng công trình thay đổi theo góc nhìn.": "땀탕 탑의 흰 기둥들이 광장 한가운데 서 있습니다. 도시 쪽에서 본 뒤 바다 쪽에서 보면 구조물의 모습이 각도에 따라 달라집니다.",
+ "Qua sân và những mái ngói, câu chuyện của cư dân làng biển hiện ra qua không gian tín ngưỡng. Đây là nơi thờ tự đang hoạt động; ghé với sự tôn trọng và giữ yên tĩnh.": "마당과 기와지붕을 지나면 어촌 주민의 이야기가 제례 공간을 통해 드러납니다. 지금도 예배가 이루어지는 곳이니 존중하는 마음으로 조용히 방문하세요.",
+ "Nhìn từ Núi Lớn, bờ vịnh ôm sát những dãy phố và thuyền neo. Bức ảnh năm 2022 là một lát cắt của ký ức bờ biển, không phải thông báo hiện trạng công viên.": "누이런 산에서 보면 만의 가장자리가 늘어선 집들과 정박한 배들을 감싸 안습니다. 2022년 사진은 해안 기억의 한 조각일 뿐, 공원의 현재 상태를 알리는 자료가 아닙니다.",
+ "Ở sườn Núi Lớn, nhịp khám phá chậm lại. Từ sân trước, có thể thấy hàng cửa vòm, lan can và các mặt của biệt thự trắng. Vịnh Bãi Trước nằm về phía dưới sườn đồi.": "누이런 산 비탈에서는 걸음이 느려집니다. 앞뜰에서 아치 창과 난간, 하얀 저택의 여러 면을 볼 수 있고, 비탈 아래로 프론트 비치 만이 펼쳐집니다."
+});
+  /* lộ trình ven biển: nhãn chương và đoạn văn */
+  Object.assign(S["ja"] || (S["ja"] = {}), {
+ "Hải đăng": "灯台",
+ "Tượng Chúa": "キリスト像",
+ "Tam Thắng": "タンタム",
+ "Đình Thắng Tam": "タンタムの祠",
+ "Bãi Trước": "フロントビーチ",
+ "Bãi Sau": "バイサウ",
+ "Bạch Dinh": "バックディン",
+ "Trên cao · Núi Nhỏ": "高み · ヌイニョー山",
+ "Trên đỉnh Núi Nhỏ": "ヌイニョー山の頂にて",
+ "Nơi đất gặp biển": "陸が海に出会う場所",
+ "Dọc bờ biển phía đông": "東の海岸沿い",
+ "Phố gặp biển · Thùy Vân": "町が海に出会う · トゥイヴァン",
+ "Vịnh phía tây": "西の湾",
+ "Từ chân tháp nhìn lên, thân tháp trắng nổi bật trên nền trời. Rời tầm mắt khỏi ngọn đèn, sườn Núi Nhỏ mở ra những khoảng nhìn xuống thành phố biển.": "塔の足元から見上げると、白い塔身が空を背景にくっきり浮かびます。灯りから目を移すと、ヌイニョー山の山腹が海辺の町を見下ろす眺めを開いてくれます。",
+ "Từ những bậc đá trên sườn núi, góc nhìn dần mở ra về phía biển. Đây cũng là nơi hành hương: hãy giữ yên tĩnh và xem nội quy trước khi lên tượng.": "山腹の石段を上ると、視界が少しずつ海へ開けていきます。ここは巡礼の場所でもあるので、静かにし、像に上る前に規則を確認してください。",
+ "Tầm nhìn mở ra theo đường bờ: đất nhô về phía biển, sóng trắng đứt thành từng vệt trên dải đá. Đây là lúc nhìn đường nét của bờ, không chỉ nhìn ra chân trời.": "視界は海岸線に沿って開けます。陸が海へ突き出し、白い波が岩の帯の上で筋になって砕けます。水平線だけでなく、岸の線を見る時間です。",
+ "Ở phía biển mở, bãi cát và những mỏm đá gần Hòn Bà tạo nên hai nhịp rất khác nhau. Ảnh tư liệu ghi lại một góc bờ trước đợt chỉnh trang Thùy Vân; xem thông tin điểm đến trước khi ghé.": "開けた海側では、砂浜とホンバー付近の岩場がまったく異なる二つのリズムを作っています。写真はトゥイヴァン通り整備前の岸辺の一コマなので、訪れる前にスポット情報を確認してください。",
+ "Những trụ trắng của Tháp Tam Thắng đứng giữa không gian quảng trường. Nhìn từ phía phố rồi từ phía biển sẽ thấy dáng công trình thay đổi theo góc nhìn.": "タンタム塔の白い柱が広場の空間に立っています。町側から、そして海側から眺めると、角度によって構造物の姿が変わって見えます。",
+ "Qua sân và những mái ngói, câu chuyện của cư dân làng biển hiện ra qua không gian tín ngưỡng. Đây là nơi thờ tự đang hoạt động; ghé với sự tôn trọng và giữ yên tĩnh.": "境内と瓦屋根を通して、漁村の人々の物語が信仰の空間に表れます。現役の祭祀の場なので、敬意をもって静かに訪れてください。",
+ "Nhìn từ Núi Lớn, bờ vịnh ôm sát những dãy phố và thuyền neo. Bức ảnh năm 2022 là một lát cắt của ký ức bờ biển, không phải thông báo hiện trạng công viên.": "ヌイロン山から見ると、湾の縁が並ぶ家々と停泊する船を抱き込んでいます。2022年の写真は海辺の記憶の一片であり、公園の現在の様子を示すものではありません。",
+ "Ở sườn Núi Lớn, nhịp khám phá chậm lại. Từ sân trước, có thể thấy hàng cửa vòm, lan can và các mặt của biệt thự trắng. Vịnh Bãi Trước nằm về phía dưới sườn đồi.": "ヌイロン山の山腹では歩みがゆっくりになります。前庭からはアーチ窓、手すり、白い邸宅のいくつもの面が見え、丘の下にフロントビーチの湾が広がります。"
+});
+  /* trang lên kế hoạch: phần giải thích và nhãn số liệu */
+  Object.assign(S["en"] || (S["en"] = {}), {
+ "Chưa đặt mức trần. Gợi ý chỉ dùng giá nguồn hoặc khoản bạn đã nhập; khoản chưa biết vẫn để trống.": "No cap set. Suggestions use source prices or the amounts you entered only; anything unknown stays blank.",
+ "Thứ tự trong lịch là do bạn chọn. Google Maps mở từng chặng; Dạo Việt không tính đường bộ hoặc thời gian lái xe. Ước tính tham quan tại điểm được ghi riêng và không gồm thời gian di chuyển.": "The order in the schedule is your choice. Google Maps opens each leg; Dạo Việt does not calculate road distance or driving time. Time estimates at a stop are noted separately and exclude travel.",
+ "Tóm tắt gồm tên chuyến, vùng/ngày, điểm dừng và ghi chú bạn nhập; không lấy điểm xuất phát, chỗ nghỉ, ngân sách, nhiên liệu hay sở thích. Hãy kiểm tra tên và ghi chú trước khi chia sẻ.": "The summary contains the trip name, region and days, the stops and the notes you entered; it leaves out your starting point, accommodation, budget, fuel and interests. Check the name and notes before sharing.",
+ "Điểm và thứ tự do bạn tự xếp. Dạo Việt không xác minh giờ mở cửa, giá, pin hoặc tuyến đường.": "You choose the places and the order. Dạo Việt does not verify opening hours, prices, pins or routes.",
+ "Chưa nhập/đối chiếu (không tính là miễn phí): đi lại (không gồm nhiên liệu), nhiên liệu, phí đường & gửi xe, lưu trú (tổng), vé tham quan, dịch vụ / hoạt động, ăn uống, dự phòng, khoản khác.": "Not entered or checked (blank is not treated as free): transport (excluding fuel), fuel, road and parking fees, accommodation (total), admission, services and activities, food, contingency, other.",
+ "Chưa nhập/đối chiếu: đi lại (không gồm nhiên liệu), nhiên liệu, phí đường & gửi xe, lưu trú (tổng), vé tham quan, dịch vụ / hoạt động, ăn uống, dự phòng, khoản khác. Khoản trống không được tính là 0 đồng.": "Not entered or checked: transport (excluding fuel), fuel, road and parking fees, accommodation (total), admission, services and activities, food, contingency, other. A blank line is not counted as zero.",
+ "Không đăng nhập, không xin vị trí. Kế hoạch và các con số do bạn nhập chỉ lưu cục bộ trên trình duyệt này.": "No sign-in, no location request. The plan and the figures you enter are stored only in this browser.",
+ "Không tự suy đoán giá, phòng trống, giờ mở cửa, quãng đường bộ hoặc thời gian di chuyển.": "It does not guess prices, room availability, opening hours, walking distance or travel time.",
+ "Không đưa điểm xuất phát, chỗ nghỉ, ngân sách, nhiên liệu hay sở thích vào bản tóm tắt. Tên chuyến và ghi chú bạn tự nhập vẫn có thể chứa thông tin riêng; hãy xem lại nội dung bên dưới trước khi chia sẻ.": "Your starting point, accommodation, budget, fuel and interests are left out of the summary. The trip name and notes you type may still contain personal details, so review the content below before sharing.",
+ "Các lựa chọn cùng vùng được xếp theo sở thích và độ gần tham khảo. Pin không phải đường vào.": "Options in the same region are ordered by your interests and approximate closeness. A pin is not an entrance.",
+ "chưa có số liệu": "no figures yet"
+});
+  /* trang lên kế hoạch: phần giải thích và nhãn số liệu */
+  Object.assign(S["zh-Hans"] || (S["zh-Hans"] = {}), {
+ "Chưa đặt mức trần. Gợi ý chỉ dùng giá nguồn hoặc khoản bạn đã nhập; khoản chưa biết vẫn để trống.": "尚未设定上限。建议只用来源价格或你已填写的金额；未知项留空。",
+ "Thứ tự trong lịch là do bạn chọn. Google Maps mở từng chặng; Dạo Việt không tính đường bộ hoặc thời gian lái xe. Ước tính tham quan tại điểm được ghi riêng và không gồm thời gian di chuyển.": "行程顺序由你安排。Google 地图逐段打开；Dạo Việt 不计算陆路距离或驾驶时间。景点停留时间是单独标注的，不含路上时间。",
+ "Tóm tắt gồm tên chuyến, vùng/ngày, điểm dừng và ghi chú bạn nhập; không lấy điểm xuất phát, chỗ nghỉ, ngân sách, nhiên liệu hay sở thích. Hãy kiểm tra tên và ghi chú trước khi chia sẻ.": "摘要包含行程名称、地区与天数、停留点和你填写的备注；不含出发地、住宿、预算、油费与偏好。分享前请先核对名称与备注。",
+ "Điểm và thứ tự do bạn tự xếp. Dạo Việt không xác minh giờ mở cửa, giá, pin hoặc tuyến đường.": "地点与顺序由你排定。Dạo Việt 不核实开放时间、价格、地图标记或路线。",
+ "Chưa nhập/đối chiếu (không tính là miễn phí): đi lại (không gồm nhiên liệu), nhiên liệu, phí đường & gửi xe, lưu trú (tổng), vé tham quan, dịch vụ / hoạt động, ăn uống, dự phòng, khoản khác.": "未填写或未核对（空项不等于免费）：交通（不含油费）、油费、过路与停车费、住宿（合计）、门票、服务与活动、餐饮、备用金、其他。",
+ "Chưa nhập/đối chiếu: đi lại (không gồm nhiên liệu), nhiên liệu, phí đường & gửi xe, lưu trú (tổng), vé tham quan, dịch vụ / hoạt động, ăn uống, dự phòng, khoản khác. Khoản trống không được tính là 0 đồng.": "未填写或未核对：交通（不含油费）、油费、过路与停车费、住宿（合计）、门票、服务与活动、餐饮、备用金、其他。空项不按 0 计。",
+ "Không đăng nhập, không xin vị trí. Kế hoạch và các con số do bạn nhập chỉ lưu cục bộ trên trình duyệt này.": "无需登录，也不索取位置。计划与你填写的数字只保存在本浏览器。",
+ "Không tự suy đoán giá, phòng trống, giờ mở cửa, quãng đường bộ hoặc thời gian di chuyển.": "不猜测价格、空房、开放时间、步行距离或通行时间。",
+ "Không đưa điểm xuất phát, chỗ nghỉ, ngân sách, nhiên liệu hay sở thích vào bản tóm tắt. Tên chuyến và ghi chú bạn tự nhập vẫn có thể chứa thông tin riêng; hãy xem lại nội dung bên dưới trước khi chia sẻ.": "摘要不含出发地、住宿、预算、油费与偏好。你输入的行程名称与备注仍可能含私人信息，分享前请先查看下方内容。",
+ "Các lựa chọn cùng vùng được xếp theo sở thích và độ gần tham khảo. Pin không phải đường vào.": "同一地区的选项按你的兴趣与大致远近排序。地图标记并不等于入口。",
+ "chưa có số liệu": "暂无数字"
+});
+  /* trang lên kế hoạch: phần giải thích và nhãn số liệu */
+  Object.assign(S["ko"] || (S["ko"] = {}), {
+ "Chưa đặt mức trần. Gợi ý chỉ dùng giá nguồn hoặc khoản bạn đã nhập; khoản chưa biết vẫn để trống.": "상한을 정하지 않았습니다. 제안은 출처 가격이나 직접 입력한 금액만 사용하며, 모르는 항목은 비워 둡니다.",
+ "Thứ tự trong lịch là do bạn chọn. Google Maps mở từng chặng; Dạo Việt không tính đường bộ hoặc thời gian lái xe. Ước tính tham quan tại điểm được ghi riêng và không gồm thời gian di chuyển.": "일정 순서는 직접 정합니다. Google 지도는 구간별로 열리며, Dạo Việt은 육로 거리나 운전 시간을 계산하지 않습니다. 지점의 관람 예상 시간은 따로 표시되며 이동 시간은 포함하지 않습니다.",
+ "Tóm tắt gồm tên chuyến, vùng/ngày, điểm dừng và ghi chú bạn nhập; không lấy điểm xuất phát, chỗ nghỉ, ngân sách, nhiên liệu hay sở thích. Hãy kiểm tra tên và ghi chú trước khi chia sẻ.": "요약에는 여행 이름, 지역과 일수, 들르는 곳, 직접 입력한 메모가 담기며 출발지, 숙소, 예산, 연료, 관심사는 포함되지 않습니다. 공유 전에 이름과 메모를 확인하세요.",
+ "Điểm và thứ tự do bạn tự xếp. Dạo Việt không xác minh giờ mở cửa, giá, pin hoặc tuyến đường.": "장소와 순서는 직접 정합니다. Dạo Việt은 운영 시간, 가격, 지도 핀, 경로를 확인해 주지 않습니다.",
+ "Chưa nhập/đối chiếu (không tính là miễn phí): đi lại (không gồm nhiên liệu), nhiên liệu, phí đường & gửi xe, lưu trú (tổng), vé tham quan, dịch vụ / hoạt động, ăn uống, dự phòng, khoản khác.": "입력하지 않았거나 확인하지 않은 항목(빈칸은 무료가 아님): 교통(연료 제외), 연료, 통행료와 주차비, 숙박(합계), 입장료, 서비스와 활동, 식비, 예비비, 기타.",
+ "Chưa nhập/đối chiếu: đi lại (không gồm nhiên liệu), nhiên liệu, phí đường & gửi xe, lưu trú (tổng), vé tham quan, dịch vụ / hoạt động, ăn uống, dự phòng, khoản khác. Khoản trống không được tính là 0 đồng.": "입력하지 않았거나 확인하지 않은 항목: 교통(연료 제외), 연료, 통행료와 주차비, 숙박(합계), 입장료, 서비스와 활동, 식비, 예비비, 기타. 빈칸은 0동으로 계산하지 않습니다.",
+ "Không đăng nhập, không xin vị trí. Kế hoạch và các con số do bạn nhập chỉ lưu cục bộ trên trình duyệt này.": "로그인도, 위치 요청도 없습니다. 계획과 입력한 숫자는 이 브라우저에만 저장됩니다.",
+ "Không tự suy đoán giá, phòng trống, giờ mở cửa, quãng đường bộ hoặc thời gian di chuyển.": "가격, 빈방, 운영 시간, 도보 거리, 이동 시간을 추측하지 않습니다.",
+ "Không đưa điểm xuất phát, chỗ nghỉ, ngân sách, nhiên liệu hay sở thích vào bản tóm tắt. Tên chuyến và ghi chú bạn tự nhập vẫn có thể chứa thông tin riêng; hãy xem lại nội dung bên dưới trước khi chia sẻ.": "요약에는 출발지, 숙소, 예산, 연료, 관심사가 들어가지 않습니다. 직접 입력한 여행 이름과 메모에는 개인 정보가 남을 수 있으니 공유 전에 아래 내용을 확인하세요.",
+ "Các lựa chọn cùng vùng được xếp theo sở thích và độ gần tham khảo. Pin không phải đường vào.": "같은 지역의 선택지는 관심사와 대략적인 거리에 따라 정렬됩니다. 지도 핀이 곧 입구는 아닙니다.",
+ "chưa có số liệu": "아직 숫자 없음"
+});
+  /* trang lên kế hoạch: phần giải thích và nhãn số liệu */
+  Object.assign(S["ja"] || (S["ja"] = {}), {
+ "Chưa đặt mức trần. Gợi ý chỉ dùng giá nguồn hoặc khoản bạn đã nhập; khoản chưa biết vẫn để trống.": "上限は未設定です。提案は出典の価格か入力済みの金額だけを使い、不明な項目は空欄のままにします。",
+ "Thứ tự trong lịch là do bạn chọn. Google Maps mở từng chặng; Dạo Việt không tính đường bộ hoặc thời gian lái xe. Ước tính tham quan tại điểm được ghi riêng và không gồm thời gian di chuyển.": "順番はご自身で決められます。Google マップは区間ごとに開き、Dạo Việt は陸路の距離や運転時間を計算しません。滞在時間の目安は別に示し、移動時間は含みません。",
+ "Tóm tắt gồm tên chuyến, vùng/ngày, điểm dừng và ghi chú bạn nhập; không lấy điểm xuất phát, chỗ nghỉ, ngân sách, nhiên liệu hay sở thích. Hãy kiểm tra tên và ghi chú trước khi chia sẻ.": "概要には旅の名前、地域と日数、立ち寄り先、入力したメモが入り、出発地・宿・予算・燃料・興味は含みません。共有前に名前とメモを確認してください。",
+ "Điểm và thứ tự do bạn tự xếp. Dạo Việt không xác minh giờ mở cửa, giá, pin hoặc tuyến đường.": "場所と順番はご自身で並べます。Dạo Việt は開館時間、価格、ピン、経路を確認するものではありません。",
+ "Chưa nhập/đối chiếu (không tính là miễn phí): đi lại (không gồm nhiên liệu), nhiên liệu, phí đường & gửi xe, lưu trú (tổng), vé tham quan, dịch vụ / hoạt động, ăn uống, dự phòng, khoản khác.": "未入力・未確認（空欄は無料ではありません）：移動（燃料を除く）、燃料、通行料・駐車料、宿泊（合計）、入場料、サービス・体験、食事、予備費、その他。",
+ "Chưa nhập/đối chiếu: đi lại (không gồm nhiên liệu), nhiên liệu, phí đường & gửi xe, lưu trú (tổng), vé tham quan, dịch vụ / hoạt động, ăn uống, dự phòng, khoản khác. Khoản trống không được tính là 0 đồng.": "未入力・未確認：移動（燃料を除く）、燃料、通行料・駐車料、宿泊（合計）、入場料、サービス・体験、食事、予備費、その他。空欄は0ドンとして計算しません。",
+ "Không đăng nhập, không xin vị trí. Kế hoạch và các con số do bạn nhập chỉ lưu cục bộ trên trình duyệt này.": "ログインも位置情報の要求もありません。計画と入力した数値はこのブラウザにだけ保存されます。",
+ "Không tự suy đoán giá, phòng trống, giờ mở cửa, quãng đường bộ hoặc thời gian di chuyển.": "価格、空室、開館時間、徒歩距離、移動時間を推測することはありません。",
+ "Không đưa điểm xuất phát, chỗ nghỉ, ngân sách, nhiên liệu hay sở thích vào bản tóm tắt. Tên chuyến và ghi chú bạn tự nhập vẫn có thể chứa thông tin riêng; hãy xem lại nội dung bên dưới trước khi chia sẻ.": "出発地、宿、予算、燃料、興味は概要に含みません。入力した旅の名前やメモには個人的な情報が残ることがあるため、共有前に下の内容を確認してください。",
+ "Các lựa chọn cùng vùng được xếp theo sở thích và độ gần tham khảo. Pin không phải đường vào.": "同じ地域の候補は興味とおおよその近さで並びます。ピンは入口ではありません。",
+ "chưa có số liệu": "数値なし"
+});
+  /* nhãn chủ đề ở lộ trình ven biển */
+  Object.assign(S["en"] || (S["en"] = {}), {
+ "Tam Thắng": "Tam Thắng tower",
+ "Bạch Dinh": "White Palace"
+});
+  /* nhãn chủ đề ở lộ trình ven biển */
+  Object.assign(S["zh-Hans"] || (S["zh-Hans"] = {}), {
+ "Tam Thắng": "三胜塔",
+ "Bạch Dinh": "白宫"
+});
+  /* nhãn chủ đề ở lộ trình ven biển */
+  Object.assign(S["ko"] || (S["ko"] = {}), {
+ "Tam Thắng": "땀탕 탑",
+ "Bạch Dinh": "백궁"
+});
+  /* nhãn chủ đề ở lộ trình ven biển */
+  Object.assign(S["ja"] || (S["ja"] = {}), {
+ "Tam Thắng": "タンタム塔",
+ "Bạch Dinh": "白宮"
+});
+  /* tên vùng và nhãn địa hình */
+  Object.assign(S["en"] || (S["en"] = {}), {
+ "Đà Lạt": "Da Lat",
+ "Vũng Tàu": "Vung Tau",
+ "Núi Nhỏ": "Small Mountain",
+ "Núi Lớn": "Big Mountain",
+ "Mũi đá": "Headland"
+});
+  /* tên vùng và nhãn địa hình */
+  Object.assign(S["zh-Hans"] || (S["zh-Hans"] = {}), {
+ "Đà Lạt": "大叻",
+ "Vũng Tàu": "头顿",
+ "Núi Nhỏ": "小山",
+ "Núi Lớn": "大山",
+ "Mũi đá": "岩岬"
+});
+  /* tên vùng và nhãn địa hình */
+  Object.assign(S["ko"] || (S["ko"] = {}), {
+ "Đà Lạt": "달랏",
+ "Vũng Tàu": "붕따우",
+ "Núi Nhỏ": "작은 산",
+ "Núi Lớn": "큰 산",
+ "Mũi đá": "바위 곶"
+});
+  /* tên vùng và nhãn địa hình */
+  Object.assign(S["ja"] || (S["ja"] = {}), {
+ "Đà Lạt": "ダラット",
+ "Vũng Tàu": "ブンタウ",
+ "Núi Nhỏ": "ヌイニョー山（小山）",
+ "Núi Lớn": "ヌイロン山（大山）",
+ "Mũi đá": "岩の岬"
+});
+})();
