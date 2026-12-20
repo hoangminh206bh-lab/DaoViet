@@ -1,0 +1,263 @@
+{
+  "schema": "dao-viet.place-package/1",
+  "generatedAt": "2026-12-20",
+  "region": {
+    "id": "dalat",
+    "name": "Đà Lạt",
+    "nameEn": "Da Lat",
+    "catalogFile": "data/dalat.js"
+  },
+  "groups": [
+    {
+      "id": "nature",
+      "name": "Thiên nhiên và ngoài trời"
+    },
+    {
+      "id": "culture",
+      "name": "Văn hóa, lịch sử và kiến trúc"
+    }
+  ],
+  "places": [
+    {
+      "id": "bao-tang-lam-dong",
+      "name": "Bảo tàng Lâm Đồng",
+      "stop": "lm-16",
+      "groupIds": [
+        "culture"
+      ],
+      "lead": "Một điểm dừng để hiểu Đà Lạt và cao nguyên Lâm Đồng qua khảo cổ, hiện vật và đời sống của các cộng đồng bản địa, thay vì chỉ nhìn thành phố qua biệt thự và rừng thông.",
+      "facts": [
+        "Số 4 Hùng Vương, Đà Lạt",
+        "Giờ mở cửa và giá vé chưa xác minh — hỏi tại quầy"
+      ],
+      "sections": [
+        {
+          "id": "diem-khac-biet",
+          "title": "Tư liệu khảo cổ và văn hóa địa phương",
+          "text": "Tại số 4 Hùng Vương, bảo tàng lưu giữ và giới thiệu các tư liệu khảo cổ, lịch sử và văn hóa địa phương. Các trưng bày về người Mạ, Cơho và Churu là điểm nên đọc kỹ, nhất là nếu đây là lần đầu bạn ghé cao nguyên."
+        },
+        {
+          "id": "cung-nam-phuong",
+          "title": "Cung Nam Phương trong khuôn viên",
+          "text": "Cùng khuôn viên có Cung Nam Phương Hoàng hậu, một điểm tìm hiểu kiến trúc và đời sống khác với Dinh III. Hãy xem đây là phần mở rộng của chuyến ghé bảo tàng, không mặc định các khu trưng bày có cùng lịch mở cửa."
+        },
+        {
+          "id": "goi-y",
+          "title": "Gợi ý tham quan",
+          "text": "Dành thời gian đọc thuyết minh và xem các hiện vật được mở trưng bày. Đây là lựa chọn phù hợp khi không muốn lên đồi hay đi thác. Hỏi hoặc kiểm tra quy định của từng phòng trước khi chụp ảnh; không dùng ảnh tư liệu để mô tả trưng bày hôm nay."
+        }
+      ],
+      "interests": [
+        "van-hoa",
+        "yen-tinh"
+      ],
+      "recommendationReason": "Trưng bày về người Mạ, Cơho và Churu cho thấy cao nguyên ngoài khung cảnh biệt thự và rừng thông.",
+      "experienceNote": "Dành thời gian đọc thuyết minh; hỏi quy định chụp ảnh ở từng phòng trước khi chụp.",
+      "location": {
+        "coordinates": {
+          "latitude": 11.94058,
+          "longitude": 108.4599,
+          "pointType": "area_reference",
+          "sourceIds": [
+            "osm_bao_tang_lam_dong"
+          ],
+          "verification": {
+            "status": "source-backed",
+            "checkedOn": "2026-12-20",
+            "note": "Điểm đại diện OSM node 1152350875 cho khuôn viên bảo tàng; không phải cổng hay quầy vé."
+          }
+        }
+      },
+      "media": [
+        {
+          "role": "hero",
+          "file": "images/detail-secondary-2/bao-tang-lam-dong.webp",
+          "width": 1600,
+          "height": 1134,
+          "alt": "Mặt tiền Bảo tàng Lâm Đồng có biển tên, phía trước là khoảng sân lát đá.",
+          "caption": "Mặt tiền Bảo tàng Lâm Đồng, ảnh tư liệu năm 2011.",
+          "author": "Diane Selwyn",
+          "workTitle": "Lam_Dong_Museum_01.JPG",
+          "sourceLabel": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lam_Dong_Museum_01.JPG",
+          "license": "Public domain (PD-self)",
+          "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+          "modification": "Đã chuyển sang WebP và thu nhỏ theo tỷ lệ; không cắt và không phóng to.",
+          "rightsStatus": "approved"
+        },
+        {
+          "role": "secondary",
+          "file": "images/detail-secondary/bao-tang-lam-dong.webp",
+          "width": 1600,
+          "height": 1200,
+          "alt": "Tòa nhà màu vàng có biển “Nhà trưng bày” trong khuôn viên bảo tàng.",
+          "caption": "Nhà trưng bày trong khuôn viên bảo tàng, ảnh tư liệu năm 2011.",
+          "author": "Diane Selwyn",
+          "workTitle": "Lam_Dong_Museum_04.JPG",
+          "sourceLabel": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lam_Dong_Museum_04.JPG",
+          "license": "Public domain (PD-self)",
+          "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+          "modification": "Đã chuyển sang WebP và thu nhỏ theo tỷ lệ; không cắt và không phóng to.",
+          "rightsStatus": "approved"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Bảo tàng Lâm Đồng",
+          "publisher": "baotanglamdong.com.vn",
+          "url": "https://baotanglamdong.com.vn/about/lam-dong-museum",
+          "accessedOn": null
+        },
+        {
+          "label": "Cổng du lịch Lâm Đồng — Bảo tàng Lâm Đồng",
+          "publisher": "visitlamdong.vn",
+          "url": "https://visitlamdong.vn/vi/baotangld",
+          "accessedOn": null
+        },
+        {
+          "label": "Cung Nam Phương Hoàng hậu — điểm tham quan trong khuôn viên",
+          "publisher": "Sở VHTTDL Lâm Đồng",
+          "url": "https://lamdong.gov.vn/sites/svhttdl/hoatdongdulich/danh-lam-thang-canh/SitePages/Cung-Nam-Phuong-Hoang-hau---Diem-tham-quan-doc-dao-giua-xu-hoa-Da-Lat.aspx",
+          "accessedOn": null
+        }
+      ],
+      "verification": {
+        "status": "source-backed",
+        "checkedOn": "2026-12-20",
+        "note": "Điểm đại diện OSM node 1152350875 cho khuôn viên bảo tàng; không phải cổng hay quầy vé."
+      },
+      "seo": {
+        "title": "Bảo tàng Lâm Đồng — Đà Lạt | Dạo Việt",
+        "description": "Một điểm dừng để hiểu Đà Lạt và cao nguyên Lâm Đồng qua khảo cổ, hiện vật và đời sống của các cộng đồng bản địa, thay vì chỉ nhìn thành phố qua biệt thự và"
+      },
+      "translations": {
+        "en": {
+          "name": "Lam Dong Museum",
+          "note": "Bản dịch đầy đủ nằm trong data/place-content.js và data/international-guide.js."
+        },
+        "ja": {
+          "name": "ラムドン博物館",
+          "note": "Bản dịch đầy đủ nằm trong data/place-content.js và data/international-guide.js."
+        },
+        "ko": {
+          "name": "럼동 박물관",
+          "note": "Bản dịch đầy đủ nằm trong data/place-content.js và data/international-guide.js."
+        },
+        "zh-Hans": {
+          "name": "林同博物馆",
+          "note": "Bản dịch đầy đủ nằm trong data/place-content.js và data/international-guide.js."
+        }
+      }
+    },
+    {
+      "id": "cap-treo-da-lat",
+      "name": "Đồi Robin và Cáp treo Đà Lạt",
+      "stop": "lm-17",
+      "groupIds": [
+        "nature"
+      ],
+      "lead": "Từ đồi Robin, tuyến cáp treo vượt qua tán thông để đến ga gần Thiền viện Trúc Lâm. Ghé vì hành trình trên cao, không phải để lặp lại điểm tham quan ở đầu bên kia.",
+      "facts": [
+        "Tuyến dài 2.267 m theo Dalattourist",
+        "Giờ nhận khách và giá vé thay đổi — kiểm tra trang đặt vé"
+      ],
+      "sections": [
+        {
+          "id": "tuyen-cap",
+          "title": "Tuyến cáp và tầm nhìn",
+          "text": "Theo Dalattourist, tuyến dài 2.267 m và có thể đi theo cả hai chiều. Nhìn ra ngoài cabin, cảnh đô thị dần nhường cho sườn đồi, rừng thông và khoảng trời mở; tầm nhìn thay đổi theo mây và sương."
+        },
+        {
+          "id": "ghep-tuyen",
+          "title": "Ghép tuyến và mua vé",
+          "text": "Có thể ghép một chiều cáp treo với tuyến Trúc Lâm–Tuyền Lâm, hoặc mua vé khứ hồi nếu muốn quay lại ga xuất phát. Đây là dịch vụ vận chuyển tham quan, tách khỏi thông tin ghé thiền viện."
+        },
+        {
+          "id": "goi-y",
+          "title": "Gợi ý tham quan",
+          "text": "Mở trang đặt vé của đơn vị vận hành để kiểm tra giờ nhận khách và chọn đúng loại vé; hai trang chính thức đang công bố khung giờ khác nhau, nhất là giờ nghỉ trưa và chuyến cuối. Nếu muốn ngắm cảnh, chọn hôm trời quang và đừng coi ảnh tư liệu là cam kết tầm nhìn thực tế."
+        }
+      ],
+      "interests": [
+        "thien-nhien",
+        "chup-anh",
+        "yen-tinh"
+      ],
+      "recommendationReason": "Tầm nhìn từ cabin đổi liên tục giữa rừng thông, sườn đồi và khoảng trời mở của cao nguyên.",
+      "experienceNote": "Chọn hôm trời quang nếu muốn ngắm cảnh; kiểm tra giờ chuyến cuối trên trang đặt vé trước khi lên cabin.",
+      "location": {
+        "mapsSearch": {
+          "query": "Ga Cáp treo Đồi Robin, Đà Lạt",
+          "note": "Liên kết tìm theo tên, không phải toạ độ đã xác minh."
+        },
+        "coordinates": null
+      },
+      "media": [
+        {
+          "role": "hero",
+          "file": "images/detail-secondary-2/cap-treo-da-lat.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "Nhìn qua cửa cabin xuống rừng thông và sườn đồi, một cabin xanh ở phía dưới.",
+          "caption": "Nhìn từ cabin cáp treo xuống rừng thông, ảnh tư liệu năm 2012.",
+          "author": "calflier001",
+          "workTitle": "DA_LAT_CABLE_CAR_VIETNAM_JAN_2012_(6968036971).jpg",
+          "sourceLabel": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:DA_LAT_CABLE_CAR_VIETNAM_JAN_2012_%286968036971%29.jpg",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "modification": "Đã chuyển sang WebP và thu nhỏ theo tỷ lệ; không cắt, giữ nguyên mép cửa cabin.",
+          "rightsStatus": "approved"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Dalattourist — trải nghiệm cáp treo Đà Lạt",
+          "publisher": "dalattourist.com.vn",
+          "url": "https://dalattourist.com.vn/hoat-dong/cap-treo-da-lat",
+          "accessedOn": null
+        },
+        {
+          "label": "Dalattourist — vé một chiều và khứ hồi",
+          "publisher": "dalattourist.com.vn",
+          "url": "https://dalattourist.com.vn/dat-ve/buoc1",
+          "accessedOn": null
+        },
+        {
+          "label": "Dalattourist — câu hỏi thường gặp",
+          "publisher": "dalattourist.com.vn",
+          "url": "https://dalattourist.com.vn/faq",
+          "accessedOn": null
+        }
+      ],
+      "verification": {
+        "status": "editorial_research",
+        "checkedOn": "2026-12-20",
+        "note": ""
+      },
+      "seo": {
+        "title": "Đồi Robin và Cáp treo Đà Lạt — Đà Lạt | Dạo Việt",
+        "description": "Từ đồi Robin, tuyến cáp treo vượt qua tán thông để đến ga gần Thiền viện Trúc Lâm. Ghé vì hành trình trên cao, không phải để lặp lại điểm tham quan ở đầu b"
+      },
+      "translations": {
+        "en": {
+          "name": "Da Lat Cable Car",
+          "note": "Bản dịch đầy đủ nằm trong data/place-content.js và data/international-guide.js."
+        },
+        "ja": {
+          "name": "ダラット・ロープウェイ",
+          "note": "Bản dịch đầy đủ nằm trong data/place-content.js và data/international-guide.js."
+        },
+        "ko": {
+          "name": "달랏 케이블카",
+          "note": "Bản dịch đầy đủ nằm trong data/place-content.js và data/international-guide.js."
+        },
+        "zh-Hans": {
+          "name": "大叻缆车",
+          "note": "Bản dịch đầy đủ nằm trong data/place-content.js và data/international-guide.js."
+        }
+      }
+    }
+  ]
+}

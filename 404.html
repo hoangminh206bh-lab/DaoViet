@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1026">
+  <title>Không tìm thấy trang · Dạo Việt</title>
+  <meta name="description" content="Trang bạn tìm không còn ở địa chỉ này. Quay về trang chủ Dạo Việt hoặc chọn Đà Lạt, Vũng Tàu để đi tiếp.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="icon" href="images/brand/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="images/brand/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="images/brand/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: dark; --ink:#0b1026; --paper:#eef2ff; --muted:#b5c0df; --gold:#f6c453; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 32px 20px;
+      background: radial-gradient(120% 90% at 20% 0%, #18244a 0%, var(--ink) 58%, #060a19 100%);
+      color: var(--paper); font-family: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      line-height: 1.65;
+    }
+    main { width: min(620px, 100%); }
+    .brand { display: inline-flex; align-items: baseline; gap: 8px; letter-spacing: .22em;
+      font-size: 13px; text-transform: uppercase; color: var(--gold); text-decoration: none; }
+    .code { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(64px, 16vw, 112px);
+      line-height: 1; margin: 18px 0 0; color: var(--gold); }
+    h1 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(26px, 5vw, 38px);
+      line-height: 1.2; margin: 10px 0 12px; font-weight: 700; }
+    p { margin: 0 0 22px; color: var(--muted); max-width: 46ch; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 20px;
+      border-radius: 999px; border: 1px solid rgba(238,242,255,.28); color: var(--paper);
+      text-decoration: none; font-weight: 500; }
+    .btn--primary { background: var(--gold); border-color: var(--gold); color: #201704; font-weight: 600; }
+    .btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+    .links { display: flex; flex-wrap: wrap; gap: 6px 18px; padding-top: 18px;
+      border-top: 1px solid rgba(238,242,255,.14); font-size: 14px; }
+    .links a { color: var(--muted); text-decoration: none; border-bottom: 1px solid transparent; }
+    .links a:hover { color: var(--paper); border-color: var(--gold); }
+    .skip-link { position: absolute; left: -9999px; }
+    .skip-link:focus { left: 16px; top: 16px; background: var(--gold); color: #201704;
+      padding: 10px 16px; border-radius: 8px; z-index: 10; }
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#not-found">Bỏ qua điều hướng</a>
+<main id="not-found">
+  <a class="brand" href="index.html" data-root="index.html">Dạo Việt</a>
+  <p class="code" aria-hidden="true">404</p>
+  <h1>Trang này không còn ở đây</h1>
+  <p>Đường dẫn có thể đã đổi tên hoặc bị gõ thiếu. Bạn quay về trang chủ, hoặc chọn một vùng đất để đi tiếp.</p>
+  <div class="actions">
+    <a class="btn btn--primary" href="index.html" data-root="index.html">Về trang chủ <span aria-hidden="true">→</span></a>
+    <a class="btn" href="dalat.html" data-root="dalat.html">Đà Lạt</a>
+    <a class="btn" href="vung-tau.html" data-root="vung-tau.html">Vũng Tàu</a>
+  </div>
+  <nav class="links" aria-label="Đi tiếp">
+    <a href="lap-ke-hoach.html" data-root="lap-ke-hoach.html">Lên kế hoạch chuyến đi</a>
+    <a href="dalat-3d.html" data-root="dalat-3d.html">Tour 3D Đà Lạt</a>
+    <a href="international.html" data-root="international.html">International guide</a>
+    <a href="lienhe.html" data-root="lienhe.html">Liên hệ</a>
+  </nav>
+</main>
+<script>
+  /* GitHub Pages phục vụ trang này cho mọi đường dẫn sai, kể cả đường dẫn sâu
+     (/DaoViet/dia-danh/.../sai). Tính lại gốc site để liên kết tương đối vẫn đúng. */
+  (function () {
+    var marker = '/DaoViet/';
+    var at = location.pathname.indexOf(marker);
+    var root = at >= 0 ? location.pathname.slice(0, at + marker.length) : new URL('.', location.href).pathname;
+    document.querySelectorAll('a[data-root]').forEach(function (a) {
+      a.setAttribute('href', root + a.getAttribute('data-root'));
+    });
+  })();
+</script>
+</body>
+</html>

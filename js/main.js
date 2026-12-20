@@ -51,9 +51,12 @@
     };
   }
   var tourStops = window.DA_LAT_TOUR_STOPS || [];
+  /* Bỏ địa danh đánh dấu tour:false (chưa có cảnh 3D) khỏi hành trình 3D;
+     danh sách, tìm kiếm và trang chi tiết vẫn có đủ. */
+  var TOURABLE = DATASET.filter(function (p) { return p && p.tour !== false; });
   var LANDMARKS = (tourStops.length
     ? tourStops.map(function (stop) { return BY_STOP[stop]; }).filter(Boolean)
-    : DATASET).map(landmarkFromPlace);
+    : TOURABLE).map(landmarkFromPlace);
 
   // Không để trình duyệt tự khôi phục vị trí cuộn cũ khi mở lại trang
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';

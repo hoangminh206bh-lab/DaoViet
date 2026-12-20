@@ -21,10 +21,10 @@ for (const file of ['data/dalat.js', 'data/vung-tau.js', 'js/home-catalog.js']) 
 const catalog = browserWindow.DAO_VIET_HOME_CATALOG;
 assert.ok(catalog.isReady(), 'existing region scripts should satisfy the catalog without reloading');
 const places = Array.from(catalog.getPlaces());
-assert.equal(places.length, 23);
+assert.equal(places.length, 35);
 assert.deepEqual(Array.from(catalog.regionIds), REGION_IDS);
-assert.equal(places.filter((place) => place.regionId === 'dalat').length, 15);
-assert.equal(places.filter((place) => place.regionId === 'vung-tau').length, 8);
+assert.equal(places.filter((place) => place.regionId === 'dalat').length, 21);
+assert.equal(places.filter((place) => place.regionId === 'vung-tau').length, 14);
 for (const place of places) {
   assert.ok(place.recommendationReason, `${place.key} should expose its own reason`);
   assert.ok(place.image?.file && place.image?.sourceUrl, `${place.key} should use a credited approved image`);
@@ -68,7 +68,9 @@ for (let mask = 1; mask < (1 << EXPECTED_INTERESTS.length); mask++) {
 assert.equal(oracleCases, 189, 'must test all 63 non-empty interest combinations against all 3 region filters');
 assert.deepEqual(core.rankPlaces(places, [], 'all'), [], 'no selected interests should return no results');
 assert.deepEqual(core.rankPlaces(places, ['unknown-tag'], 'all'), [], 'unknown tags should not match');
-assert.deepEqual(core.rankPlaces(places, ['am-thuc'], 'vung-tau'), [], 'Vung Tau + food legitimately has no tagged destinations');
+// Gói 03: Xóm chài Long Sơn là điểm duy nhất của Vũng Tàu mang tag am-thuc (nhà bè, nghề nuôi thủy sản).
+assert.deepEqual(core.rankPlaces(places, ['am-thuc'], 'vung-tau').map((place) => place.id), ['xom-chai-long-son'], 'Vung Tau + food resolves only to the Long Son fishing hamlet');
+assert.deepEqual(core.rankPlaces(places, ['vui-choi'], 'dalat'), [], 'Da Lat + play legitimately has no tagged destinations');
 
 const sameIdDifferentRegion = [
   { key: 'dalat:shared-stop', id: 'shared-stop', regionId: 'dalat', name: 'Biển Xanh', interests: ['chup-anh'] },

@@ -1,8 +1,8 @@
 # Dạo Việt — Đi chậm, nhìn kỹ từng vùng đất
 
 Website giới thiệu các vùng đất Việt Nam qua trang tổng quan, trang chi tiết và tour 3D.
-Hiện có hai vùng đất: **Đà Lạt** (15 địa danh, 4 nhóm) và **Vũng Tàu** (8 địa danh, 3 nhóm).
-Tổng cộng 23 địa danh. Hà Giang chưa mở.
+Hiện có hai vùng đất: **Đà Lạt** (21 địa danh, 4 nhóm) và **Vũng Tàu** (14 địa danh, 5 nhóm).
+Tổng cộng 35 địa danh; 15 điểm trong tour 3D Đà Lạt và 11 điểm trên bản đồ ảnh Vũng Tàu giữ nguyên. Hà Giang chưa mở.
 
 Website là trang tĩnh HTML/CSS/JavaScript thuần, không có bước đóng gói. Các trang chi tiết
 được sinh từ dữ liệu bằng script; khi đổi dữ liệu cần chạy lại script (xem bên dưới).
@@ -47,9 +47,9 @@ vì tour 3D và dữ liệu được tải bằng JavaScript.
 ## Kiểm tra và sinh trang
 
 ```bash
-node scripts/check-vung-tau-data.js       # kiểm dữ liệu Vũng Tàu (8 địa danh, nguồn, ghi công)
-node scripts/check-destinations-count.cjs # đếm 23 địa danh và nhóm từ dữ liệu thật
-node scripts/check-personalization-data.cjs # kiểm 23 lý do, ảnh và sáu ID sở thích chung
+node scripts/check-vung-tau-data.js       # kiểm dữ liệu Vũng Tàu (14 địa danh, nguồn, ghi công)
+node scripts/check-destinations-count.cjs # đếm 35 địa danh và nhóm từ dữ liệu thật
+node scripts/check-personalization-data.cjs # kiểm 35 lý do, ảnh và bảy ID sở thích chung
 node scripts/test-personalization.cjs    # oracle 189 tổ hợp + kiểm lưu trạng thái cục bộ
 node scripts/test-personalization-history.cjs # Back/Forward, reload, menu mobile, yêu thích và focus theo từng entry
 node scripts/test-home-region-fallback.cjs # JS tắt + chặn riêng từng tệp dữ liệu vùng đất
@@ -73,7 +73,7 @@ DV_BASE_URL=http://127.0.0.1:4189/ CHROME_BIN=/duong/dan/chromium node scripts/q
 DV_BASE_URL=http://127.0.0.1:4189/ CHROME_BIN=/duong/dan/chromium node scripts/qa-coastal-browser.cjs
 ```
 
-`qa-dalat-3d-browser.cjs` kiểm tra tour 3D (15 địa danh, chấm/`aria-current`/bộ chọn, bấm chấm, cuộn tay, phím mũi tên, vuốt cảm ứng, reduced-motion, WebGL và nhánh không WebGL, tắt JavaScript, bốn nhóm, sáu kích thước màn hình). `qa-site-browser.cjs` mở toàn bộ 30 URL trong sitemap ở desktop và mobile, kiểm tra lỗi JavaScript, 404 nội bộ, tràn ngang, planner 23 địa danh, handoff và luồng yêu thích. Kết quả kiểm thử tĩnh không thay thế các script này.
+`qa-dalat-3d-browser.cjs` kiểm tra tour 3D (15 địa danh, chấm/`aria-current`/bộ chọn, bấm chấm, cuộn tay, phím mũi tên, vuốt cảm ứng, reduced-motion, WebGL và nhánh không WebGL, tắt JavaScript, bốn nhóm, sáu kích thước màn hình). `qa-site-browser.cjs` mở toàn bộ 42 URL trong sitemap ở desktop và mobile, kiểm tra lỗi JavaScript, 404 nội bộ, tràn ngang, planner 35 địa danh, handoff và luồng yêu thích. Kết quả kiểm thử tĩnh không thay thế các script này.
 
 ## Biểu mẫu liên hệ
 

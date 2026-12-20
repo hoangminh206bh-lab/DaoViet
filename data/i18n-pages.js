@@ -80,7 +80,7 @@
       'Đo chim bay': 'Measure straight-line', 'Gợi ý thứ tự sơ bộ': 'Suggest a rough order',
       'Mở Google Maps': 'Open Google Maps', 'Áp dụng thứ tự sơ bộ': 'Apply the rough order',
       'Chia sẻ tóm tắt': 'Share a summary', 'In lịch': 'Print plan', 'Tải JSON': 'Download JSON',
-      'Thêm địa danh & yêu thích': 'Add places & favorites', '23 địa danh': '23 places',
+      'Thêm địa danh & yêu thích': 'Add places & favorites', '35 địa danh': '35 places',
       'Chọn điểm dừng': 'Choose a stop',
       'Thêm điểm vào ngày đang chọn. Thứ tự do bạn sắp xếp.':
         'Adds to the selected day. You decide the order.',
@@ -168,8 +168,8 @@
         'to send feedback and see the status after sending.',
 
       /* bản đồ ảnh */
-      'Bản đồ ảnh · 8 địa danh': 'Photo map · 8 places',
-      'Một không gian, tám điểm dừng': 'One scene, eight stops',
+      'Bản đồ ảnh · 5 điểm đã đối chiếu': 'Photo map · 5 verified spots',
+      'Một không gian, năm điểm dừng': 'One scene, five stops',
       'Toàn cảnh': 'Overview',
       'Tất cả (8)': 'All (8)',
       'Biển và dạo phố (3)': 'Sea & town walks (3)',
@@ -185,6 +185,7 @@
     },
 
     'zh-Hans': {
+      'Núi, đồi chè, ba thác, thung lũng, hồ rừng, vườn hoa và tuyến cáp treo qua tán thông.': '山峦、茶园、三道瀑布、山谷、林中湖、花园，以及穿越松林的缆车。',
       'Bỏ qua điều hướng, đến Lên kế hoạch chuyến đi': '跳过导航，前往规划行程',
       'Lưu trên thiết bị này': '保存在此设备',
       'LÊN KẾ HOẠCH': '规划', 'chuyến đi': '你的旅程',
@@ -240,7 +241,7 @@
         '按住 Ctrl（Windows/Linux）或 Command（Mac）可多选。顺序仍由你安排。',
       'Mở Google Maps': '打开 Google 地图', 'Áp dụng thứ tự sơ bộ': '应用初步顺序',
       'Chia sẻ tóm tắt': '分享摘要', 'In lịch': '打印行程', 'Tải JSON': '下载 JSON',
-      'Thêm địa danh & yêu thích': '添加地点与收藏', '23 địa danh': '23 个地点',
+      'Thêm địa danh & yêu thích': '添加地点与收藏', '35 địa danh': '35 个地点',
       'Chọn điểm dừng': '选择停留点',
       'Thêm điểm vào ngày đang chọn. Thứ tự do bạn sắp xếp.':
         '加入所选日期。顺序由你安排。',
@@ -310,8 +311,8 @@
       'trang liên hệ': '联系页面',
       'để gửi phản hồi và xem trạng thái sau khi bấm gửi.':
         '发送留言并查看发送后的状态。',
-      'Bản đồ ảnh · 8 địa danh': '图片地图 · 8 个地点',
-      'Một không gian, tám điểm dừng': '一个场景，八个停留点',
+      'Bản đồ ảnh · 5 điểm đã đối chiếu': '图片地图 · 5 个已核对地点',
+      'Một không gian, năm điểm dừng': '一个场景，五个停留点',
       'Toàn cảnh': '全景',
       'Tất cả (8)': '全部（8）',
       'Biển và dạo phố (3)': '海边与街区漫步（3）',
@@ -396,7 +397,7 @@
       'Đo chim bay': '직선 거리 측정', 'Gợi ý thứ tự sơ bộ': '대략 순서 제안',
       'Mở Google Maps': 'Google 지도 열기', 'Áp dụng thứ tự sơ bộ': '대략 순서 적용',
       'Chia sẻ tóm tắt': '요약 공유', 'In lịch': '일정 인쇄', 'Tải JSON': 'JSON 내려받기',
-      'Thêm địa danh & yêu thích': '장소와 즐겨찾기 추가', '23 địa danh': '장소 23곳',
+      'Thêm địa danh & yêu thích': '장소와 즐겨찾기 추가', '35 địa danh': '장소 35곳',
       'Chọn điểm dừng': '장소 고르기',
       'Thêm điểm vào ngày đang chọn. Thứ tự do bạn sắp xếp.':
         '선택한 날짜에 추가됩니다. 순서는 직접 정하세요.',
@@ -482,8 +483,8 @@
       'để gửi phản hồi và xem trạng thái sau khi bấm gửi.':
         '메시지를 보내고 전송 후 상태를 확인하세요.',
 
-      'Bản đồ ảnh · 8 địa danh': '사진 지도 · 장소 8곳',
-      'Một không gian, tám điểm dừng': '하나의 장면, 여덟 곳',
+      'Bản đồ ảnh · 5 điểm đã đối chiếu': '사진 지도 · 확인된 장소 5곳',
+      'Một không gian, năm điểm dừng': '하나의 장면, 다섯 곳',
       'Toàn cảnh': '전체 보기',
       'Tất cả (8)': '전체 (8)',
       'Biển và dạo phố (3)': '바다와 시내 산책 (3)',
@@ -553,7 +554,7 @@
         'Ctrl（Windows/Linux）または Command（Mac）で複数選べます。順番は自分で決められます。',
       'Mở Google Maps': 'Google マップを開く', 'Áp dụng thứ tự sơ bộ': 'その順番を適用',
       'Chia sẻ tóm tắt': '概要を共有', 'In lịch': '旅程を印刷', 'Tải JSON': 'JSON を保存',
-      'Thêm địa danh & yêu thích': 'スポットとお気に入りを追加', '23 địa danh': '23 か所',
+      'Thêm địa danh & yêu thích': 'スポットとお気に入りを追加', '35 địa danh': '35 か所',
       'Chọn điểm dừng': '立ち寄り先を選ぶ',
       'Thêm điểm vào ngày đang chọn. Thứ tự do bạn sắp xếp.':
         '選択中の日に追加します。順番は自分で決められます。',
@@ -621,8 +622,8 @@
       'trang liên hệ': 'お問い合わせページ',
       'để gửi phản hồi và xem trạng thái sau khi bấm gửi.':
         'を開いて意見を送り、送信後の状態を確認してください。',
-      'Bản đồ ảnh · 8 địa danh': '写真マップ · 8 か所',
-      'Một không gian, tám điểm dừng': 'ひとつの景色、8つの立ち寄り先',
+      'Bản đồ ảnh · 5 điểm đã đối chiếu': '写真マップ · 確認済み 5 か所',
+      'Một không gian, năm điểm dừng': 'ひとつの景色、5つの立ち寄り先',
       'Toàn cảnh': '全体表示',
       'Tất cả (8)': 'すべて（8）',
       'Biển và dạo phố (3)': '海と街歩き（3）',
@@ -689,6 +690,7 @@
       'Trang chi tiết:': '详情页：',
     },
     'ja': {
+      'Núi, đồi chè, ba thác, thung lũng, hồ rừng, vườn hoa và tuyến cáp treo qua tán thông.': '山、茶畑、三つの滝、渓谷、森の湖、花の庭、そして松林の上を通るロープウェイ。',
       'Cần bật JavaScript để dùng công cụ này. Trang khám phá địa danh vẫn dùng được từ trang chủ.': 'このツールには JavaScript が必要です。ホームからスポットは引き続き見られます。',
       'BƯỚC 1': 'ステップ 1',
       'BƯỚC 2 · TUỲ CHỌN': 'ステップ 2 · 任意',
@@ -857,17 +859,21 @@
       'Biển và dạo phố': 'Sea and town walks',
       'Cảnh quan và khám phá': 'Landscape and discovery',
       'Văn hóa và di sản': 'Culture and heritage',
+      'Vui chơi và giải trí': 'Play and entertainment',
+      'Vui chơi, giải trí': 'Play and entertainment',
+      'Ẩm thực và đời sống địa phương': 'Food and local life',
+      'Ẩm thực và đời sống': 'Food and local life',
       'Chọn nhóm để lọc. Một địa danh có thể thuộc nhiều nhóm.':
         'Filter by theme. A place can belong to more than one.',
       'DẠO VIỆT · HIGHLANDS': 'DẠO VIỆT · HIGHLANDS',
       'DẠO VIỆT · THÀNH PHỐ BIỂN': 'DẠO VIỆT · COASTAL CITY',
-      'Xem 15 địa danh': 'See 15 places',
-      'Xem 8 địa danh': 'See 8 places',
-      '15 địa danh Đà Lạt': '15 places in Da Lat',
-      '8 địa danh Vũng Tàu': '8 places in Vung Tau',
-      '15 địa danh · 4 nhóm trải nghiệm': '15 places · 4 experience themes',
-      '8 địa danh · 3 nhóm trải nghiệm': '8 places · 3 experience themes',
-      'Bản đồ 8 điểm': 'Map of the 8 places'
+      'Xem 21 địa danh': 'See 21 places',
+      'Xem 14 địa danh': 'See 14 places',
+      '21 địa danh Đà Lạt': '21 places in Da Lat',
+      '14 địa danh Vũng Tàu': '14 places in Vung Tau',
+      '21 địa danh · 4 nhóm trải nghiệm': '21 places · 4 experience themes',
+      '14 địa danh · 5 nhóm trải nghiệm': '14 places · 5 experience themes',
+      'Bản đồ ảnh': 'Photo map'
     },
     'zh-Hans': {
       'Bản dịch biên tập': '编辑译文',
@@ -894,17 +900,21 @@
       'Biển và dạo phố': '海边与街区漫步',
       'Cảnh quan và khám phá': '景观与探索',
       'Văn hóa và di sản': '文化与遗产',
+      'Vui chơi và giải trí': '游乐与娱乐',
+      'Vui chơi, giải trí': '游乐与娱乐',
+      'Ẩm thực và đời sống địa phương': '饮食与本地生活',
+      'Ẩm thực và đời sống': '饮食与本地生活',
       'Chọn nhóm để lọc. Một địa danh có thể thuộc nhiều nhóm.':
         '按主题筛选。一个地点可以属于多个主题。',
       'DẠO VIỆT · HIGHLANDS': 'DẠO VIỆT · 高原',
       'DẠO VIỆT · THÀNH PHỐ BIỂN': 'DẠO VIỆT · 海滨城市',
-      'Xem 15 địa danh': '查看 15 个地点',
-      'Xem 8 địa danh': '查看 8 个地点',
-      '15 địa danh Đà Lạt': '大叻 15 个地点',
-      '8 địa danh Vũng Tàu': '头顿 8 个地点',
-      '15 địa danh · 4 nhóm trải nghiệm': '15 个地点 · 4 个体验主题',
-      '8 địa danh · 3 nhóm trải nghiệm': '8 个地点 · 3 个体验主题',
-      'Bản đồ 8 điểm': '8 个地点的地图'
+      'Xem 21 địa danh': '查看 21 个地点',
+      'Xem 14 địa danh': '查看 14 个地点',
+      '21 địa danh Đà Lạt': '大叻 21 个地点',
+      '14 địa danh Vũng Tàu': '头顿 14 个地点',
+      '21 địa danh · 4 nhóm trải nghiệm': '21 个地点 · 4 个体验主题',
+      '14 địa danh · 5 nhóm trải nghiệm': '14 个地点 · 5 个体验主题',
+      'Bản đồ ảnh': '图片地图'
     },
     ko: {
       'Bản dịch biên tập': '편집 번역',
@@ -929,17 +939,21 @@
       'Biển và dạo phố': '바다와 시내 산책',
       'Cảnh quan và khám phá': '풍경과 탐험',
       'Văn hóa và di sản': '문화와 유산',
+      'Vui chơi và giải trí': '놀이와 여가',
+      'Vui chơi, giải trí': '놀이와 여가',
+      'Ẩm thực và đời sống địa phương': '음식과 지역 생활',
+      'Ẩm thực và đời sống': '음식과 지역 생활',
       'Chọn nhóm để lọc. Một địa danh có thể thuộc nhiều nhóm.':
         '테마로 걸러 보세요. 한 장소가 여러 테마에 속할 수 있습니다.',
       'DẠO VIỆT · HIGHLANDS': 'DẠO VIỆT · 고원',
       'DẠO VIỆT · THÀNH PHỐ BIỂN': 'DẠO VIỆT · 해안 도시',
-      'Xem 15 địa danh': '장소 15곳 보기',
-      'Xem 8 địa danh': '장소 8곳 보기',
-      '15 địa danh Đà Lạt': '달랏 장소 15곳',
-      '8 địa danh Vũng Tàu': '붕따우 장소 8곳',
-      '15 địa danh · 4 nhóm trải nghiệm': '장소 15곳 · 체험 테마 4가지',
-      '8 địa danh · 3 nhóm trải nghiệm': '장소 8곳 · 체험 테마 3가지',
-      'Bản đồ 8 điểm': '8곳 지도'
+      'Xem 21 địa danh': '장소 21곳 보기',
+      'Xem 14 địa danh': '장소 14곳 보기',
+      '21 địa danh Đà Lạt': '달랏 장소 21곳',
+      '14 địa danh Vũng Tàu': '붕따우 장소 14곳',
+      '21 địa danh · 4 nhóm trải nghiệm': '장소 21곳 · 체험 테마 4가지',
+      '14 địa danh · 5 nhóm trải nghiệm': '장소 14곳 · 체험 테마 5가지',
+      'Bản đồ ảnh': '사진 지도'
     },
     ja: {
       'Bản dịch biên tập': '編集された翻訳',
@@ -964,17 +978,21 @@
       'Biển và dạo phố': '海と街歩き',
       'Cảnh quan và khám phá': '景観と発見',
       'Văn hóa và di sản': '文化と遺産',
+      'Vui chơi và giải trí': '遊びと娯楽',
+      'Vui chơi, giải trí': '遊びと娯楽',
+      'Ẩm thực và đời sống địa phương': '食と地域の暮らし',
+      'Ẩm thực và đời sống': '食と地域の暮らし',
       'Chọn nhóm để lọc. Một địa danh có thể thuộc nhiều nhóm.':
         'テーマで絞り込めます。ひとつの場所が複数のテーマに属することもあります。',
       'DẠO VIỆT · HIGHLANDS': 'DẠO VIỆT · 高原',
       'DẠO VIỆT · THÀNH PHỐ BIỂN': 'DẠO VIỆT · 海辺の町',
-      'Xem 15 địa danh': '15 か所を見る',
-      'Xem 8 địa danh': '8 か所を見る',
-      '15 địa danh Đà Lạt': 'ダラットの 15 か所',
-      '8 địa danh Vũng Tàu': 'ブンタウの 8 か所',
-      '15 địa danh · 4 nhóm trải nghiệm': '15 か所 · 4 つの体験テーマ',
-      '8 địa danh · 3 nhóm trải nghiệm': '8 か所 · 3 つの体験テーマ',
-      'Bản đồ 8 điểm': '8 か所の地図'
+      'Xem 21 địa danh': '21 か所を見る',
+      'Xem 14 địa danh': '14 か所を見る',
+      '21 địa danh Đà Lạt': 'ダラットの 21 か所',
+      '14 địa danh Vũng Tàu': 'ブンタウの 14 か所',
+      '21 địa danh · 4 nhóm trải nghiệm': '21 か所 · 4 つの体験テーマ',
+      '14 địa danh · 5 nhóm trải nghiệm': '14 か所 · 5 つの体験テーマ',
+      'Bản đồ ảnh': '写真マップ'
     }
   };
   for (const code of Object.keys(extra)) Object.assign(base.strings[code] || (base.strings[code] = {}), extra[code]);
@@ -985,6 +1003,7 @@
   if (!base || !base.strings) return;
   const extra = {
     'en': {
+      'Núi, đồi chè, ba thác, thung lũng, hồ rừng, vườn hoa và tuyến cáp treo qua tán thông.': 'Mountains, tea hills, three waterfalls, a valley, a forest lake, a flower garden and a cable car above the pine canopy.',
       'Bạn vừa gửi hoặc thử gửi quá nhanh. Vui lòng chờ vài giây rồi thử lại; nội dung vẫn được giữ.': 'Your last message went out (or was tried) too quickly. Wait a few seconds and try again; your text is kept.',
       'Chưa thể gửi phản hồi. Hãy sao chép nội dung trước khi tải lại trang rồi thử lại.': 'I could not send the feedback. Copy your text before reloading, then try again.',
       'Chưa thể xác nhận phản hồi đã được gửi. Nội dung vẫn được giữ. Hãy chờ một lúc trước khi thử lại để tránh gửi trùng.': 'The message could not be confirmed as sent. Your text is kept. Wait a moment before retrying to avoid duplicates.',
@@ -1023,6 +1042,7 @@
       '♥ Đã lưu': '♥ 已保存',
     },
     'ko': {
+      'Núi, đồi chè, ba thác, thung lũng, hồ rừng, vườn hoa và tuyến cáp treo qua tán thông.': '산, 차밭, 세 개의 폭포, 계곡, 숲속 호수, 꽃 정원과 소나무 숲 위를 지나는 케이블카.',
       'Bạn vừa gửi hoặc thử gửi quá nhanh. Vui lòng chờ vài giây rồi thử lại; nội dung vẫn được giữ.': '너무 빠르게 보냈습니다. 몇 초 뒤 다시 시도하세요. 내용은 유지됩니다.',
       'Chưa thể gửi phản hồi. Hãy sao chép nội dung trước khi tải lại trang rồi thử lại.': '의견을 보내지 못했습니다. 내용을 복사한 뒤 새로 고침하고 다시 시도하세요.',
       'Chưa thể xác nhận phản hồi đã được gửi. Nội dung vẫn được giữ. Hãy chờ một lúc trước khi thử lại để tránh gửi trùng.': '전송 여부를 확인하지 못했습니다. 내용은 유지됩니다. 중복을 피하려면 잠시 뒤 다시 시도하세요.',
@@ -1741,7 +1761,7 @@
  "Rừng thông trong sương, hồ giữa phố và những con dốc để dạo theo nhịp riêng.": "Pine forest in the mist, a lake in the middle of town and slopes to walk at your own pace.",
  "Hoàng hôn trên biển, dải phản chiếu và những mỏm đá bên bờ phố biển.": "Sunset over the sea, reflected light and rocky outcrops beside a seaside town.",
  "Lựa chọn chỉ lưu trên trình duyệt của bạn; Dạo Việt không gửi sở thích hay yêu thích đi nơi khác.": "Your choices stay in this browser only; Dạo Việt does not send your interests or favourites anywhere.",
- "Ảnh flycam thật của bán đảo Vũng Tàu. Năm địa danh đã đối chiếu trên ảnh; ba địa danh còn lại mở ngay từ danh sách vì chưa xác định được trên các góc ảnh hiện có.": "A real flycam photo of the Vũng Tàu peninsula. Five places have been checked against the image; the other three open straight from the list because they could not be located in the available angles.",
+ "Ảnh flycam thật của bán đảo Vũng Tàu. Năm địa danh đã đối chiếu trên ảnh; chín địa danh còn lại mở ngay từ danh sách vì chưa xác định được trên các góc ảnh hiện có.": "A real flycam photo of the Vũng Tàu peninsula. Five places have been checked against the image; the other nine open straight from the list because they could not be located in the available angles.",
  "⤢ Toàn cảnh": "⤢ Full view",
  "Giấy phép Pexels": "Pexels licence",
  "Bãi Sau nhìn về Núi Nhỏ": "Bãi Sau looking towards Núi Nhỏ",
@@ -1767,7 +1787,7 @@
  "Rừng thông trong sương, hồ giữa phố và những con dốc để dạo theo nhịp riêng.": "雾中的松林、城中的湖，还有可以按自己步调漫步的坡道。",
  "Hoàng hôn trên biển, dải phản chiếu và những mỏm đá bên bờ phố biển.": "海上落日、倒映的光带，以及海滨城镇岸边的礁石。",
  "Lựa chọn chỉ lưu trên trình duyệt của bạn; Dạo Việt không gửi sở thích hay yêu thích đi nơi khác.": "你的选择只保存在本浏览器；Dạo Việt 不会把兴趣或收藏发送到别处。",
- "Ảnh flycam thật của bán đảo Vũng Tàu. Năm địa danh đã đối chiếu trên ảnh; ba địa danh còn lại mở ngay từ danh sách vì chưa xác định được trên các góc ảnh hiện có.": "这是一张头顿半岛的真实航拍图。五个地点已在图上核对位置；另外三个因现有角度无法确认，可直接从列表打开。",
+ "Ảnh flycam thật của bán đảo Vũng Tàu. Năm địa danh đã đối chiếu trên ảnh; chín địa danh còn lại mở ngay từ danh sách vì chưa xác định được trên các góc ảnh hiện có.": "这是一张头顿半岛的真实航拍图。五个地点已在图上核对位置；另外九个因现有角度无法确认，可直接从列表打开。",
  "⤢ Toàn cảnh": "⤢ 全景",
  "Giấy phép Pexels": "Pexels 许可",
  "Bãi Sau nhìn về Núi Nhỏ": "后滩望向小山",
@@ -1793,7 +1813,7 @@
  "Rừng thông trong sương, hồ giữa phố và những con dốc để dạo theo nhịp riêng.": "안개 낀 소나무 숲, 도심의 호수, 그리고 자기 속도로 걸을 수 있는 비탈길.",
  "Hoàng hôn trên biển, dải phản chiếu và những mỏm đá bên bờ phố biển.": "바다 위 노을과 반사된 빛, 해안 마을 가장자리의 바위들.",
  "Lựa chọn chỉ lưu trên trình duyệt của bạn; Dạo Việt không gửi sở thích hay yêu thích đi nơi khác.": "선택은 이 브라우저에만 저장되며, Dạo Việt은 관심사나 즐겨찾기를 다른 곳으로 보내지 않습니다.",
- "Ảnh flycam thật của bán đảo Vũng Tàu. Năm địa danh đã đối chiếu trên ảnh; ba địa danh còn lại mở ngay từ danh sách vì chưa xác định được trên các góc ảnh hiện có.": "붕따우 반도의 실제 드론 항공 사진입니다. 다섯 곳은 사진에서 위치를 대조했고, 나머지 세 곳은 현재 각도에서 확인할 수 없어 목록에서 바로 열 수 있습니다.",
+ "Ảnh flycam thật của bán đảo Vũng Tàu. Năm địa danh đã đối chiếu trên ảnh; chín địa danh còn lại mở ngay từ danh sách vì chưa xác định được trên các góc ảnh hiện có.": "붕따우 반도의 실제 드론 항공 사진입니다. 다섯 곳은 사진에서 위치를 대조했고, 나머지 아홉 곳은 현재 각도에서 확인할 수 없어 목록에서 바로 열 수 있습니다.",
  "⤢ Toàn cảnh": "⤢ 전체 보기",
  "Giấy phép Pexels": "Pexels 라이선스",
  "Bãi Sau nhìn về Núi Nhỏ": "작은 산을 바라보는 바이사우",
@@ -1819,7 +1839,7 @@
  "Rừng thông trong sương, hồ giữa phố và những con dốc để dạo theo nhịp riêng.": "霧の松林、町の真ん中の湖、そして自分の歩幅で歩ける坂道。",
  "Hoàng hôn trên biển, dải phản chiếu và những mỏm đá bên bờ phố biển.": "海に沈む夕日と反射する光、海辺の町の岸辺の岩。",
  "Lựa chọn chỉ lưu trên trình duyệt của bạn; Dạo Việt không gửi sở thích hay yêu thích đi nơi khác.": "選択はこのブラウザにだけ保存され、Dạo Việt が興味やお気に入りを外部へ送ることはありません。",
- "Ảnh flycam thật của bán đảo Vũng Tàu. Năm địa danh đã đối chiếu trên ảnh; ba địa danh còn lại mở ngay từ danh sách vì chưa xác định được trên các góc ảnh hiện có.": "ブンタウ半島の実際の空撮写真です。5か所は写真上で位置を照合済み、残る3か所は現有のアングルでは確認できないため一覧から直接開けます。",
+ "Ảnh flycam thật của bán đảo Vũng Tàu. Năm địa danh đã đối chiếu trên ảnh; chín địa danh còn lại mở ngay từ danh sách vì chưa xác định được trên các góc ảnh hiện có.": "ブンタウ半島の実際の空撮写真です。5か所は写真上で位置を照合済み、残る9か所は現有のアングルでは確認できないため一覧から直接開けます。",
  "⤢ Toàn cảnh": "⤢ 全景",
  "Giấy phép Pexels": "Pexels ライセンス",
  "Bãi Sau nhìn về Núi Nhỏ": "小山を望むバイサウ",

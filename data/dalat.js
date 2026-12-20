@@ -1,4 +1,5 @@
-/* Dữ liệu 15 địa danh Đà Lạt (Đợt G). Nội dung biên tập và nguồn đối chiếu ngày 15/12/2026.
+/* Dữ liệu 17 địa danh Đà Lạt. Đợt G: 15 địa danh (đối chiếu 15/12/2026); Gói 01 của Dot bổ sung
+   Bảo tàng Lâm Đồng và Đồi Robin – Cáp treo Đà Lạt (đối chiếu 20/12/2026).
    Ảnh, giấy phép và tác giả giữ nguyên theo bản đã nghiệm thu. Không còn lớp ghi đè nào: mọi trường nằm ở đây. */
 window.DA_LAT_DETAILS = [
   {
@@ -1224,10 +1225,628 @@ window.DA_LAT_DETAILS = [
       "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
       "modification": "Đổi kích thước và chuyển WebP."
     }
+  },
+  {
+    "id": "bao-tang-lam-dong",
+    "stop": "lm-16",
+    "tour": false,
+    "groups": [
+      "culture"
+    ],
+    "name": "Bảo tàng Lâm Đồng",
+    "category": "BẢO TÀNG TỈNH",
+    "subtitle": "Khảo cổ, hiện vật và đời sống các cộng đồng bản địa",
+    "lead": "Một điểm dừng để hiểu Đà Lạt và cao nguyên Lâm Đồng qua khảo cổ, hiện vật và đời sống của các cộng đồng bản địa, thay vì chỉ nhìn thành phố qua biệt thự và rừng thông.",
+    "interests": [
+      "van-hoa",
+      "yen-tinh"
+    ],
+    "recommendationReason": "Trưng bày về người Mạ, Cơho và Churu cho thấy cao nguyên ngoài khung cảnh biệt thự và rừng thông.",
+    "experienceNote": "Dành thời gian đọc thuyết minh; hỏi quy định chụp ảnh ở từng phòng trước khi chụp.",
+    "facts": [
+      "Số 4 Hùng Vương, Đà Lạt",
+      "Giờ mở cửa và giá vé chưa xác minh — hỏi tại quầy"
+    ],
+    "sections": [
+      {
+        "id": "diem-khac-biet",
+        "title": "Tư liệu khảo cổ và văn hóa địa phương",
+        "text": "Tại số 4 Hùng Vương, bảo tàng lưu giữ và giới thiệu các tư liệu khảo cổ, lịch sử và văn hóa địa phương. Các trưng bày về người Mạ, Cơho và Churu là điểm nên đọc kỹ, nhất là nếu đây là lần đầu bạn ghé cao nguyên."
+      },
+      {
+        "id": "cung-nam-phuong",
+        "title": "Cung Nam Phương trong khuôn viên",
+        "text": "Cùng khuôn viên có Cung Nam Phương Hoàng hậu, một điểm tìm hiểu kiến trúc và đời sống khác với Dinh III. Hãy xem đây là phần mở rộng của chuyến ghé bảo tàng, không mặc định các khu trưng bày có cùng lịch mở cửa."
+      },
+      {
+        "id": "goi-y",
+        "title": "Gợi ý tham quan",
+        "text": "Dành thời gian đọc thuyết minh và xem các hiện vật được mở trưng bày. Đây là lựa chọn phù hợp khi không muốn lên đồi hay đi thác. Hỏi hoặc kiểm tra quy định của từng phòng trước khi chụp ảnh; không dùng ảnh tư liệu để mô tả trưng bày hôm nay."
+      },
+      {
+        "id": "nguon",
+        "title": "Nguồn tham khảo",
+        "kind": "sources",
+        "sources": [
+          {
+            "label": "Bảo tàng Lâm Đồng",
+            "publisher": "baotanglamdong.com.vn",
+            "url": "https://baotanglamdong.com.vn/about/lam-dong-museum",
+            "note": "Địa chỉ và chức năng của đơn vị quản lý."
+          },
+          {
+            "label": "Cổng du lịch Lâm Đồng — Bảo tàng Lâm Đồng",
+            "publisher": "visitlamdong.vn",
+            "url": "https://visitlamdong.vn/vi/baotangld",
+            "note": "Nội dung trưng bày."
+          },
+          {
+            "label": "Cung Nam Phương Hoàng hậu — điểm tham quan trong khuôn viên",
+            "publisher": "Sở VHTTDL Lâm Đồng",
+            "url": "https://lamdong.gov.vn/sites/svhttdl/hoatdongdulich/danh-lam-thang-canh/SitePages/Cung-Nam-Phuong-Hoang-hau---Diem-tham-quan-doc-dao-giua-xu-hoa-Da-Lat.aspx",
+            "note": "Tra riêng lịch mở cửa của cung."
+          }
+        ]
+      }
+    ],
+    "image": "images/detail-secondary-2/bao-tang-lam-dong.webp",
+    "imageAlt": "Mặt tiền Bảo tàng Lâm Đồng có biển tên, phía trước là khoảng sân lát đá.",
+    "imageCaption": "Mặt tiền Bảo tàng Lâm Đồng, ảnh tư liệu năm 2011.",
+    "imageCredit": {
+      "author": "Diane Selwyn",
+      "workTitle": "Lam_Dong_Museum_01.JPG",
+      "sourceLabel": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lam_Dong_Museum_01.JPG",
+      "license": "Public domain (PD-self)",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+      "originalWidth": 3072,
+      "originalHeight": 2177,
+      "modification": "Đã chuyển sang WebP và thu nhỏ theo tỷ lệ; không cắt và không phóng to."
+    },
+    "imageWidth": 1600,
+    "imageHeight": 1134,
+    "secondaryImage": "images/detail-secondary/bao-tang-lam-dong.webp",
+    "secondaryImageWidth": 1600,
+    "secondaryImageHeight": 1200,
+    "secondaryImageAlt": "Tòa nhà màu vàng có biển “Nhà trưng bày” trong khuôn viên bảo tàng.",
+    "secondaryImageCaption": "Nhà trưng bày trong khuôn viên bảo tàng, ảnh tư liệu năm 2011.",
+    "secondaryImageCredit": {
+      "author": "Diane Selwyn",
+      "workTitle": "Lam_Dong_Museum_04.JPG",
+      "sourceLabel": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lam_Dong_Museum_04.JPG",
+      "license": "Public domain (PD-self)",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+      "originalWidth": 3072,
+      "originalHeight": 2304,
+      "modification": "Đã chuyển sang WebP và thu nhỏ theo tỷ lệ; không cắt và không phóng to."
+    },
+    "location": {
+      "coordinates": {
+        "latitude": 11.94058,
+        "longitude": 108.4599,
+        "pointType": "area_reference",
+        "sourceIds": [
+          "osm_bao_tang_lam_dong"
+        ],
+        "verification": {
+          "status": "source-backed",
+          "checkedOn": "2026-12-20",
+          "note": "Điểm đại diện OSM node 1152350875 cho khuôn viên bảo tàng; không phải cổng hay quầy vé."
+        }
+      }
+    }
+  },
+  {
+    "id": "cap-treo-da-lat",
+    "stop": "lm-17",
+    "tour": false,
+    "groups": [
+      "nature"
+    ],
+    "name": "Đồi Robin và Cáp treo Đà Lạt",
+    "category": "TUYẾN CÁP TREO NGẮM CẢNH",
+    "subtitle": "2.267 m qua tán thông, từ đồi Robin tới gần Trúc Lâm",
+    "lead": "Từ đồi Robin, tuyến cáp treo vượt qua tán thông để đến ga gần Thiền viện Trúc Lâm. Ghé vì hành trình trên cao, không phải để lặp lại điểm tham quan ở đầu bên kia.",
+    "interests": [
+      "thien-nhien",
+      "chup-anh",
+      "yen-tinh"
+    ],
+    "recommendationReason": "Tầm nhìn từ cabin đổi liên tục giữa rừng thông, sườn đồi và khoảng trời mở của cao nguyên.",
+    "experienceNote": "Chọn hôm trời quang nếu muốn ngắm cảnh; kiểm tra giờ chuyến cuối trên trang đặt vé trước khi lên cabin.",
+    "facts": [
+      "Tuyến dài 2.267 m theo Dalattourist",
+      "Giờ nhận khách và giá vé thay đổi — kiểm tra trang đặt vé"
+    ],
+    "sections": [
+      {
+        "id": "tuyen-cap",
+        "title": "Tuyến cáp và tầm nhìn",
+        "text": "Theo Dalattourist, tuyến dài 2.267 m và có thể đi theo cả hai chiều. Nhìn ra ngoài cabin, cảnh đô thị dần nhường cho sườn đồi, rừng thông và khoảng trời mở; tầm nhìn thay đổi theo mây và sương."
+      },
+      {
+        "id": "ghep-tuyen",
+        "title": "Ghép tuyến và mua vé",
+        "text": "Có thể ghép một chiều cáp treo với tuyến Trúc Lâm–Tuyền Lâm, hoặc mua vé khứ hồi nếu muốn quay lại ga xuất phát. Đây là dịch vụ vận chuyển tham quan, tách khỏi thông tin ghé thiền viện."
+      },
+      {
+        "id": "goi-y",
+        "title": "Gợi ý tham quan",
+        "text": "Mở trang đặt vé của đơn vị vận hành để kiểm tra giờ nhận khách và chọn đúng loại vé; hai trang chính thức đang công bố khung giờ khác nhau, nhất là giờ nghỉ trưa và chuyến cuối. Nếu muốn ngắm cảnh, chọn hôm trời quang và đừng coi ảnh tư liệu là cam kết tầm nhìn thực tế."
+      },
+      {
+        "id": "nguon",
+        "title": "Nguồn tham khảo",
+        "kind": "sources",
+        "sources": [
+          {
+            "label": "Dalattourist — trải nghiệm cáp treo Đà Lạt",
+            "publisher": "dalattourist.com.vn",
+            "url": "https://dalattourist.com.vn/hoat-dong/cap-treo-da-lat",
+            "note": "Chiều dài, ga đi/đến, cách đi."
+          },
+          {
+            "label": "Dalattourist — vé một chiều và khứ hồi",
+            "publisher": "dalattourist.com.vn",
+            "url": "https://dalattourist.com.vn/dat-ve/buoc1",
+            "note": "Giá và giờ thay đổi; không dùng một mức giá chung."
+          },
+          {
+            "label": "Dalattourist — câu hỏi thường gặp",
+            "publisher": "dalattourist.com.vn",
+            "url": "https://dalattourist.com.vn/faq",
+            "note": "Vị trí ga Robin và liên kết bản đồ của nhà vận hành."
+          }
+        ]
+      }
+    ],
+    "image": "images/detail-secondary-2/cap-treo-da-lat.webp",
+    "imageAlt": "Cabin xanh trên tuyến cáp treo, phía sau là rừng thông và nhà cửa Đà Lạt.",
+    "imageCaption": "Cabin cáp treo phía trên rừng thông Đà Lạt, ảnh tư liệu tháng 1/2011.",
+    "imageCredit": {
+      "author": "Anastasia Zhebyuk",
+      "workTitle": "Cable car, Da Lat.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cable_car%2C_Da_Lat.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "originalWidth": 2000,
+      "originalHeight": 1333,
+      "modification": "Dùng bản 1280 px do Commons cung cấp, chuyển sang WebP; không cắt, không xóa chữ."
+    },
+    "imageWidth": 1280,
+    "imageHeight": 853,
+    "secondaryImage": "images/detail-secondary/cap-treo-da-lat.webp",
+    "secondaryImageAlt": "Nhìn qua cửa cabin xuống rừng thông và sườn đồi, một cabin xanh ở phía dưới.",
+    "secondaryImageCaption": "Nhìn từ cabin cáp treo xuống rừng thông, ảnh tư liệu năm 2012.",
+    "secondaryImageCredit": {
+      "author": "calflier001",
+      "workTitle": "DA_LAT_CABLE_CAR_VIETNAM_JAN_2012_(6968036971).jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:DA_LAT_CABLE_CAR_VIETNAM_JAN_2012_%286968036971%29.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "originalWidth": 3648,
+      "originalHeight": 2736,
+      "modification": "Đã chuyển sang WebP và thu nhỏ theo tỷ lệ; không cắt, giữ nguyên mép cửa cabin."
+    },
+    "secondaryImageWidth": 1280,
+    "secondaryImageHeight": 960,
+    "location": {
+      "mapSearch": "Ga Cáp treo Đồi Robin, Đà Lạt"
+    }
+  },
+  {
+    "id": "thac-prenn",
+    "stop": "lm-18",
+    "tour": false,
+    "groups": [
+      "nature"
+    ],
+    "name": "Thác Prenn",
+    "category": "THÁC VÀ KHU DU LỊCH CHÂN ĐÈO",
+    "subtitle": "Dòng nước qua vách đá ở cửa ngõ phía nam Đà Lạt",
+    "lead": "Dưới chân đèo Prenn, dòng nước trải qua vách đá và rừng cây tạo nên một khoảng dừng khác với những con phố trên cao nguyên.",
+    "facts": [
+      "Khu vực chân đèo Prenn, Lâm Đồng",
+      "Giờ mở cửa và giá vé có nguồn chưa thống nhất — kiểm tra trước khi đi"
+    ],
+    "sections": [
+      {
+        "id": "diem-khac-biet",
+        "title": "Điểm khác biệt",
+        "text": "Thác nằm ở cửa ngõ phía nam Đà Lạt, gần chân đèo Prenn. Cảnh nước đổ qua vách đá rộng là điểm chính để quan sát, chụp ảnh và cảm nhận địa hình cao nguyên."
+      },
+      {
+        "id": "den-au-lac",
+        "title": "Đền thờ Âu Lạc trong khu vực",
+        "text": "Trong khu vực còn có Đền thờ Âu Lạc, gắn với hoạt động tưởng niệm các Vua Hùng. Đây là một góc văn hóa bổ sung, không nên nhầm với các khu vui chơi hay dịch vụ nghỉ dưỡng."
+      },
+      {
+        "id": "goi-y",
+        "title": "Gợi ý tham quan",
+        "text": "Nên dành một chặng riêng để ngắm thác, chọn khu vực và lối tham quan được phép mở. Không coi ảnh năm 2015 là hiện trạng của khu du lịch hôm nay. Kiểm tra thông báo của đơn vị quản lý trước khi khởi hành; giờ, vé và lối vào có thể thay đổi. Có thể cân nhắc ghép với một điểm ở phía nam Đà Lạt, nhưng hãy kiểm tra đường đi thực tế."
+      },
+      {
+        "id": "nguon",
+        "title": "Nguồn tham khảo",
+        "kind": "sources",
+        "sources": [
+      {
+        "label": "Cổng du lịch Đà Lạt",
+        "publisher": "dalat.vn",
+        "url": "https://dalat.vn/en/thacprenn",
+        "note": "Vị trí, bối cảnh thác; thông tin giá/giờ có thể cũ."
+      },
+      {
+        "label": "Festival Hoa Đà Lạt — thông tin cần biết",
+        "publisher": "festivalhoadalat.lamdong.gov.vn",
+        "url": "https://festivalhoadalat.lamdong.gov.vn/thong-tin-can-biet/",
+        "note": "Danh sách điểm du lịch; giờ khác cổng du lịch Đà Lạt."
+      },
+      {
+        "label": "Công an tỉnh Lâm Đồng",
+        "publisher": "congan.lamdong.gov.vn",
+        "url": "https://congan.lamdong.gov.vn/dam-bao-an-ninh-an-toan-le-hoi-gio-to-hung-vuong-tai-den-tho-au-lac-N5946.aspx",
+        "note": "Hoạt động lễ tại Đền thờ Âu Lạc năm 2026."
+      },
+      {
+        "label": "Mapcarta / OpenStreetMap",
+        "publisher": "mapcarta.com",
+        "url": "https://mapcarta.com/N4096525696",
+        "note": "Điểm tham khảo của thác; OSM node 4096525696."
+      }
+        ]
+      }
+    ],
+    "interests": [
+      "thien-nhien",
+      "chup-anh"
+    ],
+    "recommendationReason": "Vách đá rộng và dòng nước dưới tán cây cho thấy địa hình cao nguyên ở cửa ngõ phía nam, khác hẳn cảnh phố trên cao.",
+    "experienceNote": "Đi trong khung có ánh sáng để thấy rõ vách đá; kiểm tra lối tham quan được phép mở tại chỗ.",
+    "image": "images/detail-secondary-2/thac-prenn.webp",
+    "imageAlt": "Dòng thác Prenn đổ từ vách đá dưới tán cây.",
+    "imageCaption": "Thác Prenn, ảnh tư liệu tháng 6/2015.",
+    "imageWidth": 1600,
+    "imageHeight": 1063,
+    "imageCredit": {
+      "author": "Prenn",
+      "workTitle": "Thác Prenn, 062015.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Th%C3%A1c_Prenn%2C_062015.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "originalWidth": 2456,
+      "originalHeight": 1632,
+      "modification": "Chuyển JPG gốc thành WebP, cạnh dài 1600 px, giữ tỷ lệ và toàn khung; không chỉnh màu, không xóa chữ."
+    },
+    "location": {
+      "mapSearch": "Thác Prenn, Đà Lạt",
+      "coordinates": {
+        "latitude": 11.87652,
+        "longitude": 108.4701,
+        "pointType": "attraction",
+        "sourceIds": [
+          "osm_thac_prenn"
+        ],
+        "verification": {
+          "status": "source-backed",
+          "checkedOn": "2026-12-20",
+          "note": "OSM node 4096525696 là vị trí dòng thác; chỉ pin tham khảo, không phải cổng hay bãi xe."
+        }
+      }
+    }
+  },
+  {
+    "id": "thung-lung-vang",
+    "stop": "lm-19",
+    "tour": false,
+    "groups": [
+      "nature"
+    ],
+    "name": "Thung lũng Vàng",
+    "category": "THUNG LŨNG VÀ HỒ TRONG RỪNG THÔNG",
+    "subtitle": "Rừng thông và mặt nước ở vùng Đankia – Suối Vàng",
+    "lead": "Ở vùng Đankia – Suối Vàng, rừng thông và mặt nước tạo thành một không gian dạo chơi giữa cảnh quan cao nguyên.",
+    "facts": [
+      "Khu vực Đankia – Suối Vàng, Lâm Đồng",
+      "Cách trung tâm Đà Lạt một chặng xe — dự trù thời gian di chuyển"
+    ],
+    "sections": [
+      {
+        "id": "diem-khac-biet",
+        "title": "Điểm khác biệt",
+        "text": "Thung lũng Vàng nằm về phía tây bắc trung tâm Đà Lạt, gần khu vực Đankia – Suối Vàng. Cảnh quan kết hợp rừng thông, hồ nước và những khoảng vườn được bố trí trong khu du lịch."
+      },
+      {
+        "id": "mat-nuoc",
+        "title": "Thân thông, mặt hồ và lối dạo",
+        "text": "Điểm đáng chú ý là sự tương phản giữa thân thông, mặt hồ và những lối dạo. Khác với hồ Xuân Hương trong đô thị, nơi này thích hợp cho một chặng ngắm thiên nhiên ở vùng rìa."
+      },
+      {
+        "id": "goi-y",
+        "title": "Gợi ý tham quan",
+        "text": "Dành thời gian đi bộ trong phạm vi đón khách. Không mặc định đường đến cây thông cô đơn, đồi cỏ hồng hay bờ hồ tự phát là một phần của khu tham quan. Do nằm ngoài trung tâm, nên dự trù thời gian di chuyển và xem lại điều kiện đường sá, giờ nhận khách, giá vé trước chuyến đi."
+      },
+      {
+        "id": "nguon",
+        "title": "Nguồn tham khảo",
+        "kind": "sources",
+        "sources": [
+      {
+        "label": "Cổng du lịch Đà Lạt",
+        "publisher": "dalat.vn",
+        "url": "https://dalat.vn/vi/thunglungvang",
+        "note": "Đọc kết quả lập chỉ mục về vị trí và loại hình; mở lại không thành công trong lượt đối chiếu."
+      },
+      {
+        "label": "Go Vietnam Travel",
+        "publisher": "govietnam.travel",
+        "url": "https://govietnam.travel/destination/vang-valley/",
+        "note": "Cảnh quan, vị trí khu Đankia – Suối Vàng."
+      },
+      {
+        "label": "Wikimedia Commons — Golden Valley, Da Lat",
+        "publisher": "commons.wikimedia.org",
+        "url": "https://commons.wikimedia.org/wiki/Category:Golden_Valley,_Da_Lat",
+        "note": "Tọa độ tham khảo khu du lịch; không phải lối vào."
+      }
+        ]
+      }
+    ],
+    "interests": [
+      "thien-nhien",
+      "yen-tinh",
+      "chup-anh"
+    ],
+    "recommendationReason": "Mặt hồ lặng và hàng thông ven bờ tạo khoảng dạo yên tĩnh, khác nhịp phố quanh hồ Xuân Hương.",
+    "experienceNote": "Đi bộ theo lối trong phạm vi đón khách; hỏi lối và giờ tại chỗ thay vì đi theo đường mòn tự phát.",
+    "image": "images/detail-secondary-2/thung-lung-vang.webp",
+    "imageAlt": "Hồ nước, hàng thông và các lối dạo ở Thung lũng Vàng.",
+    "imageCaption": "Thung lũng Vàng, ảnh tư liệu đăng năm 2013.",
+    "imageWidth": 1600,
+    "imageHeight": 1200,
+    "imageCredit": {
+      "author": "Nhà khoa học (Wikipedia tiếng Việt)",
+      "workTitle": "Thung lũng vàng.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thung_l%C5%A9ng_v%C3%A0ng.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "originalWidth": 2816,
+      "originalHeight": 2112,
+      "modification": "Chuyển JPG gốc thành WebP, cạnh dài 1600 px, giữ tỷ lệ và toàn khung; không chỉnh màu, không xóa chữ."
+    },
+    "location": {
+      "mapSearch": "Khu du lịch Thung lũng Vàng, Đà Lạt",
+      "coordinates": {
+        "latitude": 12.00631,
+        "longitude": 108.38094,
+        "pointType": "attraction",
+        "sourceIds": [
+          "commons_thung_lung_vang"
+        ],
+        "verification": {
+          "status": "source-backed",
+          "checkedOn": "2026-12-20",
+          "note": "Tọa độ đại diện khu du lịch theo Commons category (12°00′22.7″N, 108°22′51.4″E); không phải cổng."
+        }
+      }
+    }
+  },
+  {
+    "id": "ho-than-tho",
+    "stop": "lm-20",
+    "tour": false,
+    "groups": [
+      "nature"
+    ],
+    "name": "Hồ Than Thở",
+    "category": "HỒ VÀ RỪNG THÔNG PHÍA ĐÔNG",
+    "subtitle": "Mặt nước và rừng thông cách trung tâm khoảng 6 km",
+    "lead": "Hồ Than Thở nằm phía đông Đà Lạt, nơi mặt nước và rừng thông tạo một khoảng dừng tách khỏi trung tâm phố núi.",
+    "facts": [
+      "Khu vực trục Hồ Xuân Hương, cách trung tâm khoảng 6 km theo cổng du lịch",
+      "Giờ mở cửa và giá vé chưa thống nhất giữa các trang — kiểm tra trước khi đi"
+    ],
+    "sections": [
+      {
+        "id": "diem-khac-biet",
+        "title": "Mặt nước và rừng thông",
+        "text": "Hồ Than Thở phù hợp với một chặng ngắm mặt nước và tìm hiểu các câu chuyện gắn với tên hồ. Dành thời gian đi bộ ở khu vực được phép và nhìn cảnh thông ven hồ, thay vì chỉ dừng lại chụp ảnh từ bờ."
+      },
+      {
+        "id": "ten-ho",
+        "title": "Câu chuyện gắn với tên hồ",
+        "text": "Tên hồ gắn với những câu chuyện truyền miệng về chuyện tình được kể lại trong các tài liệu du lịch địa phương. Hãy xem đây là chất liệu văn hóa của điểm đến, không phải sự kiện lịch sử đã kiểm chứng."
+      },
+      {
+        "id": "goi-y",
+        "title": "Gợi ý tham quan",
+        "text": "Đi bộ trong phạm vi được đón khách và giữ khoảng cách với mép nước. Hai mục hướng dẫn trên cùng cổng du lịch công bố giờ khác nhau, nên hãy kiểm tra tình trạng mở cửa, vé và lối vào trước khi khởi hành; không mặc định mọi dịch vụ ghi trên trang du lịch vẫn hoạt động và không tự cộng chi phí vào dự toán."
+      },
+      {
+        "id": "nguon",
+        "title": "Nguồn tham khảo",
+        "kind": "sources",
+        "sources": [
+          {
+            "label": "Cổng du lịch Đà Lạt — Hồ Than Thở",
+            "publisher": "dalat.vn",
+            "url": "https://dalat.vn/vi/hothantho",
+            "note": "Vị trí, khoảng cách và bối cảnh tên hồ; giờ mở cửa không đồng nhất giữa các mục."
+          },
+          {
+            "label": "Cổng du lịch Đà Lạt — Thuỷ đường",
+            "publisher": "dalat.vn",
+            "url": "https://dalat.vn/vi/thuyduong",
+            "note": "Mục hướng dẫn thứ hai trên cùng cổng, công bố khung giờ khác."
+          },
+          {
+            "label": "Hồ Than Thở — OpenStreetMap way 473771570",
+            "publisher": "OpenStreetMap",
+            "url": "https://www.openstreetmap.org/way/473771570",
+            "note": "Tâm mặt nước; chỉ pin tham khảo, không phải lối vào."
+          },
+          {
+            "label": "Hồ Than Thở (9249841365).jpg — Wikimedia Commons",
+            "publisher": "Wikimedia Commons",
+            "url": "https://commons.wikimedia.org/wiki/File:H%E1%BB%93_Than_Th%E1%BB%9F_(9249841365).jpg",
+            "note": "Hồ sơ ảnh: tác giả Bem photography, chụp 2013-07-10, giấy phép CC BY 2.0."
+          }
+        ]
+      }
+    ],
+    "interests": [
+      "thien-nhien",
+      "chup-anh",
+      "yen-tinh"
+    ],
+    "recommendationReason": "Mặt nước lặng và rừng thông ven bờ tạo một khoảng dừng ở phía đông thành phố, khác nhịp phố quanh hồ Xuân Hương.",
+    "experienceNote": "Đi trong khung sáng sớm hoặc chiều muộn để thấy rõ mặt nước; kiểm tra lối vào và giờ mở cửa tại chỗ.",
+    "image": "images/detail-secondary-2/ho-than-tho.webp",
+    "imageAlt": "Mặt hồ phẳng lặng phía sau hàng thông, nắng chiều chiếu qua tán cây xuống bãi cỏ ven bờ.",
+    "imageCaption": "Hồ Than Thở, ảnh tư liệu tháng 7/2013.",
+    "imageWidth": 1600,
+    "imageHeight": 1063,
+    "imageCredit": {
+      "author": "Bem photography",
+      "workTitle": "Hồ Than Thở (9249841365).jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:H%E1%BB%93_Than_Th%E1%BB%9F_(9249841365).jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "originalWidth": 4288,
+      "originalHeight": 2848,
+      "modification": "Chuyển JPG gốc sang WebP, cạnh dài 1600 px, giữ toàn khung và giữ nguyên watermark “BEM Photography” ở góc ảnh; không cắt, không chỉnh màu."
+    },
+    "location": {
+      "mapSearch": "Hồ Than Thở, Đà Lạt",
+      "coordinates": {
+        "latitude": 11.957,
+        "longitude": 108.4783,
+        "pointType": "area_reference",
+        "sourceIds": [
+          "osm_ho_than_tho"
+        ],
+        "verification": {
+          "status": "source-backed",
+          "checkedOn": "2026-12-20",
+          "note": "Tâm mặt nước theo OSM way 473771570 trong hồ sơ Gói 03; chỉ pin tham khảo, không phải lối vào."
+        }
+      }
+    }
+  },
+  {
+    "id": "chua-linh-son",
+    "stop": "lm-21",
+    "tour": false,
+    "groups": [
+      "culture"
+    ],
+    "name": "Chùa Linh Sơn",
+    "category": "CHÙA TRÊN ĐỒI GẦN TRUNG TÂM",
+    "subtitle": "Không gian tín ngưỡng giữa khuôn viên cây xanh",
+    "lead": "Trên một ngọn đồi gần trung tâm, chùa Linh Sơn dành một khoảng lặng cho người muốn tìm hiểu kiến trúc và đời sống tín ngưỡng của Đà Lạt.",
+    "facts": [
+      "Số 120 Nguyễn Văn Trỗi, Đà Lạt (theo nguồn bản đồ)",
+      "Giờ mở cửa và giá vé chưa xác nhận — hỏi tại chỗ"
+    ],
+    "sections": [
+      {
+        "id": "diem-khac-biet",
+        "title": "Ngôi chùa lâu đời của Đà Lạt",
+        "text": "Chùa Linh Sơn được cổng du lịch địa phương giới thiệu là một trong những ngôi chùa lâu đời của Đà Lạt. Ngôi chùa nằm giữa khuôn viên cây xanh, cách trung tâm một quãng ngắn, nên có thể ghép vào một buổi đi bộ thay vì một chặng riêng."
+      },
+      {
+        "id": "kien-truc",
+        "title": "Kiến trúc và không gian lễ",
+        "text": "Có thể quan sát kiến trúc và đi dạo ở phạm vi được đón khách, giữ yên lặng khi có người đang lễ. Không mặc định mọi khu vực đều cho phép chụp ảnh hay tự do đi vào; hãy xem biển chỉ dẫn hoặc hỏi người trông coi."
+      },
+      {
+        "id": "goi-y",
+        "title": "Gợi ý tham quan",
+        "text": "Chọn trang phục phù hợp với nơi thờ tự và kiểm tra thông tin tham quan trước khi đi. Tránh suy luận giờ mở cửa từ ảnh tư liệu năm 2014; nếu đến ngoài giờ lễ, nên hỏi trực tiếp tại chỗ."
+      },
+      {
+        "id": "nguon",
+        "title": "Nguồn tham khảo",
+        "kind": "sources",
+        "sources": [
+          {
+            "label": "Cổng du lịch Đà Lạt — Chùa Linh Sơn",
+            "publisher": "dalat.vn",
+            "url": "https://dalat.vn/en/chualinhson",
+            "note": "Giới thiệu ngôi chùa và bối cảnh khu vực."
+          },
+          {
+            "label": "CSDL du lịch Việt Nam — Chùa Linh Sơn",
+            "publisher": "csdl.vietnamtourism.gov.vn",
+            "url": "https://csdl.vietnamtourism.gov.vn/dest/?item=30",
+            "note": "Hồ sơ điểm đến; địa chỉ và thông tin tham quan."
+          },
+          {
+            "label": "Chùa Linh Sơn — OpenStreetMap way 361851927",
+            "publisher": "OpenStreetMap",
+            "url": "https://www.openstreetmap.org/way/361851927",
+            "note": "Điểm đại diện cơ sở thờ tự; không xác nhận cổng hay lối vào."
+          },
+          {
+            "label": "Chùa Linh Sơn 1.jpg — Wikimedia Commons",
+            "publisher": "Wikimedia Commons",
+            "url": "https://commons.wikimedia.org/wiki/File:Ch%C3%B9a_Linh_S%C6%A1n_1.jpg",
+            "note": "Hồ sơ ảnh: tác giả Bùi Thụy Đào Nguyên, EXIF 2014-06-18, giấy phép CC BY-SA 3.0."
+          }
+        ]
+      }
+    ],
+    "interests": [
+      "van-hoa",
+      "yen-tinh"
+    ],
+    "recommendationReason": "Một khoảng lặng ngay gần trung tâm để đọc kiến trúc và nhịp sinh hoạt tín ngưỡng, bổ sung cho các điểm cảnh quan.",
+    "experienceNote": "Giữ yên lặng ở khu lễ và hỏi trước khi chụp ảnh; chọn trang phục lịch sự.",
+    "image": "images/detail-secondary-2/chua-linh-son.webp",
+    "imageAlt": "Bậc thang đá có lan can chạm hình rồng dẫn lên chùa Linh Sơn, phía sau là mái ngói đỏ và tháp chuông.",
+    "imageCaption": "Lối lên chùa Linh Sơn, ảnh tư liệu tháng 6/2014.",
+    "imageWidth": 1600,
+    "imageHeight": 1067,
+    "imageCredit": {
+      "author": "Bùi Thụy Đào Nguyên",
+      "workTitle": "Chùa Linh Sơn 1.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ch%C3%B9a_Linh_S%C6%A1n_1.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "originalWidth": 4614,
+      "originalHeight": 3076,
+      "modification": "Chuyển JPG gốc sang WebP, cạnh dài 1600 px, giữ tỷ lệ và toàn khung; không chỉnh màu, không xóa chữ."
+    },
+    "location": {
+      "mapSearch": "Chùa Linh Sơn, 120 Nguyễn Văn Trỗi, Đà Lạt",
+      "coordinates": {
+        "latitude": 11.95026,
+        "longitude": 108.43702,
+        "pointType": "attraction",
+        "sourceIds": [
+          "osm_chua_linh_son"
+        ],
+        "verification": {
+          "status": "source-backed",
+          "checkedOn": "2026-12-20",
+          "note": "Điểm đại diện cơ sở thờ tự theo OSM way 361851927; không phải cổng hay bãi xe."
+        }
+      }
+    }
   }
 ];
 
 window.DA_LAT_COORDINATE_SOURCES = [
+  { id: 'osm_thac_prenn', title: 'Thác Prenn — OpenStreetMap node 4096525696', publisher: 'OpenStreetMap', url: 'https://www.openstreetmap.org/node/4096525696', checkedOn: '2026-12-20', scope: 'Vị trí dòng thác theo node trong gói của Dot; chỉ pin tham khảo, không phải cổng, bãi xe hay lối vào khu du lịch.' },
+  { id: 'commons_thung_lung_vang', title: 'Golden Valley, Da Lat — Wikimedia Commons category', publisher: 'Wikimedia Commons', url: 'https://commons.wikimedia.org/wiki/Category:Golden_Valley,_Da_Lat', checkedOn: '2026-12-20', scope: 'Tọa độ đại diện khu du lịch 12°00′22.7″N, 108°22′51.4″E theo category; không phải cổng. Không dùng OSM node 4293297115 vì đó là artwork.' },
+  { id: 'osm_bao_tang_lam_dong', title: 'Bảo tàng Lâm Đồng — OpenStreetMap node 1152350875', publisher: 'OpenStreetMap', url: 'https://www.openstreetmap.org/node/1152350875', checkedOn: '2026-12-20', scope: 'Điểm đại diện khuôn viên bảo tàng theo node trong gói dữ liệu của Dot; không phải cổng, quầy vé hay bãi xe.' },
   { id: 'osm_xuanhuong_relation', title: 'Hồ Xuân Hương — OpenStreetMap relation 2390139', publisher: 'OpenStreetMap', url: 'https://www.openstreetmap.org/relation/2390139', checkedOn: '2026-12-16', scope: 'Tọa độ đại diện từ hình học quan hệ hồ; chỉ pin tham khảo khu vực, không phải bờ xuống nước hay lối vào.' },
   { id: 'osm_lamvien_node', title: 'Quảng trường Lâm Viên — OpenStreetMap node 4426128791', publisher: 'OpenStreetMap', url: 'https://www.openstreetmap.org/node/4426128791', checkedOn: '2026-12-16', scope: 'Node trong khu quảng trường; pin tham khảo, không phải cổng hoặc cửa vào công trình kính.' },
   { id: 'osm_dalat_station_relation', title: 'Ga Đà Lạt — OpenStreetMap relation 17877171', publisher: 'OpenStreetMap', url: 'https://www.openstreetmap.org/relation/17877171', checkedOn: '2026-12-16', scope: 'Tọa độ đại diện khu nhà ga; không phải mặt tiền, quầy vé hay lối xe vào.' },
@@ -1243,7 +1862,9 @@ window.DA_LAT_COORDINATE_SOURCES = [
   { id: 'apple_chodem', title: 'Cổng Chợ Đêm Đà Lạt — Apple Maps place marker', publisher: 'Apple Maps', url: 'https://maps.apple.com/place?place-id=IF71BC26FC2186F18', checkedOn: '2026-12-16', scope: 'Marker bản đồ mang tên cổng chợ đêm; source-backed vị trí tham khảo, không khẳng định cổng đang mở hoặc dẫn đường tới lối vào.' },
   { id: 'tt02_2021_cau_dat_farm', title: 'Thông tư 02/2021/TT-BTNMT — Khu du lịch Cầu Đất Farm, PDF trang 25', publisher: 'Bộ Tài nguyên và Môi trường', url: 'https://datafiles.chinhphu.vn/cpp/files/vbpq/2021/05/02-btnmt.pdf#page=25', checkedOn: '2026-12-16', scope: 'Nguồn người dùng cung cấp: tọa độ địa lý VN-2000 11°52′46″N, 108°33′28″E; tọa độ được chuyển sang WGS 84 bằng EPSG operation 6960. Điểm danh mục khu du lịch, không phải cổng hay access point.' },
   { id: 'tt02_2021_lang_biang', title: 'Thông tư 02/2021/TT-BTNMT — Khu du lịch Núi Lang Biang, PDF trang 116', publisher: 'Bộ Tài nguyên và Môi trường', url: 'https://datafiles.chinhphu.vn/cpp/files/vbpq/2021/05/02-btnmt.pdf#page=116', checkedOn: '2026-12-16', scope: 'Nguồn người dùng cung cấp: tọa độ địa lý VN-2000 12°01′18″N, 108°25′21″E; tọa độ được chuyển sang WGS 84 bằng EPSG operation 6960. Điểm danh mục khu du lịch, không phải cổng hay access point.' },
-  { id: 'epsg_vn2000_wgs84_6960', title: 'VN-2000 to WGS 84 (2) — EPSG coordinate operation 6960', publisher: 'IOGP / EPSG Geodetic Parameter Dataset', url: 'https://epsg.org/transformation_6960/VN-2000-to-WGS-84-2.html', checkedOn: '2026-12-16', scope: 'Phép chuyển EPSG:4756 → EPSG:4326, phạm vi Vietnam onshore, accuracy công bố 1 m; tham số 7: dx −191.90441429 m, dy −39.30318279 m, dz −111.45032835 m, rx −0.00928836″, ry 0.01975479″, rz −0.00427372″, scale +0.252906278 ppm (coordinate-frame convention). Đây là nguồn phương pháp chuyển hệ, không phải phép đo tọa độ độc lập.' }
+  { id: 'epsg_vn2000_wgs84_6960', title: 'VN-2000 to WGS 84 (2) — EPSG coordinate operation 6960', publisher: 'IOGP / EPSG Geodetic Parameter Dataset', url: 'https://epsg.org/transformation_6960/VN-2000-to-WGS-84-2.html', checkedOn: '2026-12-16', scope: 'Phép chuyển EPSG:4756 → EPSG:4326, phạm vi Vietnam onshore, accuracy công bố 1 m; tham số 7: dx −191.90441429 m, dy −39.30318279 m, dz −111.45032835 m, rx −0.00928836″, ry 0.01975479″, rz −0.00427372″, scale +0.252906278 ppm (coordinate-frame convention). Đây là nguồn phương pháp chuyển hệ, không phải phép đo tọa độ độc lập.' },
+  { id: 'osm_ho_than_tho', title: 'Hồ Than Thở — OpenStreetMap way 473771570', publisher: 'OpenStreetMap', url: 'https://www.openstreetmap.org/way/473771570', checkedOn: '2026-12-20', scope: 'Tâm mặt nước hồ theo way trong hồ sơ Gói 03; chỉ pin tham khảo, không phải lối vào hay bãi xe.' },
+  { id: 'osm_chua_linh_son', title: 'Chùa Linh Sơn — OpenStreetMap way 361851927', publisher: 'OpenStreetMap', url: 'https://www.openstreetmap.org/way/361851927', checkedOn: '2026-12-20', scope: 'Điểm đại diện cơ sở thờ tự trong hồ sơ Gói 03; không xác nhận cổng hay lối vào.' }
 ];
 
 (function integrateSourceBackedDalatReferences() {
@@ -1275,13 +1896,13 @@ window.DA_LAT_COORDINATE_SOURCES = [
 window.GROUPS = [
   {
     id: 'nature', name: 'Thiên nhiên và ngoài trời',
-    description: 'Núi, đồi chè, thác, thung lũng, hồ rừng và vườn hoa — sáu cảnh quan ngoại thành khác nhau.',
-    landmarks: ['langbiang', 'caudat', 'datanla', 'thunglungtinhyeu', 'tuyenlam', 'vuonhoa']
+    description: 'Núi, đồi chè, ba thác, thung lũng, hồ rừng, vườn hoa và tuyến cáp treo qua tán thông.',
+    landmarks: ['langbiang', 'caudat', 'datanla', 'thunglungtinhyeu', 'tuyenlam', 'vuonhoa', 'cap-treo-da-lat', 'thac-prenn', 'thung-lung-vang', 'ho-than-tho']
   },
   {
     id: 'culture', name: 'Văn hóa, lịch sử và kiến trúc',
-    description: 'Bảy điểm kể những lớp kiến trúc, tín ngưỡng và lịch sử đô thị Đà Lạt.',
-    landmarks: ['lamvien', 'ga', 'dinh', 'truclam', 'nhathotho', 'linhphuoc', 'domainemarie']
+    description: 'Chín điểm kể những lớp kiến trúc, tín ngưỡng và lịch sử đô thị Đà Lạt.',
+    landmarks: ['lamvien', 'ga', 'dinh', 'truclam', 'nhathotho', 'linhphuoc', 'domainemarie', 'bao-tang-lam-dong', 'chua-linh-son']
   },
   {
     id: 'urban', name: 'Dạo phố và không gian ven hồ',

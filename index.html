@@ -21,11 +21,12 @@
   <link rel="stylesheet" href="css/home-journey.css?v=20261221-polish2">
   <link rel="stylesheet" href="css/i18n.css?v=20261221cjk">
   <script defer src="data/i18n-strings.js?v=20261220b"></script>
-  <script defer src="data/i18n-pages.js?v=20261220c"></script>
+  <script defer src="data/i18n-pages.js?v=20261220-g3b"></script>
   <script defer src="js/i18n.js?v=20261220c"></script>
-  <script defer src="data/international-guide.js?v=20261218-c3"></script>
-  <script defer src="data/place-content.js?v=20261218-c3"></script>
-  <script defer src="js/place-content.js?v=20261218-c3"></script>
+  <script defer src="data/international-guide.js?v=20261220-g3b"></script>
+  <script defer src="data/place-content.js?v=20261220-g3b"></script>
+  <script defer src="js/i18n-registry.js?v=20261221-g2"></script>
+  <script defer src="js/place-content.js?v=20261221-g2"></script>
   <script>
     /* Cinematic opening: 3.8s of decorative motion on every visit, including a reload.
        It never blocks the page: buttons stay clickable while it plays.
@@ -48,6 +49,25 @@
       });
     }());
   </script>
+  <!-- dv:page-meta -->
+  <link rel="icon" href="images/brand/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="images/brand/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="images/brand/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="canonical" href="https://hoangminh206bh-lab.github.io/DaoViet/">
+  <meta property="og:site_name" content="Dạo Việt">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dạo Việt — Khám phá các vùng đất Việt Nam">
+  <meta property="og:description" content="Dạo Việt đưa bạn khám phá các vùng đất Việt Nam qua địa danh, nhóm trải nghiệm và hành trình 3D. Hiện có Đà Lạt và Vũng Tàu.">
+  <meta property="og:url" content="https://hoangminh206bh-lab.github.io/DaoViet/">
+  <meta property="og:image" content="https://hoangminh206bh-lab.github.io/DaoViet/images/final/dalat-mist-region.webp">
+  <meta property="og:image:alt" content="Sương trên rừng thông Đà Lạt và hoàng hôn trên biển Vũng Tàu">
+  <meta property="og:locale" content="vi_VN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dạo Việt — Khám phá các vùng đất Việt Nam">
+  <meta name="twitter:description" content="Dạo Việt đưa bạn khám phá các vùng đất Việt Nam qua địa danh, nhóm trải nghiệm và hành trình 3D. Hiện có Đà Lạt và Vũng Tàu.">
+  <meta name="twitter:image" content="https://hoangminh206bh-lab.github.io/DaoViet/images/final/dalat-mist-region.webp">
+  <!-- /dv:page-meta -->
 </head>
 <body>
   <header class="bar" id="home-header">
@@ -90,10 +110,10 @@
             <div class="journey-body">
               <p class="journey-kicker"><span aria-hidden="true">01 · </span>Trong sương</p>
               <h2 id="region-dalat-title">Đà Lạt</h2>
-              <p class="journey-meta">15 địa danh · 4 nhóm trải nghiệm</p>
+              <p class="journey-meta">21 địa danh · 4 nhóm trải nghiệm</p>
               <p class="journey-desc">Qua hồ giữa phố, lên đồi chè, rồi dừng lại nghe gió trong rừng thông.</p>
               <div class="journey-actions">
-                <a class="journey-cta journey-cta--primary" href="dalat.html" aria-label="Khám phá Đà Lạt — 15 địa danh">Khám phá <span aria-hidden="true">↗&#xfe0e;</span></a>
+                <a class="journey-cta journey-cta--primary" href="dalat.html" aria-label="Khám phá Đà Lạt — 21 địa danh">Khám phá <span aria-hidden="true">↗&#xfe0e;</span></a>
                 <a class="journey-cta journey-cta--ghost" href="dalat-3d.html" aria-label="Mở hành trình 3D Đà Lạt">Hành trình 3D</a>
               </div>
             </div>
@@ -111,10 +131,10 @@
             <div class="journey-body">
               <p class="journey-kicker"><span aria-hidden="true">02 · </span>Ra biển</p>
               <h2 id="region-sea-title">Vũng Tàu</h2>
-              <p class="journey-meta">8 địa danh · 3 nhóm trải nghiệm</p>
+              <p class="journey-meta">14 địa danh · 5 nhóm trải nghiệm</p>
               <p class="journey-desc">Theo bờ biển đến mũi đá, rồi nhìn phố từ ngọn hải đăng trên Núi Nhỏ.</p>
               <div class="journey-actions">
-                <a class="journey-cta journey-cta--primary" href="vung-tau.html" aria-label="Khám phá Vũng Tàu — 8 địa danh">Khám phá <span aria-hidden="true">↗&#xfe0e;</span></a>
+                <a class="journey-cta journey-cta--primary" href="vung-tau.html" aria-label="Khám phá Vũng Tàu — 14 địa danh">Khám phá <span aria-hidden="true">↗&#xfe0e;</span></a>
               </div>
             </div>
           </article>
@@ -124,7 +144,7 @@
           <p class="journey-kicker">Từ cao nguyên đến phố biển</p>
           <h1 id="hero-title">DẠO VIỆT</h1>
           <p class="journey-slogan">Đi chậm, nhìn kỹ.</p>
-          <p class="journey-summary"><strong><span id="hero-place-count">23</span> địa danh</strong> · <strong><span id="hero-region-count">2</span> vùng đất</strong></p>
+          <p class="journey-summary"><strong><span id="hero-place-count">35</span> địa danh</strong> · <strong><span id="hero-region-count">2</span> vùng đất</strong></p>
           <div class="journey-actions journey-actions--center">
             <a class="journey-cta journey-cta--primary" href="lap-ke-hoach.html">Lên kế hoạch chuyến đi</a>
             <a class="journey-cta journey-cta--ghost" href="#goi-y">Gợi ý theo sở thích</a>
@@ -224,8 +244,8 @@
     </section>
   </main>
   <footer class="footer"><div id="gioi-thieu"><p class="footer-logo">DẠO VIỆT</p><p>Câu chuyện, ảnh và thông tin tham quan giúp bạn chọn nơi muốn đi.</p></div><details class="image-attributions-disclosure"><summary>Nguồn ảnh &amp; giấy phép</summary><p class="final-credit-footer">Ảnh mở đầu và hai chương: <a href="https://www.pexels.com/photo/misty-pine-forest-in-da-l-t-vietnam-31013295/">Rừng thông Đà Lạt · Nguyên Đoàn</a>; <a href="https://www.pexels.com/photo/sunset-over-the-ocean-in-vung-tau-vietnam-35372427/">Hoàng hôn Vũng Tàu · Duy Quang</a>. <a href="https://www.pexels.com/license/">Giấy phép Pexels</a>.</p><div id="image-attributions-list"></div></details><p class="credit">Thiết kế &amp; thực hiện: <span class="author">Hoàng Văn Minh</span>.<br><a href="lienhe.html">Liên hệ Dạo Việt</a></p></footer>
-  <script defer src="js/home-catalog.js?v=20261217-finalflow1" onerror="console.error('[Dạo Việt] Không tải được js/home-catalog.js', this.src)"></script>
-  <script defer src="js/personalization-core.js?v=20261216-j3" onerror="console.error('[Dạo Việt] Không tải được js/personalization-core.js', this.src)"></script>
+  <script defer src="js/home-catalog.js?v=20261220-g2" onerror="console.error('[Dạo Việt] Không tải được js/home-catalog.js', this.src)"></script>
+  <script defer src="js/personalization-core.js?v=20261220-g2" onerror="console.error('[Dạo Việt] Không tải được js/personalization-core.js', this.src)"></script>
   <script defer src="js/favorites.js?v=20261216-j3" onerror="console.error('[Dạo Việt] Không tải được js/favorites.js', this.src)"></script>
   <script defer src="js/home-regions.js?v=20261218-continuity1" onerror="console.error('[Dạo Việt] Không tải được js/home-regions.js', this.src)"></script>
   <script defer src="js/home-personalization.js?v=20261216-header1" onerror="console.error('[Dạo Việt] Không tải được js/home-personalization.js', this.src)"></script>

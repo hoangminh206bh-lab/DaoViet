@@ -351,14 +351,32 @@
 
   /* Trang chi tiết: tiêu đề dạng "<Tên> — <Vùng> | Dạo Việt". Tên địa danh là
      danh từ riêng nên giữ tiếng Việt, chỉ dịch phần vùng và khuôn tiêu đề. */
+  function currentRegion() {
+    if (location.pathname.includes('/dia-danh/dalat/')) return 'dalat';
+    if (location.pathname.includes('/dia-danh/vung-tau/')) return 'vung-tau';
+    /* Trang vỏ render phía client (diadanh.html?id=…, vung-tau-diem-den.html?id=…)
+       không có vùng trong đường dẫn: đọc vùng do script chi tiết ghi lại. */
+    return document.documentElement.getAttribute('data-region') || '';
+  }
+
   function placeTitle(source) {
-    const region = location.pathname.includes('/dia-danh/dalat/') ? 'dalat'
-      : location.pathname.includes('/dia-danh/vung-tau/') ? 'vung-tau' : '';
+    const region = currentRegion();
     if (!region) return source;
     const template = dict().__title_place__;
     if (!template) return source;
     const name = source.split(' — ')[0];
     return template.replace('{place}', name).replace('{region}', dict()['__region_' + region + '__'] || '');
+  }
+
+  /* Script chi tiết tự đặt lại <title> sau khi render (tên địa danh + vùng).
+     Gọi hàm này thay vì gán document.title để bản dịch vẫn đúng thứ tự:
+     lưu nguyên bản tiếng Việt rồi dịch ngay theo ngôn ngữ đang chọn. */
+  function setTitle(source) {
+    if (typeof source !== 'string' || !source) return;
+    titleOrigin.value = source;
+    if (lang === 'vi') { document.title = source; return; }
+    const hit = dict()[source];
+    document.title = hit !== undefined ? hit : placeTitle(source);
   }
 
   function apply(next) {
@@ -470,6 +488,7 @@
     get lang() { return lang; },
     t,
     translate: (source) => t(source),
+    setTitle,
     apply,
     languages: LANGS
   };

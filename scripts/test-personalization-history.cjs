@@ -351,12 +351,12 @@ async function scenarioBackTwiceRestoresPriorResult() {
 
   app.document.getElementById('edit-preferences').click();
   toggleInterest(app, 'chup-anh');
-  toggleInterest(app, 'am-thuc');
-  changeRegion(app, 'vung-tau');
+  toggleInterest(app, 'vui-choi');
+  changeRegion(app, 'dalat');
   submit(app);
   await settle();
-  assert.deepEqual(historySnapshot(app), { version: 1, selectedInterests: ['am-thuc'], region: 'vung-tau' });
-  assert.deepEqual(resultKeys(app), [], 'the Vũng Tàu + ẩm thực no-match case remains a valid empty result');
+  assert.deepEqual(historySnapshot(app), { version: 1, selectedInterests: ['vui-choi'], region: 'dalat' });
+  assert.deepEqual(resultKeys(app), [], 'the Đà Lạt + vui chơi no-match case remains a valid empty result');
 
   app.history.back();
   await settle();
@@ -365,8 +365,8 @@ async function scenarioBackTwiceRestoresPriorResult() {
   await settle();
   assert.equal(app.document.getElementById('personalization-results').hidden, false, 'second Back should return to R1 results');
   assert.deepEqual(resultKeys(app), r1Keys, 'R1 history entry should recompute its own saved result snapshot');
-  assert.equal(app.document.getElementById('region-filter').value, 'vung-tau', 'restoring a result must not overwrite current form region selection');
-  assert.equal(buttonByInterest(app, 'am-thuc').getAttribute('aria-pressed'), 'true', 'restoring a result must not overwrite current form interests');
+  assert.equal(app.document.getElementById('region-filter').value, 'dalat', 'restoring a result must not overwrite current form region selection');
+  assert.equal(buttonByInterest(app, 'vui-choi').getAttribute('aria-pressed'), 'true', 'restoring a result must not overwrite current form interests');
   assert.equal(buttonByInterest(app, 'chup-anh').getAttribute('aria-pressed'), 'false');
   assert.equal(app.document.getElementById('results-dirty-note').hidden, false, 'form edits should remain visibly distinct from restored results');
   assert.deepEqual(Object.keys(app.history.state).sort(), [core.HISTORY_SNAPSHOT_KEY, core.HISTORY_VIEW_KEY].sort());

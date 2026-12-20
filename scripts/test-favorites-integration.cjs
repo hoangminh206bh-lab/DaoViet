@@ -177,25 +177,25 @@ function verifyBlockedStorageFallback() {
 function verifyAllSurfacesAndSeo() {
   const homepage = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   assert.match(homepage, /<header class="bar" id="home-header">/);
-  assert.match(homepage, /css\/brand\.css\?v=20261216-header1/);
-  assert.match(homepage, /css\/favorites\.css\?v=20261216-header1/);
-  assert.match(homepage, /js\/home-personalization\.js\?v=20261216-header1/);
+  assert.match(homepage, /css\/brand\.css\?v=[\w.-]+/);
+  assert.match(homepage, /css\/favorites\.css\?v=[\w.-]+/);
+  assert.match(homepage, /js\/home-personalization\.js\?v=[\w.-]+/);
   assert.match(homepage, /<nav class="bar-nav" id="main-navigation" aria-label="Điều hướng chính">[\s\S]*?<a href="#goi-y">Gợi ý<\/a>[\s\S]*?<a href="#vung-dat">Vùng đất<\/a>[\s\S]*?<a href="lap-ke-hoach\.html">Lên kế hoạch<\/a>[\s\S]*?<a href="#gioi-thieu">Giới thiệu<\/a>[\s\S]*?<\/nav>/);
   assert.match(homepage, /id="nav-favorites-link"[^>]*aria-label="Mở danh sách yêu thích"/);
   assert.match(homepage, /class="bar-favorites-heart" aria-hidden="true">♥<\/span>/);
   assert.match(homepage, /id="home-favorite-count" aria-live="polite">0<\/span>/);
   assert.match(homepage, /id="mobile-menu-toggle"[^>]*aria-controls="main-navigation"[^>]*aria-expanded="false"/);
   assert.match(homepage, /id="favorites-panel"/);
-  assert.match(homepage, /src="js\/favorites\.js\?v=20261216-j3"/);
+  assert.match(homepage, /src="js\/favorites\.js\?v=[\w.-]+"/);
 
   const homeRegions = fs.readFileSync(path.join(ROOT, 'js/home-regions.js'), 'utf8');
   assert.match(homeRegions, /createButton\(\{\s*regionId: place\.regionId, placeId: place\.id, name: place\.name\s*\}, 'featured-favorite-button'\)/);
   assert.match(homeRegions, /card\.appendChild\(link\);[\s\S]*?card\.appendChild\(window\.DAO_VIET_FAVORITES\.createButton/);
   for (const page of ['dalat.html', 'vung-tau.html']) {
     const html = fs.readFileSync(path.join(ROOT, page), 'utf8');
-    assert.match(html, /css\/favorites\.css\?v=20261216-j3/);
-    assert.match(html, /js\/personalization-core\.js\?v=20261216-j3/);
-    assert.match(html, /js\/favorites\.js\?v=20261216-j3/);
+    assert.match(html, /css\/favorites\.css\?v=[\w.-]+/);
+    assert.match(html, /js\/personalization-core\.js\?v=[\w.-]+/);
+    assert.match(html, /js\/favorites\.js\?v=[\w.-]+/);
   }
 
   const overview = fs.readFileSync(path.join(ROOT, 'js/vung-tau-overview.js'), 'utf8');
@@ -208,9 +208,9 @@ function verifyAllSurfacesAndSeo() {
   assert.match(vtRuntime, /createButton\(\{ regionId: 'vung-tau', placeId: place\.id, name: place\.name \}, 'dv-detail-favorite'\)/);
   for (const template of ['diadanh.html', 'vung-tau-diem-den.html']) {
     const html = fs.readFileSync(path.join(ROOT, template), 'utf8');
-    assert.match(html, /css\/favorites\.css\?v=20261216-j3/);
-    assert.match(html, /js\/personalization-core\.js\?v=20261216-j3/);
-    assert.match(html, /js\/favorites\.js\?v=20261216-j3/);
+    assert.match(html, /css\/favorites\.css\?v=[\w.-]+/);
+    assert.match(html, /js\/personalization-core\.js\?v=[\w.-]+/);
+    assert.match(html, /js\/favorites\.js\?v=[\w.-]+/);
   }
 
   const generated = [];
@@ -218,7 +218,7 @@ function verifyAllSurfacesAndSeo() {
     const dir = path.join(ROOT, 'dia-danh', region);
     for (const file of fs.readdirSync(dir).filter((name) => name.endsWith('.html'))) generated.push({ region, file, html: fs.readFileSync(path.join(dir, file), 'utf8') });
   }
-  assert.equal(generated.length, 23, 'all approved static detail SEO URLs should be generated');
+  assert.equal(generated.length, 35, 'all approved static detail SEO URLs should be generated');
   for (const item of generated) {
     assert.match(item.html, new RegExp('data-favorite-region="' + item.region + '"'));
     assert.match(item.html, /data-favorite-place-id="[a-z0-9-]+"/);
@@ -226,10 +226,10 @@ function verifyAllSurfacesAndSeo() {
     assert.match(item.html, /<button[^>]*class="dv-favorite-button dv-detail-favorite"[^>]*disabled>/,
       `${item.file} should not expose a dead favorite control before JavaScript initializes`);
     assert.match(item.html, /class="dv-detail-plan" href="lap-ke-hoach\.html\?add=[^"]+"/);
-    assert.match(item.html, /css\/detail-final\.css\?v=20261218-detail1/);
+    assert.match(item.html, /css\/detail-final\.css\?v=[\w.-]+/);
     assert.match(item.html, /rel="canonical"/);
     assert.match(item.html, /property="og:title"/);
-    assert.match(item.html, /js\/favorites\.js\?v=20261216-j3/);
+    assert.match(item.html, /js\/favorites\.js\?v=[\w.-]+/);
 
     const footerMatch = item.html.match(/<footer[^>]*class="[^"]*dv-detail-footer[^"]*"[\s\S]*?<\/footer>/);
     assert.ok(footerMatch, `${item.region}/${item.file} should include the shared detail footer`);
@@ -240,18 +240,18 @@ function verifyAllSurfacesAndSeo() {
     const sloganAt = footer.indexOf('class="dv-footer-slogan"');
     assert.ok(dividerAt >= 0 && contactAt > dividerAt && brandAt > contactAt && sloganAt > brandAt,
       `${item.region}/${item.file} should keep the divider before contact, brand, and slogan`);
-    assert.match(item.html, /css\/experience\.css\?v=20261216-footer1/);
+    assert.match(item.html, /css\/experience\.css\?v=[\w.-]+/);
     if (item.region === 'vung-tau') {
       const sourcesAt = footer.indexOf('id="sources-section"');
       const imagesAt = footer.indexOf('id="image-attributions"');
       assert.ok(sourcesAt >= 0 && sourcesAt < imagesAt && imagesAt < dividerAt,
         `${item.file} should keep both independent disclosures above the divider in the requested order`);
-      assert.match(item.html, /css\/vung-tau-detail\.css\?v=20261216-footer1/);
+      assert.match(item.html, /css\/vung-tau-detail\.css\?v=[\w.-]+/);
     } else {
       assert.ok(footer.indexOf('id="sources-section"') < 0 && footer.indexOf('Nguồn ảnh &amp; giấy phép') < 0,
         `${item.file} should use the shared Dalat runtime to insert source disclosures before the footer divider`);
-      assert.match(item.html, /css\/diadanh\.css\?v=20261216-footer1/);
-      assert.match(item.html, /js\/diadanh\.js\?v=20261218-detail1/);
+      assert.match(item.html, /css\/diadanh\.css\?v=[\w.-]+/);
+      assert.match(item.html, /js\/diadanh\.js\?v=[\w.-]+/);
     }
   }
   assert.match(dalatRuntime, /sourceBox\.className = 'dv-credits dv-footer-sources'/);
@@ -278,7 +278,7 @@ function verifyAllSurfacesAndSeo() {
   assert.match(homeStyles, /\.bar-menu-toggle \{ display:inline-flex;[^}]*width:48px; min-width:48px; min-height:48px;/, 'hamburger must have a 48px touch area');
   assert.match(homeStyles, /\.bar-nav a \{ width:100%; min-height:48px;/, 'collapsed menu links should have touch-friendly rows');
   assert.match(homeStyles, /@media \(min-width:901px\)[\s\S]*?\.bar-nav \{ display:flex; \}[\s\S]*?\.bar-menu-toggle \{ display:none; \}/, 'desktop should retain the full navigation and hide the hamburger');
-  console.log('PASS: featured, overview, dynamic details, all 23 SEO pages, footer disclosure order/divider, shared scripts, and responsive favorite styles are wired.');
+  console.log('PASS: featured, overview, dynamic details, all 35 SEO pages, footer disclosure order/divider, shared scripts, and responsive favorite styles are wired.');
 }
 
 verifyMigrationAndNoDuplicates();

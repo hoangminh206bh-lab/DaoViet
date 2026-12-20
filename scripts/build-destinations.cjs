@@ -6,29 +6,23 @@ const write=(p,s)=>{const file=path.join(root,p);fs.mkdirSync(path.dirname(file)
 const ctx=vm.createContext({});ctx.window=ctx;
 for(const p of ['data/dalat.js','data/vung-tau.js'])vm.runInContext(read(p),ctx);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const urls=['','dalat.html','dalat-3d.html','vung-tau.html','hanh-trinh-ven-bien.html','lap-ke-hoach.html','lienhe.html','international.html'];
+const urls=['','dalat.html','dalat-3d.html','vung-tau.html','lap-ke-hoach.html','lienhe.html','international.html'];
 let plannerPage=read('prototype-trip-planner/index.html');
-for(const [from,to] of [
- ['content="../"','content="./"'],
- ['href="planner.css?v=20261218-planner-readability1"','href="prototype-trip-planner/planner.css?v=20261218-planner-readability1"'],
- ['href="../index.html#vung-dat"','href="index.html#vung-dat"'],
- ['href="../index.html"','href="index.html"'],
- ['src="../js/personalization-core.js?v=20261216-j3"','src="js/personalization-core.js?v=20261216-j3"'],
- ['src="../data/dalat.js?v=20261216-k0"','src="data/dalat.js?v=20261216-k0"'],
- ['src="../data/vung-tau.js?v=20261216-k0"','src="data/vung-tau.js?v=20261216-k0"'],
- ['src="coordinate-utils.js?v=20261216-stage5"','src="prototype-trip-planner/coordinate-utils.js?v=20261216-stage5"'],
- ['src="stage3-utils.js?v=20261216-stage5"','src="prototype-trip-planner/stage3-utils.js?v=20261216-stage5"'],
- ['src="stage4-utils.js?v=20261216-stage5"','src="prototype-trip-planner/stage4-utils.js?v=20261216-stage5"'],
- ['src="planner.js?v=20261218-planner-ease1-lazymap1"','src="prototype-trip-planner/planner.js?v=20261218-planner-ease1-lazymap1"'],
- ['href="../css/i18n.css?v=20261220a"','href="css/i18n.css?v=20261220a"'],
- ['src="../data/i18n-strings.js?v=20261220a"','src="data/i18n-strings.js?v=20261220a"'],
- ['src="../js/i18n.js?v=20261220a"','src="js/i18n.js?v=20261220a"'],
- ['src="../data/international-guide.js?v=20261216-i11"','src="data/international-guide.js?v=20261216-i11"'],
- ['src="../js/detail-i18n.js?v=20261220c"','src="js/detail-i18n.js?v=20261220c"']
-]){
- if(!plannerPage.includes(from)) throw new Error('Trip planner root-route rewrite is out of date: '+from);
- plannerPage=plannerPage.split(from).join(to);
-}
+/* Prototype nằm trong thư mục con, bản phát hành nằm ở gốc: chuyển mọi đường dẫn
+   tương đối "../" sang gốc. Dùng mẫu thay vì so khớp chuỗi có số phiên bản để
+   lần đổi `?v=` sau không làm hỏng bước sinh trang. */
+const rootRewrites=[
+ [/\bhref="\.\.\/(css|js|data|images)\//g,'href="$1/'],
+ [/\bsrc="\.\.\/(css|js|data|images)\//g,'src="$1/'],
+ [/\bhref="\.\.\/site\.webmanifest"/g,'href="site.webmanifest"'],
+ [/\bhref="\.\.\/index\.html/g,'href="index.html"'],
+ [/\bcontent="\.\.\/"/g,'content="./"'],
+ [/\bhref="planner\.css\?/g,'href="prototype-trip-planner/planner.css?'],
+ [/\bsrc="(coordinate-utils|stage3-utils|stage4-utils|planner)\.js\?/g,'src="prototype-trip-planner/$1.js?']
+];
+for(const [re,to] of rootRewrites) plannerPage=plannerPage.replace(re,to);
+const leftover=plannerPage.match(/["']\.\.\//g);
+if(leftover) throw new Error('Trip planner root-route rewrite left relative parent paths: '+[...new Set(leftover)].join(', '));
 write('lap-ke-hoach.html',plannerPage);
 for(const [region,name,template,places] of [
  ['dalat','Đà Lạt','diadanh.html',ctx.DA_LAT_DETAILS],
@@ -53,9 +47,11 @@ for(const [region,name,template,places] of [
   let text=read(template).replace('<head>','<head>\n  <base href="../../">')
    .replace(/<title>[^<]+<\/title>/,'<title>'+esc(title)+'</title>')
    .replace(/<meta name="description" content="[^"]*">/,'<meta name="description" content="'+esc(description)+'">')
-   .replace('</head>','  <link rel="canonical" href="'+url+'">\n  <meta property="og:type" content="website">\n  <meta property="og:title" content="'+esc(title)+'">\n  <meta property="og:description" content="'+esc(description)+'">\n  <meta property="og:url" content="'+url+'">\n'+(image?'  <meta property="og:image" content="'+base+esc(image)+'">\n':'')+'</head>')
+   .replace(/[ \t]*<meta name="robots" content="noindex, follow">\n/,'')
+   .replace('</head>','  <link rel="canonical" href="'+url+'">\n  <meta property="og:site_name" content="Dạo Việt">\n  <meta property="og:type" content="website">\n  <meta property="og:title" content="'+esc(title)+'">\n  <meta property="og:description" content="'+esc(description)+'">\n  <meta property="og:url" content="'+url+'">\n  <meta property="og:locale" content="vi_VN">\n'+(image?'  <meta property="og:image" content="'+base+esc(image)+'">\n  <meta property="og:image:alt" content="'+esc(alt)+'">\n':'')+'  <meta name="twitter:card" content="summary_large_image">\n  <meta name="twitter:title" content="'+esc(title)+'">\n  <meta name="twitter:description" content="'+esc(description)+'">\n'+(image?'  <meta name="twitter:image" content="'+base+esc(image)+'">\n':'')+'</head>')
    .replace(/<body([^>]*)>/,'<body$1 data-place-id="'+p.id+'">');
-  const introSlot=/<!-- static-intro -->\s*<noscript>[\s\S]*?<\/noscript>/;
+  // Khối dự phòng tĩnh (kể cả <h1>) được thay bằng nội dung thật của địa danh.
+  const introSlot=/<!-- static-intro -->[\s\S]*?<\/noscript>/;
   if(!introSlot.test(text)) throw new Error('Missing static intro slot on '+template);
   text=text.replace(introSlot,()=>summary);
   text=text.replace('    <hr class="dv-detail-footer-divider"',()=> (photoCredit?'    '+photoCredit+'\n':'')+'    <hr class="dv-detail-footer-divider"');

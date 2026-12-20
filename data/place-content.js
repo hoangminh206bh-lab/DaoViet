@@ -1348,5 +1348,912 @@ window.DV_PLACE_CONTENT = {
    "Ảnh chụp năm 2016.": "2016年拍摄。",
    "Ảnh tư liệu năm 2014; đây là cổng vào đình.": "2014年资料照片；这是亭的入口门。"
   }
+ },
+ "bao-tang-lam-dong": {
+ "en": {
+  "Bảo tàng Lâm Đồng": "Lam Dong Museum",
+  "BẢO TÀNG TỈNH": "PROVINCIAL MUSEUM",
+  "Khảo cổ, hiện vật và đời sống các cộng đồng bản địa": "Archaeology, artefacts and the lives of indigenous communities",
+  "Một điểm dừng để hiểu Đà Lạt và cao nguyên Lâm Đồng qua khảo cổ, hiện vật và đời sống của các cộng đồng bản địa, thay vì chỉ nhìn thành phố qua biệt thự và rừng thông.": "A stop for reading Da Lat and the Lam Dong highlands through archaeology, artefacts and the lives of indigenous communities, instead of seeing the city only through villas and pine forests.",
+  "Số 4 Hùng Vương, Đà Lạt": "4 Hung Vuong Street, Da Lat",
+  "Giờ mở cửa và giá vé chưa xác minh — hỏi tại quầy": "Opening hours and ticket price are not yet verified — ask at the desk",
+  "Tư liệu khảo cổ và văn hóa địa phương": "Archaeology and local culture",
+  "Tại số 4 Hùng Vương, bảo tàng lưu giữ và giới thiệu các tư liệu khảo cổ, lịch sử và văn hóa địa phương. Các trưng bày về người Mạ, Cơho và Churu là điểm nên đọc kỹ, nhất là nếu đây là lần đầu bạn ghé cao nguyên.": "At 4 Hung Vuong Street, the museum keeps and presents local archaeological, historical and cultural material. The displays on the Ma, Coho and Churu peoples are worth reading closely, especially on a first visit to the highlands.",
+  "Cung Nam Phương trong khuôn viên": "Cung Nam Phuong in the same grounds",
+  "Cùng khuôn viên có Cung Nam Phương Hoàng hậu, một điểm tìm hiểu kiến trúc và đời sống khác với Dinh III. Hãy xem đây là phần mở rộng của chuyến ghé bảo tàng, không mặc định các khu trưng bày có cùng lịch mở cửa.": "The grounds also hold Cung Nam Phuong, the residence of Queen Nam Phuong — a different angle on architecture and daily life than Dinh III. Treat it as an extension of the museum visit, and do not assume the display areas share the same opening schedule.",
+  "Gợi ý tham quan": "Visiting tips",
+  "Dành thời gian đọc thuyết minh và xem các hiện vật được mở trưng bày. Đây là lựa chọn phù hợp khi không muốn lên đồi hay đi thác. Hỏi hoặc kiểm tra quy định của từng phòng trước khi chụp ảnh; không dùng ảnh tư liệu để mô tả trưng bày hôm nay.": "Take time over the labels and the objects on show. This is a good choice when you do not want another hill or waterfall. Ask about the photo rules in each room before shooting; do not use archive photographs as a description of today’s displays.",
+  "Mặt tiền Bảo tàng Lâm Đồng có biển tên, phía trước là khoảng sân lát đá.": "The front of Lam Dong Museum with its name sign, a paved forecourt in front.",
+  "Mặt tiền Bảo tàng Lâm Đồng, ảnh tư liệu năm 2011.": "The front of Lam Dong Museum, archive photograph from 2011.",
+  "Trưng bày về người Mạ, Cơho và Churu cho thấy cao nguyên ngoài khung cảnh biệt thự và rừng thông.": "Displays on the Ma, Coho and Churu peoples show the highlands beyond villas and pine forests.",
+  "Dành thời gian đọc thuyết minh; hỏi quy định chụp ảnh ở từng phòng trước khi chụp.": "Spend time reading the labels; ask about the photo rules in each room before you take pictures."
+ },
+ "ja": {
+  "Bảo tàng Lâm Đồng": "ラムドン博物館",
+  "BẢO TÀNG TỈNH": "省立博物館",
+  "Khảo cổ, hiện vật và đời sống các cộng đồng bản địa": "考古資料、収蔵品、先住コミュニティの暮らし",
+  "Một điểm dừng để hiểu Đà Lạt và cao nguyên Lâm Đồng qua khảo cổ, hiện vật và đời sống của các cộng đồng bản địa, thay vì chỉ nhìn thành phố qua biệt thự và rừng thông.": "別荘と松林だけでは見えないダラットとラムドン高原を、考古資料・収蔵品・先住コミュニティの暮らしから読み解くための立ち寄り先です。",
+  "Số 4 Hùng Vương, Đà Lạt": "ダラット、フンヴオン通り4番",
+  "Giờ mở cửa và giá vé chưa xác minh — hỏi tại quầy": "開館時間と入館料は未確認 — 受付で確認してください",
+  "Tư liệu khảo cổ và văn hóa địa phương": "考古資料と地域文化",
+  "Tại số 4 Hùng Vương, bảo tàng lưu giữ và giới thiệu các tư liệu khảo cổ, lịch sử và văn hóa địa phương. Các trưng bày về người Mạ, Cơho và Churu là điểm nên đọc kỹ, nhất là nếu đây là lần đầu bạn ghé cao nguyên.": "フンヴオン通り4番の博物館は、地域の考古・歴史・文化に関する資料を収蔵し公開しています。マー族、コホー族、チュル族に関する展示は、高原を初めて訪れる人ほど丁寧に読む価値があります。",
+  "Cung Nam Phương trong khuôn viên": "同じ敷地内のナムフォン宮",
+  "Cùng khuôn viên có Cung Nam Phương Hoàng hậu, một điểm tìm hiểu kiến trúc và đời sống khác với Dinh III. Hãy xem đây là phần mở rộng của chuyến ghé bảo tàng, không mặc định các khu trưng bày có cùng lịch mở cửa.": "同じ敷地にはナムフォン王妃の宮殿があり、ディン三世とは異なる建築と暮らしの一面を知ることができます。博物館見学の延長として捉え、展示室ごとに開館時間が同じとは限らない点に注意してください。",
+  "Gợi ý tham quan": "見学のヒント",
+  "Dành thời gian đọc thuyết minh và xem các hiện vật được mở trưng bày. Đây là lựa chọn phù hợp khi không muốn lên đồi hay đi thác. Hỏi hoặc kiểm tra quy định của từng phòng trước khi chụp ảnh; không dùng ảnh tư liệu để mô tả trưng bày hôm nay.": "解説を読み、公開されている収蔵品をゆっくり見てください。丘や滝に行かずに過ごしたい日に適した場所です。撮影の前に各室の規則を確認し、資料写真を現在の展示の説明として使わないようにしましょう。",
+  "Mặt tiền Bảo tàng Lâm Đồng có biển tên, phía trước là khoảng sân lát đá.": "名称板のあるラムドン博物館の正面。手前は石を敷いた中庭です。",
+  "Mặt tiền Bảo tàng Lâm Đồng, ảnh tư liệu năm 2011.": "ラムドン博物館の正面、2011年の資料写真。",
+  "Trưng bày về người Mạ, Cơho và Churu cho thấy cao nguyên ngoài khung cảnh biệt thự và rừng thông.": "マー族、コホー族、チュル族の展示は、別荘と松林の外側にある高原の姿を示しています。",
+  "Dành thời gian đọc thuyết minh; hỏi quy định chụp ảnh ở từng phòng trước khi chụp.": "解説を読む時間を確保し、撮影前に各室の規則を確認してください。"
+ },
+ "ko": {
+  "Bảo tàng Lâm Đồng": "럼동 박물관",
+  "BẢO TÀNG TỈNH": "도립 박물관",
+  "Khảo cổ, hiện vật và đời sống các cộng đồng bản địa": "고고 자료, 유물, 토착 공동체의 삶",
+  "Một điểm dừng để hiểu Đà Lạt và cao nguyên Lâm Đồng qua khảo cổ, hiện vật và đời sống của các cộng đồng bản địa, thay vì chỉ nhìn thành phố qua biệt thự và rừng thông.": "별장과 소나무 숲만으로는 보이지 않는 달랏과 럼동 고원을 고고 자료, 유물, 토착 공동체의 삶을 통해 읽어 보는 장소입니다.",
+  "Số 4 Hùng Vương, Đà Lạt": "달랏 흥브엉 거리 4번",
+  "Giờ mở cửa và giá vé chưa xác minh — hỏi tại quầy": "운영 시간과 관람료는 미확인 — 매표소에서 확인하세요",
+  "Tư liệu khảo cổ và văn hóa địa phương": "고고 자료와 지역 문화",
+  "Tại số 4 Hùng Vương, bảo tàng lưu giữ và giới thiệu các tư liệu khảo cổ, lịch sử và văn hóa địa phương. Các trưng bày về người Mạ, Cơho và Churu là điểm nên đọc kỹ, nhất là nếu đây là lần đầu bạn ghé cao nguyên.": "흥브엉 거리 4번의 박물관은 지역의 고고·역사·문화 자료를 보관하고 소개합니다. 마(Mạ), 꺼호(Cơho), 쭈루(Churu) 족에 관한 전시는 고원을 처음 찾은 사람일수록 천천히 읽어 볼 만합니다.",
+  "Cung Nam Phương trong khuôn viên": "같은 부지의 남프엉 궁",
+  "Cùng khuôn viên có Cung Nam Phương Hoàng hậu, một điểm tìm hiểu kiến trúc và đời sống khác với Dinh III. Hãy xem đây là phần mở rộng của chuyến ghé bảo tàng, không mặc định các khu trưng bày có cùng lịch mở cửa.": "같은 부지에는 남프엉 왕비의 궁이 있어 딘 3세와는 다른 건축과 생활상을 볼 수 있습니다. 박물관 관람의 연장으로 여기되, 전시 구역마다 운영 시간이 같다고 가정하지 마세요.",
+  "Gợi ý tham quan": "관람 팁",
+  "Dành thời gian đọc thuyết minh và xem các hiện vật được mở trưng bày. Đây là lựa chọn phù hợp khi không muốn lên đồi hay đi thác. Hỏi hoặc kiểm tra quy định của từng phòng trước khi chụp ảnh; không dùng ảnh tư liệu để mô tả trưng bày hôm nay.": "해설을 읽고 공개된 유물을 살펴보세요. 언덕이나 폭포에 오르고 싶지 않은 날에 알맞은 선택입니다. 촬영 전에 전시실별 규정을 확인하고, 자료 사진을 오늘의 전시 모습으로 받아들이지 마세요.",
+  "Mặt tiền Bảo tàng Lâm Đồng có biển tên, phía trước là khoảng sân lát đá.": "이름 표지가 있는 럼동 박물관 정면, 앞에는 돌을 깐 마당이 있습니다.",
+  "Mặt tiền Bảo tàng Lâm Đồng, ảnh tư liệu năm 2011.": "럼동 박물관 정면, 2011년 자료 사진.",
+  "Trưng bày về người Mạ, Cơho và Churu cho thấy cao nguyên ngoài khung cảnh biệt thự và rừng thông.": "마, 꺼호, 쭈루 족 전시는 별장과 소나무 숲 밖의 고원을 보여 줍니다.",
+  "Dành thời gian đọc thuyết minh; hỏi quy định chụp ảnh ở từng phòng trước khi chụp.": "해설을 읽는 시간을 두고, 촬영 전에 전시실별 규정을 확인하세요."
+ },
+ "zh-Hans": {
+  "Bảo tàng Lâm Đồng": "林同博物馆",
+  "BẢO TÀNG TỈNH": "省级博物馆",
+  "Khảo cổ, hiện vật và đời sống các cộng đồng bản địa": "考古、文物与原住社群的生活",
+  "Một điểm dừng để hiểu Đà Lạt và cao nguyên Lâm Đồng qua khảo cổ, hiện vật và đời sống của các cộng đồng bản địa, thay vì chỉ nhìn thành phố qua biệt thự và rừng thông.": "通过考古资料、文物与原住社群的生活来认识大叻和林同高原，而不只是从别墅与松林看这座城市。",
+  "Số 4 Hùng Vương, Đà Lạt": "大叻 Hùng Vương 街 4 号",
+  "Giờ mở cửa và giá vé chưa xác minh — hỏi tại quầy": "开放时间与票价尚未核实——请到售票处询问",
+  "Tư liệu khảo cổ và văn hóa địa phương": "考古资料与地方文化",
+  "Tại số 4 Hùng Vương, bảo tàng lưu giữ và giới thiệu các tư liệu khảo cổ, lịch sử và văn hóa địa phương. Các trưng bày về người Mạ, Cơho và Churu là điểm nên đọc kỹ, nhất là nếu đây là lần đầu bạn ghé cao nguyên.": "位于 Hùng Vương 街 4 号的博物馆收藏并展示本地的考古、历史与文化资料。关于 Mạ、Cơho 与 Churu 族的展陈值得细读，第一次上高原的旅人尤其如此。",
+  "Cung Nam Phương trong khuôn viên": "园区内的南芳宫",
+  "Cùng khuôn viên có Cung Nam Phương Hoàng hậu, một điểm tìm hiểu kiến trúc và đời sống khác với Dinh III. Hãy xem đây là phần mở rộng của chuyến ghé bảo tàng, không mặc định các khu trưng bày có cùng lịch mở cửa.": "同一园区内还有南芳王后的宫殿，可从不同于第三别墅的角度了解建筑与生活。请把它视为博物馆之行的延伸，不要假定各展区的开放时间一致。",
+  "Gợi ý tham quan": "参观建议",
+  "Dành thời gian đọc thuyết minh và xem các hiện vật được mở trưng bày. Đây là lựa chọn phù hợp khi không muốn lên đồi hay đi thác. Hỏi hoặc kiểm tra quy định của từng phòng trước khi chụp ảnh; không dùng ảnh tư liệu để mô tả trưng bày hôm nay.": "留时间阅读说明并观看开放的文物。若不想再上山或看瀑布，这里是合适的选择。拍摄前先询问各展厅的规定；不要把资料照片当作今日展陈的样子。",
+  "Mặt tiền Bảo tàng Lâm Đồng có biển tên, phía trước là khoảng sân lát đá.": "林同博物馆正面，设有名称牌，前方是铺石庭院。",
+  "Mặt tiền Bảo tàng Lâm Đồng, ảnh tư liệu năm 2011.": "林同博物馆正面，2011 年资料照片。",
+  "Trưng bày về người Mạ, Cơho và Churu cho thấy cao nguyên ngoài khung cảnh biệt thự và rừng thông.": "关于 Mạ、Cơho 与 Churu 族的展陈，呈现别墅与松林之外的高原。",
+  "Dành thời gian đọc thuyết minh; hỏi quy định chụp ảnh ở từng phòng trước khi chụp.": "留时间阅读说明；拍照前先询问各展厅的规定。"
  }
+},
+ "cap-treo-da-lat": {
+ "en": {
+  "Đồi Robin và Cáp treo Đà Lạt": "Robin Hill and the Da Lat cable car",
+  "TUYẾN CÁP TREO NGẮM CẢNH": "SCENIC CABLE CAR",
+  "2.267 m qua tán thông, từ đồi Robin tới gần Trúc Lâm": "2,267 m over the pine canopy, from Robin Hill towards Truc Lam",
+  "Từ đồi Robin, tuyến cáp treo vượt qua tán thông để đến ga gần Thiền viện Trúc Lâm. Ghé vì hành trình trên cao, không phải để lặp lại điểm tham quan ở đầu bên kia.": "From Robin Hill the cable car crosses the pine canopy to a station near Truc Lam Monastery. Go for the ride above the trees, not to repeat the attraction at the far end.",
+  "Tuyến dài 2.267 m theo Dalattourist": "The line is 2,267 m long according to Dalattourist",
+  "Giờ nhận khách và giá vé thay đổi — kiểm tra trang đặt vé": "Boarding hours and ticket prices change — check the booking page",
+  "Tuyến cáp và tầm nhìn": "The line and the view",
+  "Theo Dalattourist, tuyến dài 2.267 m và có thể đi theo cả hai chiều. Nhìn ra ngoài cabin, cảnh đô thị dần nhường cho sườn đồi, rừng thông và khoảng trời mở; tầm nhìn thay đổi theo mây và sương.": "According to Dalattourist the line runs 2,267 m and can be ridden in both directions. Outside the cabin, the city gradually gives way to hillsides, pine forest and open sky; the view shifts with cloud and mist.",
+  "Ghép tuyến và mua vé": "Combining routes and buying tickets",
+  "Có thể ghép một chiều cáp treo với tuyến Trúc Lâm–Tuyền Lâm, hoặc mua vé khứ hồi nếu muốn quay lại ga xuất phát. Đây là dịch vụ vận chuyển tham quan, tách khỏi thông tin ghé thiền viện.": "You can pair a one-way cable-car ride with the Truc Lam–Tuyen Lam route, or buy a return ticket if you want to come back to the starting station. This is a sightseeing transport service, separate from information about visiting the monastery.",
+  "Gợi ý tham quan": "Visiting tips",
+  "Mở trang đặt vé của đơn vị vận hành để kiểm tra giờ nhận khách và chọn đúng loại vé; hai trang chính thức đang công bố khung giờ khác nhau, nhất là giờ nghỉ trưa và chuyến cuối. Nếu muốn ngắm cảnh, chọn hôm trời quang và đừng coi ảnh tư liệu là cam kết tầm nhìn thực tế.": "Open the operator’s booking page to check boarding hours and pick the right ticket; the two official pages currently publish different time windows, especially for the midday break and the last ride. For the view, choose a clear day and do not treat archive photographs as a promise of what you will see.",
+  "Nhìn qua cửa cabin xuống rừng thông và sườn đồi, một cabin xanh ở phía dưới.": "Looking through the cabin window down to pine forest and hillside, with a blue cabin below.",
+  "Nhìn từ cabin cáp treo xuống rừng thông, ảnh tư liệu năm 2012.": "Looking down from the cable-car cabin to the pine forest, archive photograph from 2012.",
+  "Tầm nhìn từ cabin đổi liên tục giữa rừng thông, sườn đồi và khoảng trời mở của cao nguyên.": "The view from the cabin keeps changing between pine forest, hillside and the open sky of the highlands.",
+  "Chọn hôm trời quang nếu muốn ngắm cảnh; kiểm tra giờ chuyến cuối trên trang đặt vé trước khi lên cabin.": "Pick a clear day if you want the view; check the last departure on the booking page before boarding."
+ },
+ "ja": {
+  "Đồi Robin và Cáp treo Đà Lạt": "ロビン丘とダラット・ロープウェイ",
+  "TUYẾN CÁP TREO NGẮM CẢNH": "観光ロープウェイ",
+  "2.267 m qua tán thông, từ đồi Robin tới gần Trúc Lâm": "松林の上を2,267m、ロビン丘からチュックラム付近まで",
+  "Từ đồi Robin, tuyến cáp treo vượt qua tán thông để đến ga gần Thiền viện Trúc Lâm. Ghé vì hành trình trên cao, không phải để lặp lại điểm tham quan ở đầu bên kia.": "ロビン丘からロープウェイは松林の上を越え、チュックラム禅院に近い駅へ向かいます。目的は木々の上を渡る移動そのもので、終点の見どころをもう一度巡ることではありません。",
+  "Tuyến dài 2.267 m theo Dalattourist": "ダラットゥーリストによると全長2,267m",
+  "Giờ nhận khách và giá vé thay đổi — kiểm tra trang đặt vé": "乗車時間と料金は変動します — 予約ページで確認してください",
+  "Tuyến cáp và tầm nhìn": "路線と眺め",
+  "Theo Dalattourist, tuyến dài 2.267 m và có thể đi theo cả hai chiều. Nhìn ra ngoài cabin, cảnh đô thị dần nhường cho sườn đồi, rừng thông và khoảng trời mở; tầm nhìn thay đổi theo mây và sương.": "ダラットゥーリストによると全長は2,267mで、両方向に乗車できます。ゴンドラの外では街並みが次第に丘の斜面、松林、開けた空へと変わり、眺めは雲と霧によって移り変わります。",
+  "Ghép tuyến và mua vé": "路線の組み合わせと切符",
+  "Có thể ghép một chiều cáp treo với tuyến Trúc Lâm–Tuyền Lâm, hoặc mua vé khứ hồi nếu muốn quay lại ga xuất phát. Đây là dịch vụ vận chuyển tham quan, tách khỏi thông tin ghé thiền viện.": "片道のロープウェイをチュックラム–トゥイエンラム線と組み合わせることも、出発駅に戻る往復券を買うこともできます。これは観光用の輸送サービスであり、禅院参拝の情報とは別に扱ってください。",
+  "Gợi ý tham quan": "見学のヒント",
+  "Mở trang đặt vé của đơn vị vận hành để kiểm tra giờ nhận khách và chọn đúng loại vé; hai trang chính thức đang công bố khung giờ khác nhau, nhất là giờ nghỉ trưa và chuyến cuối. Nếu muốn ngắm cảnh, chọn hôm trời quang và đừng coi ảnh tư liệu là cam kết tầm nhìn thực tế.": "運営会社の予約ページで乗車時間を確認し、券種を選んでください。公式ページ2つは現在、昼休みや最終便の時間帯が異なっています。眺望を目的とするなら晴天の日を選び、資料写真を実際の視界の約束と受け取らないようにしましょう。",
+  "Nhìn qua cửa cabin xuống rừng thông và sườn đồi, một cabin xanh ở phía dưới.": "ゴンドラの窓から松林と丘の斜面を見下ろす眺め。下に青いゴンドラが見えます。",
+  "Nhìn từ cabin cáp treo xuống rừng thông, ảnh tư liệu năm 2012.": "ロープウェイのゴンドラから松林を見下ろした眺め、2012年の資料写真。",
+  "Tầm nhìn từ cabin đổi liên tục giữa rừng thông, sườn đồi và khoảng trời mở của cao nguyên.": "ゴンドラからの眺めは、松林、丘の斜面、高原の開けた空の間で絶えず変わります。",
+  "Chọn hôm trời quang nếu muốn ngắm cảnh; kiểm tra giờ chuyến cuối trên trang đặt vé trước khi lên cabin.": "眺望を楽しむなら晴天の日を選び、乗車前に最終便の時刻を予約ページで確認してください。"
+ },
+ "ko": {
+  "Đồi Robin và Cáp treo Đà Lạt": "로빈 언덕과 달랏 케이블카",
+  "TUYẾN CÁP TREO NGẮM CẢNH": "관광 케이블카",
+  "2.267 m qua tán thông, từ đồi Robin tới gần Trúc Lâm": "소나무 숲 위 2,267m, 로빈 언덕에서 쭉럼 근처까지",
+  "Từ đồi Robin, tuyến cáp treo vượt qua tán thông để đến ga gần Thiền viện Trúc Lâm. Ghé vì hành trình trên cao, không phải để lặp lại điểm tham quan ở đầu bên kia.": "로빈 언덕에서 출발한 케이블카는 소나무 숲 위를 지나 쭉럼 선원 근처 역에 닿습니다. 반대편 명소를 다시 보기 위해서가 아니라, 나무 위를 지나는 이동 자체를 위해 오는 곳입니다.",
+  "Tuyến dài 2.267 m theo Dalattourist": "달라투어리스트 기준 노선 길이 2,267m",
+  "Giờ nhận khách và giá vé thay đổi — kiểm tra trang đặt vé": "탑승 시간과 요금은 변동 — 예약 페이지에서 확인하세요",
+  "Tuyến cáp và tầm nhìn": "노선과 전망",
+  "Theo Dalattourist, tuyến dài 2.267 m và có thể đi theo cả hai chiều. Nhìn ra ngoài cabin, cảnh đô thị dần nhường cho sườn đồi, rừng thông và khoảng trời mở; tầm nhìn thay đổi theo mây và sương.": "달라투어리스트에 따르면 노선은 2,267m이며 양방향으로 탈 수 있습니다. 캐빈 밖으로는 도시가 서서히 언덕 사면, 소나무 숲, 열린 하늘로 바뀌고, 전망은 구름과 안개에 따라 달라집니다.",
+  "Ghép tuyến và mua vé": "노선 연결과 승차권",
+  "Có thể ghép một chiều cáp treo với tuyến Trúc Lâm–Tuyền Lâm, hoặc mua vé khứ hồi nếu muốn quay lại ga xuất phát. Đây là dịch vụ vận chuyển tham quan, tách khỏi thông tin ghé thiền viện.": "케이블카 편도와 쭉럼–뚜옌럼 노선을 연결하거나, 출발역으로 돌아오려면 왕복권을 살 수 있습니다. 이는 관광용 운송 서비스이며 선원 방문 정보와는 별개입니다.",
+  "Gợi ý tham quan": "관람 팁",
+  "Mở trang đặt vé của đơn vị vận hành để kiểm tra giờ nhận khách và chọn đúng loại vé; hai trang chính thức đang công bố khung giờ khác nhau, nhất là giờ nghỉ trưa và chuyến cuối. Nếu muốn ngắm cảnh, chọn hôm trời quang và đừng coi ảnh tư liệu là cam kết tầm nhìn thực tế.": "운영사의 예약 페이지에서 탑승 시간을 확인하고 알맞은 승차권을 고르세요. 현재 두 공식 페이지가 점심 휴무와 막차 시간을 다르게 안내하고 있습니다. 전망이 목적이라면 맑은 날을 고르고, 자료 사진을 실제 시야의 보장으로 여기지 마세요.",
+  "Nhìn qua cửa cabin xuống rừng thông và sườn đồi, một cabin xanh ở phía dưới.": "캐빈 창문 너머 소나무 숲과 언덕 사면, 아래쪽에 파란 캐빈이 보입니다.",
+  "Nhìn từ cabin cáp treo xuống rừng thông, ảnh tư liệu năm 2012.": "케이블카 캐빈에서 소나무 숲을 내려다본 모습, 2012년 자료 사진.",
+  "Tầm nhìn từ cabin đổi liên tục giữa rừng thông, sườn đồi và khoảng trời mở của cao nguyên.": "캐빈에서 보는 풍경은 소나무 숲, 언덕 사면, 고원의 열린 하늘 사이에서 계속 바뀝니다.",
+  "Chọn hôm trời quang nếu muốn ngắm cảnh; kiểm tra giờ chuyến cuối trên trang đặt vé trước khi lên cabin.": "전망을 원한다면 맑은 날을 고르고, 탑승 전에 예약 페이지에서 막차 시간을 확인하세요."
+ },
+ "zh-Hans": {
+  "Đồi Robin và Cáp treo Đà Lạt": "罗宾山与大叻缆车",
+  "TUYẾN CÁP TREO NGẮM CẢNH": "观景缆车",
+  "2.267 m qua tán thông, từ đồi Robin tới gần Trúc Lâm": "在松林之上延伸 2,267 米，从罗宾山通往竹林附近",
+  "Từ đồi Robin, tuyến cáp treo vượt qua tán thông để đến ga gần Thiền viện Trúc Lâm. Ghé vì hành trình trên cao, không phải để lặp lại điểm tham quan ở đầu bên kia.": "缆车从罗宾山出发，越过松林树冠，抵达竹林禅院附近的站点。来这里是为了在树冠之上移动的体验，而不是为了再逛一遍终点处的景点。",
+  "Tuyến dài 2.267 m theo Dalattourist": "据 Dalattourist，线路长 2,267 米",
+  "Giờ nhận khách và giá vé thay đổi — kiểm tra trang đặt vé": "运行时间与票价会变动——请查看订票页面",
+  "Tuyến cáp và tầm nhìn": "线路与视野",
+  "Theo Dalattourist, tuyến dài 2.267 m và có thể đi theo cả hai chiều. Nhìn ra ngoài cabin, cảnh đô thị dần nhường cho sườn đồi, rừng thông và khoảng trời mở; tầm nhìn thay đổi theo mây và sương.": "据 Dalattourist，线路长 2,267 米，可双向乘坐。车厢之外，城市逐渐让位于山坡、松林与开阔天空；视野随云雾不断变化。",
+  "Ghép tuyến và mua vé": "拼线购票",
+  "Có thể ghép một chiều cáp treo với tuyến Trúc Lâm–Tuyền Lâm, hoặc mua vé khứ hồi nếu muốn quay lại ga xuất phát. Đây là dịch vụ vận chuyển tham quan, tách khỏi thông tin ghé thiền viện.": "可把缆车单程与竹林–泉林线路拼接，或购买往返票回到出发站。这是观光交通服务，与参访禅院的信息相互独立。",
+  "Gợi ý tham quan": "参观建议",
+  "Mở trang đặt vé của đơn vị vận hành để kiểm tra giờ nhận khách và chọn đúng loại vé; hai trang chính thức đang công bố khung giờ khác nhau, nhất là giờ nghỉ trưa và chuyến cuối. Nếu muốn ngắm cảnh, chọn hôm trời quang và đừng coi ảnh tư liệu là cam kết tầm nhìn thực tế.": "打开运营方的订票页面确认运行时间并选对票种；目前两个官方页面公布的时段不同，午休与末班时间尤其如此。若想看景，请选晴天，也不要把资料照片当作实际视野的保证。",
+  "Nhìn qua cửa cabin xuống rừng thông và sườn đồi, một cabin xanh ở phía dưới.": "透过车厢窗口俯视松林与山坡，下方有一节蓝色车厢。",
+  "Nhìn từ cabin cáp treo xuống rừng thông, ảnh tư liệu năm 2012.": "从缆车车厢俯瞰松林，2012 年资料照片。",
+  "Tầm nhìn từ cabin đổi liên tục giữa rừng thông, sườn đồi và khoảng trời mở của cao nguyên.": "车厢外的视野在松林、山坡与高原开阔天空之间不断变化。",
+  "Chọn hôm trời quang nếu muốn ngắm cảnh; kiểm tra giờ chuyến cuối trên trang đặt vé trước khi lên cabin.": "想看景就选晴天；上车前在订票页面确认末班时间。"
+ }
+},
+ "nha-lon-long-son": {
+ "en": {
+  "Nhà Lớn Long Sơn (Đền Ông Trần)": "Long Son Great House (Ong Tran Temple)",
+  "Ngoài tuyến dạo bán đảo, Nhà Lớn trên đảo Long Sơn kể một câu chuyện khác về Vũng Tàu: cách một cộng đồng lập làng và gìn giữ nếp sinh hoạt tín ngưỡng qua nhiều thế hệ.": "Away from the peninsula walk, the Great House on Long Son island tells another Vung Tau story: how one community settled and kept its devotional life alive across generations.",
+  "Quần thể nằm ở sườn Núi Nứa, do Ông Trần, tên thật Lê Văn Mưu, khởi dựng cùng cộng đồng trong giai đoạn 1910–1929. Kiến trúc, sân và các lớp nhà tạo thành một không gian sinh hoạt cộng đồng, không chỉ một ngôi đền đứng riêng.": "The complex sits on the slope of Nui Nua and was built with the community between 1910 and 1929 by Ong Tran, whose real name was Le Van Muu. Its buildings, courtyards and layered halls form a communal living space rather than a single temple standing alone.",
+  "Đi từ cổng vào qua sân, nhìn cách các lớp nhà nối với nhau thay vì chỉ đứng trước một công trình.": "Walk in from the gate through the courtyard and look at how the layers of buildings connect, instead of stopping in front of one structure.",
+  "Dành thời gian quan sát nếp sinh hoạt tại chỗ; đây là không gian cộng đồng đang được sử dụng, không phải phông chụp ảnh.": "Take time to watch everyday use on site; this is a working community space, not a photo backdrop.",
+  "Đi bộ một vòng khuôn viên để thấy quần thể nằm dưới chân Núi Nứa.": "Walk one loop of the grounds to see the complex sitting at the foot of Nui Nua.",
+  "Chọn trang phục lịch sự khi vào khu thờ tự.": "Dress respectfully when entering the worship area.",
+  "Hỏi người trông coi trước khi chụp ảnh ở khu thờ tự và kiểm tra giờ, lối vào tại chỗ.": "Ask the caretaker before photographing the worship area, and check hours and the entrance on site.",
+  "Không tự suy ra lịch lễ dương lịch từ ngày âm lịch.": "Do not infer Gregorian festival dates from lunar dates on your own.",
+  "Quần thể do Ông Trần (Lê Văn Mưu) khởi dựng cùng cộng đồng trong giai đoạn 1910–1929.": "The complex was founded by Ong Tran (Le Van Muu) together with the community between 1910 and 1929.",
+  "Quần thể nằm ở sườn Núi Nứa, xã Long Sơn, TP. Hồ Chí Minh.": "The complex lies on the slope of Nui Nua, Long Son commune, Ho Chi Minh City.",
+  "Lối nhìn về cổng Đền Ông Trần, phía trước là lối đi và hàng cây hai bên.": "View towards the gate of Ong Tran Temple, with a walkway and trees on both sides.",
+  "Xã Long Sơn, TP. Hồ Chí Minh": "Long Son commune, Ho Chi Minh City"
+ },
+ "ja": {
+  "Nhà Lớn Long Sơn (Đền Ông Trần)": "ロンソン大邸宅（オン・チャン廟）",
+  "Ngoài tuyến dạo bán đảo, Nhà Lớn trên đảo Long Sơn kể một câu chuyện khác về Vũng Tàu: cách một cộng đồng lập làng và gìn giữ nếp sinh hoạt tín ngưỡng qua nhiều thế hệ.": "半島の散策路を離れると、ロンソン島の大邸宅は別のブンタウの物語を語ります。ひとつの共同体が村を開き、世代を超えて信仰の暮らしを守ってきた歩みです。",
+  "Quần thể nằm ở sườn Núi Nứa, do Ông Trần, tên thật Lê Văn Mưu, khởi dựng cùng cộng đồng trong giai đoạn 1910–1929. Kiến trúc, sân và các lớp nhà tạo thành một không gian sinh hoạt cộng đồng, không chỉ một ngôi đền đứng riêng.": "建物群はヌイヌア山の斜面にあり、本名レ・ヴァン・ムウと呼ばれたオン・チャンが共同体とともに1910年から1929年にかけて築きました。建物、中庭、重なる棟が一体となって共同の生活空間を形づくっており、単独の廟ではありません。",
+  "Đi từ cổng vào qua sân, nhìn cách các lớp nhà nối với nhau thay vì chỉ đứng trước một công trình.": "門から中庭を通って入り、一棟の前で止まるのではなく、棟がどうつながっているかを見てください。",
+  "Dành thời gian quan sát nếp sinh hoạt tại chỗ; đây là không gian cộng đồng đang được sử dụng, không phải phông chụp ảnh.": "その場の暮らしの営みをしばらく眺めてください。ここは今も使われている共同体の空間で、撮影用の背景ではありません。",
+  "Đi bộ một vòng khuôn viên để thấy quần thể nằm dưới chân Núi Nứa.": "敷地を一周歩くと、建物群がヌイヌア山の麓に位置していることが分かります。",
+  "Chọn trang phục lịch sự khi vào khu thờ tự.": "祭祀空間に入るときは端正な服装を選んでください。",
+  "Hỏi người trông coi trước khi chụp ảnh ở khu thờ tự và kiểm tra giờ, lối vào tại chỗ.": "祭祀空間を撮影する前に管理者に尋ね、開館時間と入口は現地で確認してください。",
+  "Không tự suy ra lịch lễ dương lịch từ ngày âm lịch.": "旧暦の日付から新暦の祭礼日を自分で推測しないでください。",
+  "Quần thể do Ông Trần (Lê Văn Mưu) khởi dựng cùng cộng đồng trong giai đoạn 1910–1929.": "建物群はオン・チャン（レ・ヴァン・ムウ）が共同体とともに1910年から1929年に築きました。",
+  "Quần thể nằm ở sườn Núi Nứa, xã Long Sơn, TP. Hồ Chí Minh.": "建物群はホーチミン市ロンソン社のヌイヌア山の斜面にあります。",
+  "Lối nhìn về cổng Đền Ông Trần, phía trước là lối đi và hàng cây hai bên.": "オン・チャン廟の門を望む眺め。手前は通路で、両側に木々が並びます。",
+  "Xã Long Sơn, TP. Hồ Chí Minh": "ホーチミン市ロンソン社"
+ },
+ "ko": {
+  "Nhà Lớn Long Sơn (Đền Ông Trần)": "롱선 대가옥(온 짠 사당)",
+  "Ngoài tuyến dạo bán đảo, Nhà Lớn trên đảo Long Sơn kể một câu chuyện khác về Vũng Tàu: cách một cộng đồng lập làng và gìn giữ nếp sinh hoạt tín ngưỡng qua nhiều thế hệ.": "반도 산책로를 벗어나면 롱선 섬의 대가옥이 붕따우의 또 다른 이야기를 들려줍니다. 한 공동체가 마을을 이루고 여러 세대에 걸쳐 신앙 생활을 지켜 온 과정입니다.",
+  "Quần thể nằm ở sườn Núi Nứa, do Ông Trần, tên thật Lê Văn Mưu, khởi dựng cùng cộng đồng trong giai đoạn 1910–1929. Kiến trúc, sân và các lớp nhà tạo thành một không gian sinh hoạt cộng đồng, không chỉ một ngôi đền đứng riêng.": "건축군은 누이느아 산 사면에 있으며 본명이 레 반 므우인 온 짠이 공동체와 함께 1910년부터 1929년까지 지었습니다. 건물과 마당, 겹쳐진 건물들이 어우러져 공동체의 생활 공간을 이루며, 홀로 선 사당이 아닙니다.",
+  "Đi từ cổng vào qua sân, nhìn cách các lớp nhà nối với nhau thay vì chỉ đứng trước một công trình.": "문에서 마당을 지나 들어오며 한 건물 앞에만 서지 말고 건물들이 어떻게 이어지는지 살펴보세요.",
+  "Dành thời gian quan sát nếp sinh hoạt tại chỗ; đây là không gian cộng đồng đang được sử dụng, không phải phông chụp ảnh.": "그 자리의 생활 모습을 잠시 지켜보세요. 지금도 쓰이는 공동체 공간이며 사진 배경이 아닙니다.",
+  "Đi bộ một vòng khuôn viên để thấy quần thể nằm dưới chân Núi Nứa.": "부지를 한 바퀴 걸으면 건축군이 누이느아 산기슭에 자리한 모습을 볼 수 있습니다.",
+  "Chọn trang phục lịch sự khi vào khu thờ tự.": "제례 공간에 들어갈 때는 단정한 복장을 갖추세요.",
+  "Hỏi người trông coi trước khi chụp ảnh ở khu thờ tự và kiểm tra giờ, lối vào tại chỗ.": "제례 공간을 촬영하기 전에 관리인에게 양해를 구하고, 운영 시간과 입구는 현장에서 확인하세요.",
+  "Không tự suy ra lịch lễ dương lịch từ ngày âm lịch.": "음력 날짜만으로 양력 제례일을 스스로 추정하지 마세요.",
+  "Quần thể do Ông Trần (Lê Văn Mưu) khởi dựng cùng cộng đồng trong giai đoạn 1910–1929.": "건축군은 온 짠(레 반 므우)이 공동체와 함께 1910~1929년에 조성했습니다.",
+  "Quần thể nằm ở sườn Núi Nứa, xã Long Sơn, TP. Hồ Chí Minh.": "건축군은 호찌민시 롱선 사(社)의 누이느아 산 사면에 있습니다.",
+  "Lối nhìn về cổng Đền Ông Trần, phía trước là lối đi và hàng cây hai bên.": "온 짠 사당의 문 쪽을 바라본 모습으로, 앞에는 통로와 양쪽으로 나무가 있습니다.",
+  "Xã Long Sơn, TP. Hồ Chí Minh": "호찌민시 롱선 사(社)"
+ },
+ "zh-Hans": {
+  "Nhà Lớn Long Sơn (Đền Ông Trần)": "龙山大会馆（翁陈庙）",
+  "Ngoài tuyến dạo bán đảo, Nhà Lớn trên đảo Long Sơn kể một câu chuyện khác về Vũng Tàu: cách một cộng đồng lập làng và gìn giữ nếp sinh hoạt tín ngưỡng qua nhiều thế hệ.": "离开半岛步道，龙山岛上的大会馆讲述了头顿的另一段故事：一个社群如何立村，并在数代之间延续祭祀与生活。",
+  "Quần thể nằm ở sườn Núi Nứa, do Ông Trần, tên thật Lê Văn Mưu, khởi dựng cùng cộng đồng trong giai đoạn 1910–1929. Kiến trúc, sân và các lớp nhà tạo thành một không gian sinh hoạt cộng đồng, không chỉ một ngôi đền đứng riêng.": "建筑群位于 Núi Nứa 山坡，由本名 Lê Văn Mưu 的翁陈与社群于 1910 至 1929 年间兴建。建筑、庭院与层层相连的屋舍构成社区生活空间，而非一座孤立的庙宇。",
+  "Đi từ cổng vào qua sân, nhìn cách các lớp nhà nối với nhau thay vì chỉ đứng trước một công trình.": "从大门穿过庭院进入，观察各层建筑如何相连，而不只是站在一栋建筑前。",
+  "Dành thời gian quan sát nếp sinh hoạt tại chỗ; đây là không gian cộng đồng đang được sử dụng, không phải phông chụp ảnh.": "花时间观察现场的生活；这里是仍在使用中的社区空间，不是拍照背景。",
+  "Đi bộ một vòng khuôn viên để thấy quần thể nằm dưới chân Núi Nứa.": "绕园区走一圈，就能看到建筑群位于 Núi Nứa 山脚。",
+  "Chọn trang phục lịch sự khi vào khu thờ tự.": "进入祭祀区域时请着装庄重。",
+  "Hỏi người trông coi trước khi chụp ảnh ở khu thờ tự và kiểm tra giờ, lối vào tại chỗ.": "拍摄祭祀区域前先询问管理人员，并现场确认开放时间与入口。",
+  "Không tự suy ra lịch lễ dương lịch từ ngày âm lịch.": "不要自行由农历日期推算出公历祭典日期。",
+  "Quần thể do Ông Trần (Lê Văn Mưu) khởi dựng cùng cộng đồng trong giai đoạn 1910–1929.": "建筑群由翁陈（Lê Văn Mưu）与社群于 1910 至 1929 年间兴建。",
+  "Quần thể nằm ở sườn Núi Nứa, xã Long Sơn, TP. Hồ Chí Minh.": "建筑群位于胡志明市龙山社 Núi Nứa 山坡。",
+  "Lối nhìn về cổng Đền Ông Trần, phía trước là lối đi và hàng cây hai bên.": "望向翁陈庙正门的视角，前方是通道，两侧有树木。",
+  "Xã Long Sơn, TP. Hồ Chí Minh": "胡志明市龙山社"
+ }
+},
+ "thac-prenn": {
+ "en": {
+  "Thác Prenn": "Prenn Falls",
+  "THÁC VÀ KHU DU LỊCH CHÂN ĐÈO": "FALLS AND ROADSIDE PARK AT THE PASS",
+  "Dòng nước qua vách đá ở cửa ngõ phía nam Đà Lạt": "Water over a rock face at the southern gateway to Da Lat",
+  "Dưới chân đèo Prenn, dòng nước trải qua vách đá và rừng cây tạo nên một khoảng dừng khác với những con phố trên cao nguyên.": "At the foot of Prenn Pass, water flows over a wide rock face framed by forest — a different kind of stop from the streets up on the plateau.",
+  "Khu vực chân đèo Prenn, Lâm Đồng": "Prenn Pass area, Lam Dong",
+  "Giờ mở cửa và giá vé có nguồn chưa thống nhất — kiểm tra trước khi đi": "Opening hours and ticket prices differ between sources — check before you go",
+  "Điểm khác biệt": "What makes it different",
+  "Thác nằm ở cửa ngõ phía nam Đà Lạt, gần chân đèo Prenn. Cảnh nước đổ qua vách đá rộng là điểm chính để quan sát, chụp ảnh và cảm nhận địa hình cao nguyên.": "The falls sit at the southern gateway to Da Lat, near the foot of Prenn Pass. Water running over a broad rock face is the main thing to watch, photograph and use to read the plateau’s terrain.",
+  "Đền thờ Âu Lạc trong khu vực": "Au Lac Shrine in the same area",
+  "Trong khu vực còn có Đền thờ Âu Lạc, gắn với hoạt động tưởng niệm các Vua Hùng. Đây là một góc văn hóa bổ sung, không nên nhầm với các khu vui chơi hay dịch vụ nghỉ dưỡng.": "The area also holds the Au Lac Shrine, linked to commemorations of the Hung Kings. It is a cultural stop on the side, not a theme park or resort service.",
+  "Gợi ý tham quan": "Visiting tips",
+  "Nên dành một chặng riêng để ngắm thác, chọn khu vực và lối tham quan được phép mở. Không coi ảnh năm 2015 là hiện trạng của khu du lịch hôm nay. Kiểm tra thông báo của đơn vị quản lý trước khi khởi hành; giờ, vé và lối vào có thể thay đổi. Có thể cân nhắc ghép với một điểm ở phía nam Đà Lạt, nhưng hãy kiểm tra đường đi thực tế.": "Set aside a separate stretch to see the falls, and stay on the sections and paths that are open. Do not read a 2015 photograph as the state of the site today. Check the operator’s notices before setting out; hours, tickets and entrances can change. Pairing it with another place south of Da Lat is possible, but check the actual road first.",
+  "Dòng thác Prenn đổ từ vách đá dưới tán cây.": "The Prenn falls running down a rock face under the trees.",
+  "Thác Prenn, ảnh tư liệu tháng 6/2015.": "Prenn Falls, archive photograph from June 2015.",
+  "Vách đá rộng và dòng nước dưới tán cây cho thấy địa hình cao nguyên ở cửa ngõ phía nam, khác hẳn cảnh phố trên cao.": "A wide rock face and water under the trees show the plateau’s terrain at its southern gateway, far from the streets above.",
+  "Đi trong khung có ánh sáng để thấy rõ vách đá; kiểm tra lối tham quan được phép mở tại chỗ.": "Go in good light to see the rock face; check on site which paths are open."
+ },
+ "ja": {
+  "Thác Prenn": "プレン滝",
+  "THÁC VÀ KHU DU LỊCH CHÂN ĐÈO": "峠の麓の滝と観光地",
+  "Dòng nước qua vách đá ở cửa ngõ phía nam Đà Lạt": "ダラット南の入口で、岩壁を流れ落ちる水",
+  "Dưới chân đèo Prenn, dòng nước trải qua vách đá và rừng cây tạo nên một khoảng dừng khác với những con phố trên cao nguyên.": "プレン峠の麓では、森に囲まれた広い岩壁を水が流れ落ちます。高原の街なかとはひと味違う立ち寄り先です。",
+  "Khu vực chân đèo Prenn, Lâm Đồng": "ラムドン省プレン峠の麓",
+  "Giờ mở cửa và giá vé có nguồn chưa thống nhất — kiểm tra trước khi đi": "開園時間と入場料は資料により異なります — 出発前に確認を",
+  "Điểm khác biệt": "ここならではの点",
+  "Thác nằm ở cửa ngõ phía nam Đà Lạt, gần chân đèo Prenn. Cảnh nước đổ qua vách đá rộng là điểm chính để quan sát, chụp ảnh và cảm nhận địa hình cao nguyên.": "滝はダラット南の入口、プレン峠の麓近くにあります。広い岩壁を流れる水は、眺め、写真、そして高原の地形を感じるための主役です。",
+  "Đền thờ Âu Lạc trong khu vực": "同じ区域のアウラック祠",
+  "Trong khu vực còn có Đền thờ Âu Lạc, gắn với hoạt động tưởng niệm các Vua Hùng. Đây là một góc văn hóa bổ sung, không nên nhầm với các khu vui chơi hay dịch vụ nghỉ dưỡng.": "同じ区域には、フン王を記念する行事と結びついたアウラック祠があります。遊園地やリゾート施設とは別の、文化的な立ち寄り先です。",
+  "Gợi ý tham quan": "見学のヒント",
+  "Nên dành một chặng riêng để ngắm thác, chọn khu vực và lối tham quan được phép mở. Không coi ảnh năm 2015 là hiện trạng của khu du lịch hôm nay. Kiểm tra thông báo của đơn vị quản lý trước khi khởi hành; giờ, vé và lối vào có thể thay đổi. Có thể cân nhắc ghép với một điểm ở phía nam Đà Lạt, nhưng hãy kiểm tra đường đi thực tế.": "滝を見る時間を別に取り、開放されている区域と通路だけを歩いてください。2015年の写真を現在の状態と受け取らないようにしましょう。出発前に管理者の告知を確認してください。時間、券、入口は変わる場合があります。ダラット南の別の地点と組み合わせることもできますが、実際の道路状況を確かめてください。",
+  "Dòng thác Prenn đổ từ vách đá dưới tán cây.": "木々の下、岩壁を流れ落ちるプレン滝。",
+  "Thác Prenn, ảnh tư liệu tháng 6/2015.": "プレン滝、2015年6月の資料写真。",
+  "Vách đá rộng và dòng nước dưới tán cây cho thấy địa hình cao nguyên ở cửa ngõ phía nam, khác hẳn cảnh phố trên cao.": "広い岩壁と木陰の水は、高原の南の入口の地形を伝えています。街なかの風景とは異なります。",
+  "Đi trong khung có ánh sáng để thấy rõ vách đá; kiểm tra lối tham quan được phép mở tại chỗ.": "光の良い時間に訪れると岩壁がよく見えます。開放されている通路は現地で確認してください。"
+ },
+ "ko": {
+  "Thác Prenn": "프렌 폭포",
+  "THÁC VÀ KHU DU LỊCH CHÂN ĐÈO": "고갯길 아래 폭포와 관광지",
+  "Dòng nước qua vách đá ở cửa ngõ phía nam Đà Lạt": "달랏 남쪽 관문에서 암벽을 타고 흐르는 물",
+  "Dưới chân đèo Prenn, dòng nước trải qua vách đá và rừng cây tạo nên một khoảng dừng khác với những con phố trên cao nguyên.": "프렌 고개 아래에서는 숲에 둘러싸인 넓은 암벽을 따라 물이 흘러내립니다. 고원 위 거리와는 다른 종류의 쉼표입니다.",
+  "Khu vực chân đèo Prenn, Lâm Đồng": "럼동성 프렌 고개 일대",
+  "Giờ mở cửa và giá vé có nguồn chưa thống nhất — kiểm tra trước khi đi": "운영 시간과 입장료는 자료마다 다릅니다 — 출발 전에 확인하세요",
+  "Điểm khác biệt": "이곳만의 특징",
+  "Thác nằm ở cửa ngõ phía nam Đà Lạt, gần chân đèo Prenn. Cảnh nước đổ qua vách đá rộng là điểm chính để quan sát, chụp ảnh và cảm nhận địa hình cao nguyên.": "폭포는 달랏 남쪽 관문, 프렌 고개 아래에 있습니다. 넓은 암벽을 타고 흐르는 물이 바라보고 사진을 찍고 고원의 지형을 느끼는 중심입니다.",
+  "Đền thờ Âu Lạc trong khu vực": "같은 구역의 아우락 사당",
+  "Trong khu vực còn có Đền thờ Âu Lạc, gắn với hoạt động tưởng niệm các Vua Hùng. Đây là một góc văn hóa bổ sung, không nên nhầm với các khu vui chơi hay dịch vụ nghỉ dưỡng.": "같은 구역에는 훙왕을 기리는 행사와 이어지는 아우락 사당이 있습니다. 놀이공원이나 휴양 서비스와는 다른, 곁들이는 문화 지점입니다.",
+  "Gợi ý tham quan": "관람 팁",
+  "Nên dành một chặng riêng để ngắm thác, chọn khu vực và lối tham quan được phép mở. Không coi ảnh năm 2015 là hiện trạng của khu du lịch hôm nay. Kiểm tra thông báo của đơn vị quản lý trước khi khởi hành; giờ, vé và lối vào có thể thay đổi. Có thể cân nhắc ghép với một điểm ở phía nam Đà Lạt, nhưng hãy kiểm tra đường đi thực tế.": "폭포를 보는 시간을 따로 두고, 개방된 구역과 길만 이용하세요. 2015년 사진을 오늘의 모습으로 받아들이지 마세요. 출발 전에 관리 기관의 공지를 확인하세요. 시간과 표, 입구는 바뀔 수 있습니다. 달랏 남쪽의 다른 지점과 묶을 수 있지만 실제 도로 상황을 먼저 확인하세요.",
+  "Dòng thác Prenn đổ từ vách đá dưới tán cây.": "나무 그늘 아래 암벽을 타고 흐르는 프렌 폭포.",
+  "Thác Prenn, ảnh tư liệu tháng 6/2015.": "프렌 폭포, 2015년 6월 자료 사진.",
+  "Vách đá rộng và dòng nước dưới tán cây cho thấy địa hình cao nguyên ở cửa ngõ phía nam, khác hẳn cảnh phố trên cao.": "넓은 암벽과 나무 그늘 아래의 물이 고원 남쪽 관문의 지형을 보여 줍니다.",
+  "Đi trong khung có ánh sáng để thấy rõ vách đá; kiểm tra lối tham quan được phép mở tại chỗ.": "빛이 좋은 시간에 가면 암벽이 잘 보입니다. 개방된 길은 현장에서 확인하세요."
+ },
+ "zh-Hans": {
+  "Thác Prenn": "普伦瀑布",
+  "THÁC VÀ KHU DU LỊCH CHÂN ĐÈO": "山口脚下的瀑布与景区",
+  "Dòng nước qua vách đá ở cửa ngõ phía nam Đà Lạt": "水流越过岩壁，位于大叻南侧门户",
+  "Dưới chân đèo Prenn, dòng nước trải qua vách đá và rừng cây tạo nên một khoảng dừng khác với những con phố trên cao nguyên.": "在普伦山口脚下，水流越过被林木环绕的宽阔岩壁，是与高原街上漫步不同的停留方式。",
+  "Khu vực chân đèo Prenn, Lâm Đồng": "林同省普伦山口一带",
+  "Giờ mở cửa và giá vé có nguồn chưa thống nhất — kiểm tra trước khi đi": "开放时间与票价各来源不一致——出发前请确认",
+  "Điểm khác biệt": "不同之处",
+  "Thác nằm ở cửa ngõ phía nam Đà Lạt, gần chân đèo Prenn. Cảnh nước đổ qua vách đá rộng là điểm chính để quan sát, chụp ảnh và cảm nhận địa hình cao nguyên.": "瀑布位于大叻南侧门户、普伦山口脚下。水流漫过宽阔岩壁，是观察、拍照与感受高原地形的主要看点。",
+  "Đền thờ Âu Lạc trong khu vực": "同区域的瓯雒祠",
+  "Trong khu vực còn có Đền thờ Âu Lạc, gắn với hoạt động tưởng niệm các Vua Hùng. Đây là một góc văn hóa bổ sung, không nên nhầm với các khu vui chơi hay dịch vụ nghỉ dưỡng.": "这一带还有与雄王纪念活动相关的瓯雒祠。这是顺带一看的文化角落，不是游乐区或度假服务。",
+  "Gợi ý tham quan": "参观建议",
+  "Nên dành một chặng riêng để ngắm thác, chọn khu vực và lối tham quan được phép mở. Không coi ảnh năm 2015 là hiện trạng của khu du lịch hôm nay. Kiểm tra thông báo của đơn vị quản lý trước khi khởi hành; giờ, vé và lối vào có thể thay đổi. Có thể cân nhắc ghép với một điểm ở phía nam Đà Lạt, nhưng hãy kiểm tra đường đi thực tế.": "为看瀑布单独留一段时间，只走开放的区域与通道。不要把 2015 年的照片当作今天的现状。出发前查看管理单位的公告；时间、票价与入口都可能变动。可与大叻南侧的另一个地点搭配，但先确认实际路况。",
+  "Dòng thác Prenn đổ từ vách đá dưới tán cây.": "树荫下沿岩壁倾泻的普伦瀑布。",
+  "Thác Prenn, ảnh tư liệu tháng 6/2015.": "普伦瀑布，2015 年 6 月资料照片。",
+  "Vách đá rộng và dòng nước dưới tán cây cho thấy địa hình cao nguyên ở cửa ngõ phía nam, khác hẳn cảnh phố trên cao.": "宽阔的岩壁与树荫下的水流，呈现高原南侧门户的地形，与高处的街景不同。",
+  "Đi trong khung có ánh sáng để thấy rõ vách đá; kiểm tra lối tham quan được phép mở tại chỗ.": "在光线好的时段前往更容易看清岩壁；开放通道请现场确认。"
+ }
+},
+ "thung-lung-vang": {
+ "en": {
+  "Thung lũng Vàng": "Golden Valley",
+  "THUNG LŨNG VÀ HỒ TRONG RỪNG THÔNG": "VALLEY AND FOREST LAKE",
+  "Rừng thông và mặt nước ở vùng Đankia – Suối Vàng": "Pine forest and water in the Dankia – Suoi Vang area",
+  "Ở vùng Đankia – Suối Vàng, rừng thông và mặt nước tạo thành một không gian dạo chơi giữa cảnh quan cao nguyên.": "In the Dankia – Suoi Vang area, pine forest and water make a place for strolling through the highland landscape.",
+  "Khu vực Đankia – Suối Vàng, Lâm Đồng": "Dankia – Suoi Vang area, Lam Dong",
+  "Cách trung tâm Đà Lạt một chặng xe — dự trù thời gian di chuyển": "One drive from central Da Lat — allow for travel time",
+  "Điểm khác biệt": "What makes it different",
+  "Thung lũng Vàng nằm về phía tây bắc trung tâm Đà Lạt, gần khu vực Đankia – Suối Vàng. Cảnh quan kết hợp rừng thông, hồ nước và những khoảng vườn được bố trí trong khu du lịch.": "Golden Valley lies north-west of central Da Lat, near the Dankia – Suoi Vang area. Pine forest, a lake and laid-out garden beds come together inside the tourist site.",
+  "Thân thông, mặt hồ và lối dạo": "Pine trunks, the lake and the paths",
+  "Điểm đáng chú ý là sự tương phản giữa thân thông, mặt hồ và những lối dạo. Khác với hồ Xuân Hương trong đô thị, nơi này thích hợp cho một chặng ngắm thiên nhiên ở vùng rìa.": "What stands out is the contrast between pine trunks, the lake surface and the walking paths. Unlike Xuan Huong Lake in town, this suits a stretch of nature-watching on the edge of the city.",
+  "Gợi ý tham quan": "Visiting tips",
+  "Dành thời gian đi bộ trong phạm vi đón khách. Không mặc định đường đến cây thông cô đơn, đồi cỏ hồng hay bờ hồ tự phát là một phần của khu tham quan. Do nằm ngoài trung tâm, nên dự trù thời gian di chuyển và xem lại điều kiện đường sá, giờ nhận khách, giá vé trước chuyến đi.": "Spend time walking within the area open to visitors. Do not assume that the road to the lonely pine, the pink-grass hill or a casual lake shore is part of the site. Because it is outside the centre, allow for travel time and check road conditions, opening hours and ticket prices before the trip.",
+  "Hồ nước, hàng thông và các lối dạo ở Thung lũng Vàng.": "Lake water, rows of pines and walking paths at Golden Valley.",
+  "Thung lũng Vàng, ảnh tư liệu đăng năm 2013.": "Golden Valley, archive photograph posted in 2013.",
+  "Mặt hồ lặng và hàng thông ven bờ tạo khoảng dạo yên tĩnh, khác nhịp phố quanh hồ Xuân Hương.": "A still lake and pines along the shore make a quiet walk, unlike the streets around Xuan Huong Lake.",
+  "Đi bộ theo lối trong phạm vi đón khách; hỏi lối và giờ tại chỗ thay vì đi theo đường mòn tự phát.": "Walk the paths inside the visitor area; ask on site about routes and hours instead of following informal trails."
+ },
+ "ja": {
+  "Thung lũng Vàng": "ゴールデンバレー",
+  "THUNG LŨNG VÀ HỒ TRONG RỪNG THÔNG": "渓谷と森の湖",
+  "Rừng thông và mặt nước ở vùng Đankia – Suối Vàng": "ダンキア・スオイヴァン周辺の松林と水辺",
+  "Ở vùng Đankia – Suối Vàng, rừng thông và mặt nước tạo thành một không gian dạo chơi giữa cảnh quan cao nguyên.": "ダンキア・スオイヴァン周辺では、松林と水辺が高原の風景のなかを散策できる場所をつくっています。",
+  "Khu vực Đankia – Suối Vàng, Lâm Đồng": "ラムドン省ダンキア・スオイヴァン周辺",
+  "Cách trung tâm Đà Lạt một chặng xe — dự trù thời gian di chuyển": "ダラット中心部から車で一区間 — 移動時間を見込んで",
+  "Điểm khác biệt": "ここならではの点",
+  "Thung lũng Vàng nằm về phía tây bắc trung tâm Đà Lạt, gần khu vực Đankia – Suối Vàng. Cảnh quan kết hợp rừng thông, hồ nước và những khoảng vườn được bố trí trong khu du lịch.": "ゴールデンバレーはダラット中心部の北西、ダンキア・スオイヴァン周辺にあります。松林、湖、整えられた庭が観光地のなかで重なっています。",
+  "Thân thông, mặt hồ và lối dạo": "松の幹、湖面、散策路",
+  "Điểm đáng chú ý là sự tương phản giữa thân thông, mặt hồ và những lối dạo. Khác với hồ Xuân Hương trong đô thị, nơi này thích hợp cho một chặng ngắm thiên nhiên ở vùng rìa.": "印象的なのは、松の幹と湖面、散策路の対比です。市街地のスアンフオン湖とは異なり、街の縁で自然を眺める一区間に適しています。",
+  "Gợi ý tham quan": "見学のヒント",
+  "Dành thời gian đi bộ trong phạm vi đón khách. Không mặc định đường đến cây thông cô đơn, đồi cỏ hồng hay bờ hồ tự phát là một phần của khu tham quan. Do nằm ngoài trung tâm, nên dự trù thời gian di chuyển và xem lại điều kiện đường sá, giờ nhận khách, giá vé trước chuyến đi.": "受け入れ範囲のなかを歩いて過ごしてください。一本松やピンクグラスの丘、勝手な湖岸への道が観光地の一部だとは決めつけないように。中心部から離れているので、移動時間を見込み、道路状況・受け入れ時間・料金を出発前に確認しましょう。",
+  "Hồ nước, hàng thông và các lối dạo ở Thung lũng Vàng.": "ゴールデンバレーの湖、松並木、散策路。",
+  "Thung lũng Vàng, ảnh tư liệu đăng năm 2013.": "ゴールデンバレー、2013年公開の資料写真。",
+  "Mặt hồ lặng và hàng thông ven bờ tạo khoảng dạo yên tĩnh, khác nhịp phố quanh hồ Xuân Hương.": "静かな湖面と岸の松並木が静かな散策をつくり、スアンフオン湖周辺の街のリズムとは異なります。",
+  "Đi bộ theo lối trong phạm vi đón khách; hỏi lối và giờ tại chỗ thay vì đi theo đường mòn tự phát.": "受け入れ範囲の道を歩き、勝手道ではなく現地で道と時間を尋ねてください。"
+ },
+ "ko": {
+  "Thung lũng Vàng": "황금 계곡",
+  "THUNG LŨNG VÀ HỒ TRONG RỪNG THÔNG": "계곡과 숲속 호수",
+  "Rừng thông và mặt nước ở vùng Đankia – Suối Vàng": "단키아–수오이방 일대의 소나무 숲과 물",
+  "Ở vùng Đankia – Suối Vàng, rừng thông và mặt nước tạo thành một không gian dạo chơi giữa cảnh quan cao nguyên.": "단키아–수오이방 일대에서는 소나무 숲과 물이 어우러져 고원 풍경 속을 걷는 공간을 이룹니다.",
+  "Khu vực Đankia – Suối Vàng, Lâm Đồng": "럼동성 단키아–수오이방 일대",
+  "Cách trung tâm Đà Lạt một chặng xe — dự trù thời gian di chuyển": "달랏 중심가에서 차로 한 구간 — 이동 시간을 넉넉히",
+  "Điểm khác biệt": "이곳만의 특징",
+  "Thung lũng Vàng nằm về phía tây bắc trung tâm Đà Lạt, gần khu vực Đankia – Suối Vàng. Cảnh quan kết hợp rừng thông, hồ nước và những khoảng vườn được bố trí trong khu du lịch.": "황금 계곡은 달랏 중심가 북서쪽, 단키아–수오이방 일대에 있습니다. 소나무 숲과 호수, 가꾸어진 정원이 관광지 안에서 함께 이어집니다.",
+  "Thân thông, mặt hồ và lối dạo": "소나무 줄기와 호수, 산책로",
+  "Điểm đáng chú ý là sự tương phản giữa thân thông, mặt hồ và những lối dạo. Khác với hồ Xuân Hương trong đô thị, nơi này thích hợp cho một chặng ngắm thiên nhiên ở vùng rìa.": "눈에 띄는 것은 소나무 줄기와 호수 면, 산책로의 대비입니다. 도심의 쑤언흐엉 호수와 달리 도시 외곽에서 자연을 바라보는 구간에 알맞습니다.",
+  "Gợi ý tham quan": "관람 팁",
+  "Dành thời gian đi bộ trong phạm vi đón khách. Không mặc định đường đến cây thông cô đơn, đồi cỏ hồng hay bờ hồ tự phát là một phần của khu tham quan. Do nằm ngoài trung tâm, nên dự trù thời gian di chuyển và xem lại điều kiện đường sá, giờ nhận khách, giá vé trước chuyến đi.": "관람 구역 안에서 걸으며 시간을 보내세요. 외로운 소나무, 분홍 억새 언덕, 임의의 호숫가 길이 관광지의 일부라고 가정하지 마세요. 중심가에서 떨어져 있으니 이동 시간을 두고 도로 상황, 운영 시간, 요금을 출발 전에 확인하세요.",
+  "Hồ nước, hàng thông và các lối dạo ở Thung lũng Vàng.": "황금 계곡의 호수와 소나무 줄, 산책로.",
+  "Thung lũng Vàng, ảnh tư liệu đăng năm 2013.": "황금 계곡, 2013년에 공개된 자료 사진.",
+  "Mặt hồ lặng và hàng thông ven bờ tạo khoảng dạo yên tĩnh, khác nhịp phố quanh hồ Xuân Hương.": "잔잔한 호수와 호숫가 소나무가 조용한 산책을 만들며, 쑤언흐엉 호수 주변의 거리 리듬과 다릅니다.",
+  "Đi bộ theo lối trong phạm vi đón khách; hỏi lối và giờ tại chỗ thay vì đi theo đường mòn tự phát.": "관람 구역 안의 길로 걷고, 임의의 샛길 대신 현장에서 길과 시간을 물어보세요."
+ },
+ "zh-Hans": {
+  "Thung lũng Vàng": "金色山谷",
+  "THUNG LŨNG VÀ HỒ TRONG RỪNG THÔNG": "山谷与林中湖",
+  "Rừng thông và mặt nước ở vùng Đankia – Suối Vàng": "丹基亚—金溪一带的松林与水",
+  "Ở vùng Đankia – Suối Vàng, rừng thông và mặt nước tạo thành một không gian dạo chơi giữa cảnh quan cao nguyên.": "在丹基亚—金溪一带，松林与水面构成可在高原景致中漫步的空间。",
+  "Khu vực Đankia – Suối Vàng, Lâm Đồng": "林同省丹基亚—金溪一带",
+  "Cách trung tâm Đà Lạt một chặng xe — dự trù thời gian di chuyển": "距大叻市中心一段车程——请预留交通时间",
+  "Điểm khác biệt": "不同之处",
+  "Thung lũng Vàng nằm về phía tây bắc trung tâm Đà Lạt, gần khu vực Đankia – Suối Vàng. Cảnh quan kết hợp rừng thông, hồ nước và những khoảng vườn được bố trí trong khu du lịch.": "金色山谷位于大叻市中心西北，靠近丹基亚—金溪一带。松林、湖水与布置过的园圃在景区内连成一片。",
+  "Thân thông, mặt hồ và lối dạo": "松干、湖面与步道",
+  "Điểm đáng chú ý là sự tương phản giữa thân thông, mặt hồ và những lối dạo. Khác với hồ Xuân Hương trong đô thị, nơi này thích hợp cho một chặng ngắm thiên nhiên ở vùng rìa.": "值得留意的是松干、湖面与步道之间的对比。与市内的春香湖不同，这里适合在城市边缘走一段自然景致。",
+  "Gợi ý tham quan": "参观建议",
+  "Dành thời gian đi bộ trong phạm vi đón khách. Không mặc định đường đến cây thông cô đơn, đồi cỏ hồng hay bờ hồ tự phát là một phần của khu tham quan. Do nằm ngoài trung tâm, nên dự trù thời gian di chuyển và xem lại điều kiện đường sá, giờ nhận khách, giá vé trước chuyến đi.": "在接待范围内步行活动。不要把通往孤独松树、粉红草地山坡或随意湖岸的小路当作景区的一部分。由于在市区之外，请预留交通时间，并在出发前确认路况、开放时间与票价。",
+  "Hồ nước, hàng thông và các lối dạo ở Thung lũng Vàng.": "金色山谷的湖水、成排松树与步道。",
+  "Thung lũng Vàng, ảnh tư liệu đăng năm 2013.": "金色山谷，2013 年发布的资料照片。",
+  "Mặt hồ lặng và hàng thông ven bờ tạo khoảng dạo yên tĩnh, khác nhịp phố quanh hồ Xuân Hương.": "平静的湖面与岸边松树形成安静的散步，与春香湖周边的街区节奏不同。",
+  "Đi bộ theo lối trong phạm vi đón khách; hỏi lối và giờ tại chỗ thay vì đi theo đường mòn tự phát.": "沿接待范围内的步道行走；路线与时间请现场询问，不要走自发形成的小径。"
+ }
+},
+ "ho-may-park": {
+ "en": {
+  "Hồ Mây Park": "Ho May Park",
+  "Từ phố biển lên Núi Lớn bằng cáp treo, Hồ Mây mang đến một góc nhìn Vũng Tàu từ trên cao cùng các lựa chọn vui chơi có vé.": "A cable car from the seaside city up Nui Lon, Ho May offers a view of Vung Tau from above along with ticketed attractions.",
+  "Khu du lịch nằm trên Núi Lớn. Tuyến cáp treo xuất phát từ đường Trần Phú mang đến góc nhìn khác với việc đi dạo dọc Bãi Trước.": "The site sits on Nui Lon. The cable car leaves from Tran Phu Street and gives a different angle from walking along Bai Truoc.",
+  "Đi cáp treo từ ga dưới chân núi để thấy thành phố thu nhỏ dần phía sau.": "Ride the cable car from the lower station and watch the city shrink behind you.",
+  "Đơn vị vận hành phân biệt vé ngắm cảnh Royal Garden và vé tham quan vui chơi trọn gói; chọn theo nhu cầu thật, không mặc định mọi người phải mua cùng một gói.": "The operator sells a Royal Garden sightseeing ticket and an all-inclusive ride-and-play ticket separately; choose by what you actually want, not by assuming everyone buys the same package.",
+  "Nếu muốn kết hợp vui chơi và ngắm cảnh, chừa một buổi và đọc giới hạn chiều cao, điều kiện vận hành, lịch của từng hoạt động khi đặt vé.": "If you want both rides and views, set aside an afternoon and read the height limits, operating conditions and schedule of each activity when booking.",
+  "Xem trang vé chính thức trước khi tính ngân sách; bảng giá và khuyến mãi thay đổi theo thời điểm.": "Open the official ticket page before budgeting; prices and promotions change over time.",
+  "Không coi ảnh cáp treo năm 2011 là ảnh thiết bị hiện nay.": "Do not read a 2011 photograph of the cable car as today’s equipment.",
+  "Hỏi giờ chạy cáp treo và giờ khu trò chơi tại chỗ; hai khung giờ này khác nhau.": "Ask on site for the cable-car hours and the ride area’s hours; the two windows differ.",
+  "Khung giờ công bố ngày 20/12/2026: 08:00–22:00, khu trò chơi 08:00–18:00; kiểm tra lại trước khi đi.": "Hours published on 20/12/2026: 08:00–22:00, rides 08:00–18:00; check again before you go.",
+  "Có vé ngắm cảnh Royal Garden và vé trọn gói vui chơi; giá thay đổi theo loại vé, chiều cao và khuyến mãi nên không đưa vào dự toán.": "There is a Royal Garden sightseeing ticket and an all-inclusive play ticket; prices vary by ticket type, height and promotion, so they are not part of the cost estimate.",
+  "Cabin cáp treo trên sườn Núi Lớn tại Vũng Tàu.": "A cable-car cabin on the slope of Nui Lon in Vung Tau.",
+  "Ga cáp treo dưới chân Núi Lớn, 1A Trần Phú, phường Vũng Tàu, TP. Hồ Chí Minh": "Lower cable-car station at the foot of Nui Lon, 1A Tran Phu, Vung Tau ward, Ho Chi Minh City"
+ },
+ "ja": {
+  "Hồ Mây Park": "ホーメイ・パーク",
+  "Từ phố biển lên Núi Lớn bằng cáp treo, Hồ Mây mang đến một góc nhìn Vũng Tàu từ trên cao cùng các lựa chọn vui chơi có vé.": "海辺の街からケーブルカーでヌイロン山へ上がるホーメイは、高所からのブンタウの眺めと有料の遊戯施設を提供します。",
+  "Khu du lịch nằm trên Núi Lớn. Tuyến cáp treo xuất phát từ đường Trần Phú mang đến góc nhìn khác với việc đi dạo dọc Bãi Trước.": "施設はヌイロン山の上にあります。チャン・フー通りから出るケーブルカーは、バイチュオック沿いの散歩とは違う角度を見せてくれます。",
+  "Đi cáp treo từ ga dưới chân núi để thấy thành phố thu nhỏ dần phía sau.": "麓の駅からケーブルカーに乗ると、街が背後で小さくなっていくのが分かります。",
+  "Đơn vị vận hành phân biệt vé ngắm cảnh Royal Garden và vé tham quan vui chơi trọn gói; chọn theo nhu cầu thật, không mặc định mọi người phải mua cùng một gói.": "運営会社はロイヤルガーデンの展望券と、乗車と遊戯が含まれる込み券を分けています。全員が同じ券を買うと決めつけず、自分の目的で選んでください。",
+  "Nếu muốn kết hợp vui chơi và ngắm cảnh, chừa một buổi và đọc giới hạn chiều cao, điều kiện vận hành, lịch của từng hoạt động khi đặt vé.": "遊びと眺めの両方を求めるなら半日を確保し、予約時に各施設の身長制限、運行条件、日程を確認してください。",
+  "Xem trang vé chính thức trước khi tính ngân sách; bảng giá và khuyến mãi thay đổi theo thời điểm.": "予算を立てる前に公式の券ページを見てください。料金とキャンペーンは時期で変わります。",
+  "Không coi ảnh cáp treo năm 2011 là ảnh thiết bị hiện nay.": "2011年のケーブルカーの写真を現在の設備と受け取らないでください。",
+  "Hỏi giờ chạy cáp treo và giờ khu trò chơi tại chỗ; hai khung giờ này khác nhau.": "ケーブルカーの運行時間と遊戯エリアの時間は現地で確認してください。二つの時間帯は異なります。",
+  "Khung giờ công bố ngày 20/12/2026: 08:00–22:00, khu trò chơi 08:00–18:00; kiểm tra lại trước khi đi.": "2026年12月20日時点の公表時間は08:00〜22:00、遊戯エリアは08:00〜18:00。出発前に再確認を。",
+  "Có vé ngắm cảnh Royal Garden và vé trọn gói vui chơi; giá thay đổi theo loại vé, chiều cao và khuyến mãi nên không đưa vào dự toán.": "ロイヤルガーデンの展望券と込み券があり、料金は券種、身長、キャンペーンで変わります。そのため費用の見積もりには入れていません。",
+  "Cabin cáp treo trên sườn Núi Lớn tại Vũng Tàu.": "ブンタウ、ヌイロン山の斜面を進むケーブルカーのゴンドラ。",
+  "Ga cáp treo dưới chân Núi Lớn, 1A Trần Phú, phường Vũng Tàu, TP. Hồ Chí Minh": "ヌイロン山の麓にあるケーブルカーの駅、ホーチミン市ブンタウ街区チャン・フー通り1A"
+ },
+ "ko": {
+  "Hồ Mây Park": "호마이 파크",
+  "Từ phố biển lên Núi Lớn bằng cáp treo, Hồ Mây mang đến một góc nhìn Vũng Tàu từ trên cao cùng các lựa chọn vui chơi có vé.": "해안 도시에서 케이블카를 타고 누이런 산에 오르는 호마이는 높은 곳에서 본 붕따우 풍경과 유료 놀이 시설을 함께 제공합니다.",
+  "Khu du lịch nằm trên Núi Lớn. Tuyến cáp treo xuất phát từ đường Trần Phú mang đến góc nhìn khác với việc đi dạo dọc Bãi Trước.": "시설은 누이런 산 위에 있습니다. 쩐푸 거리에서 출발하는 케이블카는 바이쯕을 따라 걷는 것과 다른 각도를 보여 줍니다.",
+  "Đi cáp treo từ ga dưới chân núi để thấy thành phố thu nhỏ dần phía sau.": "산 아래 정류장에서 케이블카를 타면 도시가 뒤로 점점 작아집니다.",
+  "Đơn vị vận hành phân biệt vé ngắm cảnh Royal Garden và vé tham quan vui chơi trọn gói; chọn theo nhu cầu thật, không mặc định mọi người phải mua cùng một gói.": "운영사는 로열 가든 전망권과 탑승·놀이가 포함된 패키지권을 따로 판매합니다. 모두 같은 권종을 산다고 가정하지 말고 실제 필요로 고르세요.",
+  "Nếu muốn kết hợp vui chơi và ngắm cảnh, chừa một buổi và đọc giới hạn chiều cao, điều kiện vận hành, lịch của từng hoạt động khi đặt vé.": "놀이와 전망을 함께 원하면 반나절을 비우고, 예약할 때 각 시설의 신장 제한과 운영 조건, 일정을 확인하세요.",
+  "Xem trang vé chính thức trước khi tính ngân sách; bảng giá và khuyến mãi thay đổi theo thời điểm.": "예산을 잡기 전에 공식 권종 페이지를 보세요. 요금과 프로모션은 시기에 따라 달라집니다.",
+  "Không coi ảnh cáp treo năm 2011 là ảnh thiết bị hiện nay.": "2011년 케이블카 사진을 오늘의 설비로 받아들이지 마세요.",
+  "Hỏi giờ chạy cáp treo và giờ khu trò chơi tại chỗ; hai khung giờ này khác nhau.": "케이블카 운행 시간과 놀이 구역 시간은 현장에서 확인하세요. 두 시간대가 다릅니다.",
+  "Khung giờ công bố ngày 20/12/2026: 08:00–22:00, khu trò chơi 08:00–18:00; kiểm tra lại trước khi đi.": "2026년 12월 20일 공개된 시간은 08:00–22:00, 놀이 구역은 08:00–18:00입니다. 출발 전에 다시 확인하세요.",
+  "Có vé ngắm cảnh Royal Garden và vé trọn gói vui chơi; giá thay đổi theo loại vé, chiều cao và khuyến mãi nên không đưa vào dự toán.": "로열 가든 전망권과 놀이 패키지권이 있고, 요금은 권종과 신장, 프로모션에 따라 달라 예산에 넣지 않았습니다.",
+  "Cabin cáp treo trên sườn Núi Lớn tại Vũng Tàu.": "붕따우 누이런 산비탈을 지나는 케이블카 캐빈.",
+  "Ga cáp treo dưới chân Núi Lớn, 1A Trần Phú, phường Vũng Tàu, TP. Hồ Chí Minh": "누이런 산 아래 케이블카 정류장, 호찌민시 붕따우 프엉 쩐푸 1A"
+ },
+ "zh-Hans": {
+  "Hồ Mây Park": "湖云乐园",
+  "Từ phố biển lên Núi Lớn bằng cáp treo, Hồ Mây mang đến một góc nhìn Vũng Tàu từ trên cao cùng các lựa chọn vui chơi có vé.": "从海滨城市乘缆车上大山，湖云带来高处看头顿的视角，以及需要购票的游乐项目。",
+  "Khu du lịch nằm trên Núi Lớn. Tuyến cáp treo xuất phát từ đường Trần Phú mang đến góc nhìn khác với việc đi dạo dọc Bãi Trước.": "园区位于大山之上。缆车从陈富路出发，与沿海滨前滩散步是完全不同的角度。",
+  "Đi cáp treo từ ga dưới chân núi để thấy thành phố thu nhỏ dần phía sau.": "从山下站乘缆车，看城市在身后渐渐缩小。",
+  "Đơn vị vận hành phân biệt vé ngắm cảnh Royal Garden và vé tham quan vui chơi trọn gói; chọn theo nhu cầu thật, không mặc định mọi người phải mua cùng một gói.": "运营方把皇家花园观光票与含乘坐和游乐的套票分开出售；按实际需要选择，不要假定所有人都买同一种票。",
+  "Nếu muốn kết hợp vui chơi và ngắm cảnh, chừa một buổi và đọc giới hạn chiều cao, điều kiện vận hành, lịch của từng hoạt động khi đặt vé.": "若想兼顾游乐与观景，留出半天，并在订票时阅读每个项目的身高限制、运行条件与日程。",
+  "Xem trang vé chính thức trước khi tính ngân sách; bảng giá và khuyến mãi thay đổi theo thời điểm.": "计算预算前先看官方票务页面；价格与优惠会随时间变化。",
+  "Không coi ảnh cáp treo năm 2011 là ảnh thiết bị hiện nay.": "不要把 2011 年的缆车照片当作现在的设备。",
+  "Hỏi giờ chạy cáp treo và giờ khu trò chơi tại chỗ; hai khung giờ này khác nhau.": "缆车运行时间与游乐区时间请现场询问；两个时段并不相同。",
+  "Khung giờ công bố ngày 20/12/2026: 08:00–22:00, khu trò chơi 08:00–18:00; kiểm tra lại trước khi đi.": "2026 年 12 月 20 日公布的时间为 08:00–22:00，游乐区 08:00–18:00；出发前请再确认。",
+  "Có vé ngắm cảnh Royal Garden và vé trọn gói vui chơi; giá thay đổi theo loại vé, chiều cao và khuyến mãi nên không đưa vào dự toán.": "有皇家花园观光票与游乐套票；价格随票种、身高与优惠变化，因此未计入预算。",
+  "Cabin cáp treo trên sườn Núi Lớn tại Vũng Tàu.": "头顿大山山坡上的缆车车厢。",
+  "Ga cáp treo dưới chân Núi Lớn, 1A Trần Phú, phường Vũng Tàu, TP. Hồ Chí Minh": "大山脚下的缆车站，胡志明市头顿坊陈富路 1A"
+ }
+},
+ "thich-ca-phat-dai": {
+ "en": {
+  "Thích Ca Phật Đài": "Thich Ca Phat Dai",
+  "Trên triền Núi Lớn, quần thể Thích Ca Phật Đài là một điểm dừng tìm hiểu kiến trúc và không gian Phật giáo của thành phố biển.": "On the slopes of Nui Lon, the Thich Ca Phat Dai complex is a stop for reading the Buddhist architecture and spaces of this seaside city.",
+  "Theo cổng du lịch địa phương, quần thể được xây dựng từ năm 1961 và khánh thành năm 1963. Các lớp công trình phân bố theo sườn núi, kết hợp không gian thờ tự, tượng và bảo tháp.": "According to the local tourism portal, the complex was built from 1961 and inaugurated in 1963. Its layers of buildings follow the mountainside, combining worship spaces, statues and a stupa.",
+  "Đi qua cổng rồi quan sát cách cảnh quan và công trình tôn giáo nối tiếp nhau theo sườn núi.": "Walk in through the gate, then watch how landscape and religious buildings follow one another up the slope.",
+  "Đây là cách tìm hiểu Vũng Tàu khác với bãi biển: nhịp đi chậm, nhiều bậc và khoảng lặng.": "This is a way to read Vung Tau away from the beach: a slower pace, many steps and stretches of quiet.",
+  "Giữ yên lặng ở nơi hành lễ và hỏi trước khi chụp ảnh trong khu thờ tự.": "Keep quiet where people are worshipping, and ask before photographing inside the worship areas.",
+  "Chọn trang phục lịch sự khi vào khu thờ tự.": "Dress respectfully when entering the worship areas.",
+  "Có bậc dốc nên cân nhắc sức khỏe và khả năng đi bộ của cả nhóm.": "There are steep steps, so weigh the fitness and walking ability of everyone in the group.",
+  "Không mặc định mọi khu vực đều đón khách cùng giờ; tra tên điểm trên bản đồ và xác nhận lịch mở tại chỗ.": "Do not assume every area admits visitors at the same hours; look the place up on a map and confirm opening times on site.",
+  "Quần thể xây từ năm 1961 và khánh thành năm 1963 theo cổng du lịch Vũng Tàu.": "The complex was built from 1961 and inaugurated in 1963 according to the Vung Tau tourism portal.",
+  "Giờ mở cửa và giá vé chưa có nguồn rõ — hỏi tại chỗ trước khi lên.": "Opening hours and ticket prices have no clear source yet — ask on site before going up.",
+  "Cổng Thích Ca Phật Đài với băng rôn lễ Phật đản năm 2014.": "The gate of Thich Ca Phat Dai with a 2014 Vesak banner.",
+  "Đường Trần Phú, Vũng Tàu, TP. Hồ Chí Minh": "Tran Phu Street, Vung Tau, Ho Chi Minh City"
+ },
+ "ja": {
+  "Thích Ca Phật Đài": "ティックカー・ファットダイ",
+  "Trên triền Núi Lớn, quần thể Thích Ca Phật Đài là một điểm dừng tìm hiểu kiến trúc và không gian Phật giáo của thành phố biển.": "ヌイロン山の斜面にあるティックカー・ファットダイは、この海辺の街の仏教建築と空間を読み解くための立ち寄り先です。",
+  "Theo cổng du lịch địa phương, quần thể được xây dựng từ năm 1961 và khánh thành năm 1963. Các lớp công trình phân bố theo sườn núi, kết hợp không gian thờ tự, tượng và bảo tháp.": "地元の観光ポータルによると、施設は1961年に着工し1963年に落成しました。建物は山の斜面に層をなして並び、礼拝空間、像、仏塔が組み合わさっています。",
+  "Đi qua cổng rồi quan sát cách cảnh quan và công trình tôn giáo nối tiếp nhau theo sườn núi.": "門をくぐり、景観と宗教建築が斜面に沿って続いていく様子を眺めてください。",
+  "Đây là cách tìm hiểu Vũng Tàu khác với bãi biển: nhịp đi chậm, nhiều bậc và khoảng lặng.": "これは海辺とは違うブンタウの読み方です。歩みはゆっくりで、階段が多く、静かな区間があります。",
+  "Giữ yên lặng ở nơi hành lễ và hỏi trước khi chụp ảnh trong khu thờ tự.": "礼拝の場では静かにし、礼拝エリアで撮影する前に許可を求めてください。",
+  "Chọn trang phục lịch sự khi vào khu thờ tự.": "礼拝エリアに入るときは端正な服装を選んでください。",
+  "Có bậc dốc nên cân nhắc sức khỏe và khả năng đi bộ của cả nhóm.": "急な階段があるため、同行者の体力と歩行能力を考慮してください。",
+  "Không mặc định mọi khu vực đều đón khách cùng giờ; tra tên điểm trên bản đồ và xác nhận lịch mở tại chỗ.": "すべての区域が同じ時間に受け入れているとは決めつけず、地図で場所を調べ、開門時間は現地で確認してください。",
+  "Quần thể xây từ năm 1961 và khánh thành năm 1963 theo cổng du lịch Vũng Tàu.": "ブンタウ観光ポータルによると、施設は1961年に着工し1963年に落成しました。",
+  "Giờ mở cửa và giá vé chưa có nguồn rõ — hỏi tại chỗ trước khi lên.": "開門時間と入場料は明確な出典がまだありません — 上る前に現地で尋ねてください。",
+  "Cổng Thích Ca Phật Đài với băng rôn lễ Phật đản năm 2014.": "2014年の仏誕祭の横断幕が掛かるティックカー・ファットダイの門。",
+  "Đường Trần Phú, Vũng Tàu, TP. Hồ Chí Minh": "ホーチミン市ブンタウ、チャン・フー通り"
+ },
+ "ko": {
+  "Thích Ca Phật Đài": "틱까팟다이",
+  "Trên triền Núi Lớn, quần thể Thích Ca Phật Đài là một điểm dừng tìm hiểu kiến trúc và không gian Phật giáo của thành phố biển.": "누이런 산비탈의 틱까팟다이는 이 해안 도시의 불교 건축과 공간을 읽어 보는 장소입니다.",
+  "Theo cổng du lịch địa phương, quần thể được xây dựng từ năm 1961 và khánh thành năm 1963. Các lớp công trình phân bố theo sườn núi, kết hợp không gian thờ tự, tượng và bảo tháp.": "지역 관광 포털에 따르면 이 건축군은 1961년에 시작해 1963년에 완공되었습니다. 건물들이 산비탈을 따라 층을 이루며 예배 공간, 불상, 탑이 어우러집니다.",
+  "Đi qua cổng rồi quan sát cách cảnh quan và công trình tôn giáo nối tiếp nhau theo sườn núi.": "문을 지나 들어가 산비탈을 따라 풍경과 종교 건축이 이어지는 방식을 살펴보세요.",
+  "Đây là cách tìm hiểu Vũng Tàu khác với bãi biển: nhịp đi chậm, nhiều bậc và khoảng lặng.": "해변과 다른 방식으로 붕따우를 읽는 길입니다. 걸음은 느리고 계단이 많으며 조용한 구간이 있습니다.",
+  "Giữ yên lặng ở nơi hành lễ và hỏi trước khi chụp ảnh trong khu thờ tự.": "예배하는 곳에서는 조용히 하고, 예배 구역에서 사진을 찍기 전에 양해를 구하세요.",
+  "Chọn trang phục lịch sự khi vào khu thờ tự.": "예배 구역에 들어갈 때는 단정한 복장을 갖추세요.",
+  "Có bậc dốc nên cân nhắc sức khỏe và khả năng đi bộ của cả nhóm.": "가파른 계단이 있으니 일행의 체력과 보행 능력을 고려하세요.",
+  "Không mặc định mọi khu vực đều đón khách cùng giờ; tra tên điểm trên bản đồ và xác nhận lịch mở tại chỗ.": "모든 구역이 같은 시간에 개방된다고 가정하지 말고, 지도에서 위치를 찾고 개방 시간은 현장에서 확인하세요.",
+  "Quần thể xây từ năm 1961 và khánh thành năm 1963 theo cổng du lịch Vũng Tàu.": "붕따우 관광 포털에 따르면 건축군은 1961년에 시작해 1963년에 완공되었습니다.",
+  "Giờ mở cửa và giá vé chưa có nguồn rõ — hỏi tại chỗ trước khi lên.": "개방 시간과 입장료는 아직 출처가 분명하지 않습니다 — 올라가기 전에 현장에서 확인하세요.",
+  "Cổng Thích Ca Phật Đài với băng rôn lễ Phật đản năm 2014.": "2014년 부처님 오신 날 현수막이 걸린 틱까팟다이 정문.",
+  "Đường Trần Phú, Vũng Tàu, TP. Hồ Chí Minh": "호찌민시 붕따우 쩐푸 거리"
+ },
+ "zh-Hans": {
+  "Thích Ca Phật Đài": "释迦佛台",
+  "Trên triền Núi Lớn, quần thể Thích Ca Phật Đài là một điểm dừng tìm hiểu kiến trúc và không gian Phật giáo của thành phố biển.": "位于大山山坡的释迦佛台建筑群，是了解这座海滨城市佛教建筑与空间的停留点。",
+  "Theo cổng du lịch địa phương, quần thể được xây dựng từ năm 1961 và khánh thành năm 1963. Các lớp công trình phân bố theo sườn núi, kết hợp không gian thờ tự, tượng và bảo tháp.": "据当地旅游门户，建筑群自 1961 年兴建，1963 年落成。建筑沿山坡层层分布，结合礼拜空间、佛像与佛塔。",
+  "Đi qua cổng rồi quan sát cách cảnh quan và công trình tôn giáo nối tiếp nhau theo sườn núi.": "进门后观察景观与宗教建筑如何沿山坡依次相接。",
+  "Đây là cách tìm hiểu Vũng Tàu khác với bãi biển: nhịp đi chậm, nhiều bậc và khoảng lặng.": "这是在海滩之外认识头顿的方式：脚步更慢，台阶较多，也有安静的段落。",
+  "Giữ yên lặng ở nơi hành lễ và hỏi trước khi chụp ảnh trong khu thờ tự.": "在礼拜之处保持安静，在礼拜区拍照前先征得同意。",
+  "Chọn trang phục lịch sự khi vào khu thờ tự.": "进入礼拜区时请着装庄重。",
+  "Có bậc dốc nên cân nhắc sức khỏe và khả năng đi bộ của cả nhóm.": "有陡峭台阶，请考虑同行者的体力与行走能力。",
+  "Không mặc định mọi khu vực đều đón khách cùng giờ; tra tên điểm trên bản đồ và xác nhận lịch mở tại chỗ.": "不要假定各区在同一时间开放；在地图上查找该地，并现场确认开放时间。",
+  "Quần thể xây từ năm 1961 và khánh thành năm 1963 theo cổng du lịch Vũng Tàu.": "据头顿旅游门户，建筑群自 1961 年兴建，1963 年落成。",
+  "Giờ mở cửa và giá vé chưa có nguồn rõ — hỏi tại chỗ trước khi lên.": "开放时间与票价尚无明确来源——上山前请现场询问。",
+  "Cổng Thích Ca Phật Đài với băng rôn lễ Phật đản năm 2014.": "挂有 2014 年佛诞节横幅的释迦佛台大门。",
+  "Đường Trần Phú, Vũng Tàu, TP. Hồ Chí Minh": "胡志明市头顿陈富路"
+ }
+}
 };
+
+/* Gói 02 bổ sung ảnh bìa cho tuyến cáp treo: thêm bản dịch alt/caption mới mà không đụng
+   vào các chuỗi cũ trong cùng gói. */
+(function () {
+  var pack = window.DV_PLACE_CONTENT && window.DV_PLACE_CONTENT["cap-treo-da-lat"];
+  if (!pack) return;
+  var add = {
+   "en": {
+    "Cabin xanh trên tuyến cáp treo, phía sau là rừng thông và nhà cửa Đà Lạt.": "A blue cabin on the cable car, with pine forest and Da Lat rooftops behind.",
+    "Cabin cáp treo phía trên rừng thông Đà Lạt, ảnh tư liệu tháng 1/2011.": "Cable-car cabin above the pines of Da Lat, archive photograph from January 2011."
+   },
+   "ja": {
+    "Cabin xanh trên tuyến cáp treo, phía sau là rừng thông và nhà cửa Đà Lạt.": "ケーブルカーの青いゴンドラ。背後にダラットの松林と家並みが見えます。",
+    "Cabin cáp treo phía trên rừng thông Đà Lạt, ảnh tư liệu tháng 1/2011.": "ダラットの松林の上を行くケーブルカーのゴンドラ、2011年1月の資料写真。"
+   },
+   "ko": {
+    "Cabin xanh trên tuyến cáp treo, phía sau là rừng thông và nhà cửa Đà Lạt.": "케이블카의 파란 캐빈, 뒤로 달랏의 소나무 숲과 집들이 보입니다.",
+    "Cabin cáp treo phía trên rừng thông Đà Lạt, ảnh tư liệu tháng 1/2011.": "달랏 소나무 숲 위를 지나는 케이블카 캐빈, 2011년 1월 자료 사진."
+   },
+   "zh-Hans": {
+    "Cabin xanh trên tuyến cáp treo, phía sau là rừng thông và nhà cửa Đà Lạt.": "缆车上的蓝色车厢，背后是大叻的松林与房屋。",
+    "Cabin cáp treo phía trên rừng thông Đà Lạt, ảnh tư liệu tháng 1/2011.": "大叻松林上方的缆车车厢，2011 年 1 月资料照片。"
+   }
+  };
+  Object.keys(add).forEach(function (lang) {
+    pack[lang] = pack[lang] || {};
+    Object.keys(add[lang]).forEach(function (key) { pack[lang][key] = add[lang][key]; });
+  });
+})();
+
+/* Gói 02 — ghi chú ảnh tư liệu của hai địa danh Vũng Tàu mới. */
+(function () {
+  var pack = window.DV_PLACE_CONTENT;
+  if (!pack) return;
+  var add = {
+ "ho-may-park": {
+ "en": {
+  "Ảnh tư liệu năm 2011 của tuyến cáp treo, không xác nhận trang thiết bị hay lịch hiện nay.": "Archive photo of the cable car from 2011; it does not confirm today’s equipment or schedule."
+ },
+ "ja": {
+  "Ảnh tư liệu năm 2011 của tuyến cáp treo, không xác nhận trang thiết bị hay lịch hiện nay.": "2011年のケーブルカーの資料写真です。現在の設備や運行日程を示すものではありません。"
+ },
+ "ko": {
+  "Ảnh tư liệu năm 2011 của tuyến cáp treo, không xác nhận trang thiết bị hay lịch hiện nay.": "2011년 케이블카 자료 사진입니다. 현재 설비나 운행 일정을 뜻하지 않습니다."
+ },
+ "zh-Hans": {
+  "Ảnh tư liệu năm 2011 của tuyến cáp treo, không xác nhận trang thiết bị hay lịch hiện nay.": "2011 年缆车的资料照片，不能说明现在的设备或运行日程。"
+ }
+},
+ "thich-ca-phat-dai": {
+ "en": {
+  "Ảnh tư liệu cổng có băng rôn lễ Phật đản 2014; không phải sự kiện hiện tại và không cho biết hiện trạng hôm nay.": "Archive photo of the gate with a 2014 Vesak banner; it is not a current event and does not show the site today."
+ },
+ "ja": {
+  "Ảnh tư liệu cổng có băng rôn lễ Phật đản 2014; không phải sự kiện hiện tại và không cho biết hiện trạng hôm nay.": "2014年の仏誕祭の横断幕がある門の資料写真です。現在の催しではなく、今日の様子を示すものでもありません。"
+ },
+ "ko": {
+  "Ảnh tư liệu cổng có băng rôn lễ Phật đản 2014; không phải sự kiện hiện tại và không cho biết hiện trạng hôm nay.": "2014년 부처님 오신 날 현수막이 걸린 정문의 자료 사진입니다. 지금의 행사가 아니며 오늘의 모습을 보여 주지 않습니다."
+ },
+ "zh-Hans": {
+  "Ảnh tư liệu cổng có băng rôn lễ Phật đản 2014; không phải sự kiện hiện tại và không cho biết hiện trạng hôm nay.": "挂有 2014 年佛诞节横幅的大门的资料照片；不是当前活动，也不代表今天的现状。"
+ }
+}
+};
+  Object.keys(add).forEach(function (id) {
+    pack[id] = pack[id] || {};
+    Object.keys(add[id]).forEach(function (lang) {
+      pack[id][lang] = pack[id][lang] || {};
+      Object.keys(add[id][lang]).forEach(function (key) { pack[id][lang][key] = add[id][lang][key]; });
+    });
+  });
+})();
+
+/* Gói 03 — Hồ Than Thở, Chùa Linh Sơn, Bảo tàng Bà Rịa – Vũng Tàu, Xóm chài Long Sơn, Hòn Bà. */
+(function () {
+  var pack = window.DV_PLACE_CONTENT;
+  if (!pack) return;
+  var add = {
+   "ho-than-tho": {
+    "en": {
+     "Hồ Than Thở": "Ho Than Tho Lake",
+     "HỒ VÀ RỪNG THÔNG PHÍA ĐÔNG": "LAKE AND PINE FOREST EAST OF TOWN",
+     "Mặt nước và rừng thông cách trung tâm khoảng 6 km": "Water and pines about six kilometres from the centre",
+     "Hồ Than Thở nằm phía đông Đà Lạt, nơi mặt nước và rừng thông tạo một khoảng dừng tách khỏi trung tâm phố núi.": "Ho Than Tho lies east of Da Lat, where the water and the pine forest make a stop apart from the hill-town centre.",
+     "Khu vực trục Hồ Xuân Hương, cách trung tâm khoảng 6 km theo cổng du lịch": "On the Ho Xuan Huong axis, about six kilometres from the centre according to the tourism portal",
+     "Giờ mở cửa và giá vé chưa thống nhất giữa các trang — kiểm tra trước khi đi": "Opening hours and ticket prices differ between pages — check before you go",
+     "Mặt nước và rừng thông": "Water and pine forest",
+     "Hồ Than Thở phù hợp với một chặng ngắm mặt nước và tìm hiểu các câu chuyện gắn với tên hồ. Dành thời gian đi bộ ở khu vực được phép và nhìn cảnh thông ven hồ, thay vì chỉ dừng lại chụp ảnh từ bờ.": "Ho Than Tho suits a stretch of watching the water and reading the stories attached to its name. Spend time walking where visitors are allowed and look at the pines along the shore, rather than only stopping to photograph from the bank.",
+     "Câu chuyện gắn với tên hồ": "The story behind the name",
+     "Tên hồ gắn với những câu chuyện truyền miệng về chuyện tình được kể lại trong các tài liệu du lịch địa phương. Hãy xem đây là chất liệu văn hóa của điểm đến, không phải sự kiện lịch sử đã kiểm chứng.": "The name is tied to love stories passed on orally and repeated in local tourism writing. Treat this as cultural material about the place, not as a verified historical event.",
+     "Gợi ý tham quan": "Visiting tips",
+     "Đi bộ trong phạm vi được đón khách và giữ khoảng cách với mép nước. Hai mục hướng dẫn trên cùng cổng du lịch công bố giờ khác nhau, nên hãy kiểm tra tình trạng mở cửa, vé và lối vào trước khi khởi hành; không mặc định mọi dịch vụ ghi trên trang du lịch vẫn hoạt động và không tự cộng chi phí vào dự toán.": "Walk within the area open to visitors and keep a distance from the water’s edge. Two guides on the same tourism portal give different hours, so check whether the site is open, the tickets and the entrance before setting out; do not assume every service listed online still runs, and do not add its costs to your budget.",
+     "Mặt hồ phẳng lặng phía sau hàng thông, nắng chiều chiếu qua tán cây xuống bãi cỏ ven bờ.": "The lake surface still behind rows of pines, with evening light falling through the canopy onto the grass by the shore.",
+     "Hồ Than Thở, ảnh tư liệu tháng 7/2013.": "Ho Than Tho Lake, archive photograph from July 2013.",
+     "Mặt nước lặng và rừng thông ven bờ tạo một khoảng dừng ở phía đông thành phố, khác nhịp phố quanh hồ Xuân Hương.": "Still water and pines along the shore make a stop east of town, unlike the streets around Ho Xuan Huong.",
+     "Đi trong khung sáng sớm hoặc chiều muộn để thấy rõ mặt nước; kiểm tra lối vào và giờ mở cửa tại chỗ.": "Go in early morning or late afternoon light to see the water clearly; check the entrance and opening hours on site."
+    },
+    "ja": {
+     "Hồ Than Thở": "タンタ湖",
+     "HỒ VÀ RỪNG THÔNG PHÍA ĐÔNG": "街の東にある湖と松林",
+     "Mặt nước và rừng thông cách trung tâm khoảng 6 km": "中心部から約6km、水辺と松林",
+     "Hồ Than Thở nằm phía đông Đà Lạt, nơi mặt nước và rừng thông tạo một khoảng dừng tách khỏi trung tâm phố núi.": "タンタ湖はダラットの東にあり、水面と松林が高原の街の中心から離れた立ち寄り先をつくっています。",
+     "Khu vực trục Hồ Xuân Hương, cách trung tâm khoảng 6 km theo cổng du lịch": "スアンフオン湖の軸上、観光ポータルによると中心部から約6km",
+     "Giờ mở cửa và giá vé chưa thống nhất giữa các trang — kiểm tra trước khi đi": "開園時間と料金はページによって異なります — 出発前に確認を",
+     "Mặt nước và rừng thông": "水面と松林",
+     "Hồ Than Thở phù hợp với một chặng ngắm mặt nước và tìm hiểu các câu chuyện gắn với tên hồ. Dành thời gian đi bộ ở khu vực được phép và nhìn cảnh thông ven hồ, thay vì chỉ dừng lại chụp ảnh từ bờ.": "タンタ湖は、水面を眺め、名前にまつわる物語を知るための一区間に向いています。立ち入りが許された範囲を歩き、岸辺の松を眺めてください。岸から写真を撮るだけで終わらせないのがこの場所の使い方です。",
+     "Câu chuyện gắn với tên hồ": "名前の由来",
+     "Tên hồ gắn với những câu chuyện truyền miệng về chuyện tình được kể lại trong các tài liệu du lịch địa phương. Hãy xem đây là chất liệu văn hóa của điểm đến, không phải sự kiện lịch sử đã kiểm chứng.": "湖の名は、口承で伝わり地元の観光資料にも記される恋の物語と結びついています。これは土地の文化素材として受け取り、確認済みの史実とは区別してください。",
+     "Gợi ý tham quan": "見学のヒント",
+     "Đi bộ trong phạm vi được đón khách và giữ khoảng cách với mép nước. Hai mục hướng dẫn trên cùng cổng du lịch công bố giờ khác nhau, nên hãy kiểm tra tình trạng mở cửa, vé và lối vào trước khi khởi hành; không mặc định mọi dịch vụ ghi trên trang du lịch vẫn hoạt động và không tự cộng chi phí vào dự toán.": "受け入れ範囲のなかを歩き、水際から離れてください。同じ観光ポータルの二つの案内が異なる時間を示しているため、出発前に開園状況、券、入口を確認してください。掲載されているサービスがすべて営業中とは考えず、費用も予算に足さないでください。",
+     "Mặt hồ phẳng lặng phía sau hàng thông, nắng chiều chiếu qua tán cây xuống bãi cỏ ven bờ.": "松並木の向こうに静かな水面が広がり、夕方の光が木々の間から岸辺の草地に落ちています。",
+     "Hồ Than Thở, ảnh tư liệu tháng 7/2013.": "タンタ湖、2013年7月の資料写真。",
+     "Mặt nước lặng và rừng thông ven bờ tạo một khoảng dừng ở phía đông thành phố, khác nhịp phố quanh hồ Xuân Hương.": "静かな水面と岸の松並木が、街の東の立ち寄り先をつくっています。スアンフオン湖周辺の街並みとは異なります。",
+     "Đi trong khung sáng sớm hoặc chiều muộn để thấy rõ mặt nước; kiểm tra lối vào và giờ mở cửa tại chỗ.": "早朝か夕方の光の時間に行くと水面がよく見えます。入口と開園時間は現地で確認してください。"
+    },
+    "ko": {
+     "Hồ Than Thở": "탄터 호수",
+     "HỒ VÀ RỪNG THÔNG PHÍA ĐÔNG": "도시 동쪽의 호수와 소나무 숲",
+     "Mặt nước và rừng thông cách trung tâm khoảng 6 km": "중심가에서 약 6km 떨어진 물과 소나무",
+     "Hồ Than Thở nằm phía đông Đà Lạt, nơi mặt nước và rừng thông tạo một khoảng dừng tách khỏi trung tâm phố núi.": "탄터 호수는 달랏 동쪽에 있으며, 물과 소나무 숲이 고원 도시 중심과 떨어진 쉼표를 만듭니다.",
+     "Khu vực trục Hồ Xuân Hương, cách trung tâm khoảng 6 km theo cổng du lịch": "쑤언흐엉 호수 축, 관광 포털 기준 중심가에서 약 6km",
+     "Giờ mở cửa và giá vé chưa thống nhất giữa các trang — kiểm tra trước khi đi": "운영 시간과 요금은 페이지마다 다릅니다 — 출발 전에 확인하세요",
+     "Mặt nước và rừng thông": "물과 소나무 숲",
+     "Hồ Than Thở phù hợp với một chặng ngắm mặt nước và tìm hiểu các câu chuyện gắn với tên hồ. Dành thời gian đi bộ ở khu vực được phép và nhìn cảnh thông ven hồ, thay vì chỉ dừng lại chụp ảnh từ bờ.": "탄터 호수는 물을 바라보고 이름에 얽힌 이야기를 읽는 구간에 어울립니다. 허용된 범위를 걸으며 호숫가 소나무를 바라보세요. 기슭에서 사진만 찍고 떠나기보다 천천히 머무는 곳입니다.",
+     "Câu chuyện gắn với tên hồ": "이름에 얽힌 이야기",
+     "Tên hồ gắn với những câu chuyện truyền miệng về chuyện tình được kể lại trong các tài liệu du lịch địa phương. Hãy xem đây là chất liệu văn hóa của điểm đến, không phải sự kiện lịch sử đã kiểm chứng.": "호수 이름은 구전으로 전해지고 지역 관광 자료에도 기록된 사랑 이야기와 이어집니다. 이를 검증된 역사적 사건이 아니라 장소의 문화적 재료로 받아들이세요.",
+     "Gợi ý tham quan": "관람 팁",
+     "Đi bộ trong phạm vi được đón khách và giữ khoảng cách với mép nước. Hai mục hướng dẫn trên cùng cổng du lịch công bố giờ khác nhau, nên hãy kiểm tra tình trạng mở cửa, vé và lối vào trước khi khởi hành; không mặc định mọi dịch vụ ghi trên trang du lịch vẫn hoạt động và không tự cộng chi phí vào dự toán.": "관람 구역 안에서 걸으며 물가에서 거리를 두세요. 같은 관광 포털의 두 안내가 서로 다른 시간을 제시하므로 출발 전에 개방 여부, 표, 입구를 확인하세요. 온라인에 적힌 서비스가 모두 운영 중이라고 가정하지 말고 비용도 예산에 넣지 마세요.",
+     "Mặt hồ phẳng lặng phía sau hàng thông, nắng chiều chiếu qua tán cây xuống bãi cỏ ven bờ.": "소나무 줄 뒤로 잔잔한 수면이 펼쳐지고, 저녁 빛이 나뭇잎 사이로 호숫가 풀밭에 내려앉습니다.",
+     "Hồ Than Thở, ảnh tư liệu tháng 7/2013.": "탄터 호수, 2013년 7월 자료 사진.",
+     "Mặt nước lặng và rừng thông ven bờ tạo một khoảng dừng ở phía đông thành phố, khác nhịp phố quanh hồ Xuân Hương.": "잔잔한 물과 호숫가 소나무가 도시 동쪽의 쉼표를 만듭니다. 쑤언흐엉 호수 주변 거리와는 다릅니다.",
+     "Đi trong khung sáng sớm hoặc chiều muộn để thấy rõ mặt nước; kiểm tra lối vào và giờ mở cửa tại chỗ.": "이른 아침이나 늦은 오후 빛에 가면 물이 잘 보입니다. 입구와 운영 시간은 현장에서 확인하세요."
+    },
+    "zh-Hans": {
+     "Hồ Than Thở": "叹息湖",
+     "HỒ VÀ RỪNG THÔNG PHÍA ĐÔNG": "城东的湖泊与松林",
+     "Mặt nước và rừng thông cách trung tâm khoảng 6 km": "距市中心约六公里的水面与松林",
+     "Hồ Than Thở nằm phía đông Đà Lạt, nơi mặt nước và rừng thông tạo một khoảng dừng tách khỏi trung tâm phố núi.": "叹息湖位于大叻东侧，水面与松林构成一处远离高原市中心的停留点。",
+     "Khu vực trục Hồ Xuân Hương, cách trung tâm khoảng 6 km theo cổng du lịch": "位于春香湖轴线上，据旅游门户距市中心约六公里",
+     "Giờ mở cửa và giá vé chưa thống nhất giữa các trang — kiểm tra trước khi đi": "开放时间与票价各页面不一致——出发前请确认",
+     "Mặt nước và rừng thông": "水面与松林",
+     "Hồ Than Thở phù hợp với một chặng ngắm mặt nước và tìm hiểu các câu chuyện gắn với tên hồ. Dành thời gian đi bộ ở khu vực được phép và nhìn cảnh thông ven hồ, thay vì chỉ dừng lại chụp ảnh từ bờ.": "叹息湖适合慢慢看水、了解与湖名相关的故事。在允许的区域步行，看看岸边的松林，而不只是停在岸边拍照。",
+     "Câu chuyện gắn với tên hồ": "湖名的故事",
+     "Tên hồ gắn với những câu chuyện truyền miệng về chuyện tình được kể lại trong các tài liệu du lịch địa phương. Hãy xem đây là chất liệu văn hóa của điểm đến, không phải sự kiện lịch sử đã kiểm chứng.": "湖名与口耳相传、也被当地旅游资料记述的爱情故事相连。请把它当作目的地的文化素材，而不是已核实的历史事件。",
+     "Gợi ý tham quan": "参观建议",
+     "Đi bộ trong phạm vi được đón khách và giữ khoảng cách với mép nước. Hai mục hướng dẫn trên cùng cổng du lịch công bố giờ khác nhau, nên hãy kiểm tra tình trạng mở cửa, vé và lối vào trước khi khởi hành; không mặc định mọi dịch vụ ghi trên trang du lịch vẫn hoạt động và không tự cộng chi phí vào dự toán.": "在接待范围内步行，并与水边保持距离。同一旅游门户的两处指引给出不同时间，出发前请确认是否开放、票价与入口；不要假定网上列出的服务都仍在运营，也不要把费用计入预算。",
+     "Mặt hồ phẳng lặng phía sau hàng thông, nắng chiều chiếu qua tán cây xuống bãi cỏ ven bờ.": "成排松树后平静的湖面，傍晚的光穿过树冠落在岸边草地。",
+     "Hồ Than Thở, ảnh tư liệu tháng 7/2013.": "叹息湖，2013 年 7 月资料照片。",
+     "Mặt nước lặng và rừng thông ven bờ tạo một khoảng dừng ở phía đông thành phố, khác nhịp phố quanh hồ Xuân Hương.": "平静的水面与岸边松林构成城东的停留点，与春香湖周边的街区节奏不同。",
+     "Đi trong khung sáng sớm hoặc chiều muộn để thấy rõ mặt nước; kiểm tra lối vào và giờ mở cửa tại chỗ.": "在清晨或傍晚的光线下更易看清水面；入口与开放时间请现场确认。"
+    }
+   },
+   "chua-linh-son": {
+    "en": {
+     "Chùa Linh Sơn": "Linh Son Pagoda",
+     "CHÙA TRÊN ĐỒI GẦN TRUNG TÂM": "HILLSIDE PAGODA NEAR THE CENTRE",
+     "Không gian tín ngưỡng giữa khuôn viên cây xanh": "A place of worship inside a leafy compound",
+     "Trên một ngọn đồi gần trung tâm, chùa Linh Sơn dành một khoảng lặng cho người muốn tìm hiểu kiến trúc và đời sống tín ngưỡng của Đà Lạt.": "On a hill near the centre, Linh Son Pagoda offers a quiet stretch for anyone wanting to read the architecture and religious life of Da Lat.",
+     "Số 120 Nguyễn Văn Trỗi, Đà Lạt (theo nguồn bản đồ)": "120 Nguyen Van Troi, Da Lat (per map sources)",
+     "Giờ mở cửa và giá vé chưa xác nhận — hỏi tại chỗ": "Opening hours and ticket prices unconfirmed — ask on site",
+     "Ngôi chùa lâu đời của Đà Lạt": "One of Da Lat’s older pagodas",
+     "Chùa Linh Sơn được cổng du lịch địa phương giới thiệu là một trong những ngôi chùa lâu đời của Đà Lạt. Ngôi chùa nằm giữa khuôn viên cây xanh, cách trung tâm một quãng ngắn, nên có thể ghép vào một buổi đi bộ thay vì một chặng riêng.": "Linh Son is described by the local tourism portal as one of the older pagodas in Da Lat. It sits inside a leafy compound a short way from the centre, so it can be folded into a walk rather than treated as a separate trip.",
+     "Kiến trúc và không gian lễ": "Architecture and worship spaces",
+     "Có thể quan sát kiến trúc và đi dạo ở phạm vi được đón khách, giữ yên lặng khi có người đang lễ. Không mặc định mọi khu vực đều cho phép chụp ảnh hay tự do đi vào; hãy xem biển chỉ dẫn hoặc hỏi người trông coi.": "You can look at the architecture and walk within the area open to visitors, keeping quiet where people are worshipping. Do not assume every area allows photography or free entry; read the signs or ask the caretaker.",
+     "Gợi ý tham quan": "Visiting tips",
+     "Chọn trang phục phù hợp với nơi thờ tự và kiểm tra thông tin tham quan trước khi đi. Tránh suy luận giờ mở cửa từ ảnh tư liệu năm 2014; nếu đến ngoài giờ lễ, nên hỏi trực tiếp tại chỗ.": "Dress appropriately for a place of worship and check visiting information before you go. Avoid inferring opening hours from an archive photograph of 2014; if you arrive outside service times, ask on site.",
+     "Bậc thang đá có lan can chạm hình rồng dẫn lên chùa Linh Sơn, phía sau là mái ngói đỏ và tháp chuông.": "Stone steps with dragon-carved balustrades leading up to Linh Son Pagoda, with a red-tiled roof and bell tower behind.",
+     "Lối lên chùa Linh Sơn, ảnh tư liệu tháng 6/2014.": "The way up to Linh Son Pagoda, archive photograph from June 2014.",
+     "Một khoảng lặng ngay gần trung tâm để đọc kiến trúc và nhịp sinh hoạt tín ngưỡng, bổ sung cho các điểm cảnh quan.": "A quiet stretch close to the centre for reading architecture and the rhythm of worship, alongside the scenic stops.",
+     "Giữ yên lặng ở khu lễ và hỏi trước khi chụp ảnh; chọn trang phục lịch sự.": "Keep quiet in the worship areas and ask before photographing; dress respectfully."
+    },
+    "ja": {
+     "Chùa Linh Sơn": "リンソン寺",
+     "CHÙA TRÊN ĐỒI GẦN TRUNG TÂM": "中心部近くの丘の上の寺",
+     "Không gian tín ngưỡng giữa khuôn viên cây xanh": "緑に囲まれた境内の礼拝空間",
+     "Trên một ngọn đồi gần trung tâm, chùa Linh Sơn dành một khoảng lặng cho người muốn tìm hiểu kiến trúc và đời sống tín ngưỡng của Đà Lạt.": "中心部近くの丘の上で、リンソン寺はダラットの建築と信仰の暮らしを知りたい人に静かな時間を用意しています。",
+     "Số 120 Nguyễn Văn Trỗi, Đà Lạt (theo nguồn bản đồ)": "ダラット市グエン・ヴァン・チョイ通り120番（地図資料による）",
+     "Giờ mở cửa và giá vé chưa xác nhận — hỏi tại chỗ": "開門時間と料金は未確認 — 現地で確認を",
+     "Ngôi chùa lâu đời của Đà Lạt": "ダラットで古い寺のひとつ",
+     "Chùa Linh Sơn được cổng du lịch địa phương giới thiệu là một trong những ngôi chùa lâu đời của Đà Lạt. Ngôi chùa nằm giữa khuôn viên cây xanh, cách trung tâm một quãng ngắn, nên có thể ghép vào một buổi đi bộ thay vì một chặng riêng.": "リンソン寺は地元観光ポータルでダラットでも古い寺のひとつとして紹介されています。中心部から少し離れた緑の境内にあり、別枠の行程にせず散策に組み込めます。",
+     "Kiến trúc và không gian lễ": "建築と礼拝空間",
+     "Có thể quan sát kiến trúc và đi dạo ở phạm vi được đón khách, giữ yên lặng khi có người đang lễ. Không mặc định mọi khu vực đều cho phép chụp ảnh hay tự do đi vào; hãy xem biển chỉ dẫn hoặc hỏi người trông coi.": "建築を眺め、受け入れ範囲の境内を歩けますが、礼拝中の場所では静かにしてください。すべての区域で撮影や自由な立ち入りが許されているわけではありません。案内板を読むか、管理する人に尋ねてください。",
+     "Gợi ý tham quan": "見学のヒント",
+     "Chọn trang phục phù hợp với nơi thờ tự và kiểm tra thông tin tham quan trước khi đi. Tránh suy luận giờ mở cửa từ ảnh tư liệu năm 2014; nếu đến ngoài giờ lễ, nên hỏi trực tiếp tại chỗ.": "礼拝の場にふさわしい服装を選び、出発前に見学情報を確認してください。2014年の資料写真から開門時間を推測しないでください。礼拝時間外に着いた場合は現地で尋ねてください。",
+     "Bậc thang đá có lan can chạm hình rồng dẫn lên chùa Linh Sơn, phía sau là mái ngói đỏ và tháp chuông.": "龍の彫刻がある石段を上がるとリンソン寺。背後に赤い瓦屋根と鐘楼が見えます。",
+     "Lối lên chùa Linh Sơn, ảnh tư liệu tháng 6/2014.": "リンソン寺への参道、2014年6月の資料写真。",
+     "Một khoảng lặng ngay gần trung tâm để đọc kiến trúc và nhịp sinh hoạt tín ngưỡng, bổ sung cho các điểm cảnh quan.": "中心部近くで建築と信仰のリズムを読む静かな時間。景観の立ち寄り先を補う存在です。",
+     "Giữ yên lặng ở khu lễ và hỏi trước khi chụp ảnh; chọn trang phục lịch sự.": "礼拝エリアでは静かにし、撮影の前に許可を求めてください。服装も整えて。"
+    },
+    "ko": {
+     "Chùa Linh Sơn": "린선 사찰",
+     "CHÙA TRÊN ĐỒI GẦN TRUNG TÂM": "중심가 근처 언덕 위 사찰",
+     "Không gian tín ngưỡng giữa khuôn viên cây xanh": "나무에 둘러싸인 경내의 예배 공간",
+     "Trên một ngọn đồi gần trung tâm, chùa Linh Sơn dành một khoảng lặng cho người muốn tìm hiểu kiến trúc và đời sống tín ngưỡng của Đà Lạt.": "중심가 근처 언덕 위에서 린선 사찰은 달랏의 건축과 신앙 생활을 알고 싶은 이에게 조용한 시간을 마련합니다.",
+     "Số 120 Nguyễn Văn Trỗi, Đà Lạt (theo nguồn bản đồ)": "달랏 응우옌반쩌이 120 (지도 자료 기준)",
+     "Giờ mở cửa và giá vé chưa xác nhận — hỏi tại chỗ": "개방 시간과 요금 미확인 — 현장에서 확인하세요",
+     "Ngôi chùa lâu đời của Đà Lạt": "달랏의 오래된 사찰 중 하나",
+     "Chùa Linh Sơn được cổng du lịch địa phương giới thiệu là một trong những ngôi chùa lâu đời của Đà Lạt. Ngôi chùa nằm giữa khuôn viên cây xanh, cách trung tâm một quãng ngắn, nên có thể ghép vào một buổi đi bộ thay vì một chặng riêng.": "린선 사찰은 지역 관광 포털에서 달랏의 오래된 사찰 중 하나로 소개됩니다. 중심가에서 가까운 나무 우거진 경내에 있어 따로 일정을 잡기보다 산책에 묶을 수 있습니다.",
+     "Kiến trúc và không gian lễ": "건축과 예배 공간",
+     "Có thể quan sát kiến trúc và đi dạo ở phạm vi được đón khách, giữ yên lặng khi có người đang lễ. Không mặc định mọi khu vực đều cho phép chụp ảnh hay tự do đi vào; hãy xem biển chỉ dẫn hoặc hỏi người trông coi.": "건축을 살피고 개방된 경내를 걸을 수 있지만 예배 중인 곳에서는 조용히 하세요. 모든 구역에서 사진 촬영이나 자유로운 출입이 허용되는 것은 아닙니다. 안내판을 읽거나 관리인에게 물어보세요.",
+     "Gợi ý tham quan": "관람 팁",
+     "Chọn trang phục phù hợp với nơi thờ tự và kiểm tra thông tin tham quan trước khi đi. Tránh suy luận giờ mở cửa từ ảnh tư liệu năm 2014; nếu đến ngoài giờ lễ, nên hỏi trực tiếp tại chỗ.": "예배 공간에 맞는 복장을 갖추고 출발 전에 관람 정보를 확인하세요. 2014년 자료 사진으로 개방 시간을 추정하지 마세요. 예배 시간이 아닐 때 도착하면 현장에서 물어보세요.",
+     "Bậc thang đá có lan can chạm hình rồng dẫn lên chùa Linh Sơn, phía sau là mái ngói đỏ và tháp chuông.": "용 조각 난간이 있는 돌계단을 오르면 린선 사찰이 나오고, 뒤로 붉은 기와지붕과 종루가 보입니다.",
+     "Lối lên chùa Linh Sơn, ảnh tư liệu tháng 6/2014.": "린선 사찰로 오르는 길, 2014년 6월 자료 사진.",
+     "Một khoảng lặng ngay gần trung tâm để đọc kiến trúc và nhịp sinh hoạt tín ngưỡng, bổ sung cho các điểm cảnh quan.": "중심가 가까이에서 건축과 신앙의 리듬을 읽는 조용한 지점으로, 풍경 위주의 지점을 보완합니다.",
+     "Giữ yên lặng ở khu lễ và hỏi trước khi chụp ảnh; chọn trang phục lịch sự.": "예배 구역에서는 조용히 하고 사진 전에 양해를 구하세요. 복장도 단정하게."
+    },
+    "zh-Hans": {
+     "Chùa Linh Sơn": "灵山寺",
+     "CHÙA TRÊN ĐỒI GẦN TRUNG TÂM": "市中心附近山丘上的寺院",
+     "Không gian tín ngưỡng giữa khuôn viên cây xanh": "绿荫庭院中的礼佛空间",
+     "Trên một ngọn đồi gần trung tâm, chùa Linh Sơn dành một khoảng lặng cho người muốn tìm hiểu kiến trúc và đời sống tín ngưỡng của Đà Lạt.": "在市中心附近的一座山丘上，灵山寺为想了解大叻建筑与信仰生活的人留出一段安静时光。",
+     "Số 120 Nguyễn Văn Trỗi, Đà Lạt (theo nguồn bản đồ)": "大叻阮文追街 120 号（据地图资料）",
+     "Giờ mở cửa và giá vé chưa xác nhận — hỏi tại chỗ": "开放时间与票价未确认——请现场询问",
+     "Ngôi chùa lâu đời của Đà Lạt": "大叻较早的寺院之一",
+     "Chùa Linh Sơn được cổng du lịch địa phương giới thiệu là một trong những ngôi chùa lâu đời của Đà Lạt. Ngôi chùa nằm giữa khuôn viên cây xanh, cách trung tâm một quãng ngắn, nên có thể ghép vào một buổi đi bộ thay vì một chặng riêng.": "当地旅游门户把灵山寺介绍为大叻较早的寺院之一。寺院位于离市中心不远的绿荫庭院内，可并入一段步行，而不必单列行程。",
+     "Kiến trúc và không gian lễ": "建筑与礼佛空间",
+     "Có thể quan sát kiến trúc và đi dạo ở phạm vi được đón khách, giữ yên lặng khi có người đang lễ. Không mặc định mọi khu vực đều cho phép chụp ảnh hay tự do đi vào; hãy xem biển chỉ dẫn hoặc hỏi người trông coi.": "可以观察建筑并在接待范围内走动，有人礼佛时保持安静。并非所有区域都允许拍照或自由进入；请阅读指示牌或询问看管人。",
+     "Gợi ý tham quan": "参观建议",
+     "Chọn trang phục phù hợp với nơi thờ tự và kiểm tra thông tin tham quan trước khi đi. Tránh suy luận giờ mở cửa từ ảnh tư liệu năm 2014; nếu đến ngoài giờ lễ, nên hỏi trực tiếp tại chỗ.": "选择适合礼佛场所的着装，并在出发前确认参观信息。不要用 2014 年的资料照片推断开放时间；若在非礼佛时段到达，请现场询问。",
+     "Bậc thang đá có lan can chạm hình rồng dẫn lên chùa Linh Sơn, phía sau là mái ngói đỏ và tháp chuông.": "刻有龙形护栏的石阶通向灵山寺，后方是红瓦屋顶与钟楼。",
+     "Lối lên chùa Linh Sơn, ảnh tư liệu tháng 6/2014.": "通往灵山寺的石阶，2014 年 6 月资料照片。",
+     "Một khoảng lặng ngay gần trung tâm để đọc kiến trúc và nhịp sinh hoạt tín ngưỡng, bổ sung cho các điểm cảnh quan.": "在市中心附近安静地了解建筑与信仰节奏，作为景观类停留点的补充。",
+     "Giữ yên lặng ở khu lễ và hỏi trước khi chụp ảnh; chọn trang phục lịch sự.": "在礼佛区保持安静，拍照前先征得同意；着装庄重。"
+    }
+   },
+   "bao-tang-ba-ria-vung-tau": {
+    "en": {
+     "Bảo tàng Bà Rịa – Vũng Tàu": "Ba Ria – Vung Tau Museum",
+     "Nằm trên đường Trần Phú, bảo tàng kể lại lịch sử và đời sống vùng biển qua các bộ sưu tập khảo cổ, văn hóa và nghệ thuật.": "On Tran Phu Street, the museum retells the history and daily life of this coastal region through archaeological, cultural and art collections.",
+     "Theo cổng du lịch địa phương, bảo tàng khánh thành ngày 11/07/2020 và tập hợp hiện vật khảo cổ, văn hóa, lịch sử của vùng đất ven biển. Đây là điểm bổ sung cho hành trình ngoài trời khi muốn hiểu thêm về đất và người Vũng Tàu.": "According to the local tourism portal, the museum opened on 11/07/2020 and gathers archaeological, cultural and historical objects from the coastal area. It is a useful addition to an outdoor itinerary when you want to understand the land and people of Vung Tau.",
+     "Dành một chặng riêng để xem các chủ đề trưng bày về khảo cổ, văn hóa và lịch sử của vùng.": "Set aside a separate stretch to see the display themes on the region’s archaeology, culture and history.",
+     "Đọc phần giới thiệu từng bộ sưu tập trước khi xem hiện vật để nối được bối cảnh địa phương.": "Read the introduction to each collection before looking at the objects, so the local context connects.",
+     "Coi bảo tàng là lựa chọn thay thế khi trời mưa hoặc nắng gắt, thay vì chỉ ngắm cảnh ngoài trời.": "Treat the museum as the alternative when it rains or the sun is fierce, instead of only sightseeing outdoors.",
+     "Kiểm tra lịch tham quan trên trang của bảo tàng trước khi đi; các trang hiện chưa công bố cùng một khung giờ.": "Check the museum’s own pages for visiting hours before going; they do not currently publish the same window.",
+     "Hỏi quy định chụp ảnh trong phòng trưng bày, nhất là khu có hiện vật gốc.": "Ask about photography rules in the exhibition rooms, especially where original objects are displayed.",
+     "Đi bộ trong khuôn viên và giữ khoảng cách với hiện vật trưng bày ngoài trời.": "Walk within the compound and keep some distance from objects displayed outdoors.",
+     "Bảo tàng khánh thành ngày 11/07/2020 theo cổng du lịch địa phương.": "The museum opened on 11/07/2020 according to the local tourism portal.",
+     "Địa chỉ: số 4 Trần Phú, phường 1, TP. Hồ Chí Minh.": "Address: 4 Tran Phu, ward 1, Ho Chi Minh City.",
+     "Giờ mở cửa chưa chốt: trang giờ mở cửa của bảo tàng chưa đối chiếu được lịch hiện hành — hỏi trực tiếp trước khi đi.": "Opening hours are not settled: the museum’s hours page could not be checked against the current schedule — ask directly before going.",
+     "Tòa nhà Bảo tàng Bà Rịa – Vũng Tàu màu sáng, mặt cong và dãy cửa kính, nền trời xanh.": "The Ba Ria – Vung Tau Museum building in pale tones, with a curved facade and rows of glass windows against a blue sky.",
+     "Số 4 Trần Phú, phường 1, TP. Hồ Chí Minh": "4 Tran Phu, ward 1, Ho Chi Minh City"
+    },
+    "ja": {
+     "Bảo tàng Bà Rịa – Vũng Tàu": "バリア＝ブンタウ博物館",
+     "Nằm trên đường Trần Phú, bảo tàng kể lại lịch sử và đời sống vùng biển qua các bộ sưu tập khảo cổ, văn hóa và nghệ thuật.": "チャン・フー通りにあるこの博物館は、考古・文化・美術のコレクションを通じて、この海辺地域の歴史と暮らしを語ります。",
+     "Theo cổng du lịch địa phương, bảo tàng khánh thành ngày 11/07/2020 và tập hợp hiện vật khảo cổ, văn hóa, lịch sử của vùng đất ven biển. Đây là điểm bổ sung cho hành trình ngoài trời khi muốn hiểu thêm về đất và người Vũng Tàu.": "地元の観光ポータルによると、博物館は2020年7月11日に開館し、沿岸地域の考古・文化・歴史資料を集めています。外の見どころだけでなく、ブンタウの土地と人を知りたいときの追加の立ち寄り先になります。",
+     "Dành một chặng riêng để xem các chủ đề trưng bày về khảo cổ, văn hóa và lịch sử của vùng.": "地域の考古・文化・歴史を扱う展示テーマを見るため、別の時間を確保してください。",
+     "Đọc phần giới thiệu từng bộ sưu tập trước khi xem hiện vật để nối được bối cảnh địa phương.": "資料を見る前に各コレクションの解説を読み、地域の文脈をつなげてください。",
+     "Coi bảo tàng là lựa chọn thay thế khi trời mưa hoặc nắng gắt, thay vì chỉ ngắm cảnh ngoài trời.": "雨や強い日差しのときは、外の景色だけを追う代わりに博物館を選ぶのも一案です。",
+     "Kiểm tra lịch tham quan trên trang của bảo tàng trước khi đi; các trang hiện chưa công bố cùng một khung giờ.": "出発前に博物館のページで見学時間を確認してください。現在は同じ時間帯が公表されていません。",
+     "Hỏi quy định chụp ảnh trong phòng trưng bày, nhất là khu có hiện vật gốc.": "展示室、とくに原本資料のある場所での撮影規定を尋ねてください。",
+     "Đi bộ trong khuôn viên và giữ khoảng cách với hiện vật trưng bày ngoài trời.": "敷地内を歩き、屋外展示の資料からは距離を取ってください。",
+     "Bảo tàng khánh thành ngày 11/07/2020 theo cổng du lịch địa phương.": "地元観光ポータルによると、博物館は2020年7月11日に開館しました。",
+     "Địa chỉ: số 4 Trần Phú, phường 1, TP. Hồ Chí Minh.": "住所：ホーチミン市1街区チャン・フー通り4番。",
+     "Giờ mở cửa chưa chốt: trang giờ mở cửa của bảo tàng chưa đối chiếu được lịch hiện hành — hỏi trực tiếp trước khi đi.": "開館時間は未確定です。博物館の時間ページを現行の日程と照合できませんでした。出発前に直接尋ねてください。",
+     "Tòa nhà Bảo tàng Bà Rịa – Vũng Tàu màu sáng, mặt cong và dãy cửa kính, nền trời xanh.": "明るい色調のバリア＝ブンタウ博物館。曲面の外観とガラス窓の列が青空に映えています。",
+     "Số 4 Trần Phú, phường 1, TP. Hồ Chí Minh": "ホーチミン市1街区チャン・フー通り4番"
+    },
+    "ko": {
+     "Bảo tàng Bà Rịa – Vũng Tàu": "바리아–붕따우 박물관",
+     "Nằm trên đường Trần Phú, bảo tàng kể lại lịch sử và đời sống vùng biển qua các bộ sưu tập khảo cổ, văn hóa và nghệ thuật.": "쩐푸 거리에 있는 이 박물관은 고고학·문화·미술 소장품을 통해 이 해안 지역의 역사와 생활을 들려줍니다.",
+     "Theo cổng du lịch địa phương, bảo tàng khánh thành ngày 11/07/2020 và tập hợp hiện vật khảo cổ, văn hóa, lịch sử của vùng đất ven biển. Đây là điểm bổ sung cho hành trình ngoài trời khi muốn hiểu thêm về đất và người Vũng Tàu.": "지역 관광 포털에 따르면 박물관은 2020년 7월 11일 개관했고 해안 지역의 고고·문화·역사 유물을 모았습니다. 야외 일정에 더해 붕따우의 땅과 사람을 이해하고 싶을 때 좋은 선택입니다.",
+     "Dành một chặng riêng để xem các chủ đề trưng bày về khảo cổ, văn hóa và lịch sử của vùng.": "지역의 고고·문화·역사를 다루는 전시 주제를 보려면 따로 시간을 두세요.",
+     "Đọc phần giới thiệu từng bộ sưu tập trước khi xem hiện vật để nối được bối cảnh địa phương.": "유물을 보기 전에 각 소장품 소개를 읽어 지역 맥락을 이어 보세요.",
+     "Coi bảo tàng là lựa chọn thay thế khi trời mưa hoặc nắng gắt, thay vì chỉ ngắm cảnh ngoài trời.": "비가 오거나 햇빛이 강할 때는 야외 풍경만 보는 대신 박물관을 선택하는 것도 방법입니다.",
+     "Kiểm tra lịch tham quan trên trang của bảo tàng trước khi đi; các trang hiện chưa công bố cùng một khung giờ.": "출발 전에 박물관 페이지에서 관람 시간을 확인하세요. 현재 같은 시간대가 공개되어 있지 않습니다.",
+     "Hỏi quy định chụp ảnh trong phòng trưng bày, nhất là khu có hiện vật gốc.": "전시실, 특히 원본 유물이 있는 곳의 촬영 규정을 물어보세요.",
+     "Đi bộ trong khuôn viên và giữ khoảng cách với hiện vật trưng bày ngoài trời.": "경내를 걸으며 야외 전시 유물과 거리를 두세요.",
+     "Bảo tàng khánh thành ngày 11/07/2020 theo cổng du lịch địa phương.": "지역 관광 포털에 따르면 박물관은 2020년 7월 11일 개관했습니다.",
+     "Địa chỉ: số 4 Trần Phú, phường 1, TP. Hồ Chí Minh.": "주소: 호찌민시 1프엉 쩐푸 거리 4.",
+     "Giờ mở cửa chưa chốt: trang giờ mở cửa của bảo tàng chưa đối chiếu được lịch hiện hành — hỏi trực tiếp trước khi đi.": "개관 시간은 확정되지 않았습니다. 박물관의 시간 페이지를 현재 일정과 대조하지 못했습니다. 출발 전에 직접 문의하세요.",
+     "Tòa nhà Bảo tàng Bà Rịa – Vũng Tàu màu sáng, mặt cong và dãy cửa kính, nền trời xanh.": "밝은 색조의 바리아–붕따우 박물관. 곡면 외벽과 유리창 열이 파란 하늘과 어울립니다.",
+     "Số 4 Trần Phú, phường 1, TP. Hồ Chí Minh": "호찌민시 1프엉 쩐푸 거리 4"
+    },
+    "zh-Hans": {
+     "Bảo tàng Bà Rịa – Vũng Tàu": "巴地–头顿博物馆",
+     "Nằm trên đường Trần Phú, bảo tàng kể lại lịch sử và đời sống vùng biển qua các bộ sưu tập khảo cổ, văn hóa và nghệ thuật.": "博物馆位于陈富路，通过考古、文化与艺术藏品讲述这片滨海地区的历史与生活。",
+     "Theo cổng du lịch địa phương, bảo tàng khánh thành ngày 11/07/2020 và tập hợp hiện vật khảo cổ, văn hóa, lịch sử của vùng đất ven biển. Đây là điểm bổ sung cho hành trình ngoài trời khi muốn hiểu thêm về đất và người Vũng Tàu.": "据当地旅游门户，博物馆于 2020 年 7 月 11 日开馆，汇集滨海地区的考古、文化与历史文物。若想了解头顿的土地与人，这是户外行程之外的好补充。",
+     "Dành một chặng riêng để xem các chủ đề trưng bày về khảo cổ, văn hóa và lịch sử của vùng.": "为参观有关本地区考古、文化与历史的展陈主题单独留出时间。",
+     "Đọc phần giới thiệu từng bộ sưu tập trước khi xem hiện vật để nối được bối cảnh địa phương.": "看文物前先读各系列的介绍，把地方背景串联起来。",
+     "Coi bảo tàng là lựa chọn thay thế khi trời mưa hoặc nắng gắt, thay vì chỉ ngắm cảnh ngoài trời.": "下雨或烈日时，不妨把博物馆作为替代选择，而不只是看户外风景。",
+     "Kiểm tra lịch tham quan trên trang của bảo tàng trước khi đi; các trang hiện chưa công bố cùng một khung giờ.": "出发前在博物馆自己的页面确认参观时间；目前各页面尚未公布同一时段。",
+     "Hỏi quy định chụp ảnh trong phòng trưng bày, nhất là khu có hiện vật gốc.": "询问展厅的拍照规定，尤其是陈列原件文物的区域。",
+     "Đi bộ trong khuôn viên và giữ khoảng cách với hiện vật trưng bày ngoài trời.": "在庭院内步行，与户外展出的文物保持距离。",
+     "Bảo tàng khánh thành ngày 11/07/2020 theo cổng du lịch địa phương.": "据当地旅游门户，博物馆于 2020 年 7 月 11 日开馆。",
+     "Địa chỉ: số 4 Trần Phú, phường 1, TP. Hồ Chí Minh.": "地址：胡志明市第一坊陈富路 4 号。",
+     "Giờ mở cửa chưa chốt: trang giờ mở cửa của bảo tàng chưa đối chiếu được lịch hiện hành — hỏi trực tiếp trước khi đi.": "开放时间尚未确定：博物馆的开放时间页面无法与现行日程核对——出发前请直接询问。",
+     "Tòa nhà Bảo tàng Bà Rịa – Vũng Tàu màu sáng, mặt cong và dãy cửa kính, nền trời xanh.": "浅色调的巴地–头顿博物馆，弧形外墙与成排玻璃窗映着蓝天。",
+     "Số 4 Trần Phú, phường 1, TP. Hồ Chí Minh": "胡志明市第一坊陈富路 4 号"
+    }
+   },
+   "xom-chai-long-son": {
+    "en": {
+     "Xóm chài Long Sơn": "Long Son fishing hamlet",
+     "Ở vùng nước lợ Long Sơn, nghề nuôi thủy sản và những nhà bè mở ra một cách tìm hiểu khác về đời sống, món ăn và sinh kế của cư dân ven biển.": "In the brackish waters of Long Son, aquaculture and the floating rafts open another way to read the life, food and livelihoods of coastal residents.",
+     "Tư liệu của ngành du lịch ghi nhận nghề nuôi hàu, sò, cá trên vùng nước lợ gắn với các mô hình tham quan, chế biến và ẩm thực nhà bè ở xã đảo Long Sơn. Đây là khu vực trải nghiệm, không phải một quán cụ thể, và không phải mọi bè đều đón khách.": "Tourism-industry material records oyster, clam and fish farming in the brackish waters, tied to visiting, processing and raft-dining models on Long Son island commune. This is an area to experience, not one specific restaurant, and not every raft takes guests.",
+     "Tìm hiểu cách người dân nuôi hàu, sò, cá trên vùng nước lợ trước khi ngồi vào bàn ăn.": "Learn how people farm oysters, clams and fish in the brackish water before sitting down to eat.",
+     "Chọn cơ sở tiếp khách rõ ràng, hỏi trước món và cách di chuyển bằng tàu nếu cần ra bè.": "Choose a clearly operating host, and ask about dishes and boat transfers in advance if you need to reach a raft.",
+     "Đi dạo khu vực bến và quan sát sinh hoạt buổi sớm thay vì chỉ dừng ở bữa ăn.": "Walk the pier area and watch the early-morning activity rather than stopping only for a meal.",
+     "Không tự ý bước lên bè nuôi khi chưa được người trông coi đồng ý; đây là không gian sản xuất.": "Do not step onto a farming raft without the caretaker’s agreement; this is a working space.",
+     "Hỏi rõ chi phí tàu, món ăn và khung giờ trước khi tham gia để tránh phát sinh.": "Ask clearly about boat costs, dishes and timing before joining, to avoid surprises.",
+     "Không mặc định mọi bè đều đón khách; kiểm tra thông tin của từng cơ sở.": "Do not assume every raft takes guests; check each operator’s information.",
+     "Khu vực xã đảo Long Sơn, nơi có nghề nuôi thủy sản trên vùng nước lợ và các nhà bè phục vụ ăn uống.": "Long Son island commune, where aquaculture in brackish water and dining rafts are part of local livelihoods.",
+     "Không niêm yết giờ và giá chung: hỏi trực tiếp cơ sở tiếp khách trước khi đi.": "No common hours or prices are posted: ask the host directly before going.",
+     "Những nhà bè nuôi cá và tàu thuyền xếp dọc mặt nước ở vùng Long Sơn, phía sau là hàng cây.": "Fish-farming rafts and boats lined up along the water at Long Son, with a row of trees behind.",
+     "Xã đảo Long Sơn, TP. Hồ Chí Minh": "Long Son island commune, Ho Chi Minh City"
+    },
+    "ja": {
+     "Xóm chài Long Sơn": "ロンソンの漁村",
+     "Ở vùng nước lợ Long Sơn, nghề nuôi thủy sản và những nhà bè mở ra một cách tìm hiểu khác về đời sống, món ăn và sinh kế của cư dân ven biển.": "ロンソンの汽水域では、養殖と水上のいかだが、沿岸に暮らす人々の生活・食・生計を読み解く別の入口になります。",
+     "Tư liệu của ngành du lịch ghi nhận nghề nuôi hàu, sò, cá trên vùng nước lợ gắn với các mô hình tham quan, chế biến và ẩm thực nhà bè ở xã đảo Long Sơn. Đây là khu vực trải nghiệm, không phải một quán cụ thể, và không phải mọi bè đều đón khách.": "観光業の資料には、汽水域でのカキ・アサリ・魚の養殖と、ロンソン島社での見学・加工・いかだでの食事のモデルが記されています。ここは体験する区域であり、特定の店ではなく、すべてのいかだが客を受け入れるわけでもありません。",
+     "Tìm hiểu cách người dân nuôi hàu, sò, cá trên vùng nước lợ trước khi ngồi vào bàn ăn.": "食事の前に、汽水域でカキやアサリ、魚をどう育てているかを知ってください。",
+     "Chọn cơ sở tiếp khách rõ ràng, hỏi trước món và cách di chuyển bằng tàu nếu cần ra bè.": "受け入れが明確な事業者を選び、いかだへ渡る必要がある場合は料理と船の移動について事前に尋ねてください。",
+     "Đi dạo khu vực bến và quan sát sinh hoạt buổi sớm thay vì chỉ dừng ở bữa ăn.": "食事だけで終わらせず、船着き場周辺を歩いて朝の営みを眺めてください。",
+     "Không tự ý bước lên bè nuôi khi chưa được người trông coi đồng ý; đây là không gian sản xuất.": "管理する人の同意なく養殖いかだに上がらないでください。そこは生産の場です。",
+     "Hỏi rõ chi phí tàu, món ăn và khung giờ trước khi tham gia để tránh phát sinh.": "参加前に船の費用、料理、時間帯をはっきり確認し、想定外の出費を避けてください。",
+     "Không mặc định mọi bè đều đón khách; kiểm tra thông tin của từng cơ sở.": "すべてのいかだが客を受け入れるとは限りません。各事業者の情報を確認してください。",
+     "Khu vực xã đảo Long Sơn, nơi có nghề nuôi thủy sản trên vùng nước lợ và các nhà bè phục vụ ăn uống.": "ロンソン島社。汽水域の養殖と食事用のいかだが地域の生計の一部になっています。",
+     "Không niêm yết giờ và giá chung: hỏi trực tiếp cơ sở tiếp khách trước khi đi.": "共通の時間や料金の掲示はありません。出発前に受け入れ先へ直接尋ねてください。",
+     "Những nhà bè nuôi cá và tàu thuyền xếp dọc mặt nước ở vùng Long Sơn, phía sau là hàng cây.": "ロンソンの水面に並ぶ養殖いかだと船。背後に木々の列が見えます。",
+     "Xã đảo Long Sơn, TP. Hồ Chí Minh": "ホーチミン市ロンソン島社"
+    },
+    "ko": {
+     "Xóm chài Long Sơn": "롱선 어촌",
+     "Ở vùng nước lợ Long Sơn, nghề nuôi thủy sản và những nhà bè mở ra một cách tìm hiểu khác về đời sống, món ăn và sinh kế của cư dân ven biển.": "롱선의 기수 지역에서는 양식과 수상 가두리가 해안 주민의 생활, 음식, 생계를 읽는 또 다른 길을 엽니다.",
+     "Tư liệu của ngành du lịch ghi nhận nghề nuôi hàu, sò, cá trên vùng nước lợ gắn với các mô hình tham quan, chế biến và ẩm thực nhà bè ở xã đảo Long Sơn. Đây là khu vực trải nghiệm, không phải một quán cụ thể, và không phải mọi bè đều đón khách.": "관광 업계 자료에는 기수에서의 굴·조개·어류 양식과 롱선 섬 사(社)의 견학·가공·가두리 식사 모델이 기록되어 있습니다. 여기는 체험하는 권역이며 특정 식당이 아니고, 모든 가두리가 손님을 받지는 않습니다.",
+     "Tìm hiểu cách người dân nuôi hàu, sò, cá trên vùng nước lợ trước khi ngồi vào bàn ăn.": "식사 전에 기수에서 굴과 조개, 물고기를 어떻게 기르는지 알아보세요.",
+     "Chọn cơ sở tiếp khách rõ ràng, hỏi trước món và cách di chuyển bằng tàu nếu cần ra bè.": "손님을 받는 곳이 분명한 업체를 고르고, 가두리로 가야 한다면 음식과 배 이동 비용을 미리 물어보세요.",
+     "Đi dạo khu vực bến và quan sát sinh hoạt buổi sớm thay vì chỉ dừng ở bữa ăn.": "식사만 하고 떠나지 말고 부두 주변을 걸으며 아침의 움직임을 지켜보세요.",
+     "Không tự ý bước lên bè nuôi khi chưa được người trông coi đồng ý; đây là không gian sản xuất.": "관리인의 동의 없이 양식 가두리에 오르지 마세요. 그곳은 생산 공간입니다.",
+     "Hỏi rõ chi phí tàu, món ăn và khung giờ trước khi tham gia để tránh phát sinh.": "참여 전에 배 비용과 음식, 시간대를 분명히 확인해 예상치 못한 지출을 피하세요.",
+     "Không mặc định mọi bè đều đón khách; kiểm tra thông tin của từng cơ sở.": "모든 가두리가 손님을 받는다고 가정하지 말고 업체별 정보를 확인하세요.",
+     "Khu vực xã đảo Long Sơn, nơi có nghề nuôi thủy sản trên vùng nước lợ và các nhà bè phục vụ ăn uống.": "롱선 섬 사(社). 기수 양식과 식사용 가두리가 지역 생계의 일부입니다.",
+     "Không niêm yết giờ và giá chung: hỏi trực tiếp cơ sở tiếp khách trước khi đi.": "공통 운영 시간이나 요금 안내는 없습니다. 출발 전에 업체에 직접 문의하세요.",
+     "Những nhà bè nuôi cá và tàu thuyền xếp dọc mặt nước ở vùng Long Sơn, phía sau là hàng cây.": "롱선 수면을 따라 늘어선 양식 가두리와 배, 뒤로 나무들이 보입니다.",
+     "Xã đảo Long Sơn, TP. Hồ Chí Minh": "호찌민시 롱선 섬 사(社)"
+    },
+    "zh-Hans": {
+     "Xóm chài Long Sơn": "龙山渔村",
+     "Ở vùng nước lợ Long Sơn, nghề nuôi thủy sản và những nhà bè mở ra một cách tìm hiểu khác về đời sống, món ăn và sinh kế của cư dân ven biển.": "在龙山的半咸水水域，养殖与水上鱼排让人从另一角度理解沿海居民的生活、饮食与生计。",
+     "Tư liệu của ngành du lịch ghi nhận nghề nuôi hàu, sò, cá trên vùng nước lợ gắn với các mô hình tham quan, chế biến và ẩm thực nhà bè ở xã đảo Long Sơn. Đây là khu vực trải nghiệm, không phải một quán cụ thể, và không phải mọi bè đều đón khách.": "旅游行业资料记录了半咸水中的牡蛎、贝类与鱼类养殖，并与龙山岛社的参观、加工与鱼排餐饮模式相关。这里是体验区域，不是某一家店，也不是每个鱼排都接待客人。",
+     "Tìm hiểu cách người dân nuôi hàu, sò, cá trên vùng nước lợ trước khi ngồi vào bàn ăn.": "坐下用餐前，先了解人们如何在半咸水中养殖牡蛎、贝类与鱼类。",
+     "Chọn cơ sở tiếp khách rõ ràng, hỏi trước món và cách di chuyển bằng tàu nếu cần ra bè.": "选择明确接待客人的经营者；若需乘船前往鱼排，事先询问菜品与船费。",
+     "Đi dạo khu vực bến và quan sát sinh hoạt buổi sớm thay vì chỉ dừng ở bữa ăn.": "不要只为吃饭而来，沿码头一带走走，看看清晨的作业。",
+     "Không tự ý bước lên bè nuôi khi chưa được người trông coi đồng ý; đây là không gian sản xuất.": "未经看管人同意不要登上养殖鱼排；那是生产空间。",
+     "Hỏi rõ chi phí tàu, món ăn và khung giờ trước khi tham gia để tránh phát sinh.": "参加前明确询问船费、菜品与时段，避免额外支出。",
+     "Không mặc định mọi bè đều đón khách; kiểm tra thông tin của từng cơ sở.": "不要假定每个鱼排都接待客人；请核对各经营者的信息。",
+     "Khu vực xã đảo Long Sơn, nơi có nghề nuôi thủy sản trên vùng nước lợ và các nhà bè phục vụ ăn uống.": "龙山岛社，半咸水养殖与餐饮鱼排是当地生计的一部分。",
+     "Không niêm yết giờ và giá chung: hỏi trực tiếp cơ sở tiếp khách trước khi đi.": "没有统一公布的开放时间与价格：出发前请直接询问经营者。",
+     "Những nhà bè nuôi cá và tàu thuyền xếp dọc mặt nước ở vùng Long Sơn, phía sau là hàng cây.": "龙山水面上一排养殖鱼排与船只，后方是成排树木。",
+     "Xã đảo Long Sơn, TP. Hồ Chí Minh": "胡志明市龙山岛社"
+    }
+   },
+   "hon-ba": {
+    "en": {
+     "Hòn Bà": "Hon Ba islet",
+     "Hòn Bà là đảo đá nhỏ ngoài Bãi Sau, gắn với ngôi miếu và cảnh quan con đường đá chỉ hiện ra khi thủy triều xuống.": "Hon Ba is a small rocky islet off Bai Sau, tied to a shrine and to a stone path that only appears when the tide goes out.",
+     "Có thể ngắm đảo từ đất liền mà không cần ra đảo. Miếu trên đảo gắn với tín ngưỡng biển của cư dân địa phương, còn bờ đá và mặt nước tạo một cảnh quan riêng của vùng.": "You can watch the islet from the mainland without going out to it. The shrine on the islet belongs to local sea worship, while the rocky shore and water make a landscape of their own.",
+     "Ngắm đảo và miếu từ bờ hoặc từ các điểm cao gần Mũi Nghinh Phong, không cần vượt biển.": "Watch the islet and shrine from the shore or from high points near Mui Nghinh Phong, without crossing the water.",
+     "Quan sát con đường đá và bãi đá khi thủy triều xuống thấp, đúng khung nước rút.": "Look at the stone path and rocky beach at low tide, within the safe window.",
+     "Tìm hiểu tín ngưỡng biển gắn với miếu trên đảo qua phần giới thiệu tại chỗ.": "Learn about the sea worship tied to the shrine through the explanations on site.",
+     "Xem dự báo thủy triều và cảnh báo tại chỗ; chỉ đi khi được phép và thấy an toàn, quay lại trước khi nước dâng.": "Check the tide forecast and local warnings; go only when it is permitted and you judge it safe, and turn back before the water rises.",
+     "Không đi theo lịch rằm cố định và không lập lịch vượt biển mặc định.": "Do not follow a fixed full-moon schedule and do not plan a default crossing to the islet.",
+     "Nếu chưa xác định được điều kiện, chỉ quan sát từ bờ và giữ khoảng cách với mép đá.": "If conditions are unclear, watch from the shore only and keep away from the rock edge.",
+     "Đảo đá nhỏ nằm ngoài Bãi Sau, gần Mũi Nghinh Phong.": "A small rocky islet off Bai Sau, near Mui Nghinh Phong.",
+     "Điều kiện ra đảo phụ thuộc thủy triều; cần xem cảnh báo và chỉ đi khi được phép.": "Reaching the islet depends on the tide; check warnings and go only when permitted.",
+     "Hòn Bà nhìn từ trên cao: đảo đá nhỏ có ngôi miếu, phía sau là mặt biển rộng và đường ven biển.": "Hon Ba seen from above: the small rocky islet with its shrine, open sea and the coastal road behind.",
+     "Ngoài Bãi Sau, gần Mũi Nghinh Phong, TP. Hồ Chí Minh": "Off Bai Sau, near Mui Nghinh Phong, Ho Chi Minh City"
+    },
+    "ja": {
+     "Hòn Bà": "ホンバ島",
+     "Hòn Bà là đảo đá nhỏ ngoài Bãi Sau, gắn với ngôi miếu và cảnh quan con đường đá chỉ hiện ra khi thủy triều xuống.": "ホンバはバイサウ沖の小さな岩の島で、祠と、潮が引いたときだけ現れる石の道と結びついています。",
+     "Có thể ngắm đảo từ đất liền mà không cần ra đảo. Miếu trên đảo gắn với tín ngưỡng biển của cư dân địa phương, còn bờ đá và mặt nước tạo một cảnh quan riêng của vùng.": "島へ渡らずとも陸から眺められます。島の祠は地元の海の信仰に連なり、岩の岸と海がこの一帯ならではの景観をつくっています。",
+     "Ngắm đảo và miếu từ bờ hoặc từ các điểm cao gần Mũi Nghinh Phong, không cần vượt biển.": "海を渡らず、岸やニンギンフォン岬の近くの高台から島と祠を眺めてください。",
+     "Quan sát con đường đá và bãi đá khi thủy triều xuống thấp, đúng khung nước rút.": "潮が低い時間帯に、石の道と岩の浜を観察してください。",
+     "Tìm hiểu tín ngưỡng biển gắn với miếu trên đảo qua phần giới thiệu tại chỗ.": "現地の解説から、島の祠に結びつく海の信仰を知ってください。",
+     "Xem dự báo thủy triều và cảnh báo tại chỗ; chỉ đi khi được phép và thấy an toàn, quay lại trước khi nước dâng.": "潮位予報と現地の注意を確認し、許可され安全だと判断したときだけ行き、水が上がる前に戻ってください。",
+     "Không đi theo lịch rằm cố định và không lập lịch vượt biển mặc định.": "決まった満月の日程に従わず、島へ渡る既定の計画を立てないでください。",
+     "Nếu chưa xác định được điều kiện, chỉ quan sát từ bờ và giữ khoảng cách với mép đá.": "状況が分からないときは岸から眺めるだけにし、岩の縁から離れてください。",
+     "Đảo đá nhỏ nằm ngoài Bãi Sau, gần Mũi Nghinh Phong.": "バイサウ沖、ニンギンフォン岬近くの小さな岩の島です。",
+     "Điều kiện ra đảo phụ thuộc thủy triều; cần xem cảnh báo và chỉ đi khi được phép.": "島へ渡れるかは潮位によります。注意を確認し、許可されたときだけ行ってください。",
+     "Hòn Bà nhìn từ trên cao: đảo đá nhỏ có ngôi miếu, phía sau là mặt biển rộng và đường ven biển.": "上空から見たホンバ。祠のある小さな岩の島の背後に広い海と海岸道路が広がります。",
+     "Ngoài Bãi Sau, gần Mũi Nghinh Phong, TP. Hồ Chí Minh": "ホーチミン市、バイサウ沖ニンギンフォン岬付近"
+    },
+    "ko": {
+     "Hòn Bà": "혼바 섬",
+     "Hòn Bà là đảo đá nhỏ ngoài Bãi Sau, gắn với ngôi miếu và cảnh quan con đường đá chỉ hiện ra khi thủy triều xuống.": "혼바는 바이사우 앞바다의 작은 바위섬으로, 사당과 물이 빠질 때만 드러나는 돌길과 이어집니다.",
+     "Có thể ngắm đảo từ đất liền mà không cần ra đảo. Miếu trên đảo gắn với tín ngưỡng biển của cư dân địa phương, còn bờ đá và mặt nước tạo một cảnh quan riêng của vùng.": "섬에 건너가지 않고도 육지에서 바라볼 수 있습니다. 섬의 사당은 지역 바다 신앙과 연결되고, 바위 해안과 바다는 이 일대만의 풍경을 만듭니다.",
+     "Ngắm đảo và miếu từ bờ hoặc từ các điểm cao gần Mũi Nghinh Phong, không cần vượt biển.": "바다를 건너지 말고 해안이나 응인퐁 곶 근처 높은 곳에서 섬과 사당을 바라보세요.",
+     "Quan sát con đường đá và bãi đá khi thủy triều xuống thấp, đúng khung nước rút.": "물이 낮은 시간대에 돌길과 바위 해변을 살펴보세요.",
+     "Tìm hiểu tín ngưỡng biển gắn với miếu trên đảo qua phần giới thiệu tại chỗ.": "현장 안내를 통해 섬 사당과 이어지는 바다 신앙을 알아보세요.",
+     "Xem dự báo thủy triều và cảnh báo tại chỗ; chỉ đi khi được phép và thấy an toàn, quay lại trước khi nước dâng.": "조위 예보와 현장 경고를 확인하고, 허용되고 안전하다고 판단될 때만 가며 물이 오르기 전에 돌아오세요.",
+     "Không đi theo lịch rằm cố định và không lập lịch vượt biển mặc định.": "정해진 보름 일정을 따르지 말고 섬으로 건너가는 기본 계획을 세우지 마세요.",
+     "Nếu chưa xác định được điều kiện, chỉ quan sát từ bờ và giữ khoảng cách với mép đá.": "상황이 불분명하면 해안에서만 바라보고 바위 가장자리에서 떨어지세요.",
+     "Đảo đá nhỏ nằm ngoài Bãi Sau, gần Mũi Nghinh Phong.": "바이사우 앞바다, 응인퐁 곶 근처의 작은 바위섬입니다.",
+     "Điều kiện ra đảo phụ thuộc thủy triều; cần xem cảnh báo và chỉ đi khi được phép.": "섬에 갈 수 있는지는 조위에 달려 있습니다. 경고를 확인하고 허용될 때만 가세요.",
+     "Hòn Bà nhìn từ trên cao: đảo đá nhỏ có ngôi miếu, phía sau là mặt biển rộng và đường ven biển.": "위에서 본 혼바. 사당이 있는 작은 바위섬 뒤로 넓은 바다와 해안 도로가 보입니다.",
+     "Ngoài Bãi Sau, gần Mũi Nghinh Phong, TP. Hồ Chí Minh": "호찌민시 바이사우 앞바다, 응인퐁 곶 근처"
+    },
+    "zh-Hans": {
+     "Hòn Bà": "翁婆岛",
+     "Hòn Bà là đảo đá nhỏ ngoài Bãi Sau, gắn với ngôi miếu và cảnh quan con đường đá chỉ hiện ra khi thủy triều xuống.": "翁婆岛是后滩外的一座小岩岛，与岛上的小庙以及退潮时才出现的石道相连。",
+     "Có thể ngắm đảo từ đất liền mà không cần ra đảo. Miếu trên đảo gắn với tín ngưỡng biển của cư dân địa phương, còn bờ đá và mặt nước tạo một cảnh quan riêng của vùng.": "不必渡海，从陆地即可观赏小岛。岛上的小庙与当地的海神信仰相关，岩岸与海面则构成本地独有的景致。",
+     "Ngắm đảo và miếu từ bờ hoặc từ các điểm cao gần Mũi Nghinh Phong, không cần vượt biển.": "从岸边或迎风角附近的高处观赏小岛与小庙，不必渡海。",
+     "Quan sát con đường đá và bãi đá khi thủy triều xuống thấp, đúng khung nước rút.": "在低潮时段观察石道与岩滩。",
+     "Tìm hiểu tín ngưỡng biển gắn với miếu trên đảo qua phần giới thiệu tại chỗ.": "通过现场说明了解与岛上小庙相关的海神信仰。",
+     "Xem dự báo thủy triều và cảnh báo tại chỗ; chỉ đi khi được phép và thấy an toàn, quay lại trước khi nước dâng.": "查看潮汐预报与现场警示；只在获准且判断安全时前往，并在涨潮前返回。",
+     "Không đi theo lịch rằm cố định và không lập lịch vượt biển mặc định.": "不要按固定的农历十五安排行程，也不要把渡海设为默认计划。",
+     "Nếu chưa xác định được điều kiện, chỉ quan sát từ bờ và giữ khoảng cách với mép đá.": "条件不明时只在岸边观看，并与岩石边缘保持距离。",
+     "Đảo đá nhỏ nằm ngoài Bãi Sau, gần Mũi Nghinh Phong.": "位于后滩外、迎风角附近的小岩岛。",
+     "Điều kiện ra đảo phụ thuộc thủy triều; cần xem cảnh báo và chỉ đi khi được phép.": "能否上岛取决于潮汐；请查看警示，只在获准时前往。",
+     "Hòn Bà nhìn từ trên cao: đảo đá nhỏ có ngôi miếu, phía sau là mặt biển rộng và đường ven biển.": "从高处看翁婆岛：小岩岛与其小庙，背后是开阔海面与沿海道路。",
+     "Ngoài Bãi Sau, gần Mũi Nghinh Phong, TP. Hồ Chí Minh": "胡志明市后滩外，迎风角附近"
+    }
+   }
+  };
+  Object.keys(add).forEach(function (id) {
+    pack[id] = pack[id] || {};
+    Object.keys(add[id]).forEach(function (lang) {
+      pack[id][lang] = pack[id][lang] || {};
+      Object.keys(add[id][lang]).forEach(function (key) { pack[id][lang][key] = add[id][lang][key]; });
+    });
+  });
+})();

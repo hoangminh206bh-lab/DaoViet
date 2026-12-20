@@ -19,7 +19,8 @@ function render(search) {
   return els['tour-image-credits'].innerHTML;
 }
 for (const group of [null, ...data.window.GROUPS.map(g=>g.id)]) {
-  const selected = group ? data.window.GROUPS.find(g=>g.id===group).landmarks.map(id=>data.window.DA_LAT_DETAILS.find(p=>p.id===id)) : data.window.DA_LAT_DETAILS;
+  const tourPlace = (p) => p && p.tour !== false;
+  const selected = (group ? data.window.GROUPS.find(g=>g.id===group).landmarks.map(id=>data.window.DA_LAT_DETAILS.find(p=>p.id===id)) : data.window.DA_LAT_DETAILS).filter(tourPlace);
   const html = render(group ? '?group='+group : '');
   assert.equal((html.match(/<p>/g)||[]).length, selected.length * 2);
   for (const p of selected) for (const credit of [p.imageCredit,p.secondaryImageCredit]) {

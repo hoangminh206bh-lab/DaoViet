@@ -1,0 +1,30 @@
+{
+  "name": "Dạo Việt — đi chậm, nhìn kỹ",
+  "short_name": "Dạo Việt",
+  "description": "Khám phá Đà Lạt và Vũng Tàu qua địa danh, hành trình 3D và công cụ lên kế hoạch chuyến đi.",
+  "lang": "vi",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1026",
+  "theme_color": "#0b1026",
+  "icons": [
+    {
+      "src": "images/brand/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "images/brand/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "images/brand/favicon-32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    }
+  ]
+}

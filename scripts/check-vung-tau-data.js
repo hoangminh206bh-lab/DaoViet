@@ -14,11 +14,19 @@ const EXPECTED_PLACE_IDS = [
   'mui-nghinh-phong',
   'tuong-chua-kito-vua',
   'dinh-than-thang-tam',
+  'nha-lon-long-son',
+  'ho-may-park',
+  'thich-ca-phat-dai',
+  'bao-tang-ba-ria-vung-tau',
+  'xom-chai-long-son',
+  'hon-ba',
 ];
 const EXPECTED_GROUPS = {
   'bien-do-pho': 'Biển và dạo phố',
   'canh-quan-kham-pha': 'Cảnh quan và khám phá',
   'van-hoa-di-san': 'Văn hóa và di sản',
+  'vui-choi-giai-tri': 'Vui chơi và giải trí',
+  'am-thuc-doi-song': 'Ẩm thực và đời sống địa phương',
 };
 const VALID_STATUSES = new Set(['verified', 'source-backed', 'source_checked', 'partial', 'unverified', 'editorial_research']);
 const VALID_POINT_TYPES = new Set(VUNG_TAU_POINT_TYPES);
@@ -48,7 +56,7 @@ function validateData(data) {
   for (const [id, name] of Object.entries(EXPECTED_GROUPS)) {
     if (groupsById.get(id)?.name !== name) error('groups', `expected group ${id} with label ${name}`);
   }
-  if (data.groups.length !== Object.keys(EXPECTED_GROUPS).length) error('groups', 'must contain exactly the three approved groups');
+  if (data.groups.length !== Object.keys(EXPECTED_GROUPS).length) error('groups', 'must contain exactly the five approved groups');
 
   const sourcesById = new Map();
   data.sources.forEach((source, index) => {
@@ -256,11 +264,11 @@ function readWebpDimensions(filePath) {
 function run() {
   const errors = validateData(VUNG_TAU_DATA);
   assert.deepEqual(errors, [], `Data validation failed:\n${errors.join('\n')}`);
-  assert.equal(VUNG_TAU_DATA.places.length, 8, 'must contain exactly the eight approved places');
+  assert.equal(VUNG_TAU_DATA.places.length, 14, 'must contain exactly the fourteen approved places');
   assert.deepEqual(VUNG_TAU_DATA.places.map((place) => place.id), EXPECTED_PLACE_IDS, 'place IDs/order must match the approved list');
-  assert.equal(new Set(VUNG_TAU_DATA.places.map((place) => place.id)).size, 8, 'total place list must have unique IDs');
+  assert.equal(new Set(VUNG_TAU_DATA.places.map((place) => place.id)).size, 14, 'total place list must have unique IDs');
   // The public Vũng Tàu edition requires one primary image at every stop.
-  const expectedImageCounts = { 'bai-sau': 2, 'thap-quang-truong-tam-thang': 1, 'bach-dinh': 2, 'bai-truoc': 2, 'hai-dang-vung-tau': 2, 'mui-nghinh-phong': 2, 'tuong-chua-kito-vua': 2, 'dinh-than-thang-tam': 2 };
+  const expectedImageCounts = { 'bai-sau': 2, 'thap-quang-truong-tam-thang': 1, 'bach-dinh': 2, 'bai-truoc': 2, 'hai-dang-vung-tau': 2, 'mui-nghinh-phong': 2, 'tuong-chua-kito-vua': 2, 'dinh-than-thang-tam': 2, 'nha-lon-long-son': 1, 'ho-may-park': 1, 'thich-ca-phat-dai': 1, 'bao-tang-ba-ria-vung-tau': 1, 'xom-chai-long-son': 1, 'hon-ba': 1 };
   for (const place of VUNG_TAU_DATA.places) {
     if (place.photoReferenceId) {
       const source = VUNG_TAU_DATA.sources.find((item) => item.id === place.photoReferenceId);
@@ -285,7 +293,9 @@ function run() {
         'CC0 1.0': 'https://creativecommons.org/publicdomain/zero/1.0/',
         'Public domain': `https://commons.wikimedia.org/wiki/File:Sau_Beach_in_Vungtau.jpg#Licensing`,
       };
-      if (image.license === 'Public domain') assert.ok(String(image.licenseUrl).startsWith('https://commons.wikimedia.org/wiki/File:'), `${place.id} public-domain image needs a Commons file page`);
+      /* PD có nhiều thẻ khác nhau trên Commons: "Public domain" trỏ thẳng trang tệp,
+         "Public domain (PD-user)" trỏ trang thẻ giấy phép. Cả hai đều phải là trang Commons. */
+      if (/^Public domain/.test(String(image.license))) assert.ok(String(image.licenseUrl).startsWith('https://commons.wikimedia.org/wiki/'), `${place.id} public-domain image needs a Commons page`);
       else assert.equal(image.licenseUrl, canonicalLicenses[image.license], `${place.id} license link must be the canonical URL`);
       const imageSource = VUNG_TAU_DATA.sources.find((source) => source.id === image.sourceIds[0]);
       assert.equal(imageSource?.checkedOn, image.verification.checkedOn, `${place.id} source and asset must share the comparison date`);
@@ -322,7 +332,7 @@ function run() {
 
   const browserSandbox = {};
   vm.runInNewContext(fs.readFileSync(require.resolve('../data/vung-tau.js'), 'utf8'), browserSandbox);
-  assert.equal(browserSandbox.DAO_VIET_VUNG_TAU.VUNG_TAU_DATA.places.length, 8, 'plain-script loading exposes a namespaced browser global');
+  assert.equal(browserSandbox.DAO_VIET_VUNG_TAU.VUNG_TAU_DATA.places.length, 14, 'plain-script loading exposes a namespaced browser global');
   assert.equal(browserSandbox.DA_LAT_DETAILS, undefined, 'browser module does not write to the Dalat global');
 
   const negativeCases = [];
@@ -417,7 +427,7 @@ function run() {
     assert.equal(buildGoogleMapsUrl({ accessPoint }), null, 'invalid access point must not create a Maps URL');
   }
 
-  console.log('PASS: 8 approved POIs; content/source/verification; optional practicalInfo; location-vs-accessPoint schema and publisher/source gates; Maps URL precedence; media rights metadata.');
+  console.log('PASS: 14 approved POIs; content/source/verification; optional practicalInfo; location-vs-accessPoint schema and publisher/source gates; Maps URL precedence; media rights metadata.');
 }
 
 if (require.main === module) run();

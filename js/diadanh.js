@@ -24,6 +24,20 @@
     });
   }
 
+  /* Đặt tiêu đề/mô tả qua bộ dịch để bản tiếng Nhật/Hàn/Trung vẫn đúng; nếu
+     js/i18n.js chưa nạp thì gán thẳng như trước. */
+  function setDocumentTitle(value) {
+    if (window.DV_I18N && typeof window.DV_I18N.setTitle === 'function') window.DV_I18N.setTitle(value);
+    else document.title = value;
+  }
+
+  function setMetaDescription(value) {
+    var meta = document.querySelector('meta[name=description]');
+    if (!meta) return;
+    var translated = window.DV_I18N && typeof window.DV_I18N.t === 'function' ? window.DV_I18N.t(value) : value;
+    meta.setAttribute('content', translated);
+  }
+
   function hasPublicCreditValue(value) {
     return typeof value === 'string' && value.trim() !== '' &&
       !/chưa xác minh|chưa xác nhận|chưa xác định|đang chờ|unverified|pending/i.test(value);
@@ -121,8 +135,11 @@
     }
   }
 
-  document.title = entry.name + ' — Đà Lạt | Dạo Việt';
-  document.querySelector('meta[name=description]').content=entry.lead;
+  /* Ghi vùng trước khi đặt tiêu đề: trang vỏ diadanh.html không có vùng trong
+     đường dẫn, js/i18n.js dựa vào data-region để dịch đúng "— 大叻 | Dạo Việt". */
+  document.documentElement.setAttribute('data-region', 'dalat');
+  setDocumentTitle(entry.name + ' — Đà Lạt | Dạo Việt');
+  setMetaDescription(entry.lead);
   if (!document.querySelector('link[rel=canonical]')) {
     var canonical = document.createElement('link');
     canonical.rel = 'canonical';
@@ -159,10 +176,10 @@
   }).filter(Boolean).join('');
   var secondaryGallery = secondaryImages ? '<div class="secondary-gallery">' + secondaryImages + '</div>' : '';
   main.innerHTML = '<article class="page-wrap">' +
-    '<nav class="breadcrumbs" aria-label="Đường dẫn"><a href="index.html">Dạo Việt</a><span aria-hidden="true">›</span><a href="dalat.html">Đà Lạt</a><span aria-hidden="true">›</span><a href="dalat-3d.html#' + escapeHtml(entry.stop) + '">' + escapeHtml(entry.name) + '</a></nav>' +
+    '<nav class="breadcrumbs" aria-label="Đường dẫn"><a href="index.html">Dạo Việt</a><span aria-hidden="true">›</span><a href="dalat.html">Đà Lạt</a><span aria-hidden="true">›</span><a href="' + escapeHtml(entry.tour === false ? 'dalat.html#dia-danh' : 'dalat-3d.html#' + entry.stop) + '">' + escapeHtml(entry.name) + '</a></nav>' +
     '<header class="detail-hero dv-detail-hero"><div class="hero-copy dv-detail-copy"><p class="eyebrow dv-detail-eyebrow">' + escapeHtml(entry.category) + '</p><h1 class="dv-detail-heading">' + escapeHtml(entry.name) + '</h1>' +
     '<p class="lede dv-detail-lede">' + escapeHtml(entry.lead) + '</p>' + factsMarkup + '<div class="dv-detail-actions">' + plannerLinkMarkup + favoriteMarkup + '</div>' +
-    '<div class="dv-detail-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(entry.name + ', Đà Lạt, Lâm Đồng') + '" target="_blank" rel="noopener">Tìm trên bản đồ ↗</a><a href="dalat-3d.html#' + entry.stop + '">Xem địa danh này trong 3D →</a></div></div>' +
+    '<div class="dv-detail-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(entry.name + ', Đà Lạt, Lâm Đồng') + '" target="_blank" rel="noopener">Tìm trên bản đồ ↗</a>' + (entry.tour === false ? '<a href="dalat.html#dia-danh">Xem trong danh mục Đà Lạt →</a>' : '<a href="dalat-3d.html#' + entry.stop + '">Xem địa danh này trong 3D →</a>') + '</div></div>' +
     '<figure class="hero-image dv-detail-image"><img src="' + escapeHtml(entry.image) + '" alt="' + escapeHtml(entry.imageAlt) + '" width="' + escapeHtml(entry.imageWidth || 1000) + '" height="' + escapeHtml(entry.imageHeight || 562) + '" fetchpriority="high" decoding="async">' + heroCaption + '</figure></header>' +
     (practical && typeof practical.text === 'string' && practical.text.trim() ? '<section class="dv-practical"><h2>Thông tin tham quan</h2><p>' + escapeHtml(practical.text) + '</p></section>' : '') +
     (typeof entry.experienceNote === 'string' && entry.experienceNote.trim() ? '<section class="experience-note" aria-label="Gợi ý trải nghiệm của Dạo Việt"><h2>Gợi ý trải nghiệm của Dạo Việt</h2><p>' + escapeHtml(entry.experienceNote) + '</p></section>' : '') +

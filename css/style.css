@@ -221,7 +221,15 @@ main { position: relative; z-index: 1; }
   flex-direction: column;
   gap: 0;
   z-index: 50;
+  /* 17 điểm dừng × 44px = 748px: cao hơn màn hình laptop 13" (768px trừ thanh trình duyệt)
+     thì chấm đầu và chấm cuối bị cắt, không bấm được. Giới hạn theo chiều cao và thu nhỏ
+     nút khi màn hình thấp — vẫn giữ vùng bấm ≥ 28px. */
+  max-height: calc(100vh - 24px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
 }
+.dots::-webkit-scrollbar { display: none; }
 .dots button {
   position: relative;
   flex: 0 0 44px;
@@ -253,6 +261,14 @@ main { position: relative; z-index: 1; }
   box-shadow: 0 0 12px rgba(255,143,171,.8);
 }
 .dots button:focus-visible, .topnav-links a:focus-visible { outline: 2px solid #f6c453; outline-offset: 2px; }
+
+/* Màn hình thấp: thu nhỏ chấm để cả 17 điểm dừng nằm gọn trong khung (vùng bấm vẫn ≥ 28px). */
+@media (max-height: 860px) {
+  .dots button { flex: 0 0 32px; width: 32px; height: 32px; }
+}
+@media (max-height: 700px) {
+  .dots button { flex: 0 0 28px; width: 28px; height: 28px; }
+}
 
 /* ---------- Gợi ý cuộn ---------- */
 .fly-hint {
