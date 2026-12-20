@@ -24,6 +24,20 @@
     });
   }
 
+  /* Đặt tiêu đề/mô tả qua bộ dịch để bản tiếng Nhật/Hàn/Trung vẫn đúng; nếu
+     js/i18n.js chưa nạp thì gán thẳng như trước. */
+  function setDocumentTitle(value) {
+    if (window.DV_I18N && typeof window.DV_I18N.setTitle === 'function') window.DV_I18N.setTitle(value);
+    else document.title = value;
+  }
+
+  function setMetaDescription(value) {
+    var meta = document.querySelector('meta[name=description]');
+    if (!meta) return;
+    var translated = window.DV_I18N && typeof window.DV_I18N.t === 'function' ? window.DV_I18N.t(value) : value;
+    meta.setAttribute('content', translated);
+  }
+
   function hasPublicCreditValue(value) {
     return typeof value === 'string' && value.trim() !== '' &&
       !/chưa xác minh|chưa xác nhận|chưa xác định|đang chờ|unverified|pending/i.test(value);
@@ -121,8 +135,11 @@
     }
   }
 
-  document.title = entry.name + ' — Đà Lạt | Dạo Việt';
-  document.querySelector('meta[name=description]').content=entry.lead;
+  /* Ghi vùng trước khi đặt tiêu đề: trang vỏ diadanh.html không có vùng trong
+     đường dẫn, js/i18n.js dựa vào data-region để dịch đúng "— 大叻 | Dạo Việt". */
+  document.documentElement.setAttribute('data-region', 'dalat');
+  setDocumentTitle(entry.name + ' — Đà Lạt | Dạo Việt');
+  setMetaDescription(entry.lead);
   if (!document.querySelector('link[rel=canonical]')) {
     var canonical = document.createElement('link');
     canonical.rel = 'canonical';

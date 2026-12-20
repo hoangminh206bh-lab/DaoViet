@@ -1,5 +1,19 @@
 (function () {
   'use strict';
+
+function setDocumentTitle(value) {
+  if (window.DV_I18N && typeof window.DV_I18N.setTitle === 'function') window.DV_I18N.setTitle(value);
+  else document.title = value;
+}
+
+function setMetaDescription(value) {
+  const meta = document.querySelector('meta[name=description]');
+  if (!meta) return;
+  const translated = window.DV_I18N && typeof window.DV_I18N.t === 'function' ? window.DV_I18N.t(value) : value;
+  meta.setAttribute('content', translated);
+}
+
+
   const moduleData = window.DAO_VIET_VUNG_TAU;
   const data = moduleData && moduleData.VUNG_TAU_DATA;
   const params = new URLSearchParams(window.location.search);
@@ -26,8 +40,9 @@
   }
   document.getElementById('static-intro')?.remove();
   content.hidden = false;
-  document.title = `${place.name} — Vũng Tàu | Dạo Việt`;
-  document.querySelector('meta[name=description]').content=place.content.introduction;
+  document.documentElement.setAttribute('data-region', 'vung-tau');
+  setDocumentTitle(`${place.name} — Vũng Tàu | Dạo Việt`);
+  setMetaDescription(place.content.introduction);
   if (!document.querySelector('link[rel=canonical]')) {
     const canonical = document.createElement('link');
     canonical.rel = 'canonical';
