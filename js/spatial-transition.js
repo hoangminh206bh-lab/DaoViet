@@ -93,6 +93,7 @@
 
     store(STATE_KEY, {
       fromMap: true,
+      id: place.id || '',
       name: place.name || '',
       src: options.scene ? options.scene.src : '',
       x: options.point ? options.point.x : 0.5,
@@ -131,9 +132,15 @@
 
   /* ---------- Trang chi tiết: đến nơi ---------- */
   var arrivedViaMap = /[?&]from=photo-map/.test(location.search);
+  var returnState = isDetail ? load(STATE_KEY) : null;
+  var detailId = isDetail ? (document.body.dataset.placeId || new URLSearchParams(location.search).get('id')) : null;
+  // Chỉ khôi phục khi đúng nơi đã mở từ bản đồ. Truy cập trực tiếp / từ danh sách
+  // không được kéo về một trạng thái bản đồ cũ còn lưu trong sessionStorage.
+  var linkedToMap = Boolean(returnState && (!returnState.id || returnState.id === detailId) &&
+    (arrivedViaMap || (history.state && history.state.dvFromMap)));
   if (isDetail) {
     document.documentElement.classList.toggle('dv-from-map', arrivedViaMap);
-    try { document.documentElement.style.backgroundColor = '#070c18'; } catch (error) { /* ignore */ }
+    if (arrivedViaMap) { try { document.documentElement.style.backgroundColor = '#070c18'; } catch (error) { /* ignore */ } }
 
     function finishArrival() {
       document.documentElement.classList.add('dv-arrived');
@@ -151,10 +158,8 @@
         try {
           var url = new URL(location.href);
           url.searchParams.delete('from');
-          history.replaceState({ dvFromMap: true }, '', url.pathname + (url.search || '') + url.hash);
+          history.replaceState({ ...(history.state || {}), dvFromMap: linkedToMap }, '', url.pathname + (url.search || '') + url.hash);
         } catch (error) { /* ignore */ }
-      } else if (load(STATE_KEY)) {
-        try { history.replaceState({ dvFromMap: true }, '', location.href); } catch (error) { /* ignore */ }
       }
     }
 
@@ -171,13 +176,14 @@
       ready.then(function () { requestAnimationFrame(finishArrival); });
     } else {
       document.documentElement.classList.remove('dv-from-map');
+      document.documentElement.style.backgroundColor = '';
+      if (arrivedViaMap) finishArrival();
     }
 
     /* Nút trở về ở đầu trang: chạy ngược rồi mới rời trang. */
     var back = document.getElementById('detail-return');
-    if (back) {
-      var returnState = load(STATE_KEY);
-      if (returnState) back.setAttribute('href', 'vung-tau.html#ban-do');
+    if (back && linkedToMap) {
+      back.setAttribute('href', 'vung-tau.html#ban-do');
       back.addEventListener('click', function (event) {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
         if (phase !== 'idle' || MOTION.matches) { store(BACK_KEY, true); return; }
