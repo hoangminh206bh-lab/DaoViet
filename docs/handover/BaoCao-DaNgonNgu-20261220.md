@@ -187,3 +187,23 @@ Kết quả: 0 vi phạm contrast ở 390, 768, 1366, 1440.
   `home-1440-ja`, `dalat-list-en`, `vung-tau-list-zh`, `detail-dinh-ja`, `detail-bachdinh-ko`,
   `coastal-ja`, `tour3d-zh`, `planner-ko`, `home-390`, `map-ko`, `detail-truclam-ja`,
   `detail-ga-zh-390`.
+
+## 10. Giai đoạn 1 nâng cấp (20/12) — hạ tầng và lỗi tồn tại
+
+- Thêm favicon (SVG + PNG), `site.webmanifest`, `404.html`; không còn 404 `/favicon.ico`.
+- `scripts/apply-page-meta.py` chèn canonical + Open Graph + Twitter cho 12 trang gốc; 23 trang chi
+  tiết đã có sẵn từ generator. Trang vỏ `diadanh.html`, `vung-tau-diem-den.html` và trang cảm ơn
+  `lienhe-thanhcong.html` chuyển `noindex, follow` (trùng nội dung với trang chi tiết tĩnh).
+- **Lỗi nặng đã sửa**: chạy lại `scripts/build-destinations.cjs` làm mất bốn thẻ script dịch trên 23
+  trang chi tiết và `data/i18n-pages.js` trên planner ⇒ toàn site trở về tiếng Việt. Đã đưa các gói
+  script vào template và thay danh sách thay thế chuỗi cứng bằng mẫu regex + kiểm tra "không còn
+  đường dẫn `../`".
+- **Lỗi dịch đã sửa**: trang vỏ render phía client hiển thị tiếng Việt ở cả bốn ngôn ngữ và giữ
+  `<title>` chung "Địa danh Đà Lạt | Dạo Việt". Nay hai trang vỏ nạp gói dịch đầy đủ; `js/i18n.js`
+  có `DV_I18N.setTitle()` + `data-region`; `js/diadanh.js` và `js/vung-tau-detail.js` dùng hàm này
+  nên tiêu đề ra `Bãi Sau — ブンタウ | Dạo Việt`, `Dinh Bảo Đại (Dinh III) — 大叻 | Dạo Việt`…
+- Thêm `scripts/check-page-meta.cjs` làm lưới an toàn cho các lỗi trên; sitemap giữ nguyên chính
+  sách loại `hanh-trinh-ven-bien.html` và `vung-tau-3d.html`.
+- Chi tiết kiến trúc: `docs/handover/KienTruc-20261220.md`.
+- Gói dữ liệu địa danh cho Giai đoạn 2: `docs/handover/Goi-DiaDanh-JSON.md` +
+  `data/place-package.example.json` + `scripts/validate-place-package.cjs`.
