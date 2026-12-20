@@ -1,0 +1,144 @@
+{
+  "schema": "dao-viet.place-package/1",
+  "generatedAt": "2026-12-20",
+  "region": {
+    "id": "vung-tau",
+    "name": "Vũng Tàu",
+    "nameEn": "Vung Tau",
+    "catalogFile": "data/vung-tau.js"
+  },
+  "groups": [
+    {
+      "id": "van-hoa-di-san",
+      "name": "Văn hóa và di sản"
+    }
+  ],
+  "places": [
+    {
+      "id": "nha-lon-long-son",
+      "name": "Nhà Lớn Long Sơn (Đền Ông Trần)",
+      "stop": null,
+      "groupIds": [
+        "van-hoa-di-san"
+      ],
+      "lead": "Ngoài tuyến dạo bán đảo, Nhà Lớn trên đảo Long Sơn kể một câu chuyện khác về Vũng Tàu: cách một cộng đồng lập làng và gìn giữ nếp sinh hoạt tín ngưỡng qua nhiều thế hệ.",
+      "facts": [
+        "Quần thể do Ông Trần (Lê Văn Mưu) khởi dựng cùng cộng đồng trong giai đoạn 1910–1929.",
+        "Quần thể nằm ở sườn Núi Nứa, xã Long Sơn, TP. Hồ Chí Minh."
+      ],
+      "sections": [
+        {
+          "id": "diem-khac-biet",
+          "title": "Điểm khác biệt",
+          "text": "Quần thể nằm ở sườn Núi Nứa, do Ông Trần, tên thật Lê Văn Mưu, khởi dựng cùng cộng đồng trong giai đoạn 1910–1929. Kiến trúc, sân và các lớp nhà tạo thành một không gian sinh hoạt cộng đồng, không chỉ một ngôi đền đứng riêng."
+        },
+        {
+          "id": "trai-nghiem",
+          "title": "Trải nghiệm nên thử",
+          "text": "Đi từ cổng vào qua sân, nhìn cách các lớp nhà nối với nhau thay vì chỉ đứng trước một công trình. Dành thời gian quan sát nếp sinh hoạt tại chỗ; đây là không gian cộng đồng đang được sử dụng, không phải phông chụp ảnh. Đi bộ một vòng khuôn viên để thấy quần thể nằm dưới chân Núi Nứa."
+        },
+        {
+          "id": "chuan-bi",
+          "title": "Chuẩn bị trước khi đi",
+          "text": "Chọn trang phục lịch sự khi vào khu thờ tự. Hỏi người trông coi trước khi chụp ảnh ở khu thờ tự và kiểm tra giờ, lối vào tại chỗ. Không tự suy ra lịch lễ dương lịch từ ngày âm lịch."
+        }
+      ],
+      "interests": [
+        "van-hoa",
+        "chup-anh"
+      ],
+      "recommendationReason": "Quần thể cho thấy cách một cộng đồng lập làng và giữ nếp sinh hoạt tín ngưỡng, khác với tuyến dạo bán đảo.",
+      "experienceNote": "",
+      "location": {
+        "mapsSearch": {
+          "query": "Nhà Lớn Long Sơn, xã Long Sơn, TP. Hồ Chí Minh",
+          "note": "Liên kết tìm theo tên, không phải toạ độ đã xác minh; kiểm tra đúng lối vào trước khi đi."
+        },
+        "coordinates": {
+          "latitude": 10.4544,
+          "longitude": 107.09624,
+          "pointType": "attraction",
+          "sourceIds": [
+            "osm_nha_lon_long_son"
+          ],
+          "verification": {
+            "status": "source-backed",
+            "checkedOn": "2026-12-20",
+            "note": "Điểm đại diện hình học quần thể theo OSM way 614449966; chỉ pin tham khảo, không phải cổng hay lối vào khu thờ tự."
+          }
+        }
+      },
+      "media": [
+        {
+          "role": "hero",
+          "file": "images/vung-tau/nha-lon-long-son.webp",
+          "width": 1600,
+          "height": 1200,
+          "alt": "Lối nhìn về cổng Đền Ông Trần, phía trước là lối đi và hàng cây hai bên.",
+          "caption": "Ảnh tư liệu chụp năm 2013 từ phía ngoài; không dùng toạ độ máy ảnh làm toạ độ cổng.",
+          "author": "Bùi Thụy Đào Nguyên",
+          "workTitle": "Đền_Ông_Trần.jpg",
+          "sourceLabel": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:%C4%90%E1%BB%81n_%C3%94ng_Tr%E1%BA%A7n.jpg",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "modification": "Chuyển sang WebP và thu nhỏ theo tỷ lệ; không cắt.",
+          "rightsStatus": "approved"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Nhà Lớn Long Sơn — Kho dữ liệu Văn hóa số Quốc gia",
+          "publisher": "cdt.gov.vn",
+          "url": "https://cdt.gov.vn/data/nha-lon-long-son",
+          "accessedOn": "2026-12-20"
+        },
+        {
+          "label": "Nhà Lớn Long Sơn — Cổng du lịch TP. Hồ Chí Minh",
+          "publisher": "hello.hochiminhcity.gov.vn",
+          "url": "https://hello.hochiminhcity.gov.vn/vi/discover/nha-lon-long-son",
+          "accessedOn": "2026-12-20"
+        },
+        {
+          "label": "Nhà Lớn Long Sơn — Cổng du lịch Vũng Tàu",
+          "publisher": "visitvungtau.travel",
+          "url": "https://visitvungtau.travel/vi/nha-lon-long-son-4344",
+          "accessedOn": "2026-12-20"
+        },
+        {
+          "label": "Đền Ông Trần — Wikimedia Commons",
+          "publisher": "Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:%C4%90%E1%BB%81n_%C3%94ng_Tr%E1%BA%A7n.jpg",
+          "accessedOn": "2026-12-20"
+        }
+      ],
+      "verification": {
+        "status": "editorial_research",
+        "checkedOn": "2026-12-20",
+        "note": "Nội dung biên tập theo ba nguồn trong gói của Dot; giờ mở cửa và giá vé để trống vì chưa có nguồn đồng nhất. Toạ độ là điểm đại diện quần thể, không phải cổng. Ảnh đã duyệt ở media."
+      },
+      "seo": {
+        "title": "Nhà Lớn Long Sơn (Đền Ông Trần) — Vũng Tàu | Dạo Việt",
+        "description": "Ngoài tuyến dạo bán đảo, Nhà Lớn trên đảo Long Sơn kể một câu chuyện khác về Vũng Tàu: cách một cộng đồng lập làng và gìn giữ nếp sinh hoạt tín ngưỡng qua "
+      },
+      "translations": {
+        "en": {
+          "name": "Long Son Great House",
+          "note": "Bản dịch đầy đủ nằm trong data/place-content.js và data/international-guide.js."
+        },
+        "ja": {
+          "name": "ロンソン大邸宅",
+          "note": "Bản dịch đầy đủ nằm trong data/place-content.js và data/international-guide.js."
+        },
+        "ko": {
+          "name": "롱선 대가옥",
+          "note": "Bản dịch đầy đủ nằm trong data/place-content.js và data/international-guide.js."
+        },
+        "zh-Hans": {
+          "name": "龙山大会馆",
+          "note": "Bản dịch đầy đủ nằm trong data/place-content.js và data/international-guide.js."
+        }
+      }
+    }
+  ]
+}

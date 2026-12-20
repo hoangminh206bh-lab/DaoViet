@@ -5,6 +5,7 @@ cách Arena kiểm tra rồi tích hợp. Gói là JSON thuần, tương thích 
 (`data/dalat.js`, `data/vung-tau.js`), không cần Dot biết cấu trúc JavaScript của website.
 
 - Định dạng: `dao-viet.place-package/1`
+- Xuất gói từ catalog đã tích hợp: `node scripts/export-place-package.cjs --region dalat --ids a,b --out <file>.json`
 - Tệp mẫu đầy đủ: `data/place-package.example.json` (2 địa danh mẫu, đã qua kiểm tra)
 - Kiểm tra: `node scripts/validate-place-package.cjs data/<gói>.json`
 - Kết quả máy đọc: `node scripts/validate-place-package.cjs --json data/<gói>.json`
@@ -47,7 +48,7 @@ Một gói **chỉ chứa một vùng**. Vùng mới gửi gói riêng.
 | `interests` | không | Mã sở thích dùng cho gợi ý cá nhân hoá. |
 | `recommendationReason` | không | Vì sao địa danh được gợi ý cho nhóm sở thích đó. |
 | `experienceNote` | không | Một câu ghi chú trải nghiệm. |
-| `location.coordinates` | có | `latitude`, `longitude` (số thực, trong khung Việt Nam), `pointType` ∈ `entrance`, `area_reference`, `trailhead`, `viewpoint`, `parking`, `pier`; `sourceIds[]` ghi nguồn toạ độ; `verification` gồm `status` (`source-backed` · `needs-review` · `user-provided`) và `checkedOn` (`YYYY-MM-DD`). |
+| `location.coordinates` | có, trừ khi chỉ có `location.mapsSearch` | `latitude`, `longitude` (số thực, trong khung Việt Nam), `pointType` ∈ `entrance`, `area_reference`, `trailhead`, `viewpoint`, `parking`, `pier`, `attraction`; `sourceIds[]` ghi nguồn toạ độ; `verification` gồm `status` (`source-backed` · `needs-review` · `user-provided`) và `checkedOn` (`YYYY-MM-DD`). Nếu chưa có toạ độ nào, để `coordinates: null` và bắt buộc có `location.mapsSearch.query`; validator ghi cảnh báo để Arena bổ sung pin sau (trường hợp tuyến cáp treo Đà Lạt trong Gói 01). |
 | `media[]` | có | Ít nhất 1 ảnh. Mỗi ảnh: `file` (đường dẫn trong `images/`), `width`, `height`, `alt` ≥ 20 ký tự, `author`, `workTitle`, `sourceLabel`, `sourceUrl`, `license`, `licenseUrl`, `rightsStatus: "approved"`, tùy chọn `caption`, `modification`. **Ảnh chưa rõ quyền không được đưa vào gói.** |
 | `sources[]` | có | Ít nhất 1 nguồn: `label`, `publisher`, `url`, tùy chọn `accessedOn`. |
 | `verification` | khuyến nghị | `status`, `checkedOn`, `note`. |
@@ -75,9 +76,12 @@ node scripts/validate-place-package.cjs data/place-package.example.json
 
 Lỗi chặn nhận gói: thiếu trường bắt buộc, id trùng/không phải slug, `groupIds` trỏ tới nhóm
 không tồn tại, toạ độ ngoài khung Việt Nam, ảnh chưa `approved` hoặc thiếu ghi công, còn chữ
-giữ chỗ (`TODO`, `chưa xác minh`, `lorem ipsum`).
+giữ chỗ (`TODO`, `TBD`, `lorem ipsum`, `điền sau`). Cụm **“chưa xác minh / chưa xác nhận” không
+bị coi là chữ giữ chỗ**: đó là quy ước trung thực của site, miễn câu đó nói rõ cách tự kiểm tra
+(hỏi quầy, xem bảng tại chỗ, mở trang đặt vé).
 
-Cảnh báo không chặn: thiếu `translations`, thiếu nguồn toạ độ, thiếu trạng thái kiểm chứng.
+Cảnh báo không chặn: thiếu `translations`, thiếu nguồn toạ độ, thiếu trạng thái kiểm chứng, và
+`coordinates: null` khi đã có `mapsSearch.query` (cần bổ sung pin tham khảo sau).
 
 ## 4. Sau khi gói đạt kiểm tra — Arena làm gì
 
@@ -85,7 +89,8 @@ Mỗi đợt địa danh được hoàn chỉnh **trọn vẹn trước khi sang
 
 1. **Dữ liệu**: thêm địa danh vào `data/dalat.js` hoặc `data/vung-tau.js` (hoặc tệp vùng mới),
    giữ nguyên id/slug trong gói.
-2. **Trang**: chạy `node scripts/build-destinations.cjs` để sinh 23+ trang chi tiết và sitemap.
+2. **Trang**: chạy `node scripts/build-destinations.cjs` để sinh trang chi tiết cho mọi địa danh
+   (hiện 26) và sitemap.
 3. **Bản dịch**: `data/international-guide.js` (tên + mô tả + mẹo) cho 4 ngôn ngữ;
    `data/place-content.js` (câu dẫn, thông tin nhanh, toàn bộ mục nội dung, chú thích và alt ảnh).
 4. **Planner**: kiểm tra toạ độ, chi phí, nhóm sở thích để địa danh mới xuất hiện trong gợi ý.
