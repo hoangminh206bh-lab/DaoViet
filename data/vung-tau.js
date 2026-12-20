@@ -1,5 +1,5 @@
 /*
- * Dữ liệu 8 địa danh Vũng Tàu. Trang chủ nạp module khi cần; giữ schema namespaced,
+ * Dữ liệu 9 địa danh Vũng Tàu (8 địa danh đợt G + Nhà Lớn Long Sơn từ Gói 01 của Dot). Trang chủ nạp module khi cần; giữ schema namespaced,
  * không ghi đè global Đà Lạt. Ảnh, URL và nội dung đã duyệt được giữ nguyên.
  */
 (function registerVungTauModule(root, factory) {
@@ -1334,6 +1334,129 @@
         ],
         "recommendationReason": "Đình, Lăng Ông Nam Hải và Miếu Bà Ngũ Hành cho thấy tín ngưỡng làng biển; đây là không gian thờ tự."
       }
+,
+      {
+        "id": "nha-lon-long-son",
+        "destinationId": "vung-tau",
+        "name": "Nhà Lớn Long Sơn (Đền Ông Trần)",
+        "mapsSearch": {
+          "query": "Nhà Lớn Long Sơn, xã Long Sơn, TP. Hồ Chí Minh",
+          "note": "Liên kết tìm theo tên, không phải toạ độ đã xác minh; kiểm tra đúng lối vào trước khi đi."
+        },
+        "groupIds": [
+          "van-hoa-di-san"
+        ],
+        "content": {
+          "copyType": "editorial_draft",
+          "introduction": "Ngoài tuyến dạo bán đảo, Nhà Lớn trên đảo Long Sơn kể một câu chuyện khác về Vũng Tàu: cách một cộng đồng lập làng và gìn giữ nếp sinh hoạt tín ngưỡng qua nhiều thế hệ.",
+          "distinctiveness": "Quần thể nằm ở sườn Núi Nứa, do Ông Trần, tên thật Lê Văn Mưu, khởi dựng cùng cộng đồng trong giai đoạn 1910–1929. Kiến trúc, sân và các lớp nhà tạo thành một không gian sinh hoạt cộng đồng, không chỉ một ngôi đền đứng riêng.",
+          "experiences": [
+            "Đi từ cổng vào qua sân, nhìn cách các lớp nhà nối với nhau thay vì chỉ đứng trước một công trình.",
+            "Dành thời gian quan sát nếp sinh hoạt tại chỗ; đây là không gian cộng đồng đang được sử dụng, không phải phông chụp ảnh.",
+            "Đi bộ một vòng khuôn viên để thấy quần thể nằm dưới chân Núi Nứa."
+          ],
+          "preparation": [
+            "Chọn trang phục lịch sự khi vào khu thờ tự.",
+            "Hỏi người trông coi trước khi chụp ảnh ở khu thờ tự và kiểm tra giờ, lối vào tại chỗ.",
+            "Không tự suy ra lịch lễ dương lịch từ ngày âm lịch."
+          ]
+        },
+        "location": {
+          "address": {
+            "text": "Xã Long Sơn, TP. Hồ Chí Minh",
+            "sourceIds": [
+              "hcm_portal_nha_lon_long_son"
+            ],
+            "verification": {
+              "status": "source_checked",
+              "checkedOn": "2026-12-20",
+              "note": "Địa danh hành chính theo cổng du lịch thành phố; số nhà và lối vào chưa xác minh."
+            }
+          },
+          "coordinates": {
+            "latitude": 10.4544,
+            "longitude": 107.09624,
+            "pointType": "attraction",
+            "sourceIds": [
+              "osm_nha_lon_long_son"
+            ],
+            "verification": {
+              "status": "source-backed",
+              "checkedOn": "2026-12-20",
+              "note": "Điểm đại diện hình học quần thể theo OSM way 614449966; chỉ pin tham khảo, không phải cổng hay lối vào khu thờ tự."
+            }
+          }
+        },
+        "facts": [
+          {
+            "id": "nha-lon-long-son-build",
+            "text": "Quần thể do Ông Trần (Lê Văn Mưu) khởi dựng cùng cộng đồng trong giai đoạn 1910–1929.",
+            "kind": "source_fact",
+            "sourceIds": [
+              "cdt_nha_lon_long_son"
+            ],
+            "verification": {
+              "status": "source_checked",
+              "checkedOn": "2026-12-20"
+            }
+          },
+          {
+            "id": "nha-lon-long-son-vị-tri",
+            "text": "Quần thể nằm ở sườn Núi Nứa, xã Long Sơn, TP. Hồ Chí Minh.",
+            "kind": "source_fact",
+            "sourceIds": [
+              "hcm_portal_nha_lon_long_son"
+            ],
+            "verification": {
+              "status": "source_checked",
+              "checkedOn": "2026-12-20"
+            }
+          }
+        ],
+        "media": [
+          {
+            "role": "primary",
+            "file": "images/vung-tau/nha-lon-long-son.webp",
+            "alt": "Lối nhìn về cổng Đền Ông Trần, phía trước là lối đi và hàng cây hai bên.",
+            "width": 1600,
+            "height": 1200,
+            "originalWidth": 4608,
+            "originalHeight": 3456,
+            "author": "Bùi Thụy Đào Nguyên",
+            "workTitle": "Đền_Ông_Trần.jpg",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:%C4%90%E1%BB%81n_%C3%94ng_Tr%E1%BA%A7n.jpg",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "rightsStatus": "approved",
+            "sourceIds": [
+              "commons_nha_lon_long_son"
+            ],
+            "year": "2013",
+            "note": "Ảnh tư liệu chụp năm 2013 từ phía ngoài; không dùng toạ độ máy ảnh làm toạ độ cổng.",
+            "verification": {
+              "status": "verified",
+              "checkedOn": "2026-12-20",
+              "note": "Đối chiếu hồ sơ Wikimedia Commons: tác giả, ngày chụp và giấy phép khớp; ảnh chuyển WebP, không cắt."
+            }
+          }
+        ],
+        "sources": [
+          "cdt_nha_lon_long_son",
+          "hcm_portal_nha_lon_long_son",
+          "visitvungtau_nha_lon_long_son",
+          "commons_nha_lon_long_son"
+        ],
+        "verification": {
+          "status": "editorial_research",
+          "checkedOn": "2026-12-20",
+          "note": "Nội dung biên tập theo ba nguồn trong gói của Dot; giờ mở cửa và giá vé để trống vì chưa có nguồn đồng nhất. Toạ độ là điểm đại diện quần thể, không phải cổng. Ảnh đã duyệt ở media."
+        },
+        "interests": [
+          "van-hoa",
+          "chup-anh"
+        ],
+        "recommendationReason": "Quần thể cho thấy cách một cộng đồng lập làng và giữ nếp sinh hoạt tín ngưỡng, khác với tuyến dạo bán đảo."
+      }
     ],
     "sources": [
       {
@@ -1915,6 +2038,46 @@
         "url": "https://baotintuc.vn/tp-ho-chi-minh-thong-qua-gia-ve-tham-quan-bao-tang-di-tich-cao-nhat-60000-dong-post1034695.html",
         "checkedOn": "2026-12-15",
         "scope": "Báo chí: tóm tắt kỳ họp HĐND ngày 27/8/2026 (không phải văn bản gốc). Bạch Dinh 30.000 đồng/người/lượt; nhóm miễn và giảm chỉ ở mức tóm tắt. Đối chiếu với văn bản gốc tại nq_29_2026_hdnd."
+      },
+      {
+        "id": "cdt_nha_lon_long_son",
+        "title": "Nhà Lớn Long Sơn — Kho dữ liệu Văn hóa số Quốc gia",
+        "publisher": "cdt.gov.vn",
+        "url": "https://cdt.gov.vn/data/nha-lon-long-son",
+        "checkedOn": "2026-12-20",
+        "scope": "Hồ sơ di tích: quần thể, giai đoạn khởi dựng và hiện trạng sử dụng."
+      },
+      {
+        "id": "hcm_portal_nha_lon_long_son",
+        "title": "Nhà Lớn Long Sơn — Cổng du lịch TP. Hồ Chí Minh",
+        "publisher": "hello.hochiminhcity.gov.vn",
+        "url": "https://hello.hochiminhcity.gov.vn/vi/discover/nha-lon-long-son",
+        "checkedOn": "2026-12-20",
+        "scope": "Khu vực và lịch sử; không dùng để khẳng định giờ mở cửa."
+      },
+      {
+        "id": "visitvungtau_nha_lon_long_son",
+        "title": "Nhà Lớn Long Sơn — Cổng du lịch Vũng Tàu",
+        "publisher": "visitvungtau.travel",
+        "url": "https://visitvungtau.travel/vi/nha-lon-long-son-4344",
+        "checkedOn": "2026-12-20",
+        "scope": "Bối cảnh di sản; không sao chép lịch/giờ khi nguồn chưa đồng nhất."
+      },
+      {
+        "id": "osm_nha_lon_long_son",
+        "title": "Nhà Lớn Long Sơn — OpenStreetMap way 614449966",
+        "publisher": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/614449966",
+        "checkedOn": "2026-12-20",
+        "scope": "Tọa độ đại diện hình học quần thể theo nguồn trong gói của Dot; không phải cổng hay lối vào khu thờ tự."
+      },
+      {
+        "id": "commons_nha_lon_long_son",
+        "title": "Đền Ông Trần — Wikimedia Commons",
+        "publisher": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:%C4%90%E1%BB%81n_%C3%94ng_Tr%E1%BA%A7n.jpg",
+        "checkedOn": "2026-12-20",
+        "scope": "Hồ sơ ảnh: tác giả Bùi Thụy Đào Nguyên, chụp 2013-08-18, giấy phép CC BY-SA 3.0."
       }
     ]
   };

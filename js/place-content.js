@@ -85,6 +85,19 @@
     }
   }
 
+  /* Chuỗi dùng chung (tên nhóm, nhãn, số đếm) nằm ở data/i18n-pages.js và
+     data/i18n-strings.js. Trang chi tiết cần cả những chuỗi ấy, nên lấy chúng
+     qua bộ truy xuất thống nhất js/i18n-registry.js khi có; nếu không có thì
+     vẫn chạy như trước. Bản dịch riêng của địa danh luôn được ưu tiên. */
+  function detailMap(id, lang) {
+    var own = window.DV_PLACE_CONTENT && window.DV_PLACE_CONTENT[id] && window.DV_PLACE_CONTENT[id][lang];
+    var merged = {};
+    var registry = window.DV_TRANSLATIONS;
+    if (registry && typeof registry.merged === 'function') merged = registry.merged(id) || {};
+    Object.keys(own || {}).forEach(function (key) { merged[key] = own[key]; });
+    return Object.keys(merged).length ? merged : own || null;
+  }
+
   /* Trang danh sách, tour 3D và bản đồ không gắn với một địa danh duy nhất,
      nên gộp bản dịch của mọi địa danh lại. Thêm cả tên địa danh đã dịch
      (data/international-guide.js) để thẻ địa danh không còn tên tiếng Việt.
@@ -140,9 +153,7 @@
       appliedLang = lang;
     }
     if (lang === 'vi') return;
-    var map = id
-      ? (window.DV_PLACE_CONTENT && window.DV_PLACE_CONTENT[id] && window.DV_PLACE_CONTENT[id][lang])
-      : mergedMap(lang);
+    var map = id ? detailMap(id, lang) : mergedMap(lang);
     if (!map) return;
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', function () { walk(map); });

@@ -50,7 +50,8 @@ for(const [region,name,template,places] of [
    .replace(/[ \t]*<meta name="robots" content="noindex, follow">\n/,'')
    .replace('</head>','  <link rel="canonical" href="'+url+'">\n  <meta property="og:site_name" content="Dạo Việt">\n  <meta property="og:type" content="website">\n  <meta property="og:title" content="'+esc(title)+'">\n  <meta property="og:description" content="'+esc(description)+'">\n  <meta property="og:url" content="'+url+'">\n  <meta property="og:locale" content="vi_VN">\n'+(image?'  <meta property="og:image" content="'+base+esc(image)+'">\n  <meta property="og:image:alt" content="'+esc(alt)+'">\n':'')+'  <meta name="twitter:card" content="summary_large_image">\n  <meta name="twitter:title" content="'+esc(title)+'">\n  <meta name="twitter:description" content="'+esc(description)+'">\n'+(image?'  <meta name="twitter:image" content="'+base+esc(image)+'">\n':'')+'</head>')
    .replace(/<body([^>]*)>/,'<body$1 data-place-id="'+p.id+'">');
-  const introSlot=/<!-- static-intro -->\s*<noscript>[\s\S]*?<\/noscript>/;
+  // Khối dự phòng tĩnh (kể cả <h1>) được thay bằng nội dung thật của địa danh.
+  const introSlot=/<!-- static-intro -->[\s\S]*?<\/noscript>/;
   if(!introSlot.test(text)) throw new Error('Missing static intro slot on '+template);
   text=text.replace(introSlot,()=>summary);
   text=text.replace('    <hr class="dv-detail-footer-divider"',()=> (photoCredit?'    '+photoCredit+'\n':'')+'    <hr class="dv-detail-footer-divider"');

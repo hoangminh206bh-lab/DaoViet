@@ -79,6 +79,7 @@ const TRANSLATION_BUNDLE = [
 const PLACE_BUNDLE = [
   'data/international-guide.js',
   'data/place-content.js',
+  'js/i18n-registry.js',
   'js/detail-i18n.js',
   'js/place-content.js'
 ];
@@ -102,6 +103,8 @@ for (const p of pages) {
   const pc = p.html.indexOf('data/place-content.js');
   const pj = p.html.indexOf('js/place-content.js');
   if (pc >= 0 && pj >= 0) assert.ok(pc < pj, p.file + ': place-content data phải nạp trước js');
+  const reg = p.html.indexOf('js/i18n-registry.js');
+  if (reg >= 0 && pj >= 0) assert.ok(reg < pj, p.file + ': i18n-registry phải nạp trước js/place-content.js');
 }
 
 /* ---------- 5. sitemap khớp chính sách chỉ mục ---------- */

@@ -1,7 +1,9 @@
 (function(){
   'use strict';
   var root=document.querySelector('main'), tips=document.getElementById('tips');
-  var all=window.DA_LAT_DETAILS || [], groups=window.GROUPS || [];
+  /* Địa danh chưa có cảnh 3D (tour:false) vẫn nằm trong danh mục và trang chi tiết,
+     nhưng không chen vào hành trình 3D để không tạo điểm dừng thiếu khung cảnh. */
+  var all=(window.DA_LAT_DETAILS || []).filter(function(p){ return p && p.tour !== false; }), groups=window.GROUPS || [];
   var group=new URLSearchParams(location.search).get('group') || '';
   var selected=groups.find(g=>g.id===group);
   var ordered=selected ? selected.landmarks.map(id=>all.find(p=>p.id===id)).filter(Boolean):all;

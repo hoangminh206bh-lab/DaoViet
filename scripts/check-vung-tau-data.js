@@ -14,6 +14,7 @@ const EXPECTED_PLACE_IDS = [
   'mui-nghinh-phong',
   'tuong-chua-kito-vua',
   'dinh-than-thang-tam',
+  'nha-lon-long-son',
 ];
 const EXPECTED_GROUPS = {
   'bien-do-pho': 'Biển và dạo phố',
@@ -256,11 +257,11 @@ function readWebpDimensions(filePath) {
 function run() {
   const errors = validateData(VUNG_TAU_DATA);
   assert.deepEqual(errors, [], `Data validation failed:\n${errors.join('\n')}`);
-  assert.equal(VUNG_TAU_DATA.places.length, 8, 'must contain exactly the eight approved places');
+  assert.equal(VUNG_TAU_DATA.places.length, 9, 'must contain exactly the nine approved places');
   assert.deepEqual(VUNG_TAU_DATA.places.map((place) => place.id), EXPECTED_PLACE_IDS, 'place IDs/order must match the approved list');
-  assert.equal(new Set(VUNG_TAU_DATA.places.map((place) => place.id)).size, 8, 'total place list must have unique IDs');
+  assert.equal(new Set(VUNG_TAU_DATA.places.map((place) => place.id)).size, 9, 'total place list must have unique IDs');
   // The public Vũng Tàu edition requires one primary image at every stop.
-  const expectedImageCounts = { 'bai-sau': 2, 'thap-quang-truong-tam-thang': 1, 'bach-dinh': 2, 'bai-truoc': 2, 'hai-dang-vung-tau': 2, 'mui-nghinh-phong': 2, 'tuong-chua-kito-vua': 2, 'dinh-than-thang-tam': 2 };
+  const expectedImageCounts = { 'bai-sau': 2, 'thap-quang-truong-tam-thang': 1, 'bach-dinh': 2, 'bai-truoc': 2, 'hai-dang-vung-tau': 2, 'mui-nghinh-phong': 2, 'tuong-chua-kito-vua': 2, 'dinh-than-thang-tam': 2, 'nha-lon-long-son': 1 };
   for (const place of VUNG_TAU_DATA.places) {
     if (place.photoReferenceId) {
       const source = VUNG_TAU_DATA.sources.find((item) => item.id === place.photoReferenceId);
@@ -322,7 +323,7 @@ function run() {
 
   const browserSandbox = {};
   vm.runInNewContext(fs.readFileSync(require.resolve('../data/vung-tau.js'), 'utf8'), browserSandbox);
-  assert.equal(browserSandbox.DAO_VIET_VUNG_TAU.VUNG_TAU_DATA.places.length, 8, 'plain-script loading exposes a namespaced browser global');
+  assert.equal(browserSandbox.DAO_VIET_VUNG_TAU.VUNG_TAU_DATA.places.length, 9, 'plain-script loading exposes a namespaced browser global');
   assert.equal(browserSandbox.DA_LAT_DETAILS, undefined, 'browser module does not write to the Dalat global');
 
   const negativeCases = [];
@@ -417,7 +418,7 @@ function run() {
     assert.equal(buildGoogleMapsUrl({ accessPoint }), null, 'invalid access point must not create a Maps URL');
   }
 
-  console.log('PASS: 8 approved POIs; content/source/verification; optional practicalInfo; location-vs-accessPoint schema and publisher/source gates; Maps URL precedence; media rights metadata.');
+  console.log('PASS: 9 approved POIs; content/source/verification; optional practicalInfo; location-vs-accessPoint schema and publisher/source gates; Maps URL precedence; media rights metadata.');
 }
 
 if (require.main === module) run();

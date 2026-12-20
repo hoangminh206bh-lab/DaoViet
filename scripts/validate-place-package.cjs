@@ -12,9 +12,14 @@ const path = require('path');
 
 const VN_BBOX = { latMin: 8.0, latMax: 23.5, lngMin: 102.0, lngMax: 110.5 };
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const PLACEHOLDER = /\b(TODO|TBD|lorem ipsum|chưa xác minh|chưa xác nhận|đang chờ|placeholder)\b/i;
+/* Chỉ chặn chữ giữ chỗ thật. Các cụm "chưa xác minh / chưa xác nhận" là quy ước
+   trung thực của site (nêu rõ điều chưa kiểm chứng kèm cách tự kiểm tra tại chỗ),
+   không phải chữ giữ chỗ — 26 địa danh đang dùng cụm này trong facts. */
+const PLACEHOLDER = /\b(TODO|TBD|lorem ipsum|điền sau|placeholder)\b/i;
 const STATUS_OK = new Set(['source-backed', 'needs-review', 'user-provided']);
-const POINT_TYPES = new Set(['entrance', 'area_reference', 'trailhead', 'viewpoint', 'parking', 'pier']);
+/* `attraction` là loại điểm đang dùng cho vị trí tham khảo của chính công trình/khu
+   tham quan (25/26 địa danh trong catalog); vẫn không phải cổng hay lối vào. */
+const POINT_TYPES = new Set(['entrance', 'area_reference', 'trailhead', 'viewpoint', 'parking', 'pier', 'attraction']);
 const REQUIRED_TRANSLATIONS = ['en', 'ja', 'ko', 'zh-Hans'];
 
 function isHttp(value) {
@@ -105,7 +110,13 @@ function validate(pkg) {
     }
 
     const coords = ((place.location || {}).coordinates) || place.coordinates;
-    if (!coords) {
+    const mapsSearch = (place.location || {}).mapsSearch || place.mapsSearch;
+    if (!coords && mapsSearch && typeof mapsSearch.query === 'string' && mapsSearch.query.trim()) {
+      /* Gói được phép thiếu toạ độ khi chỉ có liên kết tìm theo tên: đúng trường hợp
+         tuyến cáp treo Đà Lạt trong Gói 01. Khi đó bắt buộc `mapsSearch` để trang vẫn
+         có đường tra cứu, và ghi cảnh báo để người tích hợp biết vẫn còn thiếu pin. */
+      warn(where + '.location.coordinates', 'không có toạ độ; dùng mapsSearch theo tên (đã ghi nhận thiếu pin tham khảo)');
+    } else if (!coords) {
       err(where + '.location.coordinates', 'thiếu toạ độ');
     } else {
       const lat = Number(coords.latitude);

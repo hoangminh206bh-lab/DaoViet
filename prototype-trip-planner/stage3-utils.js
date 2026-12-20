@@ -35,6 +35,8 @@
     'dalat:linhphuoc': { visitMinutes: [60, 90], recommendedTime: 'Buổi sáng hoặc đầu giờ chiều; hỏi giờ lên tháp', effort: 'Nhẹ đến vừa' },
     'dalat:domainemarie': { visitMinutes: [30, 60], recommendedTime: 'Buổi sáng; tránh giờ lễ và xác nhận lịch', effort: 'Nhẹ' },
     'dalat:chodem': { visitMinutes: [60, 120], recommendedTime: 'Buổi tối; thống nhất điểm hẹn nếu đi nhóm', effort: 'Nhẹ' },
+    'dalat:bao-tang-lam-dong': { visitMinutes: [60, 90], recommendedTime: 'Ban ngày, trong giờ mở cửa của bảo tàng; hỏi quầy vé trước', effort: 'Nhẹ' },
+    'dalat:cap-treo-da-lat': { visitMinutes: [90, 150], recommendedTime: 'Sáng sớm hoặc đầu giờ chiều khi trời quang; hỏi giờ chạy trước', effort: 'Vừa' },
     'vung-tau:bai-sau': { visitMinutes: [60, 120], recommendedTime: 'Sáng sớm hoặc chiều muộn; xem cờ cứu hộ trước khi xuống nước', effort: 'Nhẹ' },
     'vung-tau:thap-quang-truong-tam-thang': { visitMinutes: [30, 60], recommendedTime: 'Chiều muộn, nếu quảng trường đang mở', effort: 'Nhẹ' },
     'vung-tau:bach-dinh': { visitMinutes: [60, 90], recommendedTime: 'Trong giờ mở cửa được đơn vị quản lý xác nhận', effort: 'Nhẹ đến vừa' },
@@ -42,7 +44,8 @@
     'vung-tau:hai-dang-vung-tau': { visitMinutes: [60, 120], recommendedTime: 'Ban ngày, sau khi xác nhận giờ và lối tiếp cận', effort: 'Vừa' },
     'vung-tau:mui-nghinh-phong': { visitMinutes: [45, 90], recommendedTime: 'Sáng hoặc chiều khi thời tiết và gió thuận', effort: 'Vừa' },
     'vung-tau:tuong-chua-kito-vua': { visitMinutes: [90, 150], recommendedTime: 'Buổi sáng, nếu Trung tâm mở đón khách', effort: 'Cao' },
-    'vung-tau:dinh-than-thang-tam': { visitMinutes: [45, 75], recommendedTime: 'Ban ngày; tránh làm gián đoạn nghi lễ', effort: 'Nhẹ' }
+    'vung-tau:dinh-than-thang-tam': { visitMinutes: [45, 75], recommendedTime: 'Ban ngày; tránh làm gián đoạn nghi lễ', effort: 'Nhẹ' },
+    'vung-tau:nha-lon-long-son': { visitMinutes: [60, 120], recommendedTime: 'Ban ngày; hỏi người trông coi về giờ và lối vào', effort: 'Nhẹ đến vừa' }
   };
 
   function finiteNumber(value, allowZero) {
