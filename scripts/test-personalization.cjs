@@ -71,6 +71,24 @@ assert.deepEqual(core.rankPlaces(places, ['unknown-tag'], 'all'), [], 'unknown t
 // Gói 03: Xóm chài Long Sơn là điểm duy nhất của Vũng Tàu mang tag am-thuc (nhà bè, nghề nuôi thủy sản).
 assert.deepEqual(core.rankPlaces(places, ['am-thuc'], 'vung-tau').map((place) => place.id), ['xom-chai-long-son'], 'Vung Tau + food resolves only to the Long Son fishing hamlet');
 assert.deepEqual(core.rankPlaces(places, ['vui-choi'], 'dalat'), [], 'Da Lat + play legitimately has no tagged destinations');
+// Hai tầng gợi ý: nhóm "khớp đủ" (giao) đứng trước, "khớp một phần" (hợp) sau; giữ nguyên thứ tự đã xếp hạng.
+{
+  const twoInterest = core.rankPlaces(places, ['chup-anh', 'yen-tinh'], 'all');
+  const tiers = core.groupByMatchTier(twoInterest, ['chup-anh', 'yen-tinh']);
+  assert.equal(tiers.selectedCount, 2);
+  assert.equal(tiers.full.length + tiers.partial.length, twoInterest.length, 'grouping must not drop or duplicate places');
+  assert.ok(tiers.full.every((place) => place.matchedCount === 2), 'full tier keeps only places matching every selected interest');
+  assert.ok(tiers.partial.every((place) => place.matchedCount < 2 && place.matchedCount > 0), 'partial tier keeps only places matching some selected interests');
+  assert.deepEqual(tiers.full.concat(tiers.partial).map((place) => place.key), twoInterest.map((place) => place.key), 'grouping preserves the ranked order');
+  const single = core.groupByMatchTier(core.rankPlaces(places, ['van-hoa'], 'all'), ['van-hoa']);
+  assert.equal(single.selectedCount, 1);
+  assert.equal(single.partial.length, 0, 'one interest cannot produce a partial tier');
+  const dupe = core.groupByMatchTier(core.rankPlaces(places, ['van-hoa', 'unknown-tag'], 'all'), ['van-hoa', 'unknown-tag']);
+  assert.equal(dupe.selectedCount, 1, 'unknown tags are ignored when counting selected interests');
+  const empty = core.groupByMatchTier([], ['van-hoa']);
+  assert.deepEqual(empty, { full: [], partial: [], selectedCount: 1 });
+}
+
 
 const sameIdDifferentRegion = [
   { key: 'dalat:shared-stop', id: 'shared-stop', regionId: 'dalat', name: 'Biển Xanh', interests: ['chup-anh'] },

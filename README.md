@@ -61,6 +61,13 @@ node scripts/build-destinations.cjs       # sinh 23 trang chi tiết, entry plan
 
 Sau khi sửa `data/*.js`, chạy `build-destinations.cjs` rồi kiểm tra lại hai script kiểm dữ liệu.
 
+### Gợi ý theo sở thích
+
+`js/personalization-core.js` xếp hạng 35 địa danh theo số sở thích khớp (phép OR, giữ nguyên thứ tự dữ liệu khi bằng điểm).
+Khi chọn **từ hai sở thích trở lên**, `groupByMatchTier` tách kết quả thành hai tầng — khớp đủ mọi sở thích đã chọn và khớp một phần —
+và trang chủ hiện tầng khớp đủ trước, tầng khớp một phần sau (8 thẻ đầu, nút "Xem thêm" mở dần, `aria-expanded` theo trạng thái).
+Chọn một sở thích hoặc chỉ có kết quả ở một tầng thì lưới giữ phẳng như trước; ID địa danh và thứ tự trong mỗi tầng không đổi.
+
 ### Kiểm thử trình duyệt
 
 Ba script dưới đây cần Playwright và một Chromium cài **ngoài** repository (không thêm dependency vào dự án).

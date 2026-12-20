@@ -181,6 +181,24 @@
     });
   }
 
+  /* Chia kết quả đã xếp hạng thành hai nhóm: khớp đủ mọi sở thích đã chọn (giao)
+   * và khớp một phần (hợp). Không đổi thứ tự trong từng nhóm, không đổi quy tắc xếp hạng. */
+  function groupByMatchTier(places, selectedInterests) {
+    if (!Array.isArray(places)) return { full: [], partial: [], selectedCount: 0 };
+    var selected = uniqueAllowed(Array.isArray(selectedInterests) ? selectedInterests : [], INTEREST_IDS);
+    var selectedCount = selected.length;
+    var full = [];
+    var partial = [];
+    places.forEach(function (place) {
+      if (!place) return;
+      var count = Number(place.matchedCount);
+      if (!isFinite(count)) count = Array.isArray(place.matchedInterests) ? place.matchedInterests.length : 0;
+      if (selectedCount > 0 && count >= selectedCount) full.push(place);
+      else partial.push(place);
+    });
+    return { full: full, partial: partial, selectedCount: selectedCount };
+  }
+
   function getSharedStorage() {
     if (!sharedStorage) {
       sharedStorage = createStorage(function () { return root && root.localStorage; });
@@ -261,6 +279,7 @@
     setHistoryReturnFocus: setHistoryReturnFocus,
     clearHistoryReturnFocus: clearHistoryReturnFocus,
     rankPlaces: rankPlaces,
+    groupByMatchTier: groupByMatchTier,
     createStorage: createStorage,
     getSharedStorage: getSharedStorage
   };
