@@ -67,8 +67,8 @@
     {
       id: 'dalat', name: 'Đà Lạt',
       lead: 'Đồi chè, hồ giữa phố, ga tàu cổ và những rặng thông.',
-      pageUrl: 'dalat.html', threeDUrl: 'dalat-3d.html', detailPage: 'diadanh.html',
-      preferredPlaceId: 'xuanhuong', dataSrc: 'data/dalat.js?v=20261216-k0',
+      pageUrl: 'dalat.html', threeDUrl: 'dalat-3d.html', detailPage: 'dia-danh/dalat/',
+      preferredPlaceId: 'xuanhuong', dataSrc: 'data/dalat.js?v=20261220-mobile1',
       readData: readDalat,
       getGroupCount: function (data) { return data.groups.length; },
       getCardImage: dalatImage,
@@ -102,8 +102,8 @@
     {
       id: 'vung-tau', name: 'Vũng Tàu',
       lead: 'Biển, mũi đá và di tích, từ Bãi Sau đến Đình Thắng Tam.',
-      pageUrl: 'vung-tau.html', detailPage: 'vung-tau-diem-den.html',
-      preferredPlaceId: 'mui-nghinh-phong', dataSrc: 'data/vung-tau.js?v=20261216-k0',
+      pageUrl: 'vung-tau.html', detailPage: 'dia-danh/vung-tau/',
+      preferredPlaceId: 'mui-nghinh-phong', dataSrc: 'data/vung-tau.js?v=20261220-g3b',
       readData: readVungTau,
       getGroupCount: function (data) {
         return data.groups.filter(function (group) {
@@ -187,7 +187,7 @@
       interests: Array.isArray(place.interests) ? place.interests.filter(function (id) { return INTEREST_IDS.indexOf(id) !== -1; }) : [],
       recommendationReason: typeof place.recommendationReason === 'string' ? place.recommendationReason.trim() : '',
       image: image,
-      detailUrl: region.detailPage + '?id=' + encodeURIComponent(place.id)
+      detailUrl: region.detailPage + encodeURIComponent(place.id) + '.html'
     };
   }
 

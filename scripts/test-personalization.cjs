@@ -29,8 +29,8 @@ for (const place of places) {
   assert.ok(place.recommendationReason, `${place.key} should expose its own reason`);
   assert.ok(place.image?.file && place.image?.sourceUrl, `${place.key} should use a credited approved image`);
   assert.ok(fs.existsSync(path.join(ROOT, place.image.file)), `${place.key} image file should exist`);
-  const detailPage = place.regionId === 'dalat' ? 'diadanh.html' : 'vung-tau-diem-den.html';
-  assert.equal(place.detailUrl, `${detailPage}?id=${encodeURIComponent(place.id)}`);
+  const detailPage = `dia-danh/${place.regionId}/${encodeURIComponent(place.id)}.html`;
+  assert.equal(place.detailUrl, detailPage);
   assert.ok(fs.existsSync(path.join(ROOT, detailPage)), `${place.key} detail link target page should exist`);
 }
 

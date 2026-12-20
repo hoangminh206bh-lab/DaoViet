@@ -83,8 +83,8 @@ assert.match(vungTauRuntime, /Mở vị trí tham khảo trên Google Maps/);
 assert.match(vungTauRuntime, /không nhất thiết là lối vào/);
 
 for (const [region, ids] of [
-  ['dalat', ['caudat', 'chodem', 'datanla', 'dinh', 'domainemarie', 'ga', 'lamvien', 'langbiang', 'linhphuoc', 'nhathotho', 'thunglungtinhyeu', 'truclam', 'tuyenlam', 'vuonhoa', 'xuanhuong']],
-  ['vung-tau', ['bach-dinh', 'bai-sau', 'bai-truoc', 'dinh-than-thang-tam', 'hai-dang-vung-tau', 'mui-nghinh-phong', 'thap-quang-truong-tam-thang', 'tuong-chua-kito-vua']]
+  ['dalat', ['caudat', 'chodem', 'datanla', 'dinh', 'domainemarie', 'ga', 'lamvien', 'langbiang', 'linhphuoc', 'nhathotho', 'thunglungtinhyeu', 'truclam', 'tuyenlam', 'vuonhoa', 'xuanhuong', 'bao-tang-lam-dong', 'cap-treo-da-lat', 'thac-prenn', 'thung-lung-vang', 'ho-than-tho', 'chua-linh-son']],
+  ['vung-tau', ['bach-dinh', 'bai-sau', 'bai-truoc', 'dinh-than-thang-tam', 'hai-dang-vung-tau', 'mui-nghinh-phong', 'thap-quang-truong-tam-thang', 'tuong-chua-kito-vua', 'nha-lon-long-son', 'ho-may-park', 'thich-ca-phat-dai', 'bao-tang-ba-ria-vung-tau', 'xom-chai-long-son', 'hon-ba']]
 ]) {
   for (const id of ids) {
     const page = `dia-danh/${region}/${id}.html`;
@@ -103,4 +103,4 @@ const jekyll = read('_config.yml');
 assert.match(jekyll, /prototype-trip-planner\/index\.html/);
 assert.doesNotMatch(jekyll, /^\s*- prototype-trip-planner\s*$/m, 'planner support assets stay available for the root entry');
 
-console.log('PASS: root planner entry, safe add-place handoff, favorite preservation, local asset paths, responsive layout markup, all 23 generated detail links, dynamic detail links, sitemap, and Pages exclusions.');
+console.log('PASS: root planner entry, safe add-place handoff, favorite preservation, local asset paths, responsive layout markup, all 35 generated detail links, dynamic detail links, sitemap, and Pages exclusions.');

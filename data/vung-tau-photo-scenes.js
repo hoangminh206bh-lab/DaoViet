@@ -69,7 +69,8 @@ window.DAO_VIET_PHOTO_SCENES = [
   }
 ];
 
-/* Ba địa danh còn lại không nhận diện được trên các ảnh này. Không suy đoán toạ độ. */
+/* Chín địa danh còn lại không nhận diện được trên các ảnh này. Không suy đoán toạ độ:
+ * ba điểm dưới có ghi chú riêng, sáu điểm còn lại dùng câu giải thích mặc định của giao diện. */
 window.DAO_VIET_PHOTO_UNPLACED = {
   'thap-quang-truong-tam-thang': 'Quảng trường Tam Thắng nằm khuất sau dải đô thị trong cả ba góc ảnh.',
   'tuong-chua-kito-vua': 'Tượng Chúa Kitô Vua ở sườn phía nam Núi Nhỏ, bị che bởi sườn núi trong các góc ảnh hiện có.',

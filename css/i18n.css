@@ -24,6 +24,8 @@ body .vt-crumb-bar .dv-language{margin-left:8px}
   body .mast .dv-language>span{display:none}
 }
 @media(max-width:420px){
+  body .vt-crumb-bar .vt-crumbs{display:none}
+  body .vt-crumb-bar .vt-crumb-cur{display:none}
   body .bar{padding-inline:10px}
   body .bar .bar-logo{font-size:.92rem;letter-spacing:1px}
   body .bar-actions{gap:4px}

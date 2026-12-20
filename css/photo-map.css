@@ -23,7 +23,7 @@
 
 .pmap-stage {
   position: relative; overflow: hidden; border-radius: 14px;
-  background: #070c18; aspect-ratio: 16 / 9; min-height: 260px;
+  background: #070c18; aspect-ratio: 16 / 9; min-height: 0;
   box-shadow: 0 28px 60px rgba(4, 8, 18, .55);
   isolation: isolate;
 }
@@ -69,6 +69,12 @@
 /* Ghim sát mép trên: nhãn chuyển xuống dưới để không bị cắt. */
 .pmap-pin.is-low { transform: translate(-50%, 0) scale(var(--pin-scale, 1)); transform-origin: 50% 0; }
 .pmap-pin.is-low::after { bottom: auto; top: -6px; }
+.pmap-pin.is-left-edge { transform: translate(0, -100%) scale(var(--pin-scale, 1)); transform-origin: 0 100%; }
+.pmap-pin.is-right-edge { transform: translate(-100%, -100%) scale(var(--pin-scale, 1)); transform-origin: 100% 100%; }
+.pmap-pin.is-low.is-left-edge { transform: translate(0, 0) scale(var(--pin-scale, 1)); transform-origin: 0 0; }
+.pmap-pin.is-low.is-right-edge { transform: translate(-100%, 0) scale(var(--pin-scale, 1)); transform-origin: 100% 0; }
+.pmap-pin.is-left-edge::after { left: 1px; }
+.pmap-pin.is-right-edge::after { left: calc(100% - 1px); }
 .pmap-pin[hidden] { display: none; }
 
 .pmap-reset {
@@ -119,7 +125,8 @@
   flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%;
   background: rgba(246, 196, 83, .2); color: var(--vt-gold, #f6c453); font-size: .7rem; font-weight: 700;
 }
-.pmap-list .pmap-list-meta { margin-left: auto; color: #94a3ba; font-size: .68rem; white-space: nowrap; }
+.pmap-list .pmap-list-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.pmap-list .pmap-list-meta { flex: 0 0 auto; margin-left: auto; color: #94a3ba; font-size: .68rem; white-space: normal; text-align: right; max-width: 34%; }
 .pmap-list button[aria-current="true"] .pmap-list-meta { color: #ffe6ac; }
 .pmap-list li[hidden] { display: none; }
 
@@ -131,7 +138,11 @@
 .pmap-panel-groups { margin: 0 0 .4em; color: var(--vt-gold, #f6c453); font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
 .pmap-panel p { margin: 0 0 .6em; color: #cdd7e6; font-size: .84rem; line-height: 1.55; }
 .pmap-panel .pmap-hint { color: #9fb0c7; font-size: .76rem; }
-.pmap-thumb { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 9px; margin-bottom: 10px; background: #0b1330; }
+.pmap-thumb-wrap { margin: 0 0 10px; }
+.pmap-thumb-wrap figcaption { color: #9fb0c7; font-size: .72rem; }
+.pmap-no-pins { color: #cdd7e6; font-size: .8rem; margin: 0; }
+.pmap-no-pins[hidden] { display: none !important; }
+.pmap-thumb { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 9px; margin-bottom: 10px; background: #0b1330; }
 .pmap-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
 .pmap-open {
   display: inline-flex; align-items: center; justify-content: center; gap: .4em;
@@ -147,12 +158,13 @@
 
 @media (max-width: 900px) {
   .pmap-shell { grid-template-columns: minmax(0, 1fr); }
-  .pmap-stage { aspect-ratio: 4 / 3; }
+
   .pmap-rail { max-height: none; }
   .pmap-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 2px 6px; }
 }
-@media (max-width: 480px) {
-  .pmap-stage { aspect-ratio: 3 / 4; }
+@media (max-width: 600px) {
+  /* Giữ toàn bộ tỷ lệ ảnh; không ép ảnh ngang vào khung dọc. */
+  .pmap-list { display: flex; flex-direction: column; }
   .pmap-pin { font-size: .72rem; padding: 3px; min-width: 34px; justify-content: center; }
   .pmap-pin-name { display: none; }
   .pmap-reset {
@@ -167,7 +179,12 @@
 .pmap-reset:hover { background: rgba(246, 196, 83, .92); color: #1d1608; }
 .pmap-reset:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 
-.pmap-credit { font-size: .6rem; }
+/* Ghi công trên ảnh nhỏ khó đọc: đặt trên nền mờ ngay trong khung, không cắt chữ. */
+.pmap-credit {
+  left: 6px; right: 6px; bottom: 6px; font-size: .6rem; line-height: 1.4;
+  background: rgba(7, 12, 24, .68); border-radius: 8px; padding: 4px 7px;
+  -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+}
 }
 
 @media (prefers-reduced-motion: reduce) {

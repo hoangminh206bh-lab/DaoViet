@@ -1,7 +1,7 @@
 /* Dạo Việt — bản đồ ảnh Vũng Tàu.
  *
- * Một khung ảnh thật, ba góc nhìn, tám địa danh luôn chọn được từ danh sách.
- * Chỉ những địa danh đã đối chiếu trên ảnh mới có ghim; ba địa danh còn lại
+ * Ba góc ảnh thật; toàn bộ 14 địa danh luôn chọn được từ danh sách.
+ * Chỉ những địa danh đã đối chiếu trên ảnh mới có ghim; các điểm còn lại
  * hiện trong danh sách với ghi chú "chưa định vị trên ảnh" — không suy đoán.
  * Chuyển cảnh do js/spatial-transition.js đảm nhận; ở đây chỉ chuẩn bị trạng thái.
  */
@@ -33,6 +33,7 @@
   var sceneIndex = 0;
   var activeId = null;
   var activeGroup = 'all';
+  var sceneVersion = 0;
   var pinNodes = new Map();
   var listNodes = new Map();
   var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -76,8 +77,9 @@
   function geometry() {
     var sw = stage.clientWidth;
     var sh = stage.clientHeight;
-    var iw = photo.naturalWidth || 16;
-    var ih = photo.naturalHeight || 9;
+    var scene = scenes[sceneIndex];
+    var iw = scene.width;
+    var ih = scene.height;
     if (!sw || !sh) return { sw: 0, sh: 0, pw: 0, ph: 0, ox: 0, oy: 0 };
     var scale = Math.max(sw / iw, sh / ih);
     var pw = iw * scale;
@@ -106,12 +108,13 @@
     if (point) {
       var px = point.x * g.pw;
       var py = point.y * g.ph;
-      tx = g.ox + g.sw / 2 - px * zoom;
-      ty = g.oy + g.sh / 2 - py * zoom;
-      var minX = g.sw - g.pw * zoom + g.ox;
-      var minY = g.sh - g.ph * zoom + g.oy;
-      tx = Math.min(0, Math.max(minX, tx));
-      ty = Math.min(0, Math.max(minY, ty));
+      // CSS left/top đã chứa ox/oy: trừ offset khi tính translation.
+      tx = g.sw / 2 - g.ox - px * zoom;
+      ty = g.sh / 2 - g.oy - py * zoom;
+      var minX = g.sw - g.pw * zoom - g.ox;
+      var minY = g.sh - g.ph * zoom - g.oy;
+      tx = Math.min(-g.ox, Math.max(minX, tx));
+      ty = Math.min(-g.oy, Math.max(minY, ty));
     }
     if (immediate || motion.matches) plane.classList.add('no-transition');
     plane.style.transform = 'translate3d(' + tx + 'px,' + ty + 'px,0) scale(' + zoom + ')';
@@ -126,13 +129,17 @@
 
   /* Ghim sát mép trên thì đưa nhãn xuống dưới để không bị cắt. */
   function updatePinEdges(point, zoom, tx, ty, g) {
-    if (!point) {
-      pinNodes.forEach(function (node) { node.classList.remove('is-low'); });
-      return;
-    }
-    var screenY = g.oy + ty + point.y * g.ph * zoom;
-    pinNodes.forEach(function (node) {
-      node.classList.toggle('is-low', screenY < 56);
+    pinNodes.forEach(function (node, id) {
+      var pin = pointOf(scenes[sceneIndex], id);
+      if (!pin) return;
+      var x = g.ox + tx + pin.x * g.pw * zoom;
+      var y = g.oy + ty + pin.y * g.ph * zoom;
+      node.classList.toggle('is-low', y < node.offsetHeight + 8);
+      // Ghim ngoài ảnh không được chiếm focus/tab hoặc giả là còn bấm được.
+      var within = x >= 0 && x <= g.sw && y >= 0 && y <= g.sh;
+      node.tabIndex = within ? 0 : -1;
+      node.classList.toggle('is-left-edge', x < node.offsetWidth / 2 + 4);
+      node.classList.toggle('is-right-edge', x > g.sw - node.offsetWidth / 2 - 4);
     });
   }
 
@@ -141,6 +148,8 @@
     var scene = scenes[index];
     if (!scene) return;
     sceneIndex = index;
+    var version = ++sceneVersion;
+    stage.style.aspectRatio = scene.width + ' / ' + scene.height;
     photo.src = scene.src;
     photo.width = scene.width;
     photo.height = scene.height;
@@ -150,7 +159,8 @@
       button.setAttribute('aria-pressed', String(Number(button.dataset.scene) === index));
     });
     creditHost.innerHTML = 'Ảnh: ' + escapeHtml(scene.author) +
-      ' · <a href="' + escapeHtml(scene.sourceUrl) + '" rel="noopener noreferrer" target="_blank">' + escapeHtml(scene.license) + '</a>' +
+      ' · <a href="' + escapeHtml(scene.sourceUrl) + '" rel="noopener noreferrer" target="_blank">Nguồn ảnh</a>' +
+      ' · <a href="' + escapeHtml(scene.licenseUrl) + '" rel="noopener noreferrer" target="_blank">' + escapeHtml(scene.license) + '</a>' +
       ' · <span>' + escapeHtml(scene.title) + '</span>';
     var ready = photo.complete && photo.naturalWidth ? Promise.resolve() : new Promise(function (resolve) {
       photo.addEventListener('load', resolve, { once: true });
@@ -158,6 +168,7 @@
       setTimeout(resolve, 4000);
     });
     ready.then(function () {
+      if (version !== sceneVersion) return;
       layoutPlane();
       paintPins();
       if (activeId) {
@@ -267,13 +278,15 @@
       return;
     }
     var media = primaryMedia(place);
+    // Ảnh Bãi Sau 2023 là góc ghềnh gần Hòn Bà; dùng ảnh bãi cát đã có nguồn cho panel.
+    if (place.id === 'bai-sau') media = place.media.find(function (item) { return item.role === 'secondary' && item.rightsStatus === 'approved'; }) || media;
     var tags = groupNames(place);
     var located = Boolean(sceneOf(place.id));
     var favorite = window.DAO_VIET_FAVORITES && typeof window.DAO_VIET_FAVORITES.buttonMarkup === 'function'
       ? window.DAO_VIET_FAVORITES.buttonMarkup({ regionId: 'vung-tau', placeId: place.id, name: place.name }, 'pmap-fav')
       : '';
     panelHost.innerHTML =
-      (media ? '<img class="pmap-thumb" src="' + escapeHtml(media.file) + '" alt="" width="320" height="180" loading="lazy" decoding="async">' : '') +
+      (media ? '<figure class="pmap-thumb-wrap"><img class="pmap-thumb" src="' + escapeHtml(media.file) + '" alt="' + escapeHtml(media.alt || place.name) + '" width="' + media.width + '" height="' + media.height + '" loading="lazy" decoding="async">' + (place.id === 'bai-sau' ? '<figcaption>Ảnh tư liệu năm 2013.</figcaption>' : '') + '</figure>' : '') +
       '<p class="pmap-panel-groups">' + escapeHtml(tags.join(' · ') || 'Điểm dừng') + '</p>' +
       '<h3>' + escapeHtml(place.name) + '</h3>' +
       '<p>' + escapeHtml(leadOf(place)) + '</p>' +
@@ -281,13 +294,15 @@
         ? '<p class="pmap-hint">Đã đối chiếu trên ảnh: ' + escapeHtml(sceneLabel(place.id)) + '.</p>'
         : '<p class="pmap-hint">' + escapeHtml(unplaced[place.id] || 'Chưa định vị được trên các ảnh hiện có.') + '</p>') +
       '<div class="pmap-actions">' +
-        '<button type="button" class="pmap-open" data-open-place="' + escapeHtml(place.id) + '">Bước vào không gian <span aria-hidden="true">→</span></button>' +
+        '<a class="pmap-open" href="' + detailHref(place) + '"' + (located ? ' data-open-place="' + escapeHtml(place.id) + '">Bước vào không gian' : '>Xem chi tiết') + ' <span aria-hidden="true">→</span></a>' +
         '<a class="pmap-open pmap-open--ghost" href="' + plannerHref(place) + '">Thêm vào lịch trình</a>' +
         favorite +
-      '</div>' +
-      '<p class="pmap-foot"><strong>Trang chi tiết:</strong> <a href="' + detailHref(place) + '">' + escapeHtml(place.name) + '</a> (liên kết thường khi tắt JavaScript).</p>';
+      '</div>';
     var opener = panelHost.querySelector('[data-open-place]');
-    if (opener) opener.addEventListener('click', function () { activate(place.id, { from: 'panel' }); });
+    if (opener) opener.addEventListener('click', function (event) {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault(); activate(place.id, { from: 'panel' });
+    });
   }
 
   function sceneLabel(placeId) {
@@ -318,7 +333,8 @@
   }
 
   function setGroup(groupId) {
-    activeGroup = groupId;
+    activeGroup = groupId === 'all' || groups.some(function (g) { return g.id === groupId; }) ? groupId : 'all';
+    groupId = activeGroup;
     filtersHost.querySelectorAll('.pmap-filter').forEach(function (button) {
       button.setAttribute('aria-pressed', String(button.dataset.group === groupId));
     });
@@ -330,6 +346,14 @@
       var place = placeById(button.dataset.place);
       button.hidden = !place || (groupId !== 'all' && place.groupIds.indexOf(groupId) === -1);
     });
+    var matches = places.filter(function (place) { return groupId === 'all' || place.groupIds.indexOf(groupId) !== -1; });
+    // Không giữ panel của một địa danh đã bị bộ lọc loại đi.
+    if (groupId !== 'all' && !matches.some(function (p) { return p.id === activeId; })) {
+      if (matches.length) select(matches[0].id, { focusScene: true });
+      else { activeId = null; updateSelection(); applyCamera(null); }
+    }
+    var notice = host.querySelector('.pmap-no-pins');
+    if (notice) notice.hidden = groupId === 'all' || matches.some(function (p) { return Boolean(sceneOf(p.id)); });
   }
 
   /* ---------- chuyển cảnh ---------- */
@@ -409,7 +433,7 @@
   } else {
     window.addEventListener('resize', function () { layoutPlane(); applyCamera(activeId ? pointOf(scenes[sceneIndex], activeId) : null, { immediate: true }); });
   }
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutPlane);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { layoutPlane(); applyCamera(activeId ? pointOf(scenes[sceneIndex], activeId) : null, { immediate: true }); });
 
   window.DV_PHOTO_MAP = {
     select: select,

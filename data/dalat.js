@@ -1896,7 +1896,7 @@ window.DA_LAT_COORDINATE_SOURCES = [
 window.GROUPS = [
   {
     id: 'nature', name: 'Thiên nhiên và ngoài trời',
-    description: 'Núi, đồi chè, ba thác, thung lũng, hồ rừng, vườn hoa và tuyến cáp treo qua tán thông.',
+    description: 'Núi, đồi chè, hai thác, thung lũng, hồ rừng, vườn hoa và tuyến cáp treo qua tán thông.',
     landmarks: ['langbiang', 'caudat', 'datanla', 'thunglungtinhyeu', 'tuyenlam', 'vuonhoa', 'cap-treo-da-lat', 'thac-prenn', 'thung-lung-vang', 'ho-than-tho']
   },
   {
