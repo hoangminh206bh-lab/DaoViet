@@ -54,3 +54,53 @@ Bàn giao gồm 20 tệp; **hai tệp ảnh không được đưa vào kho công
 3. Đổi `vung-tau.html` sang nạp `map.js`/`spatial*.js` của V6, bỏ bộ chọn góc, thay `DAO_VIET_PHOTO_SCENES`
    bằng một cảnh, gắn `spatial-arrival.js` vào 14 trang chi tiết Vũng Tàu.
 4. Sửa số đếm "Tám/14", dịch 4 ngôn ngữ, chạy lại 25 script và `qa-site-browser.cjs` (42 URL).
+
+---
+
+## Cập nhật 21/12/2026 — UX mới + 9 neo
+
+Nguồn: hai bình luận của chủ dự án tại issue #39 (bảng đối chiếu 21/12 và điều chỉnh UX).
+
+### Đã làm
+
+1. **Bỏ danh sách địa danh trong khung bản đồ.** Điều hướng chính bằng vuốt ngang (điện thoại) và mũi tên
+   trái/phải trên khung ảnh + trên thẻ (desktop), bàn phím `←` `→`. Mỗi lần đổi điểm, thẻ cập nhật
+   tên/nhóm/ảnh/ghi công/CTA và camera bay tới neo đã đối chiếu.
+2. **9 neo đúng bảng 21/12** cho ảnh 4000 × 2000: 4 neo cũ (Bãi Sau .650/.541, Bãi Trước .273/.530,
+   Hải đăng .350/.668, Mũi Nghinh Phong .940/.572) + 5 neo mới (Bạch Dinh .231/.456, Tượng Chúa .81825/.553,
+   Đình Thắng Tam .4505/.5555, Bảo tàng BR-VT .241/.461, Hòn Bà .82125/.54). Bảng lưu ở
+   `docs/handover/panorama-v6-source/pin-v6-dot-20261221.json`.
+3. **5 địa danh không neo** giữ ngoài bản đồ, mở từ danh mục 14 điểm; không tạo toạ độ giả.
+4. **Phân biệt cử chỉ:** vuốt một ngón khi ảnh chưa tự zoom = đổi điểm; kéo khi người dùng đã zoom = pan;
+   hai ngón = pinch. Pinch và pan đều không đổi điểm (có test).
+5. **Hover** chỉ trên thiết bị chuột: ảnh trong thẻ phóng 1.04 trong 220 ms, khung `overflow:hidden`,
+   thẻ không đổi bề rộng; `prefers-reduced-motion` tắt hover và chuyển cảnh.
+6. **5 ngôn ngữ** cho nhãn giao diện: vi/en/ja/ko/zh-Hans (`?lang=`), tên địa danh và ghi công giữ nguyên.
+7. **Ảnh tạm có giấy phép** để bản thử xem được: Pexels (Toàn BDS) 1920 × 1080, 2 neo đối chiếu lại trên
+   chính ảnh đó. Trang tự lùi về ảnh này khi thiếu ảnh V6 và banner nêu rõ lý do.
+
+### Tìm panorama thay thế
+
+Đã tra Commons (API tìm kiếm + thể loại ảnh trên không của Vũng Tàu): không có ảnh nào đồng thời
+**hai bãi rõ trong cùng khung – đủ kích thước – quyền rõ ràng**. Ứng viên gần nhất
+`File:Vung Tau mount Nho panorama.jpg` (CC BY-SA 4.0, 5381 × 1720) bị tiền cảnh che Bãi Trước như Dot đã ghi.
+Các ảnh stock (Shutterstock/iStock) không có quyền sử dụng và không đủ hai bãi. Sandbox chỉ ra ngoài được
+github/npm/pypi nên không tải trực tiếp được tệp Commons; không dùng ảnh AI. Vì vậy bản thử dùng ảnh Pexels
+đã có quyền, và điều kiện thay ảnh V6 vẫn như mục dưới.
+
+### Kiểm thử
+
+- `node scripts/test-panorama-v6-source.cjs` → **127 kiểm tra PASS**: checksum 20 tệp bàn giao, 9 neo khớp
+  bảng 21/12 (kèm quy đổi pixel), 5 địa danh ngoài bản đồ, không còn danh sách/bộ chọn góc, có vuốt/mũi tên/
+  bàn phím/reduced-motion/khôi phục góc nhìn, hover 1.03–1.05, đủ 5 ngôn ngữ, không ảnh V6 trong repo.
+- `node scripts/qa-panorama-v6-browser.cjs` → **PASS** ở 320/390/430/1366: vuốt, mũi tên, bàn phím,
+  pinch/pan không đổi điểm, thao tác nhanh giữ thẻ ↔ ghim đồng bộ, V6 9 neo đúng toạ độ, mặc định lùi về
+  ảnh Pexels, khôi phục điểm/zoom, hover không đổi layout, 5 ngôn ngữ, reduced-motion, tắt JS vẫn có liên kết,
+  không lỗi JS/404/tràn ngang.
+- 24 script `check-*`/`test-*`, `qa-site-browser.cjs` (42 URL) và `check-page-meta.cjs` vẫn PASS.
+
+### Vẫn chờ
+
+- Ảnh V6 4000 × 2000 có quyền rõ ràng. Khi có: đặt đúng SHA-256, đối chiếu lại 9 neo **trên chính ảnh đó**,
+  điền tác giả/giấy phép/ngày chụp, bỏ banner "chưa phát hành", rồi mới chuyển `vung-tau.html` sang không gian
+  duy nhất và gắn `spatial-arrival.js` vào 14 trang chi tiết.

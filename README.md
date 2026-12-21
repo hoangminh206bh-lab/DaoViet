@@ -18,7 +18,7 @@ dia-danh/dalat/*.html    15 trang chi tiết Đà Lạt (sinh tự động)
 dia-danh/vung-tau/*.html 8 trang chi tiết Vũng Tàu (sinh tự động)
 dalat-3d.html            Tour 3D Đà Lạt (15 điểm)
 vung-tau-3d.html         Tour 3D Vũng Tàu (8 điểm; đường dẫn trực tiếp, không còn CTA điều hướng chính)
-prototype-vung-tau-photo-map/  Bản thử Panorama V6 (noindex): một không gian 4000×2000, 4 ghim, chưa có ảnh trong repo
+prototype-vung-tau-photo-map/  Bản thử Panorama V6 (noindex): một không gian, 9 neo, vuốt/mũi tên đổi điểm
 vung-tau-diem-den.html   Trang điểm đến Vũng Tàu
 lap-ke-hoach.html        Lập lịch trình, nhập yêu thích và dự chi (lưu cục bộ)
 prototype-trip-planner/  Mã planner, CSS và tài liệu QA
@@ -58,7 +58,7 @@ node scripts/test-favorites-integration.cjs # đồng bộ yêu thích, dữ li�
 node scripts/test-personal-card-layout.cjs # hồi quy flex card, nút wrap và cache CSS
 node scripts/check-trip-planner-integration.cjs # entry lập kế hoạch, handoff, 23 trang chi tiết và Pages
 node scripts/build-destinations.cjs       # sinh 23 trang chi tiết, entry planner và sitemap
-node scripts/test-panorama-v6-source.cjs  # hồ sơ Panorama V6: checksum, một không gian, 4 ghim
+node scripts/test-panorama-v6-source.cjs  # hồ sơ Panorama V6: checksum, một không gian, 9 neo, 5 ngôn ngữ
 ```
 
 Sau khi sửa `data/*.js`, chạy `build-destinations.cjs` rồi kiểm tra lại hai script kiểm dữ liệu.
@@ -82,7 +82,8 @@ DV_BASE_URL=http://127.0.0.1:4189/ CHROME_BIN=/duong/dan/chromium node scripts/q
 DV_BASE_URL=http://127.0.0.1:4189/ CHROME_BIN=/duong/dan/chromium node scripts/qa-coastal-browser.cjs
 ```
 
-`qa-panorama-v6-browser.cjs` kiểm tra bản thử Panorama V6 (một không gian 4000 × 2000) ở sáu kích thước màn hình;
+`qa-panorama-v6-browser.cjs` kiểm tra bản thử Panorama V6 (một không gian, 9 neo) ở 320/390/430/1366: vuốt và
+mũi tên đổi điểm, pinch/pan không đổi điểm, hover, 5 ngôn ngữ, khôi phục góc nhìn;
 vì ảnh nguồn chưa được phép phát hành, script chèn một ảnh 4000 × 2000 cùng khung qua route interception và không
 ghi tệp ảnh nào vào repo. Chi tiết bàn giao xem `docs/handover/PanoramaV6-TiepNhan-20261220.md`.
 

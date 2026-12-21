@@ -1,0 +1,147 @@
+/* Nhãn cho bản thử Panorama V6 — 5 ngôn ngữ (vi, en, ja, ko, zh-Hans).
+ *
+ * Chỉ dịch nhãn giao diện; tên địa danh, tác giả và giấy phép ảnh giữ nguyên
+ * như ghi công gốc. Ngôn ngữ lấy từ ?lang= (mặc định vi).
+ */
+(function () {
+  'use strict';
+  var strings = {
+    vi: {
+      back: 'Về Vũng Tàu',
+      eyebrow: 'Bản đồ ảnh · Phố biển',
+      gesture: 'Vuốt ngang để đổi điểm · kéo để xem · chụm hai ngón để phóng to.',
+      badge: 'Bản thử · chưa phát hành',
+      assetNoteV6: 'Panorama hai bờ chưa xác minh được quyền tái sử dụng nên không phát hành.',
+      assetNoteStandin: 'Ảnh V6 chưa có quyền phát hành. Bản thử đang dùng ảnh Bãi Sau đã có giấy phép Pexels.',
+      detail: 'Xem chi tiết',
+      planner: 'Thêm vào lịch trình',
+      prev: 'Điểm trước',
+      next: 'Điểm sau',
+      catalog: 'Mở danh mục 14 địa danh Vũng Tàu',
+      footerNote: 'Ảnh toàn cảnh dùng để khám phá, không dùng để chỉ đường. Neo trên ảnh không phải cổng hay lối vào.',
+      zoomOut: 'Thu nhỏ ảnh',
+      zoomIn: 'Phóng to ảnh',
+      reset: 'Về toàn cảnh',
+      counter: '{n}/{total}',
+      status: '{anchored}/{total} điểm có neo trên ảnh',
+      statusNoImage: 'Chưa có ảnh toàn cảnh',
+      announce: '{name}. Điểm {n} trên {total} có neo trên ảnh.',
+      overview: 'Đã trở về toàn cảnh.'
+    },
+    en: {
+      back: 'Back to Vung Tau',
+      eyebrow: 'Photo map · Seaside town',
+      gesture: 'Swipe sideways to change stop · drag to look around · pinch to zoom.',
+      badge: 'Preview · not published',
+      assetNoteV6: 'The two-bay panorama has no verified reuse rights, so it is not published.',
+      assetNoteStandin: 'The V6 photo is not cleared for release. This preview uses the licensed Pexels Back Beach photo.',
+      detail: 'See details',
+      planner: 'Add to itinerary',
+      prev: 'Previous stop',
+      next: 'Next stop',
+      catalog: 'Open the 14 Vung Tau places',
+      footerNote: 'The panorama is for exploring, not for navigation. Anchors are not entrances.',
+      zoomOut: 'Zoom out',
+      zoomIn: 'Zoom in',
+      reset: 'Reset view',
+      counter: '{n}/{total}',
+      status: '{anchored}/{total} stops anchored on the photo',
+      statusNoImage: 'No panorama photo yet',
+      announce: '{name}. Stop {n} of {total} anchored on the photo.',
+      overview: 'Back to the full view.'
+    },
+    ja: {
+      back: 'ブンタウに戻る',
+      eyebrow: '写真マップ · 海辺の町',
+      gesture: '横にスワイプで地点移動 · ドラッグで表示 · ピンチで拡大。',
+      badge: '試作版 · 未公開',
+      assetNoteV6: '両湾のパノラマは再利用権が未確認のため公開していません。',
+      assetNoteStandin: 'V6 の写真は公開許諾が未確認です。試作版はライセンス済みの Pexels バックビーチ写真を使用しています。',
+      detail: '詳細を見る',
+      planner: '旅程に追加',
+      prev: '前の地点',
+      next: '次の地点',
+      catalog: 'ブンタウの14地点を開く',
+      footerNote: 'パノラマは鑑賞用で、道案内には使えません。アンカーは入口ではありません。',
+      zoomOut: '縮小',
+      zoomIn: '拡大',
+      reset: '全体表示',
+      counter: '{n}/{total}',
+      status: '写真上に {anchored}/{total} 地点のアンカー',
+      statusNoImage: 'パノラマ写真がありません',
+      announce: '{name}。写真上の {total} 地点中 {n} 番目です。',
+      overview: '全体表示に戻りました。'
+    },
+    ko: {
+      back: '붕따우로 돌아가기',
+      eyebrow: '사진 지도 · 바닷가 도시',
+      gesture: '옆으로 밀어 지점 이동 · 끌어서 보기 · 두 손가락으로 확대.',
+      badge: '시험판 · 미공개',
+      assetNoteV6: '두 해변 파노라마는 재사용 권리가 확인되지 않아 공개하지 않았습니다.',
+      assetNoteStandin: 'V6 사진은 공개 허가가 확인되지 않았습니다. 시험판은 라이선스가 확인된 Pexels 백비치 사진을 사용합니다.',
+      detail: '자세히 보기',
+      planner: '일정에 추가',
+      prev: '이전 지점',
+      next: '다음 지점',
+      catalog: '붕따우 14곳 열기',
+      footerNote: '파노라마는 둘러보기용이며 길 안내에 쓸 수 없습니다. 기준점은 입구가 아닙니다.',
+      zoomOut: '축소',
+      zoomIn: '확대',
+      reset: '전체 보기',
+      counter: '{n}/{total}',
+      status: '사진에 기준점이 있는 곳 {anchored}/{total}',
+      statusNoImage: '파노라마 사진이 없습니다',
+      announce: '{name}. 사진에 기준점이 있는 {total}곳 중 {n}번째입니다.',
+      overview: '전체 보기로 돌아왔습니다.'
+    },
+    'zh-Hans': {
+      back: '返回头顿',
+      eyebrow: '影像地图 · 海滨小城',
+      gesture: '左右滑动切换地点 · 拖动查看 · 双指缩放。',
+      badge: '试版 · 未发布',
+      assetNoteV6: '双湾全景的复用授权尚未核实，因此不发布。',
+      assetNoteStandin: 'V6 照片尚未获得发布授权。试版使用已获许可的 Pexels 后滩照片。',
+      detail: '查看详情',
+      planner: '加入行程',
+      prev: '上一个地点',
+      next: '下一个地点',
+      catalog: '打开头顿 14 个地点',
+      footerNote: '全景仅用于浏览，不能用于导航。锚点不是入口。',
+      zoomOut: '缩小',
+      zoomIn: '放大',
+      reset: '全图',
+      counter: '{n}/{total}',
+      status: '照片上已定位 {anchored}/{total} 个地点',
+      statusNoImage: '还没有全景照片',
+      announce: '{name}。照片上已定位的 {total} 个地点中的第 {n} 个。',
+      overview: '已回到全图。'
+    }
+  };
+
+  var requested = new URLSearchParams(location.search).get('lang') || 'vi';
+  var lang = Object.keys(strings).find(function (key) {
+    return key.toLowerCase() === requested.toLowerCase();
+  }) || 'vi';
+
+  function t(key, vars) {
+    var text = (strings[lang] && strings[lang][key]) || strings.vi[key] || '';
+    if (!vars) return text;
+    return text.replace(/\{(\w+)\}/g, function (_, name) {
+      return Object.prototype.hasOwnProperty.call(vars, name) ? String(vars[name]) : '{' + name + '}';
+    });
+  }
+
+  function apply(root) {
+    var scope = root || document;
+    Array.prototype.forEach.call(scope.querySelectorAll('[data-i18n]'), function (node) {
+      node.textContent = t(node.dataset.i18n);
+    });
+    Array.prototype.forEach.call(scope.querySelectorAll('[data-i18n-label]'), function (node) {
+      var text = t(node.dataset.i18nLabel);
+      node.setAttribute('aria-label', text);
+      if (node.title) node.title = text;
+    });
+  }
+
+  window.DAO_VIET_PREVIEW_I18N = { lang: lang, t: t, apply: apply };
+})();

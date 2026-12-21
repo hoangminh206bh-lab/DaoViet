@@ -1,18 +1,26 @@
-# Tệp ảnh Panorama V6
+# Ảnh của bản thử Panorama V6
 
-Thư mục này **cố ý để trống** trong kho công khai.
+## Có trong repo
 
-- Tệp cần cho bản duyệt: `hai-bo-bien.webp`, WebP 4000 × 2000, SHA-256
+- `bai-sau-standin.webp` — WebP 1920 × 1080, 405 492 byte, SHA-256
+  `7a989003f1afed7af3983b18c8d5686ad6c4c53aaa9f4f13487ab1d91f2d4ab2`.
+  Ảnh đại diện video flycam của **Toàn BDS (@toanbds668)** trên Pexels,
+  [giấy phép Pexels](https://www.pexels.com/license/), [trang nguồn](https://www.pexels.com/video/aerial-view-of-vung-tau-beachfront-cityscape-33769104/).
+  Chỉ dùng cho bản thử tương tác khi ảnh V6 chưa được phép phát hành; 2 neo
+  (Bãi Sau, Hòn Bà) đã đối chiếu lại trên chính ảnh này.
+
+## Không có trong repo
+
+- `hai-bo-bien.webp` — WebP 4000 × 2000, SHA-256
   `3ccdd0fcb4eaa10eda5b46ceaf28617622699d51f9d7f1b3a22afea39f685fdf`.
-- JPEG nguồn để đối chiếu: `panorama-original-4000x2000.jpg`, SHA-256
+- `panorama-original-4000x2000.jpg` — JPEG nguồn để đối chiếu, SHA-256
   `f301be9e20a3e6a6a3a002da0af9c18264147f08221c733f7128821f8b2d5138`.
-- Trạng thái quyền: **chưa xác minh tác giả và giấy phép tái sử dụng** — xem
-  `docs/handover/panorama-v6-source/QUYEN-ANH.md`. Không thêm ảnh vào repo công khai,
-  GitHub Pages hay bản phát hành.
+- Lý do: **chưa xác minh tác giả và giấy phép tái sử dụng** — xem
+  `../../docs/handover/panorama-v6-source/QUYEN-ANH.md`. Không thêm hai tệp này vào repo
+  công khai, GitHub Pages hay bản phát hành.
 
-Muốn chạy bản thử cục bộ: chép `hai-bo-bien.webp` vào chính thư mục này **trên máy**,
-không `git add`. Kiểm thử tự động `scripts/qa-panorama-v6-browser.cjs` chèn một ảnh SVG
-4000 × 2000 qua route interception, nên không cần tệp thật và không ghi gì vào repo.
+Muốn chạy bản thử với đúng ảnh duyệt: chép `hai-bo-bien.webp` vào thư mục này **trên máy**, không `git add`.
+Trang tự dùng ảnh đó cho `?space=v6`; nếu thiếu, trang lùi về `bai-sau-standin.webp`.
 
-Khi giấy phép được xác minh, cần cập nhật `scene.js` (tác giả, giấy phép, ngày chụp),
-ghi công ở chân trang và đối chiếu lại bốn ghim trên chính ảnh nguồn.
+Kiểm thử tự động `scripts/qa-panorama-v6-browser.cjs` chèn một ảnh SVG 4000 × 2000 qua route interception,
+nên không cần tệp thật và không ghi gì vào repo.

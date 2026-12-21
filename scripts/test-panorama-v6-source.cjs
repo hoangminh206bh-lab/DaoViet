@@ -1,8 +1,9 @@
 /*
- * Tiếp nhận mã nguồn Panorama V6 (handoff 2026-12-20) — kiểm tra tĩnh.
+ * Panorama V6 — kiểm tra tĩnh hồ sơ bàn giao và bản thử.
  *
- * Xác nhận 20 tệp bàn giao nằm đúng chỗ, đúng SHA-256, rằng bản thử trong repo
- * giữ nguyên mã nguồn V6 đã duyệt, và rằng không có ảnh panorama 4000×2000 nào
+ * Xác nhận 20 tệp bàn giao đúng SHA-256, bản thử dùng đúng 9 neo do chủ dự án
+ * đối chiếu trên ảnh 4000×2000, không có danh sách địa danh trong khung, có
+ * điều hướng vuốt/mũi tên/bàn phím, đủ 5 ngôn ngữ, và không có ảnh panorama nào
  * bị đưa vào kho công khai khi giấy phép chưa rõ.
  *
  *   node scripts/test-panorama-v6-source.cjs
@@ -11,21 +12,28 @@ const assert = require('node:assert/strict');
 const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
+const vm = require('node:vm');
 
 const handoff = 'docs/handover/panorama-v6-source';
 const proto = 'prototype-vung-tau-photo-map';
-const asset = 'prototype-vung-tau-photo-map/assets/hai-bo-bien.webp';
+const asset = path.join(proto, 'assets/hai-bo-bien.webp');
 const read = (file) => fs.readFileSync(file, 'utf8');
 const sha = (file) => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 let checks = 0;
 const ok = (label) => { checks += 1; return label; };
+const loadWindow = (file) => {
+  const sandbox = { window: {} };
+  vm.createContext(sandbox);
+  vm.runInContext(read(file), sandbox);
+  return sandbox.window;
+};
 
 /* ---------- 1. Đủ 20 tệp bàn giao, đúng checksum ---------- */
 const sums = read(path.join(handoff, 'KIEM-TRA-TEP.sha256')).trim().split('\n').map((line) => {
   const [hash, file] = line.trim().split(/\s+/);
   return { hash, file };
 });
-assert.equal(sums.length, 18, 'danh sách checksum có 18 mục (20 tệp bàn giao trừ 2 ảnh không phát hành)');
+assert.equal(sums.length, 18, ok('danh sách checksum có 18 mục (20 tệp bàn giao trừ 2 ảnh không phát hành)'));
 for (const { hash, file } of sums) {
   const full = path.join(handoff, file);
   if (file.endsWith('hai-bo-bien.webp') || file.endsWith('panorama-original-4000x2000.jpg')) {
@@ -34,79 +42,89 @@ for (const { hash, file } of sums) {
   }
   assert.equal(sha(full), hash, ok('checksum khớp: ' + file));
 }
-for (const name of ['DOC-TRUOC-ARENA.md', 'QUYEN-ANH.md', 'pin-v6.json']) {
+for (const name of ['DOC-TRUOC-ARENA.md', 'QUYEN-ANH.md', 'pin-v6.json', 'pin-v6-dot-20261221.json']) {
   assert.equal(fs.existsSync(path.join(handoff, name)), true, ok('có hồ sơ ' + name));
 }
-const htmlRefs = fs.readdirSync(path.join(handoff, 'dist/dia-danh/vung-tau')).filter((f) => f.endsWith('.html'));
+const htmlRefs = fs.readdirSync(path.join(handoff, 'dist/dia-danh/vung-tau')).filter((file) => file.endsWith('.html'));
 assert.equal(htmlRefs.length, 8, ok('8 trang chi tiết tham chiếu'));
-if (fs.existsSync(asset)) {
-  assert.equal(sha(asset), '3ccdd0fcb4eaa10eda5b46ceaf28617622699d51f9d7f1b3a22afea39f685fdf',
-    ok('ảnh WebP có mặt và đúng SHA-256 của bản duyệt'));
-}
 
-/* ---------- 2. Bản thử trong repo là đúng mã nguồn V6 ---------- */
-const dist = path.join(handoff, 'dist/prototype-vung-tau-photo-map');
-for (const file of ['map.css', 'map.js', 'scene.js', 'spatial.js', 'spatial.css', 'spatial-shell.js', 'spatial-arrival.js']) {
-  assert.equal(sha(path.join(proto, file)), sha(path.join(dist, file)), ok('giữ nguyên V6: ' + file));
-}
-const indexRepo = read(path.join(proto, 'index.html'));
-const indexHandoff = read(path.join(dist, 'index.html'));
-assert.equal(
-  indexRepo.replace('js/personalization-core.js?v=20261220-tiers1', 'js/personalization-core.js'),
-  indexHandoff,
-  ok('index.html chỉ khác đúng tham số cache của personalization-core')
-);
-
-/* ---------- 3. Một không gian duy nhất, bốn ghim đã đối chiếu ---------- */
-const loadWindow = (file) => {
-  const sandbox = { window: {} };
-  require('node:vm').createContext(sandbox);
-  require('node:vm').runInContext(read(file), sandbox);
-  return sandbox.window;
-};
+/* ---------- 2. Bản thử: một không gian, 9 neo đối chiếu 21/12 ---------- */
 const scene = loadWindow(path.join(proto, 'scene.js'));
 const space = scene.DAO_VIET_PHOTO_SCENE;
-const pins = JSON.parse(read(path.join(handoff, 'pin-v6.json')));
-assert.equal(scene.DAO_VIET_PHOTO_SCENES.length, 1, ok('chỉ còn một không gian, không có góc ảnh thứ tư'));
+const dot = JSON.parse(read(path.join(handoff, 'pin-v6-dot-20261221.json')));
+assert.equal(scene.DAO_VIET_PHOTO_SCENES.length, 1, ok('DAO_VIET_PHOTO_SCENES chỉ còn một không gian'));
+assert.equal(space.id, 'v6', ok('không gian mặc định là bản duyệt V6'));
 assert.equal(space.width, 4000, ok('ảnh nguồn rộng 4000'));
 assert.equal(space.height, 2000, ok('ảnh nguồn cao 2000'));
-assert.equal(space.src, 'assets/hai-bo-bien.webp', ok('trỏ đúng tệp asset dự kiến'));
-assert.deepEqual(Object.keys(space.points).sort(), Object.keys(pins.points).sort(), ok('bốn ghim trùng pin-v6.json'));
-for (const [id, point] of Object.entries(pins.points)) {
+assert.equal(space.rightsStatus, 'unverified', ok('ghi rõ quyền ảnh chưa xác minh'));
+assert.equal(space.license, null, ok('không gán giấy phép khi chưa có'));
+assert.deepEqual(Object.keys(space.points).sort(), Object.keys(dot.anchors).sort(), ok('đúng 9 neo của bảng 21/12'));
+for (const [id, point] of Object.entries(dot.anchors)) {
   const own = space.points[id];
   assert.ok(Math.abs(own.x - point.x) < 1e-9 && Math.abs(own.y - point.y) < 1e-9, ok('toạ độ khớp cho ' + id));
-  assert.ok(own.x > 0 && own.x < 1 && own.y > 0 && own.y < 1, ok('toạ độ chuẩn hoá 0–1: ' + id));
   assert.equal(Math.round(own.x * space.width), point.pixelX, ok('quy đổi pixel X: ' + id));
   assert.equal(Math.round(own.y * space.height), point.pixelY, ok('quy đổi pixel Y: ' + id));
 }
-assert.equal(pins.listOnly.length, 4, ok('bốn điểm chỉ có trong danh sách'));
-for (const id of pins.listOnly) assert.equal(Object.hasOwn(space.points, id), false, ok('không ghim điểm danh sách: ' + id));
-
-/* ---------- 4. Giao diện V6: bỏ bộ chọn góc, có điều khiển góc nhìn ---------- */
-assert.equal(/map-angles|angle-buttons|angle-title/.test(indexRepo), false, ok('không còn bộ chọn góc nhìn'));
-for (const id of ['zoom-in', 'zoom-out', 'reset-view', 'viewport', 'camera', 'pins', 'scene-credit']) {
-  assert.match(indexRepo, new RegExp(`id="${id}"`), ok('có phần tử ' + id));
+assert.equal(scene.DAO_VIET_PHOTO_SPACES.standin.rightsStatus, 'licensed', ok('ảnh tạm có giấy phép rõ ràng'));
+assert.match(scene.DAO_VIET_PHOTO_SPACES.standin.license, /Pexels/, ok('ảnh tạm ghi giấy phép Pexels'));
+assert.equal(scene.DAO_VIET_PHOTO_SPACES.standin.width, 1920, ok('ảnh tạm 1920×1080'));
+assert.equal(sha(path.join(proto, 'assets', 'bai-sau-standin.webp')),
+  '7a989003f1afed7af3983b18c8d5686ad6c4c53aaa9f4f13487ab1d91f2d4ab2', ok('ảnh tạm đúng SHA-256'));
+for (const [id, point] of Object.entries(scene.DAO_VIET_PHOTO_SPACES.standin.points)) {
+  // Neo ảnh tạm phải được đối chiếu lại trên chính ảnh đó, không chép tỷ lệ của V6.
+  assert.ok(Math.abs(space.points[id].x - point.x) > 1e-6 || Math.abs(space.points[id].y - point.y) > 1e-6,
+    ok('neo ảnh tạm không sao chép tỷ lệ V6: ' + id));
 }
-assert.match(indexRepo, /prefers-reduced-motion|spatial\.js/, ok('nạp lớp chuyển cảnh'));
-assert.match(read(path.join(proto, 'map.js')), /prefers-reduced-motion/, ok('tôn trọng prefers-reduced-motion'));
-assert.match(read(path.join(proto, 'map.js')), /returnView/, ok('khôi phục góc nhìn khi quay lại từ trang chi tiết'));
 
-/* ---------- 5. Tám trang chi tiết tham chiếu đều có trong 14 điểm Vũng Tàu ---------- */
+/* ---------- 3. Giao diện: không danh sách trong khung, có vuốt/mũi tên/bàn phím ---------- */
+const index = read(path.join(proto, 'index.html'));
+const script = read(path.join(proto, 'map.js'));
+assert.equal(/id="stops"|class="stops"|stop-group/.test(index), false, ok('không còn danh sách địa danh trong khung'));
+assert.equal(/map-angles|angle-buttons/.test(index), false, ok('không còn bộ chọn góc nhìn'));
+for (const id of ['viewport', 'camera', 'pins', 'prev-place', 'next-place', 'card-prev', 'card-next', 'place-card', 'place-counter', 'zoom-in', 'zoom-out', 'reset-view']) {
+  assert.match(index, new RegExp(`id="${id}"`), ok('có phần tử ' + id));
+}
+assert.match(script, /swipe/, ok('có nhận diện vuốt'));
+assert.match(script, /pointerdown/, ok('dùng pointer events cho cảm ứng'));
+assert.match(script, /pointermove/, ok('theo dõi di chuyển con trỏ'));
+assert.match(script, /pointers\.size === 2/, ok('hai ngón là pinch, không đổi điểm'));
+assert.match(script, /event\.key === 'ArrowRight'/, ok('bàn phím chuyển điểm'));
+assert.match(script, /manual && manual\.zoom > 1\.001/, ok('kéo ảnh đang zoom là pan, không đổi điểm'));
+assert.match(script, /prefers-reduced-motion/, ok('tôn trọng prefers-reduced-motion'));
+assert.match(script, /returnView/, ok('khôi phục góc nhìn khi quay lại'));
+assert.match(script, /fallbackTried/, ok('có đường lùi sang ảnh đã có quyền'));
+const css = read(path.join(proto, 'map.css'));
+assert.match(css, /scale\(1\.04\)/, ok('hover phóng nhẹ 1.03–1.05'));
+assert.match(css, /\.place-figure \{[^}]*overflow:hidden/, ok('hover không tràn khỏi khung'));
+assert.match(css, /@media \(hover:hover\) and \(pointer:fine\)/, ok('hover chỉ cho thiết bị chuột'));
+assert.match(css, /prefers-reduced-motion:reduce\)[\s\S]{0,600}transform:none/, ok('reduced-motion tắt hover'));
+
+/* ---------- 4. Năm ngôn ngữ ---------- */
+const i18n = read(path.join(proto, 'i18n.js'));
+for (const lang of ['vi', 'en', 'ja', 'ko', 'zh-Hans']) {
+  assert.match(i18n, new RegExp(`['"]?${lang}['"]?: \\{`), ok('có bản dịch ' + lang));
+}
+for (const key of ['gesture', 'badge', 'assetNoteV6', 'assetNoteStandin', 'prev', 'next', 'detail', 'planner', 'status', 'announce']) {
+  const count = (i18n.match(new RegExp(`\\b${key}:`, 'g')) || []).length;
+  assert.equal(count, 5, ok('đủ 5 ngôn ngữ cho nhãn ' + key));
+}
+
+/* ---------- 5. Mười bốn địa danh, 9 neo + 5 ngoài bản đồ ---------- */
 const data = require(path.resolve('data/vung-tau.js'));
 const places = data.VUNG_TAU_DATA.places;
 assert.equal(places.length, 14, ok('vẫn 14 địa danh Vũng Tàu'));
+for (const id of Object.keys(space.points)) {
+  assert.ok(places.some((place) => place.id === id), ok('neo có thật trong dữ liệu: ' + id));
+}
+assert.deepEqual(places.filter((place) => !Object.hasOwn(space.points, place.id)).map((place) => place.id).sort(),
+  [...dot.listOnly].sort(), ok('5 địa danh còn lại đúng danh sách ngoài bản đồ'));
 for (const file of htmlRefs) {
   const id = file.replace(/\.html$/, '');
-  assert.ok(places.some((place) => place.id === id), ok('trang tham chiếu có thật trong dữ liệu: ' + id));
+  assert.ok(places.some((place) => place.id === id), ok('trang tham chiếu có thật: ' + id));
 }
-const pinned = Object.keys(space.points);
-assert.equal(places.filter((place) => pinned.includes(place.id)).length, 4, ok('bốn ghim đều là địa danh thật'));
-assert.equal(places.length - pinned.length, 10, ok('mười địa danh còn lại chỉ ở danh sách'));
 
 /* ---------- 6. Không ảnh nào bị đưa vào kho công khai ---------- */
-assert.equal(fs.existsSync(asset), false, ok('không commit ảnh panorama khi chưa có giấy phép'));
+assert.equal(fs.existsSync(asset), false, ok('không commit ảnh panorama V6'));
 assert.equal(fs.existsSync('images/photo-map/hai-bo-bien.webp'), false, ok('không có bản sao trong images/'));
-const tracked = fs.readdirSync(proto).filter((name) => /\.(webp|jpe?g|png)$/i.test(name));
-assert.deepEqual(tracked, [], ok('thư mục bản thử không còn ảnh cũ của hệ ba góc'));
 
-console.log(`PASS: ${checks} kiểm tra — 20 tệp bàn giao V6 (18 checksum khớp, 2 ảnh chưa phát hành), bản thử giữ nguyên mã nguồn đã duyệt, một không gian 4000×2000 với 4 ghim khớp pin-v6.json, không có bộ chọn góc, không ảnh nào trong repo công khai.`);
+console.log(`PASS: ${checks} kiểm tra — 20 tệp bàn giao V6 (18 checksum khớp, 2 ảnh chưa phát hành), bản thử một không gian 4000×2000 với 9 neo đối chiếu 21/12, 5 địa danh ngoài bản đồ, không danh sách trong khung, vuốt/mũi tên/bàn phím, hover 1.03–1.05, 5 ngôn ngữ, không ảnh panorama nào trong repo.`);

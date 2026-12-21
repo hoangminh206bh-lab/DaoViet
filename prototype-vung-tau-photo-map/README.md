@@ -1,24 +1,61 @@
-# Bản đồ ảnh Vũng Tàu · Panorama V6 (bản thử độc lập)
+# Bản đồ ảnh Vũng Tàu · Panorama V6 (bản thử, noindex)
 
-Mã nguồn lấy nguyên văn từ bàn giao `docs/handover/panorama-v6-source/` (commit `667ed221` của V6,
-bản trích `611cdac`), **một không gian thống nhất** thay cho hệ ba góc ảnh cũ.
+Mã nguồn gốc: bàn giao `docs/handover/panorama-v6-source/` (commit `667ed221` của V6, bản trích `611cdac`).
+Bản thử giữ camera/zoom/kéo/pinch và chuyển cảnh của V6, đã đổi cách điều hướng theo chỉ đạo 21/12/2026:
+**bỏ danh sách địa danh trong khung**, vuốt hoặc dùng mũi tên để đi giữa các điểm có neo.
 
-- Chạy từ thư mục gốc kho (`python3 -m http.server 4189 --bind 127.0.0.1`), mở `/prototype-vung-tau-photo-map/`.
-  Trang `noindex, nofollow`, không có trong sitemap và không được liên kết từ trang sản phẩm.
-- Ảnh nền `assets/hai-bo-bien.webp` (4000 × 2000) **chưa có trong repo** vì giấy phép chưa xác minh:
-  xem `assets/README.md` và `../docs/handover/panorama-v6-source/QUYEN-ANH.md`. Thiếu ảnh thì trang
-  hiện thông báo "Chưa có ảnh nền" và danh sách vẫn mở được mọi địa danh.
-- `scene.js` khai báo một cảnh duy nhất (`DAO_VIET_PHOTO_SCENE`): `src`, `width`, `height`, `alt`,
-  `author`, `sourceUrl`, `originalUrl`, `license`, `licenseUrl`, `note` và `points`.
-  Toạ độ `{x,y}` là 0–1 tính từ mép trái/mép trên của chính ảnh nguồn, đối chiếu theo
-  `docs/handover/panorama-v6-source/pin-v6.json`; không suy toạ độ từ vĩ độ/kinh độ.
-- `DAO_VIET_PHOTO_SCENES` chỉ còn **một** phần tử: V6 thay thế hệ ba góc, không phải góc thứ tư.
-- Bốn ghim đã đối chiếu: Bãi Sau, Bãi Trước, Hải đăng, Mũi Nghinh Phong. Mười địa danh còn lại
-  chỉ có trong danh sách và mở trực tiếp, không tạo toạ độ giả.
-- Điều khiển: kéo, pinch, nút `−`/`+`/`↺`, phím `+`, `-`, `Home`, phím mũi tên khi đã phóng to.
-  Chuyển cảnh sang trang chi tiết dùng `spatial.js` + `spatial-shell.js`, tôn trọng
-  `prefers-reduced-motion`; quay lại bằng `?place=…&view=zoom,x,y` (hoặc nút Back) khôi phục góc nhìn.
-- Kiểm thử: `node scripts/test-panorama-v6-source.cjs` (tĩnh) và
-  `DV_BASE_URL=http://127.0.0.1:4189/ CHROME_BIN=… node scripts/qa-panorama-v6-browser.cjs` (trình duyệt,
-  chèn ảnh giả 4000 × 2000 qua route interception).
-- Bản đồ dùng để khám phá, không dùng để chỉ đường.
+## Chạy
+
+```bash
+python3 -m http.server 4189 --bind 127.0.0.1     # từ thư mục gốc kho
+# http://127.0.0.1:4189/prototype-vung-tau-photo-map/
+# http://127.0.0.1:4189/prototype-vung-tau-photo-map/?space=v6
+# http://127.0.0.1:4189/prototype-vung-tau-photo-map/?lang=en
+```
+
+Trang `noindex, nofollow`, không có trong sitemap, không được liên kết từ trang sản phẩm.
+
+## Hai ảnh, một giao diện
+
+| Không gian | Ảnh | Trạng thái | Neo |
+| --- | --- | --- | --- |
+| `v6` (mặc định, `?space=v6`) | `assets/hai-bo-bien.webp` 4000 × 2000 | **Chưa có trong repo** — giấy phép chưa xác minh (`../docs/handover/panorama-v6-source/QUYEN-ANH.md`) | 9 neo theo bảng đối chiếu 21/12 |
+| `standin` (tự lùi về khi thiếu ảnh V6) | `assets/bai-sau-standin.webp` 1920 × 1080 | Đã có giấy phép Pexels (Toàn BDS) | 2 neo đối chiếu lại trên chính ảnh này |
+
+Đây là hai ảnh cho cùng một giao diện, không phải hai hệ bản đồ song song. Thiếu ảnh V6 thì trang tự dùng
+ảnh tạm và banner nói rõ lý do; không có ảnh nào chưa rõ quyền được phát hành.
+
+## Điều hướng
+
+- **Vuốt ngang** trên ảnh để sang điểm trước/sau; **kéo ảnh khi đã tự zoom** là pan; **hai ngón** là pinch —
+  hai thao tác sau không đổi điểm.
+- Desktop: mũi tên trái/phải trên khung ảnh và trên thẻ; bàn phím `←` `→` đổi điểm, `+` `-` zoom, `Home` về toàn cảnh.
+- Thẻ địa danh cập nhật tên, nhóm, ảnh, ghi công, CTA "Xem chi tiết", yêu thích và lịch trình.
+- 9 điểm có neo là điểm chuyển camera; 5 địa danh còn lại (`thap-quang-truong-tam-thang`, `ho-may-park`,
+  `thich-ca-phat-dai`, `nha-lon-long-son`, `xom-chai-long-son`) mở từ danh mục 14 điểm ở `vung-tau.html`,
+  không tạo toạ độ giả.
+- Chuyển cảnh sang trang chi tiết giữ nguyên của V6; quay lại bằng `?place=&view=` hoặc nút Back khôi phục
+  điểm và mức zoom.
+- Hover chỉ bật trên thiết bị có chuột (`hover:hover` và `pointer:fine`): ảnh trong thẻ phóng 1.04 trong 220 ms,
+  khung `overflow:hidden` nên không tràn hay đẩy layout; `prefers-reduced-motion` tắt toàn bộ.
+
+## Ngôn ngữ
+
+5 ngôn ngữ cho nhãn giao diện: `vi` (mặc định), `en`, `ja`, `ko`, `zh-Hans` — `?lang=`. Tên địa danh, tác giả
+và giấy phép ảnh giữ nguyên như ghi công gốc.
+
+## Kiểm thử
+
+```bash
+node scripts/test-panorama-v6-source.cjs          # 127 kiểm tra tĩnh
+DV_BASE_URL=http://127.0.0.1:4189/ CHROME_BIN=… \
+  node scripts/qa-panorama-v6-browser.cjs         # 4 kích thước, 5 ngôn ngữ, vuốt/pinch/Back/hover
+```
+
+Script trình duyệt chèn ảnh SVG 4000 × 2000 qua route interception khi kiểm `?space=v6`, nên không cần ảnh thật
+và không ghi tệp ảnh nào vào repo.
+
+## Ghi chú
+
+- Bản thử **chưa phát hành**: ảnh V6 chưa có quyền, và bản đồ đang chạy ở `vung-tau.html` vẫn là hệ ba góc.
+- Bản đồ dùng để khám phá, không dùng để chỉ đường; neo trên ảnh không phải cổng hay lối vào.

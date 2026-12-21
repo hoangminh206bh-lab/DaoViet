@@ -1,0 +1,23 @@
+{
+  "source": "Bình luận của chủ dự án tại issue #39, 2026-12-21T00:06:58Z (bảng đối chiếu Dot 21/12)",
+  "appliesTo": "Ảnh Panorama V6 4000×2000, SHA-256 3ccdd0fcb4eaa10eda5b46ceaf28617622699d51f9d7f1b3a22afea39f685fdf",
+  "note": "Neo trên ảnh, không phải vĩ/kinh độ, cổng hay lối vào. Nếu thay ảnh phải đối chiếu lại toàn bộ, không chuyển tỷ lệ sang ảnh mới.",
+  "anchors": {
+    "bai-sau": { "pixelX": 2600, "pixelY": 1082, "x": 0.65, "y": 0.541 },
+    "bai-truoc": { "pixelX": 1092, "pixelY": 1060, "x": 0.273, "y": 0.53 },
+    "hai-dang-vung-tau": { "pixelX": 1400, "pixelY": 1336, "x": 0.35, "y": 0.668 },
+    "mui-nghinh-phong": { "pixelX": 3760, "pixelY": 1144, "x": 0.94, "y": 0.572 },
+    "bach-dinh": { "pixelX": 924, "pixelY": 912, "x": 0.231, "y": 0.456 },
+    "tuong-chua-kito-vua": { "pixelX": 3273, "pixelY": 1106, "x": 0.81825, "y": 0.553 },
+    "dinh-than-thang-tam": { "pixelX": 1802, "pixelY": 1111, "x": 0.4505, "y": 0.5555 },
+    "bao-tang-ba-ria-vung-tau": { "pixelX": 964, "pixelY": 922, "x": 0.241, "y": 0.461 },
+    "hon-ba": { "pixelX": 3285, "pixelY": 1080, "x": 0.82125, "y": 0.54 }
+  },
+  "listOnly": [
+    "thap-quang-truong-tam-thang",
+    "ho-may-park",
+    "thich-ca-phat-dai",
+    "nha-lon-long-son",
+    "xom-chai-long-son"
+  ]
+}
