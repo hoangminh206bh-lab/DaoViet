@@ -16,13 +16,14 @@ function setMetaDescription(value) {
 
   const moduleData = window.DAO_VIET_VUNG_TAU;
   const data = moduleData && moduleData.VUNG_TAU_DATA;
+  if (!data?.places?.length && document.getElementById('static-intro')) return;
   const params = new URLSearchParams(window.location.search);
   const requestedId = params.get('id') || document.body.dataset.placeId;
   const place = data && data.places.find((item) => item.id === requestedId);
   const content = document.getElementById('detail-content');
   const error = document.getElementById('detail-error');
   const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
-  const groupId = params.get('nhom');
+  const groupId = params.get('nhom') || params.get('group');
   const validGroup = data && data.groups.some((group) => group.id === groupId) ? groupId : 'all';
   const returnGroup = place && validGroup !== 'all' && place.groupIds.includes(validGroup) ? validGroup : 'all';
   const fromTour = Boolean(place && params.get('from') === 'tour');

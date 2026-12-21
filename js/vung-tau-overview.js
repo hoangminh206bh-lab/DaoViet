@@ -9,10 +9,9 @@
   const list = document.getElementById('place-list');
   const filters = document.getElementById('group-filters');
   const status = document.getElementById('filter-status');
-  if (!data || !list || !filters || !status) {
-    console.error('[Dạo Việt] Không tải được dữ liệu hoặc thành phần tổng quan Vũng Tàu.');
-    return;
-  }
+  // The generated directory stays in place until the filters can run.
+  if (!list || !filters || !status || !Array.isArray(data?.places) ||
+      !data.places.length || !Array.isArray(data.groups) || !data.groups.length) return;
   const shortDescriptions = {
     'bai-sau': 'Dải bờ biển dọc đường Thùy Vân, có đoạn cứu hộ và đoạn chỉ để ngắm.',
     'thap-quang-truong-tam-thang': 'Tháp gồm nhiều trụ cao dần, hướng ra biển, cạnh quảng trường Tam Thắng.',
@@ -24,17 +23,12 @@
     'dinh-than-thang-tam': 'Đình, Lăng Ông và Miếu Bà của làng biển, cùng một cụm thờ tự.'
   };
   const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
-  if (!Array.isArray(data.places) || !Array.isArray(data.groups)) {
-    console.error('[Dạo Việt] Cấu trúc dữ liệu Vũng Tàu không hợp lệ.');
-    return;
-  }
-  if (data.places.length === 0) {
-    list.innerHTML = '<p class="vt-empty">Chưa tải được danh sách địa danh. Hãy tải lại trang.</p>';
-    status.textContent = 'Chưa tải được danh sách địa danh. Hãy tải lại trang.';
-    return;
-  }
   const validGroups = new Set(data.groups.map((group) => group.id));
-  const requestedGroup = new URLSearchParams(window.location.search).get(groupParam);
+  function readGroup() {
+    const params = new URLSearchParams(window.location.search);
+    return params.get(groupParam) || params.get(dalat ? 'nhom' : 'group');
+  }
+  const requestedGroup = readGroup();
   let activeGroup = validGroups.has(requestedGroup) ? requestedGroup : 'all';
   const allButton = document.querySelector('.vt-filter[data-group="all"]');
   document.getElementById('total-count').textContent = String(data.places.length);
@@ -55,7 +49,8 @@
     const places = activeGroup === 'all' ? data.places : data.places.filter((place) => place.groupIds.includes(activeGroup));
     const group = data.groups.find((item) => item.id === activeGroup);
     const seen = new Set();
-    const uniquePlaces = places.filter((place) => normalize(place.name).includes(normalize(search.value.trim())) && !seen.has(place.id) && seen.add(place.id));
+    const query = normalize(search.value.trim());
+    const uniquePlaces = places.filter((place) => normalize(place.name).includes(query) && !seen.has(place.id) && seen.add(place.id));
     list.innerHTML = uniquePlaces.map((place, index) => {
       const tags = place.groupIds.map((id) => data.groups.find((item) => item.id === id)).filter(Boolean);
       const detailUrl = `${dalat?'dia-danh/dalat/':'dia-danh/vung-tau/'}${encodeURIComponent(place.id)}.html${activeGroup === 'all' ? '' : `?${groupParam}=${encodeURIComponent(activeGroup)}`}`;
@@ -71,9 +66,14 @@
     if (groupTour) {
       groupTour.href = 'dalat-3d.html' + (activeGroup !== 'all' ? '?group='+encodeURIComponent(activeGroup):'');
       const tourPlaces = data.places.filter(place => place.tour !== false && (activeGroup === 'all' || place.groupIds.includes(activeGroup)));
+      // The tour contains the approved group, never an arbitrary search subset.
+      const firstStop = uniquePlaces.find(place => place.tour !== false && place.stop);
+      groupTour.hidden = !firstStop;
+      if (query && firstStop) groupTour.href += '#' + firstStop.stop;
       groupTour.textContent = 'Khám phá 3D — ' + tourPlaces.length + ' địa danh';
     }
-    status.textContent = activeGroup === 'all'
+    status.textContent = query ? uniquePlaces.length + ' địa danh phù hợp.'
+      : activeGroup === 'all'
       ? `Đang xem tất cả ${uniquePlaces.length} địa danh.`
       : `Nhóm “${group ? group.name : ''}” · ${uniquePlaces.length} địa danh. Chọn “Tất cả” để xem lại đầy đủ.`;
     document.querySelectorAll('.vt-filter').forEach((button) => {
@@ -85,9 +85,10 @@
   }
   function syncGroupToUrl() {
     const url = new URL(window.location.href);
+    url.searchParams.delete(dalat ? 'nhom' : 'group');
     if (activeGroup === 'all') url.searchParams.delete(groupParam);
     else url.searchParams.set(groupParam, activeGroup);
-    window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
+    window.history.replaceState(window.history.state, '', `${url.pathname}${url.search}${url.hash}`);
   }
   document.querySelectorAll('.vt-filter').forEach((button) => button.addEventListener('click', () => {
     activeGroup = button.dataset.group;
@@ -101,10 +102,10 @@
       try { window.sessionStorage.setItem((dalat?'dalat':'vung-tau')+'-return-focus', link.dataset.placeId); } catch (_) { /* focus restore is an enhancement */ }
     }
   });
-  window.addEventListener('pageshow', () => {
-    const groupFromUrl = new URLSearchParams(window.location.search).get(groupParam);
+  window.addEventListener('pageshow', (event) => {
+    const groupFromUrl = readGroup();
     activeGroup = validGroups.has(groupFromUrl) ? groupFromUrl : 'all';
-    render();
+    if (event.persisted || search.value.trim()) render();
     let focusId = window.location.hash.startsWith('#diem-') ? window.location.hash.slice(6) : '';
     try {
       focusId = window.sessionStorage.getItem((dalat?'dalat':'vung-tau')+'-return-focus') || focusId;

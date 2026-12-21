@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/vung-tau.css?v=20261221-longdinh1">
+  <link rel="stylesheet" href="css/vung-tau.css?v=platform-1">
   <style>
     /* Region overview refinements; hero art is in css/region-hero.css. */
     .vt-hero-actions{display:flex;flex-wrap:wrap;gap:10px}
@@ -41,9 +41,9 @@
   <link rel="stylesheet" href="css/spatial.css?v=20261219-spatial1">
   <link rel="stylesheet" href="css/i18n.css?v=20261221cjk2">
   <script defer src="data/i18n-strings.js?v=20261220b"></script>
-  <script defer src="data/i18n-pages.js?v=20261221-longdinh1"></script>
-  <script defer src="js/i18n.js?v=20261221-i18nfix1"></script>
-  <script defer src="data/international-guide.js?v=20261221-longdinh1"></script>
+  <script defer src="data/i18n-pages.js?v=platform-1"></script>
+  <script defer src="js/i18n.js?v=platform-1"></script>
+  <script defer src="data/international-guide.js?v=platform-1"></script>
   <script defer src="data/place-content.js?v=20261221-longdinh1"></script>
   <script defer src="js/i18n-registry.js?v=20261221-g2"></script>
   <script defer src="js/place-content.js?v=20261221-g2"></script>
@@ -82,7 +82,7 @@
         <p class="region-hero__eyebrow">Dạo Việt · Thành phố biển</p>
         <h1 id="page-title" class="region-hero__title">Vũng Tàu</h1>
         <p class="vt-lead">Hoàng hôn trên biển, dải phản chiếu và những mỏm đá bên bờ phố biển.</p>
-        <div class="vt-count"><strong id="total-count">…</strong><span>địa danh để khám phá</span></div>
+        <div class="vt-count"><strong id="total-count">16</strong><span>địa danh để khám phá</span></div>
         <div class="vt-hero-actions">
           <a class="vt-cta" href="lap-ke-hoach.html">Lên kế hoạch chuyến đi <span aria-hidden="true">→</span></a>
           <a class="vt-cta vt-cta-alt" href="#dia-danh">Xem địa danh <span aria-hidden="true">↓</span></a>
@@ -99,7 +99,7 @@
 
     <section id="dia-danh" class="vt-places" aria-labelledby="places-title" tabindex="-1">
       <div class="vt-section-head">
-        <div><p class="vt-eyebrow">Khám phá theo nhóm</p><h2 id="places-title">Đang tải địa danh</h2></div>
+        <div><p class="vt-eyebrow">Khám phá theo nhóm</p><h2 id="places-title">16 địa danh Vũng Tàu</h2></div>
         <p class="vt-section-note">Chọn nhóm để lọc. Một địa danh có thể thuộc nhiều nhóm.</p>
       </div>
       <div class="vt-filters" role="group" aria-label="Lọc địa danh theo nhóm">
@@ -107,8 +107,25 @@
         <div id="group-filters" class="vt-filter-list"></div>
       </div>
       <div class="dv-filter-tools"><label for="place-search">Tìm địa danh</label><input id="place-search" type="search" placeholder="Nhập tên địa danh…" autocomplete="off"></div>
-      <p id="filter-status" class="vt-status" role="status" aria-live="polite">Đang tải danh sách địa danh…</p>
-      <div id="place-list" class="vt-grid" aria-label="Danh sách địa danh"></div>
+      <p id="filter-status" class="vt-status" role="status" aria-live="polite"></p>
+      <div id="place-list" class="vt-grid" aria-label="Danh sách địa danh">
+        <a class="vt-index-link" href="dia-danh/vung-tau/bai-sau.html">Bãi Sau</a>
+        <a class="vt-index-link" href="dia-danh/vung-tau/thap-quang-truong-tam-thang.html">Tháp và Quảng trường Tam Thắng</a>
+        <a class="vt-index-link" href="dia-danh/vung-tau/bach-dinh.html">Bạch Dinh</a>
+        <a class="vt-index-link" href="dia-danh/vung-tau/bai-truoc.html">Bãi Trước</a>
+        <a class="vt-index-link" href="dia-danh/vung-tau/hai-dang-vung-tau.html">Hải đăng Vũng Tàu</a>
+        <a class="vt-index-link" href="dia-danh/vung-tau/mui-nghinh-phong.html">Mũi Nghinh Phong</a>
+        <a class="vt-index-link" href="dia-danh/vung-tau/tuong-chua-kito-vua.html">Tượng Chúa Kitô Vua</a>
+        <a class="vt-index-link" href="dia-danh/vung-tau/dinh-than-thang-tam.html">Đình thần Thắng Tam</a>
+        <a class="vt-index-link" href="dia-danh/vung-tau/nha-lon-long-son.html">Nhà Lớn Long Sơn (Đền Ông Trần)</a>
+        <a class="vt-index-link" href="dia-danh/vung-tau/ho-may-park.html">Hồ Mây Park</a>
+        <a class="vt-index-link" href="dia-danh/vung-tau/thich-ca-phat-dai.html">Thích Ca Phật Đài</a>
+        <a class="vt-index-link" href="dia-danh/vung-tau/bao-tang-ba-ria-vung-tau.html">Bảo tàng Bà Rịa – Vũng Tàu</a>
+        <a class="vt-index-link" href="dia-danh/vung-tau/xom-chai-long-son.html">Xóm chài Long Sơn</a>
+        <a class="vt-index-link" href="dia-danh/vung-tau/hon-ba.html">Hòn Bà</a>
+        <a class="vt-index-link" href="dia-danh/vung-tau/cho-xom-luoi.html">Chợ Xóm Lưới</a>
+        <a class="vt-index-link" href="dia-danh/vung-tau/aqua-adventure.html">Sun World Vũng Tàu Aqua Adventure</a>
+      </div>
     </section>
     <section class="vt-photo-map" id="ban-do" aria-labelledby="pmap-title">
       <header class="pmap-head">
@@ -132,6 +149,7 @@
         </div>
         <div class="pmap-rail" role="group" aria-label="Danh sách địa danh trên bản đồ">
           <div class="pmap-filters" role="group" aria-label="Lọc điểm trên bản đồ theo nhóm"></div>
+          <p class="pmap-error" role="status" hidden>Không tải được ảnh. Chọn góc nhìn khác hoặc mở địa danh từ danh sách.</p>
           <p class="pmap-no-pins" hidden>Nhóm này chưa có địa danh được định vị trên ảnh. Chọn địa danh trong danh sách để xem chi tiết.</p>
           <div class="pmap-panel" aria-live="polite"></div>
           <ul class="pmap-list"></ul>
@@ -157,9 +175,9 @@
   <script defer src="data/vung-tau.js?v=20261221-longdinh1"></script>
   <script defer src="js/personalization-core.js?v=20261220-tiers1"></script>
   <script defer src="js/favorites.js?v=20261216-j3"></script>
-  <script defer src="js/vung-tau-overview.js?v=20261220-hotfix1"></script>
+  <script defer src="js/vung-tau-overview.js?v=platform-1"></script>
   <script defer src="data/vung-tau-photo-scenes.js?v=20261221-hotfix7"></script>
-  <script defer src="js/photo-map.js?v=20261221-hotfix7"></script>
+  <script defer src="js/photo-map.js?v=platform-1"></script>
   <script defer src="js/spatial-transition.js?v=20261220-hotfix1"></script>
 <script>setTimeout(function(){var f=document.getElementById('filter-status');if(f&&/Đang tải/.test(f.textContent))f.textContent='Chưa tải được danh sách địa danh. Hãy tải lại trang.';},8000);</script>
 </body>

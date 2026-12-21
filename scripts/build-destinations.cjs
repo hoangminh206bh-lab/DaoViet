@@ -15,7 +15,7 @@ const rootRewrites=[
  [/\bhref="\.\.\/(css|js|data|images)\//g,'href="$1/'],
  [/\bsrc="\.\.\/(css|js|data|images)\//g,'src="$1/'],
  [/\bhref="\.\.\/site\.webmanifest"/g,'href="site.webmanifest"'],
- [/\bhref="\.\.\/index\.html/g,'href="index.html"'],
+ [/\bhref="\.\.\/index\.html/g,'href="index.html'],
  [/\bcontent="\.\.\/"/g,'content="./"'],
  [/\bhref="planner\.css\?/g,'href="prototype-trip-planner/planner.css?'],
  [/\bsrc="(coordinate-utils|stage3-utils|stage4-utils|planner)\.js\?/g,'src="prototype-trip-planner/$1.js?']
@@ -28,6 +28,16 @@ for(const [region,name,template,places] of [
  ['dalat','Đà Lạt','diadanh.html',ctx.DA_LAT_DETAILS],
  ['vung-tau','Vũng Tàu','vung-tau-diem-den.html',ctx.DAO_VIET_VUNG_TAU.VUNG_TAU_DATA.places]
 ]){
+ // Keep the regional directory usable before scripts load and if data fails.
+ const overview=region+'.html';
+ const slot=/(<div id="place-list"[^>]*>)[\s\S]*?<\/div>/;
+ const source=read(overview);
+ if(!slot.test(source)) throw new Error('Missing place list on '+overview);
+ const links=places.map(p=>'        <a class="vt-index-link" href="dia-danh/'+region+'/'+esc(p.id)+'.html">'+esc(p.name)+'</a>');
+ const page=source.replace(slot,(_,open)=>[open,...links,'      </div>'].join('\n'))
+   .replace(/(<strong id="total-count">)[^<]*/,(_,open)=>open+places.length)
+   .replace(/(<h2 id="places-title">)[^<]*/,(_,open)=>open+places.length+' địa danh '+esc(name));
+ write(overview,page);
  for(const p of places){
   const route='dia-danh/'+region+'/'+p.id+'.html', url=base+route;
   const title=p.name+' — '+name+' | Dạo Việt', description=p.lead||p.content.introduction;

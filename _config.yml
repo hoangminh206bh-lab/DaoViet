@@ -2,6 +2,12 @@
 # Verify the release paths with python3 scripts/stage-pages.py before publishing.
 # The root planner imports five assets from prototype-trip-planner; do not exclude that whole directory.
 exclude:
+  - .github
+  - .gitignore
+  - data/incoming
+  - data/place-package.example.json
+  - tmp
+  - image-search
   - .sass-cache
   - .jekyll-cache
   - gemfiles

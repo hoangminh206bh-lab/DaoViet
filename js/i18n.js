@@ -74,6 +74,7 @@
   /* Câu có số thay đổi (Ngày 3, 12 điểm) không thể khoá theo nguyên câu. */
   const PATTERNS = {
     en: [
+      [/^(\d+) địa danh phù hợp\.$/, 'Found $1 places.'],
       [/^(\d+) điểm dừng · (\d+) ngày$/, "$1 stops · $2 days"],
       [/^Giữ (.+) khi làm mới gợi ý$/, "Keep $1 when regenerating suggestions"],
       [/^Bỏ giữ (.+) khi làm mới gợi ý$/, "Unpin $1 when regenerating suggestions"],
@@ -117,6 +118,7 @@
       [/^Tổng các khoản đã có số liệu: (.+) · còn (\d+) mục chưa đủ số liệu\/đang rà soát$/, 'Total of items with figures: $1 · $2 items still need figures or are being checked'],
     ],
     'zh-Hans': [
+      [/^(\d+) địa danh phù hợp\.$/, '找到 $1 个地点。'],
       [/^(\d+) điểm dừng · (\d+) ngày$/, "$1 个停留点 · $2 天"],
       [/^Giữ (.+) khi làm mới gợi ý$/, "重新生成推荐时保留 $1"],
       [/^Bỏ giữ (.+) khi làm mới gợi ý$/, "重新生成推荐时取消固定 $1"],
@@ -160,6 +162,7 @@
       [/^Tổng các khoản đã có số liệu: (.+) · còn (\d+) mục chưa đủ số liệu\/đang rà soát$/, '已有数字的项目合计：$1 · 还有 $2 项缺少数字或正在核对'],
     ],
     ko: [
+      [/^(\d+) địa danh phù hợp\.$/, '$1곳을 찾았습니다.'],
       [/^(\d+) điểm dừng · (\d+) ngày$/, "$1곳 · $2일"],
       [/^Giữ (.+) khi làm mới gợi ý$/, "추천을 새로 만들 때 $1 유지"],
       [/^Bỏ giữ (.+) khi làm mới gợi ý$/, "추천을 새로 만들 때 $1 고정 해제"],
@@ -203,6 +206,7 @@
       [/^Tổng các khoản đã có số liệu: (.+) · còn (\d+) mục chưa đủ số liệu\/đang rà soát$/, '숫자가 있는 항목 합계: $1 · $2개 항목은 아직 숫자가 없거나 확인 중'],
     ],
     ja: [
+      [/^(\d+) địa danh phù hợp\.$/, '$1件見つかりました。'],
       [/^(\d+) điểm dừng · (\d+) ngày$/, "$1か所 · $2日"],
       [/^Giữ (.+) khi làm mới gợi ý$/, "提案を更新する際に $1 を保持"],
       [/^Bỏ giữ (.+) khi làm mới gợi ý$/, "提案を更新する際に $1 の固定を解除"],
@@ -252,32 +256,32 @@
     en: [
       [/^Sở thích khớp \((\d+)\)$/, 'Matching interests ($1)'],
       [/^Mở bản đồ ảnh (.+)$/, 'Open the $1 photo map'],
-      [/^(\d+) địa danh có ít nhất một sở thích được chọn\. Sắp xếp theo số sở thích khớp giảm dần; khi hòa, theo tên tiếng Việt rồi mã vùng và mã địa danh\.$/,
-        '$1 places share at least one selected interest. Sorted by the number of matching interests, then by Vietnamese name, region code and place code.'],
+      [/^(\d+) địa danh có ít nhất một sở thích được chọn\. Những nơi hợp với nhiều sở thích hơn được gợi ý trước\.$/,
+        '$1 places share at least one selected interest. Places matching more interests appear first.'],
       [/^Chưa có địa danh nào trong (.+) được gắn với (.+)\. Thử đổi vùng đất hoặc chỉnh sở thích\.$/,
         'No place in $1 is linked to $2. Try another destination or adjust your interests.']
     ],
     'zh-Hans': [
       [/^Sở thích khớp \((\d+)\)$/, '符合的兴趣（$1）'],
       [/^Mở bản đồ ảnh (.+)$/, '打开$1图片地图'],
-      [/^(\d+) địa danh có ít nhất một sở thích được chọn\. Sắp xếp theo số sở thích khớp giảm dần; khi hòa, theo tên tiếng Việt rồi mã vùng và mã địa danh\.$/,
-        '$1 个地点至少符合一个所选兴趣。按符合兴趣数量从多到少排序，数量相同时按越南语名称、地区代码和地点代码排序。'],
+      [/^(\d+) địa danh có ít nhất một sở thích được chọn\. Những nơi hợp với nhiều sở thích hơn được gợi ý trước\.$/,
+        '$1 个地点至少符合一个所选兴趣。匹配更多兴趣的地点会优先显示。'],
       [/^Chưa có địa danh nào trong (.+) được gắn với (.+)\. Thử đổi vùng đất hoặc chỉnh sở thích\.$/,
         '$1 中没有与 $2 相关的地点。请更换目的地或调整兴趣。']
     ],
     ko: [
       [/^Sở thích khớp \((\d+)\)$/, '일치하는 관심사 ($1)'],
       [/^Mở bản đồ ảnh (.+)$/, '$1 사진 지도 열기'],
-      [/^(\d+) địa danh có ít nhất một sở thích được chọn\. Sắp xếp theo số sở thích khớp giảm dần; khi hòa, theo tên tiếng Việt rồi mã vùng và mã địa danh\.$/,
-        '선택한 관심사가 하나 이상 일치하는 장소가 $1곳입니다. 일치하는 관심사 수가 많은 순으로, 같으면 베트남어 이름과 지역 코드, 장소 코드 순으로 정렬합니다.'],
+      [/^(\d+) địa danh có ít nhất một sở thích được chọn\. Những nơi hợp với nhiều sở thích hơn được gợi ý trước\.$/,
+        '선택한 관심사가 하나 이상 일치하는 장소가 $1곳입니다. 더 많은 관심사와 맞는 곳부터 보여 드려요.'],
       [/^Chưa có địa danh nào trong (.+) được gắn với (.+)\. Thử đổi vùng đất hoặc chỉnh sở thích\.$/,
         '$1에서 $2와 연결된 장소가 없습니다. 다른 목적지를 고르거나 관심사를 조정해 보세요.']
     ],
     ja: [
       [/^Sở thích khớp \((\d+)\)$/, '一致する興味（$1）'],
       [/^Mở bản đồ ảnh (.+)$/, '$1の写真マップを開く'],
-      [/^(\d+) địa danh có ít nhất một sở thích được chọn\. Sắp xếp theo số sở thích khớp giảm dần; khi hòa, theo tên tiếng Việt rồi mã vùng và mã địa danh\.$/,
-        '選んだ興味に1つ以上当てはまる場所が$1か所あります。一致する興味の数が多い順、同じ場合はベトナム語名・地域コード・場所コードの順に並べています。'],
+      [/^(\d+) địa danh có ít nhất một sở thích được chọn\. Những nơi hợp với nhiều sở thích hơn được gợi ý trước\.$/,
+        '選んだ興味に1つ以上当てはまる場所が$1か所あります。興味に多く当てはまる場所から表示します。'],
       [/^Chưa có địa danh nào trong (.+) được gắn với (.+)\. Thử đổi vùng đất hoặc chỉnh sở thích\.$/,
         '$1には$2に関連する場所がありません。目的地を変えるか、興味を調整してください。']
     ]
@@ -332,6 +336,41 @@
     return undefined;
   }
 
+  // Planner messages with variable stops and counts. Only translate interface text.
+  const plannerPatterns = [
+    [/^Bắt đầu (.+)$/, 'Starts $1', '出発日 $1', '출발일 $1', '出发日期 $1'],
+    [/^(\d+) người$/, '$1 people', '$1名', '$1명', '$1人'],
+    [/^Gợi ý thời điểm · Dạo Việt: (.+)\.$/, 'When to go · $1.', 'おすすめの時間帯 · $1。', '추천 시간 · $1.', '推荐时段 · $1。'],
+    [/^Nguồn: (.+)$/, 'Source: $1', '出典：$1', '출처: $1', '来源：$1'],
+    [/^Đối chiếu (\d{4}-\d{2}-\d{2})\.$/, 'Checked $1.', '確認日：$1。', '확인일 $1.', '核对日期 $1。'],
+    [/^Ước tính tham quan tại điểm: ([\d,–.]+) giờ; không gồm di chuyển, ăn uống, nghỉ hoặc xếp hàng\.$/, 'Estimated visits: $1 h, excluding travel, meals, rest and queues.', '滞在目安は$1時間。移動、食事、休憩、待ち時間を除きます。', '예상 체류 $1시간. 이동, 식사, 휴식, 대기 제외.', '预计停留$1小时，不含交通、用餐、休息和排队。'],
+    [/^Dạo Việt ước tính (\d+–\d+) phút; (.+)$/, 'Allow $1 min · $2', '滞在目安$1分 · $2', '예상 체류 $1분 · $2', '预计停留$1分钟 · $2'],
+    [/^Pin tham khảo giữa (.+) và (.+) cách nhau khoảng ([\d.]+) km theo đường thẳng; hãy kiểm tra chặng đường bộ riêng\.$/, 'About $3 km in a straight line between $1 and $2. Check the road route separately.', '$1と$2の直線距離は約$3kmです。道路経路は別途ご確認ください。', '$1 및 $2 사이 직선거리 약 $3km. 도로 경로는 별도로 확인하세요.', '$1与$2的直线距离约为$3公里，请另查公路路线。'],
+    [/^Ngày có thể khá dày: (\d+) điểm, khoảng ([\d.–]+) giờ tại điểm\. Chưa gồm di chuyển, ăn uống, nghỉ, xếp hàng hoặc thời tiết; cân nhắc bớt điểm\.$/, 'Busy day with $1 stops and about $2 h on site. Consider fewer stops to allow for travel, meals, rest, queues and weather.', '$1か所で滞在約$2時間。移動、食事、休憩、待ち時間や天候も考え、立ち寄り先を減らしてみてください。', '$1곳에서 약 $2시간을 보냅니다. 이동, 식사, 휴식, 대기와 날씨를 고려해 일정을 줄여 보세요.', '$1站约停留$2小时。建议减少站点，为交通、用餐、休息、排队和天气变化留出时间。'],
+    [/^(Thác 1 · .+) · NL (.+) \/ TE (.+)$/, '$1 · Adult $2 / Child $3', '$1 · 大人$2 / 子供$3', '$1 · 성인 $2 / 어린이 $3', '$1 · 成人$2 / 儿童$3'],
+    [/^(Thác [13] · .+) · (.+) người lớn \/ (.+) trẻ em(?: · đã gồm vé)?$/, '$1 · Adult $2 / Child $3', '$1 · 大人$2 / 子供$3', '$1 · 성인 $2 / 어린이 $3', '$1 · 成人$2 / 儿童$3'],
+    [/^(.+\.) Giá hiển thị: người lớn (.+); trẻ em (.+)\.$/, '$1 Listed fares for adults $2 and children $3.', '$1 表示価格は大人$2、子供$3です。', '$1 표시 요금은 성인 $2, 어린이 $3입니다.', '$1 标示价格为成人$2、儿童$3。'],
+    [/^Số người theo hạng giá vượt tổng (\d+) khách\. Hãy kiểm tra lại\.$/, 'Check fares. The total exceeds $1 visitors.', '人数が$1名を超えています。ご確認ください。', '인원이 $1명을 초과합니다. 확인하세요.', '人数超过$1人，请核对。'],
+    [/^Vé tham quan Thác 1: (.+)\.$/, 'Falls 1 admission $1.', '第1滝の入場料$1。', '제1폭포 입장료 $1.', '一号瀑布门票$1。'],
+    [/^Vé tham quan Thác 1 (.+) \+ xe trượt (.+) = (.+)\.$/, 'Falls 1 admission $1 + coaster $2 = $3.', '第1滝の入場料$1＋コースター$2＝$3。', '제1폭포 입장료 $1 + 코스터 $2 = $3.', '一号瀑布门票$1 + 滑车$2 = $3。'],
+    [/^Một gói xe trượt Thác 3 đã gồm vé tham quan: (.+) cho nhóm khách được tính\.$/, 'Falls 3 coaster including admission for the selected group $1.', '第3滝のコースターと入場料は選択した人数で$1。', '제3폭포 입장료 포함 코스터 요금 합계 $1.', '三号瀑布滑车含门票，所选人数合计$1。'],
+    [/^(\d+) người lớn, (\d+) trẻ em theo hạng giá$/, 'Adults $1, children $2 by fare', '大人$1名、子供$2名（料金区分）', '요금 기준 성인 $1명, 어린이 $2명', '按票种计算成人$1人、儿童$2人'],
+    [/^(\d+) khách chưa được tính \(không mặc định miễn phí\)$/, '$1 visitors excluded, fares unknown', '$1名分は未計算（無料とは限りません）', '$1명 미계산(무료 여부 미확인)', '$1人未计入，未必免费'],
+    [/^Giá nguồn được đối chiếu (.+); không có ngày hiệu lực công bố\.$/, 'Checked $1. No effective date published.', '確認日$1。適用日の記載なし。', '$1 확인. 적용일 미공개.', '核对日期 $1，未公布生效日期。'],
+    [/^Tìm phòng ở (.+) trên Booking\.com ↗$/, 'Find rooms in $1 on Booking.com ↗', 'Booking.comで$1の宿を探す ↗', 'Booking.com에서 $1 숙소 찾기 ↗', '在 Booking.com 查找$1住宿 ↗'],
+    [/^Tìm khu vực quanh (.+) trên Booking\.com ↗$/, 'Search near $1 on Booking.com ↗', 'Booking.comで$1周辺を検索 ↗', 'Booking.com에서 $1 주변 검색 ↗', '在 Booking.com 搜索$1附近 ↗'],
+    [/^＋ Thêm Ngày (\d+)$/, '＋ Add to day $1', '＋ $1日目に追加', '＋ $1일차에 추가', '＋ 添加到第$1天'],
+    [/^Đã thêm · Ngày (\d+)$/, 'Added · Day $1', '追加済み · $1日目', '추가됨 · $1일차', '已添加 · 第$1天'],
+    [/^(\d+) \/ (\d+) điểm trong bộ lọc$/, '$1 / $2 places match', '$2件中$1件が一致', '$2곳 중 $1곳 일치', '符合条件：$1 / $2'],
+    [/^Nhập số người lớn và trẻ em theo hạng giá; tổng số được tính không vượt quá (\d+) khách trong chuyến đi\.$/, 'Enter adults and children by fare, up to $1 in total.', '券種別に大人と子供の人数を入力してください（計$1名まで）。', '요금별 성인과 어린이 수를 입력하세요. 최대 $1명입니다.', '按票种输入成人及儿童人数，合计不超过$1人。'],
+    [/^(.+) · vị trí tham khảo theo nguồn · dùng cho ước tính chim bay sơ bộ, không phải lối vào\/đường đi chính xác$/, '$1 · Approximate position for straight-line estimates only. Check access.', '$1 · 直線距離の目安です。入口をご確認ください。', '$1 · 직선거리 계산용 참고 위치입니다. 입구를 확인하세요.', '$1 · 仅供估算直线距离，请核实入口。'],
+    [/^Dạo Việt ước tính tại điểm: ([\d–]+) phút · (.+)\. Không gồm đường đi, chờ lượt hoặc ăn uống\.$/, 'Allow $1 min on site · $2. Excludes travel, queues and meals.', '滞在目安$1分 · $2。移動、待ち時間、食事を除きます。', '예상 체류 $1분 · $2. 이동, 대기, 식사 제외.', '预计停留$1分钟 · $2。不含交通、排队和用餐。'],
+    [/^Tổng thời gian tham quan tại điểm ước tính: ([\d,–.]+) giờ cho (\d+\/\d+) điểm\. Ước tính Dạo Việt; chưa gồm di chuyển, ăn uống, nghỉ, xếp hàng hoặc thời tiết\.$/, 'Estimated visits: $1 h for $2 stops. Allow extra time for travel, meals, rest, queues and weather.', '滞在目安：$2か所で$1時間。移動、食事、休憩、待ち時間、天候の影響は別です。', '$2곳 예상 체류 $1시간. 이동, 식사, 휴식, 대기, 날씨는 별도입니다.', '预计$2站共停留$1小时。请另留交通、用餐、休息、排队及天气影响的时间。'],
+    [/^Đã gợi ý lịch (\d+) ngày: giữ (\d+) điểm tự chọn\/đã khoá, thêm (\d+) gợi ý\. (\d+) địa danh chưa xếp vì nhịp\/ngày, thời lượng hoặc lựa chọn vùng\. Cụm gần dùng pin tham khảo; không tính đường bộ hay thời gian di chuyển\.$/, 'Suggestion for $1 days: kept $2, added $3. $4 places left out based on pace, duration or region. Travel time and routes excluded.', '$1日間の提案：$2件を維持、$3件を追加。ペース・日程・地域により$4件は未配置。移動時間・経路は含みません。', '$1일 일정: $2곳 유지, $3곳 추가. 속도, 기간, 지역에 따라 $4곳 제외. 경로와 이동 시간은 별도입니다.', '$1天建议：保留$2站，新增$3站。因节奏、时长或地区未排入$4处。不含路线和交通时间。'],
+    [/^Gợi ý tìm quanh cụm (.+): các pin tham khảo nằm trong ngưỡng 5 km đường thẳng quanh (.+)\. Đây chỉ là ước tính theo đường thẳng, không xác nhận đường bộ, cổng vào hay chỗ nghỉ\.$/, 'Search near $1. Pins are within 5 km of $2 in a straight line. Check routes, entrances and stays.', '$1周辺を検索。$2から直線5km以内です。経路、入口、宿を確認してください。', '$1 주변 검색. $2에서 직선 5km 이내입니다. 도로, 입구, 숙소를 확인하세요.', '搜索$1附近。距$2直线5公里以内，请核实路线、入口和住宿。'],
+    [/^(?:Gợi ý · )?Gần (.+) · cụm (\d+) điểm$/, 'Near $1 · $2 stops', '$1周辺 · $2か所', '$1 근처 · $2곳', '$1附近 · $2站']
+  ];
+
   function byPattern(text) {
     const list = (PATTERNS[lang] || []).concat(MORE_PATTERNS[lang] || []);
     if (!list.length) return undefined;
@@ -341,6 +380,18 @@
       const hit = translateSegment(g);
       return hit === undefined ? g : hit;
     };
+    const column = ['en', 'ja', 'ko', 'zh-Hans'].indexOf(lang) + 1;
+    if (column && document.getElementById('trip-planner')) {
+      for (const row of plannerPatterns) {
+        const match = text.match(row[0]);
+        if (match) return row[column].replace(/\$(\d)/g, (_, i) => {
+          const value = match[i];
+          // The source uses vi-VN decimals for hour ranges. Keep prices untouched.
+          if (/^\d+(?:,\d+)?–\d+(?:,\d+)?$/.test(value)) return value.replaceAll(',', '.');
+          return fill(value);
+        });
+      }
+    }
     for (const [re, out] of list) {
       const m = text.match(re);
       if (m) return out.replace(/\$(\d)/g, (w, i) => fill(m[Number(i)] || ''));
@@ -358,13 +409,19 @@
       const inner = translateSegment(numbered[2]);
       if (inner !== undefined) return numbered[1] + inner;
     }
+    if (source.includes(' · ')) {
+      const parts = source.split(' · ');
+      const mapped = parts.map(part => dictLookup(part));
+      if (mapped.every(part => part !== undefined)) return mapped.join(' · ');
+    }
     const pat = byPattern(source);
     if (pat !== undefined) return pat;
     const counted = /^(.+?)\s*\((\d+)\)$/.exec(source);
     const countedLabel = counted ? translateSegment(counted[1]) : undefined;
     if (counted && countedLabel !== undefined) return countedLabel + ' (' + counted[2] + ')';
     const stacked = /^(.+?)\n(\d+)$/.exec(source);
-    if (stacked && d[stacked[1]] !== undefined) return d[stacked[1]] + '\n' + stacked[2];
+    const label = stacked && dictLookup(stacked[1]);
+    if (stacked && label !== undefined) return label + '\n' + stacked[2];
     return undefined;
   }
 
@@ -384,7 +441,7 @@
     const raw = node.nodeValue;
     if (!raw) return;
     const trimmed = raw.trim();
-    if (!trimmed || trimmed.length > 240) return;
+    if (!trimmed || trimmed.length > 600) return;
     const hit = lookup(trimmed);
     if (hit === undefined) return;
     if (!textOrigin.has(node)) textOrigin.set(node, raw);
@@ -401,7 +458,7 @@
       const value = el.getAttribute && el.getAttribute(attr);
       if (!value) return;
       const hit = lookup(value.trim());
-      if (hit === undefined) return;
+      if (hit === undefined || hit === value) return;
       let box = attrOrigin.get(el);
       if (!box) { box = {}; attrOrigin.set(el, box); }
       if (!(attr in box)) box[attr] = value;
@@ -411,6 +468,7 @@
 
   function walk(root) {
     if (!root) return;
+    if (root.parentElement?.closest('[data-dv-raw], pre, textarea, [contenteditable]')) return;
     if (root.nodeType === 3) { translateText(root); return; }
     if (root.nodeType !== 1 && root.nodeType !== 9 && root.nodeType !== 11) return;
     if (root.nodeType === 1) {
@@ -458,6 +516,11 @@
   function restore() {
     // Trả toàn bộ câu đã dịch về tiếng Việt trước khi đổi ngôn ngữ.
     const doc = document;
+    const description = doc.querySelector('meta[name="description"]');
+    if (description && attrOrigin.has(description)) {
+      description.content = attrOrigin.get(description).content;
+      attrOrigin.delete(description);
+    }
     const walker = doc.createTreeWalker(doc.body || doc.documentElement, NodeFilter.SHOW_TEXT, null);
     let node = walker.nextNode();
     while (node) {
@@ -512,6 +575,24 @@
     document.title = hit !== undefined ? hit : placeTitle(source);
   }
 
+  // Reuse detail translations only for readers who need them in the planner.
+  const interfaceScript = document.currentScript;
+  let loadingGuidance = false;
+  function loadGuidance() {
+    if (!interfaceScript || window.DV_PLACE_CONTENT || loadingGuidance ||
+        !document.getElementById('trip-planner')) return;
+    loadingGuidance = true;
+    const script = document.createElement('script');
+    script.src = new URL('../data/place-content.js?v=20261221-longdinh1', interfaceScript.src).href;
+    script.onload = () => {
+      loadingGuidance = false;
+      if (lang !== 'vi') document.querySelectorAll('.stop-guidance-details').forEach(walk);
+    };
+    // Leave the original guidance and source links available if offline.
+    script.onerror = () => { loadingGuidance = false; script.remove(); };
+    document.head.appendChild(script);
+  }
+
   function apply(next) {
     if (applying) return;
     applying = true;
@@ -521,6 +602,7 @@
     document.documentElement.setAttribute('data-lang', next);
     loadFont(next === 'vi' ? '' : next);
     if (next !== 'vi') {
+      loadGuidance();
       if (titleOrigin.value === null) titleOrigin.value = document.title;
       const titleHit = dict()[titleOrigin.value];
       if (titleHit !== undefined) document.title = titleHit;
@@ -532,7 +614,10 @@
       if (desc) {
         const value = desc.getAttribute('content') || '';
         const hit = dict()[value.trim()];
-        if (hit !== undefined) desc.setAttribute('content', hit);
+        if (hit !== undefined) {
+          attrOrigin.set(desc, { content: value });
+          desc.content = hit;
+        }
       }
     } else if (titleOrigin.value !== null) {
       document.title = titleOrigin.value;
@@ -578,7 +663,7 @@
       const url = new URL(location.href);
       if (value === 'vi') url.searchParams.delete('lang');
       else url.searchParams.set('lang', value);
-      history.replaceState(null, '', url.href);
+      history.replaceState(history.state, '', url.href);
       apply(value);
     });
     label.append(icon, select);
@@ -595,7 +680,7 @@
         record.addedNodes.forEach((node) => {
           if (node.nodeType === 1 || node.nodeType === 3) walk(node);
         });
-        if (record.type === 'characterData' && record.target.nodeType === 3) translateText(record.target);
+        if (record.type === 'characterData') walk(record.target);
         if (record.type === 'attributes' && record.target.nodeType === 1) translateAttrs(record.target);
       });
       applying = false;

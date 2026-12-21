@@ -23,7 +23,8 @@
       var on = j === best;
       buttons[j].classList.toggle('active', on);
       // Trạng thái hiện tại phải được thông báo cho trình đọc màn hình, không chỉ bằng màu.
-      buttons[j].setAttribute('aria-current', on ? 'step' : 'false');
+      var state = on ? 'step' : 'false';
+      if (buttons[j].getAttribute('aria-current') !== state) buttons[j].setAttribute('aria-current', state);
     }
     return best;
   }
@@ -75,6 +76,9 @@
 
   var canvas = document.getElementById('scene3d');
   var renderer;
+  // A stationary reduced-motion view only needs a new frame when its inputs change.
+  var needsRender = true;
+  canvas.addEventListener('webglcontextrestored', function () { needsRender = true; });
   try {
     renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: !IS_LOW, alpha: true, powerPreference: 'high-performance' });
   } catch (e) {
@@ -120,37 +124,6 @@
   moon.position.set(12, 24, 10);
   scene.add(moon);
 
-  /* ---------- Mặt đất + vệt sáng dẫn đường ---------- */
-  // Texture nhiễu nhẹ cho mặt đất bớt phẳng
-  /* (không dùng nữa — nền là ảnh thật) */
-  function groundTexture() {
-    var c = document.createElement('canvas');
-    c.width = c.height = 128;
-    var ctx = c.getContext('2d');
-    ctx.fillStyle = '#101c36';
-    ctx.fillRect(0, 0, 128, 128);
-    for (var i = 0; i < 4200; i++) {
-      var g = Math.random();
-      ctx.fillStyle = 'rgba(' + (16 + g * 14) + ',' + (28 + g * 18) + ',' + (52 + g * 26) + ',0.4)';
-      ctx.fillRect(Math.random() * 128, Math.random() * 128, 2, 2);
-    }
-    var tex = new THREE.CanvasTexture(c);
-    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-    tex.repeat.set(46, 130);
-    return tex;
-  }
-
-  /* Mặt đất + vệt sáng dẫn đường: đã bỏ.
-     Nền giờ là ảnh bình minh thật phủ toàn màn hình (css/style.css), nên tấm
-     mặt đất phẳng màu xanh đậm tạo một đường cắt ngang rất giả ở giữa khung hình.
-     Bỏ đi thì ảnh thật hiện ra liền mạch, chỉ còn sương và cánh hoa bay phía trước. */
-  // (hàm groundTexture() bên trên được giữ lại nhưng không còn dùng — xem ghi chú dưới)
-
-  /* ---------- Cây cối mô hình 3D đã bỏ ----------
-     Trước đây hai bên đường có rừng thông low-poly + bụi cây + núi nón của Three.js.
-     Chúng nằm ngay sau khung ảnh địa danh nên trông giả khi đặt cạnh ảnh thật.
-     Nay cảnh nền là ảnh bình minh Đà Lạt thật (xem #scene3d trong css/style.css),
-     chỉ còn mặt đất, vệt sáng dẫn đường, sương và cánh hoa để giữ cảm giác bay. */
   /* ---------- Texture tròn mềm (sao, cánh hoa, sương) ---------- */
   function softCircleTexture() {
     var c = document.createElement('canvas');
@@ -284,13 +257,15 @@
   }
   function textureSettled() {
     texturesSettled++;
+    needsRender = true;
+    if (loaderClosed) return;
     var pct = texturesPending ? Math.round((texturesSettled / texturesPending) * 100) : 100;
     loaderFill.style.width = pct + '%';
     loaderText.textContent = 'Đang chuẩn bị hành trình… ' + pct + '%';
     if (texturesSettled >= texturesPending) closeLoader();
   }
-  // Nếu một ảnh treo (mạng chậm, tệp lỗi) thì vẫn mở trang sau 12 giây, không giam người đọc ở màn hình chờ.
-  setTimeout(closeLoader, 12000);
+  // The first screen is usable while nearby frames finish loading.
+  setTimeout(closeLoader, reduceMotion ? 0 : 600);
 
   var textureLoader = new THREE.TextureLoader();
   var frameAnisotropy = Math.min(renderer.capabilities.getMaxAnisotropy(), IS_LOW ? 2 : 4);
@@ -356,7 +331,7 @@
     return src === lm.main ? img : null;
   }
 
-  LANDMARKS.forEach(function (lm, i) {
+  function loadLandmark(lm, i) {
     // Khung ảnh Thung lũng Tình Yêu giữ nhỏ hơn để không phóng ảnh nguồn quá mức.
     var isLoveValley = lm.id === 'thunglungtinhyeu';
     var mainImg = cardImageFor(lm);
@@ -388,20 +363,37 @@
         scene.add(f);
       });
     }
-  });
+  }
+
+  /* Fetch the current view and its neighbours. Direct links and backwards
+     scrolling use the same path. Each frame is requested at most once. */
+  var requestedFrames = new Set();
+  var nearbyStop = -1;
+  function loadNearby(position) {
+    var centre = Math.round(position);
+    if (centre === nearbyStop) return;
+    nearbyStop = centre;
+    [centre, centre + 1, centre - 1, centre + 2, centre - 2].forEach(function (stop) {
+      if (stop < 1 || stop > LANDMARKS.length + 1 || requestedFrames.has(stop)) return;
+      requestedFrames.add(stop);
+      if (stop === LANDMARKS.length + 1) loadEndFrame();
+      else loadLandmark(LANDMARKS[stop - 1], stop - 1);
+    });
+  }
 
   /* Khung ảnh lớn ở cuối hành trình (nền cho phần mẹo du lịch) */
   var lastZ = frameZ(LANDMARKS.length - 1);
-  texturesPending++;
-  frameTexture('images/detail-secondary-2/langbiang.webp', null, function (tex) {
-    if (!tex) return;
-    var f = makeFrame(tex, 14, 8, 0xf6c453);
-    f.position.set(0, 3.4, lastZ - 24);
-    f.userData.lmIndex = LANDMARKS.length + 1;   // khung lớn ứng với phần "mẹo du lịch"
-    scene.add(f);
-  });
-  if (texturesPending === 0) closeLoader();
-
+  function loadEndFrame() {
+    texturesPending++;
+    frameTexture('images/detail-secondary-2/langbiang.webp', null, function (tex) {
+      if (!tex) return;
+      var f = makeFrame(tex, 14, 8, 0xf6c453);
+      f.position.set(0, 3.4, lastZ - 24);
+      f.userData.lmIndex = LANDMARKS.length + 1;   // khung lớn ứng với phần "mẹo du lịch"
+      scene.add(f);
+    });
+  }
+  loadNearby(0);
   /* ---------- Các điểm dừng của camera ---------- */
   var stops = [];
   stops.push({ pos: new THREE.Vector3(0, 5.2, 9), look: new THREE.Vector3(0, IS_LOW ? 1.4 : 2.2, -16) }); // mở đầu
@@ -629,6 +621,7 @@
     camera.aspect = lastW / lastH;
     camera.updateProjectionMatrix();
     renderer.setSize(lastW, lastH);
+    needsRender = true;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, IS_LOW ? 1 : 2));
     computeAnchors();
   }
@@ -676,6 +669,7 @@
     }
     // Đứng hơi lùi về phía sau rồi trượt tới mốc thật: cảm giác "đáp xuống" rất ngắn
     camF = reduceMotion ? idx : idx - 0.35;
+    needsRender = true;
     pathPos(camF, posCur);
     pathLook(camF, lookCur);
     camera.position.copy(posCur);
@@ -709,6 +703,8 @@
 
     /* ---- Camera bám theo vị trí cuộn ---- */
     var targetF = Math.max(0, Math.min(stops.length - 1, continuousFloat()));
+    loadNearby(targetF);
+    if (reduceMotion && !needsRender && targetF === camF) return;
 
     /* Một "chuyến bay" duy nhất, luôn hướng tới vị trí cuộn MỚI NHẤT:
        - Làm mượt theo hằng số thời gian CAM_TAU (chậm, đều, không phụ thuộc fps).
@@ -805,6 +801,7 @@
       }
       var op = near * idxFade;
       if (op < 0.004) op = 0;
+      pn.group.visible = op > 0;
       if (Math.abs(op - pn.last) > 0.02) {
         pn.last = op;
         for (var mi = 0; mi < pn.mats.length; mi++) pn.mats[mi].opacity = op;
@@ -815,6 +812,12 @@
     if (!reduceMotion) stars.rotation.y = t * 0.005;
 
     renderer.render(scene, camera);
+    needsRender = !reduceMotion;
+    if (reduceMotion && texturesSettled === texturesPending) {
+      canvas.dataset.renderedStop = String(nearbyStop);
+    } else if ('renderedStop' in canvas.dataset) {
+      delete canvas.dataset.renderedStop;
+    }
   }
   animate();
 })();
