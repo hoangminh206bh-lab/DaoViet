@@ -30,18 +30,18 @@ function guide(query, mutate) {
 
 const data=guide('?lang=en').ctx;
 const destinations=[...data.DA_LAT_DETAILS.map(p=>({region:'dalat',id:p.id})),...data.DAO_VIET_VUNG_TAU.VUNG_TAU_DATA.places.map(p=>({region:'vung-tau',id:p.id}))];
-assert.equal(destinations.length,38);
+assert.equal(destinations.length,39);
 let checks=0;
 for(const lang of ['en','ja','ko','zh-Hans']){
   const home=guide('?lang='+lang);
   assert.ok(home.main.includes(home.ctx.DV_INTERNATIONAL.ui[lang].title),lang+' home');
-  assert.match(home.main,/ · 22/);assert.match(home.main,/ · 16/);
+  assert.match(home.main,/ · 23/);assert.match(home.main,/ · 16/);
   assert.match(home.footer,/index\.html\?lang=vi/);
-  for(const [region,count] of [['dalat',22],['vung-tau',16]]) {
+  for(const [region,count] of [['dalat',23],['vung-tau',16]]) {
     const list=guide('?lang='+lang+'&region='+region);
     assert.equal((list.grid.match(/class="intl-card"/g)||[]).length,count,lang+' list '+region);
-    /* Đợt 12: hai điểm mới chờ khung hình CC BY nên chưa có ảnh trên thẻ. */
-    const pending = region==='vung-tau' ? 2 : 0;
+    /* Đợt 12: ba điểm dẫn link ảnh gốc thay vì lưu tệp nên chưa có ảnh trên thẻ. */
+    const pending = region==='vung-tau' ? 2 : 1;
     assert.equal((list.grid.match(/<img /g)||[]).length,count-pending,lang+' cards with photos '+region);
   }
   for(const p of destinations){
@@ -49,7 +49,7 @@ for(const lang of ['en','ja','ko','zh-Hans']){
     const title=page.ctx.DV_INTERNATIONAL.places[p.id][lang][0];
     assert.equal(page.ctx.document.title,title+' | Dạo Việt',lang+' '+p.id);
     assert.ok(page.main.includes('lap-ke-hoach.html?add='+encodeURIComponent(p.region+':'+p.id)),p.id+' planner handoff');
-    if(!['cho-xom-luoi','aqua-adventure'].includes(p.id)) assert.ok(page.main.includes('<img '),p.id+' guide image');
+    if(!['cho-xom-luoi','aqua-adventure','bao-tang-tra-long-dinh'].includes(p.id)) assert.ok(page.main.includes('<img '),p.id+' guide image');
     assert.ok(page.main.includes('dia-danh/'+p.region+'/'+p.id+'.html?lang=vi'),p.id+' original language link');
     checks++;
   }

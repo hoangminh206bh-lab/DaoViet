@@ -21,15 +21,18 @@ for (const file of ['data/dalat.js', 'data/vung-tau.js', 'js/home-catalog.js']) 
 const catalog = browserWindow.DAO_VIET_HOME_CATALOG;
 assert.ok(catalog.isReady(), 'existing region scripts should satisfy the catalog without reloading');
 const places = Array.from(catalog.getPlaces());
-assert.equal(places.length, 38);
+assert.equal(places.length, 39);
 assert.deepEqual(Array.from(catalog.regionIds), REGION_IDS);
-assert.equal(places.filter((place) => place.regionId === 'dalat').length, 22);
+assert.equal(places.filter((place) => place.regionId === 'dalat').length, 23);
 assert.equal(places.filter((place) => place.regionId === 'vung-tau').length, 16);
-/* Đợt 12: hai điểm mới chờ khung hình CC BY do chủ dự án bàn giao. */
-const PENDING_PHOTO = new Set(['cho-xom-luoi', 'aqua-adventure']);
+/* Đợt 12: ba điểm chưa lưu tệp ảnh (nguồn chưa xác nhận quyền đăng lại) — bắt buộc có link ảnh gốc. */
+const PENDING_PHOTO = new Set(['cho-xom-luoi', 'aqua-adventure', 'bao-tang-tra-long-dinh']);
 for (const place of places) {
   assert.ok(place.recommendationReason, `${place.key} should expose its own reason`);
-  if (!PENDING_PHOTO.has(place.id)) {
+  if (PENDING_PHOTO.has(place.id)) {
+    assert.ok(place.photoReference?.url && /^https:\/\//.test(place.photoReference.url),
+      `${place.key} should point to the photo's original page`);
+  } else {
     assert.ok(place.image?.file && place.image?.sourceUrl, `${place.key} should use a credited approved image`);
     assert.ok(fs.existsSync(path.join(ROOT, place.image.file)), `${place.key} image file should exist`);
   }

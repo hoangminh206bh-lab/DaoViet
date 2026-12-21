@@ -26,7 +26,7 @@ assert.match(css, /\.personalization-actions\s*,\s*\.personal-view-actions\s*,\s
   'action rows should be allowed to wrap rather than overflow narrow cards');
 assert.match(css, /@media\s*\(max-width:\s*599px\)[\s\S]*?\.personal-card-actions\s*>\s*\*\s*\{\s*flex:\s*1\s+1\s+120px;/s,
   'card actions should retain a wrapping, touch-friendly layout on small screens');
-assert.match(homepage, /css\/personalization\.css\?v=20261220-tiers1/,
+assert.match(homepage, /css\/personalization\.css\?v=20261221-longdinh1/,
   'the personalization stylesheet must use the current cache key (two-tier results + card layout)');
 
 console.log('PASS: personalized card flex layout, clipped card boundary, wrapping actions, and CSS cache-bust.');

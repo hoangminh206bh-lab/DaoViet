@@ -2182,6 +2182,7 @@
             }
           }
         ],
+        "photoReferenceId": "hcm_cho_xom_luoi",
         "media": [],
         "sources": [
           "osm_cho_xom_luoi",
@@ -2193,7 +2194,7 @@
         "verification": {
           "status": "editorial_research",
           "checkedOn": "2026-12-18",
-          "note": "Toạ độ là điểm tham khảo của khu chợ theo OSM; ảnh là khung hình từ video CC BY năm 2019, không phải hiện trạng hôm nay."
+          "note": "Toạ độ là điểm tham khảo của khu chợ theo OSM. Ảnh minh hoạ dẫn tới trang gốc của cổng du lịch thành phố, không sao chép vào repo."
         },
         "interests": [
           "am-thuc"
@@ -2302,6 +2303,7 @@
             }
           }
         ],
+        "photoReferenceId": "sungroup_khai_truong_2026",
         "media": [],
         "sources": [
           "sunworld_vung_tau",
@@ -2314,7 +2316,7 @@
         "verification": {
           "status": "editorial_research",
           "checkedOn": "2026-12-18",
-          "note": "Toạ độ là điểm tham khảo của khu công viên; ảnh là khung hình từ hai video CC BY của kênh Dong-Ta, không phải ảnh quảng cáo."
+          "note": "Toạ độ là điểm tham khảo của khu công viên. Ảnh minh hoạ dẫn tới bài công bố của Sun Group, không sao chép vào repo."
         },
         "interests": [
           "phieu-luu"
@@ -3135,7 +3137,7 @@
         "publisher": "hello.hochiminhcity.gov.vn",
         "url": "https://hello.hochiminhcity.gov.vn/vi/discover/cho-hai-san-xom-luoi",
         "checkedOn": "2026-12-18",
-        "scope": "Vị trí khu chợ trong nội đô và việc mua, chế biến hải sản tại chợ."
+        "scope": "Vị trí khu chợ trong nội đô, việc mua và chế biến hải sản tại chợ; trang có ảnh thực địa dùng làm ảnh tham chiếu."
       },
       {
         "id": "hdnd_cho_xom_luoi",
@@ -3183,7 +3185,7 @@
         "publisher": "sungroup.com.vn",
         "url": "https://sungroup.com.vn/tin-tuc/cong-vien-dat-ky-luc-the-gioi-cua-sun-group-chinh-thuc-khai-truong-tai-vung-tau-9751",
         "checkedOn": "2026-12-18",
-        "scope": "Ngày khai trương 12/02/2026 và quy mô khu công viên nước."
+        "scope": "Ngày khai trương 12/02/2026, quy mô khu công viên nước và bộ ảnh do Sun Group công bố (dùng làm ảnh tham chiếu)."
       },
       {
         "id": "sunworld_lich_van_hanh_2026",

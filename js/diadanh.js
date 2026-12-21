@@ -166,6 +166,15 @@
   var plannerUrl = new URL('lap-ke-hoach.html', document.baseURI);
   plannerUrl.searchParams.set('add', 'dalat:' + entry.id);
   var plannerLinkMarkup = '<a class="dv-detail-plan" href="' + escapeHtml(plannerUrl.href) + '">Thêm vào kế hoạch <span aria-hidden="true">→</span></a>';
+  /* Địa danh chưa có ảnh đủ quyền: không dựng <img> rỗng, chỉ dẫn tới trang ảnh gốc. */
+  var heroMarkup = entry.image
+    ? '<figure class="hero-image dv-detail-image"><img src="' + escapeHtml(entry.image) + '" alt="' + escapeHtml(entry.imageAlt) + '" width="' + escapeHtml(entry.imageWidth || 1000) + '" height="' + escapeHtml(entry.imageHeight || 562) + '" fetchpriority="high" decoding="async">' + heroCaption + '</figure>'
+    : '';
+  var photoRef = entry.photoReference;
+  if (!heroMarkup && photoRef && typeof photoRef.url === 'string' && /^https:\/\//.test(photoRef.url)) {
+    /* Tách nhãn và tiêu đề thành nút văn bản riêng để bộ dịch theo nguyên câu đổi được cả hai. */
+    heroMarkup = '<p class="dv-photo-reference" id="dv-photo-reference"><span class="dv-photo-ref-label">Xem ảnh tại nguồn</span>: <a href="' + escapeHtml(photoRef.url) + '" target="_blank" rel="noopener noreferrer"><span class="dv-photo-ref-title">' + escapeHtml(photoRef.title || 'Ảnh tham chiếu') + '</span><span class="dv-photo-ref-publisher"> · ' + escapeHtml(photoRef.publisher || '') + '</span></a></p>';
+  }
   var secondaryImages = [1, 2].map(function (number) {
     var suffix = number === 1 ? '' : '2';
     var imagePath = entry['secondaryImage' + suffix];
@@ -180,7 +189,7 @@
     '<header class="detail-hero dv-detail-hero"><div class="hero-copy dv-detail-copy"><p class="eyebrow dv-detail-eyebrow">' + escapeHtml(entry.category) + '</p><h1 class="dv-detail-heading">' + escapeHtml(entry.name) + '</h1>' +
     '<p class="lede dv-detail-lede">' + escapeHtml(entry.lead) + '</p>' + factsMarkup + '<div class="dv-detail-actions">' + plannerLinkMarkup + favoriteMarkup + '</div>' +
     '<div class="dv-detail-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(entry.name + ', Đà Lạt, Lâm Đồng') + '" target="_blank" rel="noopener">Tìm trên bản đồ ↗</a>' + (entry.tour === false ? '<a href="dalat.html#dia-danh">Xem trong danh mục Đà Lạt →</a>' : '<a href="dalat-3d.html#' + entry.stop + '">Xem địa danh này trong 3D →</a>') + '</div></div>' +
-    '<figure class="hero-image dv-detail-image"><img src="' + escapeHtml(entry.image) + '" alt="' + escapeHtml(entry.imageAlt) + '" width="' + escapeHtml(entry.imageWidth || 1000) + '" height="' + escapeHtml(entry.imageHeight || 562) + '" fetchpriority="high" decoding="async">' + heroCaption + '</figure></header>' +
+    heroMarkup + '</header>' +
     (practical && typeof practical.text === 'string' && practical.text.trim() ? '<section class="dv-practical"><h2>Thông tin tham quan</h2><p>' + escapeHtml(practical.text) + '</p></section>' : '') +
     (typeof entry.experienceNote === 'string' && entry.experienceNote.trim() ? '<section class="experience-note" aria-label="Gợi ý trải nghiệm của Dạo Việt"><h2>Gợi ý trải nghiệm của Dạo Việt</h2><p>' + escapeHtml(entry.experienceNote) + '</p></section>' : '') +
     secondaryGallery +

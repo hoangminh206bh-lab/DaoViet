@@ -311,6 +311,13 @@ window.DV_INTERNATIONAL = {
       'zh-Hans':['松咖啡','位于大叻市中心 Hòa Bình 街区、距市场不远的滴漏咖啡馆。','营业时间与价格常有变动，请到店询问；该街区傍晚人多。'],
       ko:['뚱 커피','달랏 중심 호아빈 구역, 시장에서 걸어갈 수 있는 핀 커피 카페입니다.','영업시간과 가격은 변동이 있으니 매장에서 확인하세요. 저녁에는 이 구역이 붐빕니다.'],
       ja:['トゥン・コーヒー','ダラット中心部ホアビン地区、市場から歩けるフィンコーヒーの店です。','営業時間と価格は変わるため店で確認を。夕方はこの地区が混み合います。']
+    },
+    'bao-tang-tra-long-dinh':{
+      vi: ["Bảo tàng Trà Long Đỉnh"],
+      en:['Long Dinh Tea Museum','A tea museum in Phát Chi village, Trạm Hành commune, about 20 km from the centre towards Cầu Đất, with roughly 200 objects, a sample tea garden and a tasting area.','Packages, hours and prices are set by the operator; check before you go. The museum is well outside the walkable centre.'],
+      'zh-Hans':['Long Dinh 茶博物馆','位于 Trạm Hành 乡 Phát Chi 村，沿 Cầu Đất 方向距市中心约 20 公里，陈列约 200 件实物，并设有品种茶园与品茶区。','套票、开放时间与价格由运营方公布，出发前请确认；地点远离步行可达的市中心。'],
+      ko:['Long Dinh 차 박물관','짬하인 촌 Phát Chi 마을에 있으며 Cầu Đất 방면으로 중심가에서 약 20km 떨어져 있습니다. 약 200점의 유물과 품종 차밭, 시음 공간이 있습니다.','프로그램과 운영 시간, 가격은 운영사가 정하므로 방문 전에 확인하세요. 걸어서 갈 수 있는 중심가에서 꽤 멉니다.'],
+      ja:['Long Dinh 茶博物館','チャムハイン社 Phát Chi 村にあり、Cầu Đất 方向へ中心部から約20km。約200点の資料と品種茶园、試飲スペースがあります。','プラン・時間・料金は運営者が定めるため訪問前に確認を。歩ける中心部からはかなり離れています。']
     }
   }
 };

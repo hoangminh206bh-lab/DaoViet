@@ -209,8 +209,29 @@
     return link;
   }
 
+  /* Địa danh chưa có tệp ảnh đủ quyền: thay khung ảnh bằng liên kết tới bài ảnh gốc,
+     vẫn giữ dòng ghi nguồn để người đọc biết ảnh đến từ đâu. */
+  function makeReferenceFigure(place) {
+    var ref = place.photoReference;
+    if (!ref || typeof ref.url !== 'string' || ref.url.indexOf('https://') !== 0) return null;
+    var figure = document.createElement('figure');
+    figure.className = 'personal-card-figure personal-card-figure-reference';
+    var link = document.createElement('a');
+    link.className = 'personal-card-image-link personal-card-image-link-reference';
+    link.href = ref.url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = 'Xem ảnh tại nguồn ↗';
+    figure.appendChild(link);
+    var caption = document.createElement('figcaption');
+    caption.appendChild(document.createTextNode('Ảnh: '));
+    addExternalLink(caption, ref.publisher || ref.title || 'Nguồn ảnh', ref.url);
+    figure.appendChild(caption);
+    return figure;
+  }
+
   function makeImageFigure(place) {
-    if (!place.image || !place.image.file) return null;
+    if (!place.image || !place.image.file) return makeReferenceFigure(place);
     var figure = document.createElement('figure');
     figure.className = 'personal-card-figure';
     var imageLink = document.createElement('a');

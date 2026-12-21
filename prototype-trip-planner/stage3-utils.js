@@ -37,6 +37,7 @@
     'dalat:chodem': { visitMinutes: [60, 120], recommendedTime: 'Buổi tối; thống nhất điểm hẹn nếu đi nhóm', effort: 'Nhẹ' },
     'dalat:ca-phe-tung': { visitMinutes: [30, 60], recommendedTime: 'Chiều tối; hỏi giờ mở cửa ngay tại quán', effort: 'Nhẹ' },
     'dalat:bao-tang-lam-dong': { visitMinutes: [60, 90], recommendedTime: 'Ban ngày, trong giờ mở cửa của bảo tàng; hỏi quầy vé trước', effort: 'Nhẹ' },
+    'dalat:bao-tang-tra-long-dinh': { visitMinutes: [90, 180], recommendedTime: 'Ban ngày, trong giờ mở cửa của bảo tàng; xác nhận gói và giờ trước khi đi', effort: 'Nhẹ' },
     'dalat:cap-treo-da-lat': { visitMinutes: [90, 150], recommendedTime: 'Sáng sớm hoặc đầu giờ chiều khi trời quang; hỏi giờ chạy trước', effort: 'Vừa' },
     'vung-tau:bai-sau': { visitMinutes: [60, 120], recommendedTime: 'Sáng sớm hoặc chiều muộn; xem cờ cứu hộ trước khi xuống nước', effort: 'Nhẹ' },
     'vung-tau:thap-quang-truong-tam-thang': { visitMinutes: [30, 60], recommendedTime: 'Chiều muộn, nếu quảng trường đang mở', effort: 'Nhẹ' },

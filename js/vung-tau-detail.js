@@ -108,8 +108,18 @@ function setMetaDescription(value) {
     link.href = photoRef.url;
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
-    link.textContent = photoRef.title + ' · ' + photoRef.publisher;
-    wrapper.append('Xem ảnh tại nguồn: ', link);
+    const titleSpan = document.createElement('span');
+    titleSpan.className = 'dv-photo-ref-title';
+    titleSpan.textContent = photoRef.title;
+    const publisherSpan = document.createElement('span');
+    publisherSpan.className = 'dv-photo-ref-publisher';
+    publisherSpan.textContent = ' · ' + photoRef.publisher;
+    link.textContent = '';
+    link.append(titleSpan, publisherSpan);
+    const labelSpan = document.createElement('span');
+    labelSpan.className = 'dv-photo-ref-label';
+    labelSpan.textContent = 'Xem ảnh tại nguồn';
+    wrapper.append(labelSpan, ': ', link);
     wrapper.hidden = false;
   }
 

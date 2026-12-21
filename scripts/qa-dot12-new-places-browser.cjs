@@ -1,5 +1,5 @@
-/* Kiểm thử trình duyệt cho hai địa danh Vũng Tàu mới của đợt 12
- * (Chợ Xóm Lưới, Sun World Vũng Tàu Aqua Adventure).
+/* Kiểm thử trình duyệt cho ba địa danh mới của đợt 12
+ * (Chợ Xóm Lưới, Sun World Vũng Tàu Aqua Adventure ở Vũng Tàu; Bảo tàng Trà Long Đỉnh ở Đà Lạt).
  *
  * Mở thật trang chi tiết ở cả năm ngôn ngữ, hai bề rộng, rồi kiểm tra: tên, mở bài,
  * điểm khác biệt, gợi ý trải nghiệm, lưu ý chuẩn bị, thông tin và địa chỉ đều đã dịch;
@@ -25,10 +25,29 @@ vm.runInContext(fs.readFileSync(path.join(root, 'data/international-guide.js'), 
 const pack = context.window.DV_PLACE_CONTENT;
 const intl = context.window.DV_INTERNATIONAL;
 const { VUNG_TAU_DATA: data } = require(path.join(root, 'data', 'vung-tau.js'));
-
 const IDS = ['cho-xom-luoi', 'aqua-adventure'];
 const langs = ['en', 'zh-Hans', 'ko', 'ja'];
 assert.equal(data.places.length, 16, 'Vũng Tàu đủ 16 địa danh');
+const dalatContext = { window: {} };
+vm.createContext(dalatContext);
+vm.runInContext(fs.readFileSync(path.join(root, 'data/dalat.js'), 'utf8'), dalatContext, { filename: 'data/dalat.js' });
+const longDinh = dalatContext.window.DA_LAT_DETAILS.find(place => place.id === 'bao-tang-tra-long-dinh');
+assert(longDinh, 'Đà Lạt phải có Bảo tàng Trà Long Đỉnh');
+const PHOTO_LABELS = {
+  en: 'See the photo at its source', 'zh-Hans': '在原出处查看照片',
+  ko: '원문에서 사진 보기', ja: '元のページで写真を見る'
+};
+const longDinhStrings = [longDinh.name, longDinh.category, longDinh.subtitle, longDinh.lead,
+  longDinh.recommendationReason, longDinh.experienceNote, ...longDinh.facts,
+  ...longDinh.sections.filter(section => section.kind !== 'sources').flatMap(section => [section.title, section.text]),
+  longDinh.photoReference.title];
+for (const lang of langs) {
+  assert(pack['bao-tang-tra-long-dinh'] && pack['bao-tang-tra-long-dinh'][lang], 'thiếu pack dịch Long Đỉnh/' + lang);
+  for (const text of longDinhStrings) {
+    assert(pack['bao-tang-tra-long-dinh'][lang][text], `thiếu bản dịch Long Đỉnh/${lang}: ` + text.slice(0, 48));
+  }
+}
+
 
 const places = IDS.map(id => {
   const place = data.places.find(item => item.id === id);
@@ -132,17 +151,64 @@ const places = IDS.map(id => {
         }
         await page.goto(new URL('index.html?lang=vi', base).href, { waitUntil: 'load' });
         const heroCount = await page.evaluate(() => document.getElementById('hero-place-count')?.textContent.trim());
-        assert.equal(heroCount, '38', `trang chủ ghi tổng 38 địa danh @${width}`);
+        assert.equal(heroCount, '39', `trang chủ ghi tổng 39 địa danh @${width}`);
         const regionMeta = await page.evaluate(() => [...document.querySelectorAll('.journey-meta')].map(node => node.textContent.trim()));
         assert(regionMeta.includes('16 địa danh · 5 nhóm trải nghiệm'), `trang chủ ghi Vũng Tàu 16 địa danh @${width}`);
-        assert(regionMeta.includes('22 địa danh · 4 nhóm trải nghiệm'), `trang chủ ghi Đà Lạt 22 địa danh @${width}`);
+        assert(regionMeta.includes('23 địa danh · 4 nhóm trải nghiệm'), `trang chủ ghi Đà Lạt 23 địa danh @${width}`);
+
+        /* Đà Lạt: Bảo tàng Trà Long Đỉnh phải đủ năm ngôn ngữ, có dòng dẫn ảnh gốc và không có <img> rỗng. */
+        for (const lang of ['vi', ...langs]) {
+          const url = new URL('dia-danh/dalat/bao-tang-tra-long-dinh.html', base);
+          url.searchParams.set('lang', lang);
+          await page.goto(url.href, { waitUntil: 'load' });
+          const wantLd = text => (lang === 'vi' ? text : pack['bao-tang-tra-long-dinh'][lang][text]);
+          await page.waitForFunction(text => document.querySelector('.dv-detail-lede')?.textContent.includes(text),
+            wantLd(longDinh.lead).slice(0, 60), { timeout: 15000 });
+          const ld = await page.evaluate(() => ({
+            h1: document.querySelector('h1')?.textContent.trim() || '',
+            lede: document.querySelector('.dv-detail-lede')?.textContent.trim() || '',
+            note: document.querySelector('.experience-note p')?.textContent.trim() || '',
+            facts: [...document.querySelectorAll('.quick-facts li')].map(node => node.textContent.trim()),
+            headings: [...document.querySelectorAll('.content-grid h2')].map(node => node.textContent.trim()),
+            photoLabel: document.querySelector('#dv-photo-reference .dv-photo-ref-label')?.textContent.trim() || '',
+            photoHref: document.querySelector('#dv-photo-reference a')?.getAttribute('href') || '',
+            emptySrcImages: [...document.images].filter(image => !image.getAttribute('src')).length,
+            imageCount: document.images.length,
+            bodyText: document.body.innerText,
+            scrollWidth: document.documentElement.scrollWidth,
+            clientWidth: document.documentElement.clientWidth
+          }));
+          assert.equal(ld.h1, wantLd(longDinh.name), `tên Long Đỉnh/${lang} @${width}`);
+          assert(ld.lede.includes(wantLd(longDinh.lead)), `mở bài Long Đỉnh/${lang} @${width}`);
+          assert(ld.note.includes(wantLd(longDinh.experienceNote)), `gợi ý Long Đỉnh/${lang} @${width}`);
+          for (const fact of longDinh.facts) {
+            assert(ld.facts.some(text => text.includes(wantLd(fact))), `thông tin Long Đỉnh/${lang} @${width}: ${fact.slice(0, 40)}`);
+          }
+          for (const section of longDinh.sections.filter(item => item.kind !== 'sources')) {
+            assert(ld.headings.includes(wantLd(section.title)), `mục Long Đỉnh/${lang} @${width}: ${section.title}`);
+          }
+          assert.equal(ld.photoLabel, lang === 'vi' ? 'Xem ảnh tại nguồn' : PHOTO_LABELS[lang], `nhãn ảnh gốc Long Đỉnh/${lang} @${width}`);
+          assert.equal(ld.photoHref, longDinh.photoReference.url, `liên kết ảnh gốc Long Đỉnh/${lang} @${width}`);
+          /* Chưa có tệp ảnh đủ quyền: trang không được dựng <img> nào. */
+          assert.equal(ld.imageCount, 0, `không dựng ảnh khi chưa có tệp Long Đỉnh/${lang} @${width}`);
+          assert.equal(ld.emptySrcImages, 0, `ảnh thiếu src Long Đỉnh/${lang} @${width}`);
+          if (lang !== 'vi') {
+            for (const text of longDinhStrings) {
+              assert(!ld.bodyText.includes(text), `còn câu tiếng Việt Long Đỉnh/${lang} @${width}: ${text.slice(0, 40)}`);
+            }
+          }
+          assert(ld.scrollWidth <= ld.clientWidth + 1, `tràn ngang Long Đỉnh/${lang} @${width}`);
+        }
+        await page.goto(new URL('dalat.html', base).href, { waitUntil: 'load' });
+        await page.waitForFunction(() => document.querySelectorAll('#place-list article').length === 23, null, { timeout: 15000 });
+        assert(await page.evaluate(() => Boolean(document.getElementById('diem-bao-tang-tra-long-dinh'))), `danh mục Đà Lạt có thẻ Long Đỉnh @${width}`);
 
         assert.deepEqual(errors, [], `lỗi JavaScript @${width}`);
       } finally {
         await browserContext.close();
       }
     }
-    console.log('PASS: hai địa danh mới (Chợ Xóm Lưới, Aqua Adventure) đủ 5 ngôn ngữ ở 320/390/1366/1920 px: tên, mở bài, gợi ý, lưu ý, thông tin, địa chỉ và nguồn đều dịch đúng, không lọt câu tiếng Việt, không ảnh thiếu nguồn, không tràn ngang, không lỗi JavaScript; danh mục Vũng Tàu 16 thẻ và lọc nhóm đúng.');
+    console.log('PASS: ba địa danh mới (Chợ Xóm Lưới, Aqua Adventure, Bảo tàng Trà Long Đỉnh) đủ 5 ngôn ngữ ở 320/390/1366/1920 px: tên, mở bài, gợi ý, lưu ý, thông tin, địa chỉ và nguồn đều dịch đúng, không lọt câu tiếng Việt, không ảnh thiếu nguồn, không tràn ngang, không lỗi JavaScript; danh mục Vũng Tàu 16 thẻ và lọc nhóm đúng; Long Đỉnh dẫn link ảnh gốc, không dựng <img> rỗng và đủ 23 thẻ Đà Lạt.');
   } finally {
     await browser.close();
   }

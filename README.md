@@ -1,8 +1,8 @@
 # Dạo Việt — Đi chậm, nhìn kỹ từng vùng đất
 
 Website giới thiệu các vùng đất Việt Nam qua trang tổng quan, trang chi tiết và tour 3D.
-Hiện có hai vùng đất: **Đà Lạt** (22 địa danh, 4 nhóm) và **Vũng Tàu** (16 địa danh, 5 nhóm).
-Tổng cộng 38 địa danh; 15 điểm trong tour 3D Đà Lạt và 11 điểm trên bản đồ ảnh Vũng Tàu giữ nguyên. Hà Giang chưa mở.
+Hiện có hai vùng đất: **Đà Lạt** (23 địa danh, 4 nhóm) và **Vũng Tàu** (16 địa danh, 5 nhóm).
+Tổng cộng 39 địa danh; 15 điểm trong tour 3D Đà Lạt và 11 điểm trên bản đồ ảnh Vũng Tàu giữ nguyên. Hà Giang chưa mở.
 
 Website là trang tĩnh HTML/CSS/JavaScript thuần, không có bước đóng gói. Các trang chi tiết
 được sinh từ dữ liệu bằng script; khi đổi dữ liệu cần chạy lại script (xem bên dưới).
@@ -49,8 +49,8 @@ vì tour 3D và dữ liệu được tải bằng JavaScript.
 
 ```bash
 node scripts/check-vung-tau-data.js       # kiểm dữ liệu Vũng Tàu (16 địa danh, nguồn, ghi công)
-node scripts/check-destinations-count.cjs # đếm 38 địa danh và nhóm từ dữ liệu thật
-node scripts/check-personalization-data.cjs # kiểm 38 lý do, ảnh và bảy ID sở thích chung
+node scripts/check-destinations-count.cjs # đếm 39 địa danh và nhóm từ dữ liệu thật
+node scripts/check-personalization-data.cjs # kiểm 39 lý do, ảnh và bảy ID sở thích chung
 node scripts/test-personalization.cjs    # oracle 189 tổ hợp + kiểm lưu trạng thái cục bộ
 node scripts/test-personalization-history.cjs # Back/Forward, reload, menu mobile, yêu thích và focus theo từng entry
 node scripts/test-home-region-fallback.cjs # JS tắt + chặn riêng từng tệp dữ liệu vùng đất
@@ -66,7 +66,7 @@ Sau khi sửa `data/*.js`, chạy `build-destinations.cjs` rồi kiểm tra lạ
 
 ### Gợi ý theo sở thích
 
-`js/personalization-core.js` xếp hạng 38 địa danh theo số sở thích khớp (phép OR, giữ nguyên thứ tự dữ liệu khi bằng điểm).
+`js/personalization-core.js` xếp hạng 39 địa danh theo số sở thích khớp (phép OR, giữ nguyên thứ tự dữ liệu khi bằng điểm).
 Khi chọn **từ hai sở thích trở lên**, `groupByMatchTier` tách kết quả thành hai tầng — khớp đủ mọi sở thích đã chọn và khớp một phần —
 và trang chủ hiện tầng khớp đủ trước, tầng khớp một phần sau (8 thẻ đầu, nút "Xem thêm" mở dần, `aria-expanded` theo trạng thái).
 Kết quả sau khi bấm **Xem gợi ý** là nội dung do JavaScript sinh ra, nên mọi câu ở đó
@@ -92,7 +92,7 @@ mũi tên đổi điểm, pinch/pan không đổi điểm, hover, 5 ngôn ngữ,
 vì ảnh nguồn chưa được phép phát hành, script chèn một ảnh 4000 × 2000 cùng khung qua route interception và không
 ghi tệp ảnh nào vào repo. Chi tiết bàn giao xem `docs/handover/PanoramaV6-TiepNhan-20261220.md`.
 
-`qa-dalat-3d-browser.cjs` kiểm tra tour 3D (15 địa danh, chấm/`aria-current`/bộ chọn, bấm chấm, cuộn tay, phím mũi tên, vuốt cảm ứng, reduced-motion, WebGL và nhánh không WebGL, tắt JavaScript, bốn nhóm, sáu kích thước màn hình). `qa-site-browser.cjs` mở toàn bộ 45 URL trong sitemap ở desktop và mobile, kiểm tra lỗi JavaScript, 404 nội bộ, tràn ngang, planner 38 địa danh, handoff và luồng yêu thích. `qa-detail-i18n-browser.cjs` mở trang chi tiết Cà phê Tùng ở cả năm ngôn ngữ và hai bề rộng, kiểm tra bản dịch tên, dòng dẫn, ba dòng thông tin nhanh, nội dung mục, chú thích ảnh và gợi ý trải nghiệm; khối “Nguồn ảnh & giấy phép” phải ghi Diane Selwyn, CC BY-SA 3.0 kèm liên kết nguồn và liên kết giấy phép; câu gốc tiếng Việt không được lọt vào bản dịch. `qa-bai-truoc-ghe-ve-browser.cjs` kiểm gợi ý “Buổi sớm nhìn ghe về” ở Bãi Trước bằng trình duyệt: 5 ngôn ngữ × 2 bề rộng, trích dẫn nguồn SGGP, ảnh chính không đổi, không thêm ảnh và không còn câu tiếng Việt trên bản dịch. Kết quả kiểm thử tĩnh không thay thế các script này.
+`qa-dalat-3d-browser.cjs` kiểm tra tour 3D (15 địa danh, chấm/`aria-current`/bộ chọn, bấm chấm, cuộn tay, phím mũi tên, vuốt cảm ứng, reduced-motion, WebGL và nhánh không WebGL, tắt JavaScript, bốn nhóm, sáu kích thước màn hình). `qa-site-browser.cjs` mở toàn bộ 46 URL trong sitemap ở desktop và mobile, kiểm tra lỗi JavaScript, 404 nội bộ, tràn ngang, planner 39 địa danh, handoff và luồng yêu thích. `qa-detail-i18n-browser.cjs` mở trang chi tiết Cà phê Tùng ở cả năm ngôn ngữ và hai bề rộng, kiểm tra bản dịch tên, dòng dẫn, ba dòng thông tin nhanh, nội dung mục, chú thích ảnh và gợi ý trải nghiệm; khối “Nguồn ảnh & giấy phép” phải ghi Diane Selwyn, CC BY-SA 3.0 kèm liên kết nguồn và liên kết giấy phép; câu gốc tiếng Việt không được lọt vào bản dịch. `qa-bai-truoc-ghe-ve-browser.cjs` kiểm gợi ý “Buổi sớm nhìn ghe về” ở Bãi Trước bằng trình duyệt: 5 ngôn ngữ × 2 bề rộng, trích dẫn nguồn SGGP, ảnh chính không đổi, không thêm ảnh và không còn câu tiếng Việt trên bản dịch. Kết quả kiểm thử tĩnh không thay thế các script này.
 
 ## Biểu mẫu liên hệ
 
@@ -106,6 +106,12 @@ ghi tệp ảnh nào vào repo. Chi tiết bàn giao xem `docs/handover/Panorama
 - Trường `useContext` trong dữ liệu Vũng Tàu là quy định nội bộ của Dạo Việt về phạm vi sử dụng,
   không phải điều kiện của giấy phép ảnh.
 - Quyền tác giả của công trình kiến trúc và tác phẩm tạo hình xuất hiện trong ảnh được ghi chú riêng.
+- Địa danh chưa xác nhận được quyền đăng lại ảnh thì **không sao chép tệp vào repo**: dữ liệu dùng
+  `photoReference` (Đà Lạt) hoặc `photoReferenceId` (Vũng Tàu) trỏ tới đúng bài ảnh gốc, trang chi tiết
+  in dòng “Xem ảnh tại nguồn” và không dựng thẻ `<img>` rỗng. Ba địa danh đợt 12 đang ở trạng thái này
+  (Chợ Xóm Lưới, Aqua Adventure, Bảo tàng Trà Long Đỉnh).
+- Ảnh trong `image-search/` chỉ là bản thử cục bộ (phần lớn từ OTA/trang tin) — thư mục này bị
+  `.gitignore` chặn, không commit và không đăng.
 
 ## Hồ sơ
 

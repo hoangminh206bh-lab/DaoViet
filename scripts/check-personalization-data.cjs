@@ -9,7 +9,9 @@ const core = require('../js/personalization-core.js');
 
 const EXPECTED_INTERESTS = ['thien-nhien', 'chup-anh', 'yen-tinh', 'phieu-luu', 'van-hoa', 'am-thuc', 'vui-choi'];
 /* Đợt 12: hai điểm mới chờ khung hình CC BY do chủ dự án bàn giao. */
-const PENDING_PHOTO = new Set(['cho-xom-luoi', 'aqua-adventure']);
+/* Ba điểm chưa lưu tệp ảnh trong repo (nguồn chưa xác nhận quyền đăng lại) nên phải có photoReference
+ * trỏ tới đúng bài ảnh gốc; các điểm còn lại vẫn bắt buộc tệp + ghi công đầy đủ. */
+const PENDING_PHOTO = new Set(['cho-xom-luoi', 'aqua-adventure', 'bao-tang-tra-long-dinh']);
 const root = path.resolve(__dirname, '..');
 const context = { window: {}, console };
 vm.createContext(context);
@@ -22,16 +24,26 @@ const all = [
 ];
 const fail = [];
 const check = (condition, message) => { if (!condition) fail.push(message); };
+const resolvePhotoReference = (place, regionId) => {
+  if (place.photoReference) return place.photoReference;
+  if (!place.photoReferenceId) return null;
+  const pool = regionId === 'vung-tau' ? vungTau.sources : context.window.DA_LAT_COORDINATE_SOURCES;
+  return (pool || []).find((source) => source.id === place.photoReferenceId) || null;
+};
 const assertImage = (regionId, place, image, credit) => {
-  if (!PENDING_PHOTO.has(place.id)) check(Boolean(image && fs.existsSync(path.join(root, image))), `${regionId}:${place.id} primary image file is missing`);
+  if (PENDING_PHOTO.has(place.id)) {
+    const ref = resolvePhotoReference(place, regionId);
+    check(Boolean(ref && /^https:\/\//.test(ref.url || '') && ref.title && ref.publisher),
+      `${regionId}:${place.id} needs a photoReference with title, publisher and an https source link`);
+  } else check(Boolean(image && fs.existsSync(path.join(root, image))), `${regionId}:${place.id} primary image file is missing`);
   if (!PENDING_PHOTO.has(place.id)) check(Boolean(credit?.author && credit?.sourceUrl && credit?.license), `${regionId}:${place.id} image needs the existing author/source/license record`);
 };
 
-check(dalat.length === 22, `Expected 22 Dalat places, got ${dalat.length}`);
+check(dalat.length === 23, `Expected 23 Dalat places, got ${dalat.length}`);
 check(context.window.GROUPS.length === 4, `Expected 4 Dalat groups, got ${context.window.GROUPS.length}`);
 check(vungTau.places.length === 16, `Expected 16 Vung Tau places, got ${vungTau.places.length}`);
 check(vungTau.groups.length === 5, `Expected 5 Vung Tau groups, got ${vungTau.groups.length}`);
-check(all.length === 38, `Expected 38 places, got ${all.length}`);
+check(all.length === 39, `Expected 38 places, got ${all.length}`);
 check(JSON.stringify(core.INTEREST_IDS) === JSON.stringify(EXPECTED_INTERESTS), 'The catalog must keep exactly the seven approved shared IDs in stable order');
 check(new Set(all.map((place) => `${place.regionId}:${place.id}`)).size === all.length, 'Region-scoped place keys must be unique');
 
@@ -68,4 +80,4 @@ if (fail.length) {
   console.error('FAIL\n' + fail.join('\n'));
   process.exit(1);
 }
-console.log('PASS: audited all 38 places; 7 shared IDs; 22/4 Dalat and 16/5 Vung Tau; 38 reasons and credited images; approved Vung Tau tag corrections.');
+console.log('PASS: audited all 39 places; 7 shared IDs; 23/4 Dalat and 16/5 Vung Tau; 39 reasons and credited images; approved Vung Tau tag corrections.');

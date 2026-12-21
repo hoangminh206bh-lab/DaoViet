@@ -42,8 +42,14 @@ for(const [region,name,template,places] of [
   const favorite='<button type="button" class="dv-favorite-button dv-detail-favorite" data-dv-favorite="" data-favorite-region="'+region+'" data-favorite-place-id="'+esc(p.id)+'" data-favorite-name="'+esc(p.name)+'" aria-pressed="false" aria-label="Lưu yêu thích: '+esc(p.name)+' · '+esc(name)+'" disabled>♡ Yêu thích</button>';
   const plannerHref='lap-ke-hoach.html?add='+encodeURIComponent(region+':'+p.id);
   const plannerAction='<a class="dv-detail-plan" href="'+esc(plannerHref)+'">Thêm vào kế hoạch <span aria-hidden="true">→</span></a>';
+  const vtSources=(ctx.DAO_VIET_VUNG_TAU&&ctx.DAO_VIET_VUNG_TAU.VUNG_TAU_DATA.sources)||[];
+  const photoRef=p.photoReference||(p.photoReferenceId?vtSources.find(x=>x.id===p.photoReferenceId):null);
+  const safePhotoRef=photoRef&&/^https:\/\//i.test(photoRef.url||'')&&photoRef.title?photoRef:null;
+  const staticPhotoRef=!image&&safePhotoRef
+   ?'<p class="dv-photo-reference" id="detail-photo-reference"><span class="dv-photo-ref-label">Xem ảnh tại nguồn</span>: <a href="'+esc(safePhotoRef.url)+'" target="_blank" rel="noopener noreferrer"><span class="dv-photo-ref-title">'+esc(safePhotoRef.title)+'</span>'+(safePhotoRef.publisher?'<span class="dv-photo-ref-publisher"> · '+esc(safePhotoRef.publisher)+'</span>':'')+'</a></p>'
+   :'';
   const staticPhoto=image?'<figure class="dv-detail-image"><img src="'+esc(image)+'" alt="'+esc(alt)+'" width="'+esc(width)+'" height="'+esc(height)+'" fetchpriority="high" decoding="async"></figure>':'';
-  const summary='<section class="page-wrap" id="static-intro"><header class="dv-detail-hero"><div class="dv-detail-copy"><p class="dv-detail-eyebrow">'+esc(name)+' · Đi chậm, nhìn kỹ</p><h1 class="dv-detail-heading">'+esc(p.name)+'</h1><p class="dv-detail-lede">'+esc(description)+'</p><div class="dv-detail-actions">'+plannerAction+favorite+'</div><noscript><p class="dv-detail-fallback-note">Bật JavaScript để lưu yêu thích và xem đầy đủ thông tin địa danh.</p></noscript></div>'+staticPhoto+'</header></section>';
+  const summary='<section class="page-wrap" id="static-intro"><header class="dv-detail-hero"><div class="dv-detail-copy"><p class="dv-detail-eyebrow">'+esc(name)+' · Đi chậm, nhìn kỹ</p><h1 class="dv-detail-heading">'+esc(p.name)+'</h1><p class="dv-detail-lede">'+esc(description)+'</p><div class="dv-detail-actions">'+plannerAction+favorite+'</div><noscript><p class="dv-detail-fallback-note">Bật JavaScript để lưu yêu thích và xem đầy đủ thông tin địa danh.</p></noscript></div>'+staticPhoto+staticPhotoRef+'</header></section>';
   let text=read(template).replace('<head>','<head>\n  <base href="../../">')
    .replace(/<title>[^<]+<\/title>/,'<title>'+esc(title)+'</title>')
    .replace(/<meta name="description" content="[^"]*">/,'<meta name="description" content="'+esc(description)+'">')
