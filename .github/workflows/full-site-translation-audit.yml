@@ -2,6 +2,9 @@ name: Full site translation audit
 on:
   push:
     branches: [qa/i18n-full-site-20261221]
+concurrency:
+  group: full-i18n-audit-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
