@@ -32,3 +32,6 @@ jobs:
 
           # Trang chi tiết Cà phê Tùng: 5 ngôn ngữ, ghi công ảnh tư liệu 2011, nguồn tham khảo.
           DV_BASE_URL=http://127.0.0.1:4189/ node scripts/qa-detail-i18n-browser.cjs
+
+          # Bãi Trước: gợi ý "Buổi sớm nhìn ghe về" ở 5 ngôn ngữ, giữ ảnh chính và 14 địa danh.
+          DV_BASE_URL=http://127.0.0.1:4189/ node scripts/qa-bai-truoc-ghe-ve-browser.cjs
