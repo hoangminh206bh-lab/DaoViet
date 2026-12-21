@@ -153,7 +153,7 @@ const CONTROLLER_IDS = [
   'goi-y', 'personalization-form', 'interest-choices', 'region-filter',
   'personalization-save-status', 'personalization-form-message', 'personalization-results',
   'results-title', 'results-message', 'recommendation-grid', 'results-dirty-note',
-  'favorites-panel', 'favorites-title', 'favorite-grid', 'favorite-count', 'home-favorite-count', 'nav-favorites-link',
+  'favorites-panel', 'favorites-title', 'favorite-grid', 'favorite-count',
   'clear-preferences', 'reset-filters', 'edit-preferences', 'view-favorites',
   'view-favorites-from-results', 'return-to-suggestions', 'personalization-submit'
 ];
@@ -169,8 +169,7 @@ class MiniDocument {
     CONTROLLER_IDS.forEach((id) => {
       const tag = id === 'home-header' ? 'header'
         : id === 'main-navigation' ? 'nav'
-          : id === 'nav-favorites-link' ? 'a'
-            : id === 'personalization-form' ? 'form'
+          : id === 'personalization-form' ? 'form'
               : id === 'region-filter' ? 'select'
                 : id.indexOf('title') !== -1 ? 'h3'
                   : id.indexOf('grid') !== -1 || id === 'interest-choices' ? 'div'
@@ -180,10 +179,9 @@ class MiniDocument {
       const node = new MiniNode(tag, this);
       node.id = id;
       this.nodes[id] = node;
-      const headerChild = id === 'main-navigation' || id === 'nav-favorites-link' || id === 'mobile-menu-toggle';
+      const headerChild = id === 'main-navigation' || id === 'mobile-menu-toggle';
       (headerChild ? this.nodes['home-header'] : this.body).appendChild(node);
     });
-    this.nodes['nav-favorites-link'].href = 'https://daoviet.test/index.html#favorites-panel';
     this.nodes['mobile-menu-toggle'].setAttribute('aria-controls', 'main-navigation');
     this.nodes['mobile-menu-toggle'].setAttribute('aria-expanded', 'false');
     this.nodes['mobile-menu-toggle'].setAttribute('aria-label', 'Mở menu điều hướng');
@@ -402,12 +400,9 @@ async function scenarioMobileHeaderMenuControls() {
   const header = app.document.getElementById('home-header');
   const navigation = app.document.getElementById('main-navigation');
   const toggle = app.document.getElementById('mobile-menu-toggle');
-  const favoriteLink = app.document.getElementById('nav-favorites-link');
-  assert.equal(app.document.getElementById('home-favorite-count').textContent, '0', 'the header count should render even when no places are saved');
+  assert.equal(app.document.getElementById('nav-favorites-link'), null, 'nút Yêu thích đã bị bỏ khỏi thanh điều hướng');
   assert.deepEqual(navigation.querySelectorAll('a').map((link) => link.textContent), ['Gợi ý', 'Vùng đất', 'Giới thiệu']);
   assert.equal(toggle.getAttribute('aria-controls'), 'main-navigation', 'the menu toggle should identify the navigation it controls');
-  assert.equal(header.contains(favoriteLink), true);
-  assert.equal(navigation.contains(favoriteLink), false, 'the always-visible heart control must stay outside the collapsed menu');
 
   toggle.click();
   assert.equal(toggle.getAttribute('aria-expanded'), 'true');
@@ -427,7 +422,7 @@ async function scenarioMobileHeaderMenuControls() {
   toggle.click();
   app.document.body.click();
   assert.equal(toggle.getAttribute('aria-expanded'), 'false', 'an outside click should close the menu');
-  console.log('PASS: header menu toggles, closes on Escape/outside/navigation, and keeps the heart outside the collapsible links.');
+  console.log('PASS: header menu toggles and closes on Escape/outside/navigation; thanh điều hướng không còn nút Yêu thích.');
 }
 
 async function scenarioSharedHomepageFavoritesHub() {
@@ -440,13 +435,12 @@ async function scenarioSharedHomepageFavoritesHub() {
   featuredFavorite.click();
   assert.deepEqual(Array.from(app.window.DAO_VIET_FAVORITES.getState().favorites), ['dalat:ga']);
   assert.deepEqual(Array.from(app.window.DAO_VIET_FAVORITES.getState().selectedInterests), []);
-  assert.equal(app.document.getElementById('home-favorite-count').textContent, '1', 'homepage heart should show the live favorite count beside its icon');
   assert.equal(featuredFavorite.textContent, '♥ Đã lưu');
   assert.equal(featuredFavorite.getAttribute('aria-pressed'), 'true');
 
   const returnedHome = createApp({ localValues: app.localValues });
-  assert.equal(returnedHome.document.getElementById('home-favorite-count').textContent, '1', 'returning to the homepage after navigation/reload should retain the count');
-  returnedHome.document.getElementById('nav-favorites-link').click();
+  assert.equal(returnedHome.document.getElementById('favorite-count').textContent, ' (1)', 'bộ đếm trong nút danh sách yêu thích giữ trạng thái sau khi quay lại');
+  returnedHome.document.getElementById('view-favorites').click();
   await settle();
   assert.equal(returnedHome.document.getElementById('favorites-panel').hidden, false, 'homepage nav should open the favorites panel');
   assert.equal(returnedHome.document.getElementById('favorite-grid').querySelectorAll('[data-place-key]').length, 1);
@@ -455,9 +449,9 @@ async function scenarioSharedHomepageFavoritesHub() {
   assert.equal(removeButton.textContent, '♥ Đã lưu');
   removeButton.click();
   assert.deepEqual(Array.from(returnedHome.window.DAO_VIET_FAVORITES.getState().favorites), []);
-  assert.equal(returnedHome.document.getElementById('home-favorite-count').textContent, '0');
+  assert.equal(returnedHome.document.getElementById('favorite-count').textContent, '', 'bộ đếm trong nút danh sách trở về rỗng sau khi bỏ hết');
   assert.equal(returnedHome.document.activeElement.id, 'return-to-suggestions', 'removing the last favorite should leave focus at a useful control');
-  console.log('PASS: save from a homepage card without preferences, nav count/hub, and remove from the saved list.');
+  console.log('PASS: save from a homepage card without preferences, open the saved list from its button, and remove from the list.');
 }
 
 async function scenarioDeepLinkedFavoritesReturnsToHome() {

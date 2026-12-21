@@ -24,7 +24,9 @@ window.DAO_VIET_PHOTO_SCENES = [
     note: 'Đây là một góc nhìn thật, không phải bản đồ chỉ đường và không xác nhận hiện trạng hôm nay.',
     points: {
       'bai-sau': { x: 0.348, y: 0.565 },
-      'mui-nghinh-phong': { x: 0.305, y: 0.049 }
+      'mui-nghinh-phong': { x: 0.305, y: 0.049 },
+      // Neo do Dot đối chiếu trên chính khung 1920×1080: thân đảo đá, không phải lối đá ra đảo.
+      'hon-ba': { x: 0.0984375, y: 0.1185185 }
     }
   },
   {
@@ -62,15 +64,17 @@ window.DAO_VIET_PHOTO_SCENES = [
     sourceUrl: 'https://commons.wikimedia.org/wiki/File:White_Palace_Vung_Tau_from_Flycam.jpg',
     originalUrl: 'https://upload.wikimedia.org/wikipedia/commons/5/5e/White_Palace_Vung_Tau_from_Flycam.jpg',
     captured: 'Ảnh tư liệu ngày 31/07/2018, chuyển WebP.',
-    note: 'Ghim nằm ở cửa vòm giữa mặt tiền, không phải toà nhà bảo tàng bên phải khung.',
+    note: 'Ghim Bạch Dinh nằm ở cửa vòm giữa mặt tiền; ghim bảo tàng nằm ở khối trắng mái cong bên phải khung.',
     points: {
-      'bach-dinh': { x: 0.496, y: 0.494 }
+      'bach-dinh': { x: 0.496, y: 0.494 },
+      // Neo do Dot đối chiếu trên chính khung 1137×640: khối trắng mái cong + dải cửa sổ nhỏ, cạnh biệt thự mái ngói.
+      'bao-tang-ba-ria-vung-tau': { x: 0.9085312, y: 0.3171875 }
     }
   }
 ];
 
-/* Chín địa danh còn lại không nhận diện được trên các ảnh này. Không suy đoán toạ độ:
- * ba điểm dưới có ghi chú riêng, sáu điểm còn lại dùng câu giải thích mặc định của giao diện. */
+/* Bảy địa danh còn lại không nhận diện được trên ba ảnh này. Không suy đoán toạ độ:
+ * ba điểm dưới có ghi chú riêng, bốn điểm còn lại dùng câu giải thích mặc định của giao diện. */
 window.DAO_VIET_PHOTO_UNPLACED = {
   'thap-quang-truong-tam-thang': 'Quảng trường Tam Thắng nằm khuất sau dải đô thị trong cả ba góc ảnh.',
   'tuong-chua-kito-vua': 'Tượng Chúa Kitô Vua ở sườn phía nam Núi Nhỏ, bị che bởi sườn núi trong các góc ảnh hiện có.',

@@ -181,9 +181,8 @@ function verifyAllSurfacesAndSeo() {
   assert.match(homepage, /css\/favorites\.css\?v=[\w.-]+/);
   assert.match(homepage, /js\/home-personalization\.js\?v=[\w.-]+/);
   assert.match(homepage, /<nav class="bar-nav" id="main-navigation" aria-label="Điều hướng chính">[\s\S]*?<a href="#goi-y">Gợi ý<\/a>[\s\S]*?<a href="#vung-dat">Vùng đất<\/a>[\s\S]*?<a href="lap-ke-hoach\.html">Lên kế hoạch<\/a>[\s\S]*?<a href="#gioi-thieu">Giới thiệu<\/a>[\s\S]*?<\/nav>/);
-  assert.match(homepage, /id="nav-favorites-link"[^>]*aria-label="Mở danh sách yêu thích"/);
-  assert.match(homepage, /class="bar-favorites-heart" aria-hidden="true">♥<\/span>/);
-  assert.match(homepage, /id="home-favorite-count" aria-live="polite">0<\/span>/);
+  assert.doesNotMatch(homepage, /id="nav-favorites-link"/, 'thanh điều hướng không còn nút Yêu thích');
+  assert.doesNotMatch(homepage, /home-favorite-count/, 'không còn bộ đếm yêu thích trên thanh điều hướng');
   assert.match(homepage, /id="mobile-menu-toggle"[^>]*aria-controls="main-navigation"[^>]*aria-expanded="false"/);
   assert.match(homepage, /id="favorites-panel"/);
   assert.match(homepage, /src="js\/favorites\.js\?v=[\w.-]+"/);

@@ -18,6 +18,7 @@ dia-danh/dalat/*.html    15 trang chi tiết Đà Lạt (sinh tự động)
 dia-danh/vung-tau/*.html 8 trang chi tiết Vũng Tàu (sinh tự động)
 dalat-3d.html            Tour 3D Đà Lạt (15 điểm)
 vung-tau-3d.html         Tour 3D Vũng Tàu (8 điểm; đường dẫn trực tiếp, không còn CTA điều hướng chính)
+prototype-vung-tau-photo-map/  Bản thử Panorama V6 (noindex): một không gian, 9 neo, vuốt/mũi tên đổi điểm
 vung-tau-diem-den.html   Trang điểm đến Vũng Tàu
 lap-ke-hoach.html        Lập lịch trình, nhập yêu thích và dự chi (lưu cục bộ)
 prototype-trip-planner/  Mã planner, CSS và tài liệu QA
@@ -57,9 +58,17 @@ node scripts/test-favorites-integration.cjs # đồng bộ yêu thích, dữ li�
 node scripts/test-personal-card-layout.cjs # hồi quy flex card, nút wrap và cache CSS
 node scripts/check-trip-planner-integration.cjs # entry lập kế hoạch, handoff, 23 trang chi tiết và Pages
 node scripts/build-destinations.cjs       # sinh 23 trang chi tiết, entry planner và sitemap
+node scripts/test-panorama-v6-source.cjs  # hồ sơ Panorama V6: checksum, một không gian, 9 neo, 5 ngôn ngữ
 ```
 
 Sau khi sửa `data/*.js`, chạy `build-destinations.cjs` rồi kiểm tra lại hai script kiểm dữ liệu.
+
+### Gợi ý theo sở thích
+
+`js/personalization-core.js` xếp hạng 35 địa danh theo số sở thích khớp (phép OR, giữ nguyên thứ tự dữ liệu khi bằng điểm).
+Khi chọn **từ hai sở thích trở lên**, `groupByMatchTier` tách kết quả thành hai tầng — khớp đủ mọi sở thích đã chọn và khớp một phần —
+và trang chủ hiện tầng khớp đủ trước, tầng khớp một phần sau (8 thẻ đầu, nút "Xem thêm" mở dần, `aria-expanded` theo trạng thái).
+Chọn một sở thích hoặc chỉ có kết quả ở một tầng thì lưới giữ phẳng như trước; ID địa danh và thứ tự trong mỗi tầng không đổi.
 
 ### Kiểm thử trình duyệt
 
@@ -72,6 +81,11 @@ DV_BASE_URL=http://127.0.0.1:4189/ CHROME_BIN=/duong/dan/chromium node scripts/q
 DV_BASE_URL=http://127.0.0.1:4189/ CHROME_BIN=/duong/dan/chromium node scripts/qa-site-browser.cjs
 DV_BASE_URL=http://127.0.0.1:4189/ CHROME_BIN=/duong/dan/chromium node scripts/qa-coastal-browser.cjs
 ```
+
+`qa-panorama-v6-browser.cjs` kiểm tra bản thử Panorama V6 (một không gian, 9 neo) ở 320/390/430/1366: vuốt và
+mũi tên đổi điểm, pinch/pan không đổi điểm, hover, 5 ngôn ngữ, khôi phục góc nhìn;
+vì ảnh nguồn chưa được phép phát hành, script chèn một ảnh 4000 × 2000 cùng khung qua route interception và không
+ghi tệp ảnh nào vào repo. Chi tiết bàn giao xem `docs/handover/PanoramaV6-TiepNhan-20261220.md`.
 
 `qa-dalat-3d-browser.cjs` kiểm tra tour 3D (15 địa danh, chấm/`aria-current`/bộ chọn, bấm chấm, cuộn tay, phím mũi tên, vuốt cảm ứng, reduced-motion, WebGL và nhánh không WebGL, tắt JavaScript, bốn nhóm, sáu kích thước màn hình). `qa-site-browser.cjs` mở toàn bộ 42 URL trong sitemap ở desktop và mobile, kiểm tra lỗi JavaScript, 404 nội bộ, tràn ngang, planner 35 địa danh, handoff và luồng yêu thích. Kết quả kiểm thử tĩnh không thay thế các script này.
 

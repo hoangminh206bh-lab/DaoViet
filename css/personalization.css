@@ -226,3 +226,31 @@
 .home-static-region-card .region-body { padding: 18px; }
 .home-static-region-card .region-actions { padding-top: 14px; }
 .region-retry { margin-left: 6px; background: rgba(8,13,32,.44); font: inherit; cursor: pointer; }
+
+/* Hai tầng gợi ý: tiêu đề chiếm trọn hàng lưới, nút mở rộng cũng vậy. */
+.recommendation-grid .personal-tier-title {
+  grid-column: 1 / -1;
+  margin: 22px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid rgba(246,196,83,.28);
+  color: #f6c453;
+  font: 700 0.9rem/1.4 'Be Vietnam Pro', system-ui, sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.recommendation-grid .personal-tier-title:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.recommendation-grid .personal-card[hidden] { display: none; }
+.recommendation-grid .personal-tier-more {
+  grid-column: 1 / -1;
+  justify-self: start;
+  min-height: 48px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(246,196,83,.55);
+  background: rgba(246,196,83,.12);
+  color: #ffe6ac;
+  font: 600 0.92rem/1.3 'Be Vietnam Pro', system-ui, sans-serif;
+  cursor: pointer;
+}
+.recommendation-grid .personal-tier-more:hover { background: rgba(246,196,83,.22); }
+.recommendation-grid .personal-tier-more:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }

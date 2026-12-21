@@ -49,7 +49,7 @@ function bounds() {
   assert.match(credit.innerHTML,/href="https:\/\/www\.pexels\.com\/license\/"[^>]*>Giấy phép Pexels/);
   assert.match(credit.innerHTML,/33769104\/[^>]*"[^>]*>Nguồn ảnh/);
   let tested=0;
-  // All five actual pin coordinates, landscape and tall aspect, mobile and desktop.
+  // All seven actual pin coordinates, landscape and tall aspect, mobile and desktop.
   for(const [sw,sh] of [[288,162],[320,427],[358,201],[390,700],[600,450],[729,410],[1180,663]]) {
     stage.clientWidth=sw; stage.clientHeight=sh;
     for(const scene of c.DAO_VIET_PHOTO_SCENES) {
@@ -70,17 +70,17 @@ function bounds() {
   assert.match(panel.innerHTML,/bai-sau-tu-lieu\.webp/);
   assert.doesNotMatch(panel.innerHTML,/tắt JavaScript|Trang chi tiết:/);
   filters.children.find(x=>x.dataset.group==='am-thuc-doi-song').click();await settle();
-  assert.equal(c.DV_PHOTO_MAP.activeId,'xom-chai-long-son');
-  assert.match(panel.innerHTML,/Xóm chài Long Sơn/);
-  assert.match(panel.innerHTML,/href="dia-danh\/vung-tau\/xom-chai-long-son.html"/);
+  assert.equal(c.DV_PHOTO_MAP.activeId,'nha-lon-long-son');
+  assert.match(panel.innerHTML,/Nhà Lớn Long Sơn/);
+  assert.match(panel.innerHTML,/href="dia-danh\/vung-tau\/nha-lon-long-son.html"/);
   assert.doesNotMatch(panel.innerHTML,/data-open-place/);
-  assert.equal(notice.hidden,false); assert.equal(list.children.filter(n=>!n.hidden).length,1);
+  assert.equal(notice.hidden,false); assert.equal(list.children.filter(n=>!n.hidden).length,2);
   const dc={window:{DV_I18N_STRINGS:{strings:{}}}};
   vm.createContext(dc);vm.runInContext(read('data/i18n-pages.js'),dc);
   for(const lang of ['en','ja','ko','zh-Hans']) {
     const dict=dc.window.DV_I18N_STRINGS.strings[lang];
     assert.ok(dict['Xem trong danh mục Đà Lạt →']);
-    assert.ok(dict['Ba góc ảnh, năm điểm dừng']);
+    assert.ok(dict['Ba góc ảnh, bảy điểm dừng']);
     assert.ok(dict['Nhóm này chưa có địa danh được định vị trên ảnh. Chọn địa danh trong danh sách để xem chi tiết.']);
   }
   assert.match(read('css/photo-map.css'),/@media \(max-width: 600px\)[\s\S]*?\.pmap-list \{ display: flex; flex-direction: column; \}/);

@@ -336,8 +336,64 @@
       return;
     }
     setMessage(lastResults.length + ' địa danh có ít nhất một sở thích được chọn. Sắp xếp theo số sở thích khớp giảm dần; khi hòa, theo tên tiếng Việt rồi mã vùng và mã địa danh.');
-    resultsGrid.replaceChildren.apply(resultsGrid, lastResults.map(function (place) { return makePlaceCard(place, true); }));
+    renderResultCards();
     restorePendingReturnFocus(true);
+  }
+
+  /* Hai tầng gợi ý: khớp đủ mọi sở thích đã chọn đứng trước, khớp một phần sau.
+   * Chỉ dùng khi chọn từ 2 sở thích và cả hai tầng đều có kết quả; còn lại giữ lưới phẳng như cũ. */
+  var PARTIAL_PREVIEW = 8;
+  var partialExpanded = false;
+
+  function tieredPlacement() {
+    var groups = core.groupByMatchTier(lastResults || [], (lastSubmitted && lastSubmitted.selectedInterests) || []);
+    var useTiers = groups.selectedCount > 1 && groups.full.length > 0 && groups.partial.length > 0;
+    return { groups: groups, useTiers: useTiers };
+  }
+
+  function fullWidthNote(text, className) {
+    var note = document.createElement('p');
+    note.className = className;
+    note.textContent = text;
+    return note;
+  }
+
+  function renderResultCards() {
+    var placement = tieredPlacement();
+    partialExpanded = false;
+    if (!placement.useTiers) {
+      resultsGrid.replaceChildren.apply(resultsGrid, lastResults.map(function (place) { return makePlaceCard(place, true); }));
+      return;
+    }
+    var groups = placement.groups;
+    var nodes = [fullWidthNote('Khớp đủ sở thích đã chọn (' + groups.full.length + ')', 'personal-tier-title')];
+    groups.full.forEach(function (place) { nodes.push(makePlaceCard(place, true)); });
+    nodes.push(fullWidthNote('Khớp một phần sở thích đã chọn (' + groups.partial.length + ')', 'personal-tier-title personal-tier-title--partial'));
+    groups.partial.forEach(function (place, index) {
+      var card = makePlaceCard(place, true);
+      if (index >= PARTIAL_PREVIEW) card.hidden = true;
+      nodes.push(card);
+    });
+    if (groups.partial.length > PARTIAL_PREVIEW) {
+      var hiddenCount = groups.partial.length - PARTIAL_PREVIEW;
+      var more = document.createElement('button');
+      more.type = 'button';
+      more.className = 'personal-tier-more';
+      more.setAttribute('aria-expanded', 'false');
+      more.textContent = 'Xem thêm ' + hiddenCount + ' điểm khớp một phần';
+      more.addEventListener('click', function () {
+        partialExpanded = !partialExpanded;
+        groups.partial.forEach(function (place, index) {
+          if (index < PARTIAL_PREVIEW) return;
+          var card = resultsGrid.querySelector('.personal-card[data-place-key="' + place.key + '"]');
+          if (card) card.hidden = !partialExpanded;
+        });
+        more.setAttribute('aria-expanded', partialExpanded ? 'true' : 'false');
+        more.textContent = partialExpanded ? 'Thu gọn danh sách' : 'Xem thêm ' + hiddenCount + ' điểm khớp một phần';
+      });
+      nodes.push(more);
+    }
+    resultsGrid.replaceChildren.apply(resultsGrid, nodes);
   }
 
   function loadResults() {

@@ -1352,7 +1352,8 @@
           "note": "Liên kết tìm theo tên, không phải toạ độ đã xác minh; kiểm tra đúng lối vào trước khi đi."
         },
         "groupIds": [
-          "van-hoa-di-san"
+          "van-hoa-di-san",
+          "am-thuc-doi-song"
         ],
         "content": {
           "copyType": "editorial_draft",
