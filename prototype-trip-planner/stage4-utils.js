@@ -94,6 +94,7 @@
   function cloneStop(stop) {
     return {
       key: stop.key,
+      time: typeof stop.time === 'string' ? stop.time : '',
       note: typeof stop.note === 'string' ? stop.note : '',
       source: stop.source === 'suggested' ? 'suggested' : 'manual',
       locked: Boolean(stop.locked)

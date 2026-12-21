@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="prototype-trip-planner/planner.css?v=20261218-planner-readability1">
+  <link rel="stylesheet" href="prototype-trip-planner/planner.css?v=20261221-schedule">
   <link rel="stylesheet" href="css/i18n.css?v=20261221cjk2">
   <script defer src="data/i18n-strings.js?v=20261220b"></script>
   <script defer src="data/i18n-pages.js?v=20261221-longdinh1"></script>
@@ -228,7 +228,7 @@
               <button class="button button-outline" id="print-plan" type="button">In lịch</button>
               <button class="button button-outline" id="export-plan" type="button">Tải JSON</button>
             </div>
-            <p class="share-privacy-note">Tóm tắt gồm tên chuyến, vùng/ngày, điểm dừng và ghi chú bạn nhập; không lấy điểm xuất phát, chỗ nghỉ, ngân sách, nhiên liệu hay sở thích. Hãy kiểm tra tên và ghi chú trước khi chia sẻ.</p>
+            <p class="share-privacy-note">Ghi chú được ẩn khi chia sẻ, trừ khi bạn chọn gửi kèm. Tệp JSON chứa toàn bộ kế hoạch, kể cả dữ liệu riêng tư.</p>
             <div class="print-summary" id="print-summary"></div>
             <div class="print-itinerary" id="print-itinerary"></div>
             <div class="print-budget" id="print-budget"></div>
@@ -424,8 +424,9 @@
     <form method="dialog"><button class="dialog-close" aria-label="Đóng" value="cancel">×</button></form>
     <p class="eyebrow">CHỈ NHỮNG GÌ BẠN CHỌN</p>
     <h2 id="share-dialog-title">Chia sẻ lịch trình</h2>
-    <p class="dialog-copy">Không đưa điểm xuất phát, chỗ nghỉ, ngân sách, nhiên liệu hay sở thích vào bản tóm tắt. Tên chuyến và ghi chú bạn tự nhập vẫn có thể chứa thông tin riêng; hãy xem lại nội dung bên dưới trước khi chia sẻ.</p>
-    <pre class="share-preview" id="share-preview"></pre>
+    <p class="dialog-copy">Bản tóm tắt có tên chuyến, ngày, giờ và địa danh. Kiểm tra nội dung trước khi chia sẻ. Ghi chú chỉ được thêm khi bạn chọn bên dưới.</p>
+    <label class="share-notes"><input id="share-notes" type="checkbox"> Kèm ghi chú riêng của ngày và điểm dừng</label>
+    <pre class="share-preview" id="share-preview" data-dv-raw></pre>
     <div class="dialog-actions">
       <button class="button button-primary" id="copy-summary" type="button">Sao chép nội dung</button>
       <button class="button button-outline" id="native-share" type="button">Mở bảng chia sẻ</button>
@@ -453,7 +454,7 @@
   <script defer src="data/vung-tau.js?v=20261221-longdinh1"></script>
   <script defer src="prototype-trip-planner/coordinate-utils.js?v=20261216-stage5"></script>
   <script defer src="prototype-trip-planner/stage3-utils.js?v=20261221-tung1"></script>
-  <script defer src="prototype-trip-planner/stage4-utils.js?v=20261220-g2"></script>
-  <script defer src="prototype-trip-planner/planner.js?v=20261220-g2"></script>
+  <script defer src="prototype-trip-planner/stage4-utils.js?v=20261221-schedule"></script>
+  <script defer src="prototype-trip-planner/planner.js?v=20261221-schedule"></script>
 </body>
 </html>

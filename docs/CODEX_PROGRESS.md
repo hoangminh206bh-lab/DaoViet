@@ -39,3 +39,7 @@ Kiểm tra cấu trúc ghi công và kích thước 39 + 21 ảnh địa danh qu
 ## Giai đoạn 4a · gợi ý
 - Mốc trước bước này fe600fd. Khi không nơi nào khớp toàn bộ, trước đây danh sách phẳng có thể hiện cả 39 địa danh. Nay chỉ hiện 6 gợi ý khớp một phần trước, có nút xem thêm, khôi phục thẻ đã mở và thêm thẳng vào lịch từ gợi ý hoặc yêu thích. Bỏ mô tả mã nội bộ. Bảo toàn thứ tự xếp hạng và lý do từng nơi.
 - qa-trip-workflow.cjs đã chọn cả 7 sở thích, mở rộng danh sách rồi thêm điểm ở 360 và 1366 px. 189 tổ hợp, kiểm tra lịch sử, thẻ và hồi quy trình duyệt 5 ngôn ngữ đạt.
+
+## Giai đoạn 4b · lịch trình
+- Mốc trước bước này 473fa66. Thêm giờ dự kiến theo điểm, chuyển ngày có xác nhận bằng nút, giữ giờ và ghi chú khi tạo lại, lưu, in và xuất. Không đổi khóa lưu v1. Kiểm ngày không tồn tại, chặn mất bản cũ khi đầy, ghi bản nháp còn chờ khi rời trang. Tóm tắt mặc định không kèm ghi chú, mở lại luôn tắt; tệp JSON vẫn có dữ liệu riêng.
+- qa-trip-workflow.cjs ở 360/1366 px đã kiểm chuyển ngày, đổi thứ tự, qua tháng, tải lại ngay khi gõ, lưu/mở/xoá, tạo lại, JSON thật, xem trước và mô phỏng navigator.share, dữ liệu v1 và JSON hỏng. Không kiểm bảng chia sẻ thiết bị thật. Các kiểm tra planner hiện có đạt, hai kiểm tra phiên bản cache cập nhật chính xác theo bản JS mới.

@@ -2403,6 +2403,15 @@
   const strings = window.DV_I18N_STRINGS?.strings;
   if (!strings) return;
   const labels = {
+    "Ghi chú được ẩn khi chia sẻ, trừ khi bạn chọn gửi kèm. Tệp JSON chứa toàn bộ kế hoạch, kể cả dữ liệu riêng tư.": ["Notes stay private unless you include them. The JSON file contains the entire plan, including private data.", "メモは選択した場合のみ共有します。JSONファイルには個人情報を含むプラン全体が入ります。", "메모는 선택한 경우에만 공유됩니다. JSON 파일에는 개인 정보를 포함한 전체 계획이 들어갑니다.", "默认不分享备注，除非主动勾选。JSON 文件包含完整计划，包括私人数据。"],
+    "Đã đầy danh sách. Hãy xuất và xoá một bản lưu trước khi lưu chuyến mới.": ["The list is full. Export and delete a saved trip before saving a new one.", "保存上限です。既存の旅をエクスポートして削除してから保存してください。", "목록이 가득 찼습니다. 기존 여행을 내보낸 후 삭제하고 새 여행을 저장하세요.", "列表已满，请导出并删除一份旧计划再保存。"],
+    "Chưa thêm điểm dừng": ["No stops yet", "立ち寄り先なし", "추가한 장소 없음", "尚未添加地点"],
+    "Ghi chú ngày": ["Day notes", "この日のメモ", "일정 메모", "当日备注"],
+    "Kèm ghi chú riêng của ngày và điểm dừng": ["Include private day and stop notes", "日ごと・場所ごとの個人メモも含める", "날짜별 및 장소별 개인 메모 포함", "包含每日和各站的私人备注"],
+    "Bản tóm tắt có tên chuyến, ngày, giờ và địa danh. Kiểm tra nội dung trước khi chia sẻ. Ghi chú chỉ được thêm khi bạn chọn bên dưới.": ["The summary includes the trip name, dates, times and places. Check it before sharing. Notes are included only if you opt in below.", "旅の名前、日付、時刻、場所を共有します。内容を確認してください。メモは下で選択した場合のみ含まれます。", "여행 이름, 날짜, 시간과 장소가 포함됩니다. 공유 전에 확인하세요. 아래에서 선택한 경우에만 메모가 포함됩니다.", "摘要包括行程名、日期、时间和地点。分享前请核对，只有勾选下方选项才会包含备注。"],
+    "Chuyển": ["Move", "移動", "옮기기", "移动"],
+    "Chuyển sang": ["Move to", "移動先", "옮길 날짜", "移至"],
+    "Giờ dự kiến": ["Planned time", "予定時刻", "예정 시간", "预计时间"],
     "Chưa có nơi nào hợp đủ mọi sở thích. Bạn có thể thử những gợi ý gần nhất bên dưới.": ["No place matches every interest. Here are the closest matches.", "すべての条件に合う場所はありません。近い候補をご覧ください。", "모든 관심사에 맞는 장소가 없어 가장 가까운 후보를 보여 드려요.", "暂无符合全部兴趣的地点，以下是最接近的推荐。"],
     "Thêm vào lịch": ["Add to trip", "旅程に追加", "일정에 추가", "加入行程"],
     "Đang lưu bản nháp trên thiết bị…": ["Saving draft on this device…", "この端末に下書きを保存中…", "기기에 임시 저장 중…", "正在此设备保存草稿…"],

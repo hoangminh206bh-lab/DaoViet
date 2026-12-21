@@ -186,6 +186,7 @@
     printBudget: byId('print-budget'),
     printItinerary: byId('print-itinerary'),
     shareDialog: byId('share-dialog'),
+    shareNotes: byId('share-notes'),
     sharePreview: byId('share-preview'),
     shareStatus: byId('share-status')
   };
@@ -580,6 +581,16 @@
     });
   }
 
+  function validStartDate(value) {
+    if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value) || value.startsWith('0000')) return '';
+    var date = new Date(value + 'T00:00:00Z');
+    return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value ? value : '';
+  }
+
+  function visitTime(value) {
+    return typeof value === 'string' && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value) ? value : '';
+  }
+
   function sanitizeTrip(raw) {
     if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return createEmptyTrip(personalization.interests);
     var clean = createEmptyTrip([]);
@@ -587,7 +598,7 @@
     clean.title = safeString(raw.title, 80).trim() || defaultTripTitle();
     clean.destination = Object.prototype.hasOwnProperty.call(DESTINATIONS, raw.destination) ? raw.destination : 'dalat';
     clean.origin = safeString(raw.origin, 180).trim();
-    clean.startDate = /^\d{4}-\d{2}-\d{2}$/.test(raw.startDate || '') ? raw.startDate : '';
+    clean.startDate = validStartDate(raw.startDate);
     clean.travellers = Math.min(20, Math.max(1, Math.round(Number(raw.travellers) || 2)));
     clean.transport = TRAVEL_MODES.indexOf(raw.transport) !== -1 ? raw.transport : 'two-wheeler';
     clean.budget = validMoney(raw.budget);
@@ -669,6 +680,7 @@
         result.push({
           key: stop.key,
           note: safeString(stop.note, MAX_NOTE),
+          time: visitTime(stop.time),
           source: stop.source === 'suggested' ? 'suggested' : 'manual',
           locked: stop.locked === true
         });
@@ -836,6 +848,7 @@
     if (nodes.draftStatus) nodes.draftStatus.textContent = 'Đang lưu bản nháp trên thiết bị…';
     clearTimeout(saveTimer);
     saveTimer = window.setTimeout(function () {
+      saveTimer = null;
       var success = writeWorkspace();
       if (nodes.draftStatus) {
         nodes.draftStatus.textContent = success
@@ -846,8 +859,14 @@
     }, 180);
   }
 
+  // Do not lose the final keystrokes on an immediate reload or Back.
+  window.addEventListener('pagehide', function () {
+    if (saveTimer !== null) persistWorkspaceNow();
+  });
+
   function persistWorkspaceNow() {
     clearTimeout(saveTimer);
+    saveTimer = null;
     var success = writeWorkspace();
     updateStorageStatus();
     if (nodes.draftStatus) {
@@ -2790,6 +2809,53 @@
     guidanceBlock.appendChild(details);
     main.appendChild(guidanceBlock);
 
+    var schedule = document.createElement('div');
+    schedule.className = 'stop-schedule';
+    var timeLabel = document.createElement('label');
+    timeLabel.textContent = 'Giờ dự kiến';
+    var time = document.createElement('input');
+    time.type = 'time';
+    time.value = visitTime(stop.time);
+    time.dataset.stopTime = String(index);
+    timeLabel.appendChild(time);
+    schedule.appendChild(timeLabel);
+    if (current.days.length > 1) {
+      var dayLabel = document.createElement('label');
+      dayLabel.textContent = 'Chuyển sang';
+      var target = document.createElement('select');
+      current.days.forEach(function (day, i) {
+        var option = document.createElement('option');
+        option.value = String(i);
+        option.textContent = 'Ngày ' + (i + 1);
+        option.selected = i === dayIndex;
+        option.disabled = i !== dayIndex && day.stops.some(function (other) { return other.key === stop.key; });
+        target.appendChild(option);
+      });
+      dayLabel.appendChild(target);
+      schedule.appendChild(dayLabel);
+      var move = document.createElement('button');
+      move.type = 'button';
+      move.className = 'stop-tool move-day';
+      move.textContent = 'Chuyển';
+      move.disabled = true;
+      target.addEventListener('change', function () { move.disabled = Number(target.value) === dayIndex; });
+      move.addEventListener('click', function () {
+        var next = Number(target.value);
+        var destination = current.days[next];
+        if (!destination || next === dayIndex || destination.stops.some(function (other) { return other.key === stop.key; })) return;
+        current.days[dayIndex].stops.splice(index, 1);
+        stop.source = 'manual';
+        destination.stops.push(stop);
+        clearSuggestionWarnings(dayIndex);
+        clearSuggestionWarnings(next);
+        current.activeDay = next;
+        afterEdit({ places: true, itinerary: true });
+        nodes.stopsList.querySelector('[data-stop-time="' + (destination.stops.length - 1) + '"]').focus();
+      });
+      schedule.appendChild(move);
+    }
+    main.appendChild(schedule);
+
     var note = document.createElement('input');
     note.className = 'stop-note';
     note.type = 'text';
@@ -2889,7 +2955,7 @@
           if (!place) return;
           var item = document.createElement('li');
           var guide = place.guidance && place.guidance.visit;
-          item.textContent = place.name + ' · ' + place.regionName
+          item.textContent = (stop.time ? stop.time + ' · ' : '') + place.name + ' · ' + place.regionName
             + (guide ? ' · Dạo Việt ước tính ' + guide.visitMinutes[0] + '–' + guide.visitMinutes[1] + ' phút; ' + guide.recommendedTime : '')
             + (stop.note.trim() ? ' — ' + stop.note.trim() : '');
           list.appendChild(item);
@@ -3284,9 +3350,9 @@
       var keepOnlyManualOrLocked = targetDayIndex === null || index === targetDayIndex;
       return {
         stops: day.stops.filter(function (stop) {
-          return !keepOnlyManualOrLocked || stop.source !== 'suggested' || stop.locked;
+          return !keepOnlyManualOrLocked || stop.source !== 'suggested' || stop.locked || stop.time || stop.note.trim();
         }).map(function (stop) {
-          return { key: stop.key, note: stop.note, source: stop.source, locked: stop.locked };
+          return { key: stop.key, note: stop.note, time: visitTime(stop.time), source: stop.source, locked: stop.locked };
         })
       };
     });
@@ -3575,6 +3641,7 @@
     current.skip = current.skip.filter(function (key) { return key !== replacement.key; });
     stop.key = replacement.key;
     stop.note = '';
+    stop.time = '';
     stop.source = 'manual';
     clearSuggestionWarnings(pendingReplacement.dayIndex);
     pendingReplacement = null;
@@ -3639,6 +3706,10 @@
     copy.title = title;
     copy.updatedAt = new Date().toISOString();
     var found = savedTrips.findIndex(function (trip) { return trip.id === copy.id; });
+    if (found === -1 && savedTrips.length >= MAX_SAVED_TRIPS) {
+      showNotice('Đã đầy danh sách. Hãy xuất và xoá một bản lưu trước khi lưu chuyến mới.', 'warning');
+      return;
+    }
     if (found === -1) savedTrips.unshift(copy);
     else savedTrips[found] = copy;
     savedTrips = savedTrips.slice(0, MAX_SAVED_TRIPS);
@@ -3697,29 +3768,39 @@
     showNotice('Đã tạo bản nháp mới. Sở thích đã lưu trên Dạo Việt được nạp làm gợi ý.');
   }
 
+  function shareLabel(source) {
+    return window.DV_I18N ? window.DV_I18N.t(source) : source;
+  }
+
   function makeShareText() {
-    var lines = [current.title || 'Hành trình của tôi', ''];
-    lines.push('Vùng: ' + DESTINATIONS[current.destination]);
-    lines.push('Thời lượng: ' + current.days.length + (current.days.length === 1 ? ' ngày' : ' ngày') + (current.startDate ? ' · bắt đầu ' + formatLongDate(current.startDate) : ''));
-    lines.push('');
+    var includeNotes = nodes.shareNotes.checked;
+    var lines = [current.title || defaultTripTitle(), shareLabel(DESTINATIONS[current.destination]), ''];
     current.days.forEach(function (day, index) {
-      lines.push('Ngày ' + (index + 1) + (formatLongDate(dateForDay(index)) ? ' · ' + formatLongDate(dateForDay(index)) : ''));
-      if (!day.stops.length) lines.push('  Chưa thêm điểm dừng');
+      var date = dateForDay(index);
+      lines.push(shareLabel('Ngày ' + (index + 1)) + (date ? ' · ' + date : ''));
+      if (!day.stops.length) lines.push('  ' + shareLabel('Chưa thêm điểm dừng'));
       day.stops.forEach(function (stop, stopIndex) {
         var place = PLACE_INDEX[stop.key];
         if (!place) return;
-        lines.push('  ' + (stopIndex + 1) + '. ' + place.name + ' — ' + place.regionName);
-        if (stop.note.trim()) lines.push('     ' + stop.note.trim());
+        lines.push('  ' + (stopIndex + 1) + '. ' + (stop.time ? stop.time + ' · ' : '') + place.name + ' — ' + place.regionName);
+        if (includeNotes && stop.note.trim()) lines.push('     ' + stop.note.trim());
       });
-      if (day.note.trim()) lines.push('  Ghi chú ngày: ' + day.note.trim());
+      if (includeNotes && day.note.trim()) lines.push('  ' + shareLabel('Ghi chú ngày') + ': ' + day.note.trim());
       lines.push('');
     });
-    lines.push('Tạo bằng Lên kế hoạch chuyến đi · Dạo Việt');
+    lines.push('Dạo Việt · ' + shareLabel('Đi chậm, nhìn kỹ.'));
     return lines.join('\n').trim();
   }
 
-  function openShareDialog() {
+  function refreshSharePreview() {
     nodes.sharePreview.textContent = makeShareText();
+    nodes.shareStatus.textContent = '';
+  }
+
+  function openShareDialog() {
+    syncPlanBasics();
+    nodes.shareNotes.checked = false;
+    refreshSharePreview();
     nodes.shareStatus.textContent = '';
     if (typeof nodes.shareDialog.showModal === 'function') nodes.shareDialog.showModal();
     else nodes.shareDialog.setAttribute('open', 'open');
@@ -3731,16 +3812,16 @@
     textarea.setAttribute('readonly', 'readonly');
     textarea.style.position = 'fixed';
     textarea.style.opacity = '0';
-    document.body.appendChild(textarea);
+    nodes.shareDialog.appendChild(textarea);
     textarea.select();
     var copied = false;
     try { copied = document.execCommand('copy'); } catch (error) { copied = false; }
-    document.body.removeChild(textarea);
+    textarea.remove();
     return copied;
   }
 
   async function copyShareText() {
-    var text = makeShareText();
+    var text = nodes.sharePreview.textContent;
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         await navigator.clipboard.writeText(text);
@@ -3758,7 +3839,7 @@
   }
 
   async function useNativeShare() {
-    var text = makeShareText();
+    var text = nodes.sharePreview.textContent;
     if (navigator.share) {
       try {
         await navigator.share({ title: current.title || 'Hành trình Dạo Việt', text: text });
@@ -4047,6 +4128,14 @@
     });
     nodes.startDayFromLodging.addEventListener('click', startDayFromLodging);
     nodes.stopsList.addEventListener('input', function (event) {
+      if (event.target.matches('input[data-stop-time]')) {
+        var timed = current.days[current.activeDay].stops[Number(event.target.dataset.stopTime)];
+        if (timed) {
+          timed.time = visitTime(event.target.value);
+          scheduleDraftSave();
+        }
+        return;
+      }
       var input = event.target.closest('input[data-stop-note]');
       if (!input) return;
       var index = Number(input.dataset.stopIndex);
@@ -4128,6 +4217,7 @@
     nodes.openTrip.addEventListener('click', openSelectedTrip);
     nodes.deleteTrip.addEventListener('click', deleteSelectedTrip);
     byId('new-trip').addEventListener('click', startNewTrip);
+    nodes.shareNotes.addEventListener('change', refreshSharePreview);
     byId('share-plan').addEventListener('click', openShareDialog);
     byId('copy-summary').addEventListener('click', copyShareText);
     byId('native-share').addEventListener('click', useNativeShare);
