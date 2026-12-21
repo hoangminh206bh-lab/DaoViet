@@ -11,8 +11,15 @@
   document.addEventListener('dv:language', function () {
     var input = document.getElementById('trip-name');
     if (!input) return;
-    if (DEFAULT_TITLES.indexOf(input.value.trim()) === -1) return;
-    input.value = defaultTripTitle();
+    if (DEFAULT_TITLES.includes(input.value.trim())) {
+      input.value = defaultTripTitle();
+      if (current) current.title = input.value;
+    }
+    if (current && current.startDate) {
+      buildDayTabs();
+      nodes.itineraryDate.textContent = 'Bắt đầu ' + formatLongDate(current.startDate);
+    }
+    if (current) renderPrintItinerary();
   });
 
   var STORAGE_KEY = 'dao-viet.trip-planner.v1';
@@ -1203,10 +1210,12 @@
         breakdown = 'Vé tham quan Thác 1: ' + money(estimate.entryTotal) + '.';
       }
       var counts = estimate.adultCount + ' người lớn, ' + estimate.childCount + ' trẻ em theo hạng giá';
+      var result = nodes.datanlaPriceResult;
+      result.replaceChildren(breakdown, ' ', counts);
       if (estimate.unpricedGuestCount) {
-        counts += '; ' + estimate.unpricedGuestCount + ' khách chưa được tính (không mặc định miễn phí)';
+        result.append('; ', estimate.unpricedGuestCount + ' khách chưa được tính (không mặc định miễn phí)');
       }
-      nodes.datanlaPriceResult.textContent = breakdown + ' ' + counts + '. Giá nguồn được đối chiếu ' + estimate.checkedOn + '; không có ngày hiệu lực công bố.';
+      result.append('. ', 'Giá nguồn được đối chiếu ' + estimate.checkedOn + '; không có ngày hiệu lực công bố.');
     }
     nodes.applyDatanlaEstimate.disabled = !estimate || !nodes.datanlaNoDuplicate.checked;
     nodes.applyDatanlaEstimate.textContent = current.datanlaEstimate ? 'Cập nhật ước tính riêng' : 'Thêm ước tính riêng vào dự toán';
@@ -2653,14 +2662,14 @@
     if (!value) return '';
     var date = new Date(value + 'T12:00:00');
     if (Number.isNaN(date.getTime())) return '';
-    return new Intl.DateTimeFormat('vi-VN', { day: 'numeric', month: 'short' }).format(date);
+    return new Intl.DateTimeFormat(document.documentElement.lang || 'vi-VN', { day: 'numeric', month: 'short' }).format(date);
   }
 
   function formatLongDate(value) {
     if (!value) return '';
     var date = new Date(value + 'T12:00:00');
     if (Number.isNaN(date.getTime())) return '';
-    return new Intl.DateTimeFormat('vi-VN', { day: 'numeric', month: 'long', year: 'numeric' }).format(date);
+    return new Intl.DateTimeFormat(document.documentElement.lang || 'vi-VN', { day: 'numeric', month: 'long', year: 'numeric' }).format(date);
   }
 
   function dateForDay(dayIndex) {
@@ -2791,8 +2800,11 @@
       sourceFacts.appendChild(sourceLabel);
       guidance.sourceFacts.slice(0, 4).forEach(function (fact) {
         var factLine = document.createElement('p');
-        factLine.textContent = (fact.label ? fact.label + ': ' : '') + fact.text
-          + (fact.checkedOn ? ' Đối chiếu ' + fact.checkedOn + (fact.verificationStatus ? ' · ' + fact.verificationStatus : '') + '.' : '');
+        // Keep the original source sentence separate for the shared place dictionary.
+        if (fact.label) factLine.append(fact.label, ': ');
+        factLine.append(fact.text);
+        if (fact.checkedOn) factLine.append(' ', 'Đối chiếu ' + fact.checkedOn + '.');
+        if (fact.verificationStatus === 'partial') factLine.append(' ', 'Thông tin mới được đối chiếu một phần.');
         sourceFacts.appendChild(factLine);
       });
       details.appendChild(sourceFacts);
@@ -2898,17 +2910,28 @@
     return li;
   }
 
+  function privateText(value) {
+    var span = document.createElement('span');
+    span.setAttribute('data-dv-raw', '');
+    span.textContent = value;
+    return span;
+  }
+
   function renderPrintItinerary() {
     if (!nodes.printItinerary) return;
     nodes.printSummary.replaceChildren();
     nodes.printItinerary.replaceChildren();
     var title = document.createElement('h3');
-    title.textContent = current.title || 'Hành trình của tôi';
+    if (current.title) title.appendChild(privateText(current.title));
+    else title.textContent = 'Hành trình của tôi';
     nodes.printSummary.appendChild(title);
     var tripMeta = document.createElement('p');
     var tripSummary = [DESTINATIONS[current.destination], current.days.length + ' ngày', current.travellers + ' người'];
-    if (current.startDate) tripSummary.push('bắt đầu ' + formatLongDate(current.startDate));
-    tripMeta.textContent = tripSummary.join(' · ');
+    if (current.startDate) tripSummary.push(formatLongDate(current.startDate));
+    tripSummary.forEach(function (part, index) {
+      if (index) tripMeta.append(' · ');
+      tripMeta.append(part);
+    });
     nodes.printSummary.appendChild(tripMeta);
     var routeNote = document.createElement('p');
     routeNote.textContent = 'Điểm và thứ tự do bạn tự xếp. Dạo Việt không xác minh giờ mở cửa, giá, pin hoặc tuyến đường.';
@@ -2918,16 +2941,17 @@
       section.className = 'print-day';
       var heading = document.createElement('h3');
       var dateLabel = formatLongDate(dateForDay(dayIndex));
-      heading.textContent = 'Ngày ' + (dayIndex + 1) + (dateLabel ? ' · ' + dateLabel : '');
+      heading.textContent = 'Ngày ' + (dayIndex + 1);
+      if (dateLabel) heading.append(' · ', dateLabel);
       section.appendChild(heading);
       if (day.lodging.trim()) {
         var lodgingLine = document.createElement('p');
-        lodgingLine.textContent = 'Chỗ nghỉ / điểm xuất phát: ' + day.lodging.trim();
+        lodgingLine.append('Chỗ nghỉ / điểm xuất phát', ': ', privateText(day.lodging.trim()));
         section.appendChild(lodgingLine);
       }
       if (day.note.trim()) {
         var dayNote = document.createElement('p');
-        dayNote.textContent = 'Ghi chú: ' + day.note.trim();
+        dayNote.append('Ghi chú ngày', ': ', privateText(day.note.trim()));
         section.appendChild(dayNote);
       }
       if (!day.stops.length) {
@@ -2946,7 +2970,7 @@
         }
         assessment.warnings.forEach(function (warning) {
           var warningLine = document.createElement('p');
-          warningLine.textContent = 'Lưu ý: ' + warning.message;
+          warningLine.append('Lưu ý', ': ', warning.message);
           section.appendChild(warningLine);
         });
         var list = document.createElement('ol');
@@ -2955,9 +2979,9 @@
           if (!place) return;
           var item = document.createElement('li');
           var guide = place.guidance && place.guidance.visit;
-          item.textContent = (stop.time ? stop.time + ' · ' : '') + place.name + ' · ' + place.regionName
-            + (guide ? ' · Dạo Việt ước tính ' + guide.visitMinutes[0] + '–' + guide.visitMinutes[1] + ' phút; ' + guide.recommendedTime : '')
-            + (stop.note.trim() ? ' — ' + stop.note.trim() : '');
+          item.textContent = (stop.time ? stop.time + ' · ' : '') + place.name + ' · ' + place.regionName;
+          if (guide) item.append(' · ', 'Dạo Việt ước tính ' + guide.visitMinutes[0] + '–' + guide.visitMinutes[1] + ' phút; ' + guide.recommendedTime);
+          if (stop.note.trim()) item.append(' — ', privateText(stop.note.trim()));
           list.appendChild(item);
         });
         section.appendChild(list);

@@ -338,6 +338,25 @@
 
   // Planner messages with variable stops and counts. Only translate interface text.
   const plannerPatterns = [
+    [/^Bắt đầu (.+)$/, 'Starts $1', '出発日 $1', '출발일 $1', '出发日期 $1'],
+    [/^(\d+) người$/, '$1 people', '$1名', '$1명', '$1人'],
+    [/^Gợi ý thời điểm · Dạo Việt: (.+)\.$/, 'When to go · $1.', 'おすすめの時間帯 · $1。', '추천 시간 · $1.', '推荐时段 · $1。'],
+    [/^Nguồn: (.+)$/, 'Source: $1', '出典：$1', '출처: $1', '来源：$1'],
+    [/^Đối chiếu (\d{4}-\d{2}-\d{2})\.$/, 'Checked $1.', '確認日：$1。', '확인일 $1.', '核对日期 $1。'],
+    [/^Ước tính tham quan tại điểm: ([\d,–.]+) giờ; không gồm di chuyển, ăn uống, nghỉ hoặc xếp hàng\.$/, 'Estimated visits: $1 h, excluding travel, meals, rest and queues.', '滞在目安は$1時間。移動、食事、休憩、待ち時間を除きます。', '예상 체류 $1시간. 이동, 식사, 휴식, 대기 제외.', '预计停留$1小时，不含交通、用餐、休息和排队。'],
+    [/^Dạo Việt ước tính (\d+–\d+) phút; (.+)$/, 'Allow $1 min · $2', '滞在目安$1分 · $2', '예상 체류 $1분 · $2', '预计停留$1分钟 · $2'],
+    [/^Pin tham khảo giữa (.+) và (.+) cách nhau khoảng ([\d.]+) km theo đường thẳng; hãy kiểm tra chặng đường bộ riêng\.$/, 'About $3 km in a straight line between $1 and $2. Check the road route separately.', '$1と$2の直線距離は約$3kmです。道路経路は別途ご確認ください。', '$1 및 $2 사이 직선거리 약 $3km. 도로 경로는 별도로 확인하세요.', '$1与$2的直线距离约为$3公里，请另查公路路线。'],
+    [/^Ngày có thể khá dày: (\d+) điểm, khoảng ([\d.–]+) giờ tại điểm\. Chưa gồm di chuyển, ăn uống, nghỉ, xếp hàng hoặc thời tiết; cân nhắc bớt điểm\.$/, 'Busy day with $1 stops and about $2 h on site. Consider fewer stops to allow for travel, meals, rest, queues and weather.', '$1か所で滞在約$2時間。移動、食事、休憩、待ち時間や天候も考え、立ち寄り先を減らしてみてください。', '$1곳에서 약 $2시간을 보냅니다. 이동, 식사, 휴식, 대기와 날씨를 고려해 일정을 줄여 보세요.', '$1站约停留$2小时。建议减少站点，为交通、用餐、休息、排队和天气变化留出时间。'],
+    [/^(Thác 1 · .+) · NL (.+) \/ TE (.+)$/, '$1 · Adult $2 / Child $3', '$1 · 大人$2 / 子供$3', '$1 · 성인 $2 / 어린이 $3', '$1 · 成人$2 / 儿童$3'],
+    [/^(Thác [13] · .+) · (.+) người lớn \/ (.+) trẻ em(?: · đã gồm vé)?$/, '$1 · Adult $2 / Child $3', '$1 · 大人$2 / 子供$3', '$1 · 성인 $2 / 어린이 $3', '$1 · 成人$2 / 儿童$3'],
+    [/^(.+\.) Giá hiển thị: người lớn (.+); trẻ em (.+)\.$/, '$1 Listed fares for adults $2 and children $3.', '$1 表示価格は大人$2、子供$3です。', '$1 표시 요금은 성인 $2, 어린이 $3입니다.', '$1 标示价格为成人$2、儿童$3。'],
+    [/^Số người theo hạng giá vượt tổng (\d+) khách\. Hãy kiểm tra lại\.$/, 'Check fares. The total exceeds $1 visitors.', '人数が$1名を超えています。ご確認ください。', '인원이 $1명을 초과합니다. 확인하세요.', '人数超过$1人，请核对。'],
+    [/^Vé tham quan Thác 1: (.+)\.$/, 'Falls 1 admission $1.', '第1滝の入場料$1。', '제1폭포 입장료 $1.', '一号瀑布门票$1。'],
+    [/^Vé tham quan Thác 1 (.+) \+ xe trượt (.+) = (.+)\.$/, 'Falls 1 admission $1 + coaster $2 = $3.', '第1滝の入場料$1＋コースター$2＝$3。', '제1폭포 입장료 $1 + 코스터 $2 = $3.', '一号瀑布门票$1 + 滑车$2 = $3。'],
+    [/^Một gói xe trượt Thác 3 đã gồm vé tham quan: (.+) cho nhóm khách được tính\.$/, 'Falls 3 coaster including admission for the selected group $1.', '第3滝のコースターと入場料は選択した人数で$1。', '제3폭포 입장료 포함 코스터 요금 합계 $1.', '三号瀑布滑车含门票，所选人数合计$1。'],
+    [/^(\d+) người lớn, (\d+) trẻ em theo hạng giá$/, 'Adults $1, children $2 by fare', '大人$1名、子供$2名（料金区分）', '요금 기준 성인 $1명, 어린이 $2명', '按票种计算成人$1人、儿童$2人'],
+    [/^(\d+) khách chưa được tính \(không mặc định miễn phí\)$/, '$1 visitors excluded, fares unknown', '$1名分は未計算（無料とは限りません）', '$1명 미계산(무료 여부 미확인)', '$1人未计入，未必免费'],
+    [/^Giá nguồn được đối chiếu (.+); không có ngày hiệu lực công bố\.$/, 'Checked $1. No effective date published.', '確認日$1。適用日の記載なし。', '$1 확인. 적용일 미공개.', '核对日期 $1，未公布生效日期。'],
     [/^Tìm phòng ở (.+) trên Booking\.com ↗$/, 'Find rooms in $1 on Booking.com ↗', 'Booking.comで$1の宿を探す ↗', 'Booking.com에서 $1 숙소 찾기 ↗', '在 Booking.com 查找$1住宿 ↗'],
     [/^Tìm khu vực quanh (.+) trên Booking\.com ↗$/, 'Search near $1 on Booking.com ↗', 'Booking.comで$1周辺を検索 ↗', 'Booking.com에서 $1 주변 검색 ↗', '在 Booking.com 搜索$1附近 ↗'],
     [/^＋ Thêm Ngày (\d+)$/, '＋ Add to day $1', '＋ $1日目に追加', '＋ $1일차에 추가', '＋ 添加到第$1天'],
@@ -365,7 +384,12 @@
     if (column && document.getElementById('trip-planner')) {
       for (const row of plannerPatterns) {
         const match = text.match(row[0]);
-        if (match) return row[column].replace(/\$(\d)/g, (_, i) => fill(match[i]));
+        if (match) return row[column].replace(/\$(\d)/g, (_, i) => {
+          const value = match[i];
+          // The source uses vi-VN decimals for hour ranges. Keep prices untouched.
+          if (/^\d+(?:,\d+)?–\d+(?:,\d+)?$/.test(value)) return value.replaceAll(',', '.');
+          return fill(value);
+        });
       }
     }
     for (const [re, out] of list) {
@@ -551,6 +575,24 @@
     document.title = hit !== undefined ? hit : placeTitle(source);
   }
 
+  // Reuse detail translations only for readers who need them in the planner.
+  const interfaceScript = document.currentScript;
+  let loadingGuidance = false;
+  function loadGuidance() {
+    if (!interfaceScript || window.DV_PLACE_CONTENT || loadingGuidance ||
+        !document.getElementById('trip-planner')) return;
+    loadingGuidance = true;
+    const script = document.createElement('script');
+    script.src = new URL('../data/place-content.js?v=20261221-longdinh1', interfaceScript.src).href;
+    script.onload = () => {
+      loadingGuidance = false;
+      if (lang !== 'vi') document.querySelectorAll('.stop-guidance-details').forEach(walk);
+    };
+    // Leave the original guidance and source links available if offline.
+    script.onerror = () => { loadingGuidance = false; script.remove(); };
+    document.head.appendChild(script);
+  }
+
   function apply(next) {
     if (applying) return;
     applying = true;
@@ -560,6 +602,7 @@
     document.documentElement.setAttribute('data-lang', next);
     loadFont(next === 'vi' ? '' : next);
     if (next !== 'vi') {
+      loadGuidance();
       if (titleOrigin.value === null) titleOrigin.value = document.title;
       const titleHit = dict()[titleOrigin.value];
       if (titleHit !== undefined) document.title = titleHit;

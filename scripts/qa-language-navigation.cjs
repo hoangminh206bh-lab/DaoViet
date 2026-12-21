@@ -44,10 +44,40 @@ const languages = ['en', 'ja', 'ko', 'zh-Hans', 'vi'];
     }
     assert.equal(await page.locator('form').first().evaluate(f => f.checkValidity()), false);
     await page.goto(new URL('lap-ke-hoach.html', base).href);
+    await page.click('#setup-more summary');
+    await page.fill('#start-date', '2027-02-28');
     await page.click('#generate-itinerary');
     await page.waitForSelector('.stop-main');
+    const tips = page.locator('.stop-guidance-editorial p').first();
+    const originalTip = await tips.textContent();
+    assert(originalTip.length > 10);
+    await page.locator('[data-stop-time]').first().fill('14:35');
+    await page.locator('[data-stop-note]').first().fill('Thiên nhiên');
+    await page.evaluate(() => {
+      document.querySelectorAll('.stop-guidance-details, #budget-details').forEach(d => { d.open = true; });
+      for (const [id, value] of [['datanla-adult-count', '1'], ['datanla-child-count', '0']]) {
+        const input = document.getElementById(id);
+        input.value = value;
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+    });
     for (const language of languages) {
       await switcher.selectOption(language);
+      if (language !== 'vi') await page.waitForFunction(() => !!window.DV_PLACE_CONTENT);
+      assert.equal(await tips.textContent() === originalTip, language === 'vi');
+      const date = await page.locator('#itinerary-date-label').textContent();
+      assert.match(date, /2027/);
+      assert.equal(/Bắt đầu|tháng/.test(date), language === 'vi', date);
+      assert.match(await page.locator('#print-itinerary').textContent(), /14:35.*Thiên nhiên/);
+      assert.equal(await page.locator('[data-stop-time]').first().inputValue(), '14:35');
+      assert.equal(await page.locator('[data-stop-note]').first().inputValue(), 'Thiên nhiên');
+      assert.equal((await page.locator('.stop-guidance-time').first().textContent()).includes('Gợi ý thời điểm'), language === 'vi');
+      for (const selector of ['#datanla-offer', '#datanla-offer-description', '#datanla-price-result']) {
+        const text = await page.locator(selector).textContent();
+        assert.match(text, /₫/);
+        assert.equal(/người lớn|trẻ em|xe trượt|vé tham quan|Thác [13]/i.test(text), language === 'vi', text);
+      }
+
       assert.equal((await page.locator('#measure-route').textContent()).includes('Đo khoảng'), language === 'vi');
       assert.equal((await page.locator('#interest-options').textContent()).includes('Chụp ảnh'), language === 'vi');
       assert.doesNotMatch(await page.locator('main').textContent(), /source-backed|heuristic|Haversine|Prototype/);
