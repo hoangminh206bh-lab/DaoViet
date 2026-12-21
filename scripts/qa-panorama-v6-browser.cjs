@@ -18,6 +18,8 @@ const proxyPanorama = `<svg xmlns="http://www.w3.org/2000/svg" width="4000" heig
     <stop offset="0" stop-color="#0d3b34"/><stop offset=".5" stop-color="#1c6b5c"/><stop offset="1" stop-color="#0f2b28"/>
   </linearGradient></defs><rect width="4000" height="2000" fill="url(#g)"/>
   <rect y="1180" width="4000" height="820" fill="#123f38"/></svg>`;
+const proxyLaodong = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <rect width="1200" height="675" fill="#173d36"/><rect y="400" width="1200" height="275" fill="#0f2a25"/></svg>`;
 const viewports = [[320, 700], [390, 844], [430, 932], [1366, 768]];
 const errors = [];
 const problems = [];
@@ -121,6 +123,9 @@ const read = (page) => page.evaluate(() => ({
       if (settings.interceptV6 !== false && url.endsWith('/prototype-vung-tau-photo-map/assets/hai-bo-bien.webp')) {
         return route.fulfill({ status: 200, contentType: 'image/svg+xml', body: proxyPanorama });
       }
+      if (settings.interceptLaodong && url.endsWith('/prototype-vung-tau-photo-map/assets/toan-canh-vt-so-dl.jpg')) {
+        return route.fulfill({ status: 200, contentType: 'image/svg+xml', body: proxyLaodong });
+      }
       if (!url.startsWith(base)) return route.abort();
       return route.continue();
     });
@@ -135,7 +140,8 @@ const read = (page) => page.evaluate(() => ({
       errors.push(`${tag} ${message.text().slice(0, 120)}`);
     });
     page.on('response', (response) => {
-      if (response.url().startsWith(base) && response.status() >= 400 && !response.url().includes('hai-bo-bien.webp')) {
+      const optionalAsset = /hai-bo-bien\.webp|toan-canh-vt-so-dl\.jpg/.test(response.url());
+      if (response.url().startsWith(base) && response.status() >= 400 && !optionalAsset) {
         bad.push(`${tag} ${response.status()} ${response.url()}`);
       }
     });
@@ -278,6 +284,37 @@ const read = (page) => page.evaluate(() => ({
     assert.ok(Math.abs(restored.zoom - 1.6) < 0.08, `${tag}: khôi phục đúng mức zoom (${restored.zoom})`);
     assert.equal(restored.currentPin, 'hon-ba', `${tag}: khôi phục đúng ghim`);
     await v6Context.close();
+  }
+
+  /* ---------- ảnh 16:9 của chủ dự án: nạp được nhưng chưa đối chiếu neo ---------- */
+  stage = 'laodong';
+  {
+    const context = await newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }, { interceptV6: false, interceptLaodong: true });
+    const page = await context.newPage();
+    watch(page, 'laodong');
+    await page.goto(`${base}${pagePath}?space=laodong`, { waitUntil: 'load' });
+    await page.waitForFunction(() => document.getElementById('frame-status').textContent.trim() === '0/14 điểm có neo trên ảnh');
+    const state = await page.evaluate(() => ({
+      pins: document.querySelectorAll('.pin').length,
+      noteHidden: document.getElementById('no-anchors').hidden,
+      note: document.getElementById('no-anchors').textContent.trim(),
+      cardHidden: document.getElementById('place-card').hidden,
+      navHidden: document.getElementById('card-next').hidden,
+      credit: document.getElementById('scene-credit').textContent,
+      creditLinks: [...document.getElementById('scene-credit').querySelectorAll('a')].map((a) => a.href),
+      naturalWidth: document.getElementById('panorama').naturalWidth,
+      overflow: document.documentElement.scrollWidth - window.innerWidth
+    }));
+    assert.equal(state.pins, 0, 'laodong: chưa đối chiếu nên không có ghim nào');
+    assert.equal(state.noteHidden, false, 'laodong: hiện ghi chú chưa có neo');
+    assert.match(state.note, /chưa đối chiếu neo/, 'laodong: ghi chú nói rõ chưa đối chiếu');
+    assert.equal(state.cardHidden, true, 'laodong: không mở thẻ địa danh khi chưa có neo');
+    assert.equal(state.navHidden, true, 'laodong: ẩn điều hướng điểm');
+    assert.match(state.credit, /Sở Du lịch/, 'laodong: ghi công "Sở Du lịch"');
+    assert.ok(state.creditLinks.some((href) => href.includes('laodong.vn/photo/')), 'laodong: dẫn trang nguồn báo Lao Động');
+    assert.ok(state.naturalWidth > 0, 'laodong: ảnh 16:9 nạp được');
+    if (state.overflow > 1) problems.push(`laodong: tràn ngang ${state.overflow}px`);
+    await context.close();
   }
 
   /* ---------- 5 ngôn ngữ ---------- */

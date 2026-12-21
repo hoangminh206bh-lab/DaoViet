@@ -19,8 +19,12 @@ Trang `noindex, nofollow`, không có trong sitemap, không được liên kết
 
 | Không gian | Ảnh | Trạng thái | Neo |
 | --- | --- | --- | --- |
-| `v6` (mặc định, `?space=v6`) | `assets/hai-bo-bien.webp` 4000 × 2000 | **Chưa có trong repo** — giấy phép chưa xác minh (`../docs/handover/panorama-v6-source/QUYEN-ANH.md`) | 9 neo theo bảng đối chiếu 21/12 |
-| `standin` (tự lùi về khi thiếu ảnh V6) | `assets/bai-sau-standin.webp` 1920 × 1080 | Đã có giấy phép Pexels (Toàn BDS) | 2 neo đối chiếu lại trên chính ảnh này |
+| `laodong` (ưu tiên 1) | `assets/toan-canh-vt-so-dl.jpg` 1200 × 675 (16:9) | Chủ dự án chọn; **chưa có tệp trong sandbox**, bài báo không nêu giấy phép | **Chưa đối chiếu neo nào** — chờ tệp |
+| `v6` (ưu tiên 2) | `assets/hai-bo-bien.webp` 4000 × 2000 | **Chưa có trong repo** — giấy phép chưa xác minh | 9 neo theo bảng đối chiếu 21/12 |
+| `standin` (ưu tiên 3) | `assets/bai-sau-standin.webp` 1920 × 1080 | Đã có giấy phép Pexels (Toàn BDS) | 2 neo đối chiếu lại trên chính ảnh này |
+
+Trang thử ảnh theo thứ tự `laodong → v6 → standin` và tự bỏ qua ảnh thiếu tệp, nên chỉ cần đặt tệp vào
+`assets/` là preview đổi ảnh ngay. Ảnh nạp theo kích thước thật nên giữ đúng tỉ lệ (16:9) và không bị kéo giãn.
 
 Đây là hai ảnh cho cùng một giao diện, không phải hai hệ bản đồ song song. Thiếu ảnh V6 thì trang tự dùng
 ảnh tạm và banner nói rõ lý do; không có ảnh nào chưa rõ quyền được phát hành.

@@ -65,6 +65,22 @@ for (const [id, point] of Object.entries(dot.anchors)) {
   assert.equal(Math.round(own.x * space.width), point.pixelX, ok('quy đổi pixel X: ' + id));
   assert.equal(Math.round(own.y * space.height), point.pixelY, ok('quy đổi pixel Y: ' + id));
 }
+const picked = scene.DAO_VIET_PHOTO_SPACES.laodong;
+assert.ok(picked, ok('có không gian ảnh chủ dự án chọn (Lao Động / Sở Du lịch)'));
+assert.equal(picked.width, 1200, ok('ảnh Lao Động rộng 1200'));
+assert.equal(picked.height, 675, ok('ảnh Lao Động cao 675 (16:9)'));
+assert.equal(picked.rightsStatus, 'unverified', ok('ảnh Lao Động chưa có giấy phép tái sử dụng'));
+assert.equal(picked.license, null, ok('không gán giấy phép cho ảnh Lao Động'));
+assert.match(picked.author, /Sở Du lịch/, ok('ghi công "Sở Du lịch" như chú thích ảnh'));
+assert.match(picked.sourceUrl, /laodong\.vn\/photo\//, ok('dẫn đúng bài báo nguồn'));
+assert.match(picked.originalUrl, /media-cdn-v2\.laodong\.vn\/.*Toan-Canh-VT---So-DL\.jpg/, ok('giữ URL ảnh trực tiếp'));
+assert.equal(picked.sha256, 'c06f297c2d708f9483bf65930a59707e8dfb4acfe3043f9f5d4b3ecd93bca444', ok('lưu SHA-256 của tệp sẽ dùng'));
+assert.equal(Object.keys(picked.points).length, 0, ok('chưa đối chiếu neo nào trên ảnh 16:9'));
+assert.equal(Object.keys(picked.points).some((id) => id in space.points), false, ok('không chép toạ độ ảnh 4000×2000 sang ảnh mới'));
+assert.equal(Array.from(scene.DAO_VIET_PHOTO_SPACE_ORDER).join(','), 'laodong,v6,standin', ok('thứ tự thử ảnh: Lao Động → V6 → ảnh tạm'));
+if (fs.existsSync(path.join(proto, 'assets', 'toan-canh-vt-so-dl.jpg'))) {
+  assert.equal(sha(path.join(proto, 'assets', 'toan-canh-vt-so-dl.jpg')), picked.sha256, ok('ảnh Lao Động đúng SHA-256 khi có tệp'));
+}
 assert.equal(scene.DAO_VIET_PHOTO_SPACES.standin.rightsStatus, 'licensed', ok('ảnh tạm có giấy phép rõ ràng'));
 assert.match(scene.DAO_VIET_PHOTO_SPACES.standin.license, /Pexels/, ok('ảnh tạm ghi giấy phép Pexels'));
 assert.equal(scene.DAO_VIET_PHOTO_SPACES.standin.width, 1920, ok('ảnh tạm 1920×1080'));
@@ -92,7 +108,8 @@ assert.match(script, /event\.key === 'ArrowRight'/, ok('bàn phím chuyển đi�
 assert.match(script, /manual && manual\.zoom > 1\.001/, ok('kéo ảnh đang zoom là pan, không đổi điểm'));
 assert.match(script, /prefers-reduced-motion/, ok('tôn trọng prefers-reduced-motion'));
 assert.match(script, /returnView/, ok('khôi phục góc nhìn khi quay lại'));
-assert.match(script, /fallbackTried/, ok('có đường lùi sang ảnh đã có quyền'));
+assert.match(script, /loadCandidates/, ok('có chuỗi ảnh dự phòng'));
+assert.match(script, /DAO_VIET_PHOTO_SPACE_ORDER/, ok('dùng thứ tự ảnh do scene.js khai báo'));
 const css = read(path.join(proto, 'map.css'));
 assert.match(css, /scale\(1\.04\)/, ok('hover phóng nhẹ 1.03–1.05'));
 assert.match(css, /\.place-figure:hover,[^{]*\{[^}]*transform:scale\(1\.04\)/, ok('hover phóng to CẢ khung, không chỉ ảnh'));
@@ -108,7 +125,8 @@ for (const lang of ['vi', 'en', 'ja', 'ko', 'zh-Hans']) {
   assert.match(i18n, new RegExp(`['"]?${lang}['"]?: \\{`), ok('có bản dịch ' + lang));
 }
 assert.match(i18n, /không phải Panorama V6 hoàn chỉnh/, ok('ảnh tạm 2 neo không được gọi là bản hoàn chỉnh'));
-for (const key of ['gesture', 'badge', 'assetNoteV6', 'assetNoteStandin', 'prev', 'next', 'detail', 'planner', 'status', 'announce']) {
+assert.match(index, /id="no-anchors"/, ok('có ghi chú khi ảnh chưa có neo'));
+for (const key of ['gesture', 'badge', 'assetNoteV6', 'assetNoteStandin', 'noAnchors', 'prev', 'next', 'detail', 'planner', 'status', 'announce']) {
   const count = (i18n.match(new RegExp(`\\b${key}:`, 'g')) || []).length;
   assert.equal(count, 5, ok('đủ 5 ngôn ngữ cho nhãn ' + key));
 }

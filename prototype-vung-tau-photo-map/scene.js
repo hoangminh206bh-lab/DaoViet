@@ -40,6 +40,26 @@ window.DAO_VIET_PHOTO_SPACES = {
       'hon-ba': { x: 0.82125, y: 0.54 }
     }
   },
+  laodong: {
+    id: 'laodong',
+    label: 'Toàn cảnh Vũng Tàu',
+    src: 'assets/toan-canh-vt-so-dl.jpg',
+    width: 1200,
+    height: 675,
+    alt: 'Toàn cảnh Vũng Tàu nhìn từ trên cao: hai bờ biển, Núi Nhỏ và dải đô thị ven biển.',
+    author: 'Sở Du lịch (ghi công dưới ảnh)',
+    sourceUrl: 'https://laodong.vn/photo/vung-tau-keu-goi-dau-tu-4-khu-do-thi-khung-1276212.ldo',
+    originalUrl: 'https://media-cdn-v2.laodong.vn/storage/newsportal/2023/12/5/1276212/Toan-Canh-VT---So-DL.jpg',
+    license: null,
+    licenseUrl: null,
+    captured: 'Ngày chụp chưa xác định; bài đăng 14/12/2023, ảnh 1200 × 675 (16:9).',
+    rightsStatus: 'unverified',
+    sha256: 'c06f297c2d708f9483bf65930a59707e8dfb4acfe3043f9f5d4b3ecd93bca444',
+    note: 'Bài báo không nêu giấy phép tái sử dụng; ảnh chỉ dùng để thử riêng, chưa phát hành.',
+    // Chưa có tệp trong sandbox nên chưa đối chiếu được neo nào.
+    // Không chép toạ độ của ảnh 4000×2000 sang ảnh 16:9 này.
+    points: {}
+  },
   standin: {
     id: 'standin',
     label: 'Bãi Sau',
@@ -61,6 +81,10 @@ window.DAO_VIET_PHOTO_SPACES = {
     }
   }
 };
+
+/* Thứ tự thử ảnh: ảnh chủ dự án chọn (Lao Động/Sở Du lịch) → ảnh duyệt V6 → ảnh tạm có giấy phép.
+ * Trang tự bỏ qua ảnh thiếu tệp nên khi chủ dự án đặt tệp vào assets/, preview tự dùng ảnh đó. */
+window.DAO_VIET_PHOTO_SPACE_ORDER = ['laodong', 'v6', 'standin'];
 
 /* Tương thích với spatial-arrival.js / mã V6 cũ: luôn là MỘT không gian. */
 window.DAO_VIET_PHOTO_SCENE = window.DAO_VIET_PHOTO_SPACES.v6;

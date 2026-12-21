@@ -117,3 +117,37 @@ github/npm/pypi nên không tải trực tiếp được tệp Commons; không d
   của neo (sai số < 1,2 px). Pan/pinch vẫn không đổi địa danh.
 - **Ảnh tạm 2 neo không được gọi là bản hoàn chỉnh**: banner 5 ngôn ngữ ghi rõ "Ảnh tạm 2 neo (Bãi Sau,
   Hòn Bà) — không phải Panorama V6 hoàn chỉnh".
+
+### Ảnh chủ dự án chọn 21/12 (Lao Động / Sở Du lịch) — đã chuẩn bị, chưa có tệp
+
+Chủ dự án chọn ảnh đầu tiên trong bài
+[Vũng Tàu kêu gọi đầu tư 4 khu đô thị khủng](https://laodong.vn/photo/vung-tau-keu-goi-dau-tu-4-khu-do-thi-khung-1276212.ldo)
+(Thành An, 14/12/2023), ghi công dưới ảnh **"Ảnh: Sở Du lịch"**, tệp 1200 × 675 (16:9),
+SHA-256 `c06f297c2d708f9483bf65930a59707e8dfb4acfe3043f9f5d4b3ecd93bca444`:
+
+`https://media-cdn-v2.laodong.vn/storage/newsportal/2023/12/5/1276212/Toan-Canh-VT---So-DL.jpg`
+
+**Không tải được tệp trong sandbox** (ghi lỗi thay vì xin ZIP):
+
+| Lần thử | Kết quả |
+| --- | --- |
+| `curl` tới `media-cdn-v2.laodong.vn` và `laodong.vn` | `http=000`, 0 byte |
+| `urllib` cùng URL | `URLError: TLS/SSL connection has been closed (EOF)` |
+| DNS | phân giải được (`128.1.50.189`) — chặn ở tầng ra ngoài, không phải sai tên miền |
+
+Sandbox chỉ ra ngoài được `github.com`, `codeload.github.com`, `api.github.com`, `registry.npmjs.org`,
+`pypi.org`; vì vậy tệp phải vào qua GitHub (nhánh handoff hoặc tệp đính kèm issue), không qua CDN báo.
+
+Đã chuẩn bị sẵn trong mã:
+
+- `scene.js` có không gian `laodong`: 1200 × 675, ghi công "Sở Du lịch", URL bài báo + URL ảnh trực tiếp,
+  `rightsStatus: 'unverified'`, `license: null`, `sha256` để kiểm khi có tệp, **`points: {}`** — chưa đối chiếu
+  neo nào và **không** chép toạ độ của ảnh 4000 × 2000.
+- `DAO_VIET_PHOTO_SPACE_ORDER = ['laodong', 'v6', 'standin']`: đặt tệp vào `prototype-vung-tau-photo-map/assets/`
+  là preview tự dùng ảnh này; thiếu tệp thì tự lùi về ảnh V6 rồi ảnh tạm có giấy phép.
+- Trạng thái ảnh chưa có neo: hiện ghi chú "chưa đối chiếu neo nào trên ảnh này" (5 ngôn ngữ), ẩn thẻ và
+  điều hướng điểm, vẫn giữ liên kết danh mục 14 địa danh.
+- Ảnh 16:9 được nạp theo kích thước thật (`naturalWidth/Height`) nên giữ đúng tỉ lệ, không bị kéo giãn.
+
+**Việc còn lại khi có tệp:** kiểm SHA-256 → mở ảnh → đối chiếu từng neo trên chính ảnh 16:9 → điền `points` →
+gửi bảng neo cho chủ dự án duyệt → chỉ sau đó mới bỏ nhãn "chưa phát hành".

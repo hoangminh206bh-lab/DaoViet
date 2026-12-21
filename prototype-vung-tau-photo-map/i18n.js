@@ -25,6 +25,7 @@
       counter: '{n}/{total}',
       status: '{anchored}/{total} điểm có neo trên ảnh',
       statusNoImage: 'Chưa có ảnh toàn cảnh',
+      noAnchors: 'Ảnh đã nạp nhưng chưa đối chiếu neo nào trên ảnh này. Mở danh mục 14 địa danh để xem các điểm.',
       announce: '{name}. Điểm {n} trên {total} có neo trên ảnh.',
       overview: 'Đã trở về toàn cảnh.'
     },
@@ -47,6 +48,7 @@
       counter: '{n}/{total}',
       status: '{anchored}/{total} stops anchored on the photo',
       statusNoImage: 'No panorama photo yet',
+      noAnchors: 'The photo loaded, but no anchor is verified on it yet. Open the 14-place catalogue.',
       announce: '{name}. Stop {n} of {total} anchored on the photo.',
       overview: 'Back to the full view.'
     },
@@ -69,6 +71,7 @@
       counter: '{n}/{total}',
       status: '写真上に {anchored}/{total} 地点のアンカー',
       statusNoImage: 'パノラマ写真がありません',
+      noAnchors: '写真は読み込まれましたが、まだ基準点を確認していません。14地点の一覧を開いてください。',
       announce: '{name}。写真上の {total} 地点中 {n} 番目です。',
       overview: '全体表示に戻りました。'
     },
@@ -91,6 +94,7 @@
       counter: '{n}/{total}',
       status: '사진에 기준점이 있는 곳 {anchored}/{total}',
       statusNoImage: '파노라마 사진이 없습니다',
+      noAnchors: '사진은 로드되었지만 아직 기준점을 확인하지 않았습니다. 14곳 목록을 열어 보세요.',
       announce: '{name}. 사진에 기준점이 있는 {total}곳 중 {n}번째입니다.',
       overview: '전체 보기로 돌아왔습니다.'
     },
@@ -113,6 +117,7 @@
       counter: '{n}/{total}',
       status: '照片上已定位 {anchored}/{total} 个地点',
       statusNoImage: '还没有全景照片',
+      noAnchors: '照片已加载，但尚未核对任何锚点。请打开 14 个地点列表。',
       announce: '{name}。照片上已定位的 {total} 个地点中的第 {n} 个。',
       overview: '已回到全图。'
     }

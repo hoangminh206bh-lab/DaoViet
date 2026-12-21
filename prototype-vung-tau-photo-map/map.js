@@ -29,7 +29,6 @@
   let current = null;
   let renderedDetailImage = null;
   let available = false;
-  let fallbackTried = false;
   const shell = window.DAO_VIET_SPATIAL_SHELL;
   let entering = false;
   const stateParams = new URLSearchParams(location.search);
@@ -263,6 +262,8 @@
     get('frame-status').textContent = available
       ? t('status', { anchored: anchors.length, total: data.places.length })
       : t('statusNoImage');
+    const noAnchors = get('no-anchors');
+    if (noAnchors) noAnchors.hidden = !(available && anchors.length === 0);
     get('map-error').hidden = available;
     get('view-controls').hidden = !available;
     get('asset-note').textContent = t(space.id === 'v6' ? 'assetNoteV6' : 'assetNoteStandin');
@@ -277,17 +278,28 @@
     }
   }
 
-  function loadSpace(next, onDone) {
+  function loadCandidates(list, at = 0, onDone = null) {
+    const next = spaces[list[at]];
+    if (!next) {
+      if (at + 1 < list.length) return loadCandidates(list, at + 1, onDone);
+      available = false;
+      renderScene();
+      if (onDone) onDone();
+      return;
+    }
     space = next;
     available = false;
     const finish = (ok) => {
       if (space !== next) return;
-      available = ok;
-      if (!ok && next.id === 'v6' && !fallbackTried && spaces.standin) {
-        fallbackTried = true;
-        loadSpace(spaces.standin, onDone);
+      if (!ok) {
+        // Ảnh chưa có trong workspace: thử ảnh kế tiếp trong chuỗi, không báo lỗi chặn trang.
+        if (at + 1 < list.length) return loadCandidates(list, at + 1, onDone);
+        available = false;
+        renderScene();
+        if (onDone) onDone();
         return;
       }
+      available = true;
       renderScene();
       if (onDone) onDone();
     };
@@ -447,14 +459,15 @@
     detailLink.addEventListener('click', (event) => { if (current) enter(event, current, detailLink); });
     reset.addEventListener('click', () => { manual = null; goTo(index, { immediate: false }); });
     const requested = stateParams.get('space');
-    const initial = spaces[requested] || spaces.v6 || spaces.standin;
+    const order = (window.DAO_VIET_PHOTO_SPACE_ORDER || ['v6', 'standin']).filter((id) => spaces[id]);
+    const list = requested && spaces[requested] ? [requested, ...order.filter((id) => id !== requested)] : order;
     if (initialState.manual && [initialState.manual.zoom, initialState.manual.x, initialState.manual.y].every(Number.isFinite)) {
       manual = initialState.manual;
     }
     if (Number.isFinite(initialState.y)) requestAnimationFrame(() => scrollTo({ top: initialState.y, behavior: 'instant' }));
     setupGestures();
     new ResizeObserver(() => frame(true)).observe(viewport);
-    loadSpace(initial, () => {
+    loadCandidates(list, 0, () => {
       if (manual) frame(true);
       if (Number.isFinite(initialState.y)) requestAnimationFrame(() => scrollTo({ top: initialState.y, behavior: 'instant' }));
     });
