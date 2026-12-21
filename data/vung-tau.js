@@ -2091,6 +2091,235 @@
           "chup-anh"
         ],
         "recommendationReason": "Một điểm ngắm biển có câu chuyện tín ngưỡng, kèm lưu ý an toàn rõ ràng về thủy triều."
+      },
+      {
+        "id": "cho-xom-luoi",
+        "destinationId": "vung-tau",
+        "name": "Chợ Xóm Lưới",
+        "mapsSearch": {
+          "query": "Chợ Xóm Lưới, Nguyễn Công Trứ, Vũng Tàu",
+          "note": "Liên kết tìm theo tên chợ; toạ độ chỉ để nhận biết khu chợ, không phải cổng hay quầy cụ thể."
+        },
+        "groupIds": [
+          "am-thuc-doi-song"
+        ],
+        "content": {
+          "copyType": "editorial_draft",
+          "introduction": "Ở góc Nguyễn Công Trứ và Phan Bội Châu gần Bãi Trước, Chợ Xóm Lưới là nơi mua hải sản tươi ngay trong phố. Có thể chọn hải sản tại quầy rồi hỏi sạp có nhận hấp, nướng hoặc đóng gói mang đi không.",
+          "distinctiveness": "Chợ bán và chế biến hải sản trong nội đô, khác xóm nuôi bè Long Sơn và khác chợ đêm hải sản dọc Bãi Sau. Trải nghiệm ở đây là đi chợ, chọn hàng theo ngày rồi ăn ngay trong phố.",
+          "experiences": [
+            "Đi một vòng các quầy hải sản để xem loại hàng theo ngày trước khi chọn mua.",
+            "Hỏi trước sạp có nhận hấp, nướng hoặc đóng gói mang đi, và chỗ ngồi ăn nếu có.",
+            "Đi bộ ra khu Bãi Trước gần đó sau khi mua để nối chuyến dạo phố."
+          ],
+          "preparation": [
+            "Hỏi giá theo cân và phí chế biến, đóng gói trước khi chốt; mỗi sạp có cách tính riêng.",
+            "Giờ và mặt hàng khác nhau theo từng sạp, nên đừng mặc định cả chợ mở cùng một khung giờ.",
+            "Không có giá hay giờ chung được ghi ở đây: kiểm tra trực tiếp tại quầy."
+          ]
+        },
+        "location": {
+          "address": {
+            "text": "Khu giao đường Nguyễn Công Trứ và Phan Bội Châu, phường Vũng Tàu, TP. Hồ Chí Minh",
+            "sourceIds": [
+              "osm_cho_xom_luoi",
+              "hcm_cho_xom_luoi"
+            ],
+            "verification": {
+              "status": "source_checked",
+              "checkedOn": "2026-12-18",
+              "note": "Vị trí khu chợ theo OpenStreetMap và cổng du lịch thành phố; không phải cổng hay quầy cụ thể."
+            }
+          },
+          "coordinates": {
+            "latitude": 10.3414775,
+            "longitude": 107.0760829,
+            "pointType": "area_reference",
+            "sourceIds": [
+              "osm_cho_xom_luoi"
+            ],
+            "verification": {
+              "status": "source-backed",
+              "checkedOn": "2026-12-18",
+              "note": "Node OSM 2649575440 ghi amenity=marketplace; © OpenStreetMap contributors; chỉ để nhận biết khu chợ."
+            }
+          }
+        },
+        "facts": [
+          {
+            "id": "cho-xom-luoi-vi-tri",
+            "text": "Chợ nằm ở khu giao Nguyễn Công Trứ và Phan Bội Châu, phường Vũng Tàu, TP. Hồ Chí Minh.",
+            "kind": "source_fact",
+            "sourceIds": [
+              "osm_cho_xom_luoi",
+              "hcm_cho_xom_luoi"
+            ],
+            "verification": {
+              "status": "source_checked",
+              "checkedOn": "2026-12-18"
+            }
+          },
+          {
+            "id": "cho-xom-luoi-che-bien",
+            "text": "Nhiều sạp nhận hấp, nướng hoặc đóng gói hải sản mua tại chợ, nhưng mỗi sạp có cách làm và phí riêng.",
+            "kind": "source_fact",
+            "sourceIds": [
+              "tuoitre_cho_xom_luoi"
+            ],
+            "verification": {
+              "status": "source_checked",
+              "checkedOn": "2026-12-18"
+            }
+          },
+          {
+            "id": "cho-xom-luoi-gia-gio",
+            "text": "Không niêm yết giá hay giờ chung: hỏi trực tiếp tại quầy trước khi mua.",
+            "kind": "editorial_hint",
+            "sourceIds": [],
+            "verification": {
+              "status": "editorial_research",
+              "checkedOn": "2026-12-18"
+            }
+          }
+        ],
+        "media": [],
+        "sources": [
+          "osm_cho_xom_luoi",
+          "hcm_cho_xom_luoi",
+          "hdnd_cho_xom_luoi",
+          "tuoitre_cho_xom_luoi",
+          "youtube_phangiap_xom_luoi"
+        ],
+        "verification": {
+          "status": "editorial_research",
+          "checkedOn": "2026-12-18",
+          "note": "Toạ độ là điểm tham khảo của khu chợ theo OSM; ảnh là khung hình từ video CC BY năm 2019, không phải hiện trạng hôm nay."
+        },
+        "interests": [
+          "am-thuc"
+        ],
+        "recommendationReason": "Một bữa hải sản ngay trong phố, khác các điểm ngắm cảnh và khác xóm bè Long Sơn."
+      },
+      {
+        "id": "aqua-adventure",
+        "destinationId": "vung-tau",
+        "name": "Sun World Vũng Tàu Aqua Adventure",
+        "mapsSearch": {
+          "query": "Sun World Vung Tau Aqua Adventure",
+          "note": "Mở đúng điểm theo tên trên Google Maps; toạ độ là điểm tham khảo của khu công viên, không phải cổng hay quầy vé."
+        },
+        "groupIds": [
+          "vui-choi-giai-tri"
+        ],
+        "content": {
+          "copyType": "editorial_draft",
+          "introduction": "Aqua Adventure là công viên nước ven biển trong khu Blanca City, trên đường 3 Tháng 2. Hồ tạo sóng, sông lười và các cụm đường trượt tạo lựa chọn cho người muốn thư giãn hoặc thử cảm giác mạnh.",
+          "distinctiveness": "Đây là công viên nước có vé, khác Hồ Mây trên Núi Lớn và khác việc tắm biển tự do. Cả khu gồm nhiều cụm trò, nên cách đi là chọn khu theo độ tuổi và sức của nhóm thay vì thử hết trong một lượt.",
+          "experiences": [
+            "Đi một vòng để xem các cụm trò và mức nước trước khi chọn chỗ chơi lâu.",
+            "Dành một chặng cho sông lười hoặc hồ tạo sóng nếu đi cùng trẻ nhỏ và người lớn tuổi.",
+            "Ra phía bờ biển cạnh khu công viên vào cuối buổi để đổi không khí."
+          ],
+          "preparation": [
+            "Kiểm lịch vận hành và điều kiện từng trò trước khi mua vé; lịch có thể đổi theo mùa.",
+            "Đọc giới hạn chiều cao, quy định đồ bơi và nơi gửi đồ ngay tại cổng.",
+            "Không ghi giá vé cố định ở đây: bảng giá thay đổi theo ngày thường, cuối tuần và combo."
+          ]
+        },
+        "location": {
+          "address": {
+            "text": "Khu đô thị Blanca City, đường 3 Tháng 2, phường Phước Thắng, TP. Hồ Chí Minh",
+            "sourceIds": [
+              "sunworld_vung_tau",
+              "sunworld_chi_dan"
+            ],
+            "verification": {
+              "status": "source_checked",
+              "checkedOn": "2026-12-18",
+              "note": "Địa chỉ theo trang nhà vận hành; chưa xác minh cổng khách cụ thể."
+            }
+          },
+          "coordinates": {
+            "latitude": 10.3801639,
+            "longitude": 107.1356945,
+            "pointType": "area_reference",
+            "sourceIds": [
+              "sunworld_vung_tau"
+            ],
+            "verification": {
+              "status": "source-backed",
+              "checkedOn": "2026-12-18",
+              "note": "Cặp POI mang đúng tên công viên trong bản đồ nhúng của trang nhà vận hành (Google CID 7715324814447892368); không phải cổng hay quầy vé."
+            }
+          }
+        },
+        "facts": [
+          {
+            "id": "aqua-adventure-vi-tri",
+            "text": "Công viên nước nằm trong khu đô thị Blanca City, đường 3 Tháng 2, phường Phước Thắng, TP. Hồ Chí Minh.",
+            "kind": "source_fact",
+            "sourceIds": [
+              "sunworld_vung_tau",
+              "sungroup_khai_truong_2026"
+            ],
+            "verification": {
+              "status": "source_checked",
+              "checkedOn": "2026-12-18"
+            }
+          },
+          {
+            "id": "aqua-adventure-khai-truong",
+            "text": "Sun Group công bố khai trương công viên ngày 12/02/2026.",
+            "kind": "source_fact",
+            "sourceIds": [
+              "sungroup_khai_truong_2026"
+            ],
+            "verification": {
+              "status": "source_checked",
+              "checkedOn": "2026-12-18"
+            }
+          },
+          {
+            "id": "aqua-adventure-lich-van-hanh",
+            "text": "Lịch vận hành chính thức được công bố từ ngày 19/10/2026; giờ và giá vẫn phải kiểm tra lại trước khi đi.",
+            "kind": "source_fact",
+            "sourceIds": [
+              "sunworld_lich_van_hanh_2026"
+            ],
+            "verification": {
+              "status": "source_checked",
+              "checkedOn": "2026-12-18"
+            }
+          },
+          {
+            "id": "aqua-adventure-gia-gio",
+            "text": "Không ghi giờ mở cửa hay giá vé cố định ở đây: bảng giá thay đổi theo ngày và theo combo.",
+            "kind": "editorial_hint",
+            "sourceIds": [],
+            "verification": {
+              "status": "editorial_research",
+              "checkedOn": "2026-12-18"
+            }
+          }
+        ],
+        "media": [],
+        "sources": [
+          "sunworld_vung_tau",
+          "sunworld_chi_dan",
+          "sungroup_khai_truong_2026",
+          "sunworld_lich_van_hanh_2026",
+          "youtube_dongta_aqua_26112026",
+          "youtube_dongta_aqua_23082026"
+        ],
+        "verification": {
+          "status": "editorial_research",
+          "checkedOn": "2026-12-18",
+          "note": "Toạ độ là điểm tham khảo của khu công viên; ảnh là khung hình từ hai video CC BY của kênh Dong-Ta, không phải ảnh quảng cáo."
+        },
+        "interests": [
+          "phieu-luu"
+        ],
+        "recommendationReason": "Một buổi chơi nước có vé, dành cho nhóm muốn vận động thay vì chỉ ngồi ngắm biển."
       }
     ],
     "sources": [
@@ -2891,6 +3120,94 @@
         "url": "https://commons.wikimedia.org/wiki/File:Vung_Tau_Hon_Ba.JPG",
         "checkedOn": "2026-12-20",
         "scope": "Hồ sơ ảnh: tác giả BrightRaven, chụp 2012-08-29, giấy phép CC BY 3.0."
+      },
+      {
+        "id": "osm_cho_xom_luoi",
+        "title": "Chợ Xóm Lưới — OpenStreetMap node 2649575440",
+        "publisher": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/2649575440",
+        "checkedOn": "2026-12-18",
+        "scope": "Vị trí khu chợ (amenity=marketplace); © OpenStreetMap contributors; chỉ để nhận biết khu chợ, không phải cổng hay quầy cụ thể."
+      },
+      {
+        "id": "hcm_cho_xom_luoi",
+        "title": "Chợ hải sản Xóm Lưới — Cổng du lịch TP. Hồ Chí Minh",
+        "publisher": "hello.hochiminhcity.gov.vn",
+        "url": "https://hello.hochiminhcity.gov.vn/vi/discover/cho-hai-san-xom-luoi",
+        "checkedOn": "2026-12-18",
+        "scope": "Vị trí khu chợ trong nội đô và việc mua, chế biến hải sản tại chợ."
+      },
+      {
+        "id": "hdnd_cho_xom_luoi",
+        "title": "Phó Chủ tịch HĐND TP.HCM kiểm tra an toàn thực phẩm chợ Xóm Lưới",
+        "publisher": "hdnd.hochiminhcity.gov.vn",
+        "url": "https://hdnd.hochiminhcity.gov.vn/tin-tuc/tin-tong-hop/pho-chu-tich-hdnd-tp-hcm-huynh-thanh-nhan-kiem-tra-an-toan-thuc-pham-cho-xom-luoi",
+        "checkedOn": "2026-12-18",
+        "scope": "Ghi nhận chợ đang hoạt động và được kiểm tra an toàn thực phẩm ngày 11/08/2026; không thay cho kiểm tra tại chỗ."
+      },
+      {
+        "id": "tuoitre_cho_xom_luoi",
+        "title": "Muốn ăn hải sản Vũng Tàu nướng theo mùi khói bếp, vào chợ Xóm Lưới",
+        "publisher": "tuoitre.vn",
+        "url": "https://tuoitre.vn/muon-an-hai-san-vung-tau-nuong-theo-mui-khoi-bep-vao-cho-xom-luoi-202507241556153.htm",
+        "checkedOn": "2026-12-18",
+        "scope": "Cách người bán nhận hấp, nướng hải sản tại chợ."
+      },
+      {
+        "id": "youtube_phangiap_xom_luoi",
+        "title": "Du Lịch Tự Túc Mua Hải Sản Chợ Xóm Lưới Và Chế Biến Tại Chổ Day 2 — Phan Giap, 14/08/2019",
+        "publisher": "YouTube",
+        "url": "https://www.youtube.com/watch?v=PSYwIjt6yFg",
+        "checkedOn": "2026-12-18",
+        "scope": "Video gắn giấy phép Creative Commons – Ghi công (CC BY 4.0); nguồn khung hình minh hoạ, không phải ảnh chụp cho trang này."
+      },
+      {
+        "id": "sunworld_vung_tau",
+        "title": "Sun World Vũng Tàu — trang nhà vận hành",
+        "publisher": "sunworld.vn",
+        "url": "https://sunworld.vn/vi/vung-tau",
+        "checkedOn": "2026-12-18",
+        "scope": "Tên, vị trí trong khu Blanca City và cặp toạ độ POI của công viên nước trên bản đồ nhúng."
+      },
+      {
+        "id": "sunworld_chi_dan",
+        "title": "Chỉ dẫn chi tiết đến Sun World Vũng Tàu từ mọi hướng",
+        "publisher": "sunworld.vn",
+        "url": "https://sunworld.vn/vi/vung-tau/tin-tuc-sunworld/chi-dan-chi-tiet-den-sun-world-vung-tau-tu-moi-danh-thang-16655",
+        "checkedOn": "2026-12-18",
+        "scope": "Đường vào khu đô thị Blanca City trên đường 3 Tháng 2."
+      },
+      {
+        "id": "sungroup_khai_truong_2026",
+        "title": "Công viên đạt kỷ lục thế giới của Sun Group chính thức khai trương tại Vũng Tàu",
+        "publisher": "sungroup.com.vn",
+        "url": "https://sungroup.com.vn/tin-tuc/cong-vien-dat-ky-luc-the-gioi-cua-sun-group-chinh-thuc-khai-truong-tai-vung-tau-9751",
+        "checkedOn": "2026-12-18",
+        "scope": "Ngày khai trương 12/02/2026 và quy mô khu công viên nước."
+      },
+      {
+        "id": "sunworld_lich_van_hanh_2026",
+        "title": "Lịch vận hành chính thức công viên nước Sun World Vũng Tàu từ ngày 19/10/2026",
+        "publisher": "sunworld.vn",
+        "url": "https://sunworld.vn/vi/vung-tau/tin-tuc-sunworld/lich-van-hanh-chinh-thuc-cong-vien-nuoc-sun-world-vung-tau-tu-ngay-19-10-2026-32937",
+        "checkedOn": "2026-12-18",
+        "scope": "Mốc công bố lịch vận hành chính thức; giờ và giá vẫn phải kiểm tra lại trước khi đi."
+      },
+      {
+        "id": "youtube_dongta_aqua_26112026",
+        "title": "Khám phá Aqua Adventure Vũng Tàu — Dong-Ta, 26/11/2026",
+        "publisher": "YouTube",
+        "url": "https://www.youtube.com/watch?v=0Q6w6V1DTuo",
+        "checkedOn": "2026-12-18",
+        "scope": "Video gắn giấy phép Creative Commons – Ghi công (CC BY 4.0); nguồn khung hình chính, không phải ảnh quảng cáo."
+      },
+      {
+        "id": "youtube_dongta_aqua_23082026",
+        "title": "Review Aqua Adventure Blanca City Vũng Tàu — Dong-Ta, 23/08/2026",
+        "publisher": "YouTube",
+        "url": "https://www.youtube.com/watch?v=9O4oc5HyUls",
+        "checkedOn": "2026-12-18",
+        "scope": "Video gắn giấy phép Creative Commons – Ghi công (CC BY 4.0); nguồn hai khung hình phụ."
       }
     ]
   };

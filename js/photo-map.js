@@ -1,6 +1,6 @@
 /* Dạo Việt — bản đồ ảnh Vũng Tàu.
  *
- * Ba góc ảnh thật; toàn bộ 14 địa danh luôn chọn được từ danh sách.
+ * Ba góc ảnh thật; toàn bộ 16 địa danh luôn chọn được từ danh sách.
  * Chỉ những địa danh đã đối chiếu trên ảnh mới có ghim; các điểm còn lại
  * hiện trong danh sách với ghi chú "chưa định vị trên ảnh" — không suy đoán.
  * Chuyển cảnh do js/spatial-transition.js đảm nhận; ở đây chỉ chuẩn bị trạng thái.

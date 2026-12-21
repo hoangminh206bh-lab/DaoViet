@@ -178,7 +178,7 @@ const read = (page) => page.evaluate(() => ({
     assert.equal(state.list, 0, `${tag}: không còn danh sách địa danh trong khung`);
     assert.equal(state.pins, 2, `${tag}: ảnh tạm có 2 neo đã đối chiếu`);
     assert.match(state.note, /quyền/i, `${tag}: banner nêu lý do dùng ảnh tạm`);
-    assert.equal(state.status, '2/14 điểm có neo trên ảnh', `${tag}: trạng thái đếm theo danh mục 14 điểm`);
+    assert.equal(state.status, '2/16 điểm có neo trên ảnh', `${tag}: trạng thái đếm theo danh mục 16 điểm`);
     assert.equal(state.counter, '1/2', `${tag}: bộ đếm bắt đầu ở điểm 1`);
     assert.equal(state.currentPin, 'bai-sau', `${tag}: ghim đang chọn là Bãi Sau`);
     assert.match(state.detail, /dia-danh\/vung-tau\/bai-sau\.html\?from=photo-map/, `${tag}: CTA trỏ đúng chi tiết`);
@@ -257,7 +257,7 @@ const read = (page) => page.evaluate(() => ({
     await v6.waitForSelector('.pin');
     const v6State = await read(v6);
     assert.equal(v6State.pins, 9, `${tag}: V6 có 9 neo`);
-    assert.equal(v6State.status, '9/14 điểm có neo trên ảnh', `${tag}: V6 báo 9/14`);
+    assert.equal(v6State.status, '9/16 điểm có neo trên ảnh', `${tag}: V6 báo 9/16`);
     assert.equal(v6State.counter, '1/9', `${tag}: V6 bắt đầu 1/9`);
     assert.match(v6State.note, /quyền tái sử dụng/i, `${tag}: V6 nêu rõ chưa xác minh quyền`);
     assert.equal(v6State.list, 0, `${tag}: V6 không có danh sách trong khung`);
@@ -314,7 +314,7 @@ const read = (page) => page.evaluate(() => ({
     const page = await context.newPage();
     watch(page, `laodong-${width}`);
     await page.goto(`${base}${pagePath}?space=laodong`, { waitUntil: 'load' });
-    await page.waitForFunction(() => document.getElementById('frame-status').textContent.includes('/14'));
+    await page.waitForFunction(() => document.getElementById('frame-status').textContent.includes('/16'));
     const state = await page.evaluate(() => {
       const img = document.getElementById('panorama').getBoundingClientRect();
       const box = document.getElementById('viewport').getBoundingClientRect();
@@ -342,7 +342,7 @@ const read = (page) => page.evaluate(() => ({
       };
     });
     assert.equal(state.n, 2, `laodong@${width}: đúng 2 ghim (Bãi Sau, Bãi Trước)`);
-    assert.equal(state.status, '2/14 điểm có neo trên ảnh', `laodong@${width}: đếm đúng 2/14`);
+    assert.equal(state.status, '2/16 điểm có neo trên ảnh', `laodong@${width}: đếm đúng 2/16`);
     assert.equal(state.noteHidden, true, `laodong@${width}: không hiện ghi chú thiếu neo`);
     assert.equal(state.cardHidden, false, `laodong@${width}: mở thẻ địa danh đầu tiên`);
     assert.equal(state.counter, '1/2', `laodong@${width}: bộ đếm 1/2`);

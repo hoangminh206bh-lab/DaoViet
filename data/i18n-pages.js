@@ -80,7 +80,7 @@
       'Đo chim bay': 'Measure straight-line', 'Gợi ý thứ tự sơ bộ': 'Suggest a rough order',
       'Mở Google Maps': 'Open Google Maps', 'Áp dụng thứ tự sơ bộ': 'Apply the rough order',
       'Chia sẻ tóm tắt': 'Share a summary', 'In lịch': 'Print plan', 'Tải JSON': 'Download JSON',
-      'Thêm địa danh & yêu thích': 'Add places & favorites', '36 địa danh': '36 places',
+      'Thêm địa danh & yêu thích': 'Add places & favorites', '38 địa danh': '38 places',
       'Chọn điểm dừng': 'Choose a stop',
       'Thêm điểm vào ngày đang chọn. Thứ tự do bạn sắp xếp.':
         'Adds to the selected day. You decide the order.',
@@ -241,7 +241,7 @@
         '按住 Ctrl（Windows/Linux）或 Command（Mac）可多选。顺序仍由你安排。',
       'Mở Google Maps': '打开 Google 地图', 'Áp dụng thứ tự sơ bộ': '应用初步顺序',
       'Chia sẻ tóm tắt': '分享摘要', 'In lịch': '打印行程', 'Tải JSON': '下载 JSON',
-      'Thêm địa danh & yêu thích': '添加地点与收藏', '36 địa danh': '36 个地点',
+      'Thêm địa danh & yêu thích': '添加地点与收藏', '38 địa danh': '38 个地点',
       'Chọn điểm dừng': '选择停留点',
       'Thêm điểm vào ngày đang chọn. Thứ tự do bạn sắp xếp.':
         '加入所选日期。顺序由你安排。',
@@ -397,7 +397,7 @@
       'Đo chim bay': '직선 거리 측정', 'Gợi ý thứ tự sơ bộ': '대략 순서 제안',
       'Mở Google Maps': 'Google 지도 열기', 'Áp dụng thứ tự sơ bộ': '대략 순서 적용',
       'Chia sẻ tóm tắt': '요약 공유', 'In lịch': '일정 인쇄', 'Tải JSON': 'JSON 내려받기',
-      'Thêm địa danh & yêu thích': '장소와 즐겨찾기 추가', '36 địa danh': '장소 36곳',
+      'Thêm địa danh & yêu thích': '장소와 즐겨찾기 추가', '38 địa danh': '장소 38곳',
       'Chọn điểm dừng': '장소 고르기',
       'Thêm điểm vào ngày đang chọn. Thứ tự do bạn sắp xếp.':
         '선택한 날짜에 추가됩니다. 순서는 직접 정하세요.',
@@ -554,7 +554,7 @@
         'Ctrl（Windows/Linux）または Command（Mac）で複数選べます。順番は自分で決められます。',
       'Mở Google Maps': 'Google マップを開く', 'Áp dụng thứ tự sơ bộ': 'その順番を適用',
       'Chia sẻ tóm tắt': '概要を共有', 'In lịch': '旅程を印刷', 'Tải JSON': 'JSON を保存',
-      'Thêm địa danh & yêu thích': 'スポットとお気に入りを追加', '36 địa danh': '36 か所',
+      'Thêm địa danh & yêu thích': 'スポットとお気に入りを追加', '38 địa danh': '38 か所',
       'Chọn điểm dừng': '立ち寄り先を選ぶ',
       'Thêm điểm vào ngày đang chọn. Thứ tự do bạn sắp xếp.':
         '選択中の日に追加します。順番は自分で決められます。',
@@ -868,11 +868,11 @@
       'DẠO VIỆT · HIGHLANDS': 'DẠO VIỆT · HIGHLANDS',
       'DẠO VIỆT · THÀNH PHỐ BIỂN': 'DẠO VIỆT · COASTAL CITY',
       'Xem 22 địa danh': 'See 22 places',
-      'Xem 14 địa danh': 'See 14 places',
+      'Xem 16 địa danh': 'See 16 places',
       '22 địa danh Đà Lạt': '22 places in Da Lat',
-      '14 địa danh Vũng Tàu': '14 places in Vung Tau',
+      '16 địa danh Vũng Tàu': '16 places in Vung Tau',
       '22 địa danh · 4 nhóm trải nghiệm': '22 places · 4 experience themes',
-      '14 địa danh · 5 nhóm trải nghiệm': '14 places · 5 experience themes',
+      '16 địa danh · 5 nhóm trải nghiệm': '16 places · 5 experience themes',
       'Bản đồ ảnh': 'Photo map'
     },
     'zh-Hans': {
@@ -909,11 +909,11 @@
       'DẠO VIỆT · HIGHLANDS': 'DẠO VIỆT · 高原',
       'DẠO VIỆT · THÀNH PHỐ BIỂN': 'DẠO VIỆT · 海滨城市',
       'Xem 22 địa danh': '查看 22 个地点',
-      'Xem 14 địa danh': '查看 14 个地点',
+      'Xem 16 địa danh': '查看 16 个地点',
       '22 địa danh Đà Lạt': '大叻 22 个地点',
-      '14 địa danh Vũng Tàu': '头顿 14 个地点',
+      '16 địa danh Vũng Tàu': '头顿 16 个地点',
       '22 địa danh · 4 nhóm trải nghiệm': '22 个地点 · 4 个体验主题',
-      '14 địa danh · 5 nhóm trải nghiệm': '14 个地点 · 5 个体验主题',
+      '16 địa danh · 5 nhóm trải nghiệm': '16 个地点 · 5 个体验主题',
       'Bản đồ ảnh': '图片地图'
     },
     ko: {
@@ -948,11 +948,11 @@
       'DẠO VIỆT · HIGHLANDS': 'DẠO VIỆT · 고원',
       'DẠO VIỆT · THÀNH PHỐ BIỂN': 'DẠO VIỆT · 해안 도시',
       'Xem 22 địa danh': '장소 22곳 보기',
-      'Xem 14 địa danh': '장소 14곳 보기',
+      'Xem 16 địa danh': '장소 16곳 보기',
       '22 địa danh Đà Lạt': '달랏 장소 22곳',
-      '14 địa danh Vũng Tàu': '붕따우 장소 14곳',
+      '16 địa danh Vũng Tàu': '붕따우 장소 16곳',
       '22 địa danh · 4 nhóm trải nghiệm': '장소 22곳 · 체험 테마 4가지',
-      '14 địa danh · 5 nhóm trải nghiệm': '장소 14곳 · 체험 테마 5가지',
+      '16 địa danh · 5 nhóm trải nghiệm': '장소 16곳 · 체험 테마 5가지',
       'Bản đồ ảnh': '사진 지도'
     },
     ja: {
@@ -987,11 +987,11 @@
       'DẠO VIỆT · HIGHLANDS': 'DẠO VIỆT · 高原',
       'DẠO VIỆT · THÀNH PHỐ BIỂN': 'DẠO VIỆT · 海辺の町',
       'Xem 22 địa danh': '22 か所を見る',
-      'Xem 14 địa danh': '14 か所を見る',
+      'Xem 16 địa danh': '16 か所を見る',
       '22 địa danh Đà Lạt': 'ダラットの 22 か所',
-      '14 địa danh Vũng Tàu': 'ブンタウの 14 か所',
+      '16 địa danh Vũng Tàu': 'ブンタウの 16 か所',
       '22 địa danh · 4 nhóm trải nghiệm': '22 か所 · 4 つの体験テーマ',
-      '14 địa danh · 5 nhóm trải nghiệm': '14 か所 · 5 つの体験テーマ',
+      '16 địa danh · 5 nhóm trải nghiệm': '16 か所 · 5 つの体験テーマ',
       'Bản đồ ảnh': '写真マップ'
     }
   };
@@ -2064,7 +2064,7 @@
   /* Hotfix mobile: labels and catalog-only detail link. */
   Object.assign(S["en"] || (S["en"] = {}), {
   "Ba góc ảnh, bảy điểm dừng": "Three photo views, seven stops",
-  "Ba góc ảnh thực tế của Vũng Tàu. Bảy địa danh có ghim; bảy địa danh còn lại có thể mở từ danh sách.": "Three real views of Vung Tau. Seven places have pins; the other seven open from the list.",
+  "Ba góc ảnh thực tế của Vũng Tàu. Bảy địa danh có ghim; chín địa danh còn lại có thể mở từ danh sách.": "Three real views of Vung Tau. Seven places have pins; the other nine open from the list.",
   "Nhóm này chưa có địa danh được định vị trên ảnh. Chọn địa danh trong danh sách để xem chi tiết.": "No place in this group has been located on the photos yet. Choose a place from the list for details.",
   "Xem trong danh mục Đà Lạt →": "See in the Da Lat catalog →",
   "Nguồn ảnh": "Photo source",
@@ -2072,7 +2072,7 @@
 });
   Object.assign(S["zh-Hans"] || (S["zh-Hans"] = {}), {
   "Ba góc ảnh, bảy điểm dừng": "三个照片视角，七个停留点",
-  "Ba góc ảnh thực tế của Vũng Tàu. Bảy địa danh có ghim; bảy địa danh còn lại có thể mở từ danh sách.": "头顿的三个真实照片视角。七个地点有标记，其余七个可从列表打开。",
+  "Ba góc ảnh thực tế của Vũng Tàu. Bảy địa danh có ghim; chín địa danh còn lại có thể mở từ danh sách.": "头顿的三个真实照片视角。七个地点有标记，其余九个可从列表打开。",
   "Nhóm này chưa có địa danh được định vị trên ảnh. Chọn địa danh trong danh sách để xem chi tiết.": "本组暂无已在照片上定位的地点。请从列表选择地点查看详情。",
   "Xem trong danh mục Đà Lạt →": "在大叻目录中查看 →",
   "Nguồn ảnh": "照片来源",
@@ -2080,7 +2080,7 @@
 });
   Object.assign(S["ko"] || (S["ko"] = {}), {
   "Ba góc ảnh, bảy điểm dừng": "세 가지 사진 전망, 일곱 곳",
-  "Ba góc ảnh thực tế của Vũng Tàu. Bảy địa danh có ghim; bảy địa danh còn lại có thể mở từ danh sách.": "붕따우의 실제 사진 세 장입니다. 일곱 곳은 핀이 있고 나머지 일곱 곳은 목록에서 열 수 있습니다.",
+  "Ba góc ảnh thực tế của Vũng Tàu. Bảy địa danh có ghim; chín địa danh còn lại có thể mở từ danh sách.": "붕따우의 실제 사진 세 장입니다. 일곱 곳은 핀이 있고 나머지 아홉 곳은 목록에서 열 수 있습니다.",
   "Nhóm này chưa có địa danh được định vị trên ảnh. Chọn địa danh trong danh sách để xem chi tiết.": "이 그룹에는 사진에서 위치를 확인한 장소가 아직 없습니다. 목록에서 장소를 선택해 자세히 보세요.",
   "Xem trong danh mục Đà Lạt →": "달랏 목록에서 보기 →",
   "Nguồn ảnh": "사진 출처",
@@ -2088,7 +2088,7 @@
 });
   Object.assign(S["ja"] || (S["ja"] = {}), {
   "Ba góc ảnh, bảy điểm dừng": "3つの写真の視点、7つの立ち寄り先",
-  "Ba góc ảnh thực tế của Vũng Tàu. Bảy địa danh có ghim; bảy địa danh còn lại có thể mở từ danh sách.": "ブンタウの実際の写真3枚です。7か所にピンがあり、残る7か所は一覧から開けます。",
+  "Ba góc ảnh thực tế của Vũng Tàu. Bảy địa danh có ghim; chín địa danh còn lại có thể mở từ danh sách.": "ブンタウの実際の写真3枚です。7か所にピンがあり、残る9か所は一覧から開けます。",
   "Nhóm này chưa có địa danh được định vị trên ảnh. Chọn địa danh trong danh sách để xem chi tiết.": "このグループには写真上で位置を確認した場所がまだありません。一覧から場所を選んで詳細をご覧ください。",
   "Xem trong danh mục Đà Lạt →": "ダラットの一覧で見る →",
   "Nguồn ảnh": "写真の出典",

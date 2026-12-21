@@ -55,7 +55,9 @@
     'dalat:chua-linh-son': { visitMinutes: [30, 60], recommendedTime: 'Ngoài giờ lễ; giữ yên tĩnh trong khuôn viên chùa', effort: 'Nhẹ' },
     'vung-tau:bao-tang-ba-ria-vung-tau': { visitMinutes: [45, 90], recommendedTime: 'Ban ngày, sau khi kiểm tra giờ mở cửa của bảo tàng', effort: 'Nhẹ' },
     'vung-tau:xom-chai-long-son': { visitMinutes: [120, 180], recommendedTime: 'Ban ngày; hỏi giờ phà và đơn vị đón khách trước khi ra đảo', effort: 'Vừa' },
-    'vung-tau:hon-ba': { visitMinutes: [120, 240], recommendedTime: 'Chỉ đi khi thuỷ triều và đơn vị vận chuyển cho phép; không mặc định trong lịch', effort: 'Cao' }
+    'vung-tau:hon-ba': { visitMinutes: [120, 240], recommendedTime: 'Chỉ đi khi thuỷ triều và đơn vị vận chuyển cho phép; không mặc định trong lịch', effort: 'Cao' },
+    'vung-tau:cho-xom-luoi': { visitMinutes: [45, 90], recommendedTime: 'Buổi sáng khi quầy còn hàng; hỏi giá theo cân và phí chế biến tại sạp', effort: 'Nhẹ' },
+    'vung-tau:aqua-adventure': { visitMinutes: [180, 300], recommendedTime: 'Ban ngày theo lịch vận hành; kiểm tra giờ và điều kiện từng trò trước khi vào', effort: 'Vừa đến cao' }
   };
 
   function finiteNumber(value, allowZero) {

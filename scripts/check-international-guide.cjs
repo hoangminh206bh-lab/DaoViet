@@ -6,7 +6,7 @@ const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const ctx=vm.createContext({});ctx.window=ctx;
 for(const file of ['data/dalat.js','data/vung-tau.js','data/international-guide.js'])vm.runInContext(read(file),ctx);
 const d=ctx.DV_INTERNATIONAL, places=[...ctx.DA_LAT_DETAILS,...ctx.DAO_VIET_VUNG_TAU.VUNG_TAU_DATA.places];
-assert.equal(places.length,36);
+assert.equal(places.length,38);
 assert.deepEqual(Array.from(d.languages,x=>x[0]),['vi','en','zh-Hans','ko','ja']);
 assert.deepEqual(Object.keys(d.places).sort(),places.map(p=>p.id).sort());
 for(const lang of ['en','zh-Hans','ko','ja']){

@@ -18,9 +18,9 @@ assert.deepEqual(pageLinks, ['dalat-3d.html', 'dalat.html', 'lap-ke-hoach.html',
   'the region stage keeps both overviews, the Đà Lạt 3D route, the Vũng Tàu photo map and one planner entry');
 pageLinks.forEach(href => assert.ok(fs.existsSync(path.join(ROOT, href.split('#')[0])), 'existing target ' + href));
 assert.match(regionChapters, /22 địa danh · 4 nhóm trải nghiệm/);
-assert.match(regionChapters, /14 địa danh · 5 nhóm trải nghiệm/);
+assert.match(regionChapters, /16 địa danh · 5 nhóm trải nghiệm/);
 assert.match(regionChapters, /href="dalat\.html"[\s\S]*?22 địa danh|22 địa danh[\s\S]*?href="dalat\.html"/);
-assert.match(regionChapters, /href="vung-tau\.html"[\s\S]*?14 địa danh|14 địa danh[\s\S]*?href="vung-tau\.html"/);
+assert.match(regionChapters, /href="vung-tau\.html"[\s\S]*?16 địa danh|16 địa danh[\s\S]*?href="vung-tau\.html"/);
 assert.match(regionChapters, /<a class="journey-cta journey-cta--ghost" href="dalat-3d\.html"[^>]*>Hành trình 3D<\/a>/,
   'Đà Lạt keeps its 3D ghost button');
 assert.match(regionChapters, /<a class="journey-cta journey-cta--ghost" href="vung-tau\.html#ban-do"[^>]*>Bản đồ ảnh<\/a>/,

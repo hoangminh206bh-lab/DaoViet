@@ -20,6 +20,8 @@ const EXPECTED_PLACE_IDS = [
   'bao-tang-ba-ria-vung-tau',
   'xom-chai-long-son',
   'hon-ba',
+  'cho-xom-luoi',
+  'aqua-adventure',
 ];
 const EXPECTED_GROUPS = {
   'bien-do-pho': 'Biển và dạo phố',
@@ -264,11 +266,11 @@ function readWebpDimensions(filePath) {
 function run() {
   const errors = validateData(VUNG_TAU_DATA);
   assert.deepEqual(errors, [], `Data validation failed:\n${errors.join('\n')}`);
-  assert.equal(VUNG_TAU_DATA.places.length, 14, 'must contain exactly the fourteen approved places');
+  assert.equal(VUNG_TAU_DATA.places.length, 16, 'must contain exactly the sixteen approved places');
   assert.deepEqual(VUNG_TAU_DATA.places.map((place) => place.id), EXPECTED_PLACE_IDS, 'place IDs/order must match the approved list');
-  assert.equal(new Set(VUNG_TAU_DATA.places.map((place) => place.id)).size, 14, 'total place list must have unique IDs');
+  assert.equal(new Set(VUNG_TAU_DATA.places.map((place) => place.id)).size, 16, 'total place list must have unique IDs');
   // The public Vũng Tàu edition requires one primary image at every stop.
-  const expectedImageCounts = { 'bai-sau': 2, 'thap-quang-truong-tam-thang': 1, 'bach-dinh': 2, 'bai-truoc': 2, 'hai-dang-vung-tau': 2, 'mui-nghinh-phong': 2, 'tuong-chua-kito-vua': 2, 'dinh-than-thang-tam': 2, 'nha-lon-long-son': 1, 'ho-may-park': 1, 'thich-ca-phat-dai': 1, 'bao-tang-ba-ria-vung-tau': 1, 'xom-chai-long-son': 1, 'hon-ba': 1 };
+  const expectedImageCounts = { 'bai-sau': 2, 'thap-quang-truong-tam-thang': 1, 'bach-dinh': 2, 'bai-truoc': 2, 'hai-dang-vung-tau': 2, 'mui-nghinh-phong': 2, 'tuong-chua-kito-vua': 2, 'dinh-than-thang-tam': 2, 'nha-lon-long-son': 1, 'ho-may-park': 1, 'thich-ca-phat-dai': 1, 'bao-tang-ba-ria-vung-tau': 1, 'xom-chai-long-son': 1, 'hon-ba': 1, 'cho-xom-luoi': 0, 'aqua-adventure': 0 };
   for (const place of VUNG_TAU_DATA.places) {
     if (place.photoReferenceId) {
       const source = VUNG_TAU_DATA.sources.find((item) => item.id === place.photoReferenceId);
@@ -276,8 +278,12 @@ function run() {
       assert.ok(source.title && source.publisher, `${place.id} external photo reference needs an editorial label`);
     }
     assert.equal(place.media.length, expectedImageCounts[place.id], `${place.id} image inclusion must match the approved image scope`);
-    assert.equal(place.media.filter((image) => image.role === 'primary').length, 1, `${place.id} requires exactly one primary image`);
-    assert.equal(place.media[0].role, 'primary', `${place.id} primary image must come first`);
+    /* Hai điểm mới chờ khung hình CC BY do chủ dự án bàn giao; khi có tệp,
+       hạn mức ảnh được nâng lên và điều kiện ảnh chính bắt buộc trở lại. */
+    if (expectedImageCounts[place.id] > 0) {
+      assert.equal(place.media.filter((image) => image.role === 'primary').length, 1, `${place.id} requires exactly one primary image`);
+      assert.equal(place.media[0].role, 'primary', `${place.id} primary image must come first`);
+    }
     for (const image of place.media) {
       const imagePath = require('node:path').join(__dirname, '..', image.file);
       assert.ok(image.file && fs.existsSync(imagePath), `${place.id} local image file must exist`);
@@ -332,7 +338,7 @@ function run() {
 
   const browserSandbox = {};
   vm.runInNewContext(fs.readFileSync(require.resolve('../data/vung-tau.js'), 'utf8'), browserSandbox);
-  assert.equal(browserSandbox.DAO_VIET_VUNG_TAU.VUNG_TAU_DATA.places.length, 14, 'plain-script loading exposes a namespaced browser global');
+  assert.equal(browserSandbox.DAO_VIET_VUNG_TAU.VUNG_TAU_DATA.places.length, 16, 'plain-script loading exposes a namespaced browser global');
   assert.equal(browserSandbox.DA_LAT_DETAILS, undefined, 'browser module does not write to the Dalat global');
 
   const negativeCases = [];

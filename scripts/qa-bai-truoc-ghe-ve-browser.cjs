@@ -33,7 +33,7 @@ const sourceFact = place.facts[place.facts.length - 1];
 const sourceRecord = data.sources.find(source => source.id === 'sggp_bai_truoc_ghe_ve_2026');
 
 // Bất biến phạm vi: không ID mới, không ảnh mới, không đổi ảnh chính.
-assert.equal(data.places.length, 14, 'Vũng Tàu vẫn 14 địa danh');
+assert.equal(data.places.length, 16, 'Vũng Tàu đủ 16 địa danh');
 assert.deepEqual(Array.from(place.media, item => item.file),
   ['images/vung-tau/bai-truoc-2022.webp', 'images/vung-tau/bai-truoc-tu-lieu.webp'],
   'Bãi Trước giữ đúng hai ảnh đã duyệt, ảnh chính không đổi');

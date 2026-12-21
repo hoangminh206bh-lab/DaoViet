@@ -34,7 +34,7 @@ const byKey = new Map(places.map((place) => [place.key, place]));
 const distance = (left, right) => coordinateUtils.haversineKm(left, right);
 const guidance = stage3.VISIT_GUIDANCE;
 
-assert.equal(places.length, 36, 'Stage 4 uses the existing 36-place catalog');
+assert.equal(places.length, 38, 'Stage 4 uses the existing 38-place catalog');
 assert.equal(new Set(places.map((place) => place.key)).size, places.length, 'catalog keys are unique');
 assert.equal(Object.keys(stage4.PACE_PROFILES).join(','), 'light,balanced,full');
 
