@@ -908,7 +908,7 @@ html { scroll-behavior: auto; }
   }
   @media (max-width: 390px) {
     .itinerary-actions { grid-template-columns: 1fr; }
-    .topbar-actions .save-indicator { flex-basis: 100%; }
+    .topbar-actions .save-indicator { flex: 1 1 110px; }
     .preferences-summary { grid-template-columns: minmax(0,1fr) 12px; }
     .preferences-summary .preferences-current { grid-row: 2; grid-column: 1; justify-items: start; text-align: left; }
     .preferences-summary::after { grid-row: 1; grid-column: 2; }

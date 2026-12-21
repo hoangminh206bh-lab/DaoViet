@@ -49,3 +49,7 @@ Kiểm tra cấu trúc ghi công và kích thước 39 + 21 ảnh địa danh qu
 - qa-region-filters.cjs đạt ở 320, 768 và 1366 px với lọc rỗng, 2 tham số, lỗi ảnh chủ động, 7 ghim và đối chiếu ảnh panel với dữ liệu. test-photo-map-mobile đạt. qa-dalat-3d-browser đạt 15 điểm, 4 nhóm, 6 kích thước, camera, bàn phím, cảm ứng mô phỏng, giảm chuyển động, có và không WebGL, tắt JS.
 - Tour chỉ nạp khung ảnh gần vị trí cuộn, bỏ vẽ khung vô hình và hàm dựng nền cũ. Giới hạn chờ bằng bộ hẹn giờ 600 ms thay vì 12 giây, không chặn thao tác. Chưa đo trên GPU thật.
 - Qua xem ảnh chụp phát hiện trang quốc tế ghi 38 trong cả 4 bản dịch. Đã dùng độ dài danh mục, kiểm lại check-international-guide và test-release-hotfix. 404 tránh tải trước sai thư mục khi chạy tại gốc, qa-language-navigation đạt.
+
+## Giai đoạn 7 và 2 · hiển thị
+- Mốc trước bước này 5df548c. Xem ảnh chụp 390 và 1366 px trên trang chủ, thẻ gợi ý, hai vùng, bản đồ, 3D, hành trình, planner, liên hệ, 404 và chi tiết. Đã giới hạn độ dời tiêu đề cho desktop, tăng tương phản nền chữ, vùng chạm, thu gọn phần đầu planner di động, làm rõ khung dẫn nguồn ở ba nơi chưa có quyền đăng ảnh.
+- Kiểm tra thẻ, ảnh hero, tích hợp planner, featured-i18n và trip-workflow đạt. Mở rộng qa-site-browser thêm 768 và 1280 px, kiểm ID trùng và alt, chụp khi đặt DV_SHOTS. Sắp kiểm tra bản dựng tĩnh sau khi xét nguồn cho hai vùng mới.
