@@ -21,14 +21,21 @@ for (const file of ['data/dalat.js', 'data/vung-tau.js', 'js/home-catalog.js']) 
 const catalog = browserWindow.DAO_VIET_HOME_CATALOG;
 assert.ok(catalog.isReady(), 'existing region scripts should satisfy the catalog without reloading');
 const places = Array.from(catalog.getPlaces());
-assert.equal(places.length, 36);
+assert.equal(places.length, 39);
 assert.deepEqual(Array.from(catalog.regionIds), REGION_IDS);
-assert.equal(places.filter((place) => place.regionId === 'dalat').length, 22);
-assert.equal(places.filter((place) => place.regionId === 'vung-tau').length, 14);
+assert.equal(places.filter((place) => place.regionId === 'dalat').length, 23);
+assert.equal(places.filter((place) => place.regionId === 'vung-tau').length, 16);
+/* Đợt 12: ba điểm chưa lưu tệp ảnh (nguồn chưa xác nhận quyền đăng lại) — bắt buộc có link ảnh gốc. */
+const PENDING_PHOTO = new Set(['cho-xom-luoi', 'aqua-adventure', 'bao-tang-tra-long-dinh']);
 for (const place of places) {
   assert.ok(place.recommendationReason, `${place.key} should expose its own reason`);
-  assert.ok(place.image?.file && place.image?.sourceUrl, `${place.key} should use a credited approved image`);
-  assert.ok(fs.existsSync(path.join(ROOT, place.image.file)), `${place.key} image file should exist`);
+  if (PENDING_PHOTO.has(place.id)) {
+    assert.ok(place.photoReference?.url && /^https:\/\//.test(place.photoReference.url),
+      `${place.key} should point to the photo's original page`);
+  } else {
+    assert.ok(place.image?.file && place.image?.sourceUrl, `${place.key} should use a credited approved image`);
+    assert.ok(fs.existsSync(path.join(ROOT, place.image.file)), `${place.key} image file should exist`);
+  }
   const detailPage = `dia-danh/${place.regionId}/${encodeURIComponent(place.id)}.html`;
   assert.equal(place.detailUrl, detailPage);
   assert.ok(fs.existsSync(path.join(ROOT, detailPage)), `${place.key} detail link target page should exist`);
@@ -69,7 +76,7 @@ assert.equal(oracleCases, 189, 'must test all 63 non-empty interest combinations
 assert.deepEqual(core.rankPlaces(places, [], 'all'), [], 'no selected interests should return no results');
 assert.deepEqual(core.rankPlaces(places, ['unknown-tag'], 'all'), [], 'unknown tags should not match');
 // Gói 03: Xóm chài Long Sơn là điểm duy nhất của Vũng Tàu mang tag am-thuc (nhà bè, nghề nuôi thủy sản).
-assert.deepEqual(core.rankPlaces(places, ['am-thuc'], 'vung-tau').map((place) => place.id), ['xom-chai-long-son'], 'Vung Tau + food resolves only to the Long Son fishing hamlet');
+assert.deepEqual(core.rankPlaces(places, ['am-thuc'], 'vung-tau').map((place) => place.id), ['cho-xom-luoi', 'xom-chai-long-son'], 'Vung Tau + food resolves to the inner-city seafood market and the Long Son fishing hamlet');
 assert.deepEqual(core.rankPlaces(places, ['vui-choi'], 'dalat'), [], 'Da Lat + play legitimately has no tagged destinations');
 // Hai tầng gợi ý: nhóm "khớp đủ" (giao) đứng trước, "khớp một phần" (hợp) sau; giữ nguyên thứ tự đã xếp hạng.
 {

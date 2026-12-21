@@ -151,12 +151,13 @@ for (const key of ['gesture', 'badge', 'assetNoteV6', 'assetNoteStandin', 'noAnc
 /* ---------- 5. Mười bốn địa danh, 9 neo + 5 ngoài bản đồ ---------- */
 const data = require(path.resolve('data/vung-tau.js'));
 const places = data.VUNG_TAU_DATA.places;
-assert.equal(places.length, 14, ok('vẫn 14 địa danh Vũng Tàu'));
+assert.equal(places.length, 16, ok('vẫn 16 địa danh Vũng Tàu'));
 for (const id of Object.keys(space.points)) {
   assert.ok(places.some((place) => place.id === id), ok('neo có thật trong dữ liệu: ' + id));
 }
+/* Đợt 12 thêm hai điểm chưa có ghim; bảng neo của Dot giữ nguyên 9 neo. */
 assert.deepEqual(places.filter((place) => !Object.hasOwn(space.points, place.id)).map((place) => place.id).sort(),
-  [...dot.listOnly].sort(), ok('5 địa danh còn lại đúng danh sách ngoài bản đồ'));
+  [...dot.listOnly, 'cho-xom-luoi', 'aqua-adventure'].sort(), ok('các địa danh ngoài bản đồ đúng danh sách'));
 for (const file of htmlRefs) {
   const id = file.replace(/\.html$/, '');
   assert.ok(places.some((place) => place.id === id), ok('trang tham chiếu có thật: ' + id));
@@ -166,4 +167,4 @@ for (const file of htmlRefs) {
 assert.equal(fs.existsSync(asset), false, ok('không commit ảnh panorama V6'));
 assert.equal(fs.existsSync('images/photo-map/hai-bo-bien.webp'), false, ok('không có bản sao trong images/'));
 
-console.log(`PASS: ${checks} kiểm tra — 20 tệp bàn giao V6 (18 checksum khớp, 2 ảnh chưa phát hành), bản thử một không gian 4000×2000 với 9 neo đối chiếu 21/12, ảnh 16:9 Lao Động/Sở Du lịch với 2 neo đối chiếu lại, 5 địa danh ngoài bản đồ, không danh sách trong khung, vuốt/mũi tên/bàn phím, hover 1.03–1.05, 5 ngôn ngữ, không ảnh panorama nào trong repo.`);
+console.log(`PASS: ${checks} kiểm tra — 20 tệp bàn giao V6 (18 checksum khớp, 2 ảnh chưa phát hành), bản thử một không gian 4000×2000 với 9 neo đối chiếu 21/12, ảnh 16:9 Lao Động/Sở Du lịch với 2 neo đối chiếu lại, các địa danh ngoài bản đồ, không danh sách trong khung, vuốt/mũi tên/bàn phím, hover 1.03–1.05, 5 ngôn ngữ, không ảnh panorama nào trong repo.`);

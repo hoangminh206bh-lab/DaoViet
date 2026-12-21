@@ -37,6 +37,7 @@
     'dalat:chodem': { visitMinutes: [60, 120], recommendedTime: 'Buổi tối; thống nhất điểm hẹn nếu đi nhóm', effort: 'Nhẹ' },
     'dalat:ca-phe-tung': { visitMinutes: [30, 60], recommendedTime: 'Chiều tối; hỏi giờ mở cửa ngay tại quán', effort: 'Nhẹ' },
     'dalat:bao-tang-lam-dong': { visitMinutes: [60, 90], recommendedTime: 'Ban ngày, trong giờ mở cửa của bảo tàng; hỏi quầy vé trước', effort: 'Nhẹ' },
+    'dalat:bao-tang-tra-long-dinh': { visitMinutes: [90, 180], recommendedTime: 'Ban ngày, trong giờ mở cửa của bảo tàng; xác nhận gói và giờ trước khi đi', effort: 'Nhẹ' },
     'dalat:cap-treo-da-lat': { visitMinutes: [90, 150], recommendedTime: 'Sáng sớm hoặc đầu giờ chiều khi trời quang; hỏi giờ chạy trước', effort: 'Vừa' },
     'vung-tau:bai-sau': { visitMinutes: [60, 120], recommendedTime: 'Sáng sớm hoặc chiều muộn; xem cờ cứu hộ trước khi xuống nước', effort: 'Nhẹ' },
     'vung-tau:thap-quang-truong-tam-thang': { visitMinutes: [30, 60], recommendedTime: 'Chiều muộn, nếu quảng trường đang mở', effort: 'Nhẹ' },
@@ -55,7 +56,9 @@
     'dalat:chua-linh-son': { visitMinutes: [30, 60], recommendedTime: 'Ngoài giờ lễ; giữ yên tĩnh trong khuôn viên chùa', effort: 'Nhẹ' },
     'vung-tau:bao-tang-ba-ria-vung-tau': { visitMinutes: [45, 90], recommendedTime: 'Ban ngày, sau khi kiểm tra giờ mở cửa của bảo tàng', effort: 'Nhẹ' },
     'vung-tau:xom-chai-long-son': { visitMinutes: [120, 180], recommendedTime: 'Ban ngày; hỏi giờ phà và đơn vị đón khách trước khi ra đảo', effort: 'Vừa' },
-    'vung-tau:hon-ba': { visitMinutes: [120, 240], recommendedTime: 'Chỉ đi khi thuỷ triều và đơn vị vận chuyển cho phép; không mặc định trong lịch', effort: 'Cao' }
+    'vung-tau:hon-ba': { visitMinutes: [120, 240], recommendedTime: 'Chỉ đi khi thuỷ triều và đơn vị vận chuyển cho phép; không mặc định trong lịch', effort: 'Cao' },
+    'vung-tau:cho-xom-luoi': { visitMinutes: [45, 90], recommendedTime: 'Buổi sáng khi quầy còn hàng; hỏi giá theo cân và phí chế biến tại sạp', effort: 'Nhẹ' },
+    'vung-tau:aqua-adventure': { visitMinutes: [180, 300], recommendedTime: 'Ban ngày theo lịch vận hành; kiểm tra giờ và điều kiện từng trò trước khi vào', effort: 'Vừa đến cao' }
   };
 
   function finiteNumber(value, allowZero) {

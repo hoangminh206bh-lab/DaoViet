@@ -24,3 +24,4 @@
 .vt-footer .vt-credit a{display:inline;min-height:0;color:#9fb4ea;text-decoration:none;border-bottom:1px dotted rgba(159,180,234,.6);font-size:inherit}
 .vt-footer .vt-credit a:hover{color:#fff}
 .vt-footer .vt-author{color:#f6c453;font-weight:600}
+.vt-card:not(.vt-card-has-image){align-self:start}

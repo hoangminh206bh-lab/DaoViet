@@ -1927,9 +1927,91 @@ window.DA_LAT_DETAILS = [
       }
     }
   }
+,
+  {
+    "id": "bao-tang-tra-long-dinh",
+    "stop": "lm-23",
+    "tour": false,
+    "groups": [
+      "food"
+    ],
+    "name": "Bảo tàng Trà Long Đỉnh",
+    "category": "BẢO TÀNG NGHỀ TRÀ",
+    "subtitle": "Hiện vật, vườn trà và bàn thưởng trà ở Cầu Đất",
+    "lead": "Ở thôn Phát Chi, xã Trạm Hành, Bảo tàng Trà Long Đỉnh trưng bày dụng cụ, máy móc và tư liệu về nghề trà, kèm vườn trà mẫu và khu thưởng trà. Tùy gói, khách có thể nghe thuyết minh quy trình làm trà và tham gia nghi lễ trà.",
+    "interests": [
+      "am-thuc",
+      "van-hoa"
+    ],
+    "recommendationReason": "Một điểm dừng để hiểu nghề trà qua hiện vật và bàn thưởng trà, khác những đồi chè chỉ để ngắm cảnh.",
+    "experienceNote": "Xem khu trưng bày trước rồi mới ngồi vào bàn thưởng trà để hiểu cách lá trà trở thành thức uống; hỏi rõ nội dung từng gói khi đặt.",
+    "facts": [
+      "Thôn Phát Chi, xã Trạm Hành, thành phố Đà Lạt — cách trung tâm khoảng 20 km theo hướng Cầu Đất",
+      "Khu trưng bày hơn 3.500 m² trong khuôn viên hơn 3,4 ha, có vườn trà mẫu và cây trà cổ hơn 100 năm",
+      "Có gói tham quan cơ bản và gói trải nghiệm cao hơn; giờ mở cửa và giá thay đổi — kiểm tra trước khi đi"
+    ],
+    "sections": [
+      {
+        "id": "diem-khac-biet",
+        "title": "Hiện vật và câu chuyện nghề trà",
+        "text": "Khu trưng bày tập hợp khoảng 200 hiện vật: dụng cụ hái và chế biến trà thời kỳ đầu của vùng Cầu Đất, máy móc cũ, bản đồ, tranh ảnh và mô hình. Cách kể chuyện theo tiến trình lịch sử giúp thấy nghề trà ở đây gắn với vùng đồi chè gần 100 năm tuổi."
+      },
+      {
+        "id": "trai-nghiem",
+        "title": "Vườn trà, thưởng trà và nhà hàng trà",
+        "text": "Ngoài khu trưng bày còn có vườn trà mẫu và khu thưởng trà; phần nghi lễ trà và thuyết minh quy trình thường nằm trong gói trải nghiệm. Nhà hàng trong khuôn viên phục vụ các món chế biến từ trà. Không mặc định vé cơ bản đã gồm phần trải nghiệm cao hơn."
+      },
+      {
+        "id": "goi-y",
+        "title": "Gợi ý tham quan",
+        "text": "Cung đường tới đây đi qua Trại Mát và Cầu Đất, nên ghép cùng một điểm trên trục này thay vì chạy khứ hồi từ trung tâm. Dành ít nhất nửa buổi, xem khu trưng bày trước rồi mới ngồi vào bàn thưởng trà."
+      },
+      {
+        "id": "nguon",
+        "title": "Nguồn tham khảo",
+        "kind": "sources",
+        "sources": [
+          {
+            "label": "Long Đỉnh Tea Museum — trang chính thức của đơn vị vận hành",
+            "publisher": "baotang.longdinhtea.com",
+            "url": "https://baotang.longdinhtea.com/",
+            "note": "Giới thiệu bảo tàng, khu trưng bày và nhà hàng trà; bộ ảnh do đơn vị vận hành đăng trên trang này."
+          },
+          {
+            "label": "Độc đáo Không gian văn hóa - Bảo tàng Trà ở Đà Lạt",
+            "publisher": "hanoimoi.vn",
+            "url": "https://hanoimoi.vn/doc-dao-khong-gian-van-hoa-bao-tang-tra-o-da-lat-695232.html",
+            "note": "Bài 08/03/2025: địa chỉ thôn Phát Chi, xã Trạm Hành và diện tích khu trưng bày."
+          },
+          {
+            "label": "Khám phá Bảo tàng Trà Long Đỉnh — điểm văn hóa ở Đà Lạt",
+            "publisher": "tamtrinhcoffee.com",
+            "url": "https://tamtrinhcoffee.com/bao-tang-tra-long-dinh/",
+            "note": "Bài 18/09/2025: khoảng 200 hiện vật, các gói vé và giờ mở cửa."
+          },
+          {
+            "label": "Bảo tàng Trà Long Đỉnh Đà Lạt — không gian văn hóa của ngành trà Việt Nam",
+            "publisher": "caonguyentravel.com",
+            "url": "https://caonguyentravel.com/bao-tang-tra-long-dinh-da-lat-khong-gian-van-hoa-doc-dao-cua-nganh-tra-viet-nam/",
+            "note": "Bài 24/06/2025: khuôn viên hơn 3,4 ha và khoảng cách tới trung tâm."
+          }
+        ]
+      }
+    ],
+    "photoReference": {
+      "title": "Ảnh Bảo tàng Trà Long Đỉnh trên trang chính thức của đơn vị vận hành",
+      "publisher": "baotang.longdinhtea.com",
+      "url": "https://baotang.longdinhtea.com/",
+      "note": "Ảnh do đơn vị vận hành đăng, chưa xác nhận quyền đăng lại, nên Dạo Việt dẫn tới trang gốc thay vì sao chép vào repo. Toạ độ cổng và bãi xe chưa đối chiếu nên địa danh không có pin."
+    }
+  }
 ];
 
 window.DA_LAT_COORDINATE_SOURCES = [
+  { id: 'baotang_longdinhtea', title: 'Long Đỉnh Tea Museum — trang chính thức của đơn vị vận hành', publisher: 'baotang.longdinhtea.com', url: 'https://baotang.longdinhtea.com/', checkedOn: '2026-12-18', scope: 'Giới thiệu bảo tàng, khu trưng bày, nghi lễ trà và nhà hàng trà; trang có bộ ảnh do đơn vị vận hành đăng (Dạo Việt dẫn link, không sao chép ảnh).' },
+  { id: 'hanoimoi_bao_tang_tra', title: 'Độc đáo Không gian văn hóa - Bảo tàng Trà ở Đà Lạt', publisher: 'hanoimoi.vn', url: 'https://hanoimoi.vn/doc-dao-khong-gian-van-hoa-bao-tang-tra-o-da-lat-695232.html', checkedOn: '2026-12-18', scope: 'Bài 08/03/2025: địa chỉ thôn Phát Chi, xã Trạm Hành; khu trưng bày hơn 3.500 m²; bảo tàng mở cửa từ năm 2022.' },
+  { id: 'tamtrinh_bao_tang_tra', title: 'Khám phá Bảo tàng Trà Long Đỉnh — điểm văn hóa ở Đà Lạt', publisher: 'tamtrinhcoffee.com', url: 'https://tamtrinhcoffee.com/bao-tang-tra-long-dinh/', checkedOn: '2026-12-18', scope: 'Bài 18/09/2025: khoảng 200 hiện vật, khu trưng bày, vườn trà và khu thưởng trà; các gói vé và giờ mở cửa theo nguồn này.' },
+  { id: 'caonguyen_bao_tang_tra', title: 'Bảo tàng Trà Long Đỉnh Đà Lạt — không gian văn hóa của ngành trà Việt Nam', publisher: 'caonguyentravel.com', url: 'https://caonguyentravel.com/bao-tang-tra-long-dinh-da-lat-khong-gian-van-hoa-doc-dao-cua-nganh-tra-viet-nam/', checkedOn: '2026-12-18', scope: 'Bài 24/06/2025: khuôn viên hơn 3,4 ha, cách trung tâm khoảng 20 km, các khu vườn trà và thưởng trà.' },
   { id: 'osm_thac_prenn', title: 'Thác Prenn — OpenStreetMap node 4096525696', publisher: 'OpenStreetMap', url: 'https://www.openstreetmap.org/node/4096525696', checkedOn: '2026-12-20', scope: 'Vị trí dòng thác theo node trong gói của Dot; chỉ pin tham khảo, không phải cổng, bãi xe hay lối vào khu du lịch.' },
   { id: 'commons_thung_lung_vang', title: 'Golden Valley, Da Lat — Wikimedia Commons category', publisher: 'Wikimedia Commons', url: 'https://commons.wikimedia.org/wiki/Category:Golden_Valley,_Da_Lat', checkedOn: '2026-12-20', scope: 'Tọa độ đại diện khu du lịch 12°00′22.7″N, 108°22′51.4″E theo category; không phải cổng. Không dùng OSM node 4293297115 vì đó là artwork.' },
   { id: 'osm_bao_tang_lam_dong', title: 'Bảo tàng Lâm Đồng — OpenStreetMap node 1152350875', publisher: 'OpenStreetMap', url: 'https://www.openstreetmap.org/node/1152350875', checkedOn: '2026-12-20', scope: 'Điểm đại diện khuôn viên bảo tàng theo node trong gói dữ liệu của Dot; không phải cổng, quầy vé hay bãi xe.' },
@@ -1998,7 +2080,7 @@ window.GROUPS = [
   },
   {
     id: 'food', name: 'Ẩm thực và chợ đêm',
-    description: 'Hai điểm: chợ đêm trung tâm và một quán cà phê phin trong khu Hòa Bình, cho trải nghiệm ẩm thực và nhịp phố buổi tối.',
-    landmarks: ['chodem', 'ca-phe-tung']
+    description: 'Ba điểm: chợ đêm trung tâm, một quán cà phê phin trong khu Hòa Bình và bảo tàng trà ở Cầu Đất, cho trải nghiệm ẩm thực và nhịp phố.',
+    landmarks: ['chodem', 'ca-phe-tung', 'bao-tang-tra-long-dinh']
   }
 ];

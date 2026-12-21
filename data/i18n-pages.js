@@ -5,6 +5,8 @@
   if (!base || !base.strings) return;
   const add = {
     en: {
+      'Xem ảnh tại nguồn': 'See the photo at its source',
+      'Ảnh tham chiếu': 'Reference photo',
       /* planner */
       'Bỏ qua điều hướng, đến Lên kế hoạch chuyến đi': 'Skip navigation, go to Plan your trip',
       'Lưu trên thiết bị này': 'Saved on this device',
@@ -80,7 +82,7 @@
       'Đo chim bay': 'Measure straight-line', 'Gợi ý thứ tự sơ bộ': 'Suggest a rough order',
       'Mở Google Maps': 'Open Google Maps', 'Áp dụng thứ tự sơ bộ': 'Apply the rough order',
       'Chia sẻ tóm tắt': 'Share a summary', 'In lịch': 'Print plan', 'Tải JSON': 'Download JSON',
-      'Thêm địa danh & yêu thích': 'Add places & favorites', '36 địa danh': '36 places',
+      'Thêm địa danh & yêu thích': 'Add places & favorites', '39 địa danh': '39 places',
       'Chọn điểm dừng': 'Choose a stop',
       'Thêm điểm vào ngày đang chọn. Thứ tự do bạn sắp xếp.':
         'Adds to the selected day. You decide the order.',
@@ -185,6 +187,8 @@
     },
 
     'zh-Hans': {
+      'Xem ảnh tại nguồn': '在原出处查看照片',
+      'Ảnh tham chiếu': '参考照片',
       'Núi, đồi chè, hai thác, thung lũng, hồ rừng, vườn hoa và tuyến cáp treo qua tán thông.': '山峦、茶园、两道瀑布、山谷、林中湖、花园，以及穿越松林的缆车。',
       'Bỏ qua điều hướng, đến Lên kế hoạch chuyến đi': '跳过导航，前往规划行程',
       'Lưu trên thiết bị này': '保存在此设备',
@@ -241,7 +245,7 @@
         '按住 Ctrl（Windows/Linux）或 Command（Mac）可多选。顺序仍由你安排。',
       'Mở Google Maps': '打开 Google 地图', 'Áp dụng thứ tự sơ bộ': '应用初步顺序',
       'Chia sẻ tóm tắt': '分享摘要', 'In lịch': '打印行程', 'Tải JSON': '下载 JSON',
-      'Thêm địa danh & yêu thích': '添加地点与收藏', '36 địa danh': '36 个地点',
+      'Thêm địa danh & yêu thích': '添加地点与收藏', '39 địa danh': '39 个地点',
       'Chọn điểm dừng': '选择停留点',
       'Thêm điểm vào ngày đang chọn. Thứ tự do bạn sắp xếp.':
         '加入所选日期。顺序由你安排。',
@@ -325,6 +329,8 @@
     },
 
     ko: {
+      'Xem ảnh tại nguồn': '원문에서 사진 보기',
+      'Ảnh tham chiếu': '참고 사진',
       'Bỏ qua điều hướng, đến Lên kế hoạch chuyến đi': '탐색 건너뛰고 여행 계획으로 이동',
       'Lưu trên thiết bị này': '이 기기에 저장됨',
       'LÊN KẾ HOẠCH': '계획', 'chuyến đi': '여행',
@@ -397,7 +403,7 @@
       'Đo chim bay': '직선 거리 측정', 'Gợi ý thứ tự sơ bộ': '대략 순서 제안',
       'Mở Google Maps': 'Google 지도 열기', 'Áp dụng thứ tự sơ bộ': '대략 순서 적용',
       'Chia sẻ tóm tắt': '요약 공유', 'In lịch': '일정 인쇄', 'Tải JSON': 'JSON 내려받기',
-      'Thêm địa danh & yêu thích': '장소와 즐겨찾기 추가', '36 địa danh': '장소 36곳',
+      'Thêm địa danh & yêu thích': '장소와 즐겨찾기 추가', '39 địa danh': '장소 39곳',
       'Chọn điểm dừng': '장소 고르기',
       'Thêm điểm vào ngày đang chọn. Thứ tự do bạn sắp xếp.':
         '선택한 날짜에 추가됩니다. 순서는 직접 정하세요.',
@@ -500,6 +506,8 @@
     },
 
     ja: {
+      'Xem ảnh tại nguồn': '元のページで写真を見る',
+      'Ảnh tham chiếu': '参考写真',
       'Bỏ qua điều hướng, đến Lên kế hoạch chuyến đi': 'ナビゲーションを飛ばして旅の計画へ',
       'Lưu trên thiết bị này': 'この端末に保存',
       'LÊN KẾ HOẠCH': '計画', 'chuyến đi': '旅',
@@ -554,7 +562,7 @@
         'Ctrl（Windows/Linux）または Command（Mac）で複数選べます。順番は自分で決められます。',
       'Mở Google Maps': 'Google マップを開く', 'Áp dụng thứ tự sơ bộ': 'その順番を適用',
       'Chia sẻ tóm tắt': '概要を共有', 'In lịch': '旅程を印刷', 'Tải JSON': 'JSON を保存',
-      'Thêm địa danh & yêu thích': 'スポットとお気に入りを追加', '36 địa danh': '36 か所',
+      'Thêm địa danh & yêu thích': 'スポットとお気に入りを追加', '39 địa danh': '39 か所',
       'Chọn điểm dừng': '立ち寄り先を選ぶ',
       'Thêm điểm vào ngày đang chọn. Thứ tự do bạn sắp xếp.':
         '選択中の日に追加します。順番は自分で決められます。',
@@ -854,8 +862,8 @@
         'Seven places tracing the architecture, beliefs and urban history of Da Lat.',
       'Ba điểm dạo ven hồ và quảng trường: mặt nước, hàng cây và nhịp phố cùng hiện diện.':
         'Three waterside and square walks: water, tree lines and the town rhythm in one place.',
-      'Hai điểm: chợ đêm trung tâm và một quán cà phê phin trong khu Hòa Bình, cho trải nghiệm ẩm thực và nhịp phố buổi tối.':
-        'Two stops: the central night market and a phin coffee café in the Hòa Bình area, for food and the rhythm of the evening streets.',
+      'Ba điểm: chợ đêm trung tâm, một quán cà phê phin trong khu Hòa Bình và bảo tàng trà ở Cầu Đất, cho trải nghiệm ẩm thực và nhịp phố.':
+        'Three stops: the central night market, a phin coffee café in the Hòa Bình area and a tea museum in Cầu Đất, for food and the rhythm of the town.',
       'Biển và dạo phố': 'Sea and town walks',
       'Cảnh quan và khám phá': 'Landscape and discovery',
       'Văn hóa và di sản': 'Culture and heritage',
@@ -867,12 +875,12 @@
         'Filter by theme. A place can belong to more than one.',
       'DẠO VIỆT · HIGHLANDS': 'DẠO VIỆT · HIGHLANDS',
       'DẠO VIỆT · THÀNH PHỐ BIỂN': 'DẠO VIỆT · COASTAL CITY',
-      'Xem 22 địa danh': 'See 22 places',
-      'Xem 14 địa danh': 'See 14 places',
-      '22 địa danh Đà Lạt': '22 places in Da Lat',
-      '14 địa danh Vũng Tàu': '14 places in Vung Tau',
-      '22 địa danh · 4 nhóm trải nghiệm': '22 places · 4 experience themes',
-      '14 địa danh · 5 nhóm trải nghiệm': '14 places · 5 experience themes',
+      'Xem 23 địa danh': 'See 23 places',
+      'Xem 16 địa danh': 'See 16 places',
+      '23 địa danh Đà Lạt': '23 places in Da Lat',
+      '16 địa danh Vũng Tàu': '16 places in Vung Tau',
+      '23 địa danh · 4 nhóm trải nghiệm': '23 places · 4 experience themes',
+      '16 địa danh · 5 nhóm trải nghiệm': '16 places · 5 experience themes',
       'Bản đồ ảnh': 'Photo map'
     },
     'zh-Hans': {
@@ -895,8 +903,8 @@
         '三处湖畔与广场漫步点：水面、林荫与街市节奏同在。',
       'Một điểm trải nghiệm ẩm thực và hoạt động chợ vào buổi tối。':
         '一处体验美食与夜市生活的地点。',
-      'Hai điểm: chợ đêm trung tâm và một quán cà phê phin trong khu Hòa Bình, cho trải nghiệm ẩm thực và nhịp phố buổi tối.':
-        '两处地点：市中心的夜市和 Hòa Bình 街区的一家滴漏咖啡馆，兼顾美食与夜晚街头的节奏。',
+      'Ba điểm: chợ đêm trung tâm, một quán cà phê phin trong khu Hòa Bình và bảo tàng trà ở Cầu Đất, cho trải nghiệm ẩm thực và nhịp phố.':
+        '三处地点：市中心的夜市、Hòa Bình 街区的一家滴漏咖啡馆，以及 Cầu Đất 的一座茶博物馆，兼顾美食与街区节奏。',
       'Biển và dạo phố': '海边与街区漫步',
       'Cảnh quan và khám phá': '景观与探索',
       'Văn hóa và di sản': '文化与遗产',
@@ -908,12 +916,12 @@
         '按主题筛选。一个地点可以属于多个主题。',
       'DẠO VIỆT · HIGHLANDS': 'DẠO VIỆT · 高原',
       'DẠO VIỆT · THÀNH PHỐ BIỂN': 'DẠO VIỆT · 海滨城市',
-      'Xem 22 địa danh': '查看 22 个地点',
-      'Xem 14 địa danh': '查看 14 个地点',
-      '22 địa danh Đà Lạt': '大叻 22 个地点',
-      '14 địa danh Vũng Tàu': '头顿 14 个地点',
-      '22 địa danh · 4 nhóm trải nghiệm': '22 个地点 · 4 个体验主题',
-      '14 địa danh · 5 nhóm trải nghiệm': '14 个地点 · 5 个体验主题',
+      'Xem 23 địa danh': '查看 23 个地点',
+      'Xem 16 địa danh': '查看 16 个地点',
+      '23 địa danh Đà Lạt': '大叻 23 个地点',
+      '16 địa danh Vũng Tàu': '头顿 16 个地点',
+      '23 địa danh · 4 nhóm trải nghiệm': '23 个地点 · 4 个体验主题',
+      '16 địa danh · 5 nhóm trải nghiệm': '16 个地点 · 5 个体验主题',
       'Bản đồ ảnh': '图片地图'
     },
     ko: {
@@ -934,8 +942,8 @@
         '달랏의 건축과 신앙, 도시 역사를 보여 주는 일곱 곳.',
       'Ba điểm dạo ven hồ và quảng trường: mặt nước, hàng cây và nhịp phố cùng hiện diện.':
         '호숫가와 광장을 잇는 세 곳: 물, 가로수, 도시의 리듬이 함께 있습니다.',
-      'Hai điểm: chợ đêm trung tâm và một quán cà phê phin trong khu Hòa Bình, cho trải nghiệm ẩm thực và nhịp phố buổi tối.':
-        '두 곳: 중심가의 야시장과 호아빈 구역의 핀 커피 카페로, 음식과 저녁 거리의 분위기를 함께 느낄 수 있습니다.',
+      'Ba điểm: chợ đêm trung tâm, một quán cà phê phin trong khu Hòa Bình và bảo tàng trà ở Cầu Đất, cho trải nghiệm ẩm thực và nhịp phố.':
+        '세 곳: 중심가의 야시장, 호아빈 구역의 핀 커피 카페, 그리고 Cầu Đất의 차 박물관으로, 음식과 거리의 분위기를 함께 느낄 수 있습니다.',
       'Biển và dạo phố': '바다와 시내 산책',
       'Cảnh quan và khám phá': '풍경과 탐험',
       'Văn hóa và di sản': '문화와 유산',
@@ -947,12 +955,12 @@
         '테마로 걸러 보세요. 한 장소가 여러 테마에 속할 수 있습니다.',
       'DẠO VIỆT · HIGHLANDS': 'DẠO VIỆT · 고원',
       'DẠO VIỆT · THÀNH PHỐ BIỂN': 'DẠO VIỆT · 해안 도시',
-      'Xem 22 địa danh': '장소 22곳 보기',
-      'Xem 14 địa danh': '장소 14곳 보기',
-      '22 địa danh Đà Lạt': '달랏 장소 22곳',
-      '14 địa danh Vũng Tàu': '붕따우 장소 14곳',
-      '22 địa danh · 4 nhóm trải nghiệm': '장소 22곳 · 체험 테마 4가지',
-      '14 địa danh · 5 nhóm trải nghiệm': '장소 14곳 · 체험 테마 5가지',
+      'Xem 23 địa danh': '장소 23곳 보기',
+      'Xem 16 địa danh': '장소 16곳 보기',
+      '23 địa danh Đà Lạt': '달랏 장소 23곳',
+      '16 địa danh Vũng Tàu': '붕따우 장소 16곳',
+      '23 địa danh · 4 nhóm trải nghiệm': '장소 23곳 · 체험 테마 4가지',
+      '16 địa danh · 5 nhóm trải nghiệm': '장소 16곳 · 체험 테마 5가지',
       'Bản đồ ảnh': '사진 지도'
     },
     ja: {
@@ -973,8 +981,8 @@
         'ダラットの建築、信仰、都市の歴史を伝える七つの場所。',
       'Ba điểm dạo ven hồ và quảng trường: mặt nước, hàng cây và nhịp phố cùng hiện diện.':
         '湖沿いと広場の三つの散歩スポット。水面、並木、街のリズムが重なります。',
-      'Hai điểm: chợ đêm trung tâm và một quán cà phê phin trong khu Hòa Bình, cho trải nghiệm ẩm thực và nhịp phố buổi tối.':
-        '2 か所：中心部の夜市と、ホアビン地区のフィンコーヒーの店。食事と夜の街のリズムが楽しめます。',
+      'Ba điểm: chợ đêm trung tâm, một quán cà phê phin trong khu Hòa Bình và bảo tàng trà ở Cầu Đất, cho trải nghiệm ẩm thực và nhịp phố.':
+        '3 か所：中心部の夜市、ホアビン地区のフィンコーヒーの店、そして Cầu Đất の茶博物館。食事と街のリズムが楽しめます。',
       'Biển và dạo phố': '海と街歩き',
       'Cảnh quan và khám phá': '景観と発見',
       'Văn hóa và di sản': '文化と遺産',
@@ -986,12 +994,12 @@
         'テーマで絞り込めます。ひとつの場所が複数のテーマに属することもあります。',
       'DẠO VIỆT · HIGHLANDS': 'DẠO VIỆT · 高原',
       'DẠO VIỆT · THÀNH PHỐ BIỂN': 'DẠO VIỆT · 海辺の町',
-      'Xem 22 địa danh': '22 か所を見る',
-      'Xem 14 địa danh': '14 か所を見る',
-      '22 địa danh Đà Lạt': 'ダラットの 22 か所',
-      '14 địa danh Vũng Tàu': 'ブンタウの 14 か所',
-      '22 địa danh · 4 nhóm trải nghiệm': '22 か所 · 4 つの体験テーマ',
-      '14 địa danh · 5 nhóm trải nghiệm': '14 か所 · 5 つの体験テーマ',
+      'Xem 23 địa danh': '23 か所を見る',
+      'Xem 16 địa danh': '16 か所を見る',
+      '23 địa danh Đà Lạt': 'ダラットの 23 か所',
+      '16 địa danh Vũng Tàu': 'ブンタウの 16 か所',
+      '23 địa danh · 4 nhóm trải nghiệm': '23 か所 · 4 つの体験テーマ',
+      '16 địa danh · 5 nhóm trải nghiệm': '16 か所 · 5 つの体験テーマ',
       'Bản đồ ảnh': '写真マップ'
     }
   };
@@ -2064,7 +2072,7 @@
   /* Hotfix mobile: labels and catalog-only detail link. */
   Object.assign(S["en"] || (S["en"] = {}), {
   "Ba góc ảnh, bảy điểm dừng": "Three photo views, seven stops",
-  "Ba góc ảnh thực tế của Vũng Tàu. Bảy địa danh có ghim; bảy địa danh còn lại có thể mở từ danh sách.": "Three real views of Vung Tau. Seven places have pins; the other seven open from the list.",
+  "Ba góc ảnh thực tế của Vũng Tàu. Bảy địa danh có ghim; chín địa danh còn lại có thể mở từ danh sách.": "Three real views of Vung Tau. Seven places have pins; the other nine open from the list.",
   "Nhóm này chưa có địa danh được định vị trên ảnh. Chọn địa danh trong danh sách để xem chi tiết.": "No place in this group has been located on the photos yet. Choose a place from the list for details.",
   "Xem trong danh mục Đà Lạt →": "See in the Da Lat catalog →",
   "Nguồn ảnh": "Photo source",
@@ -2072,7 +2080,7 @@
 });
   Object.assign(S["zh-Hans"] || (S["zh-Hans"] = {}), {
   "Ba góc ảnh, bảy điểm dừng": "三个照片视角，七个停留点",
-  "Ba góc ảnh thực tế của Vũng Tàu. Bảy địa danh có ghim; bảy địa danh còn lại có thể mở từ danh sách.": "头顿的三个真实照片视角。七个地点有标记，其余七个可从列表打开。",
+  "Ba góc ảnh thực tế của Vũng Tàu. Bảy địa danh có ghim; chín địa danh còn lại có thể mở từ danh sách.": "头顿的三个真实照片视角。七个地点有标记，其余九个可从列表打开。",
   "Nhóm này chưa có địa danh được định vị trên ảnh. Chọn địa danh trong danh sách để xem chi tiết.": "本组暂无已在照片上定位的地点。请从列表选择地点查看详情。",
   "Xem trong danh mục Đà Lạt →": "在大叻目录中查看 →",
   "Nguồn ảnh": "照片来源",
@@ -2080,7 +2088,7 @@
 });
   Object.assign(S["ko"] || (S["ko"] = {}), {
   "Ba góc ảnh, bảy điểm dừng": "세 가지 사진 전망, 일곱 곳",
-  "Ba góc ảnh thực tế của Vũng Tàu. Bảy địa danh có ghim; bảy địa danh còn lại có thể mở từ danh sách.": "붕따우의 실제 사진 세 장입니다. 일곱 곳은 핀이 있고 나머지 일곱 곳은 목록에서 열 수 있습니다.",
+  "Ba góc ảnh thực tế của Vũng Tàu. Bảy địa danh có ghim; chín địa danh còn lại có thể mở từ danh sách.": "붕따우의 실제 사진 세 장입니다. 일곱 곳은 핀이 있고 나머지 아홉 곳은 목록에서 열 수 있습니다.",
   "Nhóm này chưa có địa danh được định vị trên ảnh. Chọn địa danh trong danh sách để xem chi tiết.": "이 그룹에는 사진에서 위치를 확인한 장소가 아직 없습니다. 목록에서 장소를 선택해 자세히 보세요.",
   "Xem trong danh mục Đà Lạt →": "달랏 목록에서 보기 →",
   "Nguồn ảnh": "사진 출처",
@@ -2088,7 +2096,7 @@
 });
   Object.assign(S["ja"] || (S["ja"] = {}), {
   "Ba góc ảnh, bảy điểm dừng": "3つの写真の視点、7つの立ち寄り先",
-  "Ba góc ảnh thực tế của Vũng Tàu. Bảy địa danh có ghim; bảy địa danh còn lại có thể mở từ danh sách.": "ブンタウの実際の写真3枚です。7か所にピンがあり、残る7か所は一覧から開けます。",
+  "Ba góc ảnh thực tế của Vũng Tàu. Bảy địa danh có ghim; chín địa danh còn lại có thể mở từ danh sách.": "ブンタウの実際の写真3枚です。7か所にピンがあり、残る9か所は一覧から開けます。",
   "Nhóm này chưa có địa danh được định vị trên ảnh. Chọn địa danh trong danh sách để xem chi tiết.": "このグループには写真上で位置を確認した場所がまだありません。一覧から場所を選んで詳細をご覧ください。",
   "Xem trong danh mục Đà Lạt →": "ダラットの一覧で見る →",
   "Nguồn ảnh": "写真の出典",

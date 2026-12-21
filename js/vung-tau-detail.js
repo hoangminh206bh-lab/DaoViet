@@ -108,8 +108,18 @@ function setMetaDescription(value) {
     link.href = photoRef.url;
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
-    link.textContent = photoRef.title + ' · ' + photoRef.publisher;
-    wrapper.append('Xem ảnh tại nguồn: ', link);
+    const titleSpan = document.createElement('span');
+    titleSpan.className = 'dv-photo-ref-title';
+    titleSpan.textContent = photoRef.title;
+    const publisherSpan = document.createElement('span');
+    publisherSpan.className = 'dv-photo-ref-publisher';
+    publisherSpan.textContent = ' · ' + photoRef.publisher;
+    link.textContent = '';
+    link.append(titleSpan, publisherSpan);
+    const labelSpan = document.createElement('span');
+    labelSpan.className = 'dv-photo-ref-label';
+    labelSpan.textContent = 'Xem ảnh tại nguồn';
+    wrapper.append(labelSpan, ': ', link);
     wrapper.hidden = false;
   }
 
@@ -125,7 +135,11 @@ function setMetaDescription(value) {
       const licenseCredit = item.license === 'Public domain'
         ? `<a href="${escapeHtml(item.licenseUrl)}" target="_blank" rel="noopener noreferrer">Tình trạng bản quyền: phạm vi công cộng</a>`
         : `giấy phép <a href="${escapeHtml(item.licenseUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.license)}</a>`;
-      return `<li><strong>${escapeHtml(item.author)}</strong>${item.workTitle ? ', <em>' + escapeHtml(item.workTitle) + '</em>' : ''}, ${item.dateLabel ? escapeHtml(item.dateLabel) : 'ảnh tư liệu năm ' + escapeHtml(item.year)}. <a href="${escapeHtml(item.sourceUrl)}" target="_blank" rel="noopener noreferrer">Trang hồ sơ ảnh trên Wikimedia Commons</a>; ${licenseCredit}. Ảnh đã đổi kích thước và chuyển sang WebP.</li>`;
+      /* Ảnh lấy từ kho khác Commons (ví dụ khung hình video CC BY) ghi rõ nguồn và
+         cách chỉnh sửa thực tế; ảnh Commons giữ nguyên câu ghi công cũ. */
+      const sourceLabel = item.sourceLabel ? `Xem nguồn ảnh trên ${escapeHtml(item.sourceLabel)}` : 'Trang hồ sơ ảnh trên Wikimedia Commons';
+      const modification = escapeHtml(item.modification || 'Ảnh đã đổi kích thước và chuyển sang WebP.');
+      return `<li><strong>${escapeHtml(item.author)}</strong>${item.workTitle ? ', <em>' + escapeHtml(item.workTitle) + '</em>' : ''}, ${item.dateLabel ? escapeHtml(item.dateLabel) : 'ảnh tư liệu năm ' + escapeHtml(item.year)}. <a href="${escapeHtml(item.sourceUrl)}" target="_blank" rel="noopener noreferrer">${sourceLabel}</a>; ${licenseCredit}. ${modification}</li>`;
     }).join('');
   }
 

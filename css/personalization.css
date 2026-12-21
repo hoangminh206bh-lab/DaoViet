@@ -254,3 +254,5 @@
 }
 .recommendation-grid .personal-tier-more:hover { background: rgba(246,196,83,.22); }
 .recommendation-grid .personal-tier-more:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.personal-card-image-link-reference{display:flex;align-items:center;justify-content:center;aspect-ratio:16/10;padding:18px;border:1px dashed rgba(246,196,83,.45);border-radius:12px;color:var(--dv-gold,#f6c453);font-size:.85rem;font-weight:600;line-height:1.5;text-align:center;text-decoration:none;background:rgba(23,35,68,.6)}
+.personal-card-image-link-reference:hover,.personal-card-image-link-reference:focus-visible{background:rgba(246,196,83,.12)}

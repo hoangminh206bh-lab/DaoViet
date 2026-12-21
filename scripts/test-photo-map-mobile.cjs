@@ -45,7 +45,7 @@ function bounds() {
 }
 (async()=>{
   await settle();
-  assert.equal(list.children.length,14);
+  assert.equal(list.children.length,16);
   assert.match(credit.innerHTML,/href="https:\/\/www\.pexels\.com\/license\/"[^>]*>Giấy phép Pexels/);
   assert.match(credit.innerHTML,/33769104\/[^>]*"[^>]*>Nguồn ảnh/);
   let tested=0;
@@ -74,7 +74,7 @@ function bounds() {
   assert.match(panel.innerHTML,/Nhà Lớn Long Sơn/);
   assert.match(panel.innerHTML,/href="dia-danh\/vung-tau\/nha-lon-long-son.html"/);
   assert.doesNotMatch(panel.innerHTML,/data-open-place/);
-  assert.equal(notice.hidden,false); assert.equal(list.children.filter(n=>!n.hidden).length,2);
+  assert.equal(notice.hidden,false); assert.equal(list.children.filter(n=>!n.hidden).length,3);
   const dc={window:{DV_I18N_STRINGS:{strings:{}}}};
   vm.createContext(dc);vm.runInContext(read('data/i18n-pages.js'),dc);
   for(const lang of ['en','ja','ko','zh-Hans']) {

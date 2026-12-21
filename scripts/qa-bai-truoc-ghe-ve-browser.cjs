@@ -33,7 +33,7 @@ const sourceFact = place.facts[place.facts.length - 1];
 const sourceRecord = data.sources.find(source => source.id === 'sggp_bai_truoc_ghe_ve_2026');
 
 // Bất biến phạm vi: không ID mới, không ảnh mới, không đổi ảnh chính.
-assert.equal(data.places.length, 14, 'Vũng Tàu vẫn 14 địa danh');
+assert.equal(data.places.length, 16, 'Vũng Tàu đủ 16 địa danh');
 assert.deepEqual(Array.from(place.media, item => item.file),
   ['images/vung-tau/bai-truoc-2022.webp', 'images/vung-tau/bai-truoc-tu-lieu.webp'],
   'Bãi Trước giữ đúng hai ảnh đã duyệt, ảnh chính không đổi');
@@ -111,7 +111,7 @@ const expected = lang => (lang === 'vi'
         await browserContext.close();
       }
     }
-    console.log('PASS: gợi ý "Buổi sớm nhìn ghe về" ở Bãi Trước dịch đủ 5 ngôn ngữ, có trích dẫn SGGP, giữ ảnh chính và 14 địa danh Vũng Tàu, không tràn ngang, không lỗi JavaScript.');
+    console.log('PASS: gợi ý "Buổi sớm nhìn ghe về" ở Bãi Trước dịch đủ 5 ngôn ngữ, có trích dẫn SGGP, giữ ảnh chính và 16 địa danh Vũng Tàu, không tràn ngang, không lỗi JavaScript.');
   } finally {
     await browser.close();
   }

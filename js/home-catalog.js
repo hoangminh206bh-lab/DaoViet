@@ -63,15 +63,30 @@
     };
   }
 
+  function dalatPhotoReference(place) {
+    var ref = place && place.photoReference;
+    if (!ref || typeof ref.url !== 'string' || ref.url.indexOf('https://') !== 0) return null;
+    return { title: ref.title || place.name, publisher: ref.publisher || '', url: ref.url, note: ref.note || '' };
+  }
+
+  function vungTauPhotoReference(place) {
+    var data = window.DAO_VIET_VUNG_TAU && window.DAO_VIET_VUNG_TAU.VUNG_TAU_DATA;
+    if (!place || !place.photoReferenceId || !data || !Array.isArray(data.sources)) return null;
+    var source = data.sources.find(function (item) { return item.id === place.photoReferenceId; });
+    if (!source || typeof source.url !== 'string' || source.url.indexOf('https://') !== 0) return null;
+    return { title: source.title || place.name, publisher: source.publisher || '', url: source.url };
+  }
+
   var REGIONS = [
     {
       id: 'dalat', name: 'Đà Lạt',
       lead: 'Đồi chè, hồ giữa phố, ga tàu cổ và những rặng thông.',
       pageUrl: 'dalat.html', threeDUrl: 'dalat-3d.html', detailPage: 'dia-danh/dalat/',
-      preferredPlaceId: 'xuanhuong', dataSrc: 'data/dalat.js?v=20261220-mobile1',
+      preferredPlaceId: 'xuanhuong', dataSrc: 'data/dalat.js?v=20261221-longdinh1',
       readData: readDalat,
       getGroupCount: function (data) { return data.groups.length; },
       getCardImage: dalatImage,
+      getPhotoReference: dalatPhotoReference,
       getHomeImage: function (places, preferredId) {
         // Keep the existing overview's credited secondary-image preference.
         var slots = [
@@ -103,7 +118,7 @@
       id: 'vung-tau', name: 'Vũng Tàu',
       lead: 'Biển, mũi đá và di tích, từ Bãi Sau đến Đình Thắng Tam.',
       pageUrl: 'vung-tau.html', detailPage: 'dia-danh/vung-tau/',
-      preferredPlaceId: 'mui-nghinh-phong', dataSrc: 'data/vung-tau.js?v=20261220-g3b',
+      preferredPlaceId: 'mui-nghinh-phong', dataSrc: 'data/vung-tau.js?v=20261221-longdinh1',
       readData: readVungTau,
       getGroupCount: function (data) {
         return data.groups.filter(function (group) {
@@ -111,6 +126,7 @@
         }).length;
       },
       getCardImage: vungTauImage,
+      getPhotoReference: vungTauPhotoReference,
       getHomeImage: function (places, preferredId) {
         var place = places.find(function (item) { return item.id === preferredId; });
         var image = vungTauImage(place);
@@ -187,6 +203,7 @@
       interests: Array.isArray(place.interests) ? place.interests.filter(function (id) { return INTEREST_IDS.indexOf(id) !== -1; }) : [],
       recommendationReason: typeof place.recommendationReason === 'string' ? place.recommendationReason.trim() : '',
       image: image,
+      photoReference: region.getPhotoReference ? region.getPhotoReference(place) : null,
       detailUrl: region.detailPage + encodeURIComponent(place.id) + '.html'
     };
   }

@@ -2768,3 +2768,255 @@ window.DV_PLACE_CONTENT = {
     });
   });
 })();
+
+/* Gói 03 — bản dịch hai địa danh Vũng Tàu mới (đợt 12). */
+(function () {
+  var pack = window.DV_PLACE_CONTENT;
+  if (!pack) return;
+  var add = {
+   "en": {
+    "cho-xom-luoi": {
+     "Chợ Xóm Lưới": "Xóm Lưới Market",
+     "Ở góc Nguyễn Công Trứ và Phan Bội Châu gần Bãi Trước, Chợ Xóm Lưới là nơi mua hải sản tươi ngay trong phố. Có thể chọn hải sản tại quầy rồi hỏi sạp có nhận hấp, nướng hoặc đóng gói mang đi không.": "At the corner of Nguyễn Công Trứ and Phan Bội Châu streets near Bãi Trước, Chợ Xóm Lưới is where the city buys fresh seafood. You can pick seafood at a stall and then ask whether that stall steams, grills or packs it to take away.",
+     "Chợ bán và chế biến hải sản trong nội đô, khác xóm nuôi bè Long Sơn và khác chợ đêm hải sản dọc Bãi Sau. Trải nghiệm ở đây là đi chợ, chọn hàng theo ngày rồi ăn ngay trong phố.": "This is a city market that sells and cooks seafood, unlike the raft-farming village on Long Sơn or the seafood night stalls along Bãi Sau. The experience is shopping, choosing whatever came in that day and eating right in town.",
+     "Đi một vòng các quầy hải sản để xem loại hàng theo ngày trước khi chọn mua.": "Walk once around the seafood stalls to see what came in that day before choosing.",
+     "Hỏi trước sạp có nhận hấp, nướng hoặc đóng gói mang đi, và chỗ ngồi ăn nếu có.": "Ask beforehand whether the stall steams, grills or packs for travel, and whether there is a place to sit and eat.",
+     "Đi bộ ra khu Bãi Trước gần đó sau khi mua để nối chuyến dạo phố.": "After buying, walk out to nearby Bãi Trước to carry on with a city stroll.",
+     "Hỏi giá theo cân và phí chế biến, đóng gói trước khi chốt; mỗi sạp có cách tính riêng.": "Ask for the price per kilo and any cooking or packing fee before agreeing; each stall calculates differently.",
+     "Giờ và mặt hàng khác nhau theo từng sạp, nên đừng mặc định cả chợ mở cùng một khung giờ.": "Hours and stock differ from stall to stall, so do not assume the whole market keeps one schedule.",
+     "Không có giá hay giờ chung được ghi ở đây: kiểm tra trực tiếp tại quầy.": "No shared price or opening hours are listed here: check directly at the counter.",
+     "Chợ nằm ở khu giao Nguyễn Công Trứ và Phan Bội Châu, phường Vũng Tàu, TP. Hồ Chí Minh.": "The market sits at the junction of Nguyễn Công Trứ and Phan Bội Châu, Vũng Tàu ward, Ho Chi Minh City.",
+     "Nhiều sạp nhận hấp, nướng hoặc đóng gói hải sản mua tại chợ, nhưng mỗi sạp có cách làm và phí riêng.": "Many stalls steam, grill or pack seafood bought at the market, but each does it its own way and at its own price.",
+     "Không niêm yết giá hay giờ chung: hỏi trực tiếp tại quầy trước khi mua.": "No shared price or hours are posted: ask at the stall before buying.",
+     "Khu giao đường Nguyễn Công Trứ và Phan Bội Châu, phường Vũng Tàu, TP. Hồ Chí Minh": "Junction of Nguyễn Công Trứ and Phan Bội Châu streets, Vũng Tàu ward, Ho Chi Minh City",
+     "Một bữa hải sản ngay trong phố, khác các điểm ngắm cảnh và khác xóm bè Long Sơn.": "A seafood meal right in town, unlike the viewpoint stops and unlike the raft village on Long Sơn."
+    },
+    "aqua-adventure": {
+     "Aqua Adventure là công viên nước ven biển trong khu Blanca City, trên đường 3 Tháng 2. Hồ tạo sóng, sông lười và các cụm đường trượt tạo lựa chọn cho người muốn thư giãn hoặc thử cảm giác mạnh.": "Aqua Adventure is a seaside water park inside the Blanca City development on 3 Tháng 2 Road. A wave pool, a lazy river and clusters of slides offer choices for people who want to relax or chase a thrill.",
+     "Đây là công viên nước có vé, khác Hồ Mây trên Núi Lớn và khác việc tắm biển tự do. Cả khu gồm nhiều cụm trò, nên cách đi là chọn khu theo độ tuổi và sức của nhóm thay vì thử hết trong một lượt.": "This is a ticketed water park, unlike Hồ Mây on Núi Lớn and unlike swimming freely at the beach. The site holds many ride clusters, so the way to visit is to pick areas that suit your group's ages and energy rather than trying everything in one go.",
+     "Đi một vòng để xem các cụm trò và mức nước trước khi chọn chỗ chơi lâu.": "Do one loop to see the ride clusters and water depths before settling on where to stay longer.",
+     "Dành một chặng cho sông lười hoặc hồ tạo sóng nếu đi cùng trẻ nhỏ và người lớn tuổi.": "Set aside a stretch for the lazy river or the wave pool if you are with small children or older companions.",
+     "Ra phía bờ biển cạnh khu công viên vào cuối buổi để đổi không khí.": "Walk out to the beach beside the park late in the day for a change of scene.",
+     "Kiểm lịch vận hành và điều kiện từng trò trước khi mua vé; lịch có thể đổi theo mùa.": "Check operating dates and each ride's conditions before buying tickets; schedules change with the season.",
+     "Đọc giới hạn chiều cao, quy định đồ bơi và nơi gửi đồ ngay tại cổng.": "Read the height limits, swimwear rules and locker arrangements right at the gate.",
+     "Không ghi giá vé cố định ở đây: bảng giá thay đổi theo ngày thường, cuối tuần và combo.": "No fixed ticket price is listed here: rates change between weekdays, weekends and combos.",
+     "Công viên nước nằm trong khu đô thị Blanca City, đường 3 Tháng 2, phường Phước Thắng, TP. Hồ Chí Minh.": "The water park is inside the Blanca City development on 3 Tháng 2 Road, Phước Thắng ward, Ho Chi Minh City.",
+     "Sun Group công bố khai trương công viên ngày 12/02/2026.": "Sun Group announced the park's opening on 12/02/2026.",
+     "Lịch vận hành chính thức được công bố từ ngày 19/10/2026; giờ và giá vẫn phải kiểm tra lại trước khi đi.": "Official operating schedules have been published since 19/10/2026; hours and prices still need checking before you go.",
+     "Không ghi giờ mở cửa hay giá vé cố định ở đây: bảng giá thay đổi theo ngày và theo combo.": "No fixed opening hours or ticket price are listed here: rates vary by day and by combo.",
+     "Khu đô thị Blanca City, đường 3 Tháng 2, phường Phước Thắng, TP. Hồ Chí Minh": "Blanca City, 3 Tháng 2 Road, Phước Thắng ward, Ho Chi Minh City",
+     "Một buổi chơi nước có vé, dành cho nhóm muốn vận động thay vì chỉ ngồi ngắm biển.": "A ticketed water session for groups who want to move rather than just sit and look at the sea."
+    }
+   },
+   "zh-Hans": {
+    "cho-xom-luoi": {
+     "Chợ Xóm Lưới": "Xóm Lưới 市场",
+     "Ở góc Nguyễn Công Trứ và Phan Bội Châu gần Bãi Trước, Chợ Xóm Lưới là nơi mua hải sản tươi ngay trong phố. Có thể chọn hải sản tại quầy rồi hỏi sạp có nhận hấp, nướng hoặc đóng gói mang đi không.": "在靠近 Bãi Trước 的阮公著街与潘佩珠街路口，Xóm Lưới 市场是市区里买新鲜海产的地方。可以先在摊位挑海产，再问摊位是否代为蒸、烤或打包带走。",
+     "Chợ bán và chế biến hải sản trong nội đô, khác xóm nuôi bè Long Sơn và khác chợ đêm hải sản dọc Bãi Sau. Trải nghiệm ở đây là đi chợ, chọn hàng theo ngày rồi ăn ngay trong phố.": "这是市区里卖海产并当场加工的菜市场，与龙山的水上渔排村、以及 Bãi Sau 沿线的海鲜夜市都不同。这里的玩法是逛市场、按当天到货挑货，然后在城内直接吃。",
+     "Đi một vòng các quầy hải sản để xem loại hàng theo ngày trước khi chọn mua.": "先绕海产摊位走一圈，看看当天的货，再决定买什么。",
+     "Hỏi trước sạp có nhận hấp, nướng hoặc đóng gói mang đi, và chỗ ngồi ăn nếu có.": "先问清楚摊位是否代为蒸、烤或打包，以及是否有可以坐下来吃的地方。",
+     "Đi bộ ra khu Bãi Trước gần đó sau khi mua để nối chuyến dạo phố.": "买完后走到附近的 Bãi Trước，接上一段市区散步。",
+     "Hỏi giá theo cân và phí chế biến, đóng gói trước khi chốt; mỗi sạp có cách tính riêng.": "成交前先问清每公斤价格以及加工、打包费用；每个摊位算法不同。",
+     "Giờ và mặt hàng khác nhau theo từng sạp, nên đừng mặc định cả chợ mở cùng một khung giờ.": "各摊位的营业时间和货品都不同，不要以为整个市场只有一个时间表。",
+     "Không có giá hay giờ chung được ghi ở đây: kiểm tra trực tiếp tại quầy.": "这里不列统一价格或营业时间：请在摊位现场确认。",
+     "Chợ nằm ở khu giao Nguyễn Công Trứ và Phan Bội Châu, phường Vũng Tàu, TP. Hồ Chí Minh.": "市场位于胡志明市头顿坊阮公著街与潘佩珠街的交会处。",
+     "Nhiều sạp nhận hấp, nướng hoặc đóng gói hải sản mua tại chợ, nhưng mỗi sạp có cách làm và phí riêng.": "不少摊位可以把在市场买的海产蒸、烤或打包，但做法和费用各家不同。",
+     "Không niêm yết giá hay giờ chung: hỏi trực tiếp tại quầy trước khi mua.": "没有统一标价或统一营业时间：购买前请直接问摊位。",
+     "Khu giao đường Nguyễn Công Trứ và Phan Bội Châu, phường Vũng Tàu, TP. Hồ Chí Minh": "胡志明市头顿坊阮公著街与潘佩珠街路口",
+     "Một bữa hải sản ngay trong phố, khác các điểm ngắm cảnh và khác xóm bè Long Sơn.": "在市区里吃一顿海鲜，与观景点和龙山渔排村都不同。"
+    },
+    "aqua-adventure": {
+     "Aqua Adventure là công viên nước ven biển trong khu Blanca City, trên đường 3 Tháng 2. Hồ tạo sóng, sông lười và các cụm đường trượt tạo lựa chọn cho người muốn thư giãn hoặc thử cảm giác mạnh.": "Aqua Adventure 是位于 3 月 2 日路 Blanca City 内的海滨水上乐园。造浪池、漂流河和成组滑道，让想放松的人和想找刺激的人都有选择。",
+     "Đây là công viên nước có vé, khác Hồ Mây trên Núi Lớn và khác việc tắm biển tự do. Cả khu gồm nhiều cụm trò, nên cách đi là chọn khu theo độ tuổi và sức của nhóm thay vì thử hết trong một lượt.": "这是收费的水上乐园，与大山上的湖云乐园、也与自由下海游泳不同。园区由多个项目组团构成，玩法是按同行者的年龄和体力挑区域，而不是一次全都试。",
+     "Đi một vòng để xem các cụm trò và mức nước trước khi chọn chỗ chơi lâu.": "先绕一圈看看各项目组团和水深，再决定在哪里多玩一会儿。",
+     "Dành một chặng cho sông lười hoặc hồ tạo sóng nếu đi cùng trẻ nhỏ và người lớn tuổi.": "如果同行有小孩和长辈，留一段时间给漂流河或造浪池。",
+     "Ra phía bờ biển cạnh khu công viên vào cuối buổi để đổi không khí.": "傍晚走到园区旁的海边，换个空气。",
+     "Kiểm lịch vận hành và điều kiện từng trò trước khi mua vé; lịch có thể đổi theo mùa.": "买票前先查运营日程和每个项目的条件；日程会随季节变化。",
+     "Đọc giới hạn chiều cao, quy định đồ bơi và nơi gửi đồ ngay tại cổng.": "在入口处读取身高限制、泳装规定和寄存处安排。",
+     "Không ghi giá vé cố định ở đây: bảng giá thay đổi theo ngày thường, cuối tuần và combo.": "这里不列固定票价：平日、周末和套票的价格不同。",
+     "Công viên nước nằm trong khu đô thị Blanca City, đường 3 Tháng 2, phường Phước Thắng, TP. Hồ Chí Minh.": "水上乐园位于胡志明市福胜坊 3 月 2 日路的 Blanca City 城区内。",
+     "Sun Group công bố khai trương công viên ngày 12/02/2026.": "Sun Group 公布园区于 2026 年 2 月 12 日开业。",
+     "Lịch vận hành chính thức được công bố từ ngày 19/10/2026; giờ và giá vẫn phải kiểm tra lại trước khi đi.": "正式运营日程自 2026 年 10 月 19 日起公布；出发前仍需再查时间与价格。",
+     "Không ghi giờ mở cửa hay giá vé cố định ở đây: bảng giá thay đổi theo ngày và theo combo.": "这里不列固定开放时间或票价：价格随日期和套票变化。",
+     "Khu đô thị Blanca City, đường 3 Tháng 2, phường Phước Thắng, TP. Hồ Chí Minh": "胡志明市福胜坊 3 月 2 日路 Blanca City",
+     "Một buổi chơi nước có vé, dành cho nhóm muốn vận động thay vì chỉ ngồi ngắm biển.": "一段付费的水上活动时间，适合想动起来而不只是坐着看海的同行者。"
+    }
+   },
+   "ko": {
+    "cho-xom-luoi": {
+     "Chợ Xóm Lưới": "Xóm Lưới 시장",
+     "Ở góc Nguyễn Công Trứ và Phan Bội Châu gần Bãi Trước, Chợ Xóm Lưới là nơi mua hải sản tươi ngay trong phố. Có thể chọn hải sản tại quầy rồi hỏi sạp có nhận hấp, nướng hoặc đóng gói mang đi không.": "Bãi Trước 근처 응우옌꽁쯔 거리와 판보이쩌우 거리가 만나는 모퉁이에 있는 Xóm Lưới 시장은 도심에서 신선한 해산물을 사는 곳입니다. 노점에서 해산물을 고른 뒤 그 자리에서 찌기, 굽기, 포장을 해 주는지 물어보세요.",
+     "Chợ bán và chế biến hải sản trong nội đô, khác xóm nuôi bè Long Sơn và khác chợ đêm hải sản dọc Bãi Sau. Trải nghiệm ở đây là đi chợ, chọn hàng theo ngày rồi ăn ngay trong phố.": "도심에서 해산물을 팔고 바로 조리하는 시장으로, 롱선의 가두리 양식 마을이나 Bãi Sau 해변의 해산물 야시장과는 다릅니다. 시장을 돌며 그날 들어온 물건을 고르고 도심에서 바로 먹는 것이 이곳의 방식입니다.",
+     "Đi một vòng các quầy hải sản để xem loại hàng theo ngày trước khi chọn mua.": "해산물 노점을 한 바퀴 돌며 그날 들어온 물건을 먼저 살펴보고 고르세요.",
+     "Hỏi trước sạp có nhận hấp, nướng hoặc đóng gói mang đi, và chỗ ngồi ăn nếu có.": "찌기, 굽기, 포장이 가능한지와 앉아서 먹을 자리가 있는지 미리 물어보세요.",
+     "Đi bộ ra khu Bãi Trước gần đó sau khi mua để nối chuyến dạo phố.": "구매 후 가까운 Bãi Trước로 걸어 나가 도심 산책을 이어가세요.",
+     "Hỏi giá theo cân và phí chế biến, đóng gói trước khi chốt; mỗi sạp có cách tính riêng.": "거래 전에 1kg 가격과 조리·포장 비용을 확인하세요. 가게마다 계산 방식이 다릅니다.",
+     "Giờ và mặt hàng khác nhau theo từng sạp, nên đừng mặc định cả chợ mở cùng một khung giờ.": "영업 시간과 취급 품목이 가게마다 다르니 시장 전체가 같은 시간에 문을 연다고 가정하지 마세요.",
+     "Không có giá hay giờ chung được ghi ở đây: kiểm tra trực tiếp tại quầy.": "여기에 공통 가격이나 영업 시간을 적지 않았습니다. 매대에서 직접 확인하세요.",
+     "Chợ nằm ở khu giao Nguyễn Công Trứ và Phan Bội Châu, phường Vũng Tàu, TP. Hồ Chí Minh.": "시장은 호찌민시 붕따우 프엉의 응우옌꽁쯔 거리와 판보이쩌우 거리가 만나는 곳에 있습니다.",
+     "Nhiều sạp nhận hấp, nướng hoặc đóng gói hải sản mua tại chợ, nhưng mỗi sạp có cách làm và phí riêng.": "여러 가게가 시장에서 산 해산물을 쪄 주거나 구워 주거나 포장해 주지만, 방식과 비용은 가게마다 다릅니다.",
+     "Không niêm yết giá hay giờ chung: hỏi trực tiếp tại quầy trước khi mua.": "공통 가격표나 영업 시간이 없습니다. 사기 전에 매대에서 직접 물어보세요.",
+     "Khu giao đường Nguyễn Công Trứ và Phan Bội Châu, phường Vũng Tàu, TP. Hồ Chí Minh": "호찌민시 붕따우 프엉, 응우옌꽁쯔 거리와 판보이쩌우 거리 교차로",
+     "Một bữa hải sản ngay trong phố, khác các điểm ngắm cảnh và khác xóm bè Long Sơn.": "도심에서 즐기는 해산물 한 끼로, 전망 명소나 롱선의 가두리 마을과는 다릅니다."
+    },
+    "aqua-adventure": {
+     "Aqua Adventure là công viên nước ven biển trong khu Blanca City, trên đường 3 Tháng 2. Hồ tạo sóng, sông lười và các cụm đường trượt tạo lựa chọn cho người muốn thư giãn hoặc thử cảm giác mạnh.": "Aqua Adventure는 3월 2일로의 Blanca City 안에 있는 해안 워터파크입니다. 파도풀, 유수풀, 여러 슬라이드 구역이 있어 쉬고 싶은 사람과 짜릿함을 원하는 사람 모두 선택할 수 있습니다.",
+     "Đây là công viên nước có vé, khác Hồ Mây trên Núi Lớn và khác việc tắm biển tự do. Cả khu gồm nhiều cụm trò, nên cách đi là chọn khu theo độ tuổi và sức của nhóm thay vì thử hết trong một lượt.": "이곳은 유료 워터파크로, 누이런 산의 호마이 파크나 자유롭게 바다에서 수영하는 것과 다릅니다. 여러 구역으로 나뉘어 있으니 한 번에 모두 시도하기보다 일행의 나이와 체력에 맞는 구역을 고르는 것이 좋습니다.",
+     "Đi một vòng để xem các cụm trò và mức nước trước khi chọn chỗ chơi lâu.": "한 바퀴 돌아 구역과 수심을 살펴본 뒤 오래 머물 곳을 정하세요.",
+     "Dành một chặng cho sông lười hoặc hồ tạo sóng nếu đi cùng trẻ nhỏ và người lớn tuổi.": "어린이와 어르신이 함께라면 유수풀이나 파도풀에 시간을 남겨 두세요.",
+     "Ra phía bờ biển cạnh khu công viên vào cuối buổi để đổi không khí.": "늦은 오후에는 공원 옆 해변으로 나가 분위기를 바꿔 보세요.",
+     "Kiểm lịch vận hành và điều kiện từng trò trước khi mua vé; lịch có thể đổi theo mùa.": "표를 사기 전에 운영 일정과 놀이기구별 조건을 확인하세요. 일정은 계절에 따라 바뀝니다.",
+     "Đọc giới hạn chiều cao, quy định đồ bơi và nơi gửi đồ ngay tại cổng.": "입구에서 신장 제한, 수영복 규정, 물품 보관 위치를 확인하세요.",
+     "Không ghi giá vé cố định ở đây: bảng giá thay đổi theo ngày thường, cuối tuần và combo.": "여기에 고정 요금을 적지 않았습니다. 평일, 주말, 콤보에 따라 가격이 다릅니다.",
+     "Công viên nước nằm trong khu đô thị Blanca City, đường 3 Tháng 2, phường Phước Thắng, TP. Hồ Chí Minh.": "워터파크는 호찌민시 프억탕 프엉의 3월 2일로 Blanca City 안에 있습니다.",
+     "Sun Group công bố khai trương công viên ngày 12/02/2026.": "Sun Group은 2026년 2월 12일 개장을 발표했습니다.",
+     "Lịch vận hành chính thức được công bố từ ngày 19/10/2026; giờ và giá vẫn phải kiểm tra lại trước khi đi.": "공식 운영 일정은 2026년 10월 19일부터 공지되었습니다. 방문 전에 시간과 요금을 다시 확인하세요.",
+     "Không ghi giờ mở cửa hay giá vé cố định ở đây: bảng giá thay đổi theo ngày và theo combo.": "여기에 고정 운영 시간이나 요금을 적지 않았습니다. 날짜와 콤보에 따라 가격이 달라집니다.",
+     "Khu đô thị Blanca City, đường 3 Tháng 2, phường Phước Thắng, TP. Hồ Chí Minh": "호찌민시 프억탕 프엉, 3월 2일로 Blanca City",
+     "Một buổi chơi nước có vé, dành cho nhóm muốn vận động thay vì chỉ ngồi ngắm biển.": "바다를 바라보며 앉아 있기보다 몸을 움직이고 싶은 일행을 위한 유료 물놀이 시간입니다."
+    }
+   },
+   "ja": {
+    "cho-xom-luoi": {
+     "Chợ Xóm Lưới": "Xóm Lưới 市場",
+     "Ở góc Nguyễn Công Trứ và Phan Bội Châu gần Bãi Trước, Chợ Xóm Lưới là nơi mua hải sản tươi ngay trong phố. Có thể chọn hải sản tại quầy rồi hỏi sạp có nhận hấp, nướng hoặc đóng gói mang đi không.": "Bãi Trước 近くのグエン・コン・チュー通りとファン・ボイ・チャウ通りの角にある Xóm Lưới 市場は、市内で新鮮な海産物を買える場所です。店先で海産物を選び、蒸す・焼く・持ち帰り用の包装をしてくれるか尋ねてみましょう。",
+     "Chợ bán và chế biến hải sản trong nội đô, khác xóm nuôi bè Long Sơn và khác chợ đêm hải sản dọc Bãi Sau. Trải nghiệm ở đây là đi chợ, chọn hàng theo ngày rồi ăn ngay trong phố.": "市内で海産物を売り、その場で調理する市場で、ロンソンのいかだ養殖の集落や Bãi Sau 沿いの海鮮夜市とは違います。市場を歩いてその日の入荷を選び、市内でそのまま食べるのがここの楽しみ方です。",
+     "Đi một vòng các quầy hải sản để xem loại hàng theo ngày trước khi chọn mua.": "海産物の店先をひと通り見て、その日の入荷を確かめてから選びましょう。",
+     "Hỏi trước sạp có nhận hấp, nướng hoặc đóng gói mang đi, và chỗ ngồi ăn nếu có.": "蒸す・焼く・持ち帰り用の包装に対応しているか、座って食べられる場所があるかを先に確認しましょう。",
+     "Đi bộ ra khu Bãi Trước gần đó sau khi mua để nối chuyến dạo phố.": "買い物のあとは近くの Bãi Trước まで歩き、街歩きをつなげましょう。",
+     "Hỏi giá theo cân và phí chế biến, đóng gói trước khi chốt; mỗi sạp có cách tính riêng.": "買う前に1kgの値段と調理・包装の費用を確認しましょう。店ごとに計算方法が違います。",
+     "Giờ và mặt hàng khác nhau theo từng sạp, nên đừng mặc định cả chợ mở cùng một khung giờ.": "営業時間も扱う品も店ごとに違うので、市場全体が同じ時間に開いていると考えないでください。",
+     "Không có giá hay giờ chung được ghi ở đây: kiểm tra trực tiếp tại quầy.": "ここには共通の価格や営業時間を載せていません。店先で直接確認してください。",
+     "Chợ nằm ở khu giao Nguyễn Công Trứ và Phan Bội Châu, phường Vũng Tàu, TP. Hồ Chí Minh.": "市場はホーチミン市ブンタウ坊のグエン・コン・チュー通りとファン・ボイ・チャウ通りの交差点にあります。",
+     "Nhiều sạp nhận hấp, nướng hoặc đóng gói hải sản mua tại chợ, nhưng mỗi sạp có cách làm và phí riêng.": "市場で買った海産物を蒸したり焼いたり包装したりしてくれる店は多いものの、方法と料金は店ごとに異なります。",
+     "Không niêm yết giá hay giờ chung: hỏi trực tiếp tại quầy trước khi mua.": "共通の価格表示や営業時間はありません。買う前に店先で尋ねてください。",
+     "Khu giao đường Nguyễn Công Trứ và Phan Bội Châu, phường Vũng Tàu, TP. Hồ Chí Minh": "ホーチミン市ブンタウ坊、グエン・コン・チュー通りとファン・ボイ・チャウ通りの交差点",
+     "Một bữa hải sản ngay trong phố, khác các điểm ngắm cảnh và khác xóm bè Long Sơn.": "市内で味わう海鮮の食事。展望スポットとも、ロンソンのいかだ村とも違います。"
+    },
+    "aqua-adventure": {
+     "Aqua Adventure là công viên nước ven biển trong khu Blanca City, trên đường 3 Tháng 2. Hồ tạo sóng, sông lười và các cụm đường trượt tạo lựa chọn cho người muốn thư giãn hoặc thử cảm giác mạnh.": "Aqua Adventure は3月2日通りの Blanca City にある海辺のウォーターパークです。波のプール、流れるプール、いくつものスライダー群があり、ゆったり過ごしたい人も刺激を求める人も選べます。",
+     "Đây là công viên nước có vé, khác Hồ Mây trên Núi Lớn và khác việc tắm biển tự do. Cả khu gồm nhiều cụm trò, nên cách đi là chọn khu theo độ tuổi và sức của nhóm thay vì thử hết trong một lượt.": "ここは有料のウォーターパークで、ヌイロン山のホー・マイや自由に海で泳ぐこととは違います。園内はいくつものエリアに分かれているので、一度に全部試すのではなく、同行者の年齢と体力に合うエリアを選ぶのがよいでしょう。",
+     "Đi một vòng để xem các cụm trò và mức nước trước khi chọn chỗ chơi lâu.": "ひと通り回ってエリアと水深を確かめてから、長く過ごす場所を決めましょう。",
+     "Dành một chặng cho sông lười hoặc hồ tạo sóng nếu đi cùng trẻ nhỏ và người lớn tuổi.": "小さな子どもや年配の方と一緒なら、流れるプールや波のプールの時間を確保しましょう。",
+     "Ra phía bờ biển cạnh khu công viên vào cuối buổi để đổi không khí.": "夕方には園の脇の海辺に出て、気分を変えてみましょう。",
+     "Kiểm lịch vận hành và điều kiện từng trò trước khi mua vé; lịch có thể đổi theo mùa.": "チケット購入前に運営日程と各アトラクションの条件を確認しましょう。日程は季節で変わります。",
+     "Đọc giới hạn chiều cao, quy định đồ bơi và nơi gửi đồ ngay tại cổng.": "入口で身長制限、水着の規定、荷物預かりの場所を確認しましょう。",
+     "Không ghi giá vé cố định ở đây: bảng giá thay đổi theo ngày thường, cuối tuần và combo.": "ここには固定の料金を載せていません。平日・週末・セット券で料金が変わります。",
+     "Công viên nước nằm trong khu đô thị Blanca City, đường 3 Tháng 2, phường Phước Thắng, TP. Hồ Chí Minh.": "ウォーターパークはホーチミン市フオックタン坊、3月2日通りの Blanca City 内にあります。",
+     "Sun Group công bố khai trương công viên ngày 12/02/2026.": "Sun Group は2026年2月12日の開業を発表しました。",
+     "Lịch vận hành chính thức được công bố từ ngày 19/10/2026; giờ và giá vẫn phải kiểm tra lại trước khi đi.": "正式な運営日程は2026年10月19日から公表されています。出かける前に時間と料金を再確認してください。",
+     "Không ghi giờ mở cửa hay giá vé cố định ở đây: bảng giá thay đổi theo ngày và theo combo.": "ここには固定の開園時間や料金を載せていません。日付とセット券で料金が変わります。",
+     "Khu đô thị Blanca City, đường 3 Tháng 2, phường Phước Thắng, TP. Hồ Chí Minh": "ホーチミン市フオックタン坊、3月2日通り Blanca City",
+     "Một buổi chơi nước có vé, dành cho nhóm muốn vận động thay vì chỉ ngồi ngắm biển.": "海を眺めて座っているだけでなく体を動かしたい仲間向けの、有料の水遊びの時間です。"
+    }
+   }
+  };
+  Object.keys(add).forEach(function (lang) {
+    var perPlace = add[lang];
+    Object.keys(perPlace).forEach(function (id) {
+      pack[id] = pack[id] || {};
+      pack[id][lang] = pack[id][lang] || {};
+      Object.keys(perPlace[id]).forEach(function (key) { pack[id][lang][key] = perPlace[id][key]; });
+    });
+  });
+})();
+
+/* Gói 03b — bản dịch Bảo tàng Trà Long Đỉnh (đợt 12, nội dung đối chiếu 18/12/2026). */
+(function () {
+  var pack = window.DV_PLACE_CONTENT;
+  if (!pack) return;
+  var add = {
+   "en": {
+    "bao-tang-tra-long-dinh": {
+     "Bảo tàng Trà Long Đỉnh": "Long Dinh Tea Museum",
+     "BẢO TÀNG NGHỀ TRÀ": "TEA TRADE MUSEUM",
+     "Hiện vật, vườn trà và bàn thưởng trà ở Cầu Đất": "Objects, a tea garden and a tasting table in Cầu Đất",
+     "Ở thôn Phát Chi, xã Trạm Hành, Bảo tàng Trà Long Đỉnh trưng bày dụng cụ, máy móc và tư liệu về nghề trà, kèm vườn trà mẫu và khu thưởng trà. Tùy gói, khách có thể nghe thuyết minh quy trình làm trà và tham gia nghi lễ trà.": "In Phát Chi village, Trạm Hành commune, the Long Dinh Tea Museum displays tools, machinery and records of the tea trade, with a sample tea garden and a tasting area. Depending on the package, visitors can hear how tea is made and join a tea ceremony.",
+     "Một điểm dừng để hiểu nghề trà qua hiện vật và bàn thưởng trà, khác những đồi chè chỉ để ngắm cảnh.": "A stop for understanding the tea trade through objects and a tasting table, unlike tea hills that are only for views.",
+     "Xem khu trưng bày trước rồi mới ngồi vào bàn thưởng trà để hiểu cách lá trà trở thành thức uống; hỏi rõ nội dung từng gói khi đặt.": "See the exhibition first, then sit at the tasting table to follow how a leaf becomes a drink; ask what each package includes when booking.",
+     "Thôn Phát Chi, xã Trạm Hành, thành phố Đà Lạt — cách trung tâm khoảng 20 km theo hướng Cầu Đất": "Phát Chi village, Trạm Hành commune, Đà Lạt — about 20 km from the centre towards Cầu Đất",
+     "Khu trưng bày hơn 3.500 m² trong khuôn viên hơn 3,4 ha, có vườn trà mẫu và cây trà cổ hơn 100 năm": "An exhibition area of more than 3,500 m² in a site of more than 3.4 ha, with a sample tea garden and a tea tree over 100 years old",
+     "Có gói tham quan cơ bản và gói trải nghiệm cao hơn; giờ mở cửa và giá thay đổi — kiểm tra trước khi đi": "There is a basic visit package and a higher-priced experience package; hours and prices change — check before you go",
+     "Hiện vật và câu chuyện nghề trà": "Objects and the story of the tea trade",
+     "Khu trưng bày tập hợp khoảng 200 hiện vật: dụng cụ hái và chế biến trà thời kỳ đầu của vùng Cầu Đất, máy móc cũ, bản đồ, tranh ảnh và mô hình. Cách kể chuyện theo tiến trình lịch sử giúp thấy nghề trà ở đây gắn với vùng đồi chè gần 100 năm tuổi.": "The exhibition brings together about 200 objects: early Cầu Đất tea-picking and processing tools, old machinery, maps, photographs and models. The story follows the historical sequence, so the tea trade here reads as part of a tea-growing area almost a century old.",
+     "Vườn trà, thưởng trà và nhà hàng trà": "Tea garden, tasting and the tea restaurant",
+     "Ngoài khu trưng bày còn có vườn trà mẫu và khu thưởng trà; phần nghi lễ trà và thuyết minh quy trình thường nằm trong gói trải nghiệm. Nhà hàng trong khuôn viên phục vụ các món chế biến từ trà. Không mặc định vé cơ bản đã gồm phần trải nghiệm cao hơn.": "Beyond the exhibition there is a sample tea garden and a tasting area; the tea ceremony and the guided walk-through of processing usually come with the experience package. A restaurant on site serves dishes made with tea. Do not assume the basic ticket includes the higher-tier experience.",
+     "Gợi ý tham quan": "Visiting tips",
+     "Cung đường tới đây đi qua Trại Mát và Cầu Đất, nên ghép cùng một điểm trên trục này thay vì chạy khứ hồi từ trung tâm. Dành ít nhất nửa buổi, xem khu trưng bày trước rồi mới ngồi vào bàn thưởng trà.": "The road here passes Trại Mát and Cầu Đất, so pair it with another stop on that axis instead of driving back and forth from the centre. Allow at least half a day, and see the exhibition before sitting down to taste.",
+     "Nguồn tham khảo": "Sources",
+     "Ảnh Bảo tàng Trà Long Đỉnh trên trang chính thức của đơn vị vận hành": "Photos of the Long Dinh Tea Museum on the operator's official site"
+    }
+   },
+   "zh-Hans": {
+    "bao-tang-tra-long-dinh": {
+     "Bảo tàng Trà Long Đỉnh": "Long Dinh 茶博物馆",
+     "BẢO TÀNG NGHỀ TRÀ": "茶业博物馆",
+     "Hiện vật, vườn trà và bàn thưởng trà ở Cầu Đất": "Cầu Đất 的展品、茶园与品茶席",
+     "Ở thôn Phát Chi, xã Trạm Hành, Bảo tàng Trà Long Đỉnh trưng bày dụng cụ, máy móc và tư liệu về nghề trà, kèm vườn trà mẫu và khu thưởng trà. Tùy gói, khách có thể nghe thuyết minh quy trình làm trà và tham gia nghi lễ trà.": "位于 Trạm Hành 乡 Phát Chi 村的 Long Dinh 茶博物馆展出茶业的工具、机械与文献，并设有品种茶园与品茶区。视套票而定，游客可以听制茶流程讲解并参加茶礼。",
+     "Một điểm dừng để hiểu nghề trà qua hiện vật và bàn thưởng trà, khác những đồi chè chỉ để ngắm cảnh.": "通过实物与品茶席了解茶业的一站，不同于只供观景的茶山。",
+     "Xem khu trưng bày trước rồi mới ngồi vào bàn thưởng trà để hiểu cách lá trà trở thành thức uống; hỏi rõ nội dung từng gói khi đặt.": "先看展区，再坐到品茶席，理解叶片如何变成一杯茶；预订时问清各套票内容。",
+     "Thôn Phát Chi, xã Trạm Hành, thành phố Đà Lạt — cách trung tâm khoảng 20 km theo hướng Cầu Đất": "Đà Lạt 市 Trạm Hành 乡 Phát Chi 村——沿 Cầu Đất 方向距市中心约 20 公里",
+     "Khu trưng bày hơn 3.500 m² trong khuôn viên hơn 3,4 ha, có vườn trà mẫu và cây trà cổ hơn 100 năm": "展区超过 3,500 平方米，园区超过 3.4 公顷，设有品种茶园与百年古茶树",
+     "Có gói tham quan cơ bản và gói trải nghiệm cao hơn; giờ mở cửa và giá thay đổi — kiểm tra trước khi đi": "有基础参观套票和价格更高的体验套票；开放时间与价格会变动——出发前确认",
+     "Hiện vật và câu chuyện nghề trà": "展品与茶业故事",
+     "Khu trưng bày tập hợp khoảng 200 hiện vật: dụng cụ hái và chế biến trà thời kỳ đầu của vùng Cầu Đất, máy móc cũ, bản đồ, tranh ảnh và mô hình. Cách kể chuyện theo tiến trình lịch sử giúp thấy nghề trà ở đây gắn với vùng đồi chè gần 100 năm tuổi.": "展区汇集约 200 件实物：Cầu Đất 早期采茶与制茶工具、旧机械、地图、照片与模型。叙述按历史进程展开，能看出这里的茶业与近百年茶山相连。",
+     "Vườn trà, thưởng trà và nhà hàng trà": "茶园、品茶与茶餐厅",
+     "Ngoài khu trưng bày còn có vườn trà mẫu và khu thưởng trà; phần nghi lễ trà và thuyết minh quy trình thường nằm trong gói trải nghiệm. Nhà hàng trong khuôn viên phục vụ các món chế biến từ trà. Không mặc định vé cơ bản đã gồm phần trải nghiệm cao hơn.": "展区之外还有品种茶园与品茶区；茶礼与制茶流程讲解通常包含在体验套票里。园区餐厅供应以茶入馔的菜式。不要假设基础门票已含更高一级的体验。",
+     "Gợi ý tham quan": "参观建议",
+     "Cung đường tới đây đi qua Trại Mát và Cầu Đất, nên ghép cùng một điểm trên trục này thay vì chạy khứ hồi từ trung tâm. Dành ít nhất nửa buổi, xem khu trưng bày trước rồi mới ngồi vào bàn thưởng trà.": "来这里的路经过 Trại Mát 与 Cầu Đất，宜与这条轴线上的另一站搭配，不必从市中心往返。至少留半天，先看展区再坐进品茶席。",
+     "Nguồn tham khảo": "参考来源",
+     "Ảnh Bảo tàng Trà Long Đỉnh trên trang chính thức của đơn vị vận hành": "运营方官方网站上的 Long Dinh 茶博物馆照片"
+    }
+   },
+   "ko": {
+    "bao-tang-tra-long-dinh": {
+     "Bảo tàng Trà Long Đỉnh": "Long Dinh 차 박물관",
+     "BẢO TÀNG NGHỀ TRÀ": "차 산업 박물관",
+     "Hiện vật, vườn trà và bàn thưởng trà ở Cầu Đất": "Cầu Đất의 유물, 차밭, 시음 자리",
+     "Ở thôn Phát Chi, xã Trạm Hành, Bảo tàng Trà Long Đỉnh trưng bày dụng cụ, máy móc và tư liệu về nghề trà, kèm vườn trà mẫu và khu thưởng trà. Tùy gói, khách có thể nghe thuyết minh quy trình làm trà và tham gia nghi lễ trà.": "짬하인 촌 Phát Chi 마을의 Long Dinh 차 박물관은 차 산업의 도구와 기계, 자료를 전시하며 품종 차밭과 시음 공간을 갖추고 있습니다. 프로그램에 따라 제조 과정 설명을 듣고 다례에 참여할 수 있습니다.",
+     "Một điểm dừng để hiểu nghề trà qua hiện vật và bàn thưởng trà, khác những đồi chè chỉ để ngắm cảnh.": "유물과 시음 자리로 차 산업을 이해하는 곳으로, 풍경만 보는 차밭과 다릅니다.",
+     "Xem khu trưng bày trước rồi mới ngồi vào bàn thưởng trà để hiểu cách lá trà trở thành thức uống; hỏi rõ nội dung từng gói khi đặt.": "전시를 먼저 본 뒤 시음 자리에 앉으면 잎이 한 잔의 차가 되는 과정을 알 수 있습니다. 예약할 때 프로그램 내용을 확인하세요.",
+     "Thôn Phát Chi, xã Trạm Hành, thành phố Đà Lạt — cách trung tâm khoảng 20 km theo hướng Cầu Đất": "달랏 짬하인 촌 Phát Chi 마을 — Cầu Đất 방면으로 중심가에서 약 20km",
+     "Khu trưng bày hơn 3.500 m² trong khuôn viên hơn 3,4 ha, có vườn trà mẫu và cây trà cổ hơn 100 năm": "3,500m²가 넘는 전시 구역과 3.4ha가 넘는 부지, 품종 차밭과 수령 100년이 넘는 차나무가 있습니다",
+     "Có gói tham quan cơ bản và gói trải nghiệm cao hơn; giờ mở cửa và giá thay đổi — kiểm tra trước khi đi": "기본 관람권과 더 비싼 체험 프로그램이 있습니다. 운영 시간과 가격은 변동이 있으니 방문 전에 확인하세요",
+     "Hiện vật và câu chuyện nghề trà": "유물과 차 산업 이야기",
+     "Khu trưng bày tập hợp khoảng 200 hiện vật: dụng cụ hái và chế biến trà thời kỳ đầu của vùng Cầu Đất, máy móc cũ, bản đồ, tranh ảnh và mô hình. Cách kể chuyện theo tiến trình lịch sử giúp thấy nghề trà ở đây gắn với vùng đồi chè gần 100 năm tuổi.": "전시 구역에는 Cầu Đất 초기 채엽·제다 도구, 오래된 기계, 지도, 사진, 모형 등 약 200점이 모여 있습니다. 역사적 흐름을 따라 이야기를 풀어, 이곳의 차 산업이 거의 100년 된 차밭 지대와 이어짐을 알 수 있습니다.",
+     "Vườn trà, thưởng trà và nhà hàng trà": "차밭과 시음, 차 요리 식당",
+     "Ngoài khu trưng bày còn có vườn trà mẫu và khu thưởng trà; phần nghi lễ trà và thuyết minh quy trình thường nằm trong gói trải nghiệm. Nhà hàng trong khuôn viên phục vụ các món chế biến từ trà. Không mặc định vé cơ bản đã gồm phần trải nghiệm cao hơn.": "전시 구역 밖에는 품종 차밭과 시음 공간이 있고, 다례와 제조 과정 설명은 보통 체험 프로그램에 포함됩니다. 부지 내 식당에서는 차를 재료로 한 요리를 냅니다. 기본 입장권에 상위 체험이 포함된다고 가정하지 마세요.",
+     "Gợi ý tham quan": "관람 팁",
+     "Cung đường tới đây đi qua Trại Mát và Cầu Đất, nên ghép cùng một điểm trên trục này thay vì chạy khứ hồi từ trung tâm. Dành ít nhất nửa buổi, xem khu trưng bày trước rồi mới ngồi vào bàn thưởng trà.": "이곳으로 오는 길은 Trại Mát와 Cầu Đất를 지나므로 중심가에서 왕복하지 말고 이 축의 다른 지점과 묶으세요. 최소 반나절을 두고 전시를 먼저 본 뒤 시음 자리에 앉으세요.",
+     "Nguồn tham khảo": "출처",
+     "Ảnh Bảo tàng Trà Long Đỉnh trên trang chính thức của đơn vị vận hành": "운영사 공식 사이트의 Long Dinh 차 박물관 사진"
+    }
+   },
+   "ja": {
+    "bao-tang-tra-long-dinh": {
+     "Bảo tàng Trà Long Đỉnh": "Long Dinh 茶博物館",
+     "BẢO TÀNG NGHỀ TRÀ": "茶業博物館",
+     "Hiện vật, vườn trà và bàn thưởng trà ở Cầu Đất": "Cầu Đất の展示物、茶園、試飲の席",
+     "Ở thôn Phát Chi, xã Trạm Hành, Bảo tàng Trà Long Đỉnh trưng bày dụng cụ, máy móc và tư liệu về nghề trà, kèm vườn trà mẫu và khu thưởng trà. Tùy gói, khách có thể nghe thuyết minh quy trình làm trà và tham gia nghi lễ trà.": "チャムハイン社 Phát Chi 村の Long Dinh 茶博物館は、茶業の道具や機械、資料を展示し、品種茶园と試飲スペースを備えています。プランによっては製茶の説明を聞き、茶礼に参加できます。",
+     "Một điểm dừng để hiểu nghề trà qua hiện vật và bàn thưởng trà, khác những đồi chè chỉ để ngắm cảnh.": "展示物と試飲の席で茶業を理解する場所。眺めだけの茶畑とは違います。",
+     "Xem khu trưng bày trước rồi mới ngồi vào bàn thưởng trà để hiểu cách lá trà trở thành thức uống; hỏi rõ nội dung từng gói khi đặt.": "展示を先に見てから試飲の席へ。葉が一杯の茶になる過程がわかります。予約時にプランの内容を確認してください。",
+     "Thôn Phát Chi, xã Trạm Hành, thành phố Đà Lạt — cách trung tâm khoảng 20 km theo hướng Cầu Đất": "ダラット市チャムハイン社 Phát Chi 村。Cầu Đất 方向へ中心部から約20km",
+     "Khu trưng bày hơn 3.500 m² trong khuôn viên hơn 3,4 ha, có vườn trà mẫu và cây trà cổ hơn 100 năm": "3,500m² を超える展示エリアと 3.4ha を超える敷地に、品種茶园と樹齢100年超の茶樹があります",
+     "Có gói tham quan cơ bản và gói trải nghiệm cao hơn; giờ mở cửa và giá thay đổi — kiểm tra trước khi đi": "基本の見学券と、より高額な体験プランがあります。時間と料金は変わるため訪問前に確認してください",
+     "Hiện vật và câu chuyện nghề trà": "展示物と茶業の物語",
+     "Khu trưng bày tập hợp khoảng 200 hiện vật: dụng cụ hái và chế biến trà thời kỳ đầu của vùng Cầu Đất, máy móc cũ, bản đồ, tranh ảnh và mô hình. Cách kể chuyện theo tiến trình lịch sử giúp thấy nghề trà ở đây gắn với vùng đồi chè gần 100 năm tuổi.": "展示エリアには Cầu Đất 初期の摘採・製茶道具、古い機械、地図、写真、模型など約200点が集まります。歴史の流れに沿って語られるため、ここの茶業が百年近い茶園地帯と結びついていることがわかります。",
+     "Vườn trà, thưởng trà và nhà hàng trà": "茶園・試飲・茶料理のレストラン",
+     "Ngoài khu trưng bày còn có vườn trà mẫu và khu thưởng trà; phần nghi lễ trà và thuyết minh quy trình thường nằm trong gói trải nghiệm. Nhà hàng trong khuôn viên phục vụ các món chế biến từ trà. Không mặc định vé cơ bản đã gồm phần trải nghiệm cao hơn.": "展示エリアのほかに品種茶园と試飲スペースがあり、茶礼や製茶工程の解説は通常体験プランに含まれます。敷地内のレストランでは茶を使った料理を出しています。基本券に上位の体験が含まれると考えないでください。",
+     "Gợi ý tham quan": "見学のヒント",
+     "Cung đường tới đây đi qua Trại Mát và Cầu Đất, nên ghép cùng một điểm trên trục này thay vì chạy khứ hồi từ trung tâm. Dành ít nhất nửa buổi, xem khu trưng bày trước rồi mới ngồi vào bàn thưởng trà.": "ここへ来る道は Trại Mát と Cầu Đất を通るので、中心部から往復せずこの軸の別の立ち寄り先と組み合わせましょう。半日はとり、展示を先に見てから試飲の席へ。",
+     "Nguồn tham khảo": "参考資料",
+     "Ảnh Bảo tàng Trà Long Đỉnh trên trang chính thức của đơn vị vận hành": "運営者公式サイトの Long Dinh 茶博物館の写真"
+    }
+   }
+  };
+  Object.keys(add).forEach(function (lang) {
+    var perPlace = add[lang];
+    Object.keys(perPlace).forEach(function (id) {
+      pack[id] = pack[id] || {};
+      pack[id][lang] = pack[id][lang] || {};
+      Object.keys(perPlace[id]).forEach(function (key) { pack[id][lang][key] = perPlace[id][key]; });
+    });
+  });
+})();
