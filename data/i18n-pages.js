@@ -168,8 +168,8 @@
         'to send feedback and see the status after sending.',
 
       /* bản đồ ảnh */
-      'Bản đồ ảnh · 5 điểm đã đối chiếu': 'Photo map · 5 verified spots',
-      'Một không gian, năm điểm dừng': 'One scene, five stops',
+      'Bản đồ ảnh · 7 điểm đã đối chiếu': 'Photo map · 7 verified spots',
+      'Một không gian, bảy điểm dừng': 'One scene, seven stops',
       'Toàn cảnh': 'Overview',
       'Tất cả (8)': 'All (8)',
       'Biển và dạo phố (3)': 'Sea & town walks (3)',
@@ -311,8 +311,8 @@
       'trang liên hệ': '联系页面',
       'để gửi phản hồi và xem trạng thái sau khi bấm gửi.':
         '发送留言并查看发送后的状态。',
-      'Bản đồ ảnh · 5 điểm đã đối chiếu': '图片地图 · 5 个已核对地点',
-      'Một không gian, năm điểm dừng': '一个场景，五个停留点',
+      'Bản đồ ảnh · 7 điểm đã đối chiếu': '图片地图 · 7 个已核对地点',
+      'Một không gian, bảy điểm dừng': '一个场景，七个停留点',
       'Toàn cảnh': '全景',
       'Tất cả (8)': '全部（8）',
       'Biển và dạo phố (3)': '海边与街区漫步（3）',
@@ -483,8 +483,8 @@
       'để gửi phản hồi và xem trạng thái sau khi bấm gửi.':
         '메시지를 보내고 전송 후 상태를 확인하세요.',
 
-      'Bản đồ ảnh · 5 điểm đã đối chiếu': '사진 지도 · 확인된 장소 5곳',
-      'Một không gian, năm điểm dừng': '하나의 장면, 다섯 곳',
+      'Bản đồ ảnh · 7 điểm đã đối chiếu': '사진 지도 · 확인된 장소 7곳',
+      'Một không gian, bảy điểm dừng': '하나의 장면, 일곱 곳',
       'Toàn cảnh': '전체 보기',
       'Tất cả (8)': '전체 (8)',
       'Biển và dạo phố (3)': '바다와 시내 산책 (3)',
@@ -622,8 +622,8 @@
       'trang liên hệ': 'お問い合わせページ',
       'để gửi phản hồi và xem trạng thái sau khi bấm gửi.':
         'を開いて意見を送り、送信後の状態を確認してください。',
-      'Bản đồ ảnh · 5 điểm đã đối chiếu': '写真マップ · 確認済み 5 か所',
-      'Một không gian, năm điểm dừng': 'ひとつの景色、5つの立ち寄り先',
+      'Bản đồ ảnh · 7 điểm đã đối chiếu': '写真マップ · 確認済み 7 か所',
+      'Một không gian, bảy điểm dừng': 'ひとつの景色、7つの立ち寄り先',
       'Toàn cảnh': '全体表示',
       'Tất cả (8)': 'すべて（8）',
       'Biển và dạo phố (3)': '海と街歩き（3）',
@@ -852,8 +852,8 @@
         'Mountains, tea hills, a waterfall, a valley, a forest lake and a flower garden — six different landscapes outside town.',
       'Bảy điểm kể những lớp kiến trúc, tín ngưỡng và lịch sử đô thị Đà Lạt.':
         'Seven places tracing the architecture, beliefs and urban history of Da Lat.',
-      'Một điểm dạo giữa trung tâm, nơi mặt nước và nhịp phố cùng hiện diện.':
-        'One walk in the centre, where the water and the town meet.',
+      'Ba điểm dạo ven hồ và quảng trường: mặt nước, hàng cây và nhịp phố cùng hiện diện.':
+        'Three waterside and square walks: water, tree lines and the town rhythm in one place.',
       'Một điểm trải nghiệm ẩm thực và hoạt động chợ vào buổi tối.':
         'One stop for food and evening market life.',
       'Biển và dạo phố': 'Sea and town walks',
@@ -891,8 +891,8 @@
         '山、茶园、瀑布、山谷、森林湖与花园——六种不同的郊外景观。',
       'Bảy điểm kể những lớp kiến trúc, tín ngưỡng và lịch sử đô thị Đà Lạt.':
         '七处地点讲述大叻的建筑、信仰与城市历史。',
-      'Một điểm dạo giữa trung tâm, nơi mặt nước và nhịp phố cùng hiện diện.':
-        '市中心的一处漫步点，水面与街市同在。',
+      'Ba điểm dạo ven hồ và quảng trường: mặt nước, hàng cây và nhịp phố cùng hiện diện.':
+        '三处湖畔与广场漫步点：水面、林荫与街市节奏同在。',
       'Một điểm trải nghiệm ẩm thực và hoạt động chợ vào buổi tối。':
         '一处体验美食与夜市生活的地点。',
       'Một điểm trải nghiệm ẩm thực và hoạt động chợ vào buổi tối.':
@@ -932,8 +932,8 @@
         '산, 차밭, 폭포, 계곡, 숲속 호수, 꽃밭 — 교외의 서로 다른 여섯 풍경.',
       'Bảy điểm kể những lớp kiến trúc, tín ngưỡng và lịch sử đô thị Đà Lạt.':
         '달랏의 건축과 신앙, 도시 역사를 보여 주는 일곱 곳.',
-      'Một điểm dạo giữa trung tâm, nơi mặt nước và nhịp phố cùng hiện diện.':
-        '물과 거리가 함께 있는 중심가의 산책 지점.',
+      'Ba điểm dạo ven hồ và quảng trường: mặt nước, hàng cây và nhịp phố cùng hiện diện.':
+        '호숫가와 광장을 잇는 세 곳: 물, 가로수, 도시의 리듬이 함께 있습니다.',
       'Một điểm trải nghiệm ẩm thực và hoạt động chợ vào buổi tối.':
         '음식과 저녁 시장을 경험하는 한 곳.',
       'Biển và dạo phố': '바다와 시내 산책',
@@ -971,8 +971,8 @@
         '山、茶畑、滝、谷、森の湖、花園 — 郊外の六つの異なる風景。',
       'Bảy điểm kể những lớp kiến trúc, tín ngưỡng và lịch sử đô thị Đà Lạt.':
         'ダラットの建築、信仰、都市の歴史を伝える七つの場所。',
-      'Một điểm dạo giữa trung tâm, nơi mặt nước và nhịp phố cùng hiện diện.':
-        '水と街が重なる中心部の散歩スポット。',
+      'Ba điểm dạo ven hồ và quảng trường: mặt nước, hàng cây và nhịp phố cùng hiện diện.':
+        '湖沿いと広場の三つの散歩スポット。水面、並木、街のリズムが重なります。',
       'Một điểm trải nghiệm ẩm thực và hoạt động chợ vào buổi tối.':
         '食事と夜の市場を体験する一か所。',
       'Biển và dạo phố': '海と街歩き',
@@ -2063,32 +2063,32 @@
 
   /* Hotfix mobile: labels and catalog-only detail link. */
   Object.assign(S["en"] || (S["en"] = {}), {
-  "Ba góc ảnh, năm điểm dừng": "Three photo views, five stops",
-  "Ba góc ảnh thực tế của Vũng Tàu. Năm địa danh có ghim; chín địa danh còn lại có thể mở từ danh sách.": "Three real views of Vung Tau. Five places have pins; the other nine open from the list.",
+  "Ba góc ảnh, bảy điểm dừng": "Three photo views, seven stops",
+  "Ba góc ảnh thực tế của Vũng Tàu. Bảy địa danh có ghim; bảy địa danh còn lại có thể mở từ danh sách.": "Three real views of Vung Tau. Seven places have pins; the other seven open from the list.",
   "Nhóm này chưa có địa danh được định vị trên ảnh. Chọn địa danh trong danh sách để xem chi tiết.": "No place in this group has been located on the photos yet. Choose a place from the list for details.",
   "Xem trong danh mục Đà Lạt →": "See in the Da Lat catalog →",
   "Nguồn ảnh": "Photo source",
   "Ảnh tư liệu năm 2013.": "Archival photo from 2013."
 });
   Object.assign(S["zh-Hans"] || (S["zh-Hans"] = {}), {
-  "Ba góc ảnh, năm điểm dừng": "三个照片视角，五个停留点",
-  "Ba góc ảnh thực tế của Vũng Tàu. Năm địa danh có ghim; chín địa danh còn lại có thể mở từ danh sách.": "头顿的三个真实照片视角。五个地点有标记，其余九个可从列表打开。",
+  "Ba góc ảnh, bảy điểm dừng": "三个照片视角，七个停留点",
+  "Ba góc ảnh thực tế của Vũng Tàu. Bảy địa danh có ghim; bảy địa danh còn lại có thể mở từ danh sách.": "头顿的三个真实照片视角。七个地点有标记，其余七个可从列表打开。",
   "Nhóm này chưa có địa danh được định vị trên ảnh. Chọn địa danh trong danh sách để xem chi tiết.": "本组暂无已在照片上定位的地点。请从列表选择地点查看详情。",
   "Xem trong danh mục Đà Lạt →": "在大叻目录中查看 →",
   "Nguồn ảnh": "照片来源",
   "Ảnh tư liệu năm 2013.": "2013 年资料照片。"
 });
   Object.assign(S["ko"] || (S["ko"] = {}), {
-  "Ba góc ảnh, năm điểm dừng": "세 가지 사진 전망, 다섯 곳",
-  "Ba góc ảnh thực tế của Vũng Tàu. Năm địa danh có ghim; chín địa danh còn lại có thể mở từ danh sách.": "붕따우의 실제 사진 세 장입니다. 다섯 곳은 핀이 있고 나머지 아홉 곳은 목록에서 열 수 있습니다.",
+  "Ba góc ảnh, bảy điểm dừng": "세 가지 사진 전망, 일곱 곳",
+  "Ba góc ảnh thực tế của Vũng Tàu. Bảy địa danh có ghim; bảy địa danh còn lại có thể mở từ danh sách.": "붕따우의 실제 사진 세 장입니다. 일곱 곳은 핀이 있고 나머지 일곱 곳은 목록에서 열 수 있습니다.",
   "Nhóm này chưa có địa danh được định vị trên ảnh. Chọn địa danh trong danh sách để xem chi tiết.": "이 그룹에는 사진에서 위치를 확인한 장소가 아직 없습니다. 목록에서 장소를 선택해 자세히 보세요.",
   "Xem trong danh mục Đà Lạt →": "달랏 목록에서 보기 →",
   "Nguồn ảnh": "사진 출처",
   "Ảnh tư liệu năm 2013.": "2013년 자료 사진."
 });
   Object.assign(S["ja"] || (S["ja"] = {}), {
-  "Ba góc ảnh, năm điểm dừng": "3つの写真の視点、5つの立ち寄り先",
-  "Ba góc ảnh thực tế của Vũng Tàu. Năm địa danh có ghim; chín địa danh còn lại có thể mở từ danh sách.": "ブンタウの実際の写真3枚です。5か所にピンがあり、残る9か所は一覧から開けます。",
+  "Ba góc ảnh, bảy điểm dừng": "3つの写真の視点、7つの立ち寄り先",
+  "Ba góc ảnh thực tế của Vũng Tàu. Bảy địa danh có ghim; bảy địa danh còn lại có thể mở từ danh sách.": "ブンタウの実際の写真3枚です。7か所にピンがあり、残る7か所は一覧から開けます。",
   "Nhóm này chưa có địa danh được định vị trên ảnh. Chọn địa danh trong danh sách để xem chi tiết.": "このグループには写真上で位置を確認した場所がまだありません。一覧から場所を選んで詳細をご覧ください。",
   "Xem trong danh mục Đà Lạt →": "ダラットの一覧で見る →",
   "Nguồn ảnh": "写真の出典",

@@ -171,12 +171,8 @@
       if (version !== sceneVersion) return;
       layoutPlane();
       paintPins();
-      if (activeId) {
-        var point = pointOf(scene, activeId);
-        applyCamera(point, { immediate: Boolean(opts && opts.immediate) });
-      } else {
-        applyCamera(null, { immediate: true });
-      }
+      // Dùng đúng ý định camera hiện tại, không suy ra từ activeId (tránh tự phóng lại khi ảnh/font tải xong).
+      applyCamera(focusPoint, { immediate: Boolean(opts && opts.immediate) });
     });
   }
 
@@ -319,6 +315,8 @@
     else renderPanel(null);
   }
 
+  var focusPoint = null;
+
   function select(id, opts) {
     if (!placeById(id)) return;
     activeId = id;
@@ -328,8 +326,8 @@
       if (index !== sceneIndex) renderScene(index);
     }
     updateSelection();
-    if (scene) applyCamera(pointOf(scene, id));
-    else applyCamera(null);
+    focusPoint = scene ? pointOf(scene, id) : null;
+    applyCamera(focusPoint);
   }
 
   function setGroup(groupId) {
@@ -350,7 +348,7 @@
     // Không giữ panel của một địa danh đã bị bộ lọc loại đi.
     if (groupId !== 'all' && !matches.some(function (p) { return p.id === activeId; })) {
       if (matches.length) select(matches[0].id, { focusScene: true });
-      else { activeId = null; updateSelection(); applyCamera(null); }
+      else { activeId = null; focusPoint = null; updateSelection(); applyCamera(null); }
     }
     var notice = host.querySelector('.pmap-no-pins');
     if (notice) notice.hidden = groupId === 'all' || matches.some(function (p) { return Boolean(sceneOf(p.id)); });
@@ -414,6 +412,7 @@
   if (resetButton) {
     resetButton.addEventListener('click', function () {
       activeId = null;
+      focusPoint = null;
       updateSelection();
       applyCamera(null);
     });
@@ -427,15 +426,16 @@
   setGroup((saved && saved.group) || 'all');
   // Quay lại từ trang chi tiết: giữ địa danh đang xem trong danh sách nhưng mở ở toàn cảnh,
   // không tự phóng vào ghim (tránh phải bấm "Toàn cảnh" mỗi lần quay lại).
-  if (activeId) { updateSelection(); applyCamera(null, { immediate: true }); }
-  else updateSelection();
+  if (activeId) { updateSelection(); focusPoint = null; applyCamera(null, { immediate: true }); }
+  else { focusPoint = null; updateSelection(); }
 
   if (window.ResizeObserver) {
-    new ResizeObserver(function () { layoutPlane(); applyCamera(activeId ? pointOf(scenes[sceneIndex], activeId) : null, { immediate: true }); }).observe(stage);
+    // Chỉ áp lại đúng ý định camera hiện tại: quay về toàn cảnh thì không tự phóng lại theo activeId.
+    new ResizeObserver(function () { layoutPlane(); applyCamera(focusPoint, { immediate: true }); }).observe(stage);
   } else {
-    window.addEventListener('resize', function () { layoutPlane(); applyCamera(activeId ? pointOf(scenes[sceneIndex], activeId) : null, { immediate: true }); });
+    window.addEventListener('resize', function () { layoutPlane(); applyCamera(focusPoint, { immediate: true }); });
   }
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { layoutPlane(); applyCamera(activeId ? pointOf(scenes[sceneIndex], activeId) : null, { immediate: true }); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { layoutPlane(); applyCamera(focusPoint, { immediate: true }); });
 
   window.DV_PHOTO_MAP = {
     select: select,

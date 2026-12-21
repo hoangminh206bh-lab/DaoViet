@@ -166,6 +166,8 @@
   /* Giữ toàn bộ tỷ lệ ảnh; không ép ảnh ngang vào khung dọc. */
   .pmap-list { display: flex; flex-direction: column; }
   .pmap-pin { font-size: .72rem; padding: 3px; min-width: 34px; justify-content: center; }
+  /* Ghim nhỏ ở mép ảnh: mở rộng vùng chạm lên ~46px mà không đổi hình dáng. */
+  .pmap-pin::before { content: ''; position: absolute; inset: -6px; border-radius: 999px; }
   .pmap-pin-name { display: none; }
   .pmap-reset {
   position: absolute; right: 10px; top: 10px; z-index: 3;
@@ -204,3 +206,8 @@
 .pmap-more { display: inline-block; margin-top: 8px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; color: inherit; }
 .pmap-more:hover { color: #f6c453; }
 .pmap-more:focus-visible { outline: 3px solid #f6c453; outline-offset: 3px; }
+
+/* Bấm "Bản đồ ảnh" ở đầu trang: cuộn mượt tới khối bản đồ thay vì nhảy cứng (tôn trọng giảm chuyển động). */
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.vt-photo-map) { scroll-behavior: smooth; }
+}
