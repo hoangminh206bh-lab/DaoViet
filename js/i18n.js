@@ -74,6 +74,9 @@
   /* Câu có số thay đổi (Ngày 3, 12 điểm) không thể khoá theo nguyên câu. */
   const PATTERNS = {
     en: [
+      [/^Thêm (.+) vào Ngày (\d+)$/, "Add $1 to day $2"],
+      [/^Thêm (.+) vào yêu thích dùng chung$/, "Add $1 to shared favourites"],
+      [/^Tác giả: (.+) · Tác phẩm:(.*)$/, "Author: $1 · Work:$2"],
       [/^Ngày (\d+)$/, 'Day $1'], [/^NGÀY (\d+)$/, 'DAY $1'],
       [/^(\d+) điểm$/, '$1 stops'], [/^(\d+) đêm$/, '$1 nights'], [/^(\d+) ngày$/, '$1 days'],
       [/^Chưa có điểm dừng · (\d+) ngày$/, 'No stops yet · $1 days'],
@@ -107,6 +110,9 @@
       [/^Tổng các khoản đã có số liệu: (.+) · còn (\d+) mục chưa đủ số liệu\/đang rà soát$/, 'Total of items with figures: $1 · $2 items still need figures or are being checked'],
     ],
     'zh-Hans': [
+      [/^Thêm (.+) vào Ngày (\d+)$/, "将 $1 添加到第 $2 天"],
+      [/^Thêm (.+) vào yêu thích dùng chung$/, "将 $1 添加到共享收藏"],
+      [/^Tác giả: (.+) · Tác phẩm:(.*)$/, "作者：$1 · 作品：$2"],
       [/^Ngày (\d+)$/, '第 $1 天'], [/^NGÀY (\d+)$/, '第 $1 天'],
       [/^(\d+) điểm$/, '$1 个点'], [/^(\d+) đêm$/, '$1 晚'], [/^(\d+) ngày$/, '$1 天'],
       [/^Chưa có điểm dừng · (\d+) ngày$/, '尚无停留点 · $1 天'],
@@ -140,6 +146,9 @@
       [/^Tổng các khoản đã có số liệu: (.+) · còn (\d+) mục chưa đủ số liệu\/đang rà soát$/, '已有数字的项目合计：$1 · 还有 $2 项缺少数字或正在核对'],
     ],
     ko: [
+      [/^Thêm (.+) vào Ngày (\d+)$/, "$1을(를) $2일차에 추가"],
+      [/^Thêm (.+) vào yêu thích dùng chung$/, "$1을(를) 공용 즐겨찾기에 추가"],
+      [/^Tác giả: (.+) · Tác phẩm:(.*)$/, "작가: $1 · 작품:$2"],
       [/^Ngày (\d+)$/, '$1일차'], [/^NGÀY (\d+)$/, '$1일차'],
       [/^(\d+) điểm$/, '$1곳'], [/^(\d+) đêm$/, '$1박'], [/^(\d+) ngày$/, '$1일'],
       [/^Chưa có điểm dừng · (\d+) ngày$/, '장소 없음 · $1일'],
@@ -173,6 +182,9 @@
       [/^Tổng các khoản đã có số liệu: (.+) · còn (\d+) mục chưa đủ số liệu\/đang rà soát$/, '숫자가 있는 항목 합계: $1 · $2개 항목은 아직 숫자가 없거나 확인 중'],
     ],
     ja: [
+      [/^Thêm (.+) vào Ngày (\d+)$/, "$1 を $2 日目に追加"],
+      [/^Thêm (.+) vào yêu thích dùng chung$/, "$1 を共通のお気に入りに追加"],
+      [/^Tác giả: (.+) · Tác phẩm:(.*)$/, "作者: $1 · 作品:$2"],
       [/^Ngày (\d+)$/, '$1日目'], [/^NGÀY (\d+)$/, '$1日目'],
       [/^(\d+) điểm$/, '$1か所'], [/^(\d+) đêm$/, '$1泊'], [/^(\d+) ngày$/, '$1日'],
       [/^Chưa có điểm dừng · (\d+) ngày$/, '立ち寄り先なし · $1日'],
