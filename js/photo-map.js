@@ -425,7 +425,9 @@
   renderList();
   renderScene(sceneIndex, { immediate: true });
   setGroup((saved && saved.group) || 'all');
-  if (activeId) select(activeId);
+  // Quay lại từ trang chi tiết: giữ địa danh đang xem trong danh sách nhưng mở ở toàn cảnh,
+  // không tự phóng vào ghim (tránh phải bấm "Toàn cảnh" mỗi lần quay lại).
+  if (activeId) { updateSelection(); applyCamera(null, { immediate: true }); }
   else updateSelection();
 
   if (window.ResizeObserver) {
