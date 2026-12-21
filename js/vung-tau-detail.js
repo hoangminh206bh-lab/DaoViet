@@ -16,6 +16,7 @@ function setMetaDescription(value) {
 
   const moduleData = window.DAO_VIET_VUNG_TAU;
   const data = moduleData && moduleData.VUNG_TAU_DATA;
+  if (!data?.places?.length && document.getElementById('static-intro')) return;
   const params = new URLSearchParams(window.location.search);
   const requestedId = params.get('id') || document.body.dataset.placeId;
   const place = data && data.places.find((item) => item.id === requestedId);

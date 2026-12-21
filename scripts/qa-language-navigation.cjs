@@ -43,6 +43,29 @@ const languages = ['en', 'ja', 'ko', 'zh-Hans', 'vi'];
       assert.equal(await message.getAttribute('placeholder') === placeholder, language === 'vi');
     }
     assert.equal(await page.locator('form').first().evaluate(f => f.checkValidity()), false);
+    // No real mail. Simulate a failure and then a successful retry.
+    await page.fill('#contact-name', 'QA');
+    await page.fill('#contact-email', 'test@example.invalid');
+    await page.selectOption('#contact-type', { index: 1 });
+    await page.evaluate(() => {
+      window.emailjs = { send: async () => ({ status: 503 }) };
+    });
+    await page.click('#contact-submit');
+    await page.waitForSelector('#contact-status[data-state="error"]');
+    assert.equal(await message.inputValue(), 'Đà Lạt');
+    const failure = await page.innerText('#contact-status');
+    assert.match(failure, /Tạm thời/);
+    for (const language of languages) {
+      await switcher.selectOption(language);
+      assert.equal(await page.innerText('#contact-status') === failure, language === 'vi');
+    }
+    await page.evaluate(() => {
+      window.emailjs = { send: async () => ({ status: 200 }) };
+    });
+    await page.click('#contact-submit');
+    await page.waitForSelector('#contact-status[data-state="success"]');
+    assert.equal(await message.inputValue(), '');
+
     await page.goto(new URL('lap-ke-hoach.html', base).href);
     await page.click('#setup-more summary');
     await page.fill('#start-date', '2027-02-28');

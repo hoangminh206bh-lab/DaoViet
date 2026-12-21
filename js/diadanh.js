@@ -2,20 +2,11 @@
   'use strict';
   var main = document.getElementById('main-content');
   var entries = window.DA_LAT_DETAILS || [];
-  var rawQuery = window.location.search;
-  if (rawQuery.charAt(0) === '?') rawQuery = rawQuery.substring(1);
-  var query = rawQuery.split('&');
-  var requestedId = document.body.dataset.placeId || '';
-  var from3d = false;
-  var returnGroup = '';
-  for (var q = 0; q < query.length; q += 1) {
-    var pair = query[q].split('=');
-    var key = decodeURIComponent(pair[0]);
-    var value = decodeURIComponent(pair.slice(1).join('=') || '');
-    if (key === 'id') requestedId = value;
-    if (key === 'from' && value === '3d') from3d = true;
-    if (key === 'group') returnGroup = value;
-  }
+  var params = new URLSearchParams(window.location.search);
+  var requestedId = params.get('id') || document.body.dataset.placeId || '';
+  var from3d = params.get('from') === '3d';
+  var returnGroup = params.get('group') || params.get('nhom') || '';
+  if (!entries.length && document.getElementById('static-intro')) return;
   var entry = entries.filter(function (item) { return item.id === requestedId; })[0];
 
   function escapeHtml(value) {

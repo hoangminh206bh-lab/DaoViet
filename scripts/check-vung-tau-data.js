@@ -433,7 +433,7 @@ function run() {
     assert.equal(buildGoogleMapsUrl({ accessPoint }), null, 'invalid access point must not create a Maps URL');
   }
 
-  console.log('PASS: 14 approved POIs; content/source/verification; optional practicalInfo; location-vs-accessPoint schema and publisher/source gates; Maps URL precedence; media rights metadata.');
+  console.log('PASS: ' + VUNG_TAU_DATA.places.length + ' approved POIs; content/source/verification; optional practicalInfo; location-vs-accessPoint schema and publisher/source gates; Maps URL precedence; media rights metadata.');
 }
 
 if (require.main === module) run();

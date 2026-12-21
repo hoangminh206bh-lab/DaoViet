@@ -65,5 +65,31 @@ const base = process.env.DV_BASE_URL || 'http://127.0.0.1:4189/';
       await page.close();
       console.log('PASS search, aliases, stale filter, all scenes, seven panels, image failure', width);
     }
+    for (const failure of ['no-script', 'missing-data']) {
+      const page = await browser.newPage({ javaScriptEnabled: failure !== 'no-script', viewport:{width:320,height:780} });
+      await page.route('**/*', route => {
+        const url = route.request().url();
+        return !url.startsWith(base) || /\/data\/(dalat|vung-tau)\.js/.test(url) ? route.abort() : route.continue();
+      });
+      for (const [region,count] of [['dalat',23],['vung-tau',16]]) {
+        await page.goto(base + region + '.html');
+        const links = page.locator('#place-list a');
+        assert.doesNotMatch(await page.innerText('#places-title'), /Đang tải/);
+        assert.equal(await links.count(), count);
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
+        assert.equal(await page.locator('#place-search').isVisible(),false);
+        assert.equal(await page.locator('#total-count').textContent(), String(count));
+        const urls=await links.evaluateAll(els=>els.map(el=>el.href));
+        assert.equal(new Set(urls).size, count);
+        assert(urls.every(s=>s.startsWith(base+'dia-danh/'+region+'/')));
+        const first = await links.first().textContent();
+        const response = await page.goto(urls[0]);
+        assert.equal(response.status(), 200);
+        assert.equal(await page.locator('h1:visible').textContent(), first);
+        assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),320);
+      }
+      await page.close();
+      console.log('PASS regional links and static detail', failure);
+    }
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

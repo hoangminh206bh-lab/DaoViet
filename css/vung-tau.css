@@ -27,3 +27,17 @@
 .vt-card:not(.vt-card-has-image){align-self:start}
 /* Author styles on calls to action must not override a filtered-out tour. */
 #group-tour[hidden] { display: none; }
+
+/* The generated list is replaced as a unit when live filters are ready. */
+.vt-index-link {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: .8rem 1rem;
+  border-bottom: 1px solid #f6c45355;
+  color: #f6c453;
+  text-underline-offset: .22em;
+}
+.vt-index-link:focus-visible { outline: 3px solid currentColor; }
+.vt-overview:has(.vt-index-link) :is(.vt-filters, .dv-filter-tools, .vt-section-note,
+  #filter-status, .vt-photo-map, a[href="#ban-do"]) { display: none; }

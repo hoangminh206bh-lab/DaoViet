@@ -71,3 +71,8 @@ Kiểm tra cấu trúc ghi công và kích thước 39 + 21 ảnh địa danh qu
 
 ## Đóng gói nghiệm thu
 - Mốc trước bước này 2d68220. Đổi tham số bộ nhớ đệm cho CSS, JS và từ điển đã thay đổi, sinh lại từ mẫu bằng build-destinations.cjs. Bộ chụp chờ lớp mở đầu 3D thật sự ẩn. Đã kiểm tra lại metadata, tích hợp, dữ liệu dự phòng, hotfix và hero. stage-pages.py đóng gói 201 tệp, 46 URL và 1.641 tham chiếu. Tiếp theo vòng 3 tại /DaoViet/.
+
+## Sửa có mục tiêu sau khi kiểm tra không có JavaScript
+- Mốc trước bước này dc01a1c. Đã tái hiện danh sách trống và nhãn tải vô hạn trên trang vùng. Bộ sinh tạo sẵn 23 và 16 liên kết đúng thứ tự. Chỉ hiển thị bộ lọc khi thay được danh sách tĩnh, giữ nội dung chi tiết có sẵn nếu tệp dữ liệu lỗi. Dùng URLSearchParams để URL có ký tự mã hóa lỗi không làm dừng trang. Không thay đổi ID hay nguồn dữ liệu.
+- Trên bản đóng gói có sửa, qa-region-filters kiểm lại luồng bình thường, tắt JS và chặn riêng từng tệp dữ liệu. Đã kiểm thêm 9 chiều rộng và 5 ngôn ngữ trên cả hai trang vùng, Hồ Xuân Hương, Bãi Sau, thử mã hóa URL sai. Đã chạy lại qa-detail-i18n-browser, qa-dot12-new-places-browser và các kiểm tra dữ liệu, sinh lại lần hai không đổi kết quả. Sửa thông báo kiểm tra dữ liệu từng in cứng 14 dù đã kiểm đủ 16.
+- qa-language-navigation mô phỏng EmailJS trả 503 rồi 200. Giữ nội dung sau lỗi và khi đổi ngôn ngữ, xóa sau khi thành công. Không gửi thư ra ngoài. Bản dựng có 201 tệp và 1.680 tham chiếu nội bộ. Đang kết thúc vòng 3 và kiểm tra lại từng lỗi riêng.

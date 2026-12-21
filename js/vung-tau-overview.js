@@ -9,10 +9,9 @@
   const list = document.getElementById('place-list');
   const filters = document.getElementById('group-filters');
   const status = document.getElementById('filter-status');
-  if (!data || !list || !filters || !status) {
-    console.error('[Dạo Việt] Không tải được dữ liệu hoặc thành phần tổng quan Vũng Tàu.');
-    return;
-  }
+  // The generated directory stays in place until the filters can run.
+  if (!list || !filters || !status || !Array.isArray(data?.places) ||
+      !data.places.length || !Array.isArray(data.groups) || !data.groups.length) return;
   const shortDescriptions = {
     'bai-sau': 'Dải bờ biển dọc đường Thùy Vân, có đoạn cứu hộ và đoạn chỉ để ngắm.',
     'thap-quang-truong-tam-thang': 'Tháp gồm nhiều trụ cao dần, hướng ra biển, cạnh quảng trường Tam Thắng.',
@@ -24,15 +23,6 @@
     'dinh-than-thang-tam': 'Đình, Lăng Ông và Miếu Bà của làng biển, cùng một cụm thờ tự.'
   };
   const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
-  if (!Array.isArray(data.places) || !Array.isArray(data.groups)) {
-    console.error('[Dạo Việt] Cấu trúc dữ liệu Vũng Tàu không hợp lệ.');
-    return;
-  }
-  if (data.places.length === 0) {
-    list.innerHTML = '<p class="vt-empty">Chưa tải được danh sách địa danh. Hãy tải lại trang.</p>';
-    status.textContent = 'Chưa tải được danh sách địa danh. Hãy tải lại trang.';
-    return;
-  }
   const validGroups = new Set(data.groups.map((group) => group.id));
   function readGroup() {
     const params = new URLSearchParams(window.location.search);
