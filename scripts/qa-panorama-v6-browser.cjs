@@ -73,6 +73,30 @@ const drag = (page, dx) => page.evaluate((shift) => {
   window.dispatchEvent(event('pointerup', x + shift));
 }, dx);
 
+
+const geometry = (page) => page.evaluate(() => {
+  const img = document.getElementById('panorama').getBoundingClientRect();
+  const viewport = document.getElementById('viewport').getBoundingClientRect();
+  const pin = document.querySelector('.pin[data-place="bai-sau"]').getBoundingClientRect();
+  return {
+    image: { left: img.left, top: img.top, right: img.right, bottom: img.bottom, width: img.width, height: img.height },
+    viewport: { left: viewport.left, top: viewport.top, right: viewport.right, bottom: viewport.bottom },
+    pin: { x: pin.left + pin.width / 2, y: pin.top + pin.height / 2 },
+    expected: { x: img.left + 0.335 * img.width, y: img.top + 0.64 * img.height },
+    scrollWidth: document.documentElement.scrollWidth,
+    innerWidth: window.innerWidth,
+    zoom: Number(getComputedStyle(document.getElementById('camera')).getPropertyValue('--zoom'))
+  };
+});
+const assertCovered = (geo, tag, when) => {
+  assert.ok(geo.image.left <= geo.viewport.left + 0.6, `${tag}: ${when} không lộ mép trái`);
+  assert.ok(geo.image.right >= geo.viewport.right - 0.6, `${tag}: ${when} không lộ mép phải`);
+  assert.ok(geo.image.top <= geo.viewport.top + 0.6, `${tag}: ${when} không lộ mép trên`);
+  assert.ok(geo.image.bottom >= geo.viewport.bottom - 0.6, `${tag}: ${when} không lộ mép dưới`);
+  assert.ok(Math.abs(geo.pin.x - geo.expected.x) < 1.2 && Math.abs(geo.pin.y - geo.expected.y) < 1.2,
+    `${tag}: ${when} ghim không lệch khỏi neo (${geo.pin.x.toFixed(1)} vs ${geo.expected.x.toFixed(1)})`);
+};
+
 const read = (page) => page.evaluate(() => ({
   pins: document.querySelectorAll('.pin').length,
   list: document.querySelectorAll('#stops, .stops, .stop-group').length,
@@ -171,19 +195,23 @@ const read = (page) => page.evaluate(() => ({
     /* ---------- pinch và kéo ảnh không đổi điểm ---------- */
     stage = `${tag} pinch`;
     const counterBeforeGesture = (await read(page)).counter;
+    assertCovered(await geometry(page), tag, 'trước khi zoom');
     await pinch(page, 120);
     await page.waitForTimeout(250);
     let gestureState = await read(page);
     assert.equal(gestureState.counter, counterBeforeGesture, `${tag}: pinch không đổi điểm`);
     assert.ok(gestureState.zoom > 1.01, `${tag}: pinch phóng to (${gestureState.zoom})`);
+    assertCovered(await geometry(page), tag, 'sau pinch');
     stage = `${tag} pan`;
     await drag(page, -70);
     await page.waitForTimeout(250);
     gestureState = await read(page);
     assert.equal(gestureState.counter, counterBeforeGesture, `${tag}: kéo ảnh đang zoom không đổi điểm`);
+    assertCovered(await geometry(page), tag, 'sau khi kéo ảnh');
     await page.evaluate(() => document.getElementById('reset-view').click());
     await page.waitForTimeout(300);
     assert.ok(Math.abs((await read(page)).zoom - 1.32) < 0.08, `${tag}: "Về toàn cảnh" trả về mức lấy nét`);
+    assertCovered(await geometry(page), tag, 'sau khi về toàn cảnh');
 
     /* ---------- thao tác nhanh ---------- */
     stage = `${tag} rapid`;
@@ -286,20 +314,39 @@ const read = (page) => page.evaluate(() => ({
     watch(page, 'hover');
     await page.goto(base + pagePath, { waitUntil: 'load' });
     await page.waitForSelector('.pin');
-    await page.hover('#place-card');
+    const before = await page.evaluate(() => {
+      const figure = document.getElementById('place-image').getBoundingClientRect();
+      const card = document.getElementById('place-card').getBoundingClientRect();
+      return {
+        figure: { width: figure.width, height: figure.height, left: figure.left, right: figure.right },
+        card: { width: card.width },
+        scrollWidth: document.documentElement.scrollWidth
+      };
+    });
+    await page.hover('#place-image');
     await page.waitForTimeout(320);
     const scale = await page.evaluate(() => {
-      const image = document.getElementById('place-img');
-      const transform = getComputedStyle(image).transform;
-      const value = transform.startsWith('matrix(') ? Number(transform.slice(7).split(',')[0]) : 1;
       const figure = document.getElementById('place-image');
-      const card = document.getElementById('place-card');
-      return { value, figureOverflow: getComputedStyle(figure).overflow, cardWidth: card.getBoundingClientRect().width };
+      const transform = getComputedStyle(figure).transform;
+      const value = transform.startsWith('matrix(') ? Number(transform.slice(7).split(',')[0]) : 1;
+      const rect = figure.getBoundingClientRect();
+      const card = document.getElementById('place-card').getBoundingClientRect();
+      return {
+        value,
+        overflow: getComputedStyle(figure).overflow,
+        imageTransform: getComputedStyle(document.getElementById('place-img')).transform,
+        left: rect.left, right: rect.right,
+        cardWidth: card.width,
+        scrollWidth: document.documentElement.scrollWidth,
+        innerWidth: window.innerWidth
+      };
     });
-    assert.ok(scale.value >= 1.03 && scale.value <= 1.055, `hover: ảnh phóng nhẹ 1.03–1.05 (${scale.value})`);
-    assert.equal(scale.figureOverflow, 'hidden', 'hover: ảnh không tràn khỏi khung');
-    const shifted = await page.evaluate(() => document.getElementById('place-card').getBoundingClientRect().width);
-    assert.equal(shifted, scale.cardWidth, 'hover: không đổi bề rộng thẻ (không đẩy layout)');
+    assert.ok(scale.value >= 1.03 && scale.value <= 1.055, `hover: cả khung phóng 1.03–1.05 (${scale.value})`);
+    assert.equal(scale.imageTransform, 'none', 'hover: không phóng riêng ảnh bên trong');
+    assert.equal(scale.overflow, 'hidden', 'hover: ảnh vẫn gọn trong khung');
+    assert.equal(scale.cardWidth, before.card.width, 'hover: không đổi bề rộng thẻ (không đẩy layout)');
+    assert.ok(scale.left >= -0.5 && scale.right <= scale.innerWidth + 0.5, 'hover: khung phóng không tràn mép màn hình');
+    assert.equal(scale.scrollWidth, before.scrollWidth, 'hover: không tạo thanh cuộn ngang');
 
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.mouse.move(5, 5);
@@ -307,10 +354,12 @@ const read = (page) => page.evaluate(() => ({
     await page.hover('#place-card');
     await page.waitForTimeout(200);
     const reduced = await page.evaluate(() => ({
+      figure: getComputedStyle(document.getElementById('place-image')).transform,
       image: getComputedStyle(document.getElementById('place-img')).transform,
       camera: getComputedStyle(document.getElementById('camera')).transitionDuration
     }));
-    assert.equal(reduced.image, 'none', 'reduced-motion: bỏ hiệu ứng hover');
+    assert.equal(reduced.figure, 'none', 'reduced-motion: bỏ hiệu ứng hover cả khung');
+    assert.equal(reduced.image, 'none', 'reduced-motion: ảnh trong khung đứng yên');
     assert.match(reduced.camera, /^0s/, 'reduced-motion: camera không chuyển cảnh');
     await context.close();
   }

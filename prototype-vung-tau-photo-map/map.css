@@ -129,10 +129,11 @@ h1,h2,p,figure { margin:0 }
 .place-card { display:flex; flex-direction:column; gap:9px; min-width:0 }
 .place-card h2 { overflow-wrap:break-word }
 .place-card[hidden] { display:none }
-.place-figure { position:relative; overflow:hidden; border-radius:7px; background:#dedacf; margin:0 }
-.place-figure img { display:block; width:100%; height:clamp(150px,15vw,225px); object-fit:cover; transform:scale(1); transition:transform 220ms cubic-bezier(.2,.65,.2,1) }
+.place-figure { position:relative; overflow:hidden; border-radius:7px; background:#dedacf; margin:0; transform:none; transform-origin:center; transition:transform 220ms cubic-bezier(.2,.65,.2,1), box-shadow 220ms ease; will-change:transform }
+.place-figure img { display:block; width:100%; height:clamp(150px,15vw,225px); object-fit:cover }
 @media (hover:hover) and (pointer:fine) {
-  .place-card:hover .place-figure img, .place-card:focus-within .place-figure img { transform:scale(1.04) }
+  /* Phóng to cả khung (ảnh + ghi công) chứ không chỉ ảnh bên trong. */
+  .place-figure:hover, .place-figure:focus-within { transform:scale(1.04); box-shadow:0 12px 26px rgba(10,30,26,.26) }
   .place-nav button:hover, .map-arrow:hover { transform:scale(1.05) }
   .action:hover { transform:scale(1.03) }
 }
@@ -159,7 +160,15 @@ h1,h2,p,figure { margin:0 }
   .action.planner { grid-column:auto }
 }
 @media (prefers-reduced-motion:reduce) {
-  .place-figure img, .action, .place-nav button, .map-arrow { transition:none }
-  .place-card:hover .place-figure img, .place-card:focus-within .place-figure img,
-  .place-nav button:hover, .map-arrow:hover, .action:hover { transform:none }
+  .place-figure, .action, .place-nav button, .map-arrow { transition:none }
+  .place-figure:hover, .place-figure:focus-within,
+  .place-nav button:hover, .map-arrow:hover, .action:hover { transform:none; box-shadow:none }
+}
+
+/* ≤360px: tiêu đề gọn lại để không phủ lên khung ảnh (tránh lệch/cắt mép). */
+@media (max-width:360px) {
+  .stage .map-title { top:12px; }
+  .stage .map-title .eyebrow { font-size:.66rem; margin-bottom:3px; }
+  .stage .map-title h1 { font-size:clamp(1.55rem,7vw,2rem); line-height:1.02; }
+  .stage .viewport { inset:96px 0 66px; }
 }

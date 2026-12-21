@@ -95,15 +95,19 @@ assert.match(script, /returnView/, ok('khôi phục góc nhìn khi quay lại'))
 assert.match(script, /fallbackTried/, ok('có đường lùi sang ảnh đã có quyền'));
 const css = read(path.join(proto, 'map.css'));
 assert.match(css, /scale\(1\.04\)/, ok('hover phóng nhẹ 1.03–1.05'));
-assert.match(css, /\.place-figure \{[^}]*overflow:hidden/, ok('hover không tràn khỏi khung'));
+assert.match(css, /\.place-figure:hover,[^{]*\{[^}]*transform:scale\(1\.04\)/, ok('hover phóng to CẢ khung, không chỉ ảnh'));
+assert.equal(/\.place-figure img[^{]*\{[^}]*scale\(/.test(css.replace(/\s+/g, ' ')), false, ok('ảnh bên trong không tự phóng'));
+assert.match(css, /\.place-figure \{[^}]*overflow:hidden/, ok('ảnh gọn trong khung'));
 assert.match(css, /@media \(hover:hover\) and \(pointer:fine\)/, ok('hover chỉ cho thiết bị chuột'));
-assert.match(css, /prefers-reduced-motion:reduce\)[\s\S]{0,600}transform:none/, ok('reduced-motion tắt hover'));
+assert.match(css, /prefers-reduced-motion:reduce\)[\s\S]{0,700}transform:none/, ok('reduced-motion tắt hover'));
+assert.match(css, /@media \(max-width:360px\)[\s\S]{0,400}\.stage \.viewport \{ inset:96px/, ok('≤360px hạ khung ảnh để tiêu đề không đè'));
 
 /* ---------- 4. Năm ngôn ngữ ---------- */
 const i18n = read(path.join(proto, 'i18n.js'));
 for (const lang of ['vi', 'en', 'ja', 'ko', 'zh-Hans']) {
   assert.match(i18n, new RegExp(`['"]?${lang}['"]?: \\{`), ok('có bản dịch ' + lang));
 }
+assert.match(i18n, /không phải Panorama V6 hoàn chỉnh/, ok('ảnh tạm 2 neo không được gọi là bản hoàn chỉnh'));
 for (const key of ['gesture', 'badge', 'assetNoteV6', 'assetNoteStandin', 'prev', 'next', 'detail', 'planner', 'status', 'announce']) {
   const count = (i18n.match(new RegExp(`\\b${key}:`, 'g')) || []).length;
   assert.equal(count, 5, ok('đủ 5 ngôn ngữ cho nhãn ' + key));

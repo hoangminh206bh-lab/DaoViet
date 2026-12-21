@@ -36,8 +36,11 @@ Trang `noindex, nofollow`, không có trong sitemap, không được liên kết
   không tạo toạ độ giả.
 - Chuyển cảnh sang trang chi tiết giữ nguyên của V6; quay lại bằng `?place=&view=` hoặc nút Back khôi phục
   điểm và mức zoom.
-- Hover chỉ bật trên thiết bị có chuột (`hover:hover` và `pointer:fine`): ảnh trong thẻ phóng 1.04 trong 220 ms,
-  khung `overflow:hidden` nên không tràn hay đẩy layout; `prefers-reduced-motion` tắt toàn bộ.
+- Hover chỉ bật trên thiết bị có chuột (`hover:hover` và `pointer:fine`): **cả khung ảnh** (kể cả ghi công)
+  phóng 1.04 trong 220 ms kèm bóng đổ nhẹ; ảnh bên trong không tự phóng, khung `overflow:hidden` nên không
+  cắt mép, `transform` không đổi layout và không tạo thanh cuộn ngang; `prefers-reduced-motion` tắt toàn bộ.
+- Ở 320 px, khung ảnh hạ xuống để tiêu đề không phủ lên ảnh; QA đo hình học sau pinch/kéo/reset để chắc
+  ảnh phủ kín khung và ghim không lệch neo.
 
 ## Ngôn ngữ
 

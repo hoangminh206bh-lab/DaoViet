@@ -104,3 +104,16 @@ github/npm/pypi nên không tải trực tiếp được tệp Commons; không d
 - Ảnh V6 4000 × 2000 có quyền rõ ràng. Khi có: đặt đúng SHA-256, đối chiếu lại 9 neo **trên chính ảnh đó**,
   điền tác giả/giấy phép/ngày chụp, bỏ banner "chưa phát hành", rồi mới chuyển `vung-tau.html` sang không gian
   duy nhất và gắn `spatial-arrival.js` vào 14 trang chi tiết.
+
+### Cập nhật hover + trạng thái thu phóng (cùng ngày)
+
+- **Hover phóng to cả khung**: `.place-figure` (ảnh + ghi công) scale 1.04 trong 220 ms, ảnh bên trong
+  không tự phóng; khung `overflow:hidden` nên nội dung không bị cắt, `transform` không đổi layout, có
+  `box-shadow` nhẹ. Chỉ bật với `hover:hover` và `pointer:fine`; `prefers-reduced-motion` tắt cả transform.
+- **320 px**: hạ khung ảnh xuống `inset:96px 0 66px` và thu tiêu đề để tiêu đề không phủ lên ảnh
+  (trước đó lấn 8,2 px — nguồn của cảm giác "lệch ảnh" trên máy nhỏ).
+- **Trạng thái thu phóng**: thêm kiểm tự động đo hình học ở 320/390/430/1366 — sau pinch, sau khi kéo
+  và sau "Về toàn cảnh", ảnh phải phủ kín khung (không lộ mép nào) và tâm ghim phải trùng toạ độ chuẩn hoá
+  của neo (sai số < 1,2 px). Pan/pinch vẫn không đổi địa danh.
+- **Ảnh tạm 2 neo không được gọi là bản hoàn chỉnh**: banner 5 ngôn ngữ ghi rõ "Ảnh tạm 2 neo (Bãi Sau,
+  Hòn Bà) — không phải Panorama V6 hoàn chỉnh".
