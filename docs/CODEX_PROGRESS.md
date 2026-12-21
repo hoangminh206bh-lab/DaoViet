@@ -76,3 +76,54 @@ Kiểm tra cấu trúc ghi công và kích thước 39 + 21 ảnh địa danh qu
 - Mốc trước bước này dc01a1c. Đã tái hiện danh sách trống và nhãn tải vô hạn trên trang vùng. Bộ sinh tạo sẵn 23 và 16 liên kết đúng thứ tự. Chỉ hiển thị bộ lọc khi thay được danh sách tĩnh, giữ nội dung chi tiết có sẵn nếu tệp dữ liệu lỗi. Dùng URLSearchParams để URL có ký tự mã hóa lỗi không làm dừng trang. Không thay đổi ID hay nguồn dữ liệu.
 - Trên bản đóng gói có sửa, qa-region-filters kiểm lại luồng bình thường, tắt JS và chặn riêng từng tệp dữ liệu. Đã kiểm thêm 9 chiều rộng và 5 ngôn ngữ trên cả hai trang vùng, Hồ Xuân Hương, Bãi Sau, thử mã hóa URL sai. Đã chạy lại qa-detail-i18n-browser, qa-dot12-new-places-browser và các kiểm tra dữ liệu, sinh lại lần hai không đổi kết quả. Sửa thông báo kiểm tra dữ liệu từng in cứng 14 dù đã kiểm đủ 16.
 - qa-language-navigation mô phỏng EmailJS trả 503 rồi 200. Giữ nội dung sau lỗi và khi đổi ngôn ngữ, xóa sau khi thành công. Không gửi thư ra ngoài. Bản dựng có 201 tệp và 1.680 tham chiếu nội bộ. Đang kết thúc vòng 3 và kiểm tra lại từng lỗi riêng.
+
+## Nghiệm thu và bàn giao
+
+Commit ứng dụng ổn định gần nhất là `eb89ffdada66e075dd2408de9c52c351ab8bd727` trên `codex/platform`. Mốc để so sánh hoặc quay lại là `65c595b08240dc8894720e6751d3cefcc73a6a98` trên `main`, cũng là đầu nhánh `backup/pre-codex-20261221`. Không thay đổi cấu hình Pages. Khi tiếp tục hãy xem `git status -sb`, `git log --oneline` và kiểm tra lại `origin/main`.
+
+### Cách chạy
+
+Từ thư mục gốc của checkout, dùng một thư mục đích mới bên ngoài dự án.
+
+```sh
+python3 scripts/stage-pages.py ../preview/DaoViet
+python3 -m http.server 4191 --bind 127.0.0.1 --directory ../preview
+```
+
+Mở `http://127.0.0.1:4191/DaoViet/`. Bản thử bàn giao chứa 201 tệp, 20.922.616 byte trước nén, 46 URL sitemap và 1.680 tham chiếu nội bộ. SHA-256 theo đường dẫn và nội dung từ stage-pages.py là `d279283f9d6fdd366f037aa153e6967067b3aca492f4053726f23a072d3e37aa`.
+
+### Phạm vi vòng 3
+
+- Node 24.22.3, Playwright 1.62.1, Chromium 156 trên Linux. Kiểm cú pháp tệp JS/CJS trong git bằng node --check. Các script check-*, test-* và qa-* chạy với CHROME_BIN và DV_BASE_URL. Riêng qa-panorama-v6-browser chạy trên bản nguồn vì thư mục thử không thuộc bản dựng. Giữ chặn dịch vụ ngoài trong thử nghiệm. Không gửi yêu cầu tới nhà cung cấp để đặt dịch vụ.
+- Trên dc01a1c, qa-i18n-sitemap kiểm 46 × 5 lượt, không lỗi tải. 28 lần phát hiện ứng với 7 nhãn trích tiêu đề nguồn ở Langbiang, Vườn hoa thành phố, Bảo tàng Trà Long Đỉnh và Aqua Adventure. Giữ tiêu đề gốc để tra cứu. axe kiểm 48 trang ở 390 và 1440 px cùng một trạng thái trong tour, không thấy vi phạm mức critical hoặc serious trong tập quy tắc đã chạy.
+- Bộ kiểm tra trang vùng mở rộng tái hiện lỗi khi tắt JavaScript trên bản dựng cũ. Đã kiểm lại riêng trên eb89ffd như ghi ở trên. Từ trang chủ, mở lần lượt Đà Lạt ở 390 và Vũng Tàu ở 1366 px, vào chi tiết, lưu yêu thích, tải lại, quay về, thêm từ yêu thích vào lịch, bỏ yêu thích và kiểm lại trang chi tiết đều đạt.
+- qa-site-browser đã duyệt 46 URL ở 320, 360, 390, 430, 768, 1280, 1366, 1440 và 1920 px. Không phát hiện tràn ngang, ảnh thiếu thuộc tính alt, ID DOM trùng, lỗi JS hoặc HTTP nội bộ trong lượt kiểm này. Xem lại ảnh chụp 390 và 1366 px, gồm cả các màn hình riêng của bản sửa sau đó. Ảnh chỉ dùng để nghiệm thu, không nằm trong tài nguyên xuất bản.
+- Ba vòng toàn site gồm mốc ban đầu, bản eacfff3 và bản dc01a1c. Bản sửa eb89ffd dùng kiểm tra có mục tiêu. Lượt đa ngôn ngữ chạy riêng thành công. Hai mục cần đối chiếu lại trong vòng 3 là danh sách tĩnh trên bản cũ đã nêu và điều hướng tour 3D ở 1920 px khi chạy đồng thời nhiều trình duyệt.
+
+- Ca 3D chọn điểm thứ 5 ở 1920 px vượt 8 giây khi chạy song song. Chạy lại riêng trên eb89ffd với cùng giới hạn đạt cả 6 kích thước, WebGL qua SwiftShader, thiếu WebGL, tắt JS, phím điều hướng, vuốt mô phỏng và 4 nhóm. Chưa xác định hiệu năng trên GPU thật.
+- Đã chạy đủ 40 script check, test và qa. Hai trường hợp trên đạt khi kiểm riêng bản đã sửa. Đã kiểm lại cú pháp 89 tệp JS/CJS, đối chiếu bản ZIP với 201 tệp phát hành và git diff --check. Trong phạm vi các lượt kiểm tra lại này chưa phát hiện thêm lỗi làm gián đoạn các luồng đã thử.
+
+### Tải đầu tour Đà Lạt
+
+So sánh bản nền với eb89ffd ở hai cửa sổ Chromium mới, giảm chuyển động, WebGL phần mềm, chặn mạng ngoài, trước khi cuộn. Lấy tổng encodedBodySize của các tài nguyên phụ nội bộ sau 1,5 giây kể từ khi lớp tải báo xong. Mỗi cấu hình đo một lượt trên máy chủ tĩnh. Đây là dung lượng, không phải thời gian tải hay điểm Lighthouse.
+
+| Khung nhìn | Byte trước | Byte sau | Ảnh WebP trước và sau |
+| --- | ---: | ---: | ---: |
+| 1366 × 768 | 8.793.285 | 3.534.922 | 32 → 6 |
+| 390 × 844 | 5.922.223 | 2.823.616 | 18 → 4 |
+
+### Phần còn lại và hoàn tác
+
+- Không có quyền xuất bản đã xác minh đối với ảnh hai bờ trong hồ sơ V6. Không tích hợp thay bản đồ ba cảnh. Cần tiếp tục xác minh tài liệu và ảnh để phát hành Hà Giang, Phan Thiết. Cần bổ sung các trường thiếu của hồ sơ cũ nêu trên khi có nguồn. Chưa kiểm từng giấy phép với bên nắm quyền hay trực tiếp đo tọa độ tại chỗ.
+- Chưa thử trên điện thoại thật, GPU phần cứng, Safari hoặc Firefox, bảng chia sẻ của thiết bị, email thật hay bản đồ đường đi trực tuyến. Proxy từ chối kết nối trực tiếp GitHub Pages và nguồn Long Đỉnh. Không có kết luận về mã 503 từ trang gốc. Mô phỏng 503 ở biểu mẫu liên hệ là một ca thử riêng.
+- Chưa gộp vào main. Có thể đóng PR mà không ảnh hưởng website đang chạy. Muốn bỏ riêng một thay đổi, dùng git revert trên nhánh phát triển hoặc nhánh sửa tiếp, theo thứ tự mới đến cũ nếu các thay đổi phụ thuộc nhau. Sau đó kiểm tra lại và đề nghị nghiệm thu. Không đặt lại lịch sử hay ghi lên nhánh sao lưu.
+
+## Danh mục xuất bản
+
+### Đà Lạt · 23
+
+[Hồ Xuân Hương](../dia-danh/dalat/xuanhuong.html), [Quảng trường Lâm Viên](../dia-danh/dalat/lamvien.html), [Núi Langbiang](../dia-danh/dalat/langbiang.html), [Đồi chè Cầu Đất](../dia-danh/dalat/caudat.html), [Ga Đà Lạt](../dia-danh/dalat/ga.html), [Dinh Bảo Đại (Dinh III)](../dia-danh/dalat/dinh.html), [Thác Datanla](../dia-danh/dalat/datanla.html), [Thung lũng Tình Yêu](../dia-danh/dalat/thunglungtinhyeu.html), [Thiền viện Trúc Lâm](../dia-danh/dalat/truclam.html), [Hồ Tuyền Lâm](../dia-danh/dalat/tuyenlam.html), [Vườn hoa thành phố Đà Lạt](../dia-danh/dalat/vuonhoa.html), [Nhà thờ Chính tòa Đà Lạt](../dia-danh/dalat/nhathotho.html), [Chùa Linh Phước](../dia-danh/dalat/linhphuoc.html), [Nhà thờ Domaine de Marie](../dia-danh/dalat/domainemarie.html), [Chợ đêm Đà Lạt](../dia-danh/dalat/chodem.html), [Bảo tàng Lâm Đồng](../dia-danh/dalat/bao-tang-lam-dong.html), [Đồi Robin và Cáp treo Đà Lạt](../dia-danh/dalat/cap-treo-da-lat.html), [Thác Prenn](../dia-danh/dalat/thac-prenn.html), [Thung lũng Vàng](../dia-danh/dalat/thung-lung-vang.html), [Hồ Than Thở](../dia-danh/dalat/ho-than-tho.html), [Chùa Linh Sơn](../dia-danh/dalat/chua-linh-son.html), [Cà phê Tùng](../dia-danh/dalat/ca-phe-tung.html), [Bảo tàng Trà Long Đỉnh](../dia-danh/dalat/bao-tang-tra-long-dinh.html).
+
+### Vũng Tàu · 16
+
+[Bãi Sau](../dia-danh/vung-tau/bai-sau.html), [Tháp và Quảng trường Tam Thắng](../dia-danh/vung-tau/thap-quang-truong-tam-thang.html), [Bạch Dinh](../dia-danh/vung-tau/bach-dinh.html), [Bãi Trước](../dia-danh/vung-tau/bai-truoc.html), [Hải đăng Vũng Tàu](../dia-danh/vung-tau/hai-dang-vung-tau.html), [Mũi Nghinh Phong](../dia-danh/vung-tau/mui-nghinh-phong.html), [Tượng Chúa Kitô Vua](../dia-danh/vung-tau/tuong-chua-kito-vua.html), [Đình thần Thắng Tam](../dia-danh/vung-tau/dinh-than-thang-tam.html), [Nhà Lớn Long Sơn (Đền Ông Trần)](../dia-danh/vung-tau/nha-lon-long-son.html), [Hồ Mây Park](../dia-danh/vung-tau/ho-may-park.html), [Thích Ca Phật Đài](../dia-danh/vung-tau/thich-ca-phat-dai.html), [Bảo tàng Bà Rịa – Vũng Tàu](../dia-danh/vung-tau/bao-tang-ba-ria-vung-tau.html), [Xóm chài Long Sơn](../dia-danh/vung-tau/xom-chai-long-son.html), [Hòn Bà](../dia-danh/vung-tau/hon-ba.html), [Chợ Xóm Lưới](../dia-danh/vung-tau/cho-xom-luoi.html), [Sun World Vũng Tàu Aqua Adventure](../dia-danh/vung-tau/aqua-adventure.html).
