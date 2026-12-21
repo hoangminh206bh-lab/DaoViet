@@ -76,6 +76,9 @@
 
   var canvas = document.getElementById('scene3d');
   var renderer;
+  // A stationary reduced-motion view only needs a new frame when its inputs change.
+  var needsRender = true;
+  canvas.addEventListener('webglcontextrestored', function () { needsRender = true; });
   try {
     renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: !IS_LOW, alpha: true, powerPreference: 'high-performance' });
   } catch (e) {
@@ -253,8 +256,9 @@
     loaderEl.classList.add('done');
   }
   function textureSettled() {
-    if (loaderClosed) return;
     texturesSettled++;
+    needsRender = true;
+    if (loaderClosed) return;
     var pct = texturesPending ? Math.round((texturesSettled / texturesPending) * 100) : 100;
     loaderFill.style.width = pct + '%';
     loaderText.textContent = 'Đang chuẩn bị hành trình… ' + pct + '%';
@@ -617,6 +621,7 @@
     camera.aspect = lastW / lastH;
     camera.updateProjectionMatrix();
     renderer.setSize(lastW, lastH);
+    needsRender = true;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, IS_LOW ? 1 : 2));
     computeAnchors();
   }
@@ -664,6 +669,7 @@
     }
     // Đứng hơi lùi về phía sau rồi trượt tới mốc thật: cảm giác "đáp xuống" rất ngắn
     camF = reduceMotion ? idx : idx - 0.35;
+    needsRender = true;
     pathPos(camF, posCur);
     pathLook(camF, lookCur);
     camera.position.copy(posCur);
@@ -698,6 +704,7 @@
     /* ---- Camera bám theo vị trí cuộn ---- */
     var targetF = Math.max(0, Math.min(stops.length - 1, continuousFloat()));
     loadNearby(targetF);
+    if (reduceMotion && !needsRender && targetF === camF) return;
 
     /* Một "chuyến bay" duy nhất, luôn hướng tới vị trí cuộn MỚI NHẤT:
        - Làm mượt theo hằng số thời gian CAM_TAU (chậm, đều, không phụ thuộc fps).
@@ -805,6 +812,12 @@
     if (!reduceMotion) stars.rotation.y = t * 0.005;
 
     renderer.render(scene, camera);
+    needsRender = !reduceMotion;
+    if (reduceMotion && texturesSettled === texturesPending) {
+      canvas.dataset.renderedStop = String(nearbyStop);
+    } else if ('renderedStop' in canvas.dataset) {
+      delete canvas.dataset.renderedStop;
+    }
   }
   animate();
 })();

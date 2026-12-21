@@ -255,6 +255,9 @@ async function canvasPixelsOnce(page, clip) {
     assert(/^0s(, 0s)*$/.test(cardTransition), 'reduced-motion: bỏ chuyển cảnh CSS (' + cardTransition + ')');
     await page.locator('#dotsNav button').nth(11).click();
     await settleSection(page, 11);
+    // Lazy textures can arrive after the dot changes. Require the requested
+    // WebGL frame to finish before checking that every pixel stays still.
+    await page.waitForSelector('#scene3d[data-rendered-stop="11"]', { timeout: 8000 });
     await page.waitForTimeout(400);
     const a = await page.screenshot();
     await page.waitForTimeout(450);
