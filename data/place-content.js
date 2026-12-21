@@ -2723,3 +2723,48 @@ window.DV_PLACE_CONTENT = {
     });
   });
 })();
+
+/* Đợt 10 — gợi ý biên tập "Buổi sớm nhìn ghe về" cho trang chi tiết Bãi Trước.
+ * Khoá là nguyên câu tiếng Việt trong data/vung-tau.js, đúng quy ước của tệp này.
+ * Nguồn mô tả hoạt động tự phát của ngư dân, không phải lịch cố định cho khách. */
+(() => {
+  const pack = window.DV_PLACE_CONTENT || (window.DV_PLACE_CONTENT = {});
+  const add = {
+    "en": {
+      "bai-truoc": {
+        "Buổi sớm nhìn ghe về: có hôm ghe nhỏ cập bờ Bãi Trước và ngư dân gỡ cá khỏi lưới trước khi đưa ra chợ. Đây là hoạt động tự phát của ngư dân, không có giờ cố định cho khách.": "Early morning boats: on some days small boats come ashore at Bãi Trước and fishers pick fish off the nets before taking them to market. This is the fishers' own work, with no fixed time for visitors.",
+        "Quan sát cảnh ghe về từ lối dạo công cộng; không bước vào chỗ kéo lưới hoặc bốc cá.": "Watch the boats come in from the public promenade; do not walk into the net-hauling or fish-sorting area.",
+        "Phóng sự SGGP ngày 13/11/2026 ghi cảnh ghe nhỏ ở Bãi Trước ra khơi khoảng 4–5 giờ và về bờ khoảng 6 giờ trong mùa cá trích trái vụ; lịch thay đổi theo ngày và theo mùa.": "An SGGP report on 13 November 2026 described small boats leaving Bãi Trước around 4–5 a.m. and returning around 6 a.m. during the out-of-season herring run; the timing varies by day and by season."
+      }
+    },
+    "zh-Hans": {
+      "bai-truoc": {
+        "Buổi sớm nhìn ghe về: có hôm ghe nhỏ cập bờ Bãi Trước và ngư dân gỡ cá khỏi lưới trước khi đưa ra chợ. Đây là hoạt động tự phát của ngư dân, không có giờ cố định cho khách.": "清晨归船：有些日子小船会靠上 Bãi Trước 岸边，渔民在把鱼送去市场前从网上取下鱼。这是渔民自己的作业，没有面向游客的固定时间。",
+        "Quan sát cảnh ghe về từ lối dạo công cộng; không bước vào chỗ kéo lưới hoặc bốc cá.": "在公共步道上观看归船；不要走进收网或分鱼的区域。",
+        "Phóng sự SGGP ngày 13/11/2026 ghi cảnh ghe nhỏ ở Bãi Trước ra khơi khoảng 4–5 giờ và về bờ khoảng 6 giờ trong mùa cá trích trái vụ; lịch thay đổi theo ngày và theo mùa.": "《西贡解放日报》2026 年 11 月 13 日的报道记录了反季鲱鱼汛期间，小船约 4–5 时从 Bãi Trước 出海、约 6 时靠岸；时间随日期和季节变化。"
+      }
+    },
+    "ko": {
+      "bai-truoc": {
+        "Buổi sớm nhìn ghe về: có hôm ghe nhỏ cập bờ Bãi Trước và ngư dân gỡ cá khỏi lưới trước khi đưa ra chợ. Đây là hoạt động tự phát của ngư dân, không có giờ cố định cho khách.": "이른 아침 돌아오는 배: 어떤 날에는 작은 배가 Bãi Trước 해변에 닿고 어민이 시장에 내다 팔기 전에 그물에서 물고기를 떼어 냅니다. 어민들의 자발적인 작업이라 방문객을 위한 정해진 시간은 없습니다.",
+        "Quan sát cảnh ghe về từ lối dạo công cộng; không bước vào chỗ kéo lưới hoặc bốc cá.": "공공 산책로에서 배가 들어오는 모습을 지켜보고, 그물을 걷거나 생선을 쌓는 자리에는 들어가지 마세요.",
+        "Phóng sự SGGP ngày 13/11/2026 ghi cảnh ghe nhỏ ở Bãi Trước ra khơi khoảng 4–5 giờ và về bờ khoảng 6 giờ trong mùa cá trích trái vụ; lịch thay đổi theo ngày và theo mùa.": "2026년 11월 13일 SGGP 보도는 철이 지난 청어 조업철에 작은 배가 새벽 4–5시경 Bãi Trước를 떠나 6시경 돌아온다고 전했습니다. 시각은 날짜와 계절에 따라 달라집니다."
+      }
+    },
+    "ja": {
+      "bai-truoc": {
+        "Buổi sớm nhìn ghe về: có hôm ghe nhỏ cập bờ Bãi Trước và ngư dân gỡ cá khỏi lưới trước khi đưa ra chợ. Đây là hoạt động tự phát của ngư dân, không có giờ cố định cho khách.": "早朝の帰港：日によっては小型船が Bãi Trước に戻り、漁師が市場へ出す前に網から魚を外しています。漁師自身の仕事で、来訪者向けの決まった時間はありません。",
+        "Quan sát cảnh ghe về từ lối dạo công cộng; không bước vào chỗ kéo lưới hoặc bốc cá.": "公共の遊歩道から帰港の様子を見学し、網を引き上げたり魚を積み込んだりする場所には入らないでください。",
+        "Phóng sự SGGP ngày 13/11/2026 ghi cảnh ghe nhỏ ở Bãi Trước ra khơi khoảng 4–5 giờ và về bờ khoảng 6 giờ trong mùa cá trích trái vụ; lịch thay đổi theo ngày và theo mùa.": "2026年11月13日の SGGP の記事は、季節外れのニシン漁の時期に小型船が午前4〜5時ごろ Bãi Trước を出て6時ごろ戻ると伝えています。時刻は日や季節によって変わります。"
+      }
+    }
+  };
+  Object.keys(add).forEach(function (lang) {
+    const perPlace = add[lang];
+    Object.keys(perPlace).forEach(function (id) {
+      pack[id] = pack[id] || {};
+      pack[id][lang] = pack[id][lang] || {};
+      Object.keys(perPlace[id]).forEach(function (key) { pack[id][lang][key] = perPlace[id][key]; });
+    });
+  });
+})();

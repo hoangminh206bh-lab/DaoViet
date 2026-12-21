@@ -543,11 +543,13 @@
           "experiences": [
             "Đi dọc đường Quang Trung để nhìn thuyền trong vịnh.",
             "Tìm một chỗ thoáng cuối buổi chiều để ngắm mặt trời lặn trên vịnh.",
-            "Nối với Bạch Dinh nếu đi theo hướng đường Trần Phú."
+            "Nối với Bạch Dinh nếu đi theo hướng đường Trần Phú.",
+            "Buổi sớm nhìn ghe về: có hôm ghe nhỏ cập bờ Bãi Trước và ngư dân gỡ cá khỏi lưới trước khi đưa ra chợ. Đây là hoạt động tự phát của ngư dân, không có giờ cố định cho khách."
           ],
           "preparation": [
             "Công viên Bãi Trước đang được chỉnh trang; chọn lối đi đang mở và tránh khu vực có rào chắn.",
-            "Bãi Trước phù hợp để dạo hơn là tắm; nếu muốn xuống nước, hãy chọn khu vực có cứu hộ và làm theo hướng dẫn tại chỗ."
+            "Bãi Trước phù hợp để dạo hơn là tắm; nếu muốn xuống nước, hãy chọn khu vực có cứu hộ và làm theo hướng dẫn tại chỗ.",
+            "Quan sát cảnh ghe về từ lối dạo công cộng; không bước vào chỗ kéo lưới hoặc bốc cá."
           ]
         },
         "location": {
@@ -587,6 +589,18 @@
             "verification": {
               "status": "source_checked",
               "checkedOn": "2026-12-15"
+            }
+          },
+          {
+            "id": "bai-truoc-ghe-ve-buoi-som",
+            "text": "Phóng sự SGGP ngày 13/11/2026 ghi cảnh ghe nhỏ ở Bãi Trước ra khơi khoảng 4–5 giờ và về bờ khoảng 6 giờ trong mùa cá trích trái vụ; lịch thay đổi theo ngày và theo mùa.",
+            "kind": "source_fact",
+            "sourceIds": [
+              "sggp_bai_truoc_ghe_ve_2026"
+            ],
+            "verification": {
+              "status": "source_checked",
+              "checkedOn": "2026-12-22"
             }
           }
         ],
@@ -642,7 +656,8 @@
           "vnat_vung_tau_48h",
           "vnat_city_vung_tau_2021",
           "ttbc_hcm_bai_truoc_2026",
-          "dantri_bai_truoc_2026"
+          "dantri_bai_truoc_2026",
+          "sggp_bai_truoc_ghe_ve_2026"
         ],
         "verification": {
           "status": "editorial_research",
@@ -2578,6 +2593,15 @@
         "url": "https://www.sggp.org.vn/phuong-vung-tau-cuu-9-du-khach-tam-bien-bi-lot-ao-xoay-song-danh-xa-bo-post831958.html",
         "checkedOn": "2026-12-15",
         "scope": "Ngày 4/1/2026, báo cáo của Trung tâm Văn hóa – Thể thao và Du lịch phường Vũng Tàu: cứu hộ trực tại bãi, cắm cờ hiệu ở ao xoáy. Phản ánh dịp Tết dương lịch 2026."
+      },
+      {
+        "id": "sggp_bai_truoc_ghe_ve_2026",
+        "title": "Rộn ràng mùa cá trích trái vụ ở biển Vũng Tàu",
+        "publisher": "Báo Sài Gòn Giải Phóng",
+        "url": "https://www.sggp.org.vn/ron-rang-mua-ca-trich-trai-vu-o-bien-vung-tau-post881565.html",
+        "publishedOn": "2026-11-13",
+        "checkedOn": "2026-12-22",
+        "scope": "Phóng sự tại vùng biển Bãi Trước: ghe nhỏ ra khơi khoảng 4–5 giờ, về bờ khoảng 6 giờ, ngư dân kéo lưới và gỡ cá rồi đưa ra chợ trong mùa cá trích trái vụ tháng 11/2026. Nguồn mô tả hoạt động tự phát theo ngày/mùa, không phải lịch cố định cho khách."
       },
       {
         "id": "dantri_bai_truoc_2026",
