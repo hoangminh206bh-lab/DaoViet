@@ -2095,3 +2095,92 @@
   "Ảnh tư liệu năm 2013.": "2013年の資料写真。"
 });
 })();
+
+/* Reviewed missing UI labels from full-site i18n audit, 21/12. */
+(() => {
+  const extras = {
+  "en": {
+    "Thêm một ngày vào lịch": "Add a day to the itinerary",
+    "Thêm điểm dừng để Dạo Việt gợi ý khu vực tìm theo cụm điểm; hiện chưa có lựa chọn lưu trú nào được xác minh.": "Add stops to get area suggestions based on their location; no accommodation options have been verified yet.",
+    "Chọn điểm tham chiếu hoặc cụm điểm để tìm nơi lưu trú": "Choose a reference stop or cluster to search for accommodation",
+    "Chọn A → B từ các điểm trong ngày; có thể thêm điểm dừng và kéo-thả để đổi thứ tự.": "Choose A → B from the day's stops. Add stops and drag to reorder them.",
+    "Chọn điểm đi…": "Choose starting point…",
+    "Chọn điểm đến…": "Choose destination…",
+    "Thêm ít nhất hai điểm vào ngày này để chọn A và B.": "Add at least two stops to this day to select A and B.",
+    "Chưa có địa danh yêu thích. Lưu từ trang địa danh; danh sách đã lưu sẽ không bị thay đổi.": "No favourite places yet. Save places from their pages; your saved list will not be changed.",
+    "Bản đồ chưa tải. Pin source-backed là vị trí tham khảo; có thể dùng ước tính đường chim bay sơ bộ, không xác nhận lối vào, đường bộ hoặc thời gian.": "The map has not loaded. Source-backed pins are reference locations; straight-line estimates are approximate and do not confirm entrances, routes or travel times.",
+    "Chưa có điểm dừng nào có giá vé cấu trúc đã đối chiếu nguồn. Không có khoản nào được tự tính.": "No stop has structured ticket prices verified against a source. No amounts have been calculated automatically.",
+    "Chưa có vé đủ căn cứ trong hành trình hiện tại.": "No tickets with sufficient supporting information in this itinerary yet.",
+    "Chọn một phương án vé": "Choose a ticket option",
+    "Thêm ước tính riêng vào dự toán": "Add a custom estimate to the budget",
+    "Ảnh mở đầu Đà Lạt:": "Da Lat opening photo:",
+    "Ảnh mở đầu Vũng Tàu:": "Vung Tau opening photo:",
+    "Ảnh mở đầu và hai chương:": "Opening and two destination chapter photos:",
+    "Chỉnh sửa: Ảnh đã tối ưu kích thước.": "Editing: image dimensions optimised.",
+    "Chọn một hoặc nhiều sở thích": "Choose one or more interests"
+  },
+  "ja": {
+    "Thêm một ngày vào lịch": "日程に1日追加",
+    "Thêm điểm dừng để Dạo Việt gợi ý khu vực tìm theo cụm điểm; hiện chưa có lựa chọn lưu trú nào được xác minh.": "立ち寄り先を追加すると周辺の滞在エリアを提案します。確認済みの宿泊施設はまだありません。",
+    "Chọn điểm tham chiếu hoặc cụm điểm để tìm nơi lưu trú": "宿泊先を探す基準地点または地点のまとまりを選択",
+    "Chọn A → B từ các điểm trong ngày; có thể thêm điểm dừng và kéo-thả để đổi thứ tự.": "その日の立ち寄り先から A → B を選びます。地点を追加し、ドラッグして並べ替えられます。",
+    "Chọn điểm đi…": "出発地点を選択…",
+    "Chọn điểm đến…": "到着地点を選択…",
+    "Thêm ít nhất hai điểm vào ngày này để chọn A và B.": "A と B を選ぶには、この日に少なくとも2地点を追加してください。",
+    "Chưa có địa danh yêu thích. Lưu từ trang địa danh; danh sách đã lưu sẽ không bị thay đổi.": "お気に入りの地点はまだありません。各地点ページから保存できます。保存済みリストは変更されません。",
+    "Bản đồ chưa tải. Pin source-backed là vị trí tham khảo; có thể dùng ước tính đường chim bay sơ bộ, không xác nhận lối vào, đường bộ hoặc thời gian.": "地図が読み込まれていません。出典のあるピンは参考位置です。直線距離は概算であり、入口・道路・所要時間を確認するものではありません。",
+    "Chưa có điểm dừng nào có giá vé cấu trúc đã đối chiếu nguồn. Không có khoản nào được tự tính.": "出典を確認した構造化チケット料金のある地点はまだありません。金額は自動計算されていません。",
+    "Chưa có vé đủ căn cứ trong hành trình hiện tại.": "現在の日程に十分な根拠のあるチケット情報はまだありません。",
+    "Chọn một phương án vé": "チケットの選択肢を選ぶ",
+    "Thêm ước tính riêng vào dự toán": "予算に独自の見積もりを追加",
+    "Ảnh mở đầu Đà Lạt:": "ダラットの冒頭写真：",
+    "Ảnh mở đầu Vũng Tàu:": "ブンタウの冒頭写真：",
+    "Ảnh mở đầu và hai chương:": "冒頭と2つの地域紹介の写真：",
+    "Chỉnh sửa: Ảnh đã tối ưu kích thước.": "編集：画像サイズを最適化。",
+    "Chọn một hoặc nhiều sở thích": "興味のある項目を1つ以上選択"
+  },
+  "ko": {
+    "Thêm một ngày vào lịch": "일정에 하루 추가",
+    "Thêm điểm dừng để Dạo Việt gợi ý khu vực tìm theo cụm điểm; hiện chưa có lựa chọn lưu trú nào được xác minh.": "방문지를 추가하면 위치에 따라 숙박 지역을 제안합니다. 아직 확인된 숙소는 없습니다.",
+    "Chọn điểm tham chiếu hoặc cụm điểm để tìm nơi lưu trú": "숙소를 검색할 기준 방문지 또는 방문지 그룹을 선택하세요",
+    "Chọn A → B từ các điểm trong ngày; có thể thêm điểm dừng và kéo-thả để đổi thứ tự.": "하루 방문지에서 A → B를 선택하세요. 방문지를 추가하고 끌어서 순서를 변경할 수 있습니다.",
+    "Chọn điểm đi…": "출발지 선택…",
+    "Chọn điểm đến…": "도착지 선택…",
+    "Thêm ít nhất hai điểm vào ngày này để chọn A và B.": "A와 B를 선택하려면 이 날에 방문지를 두 곳 이상 추가하세요.",
+    "Chưa có địa danh yêu thích. Lưu từ trang địa danh; danh sách đã lưu sẽ không bị thay đổi.": "아직 즐겨찾는 장소가 없습니다. 장소 페이지에서 저장하세요. 저장된 목록은 변경되지 않습니다.",
+    "Bản đồ chưa tải. Pin source-backed là vị trí tham khảo; có thể dùng ước tính đường chim bay sơ bộ, không xác nhận lối vào, đường bộ hoặc thời gian.": "지도가 로드되지 않았습니다. 출처가 있는 핀은 참고 위치입니다. 직선거리는 대략적인 추정치이며 입구, 도로 또는 소요 시간을 확인하지 않습니다.",
+    "Chưa có điểm dừng nào có giá vé cấu trúc đã đối chiếu nguồn. Không có khoản nào được tự tính.": "출처를 확인한 구조화된 입장료가 있는 방문지가 없습니다. 자동 계산된 금액은 없습니다.",
+    "Chưa có vé đủ căn cứ trong hành trình hiện tại.": "현재 일정에 근거가 충분한 입장권 정보가 없습니다.",
+    "Chọn một phương án vé": "입장권 옵션 선택",
+    "Thêm ước tính riêng vào dự toán": "예산에 직접 추정 비용 추가",
+    "Ảnh mở đầu Đà Lạt:": "달랏 첫 사진:",
+    "Ảnh mở đầu Vũng Tàu:": "붕따우 첫 사진:",
+    "Ảnh mở đầu và hai chương:": "첫 사진 및 두 지역 소개 사진:",
+    "Chỉnh sửa: Ảnh đã tối ưu kích thước.": "편집: 이미지 크기 최적화.",
+    "Chọn một hoặc nhiều sở thích": "관심사를 하나 이상 선택하세요"
+  },
+  "zh-Hans": {
+    "Thêm một ngày vào lịch": "添加一天行程",
+    "Thêm điểm dừng để Dạo Việt gợi ý khu vực tìm theo cụm điểm; hiện chưa có lựa chọn lưu trú nào được xác minh.": "添加停留点后可按地点分布推荐住宿区域；目前尚无经核实的住宿选项。",
+    "Chọn điểm tham chiếu hoặc cụm điểm để tìm nơi lưu trú": "选择参考地点或地点群以查找住宿",
+    "Chọn A → B từ các điểm trong ngày; có thể thêm điểm dừng và kéo-thả để đổi thứ tự.": "从当天停留点中选择 A → B，可添加地点并拖动调整顺序。",
+    "Chọn điểm đi…": "选择出发点…",
+    "Chọn điểm đến…": "选择目的地…",
+    "Thêm ít nhất hai điểm vào ngày này để chọn A và B.": "至少添加两个当天停留点，才能选择 A 和 B。",
+    "Chưa có địa danh yêu thích. Lưu từ trang địa danh; danh sách đã lưu sẽ không bị thay đổi.": "暂无收藏地点。请在地点页面收藏；已保存列表不会被更改。",
+    "Bản đồ chưa tải. Pin source-backed là vị trí tham khảo; có thể dùng ước tính đường chim bay sơ bộ, không xác nhận lối vào, đường bộ hoặc thời gian.": "地图尚未加载。有来源的图钉仅供位置参考；直线距离为初步估算，不确认入口、道路或耗时。",
+    "Chưa có điểm dừng nào có giá vé cấu trúc đã đối chiếu nguồn. Không có khoản nào được tự tính.": "暂无已与来源核对的结构化票价地点。未自动计算任何费用。",
+    "Chưa có vé đủ căn cứ trong hành trình hiện tại.": "当前行程中暂无依据充分的门票信息。",
+    "Chọn một phương án vé": "选择门票方案",
+    "Thêm ước tính riêng vào dự toán": "将自定义估算加入预算",
+    "Ảnh mở đầu Đà Lạt:": "大叻开场照片：",
+    "Ảnh mở đầu Vũng Tàu:": "头顿开场照片：",
+    "Ảnh mở đầu và hai chương:": "开场及两个地区章节照片：",
+    "Chỉnh sửa: Ảnh đã tối ưu kích thước.": "编辑：已优化图片尺寸。",
+    "Chọn một hoặc nhiều sở thích": "选择一个或多个兴趣"
+  }
+};
+  const strings = window.DV_I18N_STRINGS?.strings;
+  if (!strings) return;
+  Object.entries(extras).forEach(([lang, labels]) => Object.assign(strings[lang], labels));
+})();
