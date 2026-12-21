@@ -1,0 +1,29 @@
+name: Fetch licensed frames
+on:
+  push:
+    branches: [arena/64b563e4-daoviet]
+    paths:
+      - 'tools/fetch-licensed-frames.sh'
+      - '.github/workflows/fetch-licensed-frames.yml'
+permissions:
+  contents: read
+jobs:
+  frames:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ffmpeg and yt-dlp
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          python3 -m pip install --quiet --upgrade yt-dlp
+      - name: Extract frames
+        run: bash tools/fetch-licensed-frames.sh out || true
+      - name: List results
+        run: ls -l out || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: licensed-frames
+          path: out/
+          if-no-files-found: warn
