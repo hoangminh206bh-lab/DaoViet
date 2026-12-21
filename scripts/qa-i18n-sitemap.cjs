@@ -13,7 +13,7 @@ const ui = /^(?:khám phá|xem|mở|đóng|chọn|lưu|bỏ lưu|thêm|xóa|xoá
 const clean = s => String(s||'').replace(/\s+/g,' ').trim();
 const report = { planned:paths.length*languages.length, visits:0, errors:[], candidates:[] };
 (async()=>{
-  assert.equal(paths.length,42);
+  assert.equal(paths.length,43);
   const browser=await chromium.launch({executablePath:process.env.CHROME_BIN||undefined,headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
   try {
     let index=0;

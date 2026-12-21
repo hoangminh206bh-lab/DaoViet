@@ -21,9 +21,9 @@ for (const file of ['data/dalat.js', 'data/vung-tau.js', 'js/home-catalog.js']) 
 const catalog = browserWindow.DAO_VIET_HOME_CATALOG;
 assert.ok(catalog.isReady(), 'existing region scripts should satisfy the catalog without reloading');
 const places = Array.from(catalog.getPlaces());
-assert.equal(places.length, 35);
+assert.equal(places.length, 36);
 assert.deepEqual(Array.from(catalog.regionIds), REGION_IDS);
-assert.equal(places.filter((place) => place.regionId === 'dalat').length, 21);
+assert.equal(places.filter((place) => place.regionId === 'dalat').length, 22);
 assert.equal(places.filter((place) => place.regionId === 'vung-tau').length, 14);
 for (const place of places) {
   assert.ok(place.recommendationReason, `${place.key} should expose its own reason`);

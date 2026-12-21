@@ -80,7 +80,7 @@
       'Đo chim bay': 'Measure straight-line', 'Gợi ý thứ tự sơ bộ': 'Suggest a rough order',
       'Mở Google Maps': 'Open Google Maps', 'Áp dụng thứ tự sơ bộ': 'Apply the rough order',
       'Chia sẻ tóm tắt': 'Share a summary', 'In lịch': 'Print plan', 'Tải JSON': 'Download JSON',
-      'Thêm địa danh & yêu thích': 'Add places & favorites', '35 địa danh': '35 places',
+      'Thêm địa danh & yêu thích': 'Add places & favorites', '36 địa danh': '36 places',
       'Chọn điểm dừng': 'Choose a stop',
       'Thêm điểm vào ngày đang chọn. Thứ tự do bạn sắp xếp.':
         'Adds to the selected day. You decide the order.',
@@ -241,7 +241,7 @@
         '按住 Ctrl（Windows/Linux）或 Command（Mac）可多选。顺序仍由你安排。',
       'Mở Google Maps': '打开 Google 地图', 'Áp dụng thứ tự sơ bộ': '应用初步顺序',
       'Chia sẻ tóm tắt': '分享摘要', 'In lịch': '打印行程', 'Tải JSON': '下载 JSON',
-      'Thêm địa danh & yêu thích': '添加地点与收藏', '35 địa danh': '35 个地点',
+      'Thêm địa danh & yêu thích': '添加地点与收藏', '36 địa danh': '36 个地点',
       'Chọn điểm dừng': '选择停留点',
       'Thêm điểm vào ngày đang chọn. Thứ tự do bạn sắp xếp.':
         '加入所选日期。顺序由你安排。',
@@ -397,7 +397,7 @@
       'Đo chim bay': '직선 거리 측정', 'Gợi ý thứ tự sơ bộ': '대략 순서 제안',
       'Mở Google Maps': 'Google 지도 열기', 'Áp dụng thứ tự sơ bộ': '대략 순서 적용',
       'Chia sẻ tóm tắt': '요약 공유', 'In lịch': '일정 인쇄', 'Tải JSON': 'JSON 내려받기',
-      'Thêm địa danh & yêu thích': '장소와 즐겨찾기 추가', '35 địa danh': '장소 35곳',
+      'Thêm địa danh & yêu thích': '장소와 즐겨찾기 추가', '36 địa danh': '장소 36곳',
       'Chọn điểm dừng': '장소 고르기',
       'Thêm điểm vào ngày đang chọn. Thứ tự do bạn sắp xếp.':
         '선택한 날짜에 추가됩니다. 순서는 직접 정하세요.',
@@ -554,7 +554,7 @@
         'Ctrl（Windows/Linux）または Command（Mac）で複数選べます。順番は自分で決められます。',
       'Mở Google Maps': 'Google マップを開く', 'Áp dụng thứ tự sơ bộ': 'その順番を適用',
       'Chia sẻ tóm tắt': '概要を共有', 'In lịch': '旅程を印刷', 'Tải JSON': 'JSON を保存',
-      'Thêm địa danh & yêu thích': 'スポットとお気に入りを追加', '35 địa danh': '35 か所',
+      'Thêm địa danh & yêu thích': 'スポットとお気に入りを追加', '36 địa danh': '36 か所',
       'Chọn điểm dừng': '立ち寄り先を選ぶ',
       'Thêm điểm vào ngày đang chọn. Thứ tự do bạn sắp xếp.':
         '選択中の日に追加します。順番は自分で決められます。',
@@ -854,8 +854,8 @@
         'Seven places tracing the architecture, beliefs and urban history of Da Lat.',
       'Ba điểm dạo ven hồ và quảng trường: mặt nước, hàng cây và nhịp phố cùng hiện diện.':
         'Three waterside and square walks: water, tree lines and the town rhythm in one place.',
-      'Một điểm trải nghiệm ẩm thực và hoạt động chợ vào buổi tối.':
-        'One stop for food and evening market life.',
+      'Hai điểm: chợ đêm trung tâm và một quán cà phê phin trong khu Hòa Bình, cho trải nghiệm ẩm thực và nhịp phố buổi tối.':
+        'Two stops: the central night market and a phin coffee café in the Hòa Bình area, for food and the rhythm of the evening streets.',
       'Biển và dạo phố': 'Sea and town walks',
       'Cảnh quan và khám phá': 'Landscape and discovery',
       'Văn hóa và di sản': 'Culture and heritage',
@@ -867,11 +867,11 @@
         'Filter by theme. A place can belong to more than one.',
       'DẠO VIỆT · HIGHLANDS': 'DẠO VIỆT · HIGHLANDS',
       'DẠO VIỆT · THÀNH PHỐ BIỂN': 'DẠO VIỆT · COASTAL CITY',
-      'Xem 21 địa danh': 'See 21 places',
+      'Xem 22 địa danh': 'See 22 places',
       'Xem 14 địa danh': 'See 14 places',
-      '21 địa danh Đà Lạt': '21 places in Da Lat',
+      '22 địa danh Đà Lạt': '22 places in Da Lat',
       '14 địa danh Vũng Tàu': '14 places in Vung Tau',
-      '21 địa danh · 4 nhóm trải nghiệm': '21 places · 4 experience themes',
+      '22 địa danh · 4 nhóm trải nghiệm': '22 places · 4 experience themes',
       '14 địa danh · 5 nhóm trải nghiệm': '14 places · 5 experience themes',
       'Bản đồ ảnh': 'Photo map'
     },
@@ -895,8 +895,8 @@
         '三处湖畔与广场漫步点：水面、林荫与街市节奏同在。',
       'Một điểm trải nghiệm ẩm thực và hoạt động chợ vào buổi tối。':
         '一处体验美食与夜市生活的地点。',
-      'Một điểm trải nghiệm ẩm thực và hoạt động chợ vào buổi tối.':
-        '一处体验美食与夜市生活的地点。',
+      'Hai điểm: chợ đêm trung tâm và một quán cà phê phin trong khu Hòa Bình, cho trải nghiệm ẩm thực và nhịp phố buổi tối.':
+        '两处地点：市中心的夜市和 Hòa Bình 街区的一家滴漏咖啡馆，兼顾美食与夜晚街头的节奏。',
       'Biển và dạo phố': '海边与街区漫步',
       'Cảnh quan và khám phá': '景观与探索',
       'Văn hóa và di sản': '文化与遗产',
@@ -908,11 +908,11 @@
         '按主题筛选。一个地点可以属于多个主题。',
       'DẠO VIỆT · HIGHLANDS': 'DẠO VIỆT · 高原',
       'DẠO VIỆT · THÀNH PHỐ BIỂN': 'DẠO VIỆT · 海滨城市',
-      'Xem 21 địa danh': '查看 21 个地点',
+      'Xem 22 địa danh': '查看 22 个地点',
       'Xem 14 địa danh': '查看 14 个地点',
-      '21 địa danh Đà Lạt': '大叻 21 个地点',
+      '22 địa danh Đà Lạt': '大叻 22 个地点',
       '14 địa danh Vũng Tàu': '头顿 14 个地点',
-      '21 địa danh · 4 nhóm trải nghiệm': '21 个地点 · 4 个体验主题',
+      '22 địa danh · 4 nhóm trải nghiệm': '22 个地点 · 4 个体验主题',
       '14 địa danh · 5 nhóm trải nghiệm': '14 个地点 · 5 个体验主题',
       'Bản đồ ảnh': '图片地图'
     },
@@ -934,8 +934,8 @@
         '달랏의 건축과 신앙, 도시 역사를 보여 주는 일곱 곳.',
       'Ba điểm dạo ven hồ và quảng trường: mặt nước, hàng cây và nhịp phố cùng hiện diện.':
         '호숫가와 광장을 잇는 세 곳: 물, 가로수, 도시의 리듬이 함께 있습니다.',
-      'Một điểm trải nghiệm ẩm thực và hoạt động chợ vào buổi tối.':
-        '음식과 저녁 시장을 경험하는 한 곳.',
+      'Hai điểm: chợ đêm trung tâm và một quán cà phê phin trong khu Hòa Bình, cho trải nghiệm ẩm thực và nhịp phố buổi tối.':
+        '두 곳: 중심가의 야시장과 호아빈 구역의 핀 커피 카페로, 음식과 저녁 거리의 분위기를 함께 느낄 수 있습니다.',
       'Biển và dạo phố': '바다와 시내 산책',
       'Cảnh quan và khám phá': '풍경과 탐험',
       'Văn hóa và di sản': '문화와 유산',
@@ -947,11 +947,11 @@
         '테마로 걸러 보세요. 한 장소가 여러 테마에 속할 수 있습니다.',
       'DẠO VIỆT · HIGHLANDS': 'DẠO VIỆT · 고원',
       'DẠO VIỆT · THÀNH PHỐ BIỂN': 'DẠO VIỆT · 해안 도시',
-      'Xem 21 địa danh': '장소 21곳 보기',
+      'Xem 22 địa danh': '장소 22곳 보기',
       'Xem 14 địa danh': '장소 14곳 보기',
-      '21 địa danh Đà Lạt': '달랏 장소 21곳',
+      '22 địa danh Đà Lạt': '달랏 장소 22곳',
       '14 địa danh Vũng Tàu': '붕따우 장소 14곳',
-      '21 địa danh · 4 nhóm trải nghiệm': '장소 21곳 · 체험 테마 4가지',
+      '22 địa danh · 4 nhóm trải nghiệm': '장소 22곳 · 체험 테마 4가지',
       '14 địa danh · 5 nhóm trải nghiệm': '장소 14곳 · 체험 테마 5가지',
       'Bản đồ ảnh': '사진 지도'
     },
@@ -973,8 +973,8 @@
         'ダラットの建築、信仰、都市の歴史を伝える七つの場所。',
       'Ba điểm dạo ven hồ và quảng trường: mặt nước, hàng cây và nhịp phố cùng hiện diện.':
         '湖沿いと広場の三つの散歩スポット。水面、並木、街のリズムが重なります。',
-      'Một điểm trải nghiệm ẩm thực và hoạt động chợ vào buổi tối.':
-        '食事と夜の市場を体験する一か所。',
+      'Hai điểm: chợ đêm trung tâm và một quán cà phê phin trong khu Hòa Bình, cho trải nghiệm ẩm thực và nhịp phố buổi tối.':
+        '2 か所：中心部の夜市と、ホアビン地区のフィンコーヒーの店。食事と夜の街のリズムが楽しめます。',
       'Biển và dạo phố': '海と街歩き',
       'Cảnh quan và khám phá': '景観と発見',
       'Văn hóa và di sản': '文化と遺産',
@@ -986,11 +986,11 @@
         'テーマで絞り込めます。ひとつの場所が複数のテーマに属することもあります。',
       'DẠO VIỆT · HIGHLANDS': 'DẠO VIỆT · 高原',
       'DẠO VIỆT · THÀNH PHỐ BIỂN': 'DẠO VIỆT · 海辺の町',
-      'Xem 21 địa danh': '21 か所を見る',
+      'Xem 22 địa danh': '22 か所を見る',
       'Xem 14 địa danh': '14 か所を見る',
-      '21 địa danh Đà Lạt': 'ダラットの 21 か所',
+      '22 địa danh Đà Lạt': 'ダラットの 22 か所',
       '14 địa danh Vũng Tàu': 'ブンタウの 14 か所',
-      '21 địa danh · 4 nhóm trải nghiệm': '21 か所 · 4 つの体験テーマ',
+      '22 địa danh · 4 nhóm trải nghiệm': '22 か所 · 4 つの体験テーマ',
       '14 địa danh · 5 nhóm trải nghiệm': '14 か所 · 5 つの体験テーマ',
       'Bản đồ ảnh': '写真マップ'
     }
