@@ -2403,6 +2403,8 @@
   const strings = window.DV_I18N_STRINGS?.strings;
   if (!strings) return;
   const labels = {
+    "Chưa có nơi nào hợp đủ mọi sở thích. Bạn có thể thử những gợi ý gần nhất bên dưới.": ["No place matches every interest. Here are the closest matches.", "すべての条件に合う場所はありません。近い候補をご覧ください。", "모든 관심사에 맞는 장소가 없어 가장 가까운 후보를 보여 드려요.", "暂无符合全部兴趣的地点，以下是最接近的推荐。"],
+    "Thêm vào lịch": ["Add to trip", "旅程に追加", "일정에 추가", "加入行程"],
     "Đang lưu bản nháp trên thiết bị…": ["Saving draft on this device…", "この端末に下書きを保存中…", "기기에 임시 저장 중…", "正在此设备保存草稿…"],
     "Bản nháp đã lưu trên trình duyệt này. Bấm “Lưu kế hoạch này” để giữ một bản riêng.": ["Draft saved in this browser. Save the plan to keep a separate copy.", "下書きをこのブラウザーに保存しました。別に残すにはプランを保存してください。", "이 브라우저에 임시 저장했습니다. 별도 사본을 남기려면 계획을 저장하세요.", "草稿已保存在此浏览器。保存计划可另存副本。"],
     "Viết nội dung bạn muốn gửi. Nếu báo lỗi hoặc phản ánh hình ảnh, hãy ghi tên trang, vị trí liên quan và lý do (nếu có).": ["Write your message. For a bug or photo concern, include the page, location and any relevant details.", "内容を入力してください。不具合や写真に関するご連絡には、ページ名、該当箇所、理由を添えてください。", "내용을 작성해 주세요. 오류나 사진 관련 문의는 페이지 이름, 위치와 사유를 적어 주세요.", "请输入留言。如需反馈错误或照片问题，请注明页面、相关位置和原因。"],

@@ -316,6 +316,12 @@
     details.textContent = 'Xem địa danh';
     actions.appendChild(details);
 
+    var planner = document.createElement('a');
+    planner.className = 'personal-action-link personal-plan';
+    planner.href = 'lap-ke-hoach.html?add=' + encodeURIComponent(place.key);
+    planner.textContent = 'Thêm vào lịch';
+    actions.appendChild(planner);
+
     var favorite = favoritesApi.createButton({ regionId: place.regionId, placeId: place.id, name: place.name }, 'personal-favorite-button');
     actions.appendChild(favorite);
     body.appendChild(actions);
@@ -360,19 +366,19 @@
       restorePendingReturnFocus(true);
       return;
     }
-    setMessage(lastResults.length + ' địa danh có ít nhất một sở thích được chọn. Sắp xếp theo số sở thích khớp giảm dần; khi hòa, theo tên tiếng Việt rồi mã vùng và mã địa danh.');
+    setMessage(lastResults.length + ' địa danh có ít nhất một sở thích được chọn. Những nơi hợp với nhiều sở thích hơn được gợi ý trước.');
     renderResultCards();
     restorePendingReturnFocus(true);
   }
 
   /* Hai tầng gợi ý: khớp đủ mọi sở thích đã chọn đứng trước, khớp một phần sau.
-   * Chỉ dùng khi chọn từ 2 sở thích và cả hai tầng đều có kết quả; còn lại giữ lưới phẳng như cũ. */
-  var PARTIAL_PREVIEW = 8;
+   * Khi không có điểm khớp đủ, vẫn giới hạn các gợi ý khớp một phần. */
+  var PARTIAL_PREVIEW = 6;
   var partialExpanded = false;
 
   function tieredPlacement() {
     var groups = core.groupByMatchTier(lastResults || [], (lastSubmitted && lastSubmitted.selectedInterests) || []);
-    var useTiers = groups.selectedCount > 1 && groups.full.length > 0 && groups.partial.length > 0;
+    var useTiers = groups.selectedCount > 1 && groups.partial.length > 0;
     return { groups: groups, useTiers: useTiers };
   }
 
@@ -391,12 +397,18 @@
       return;
     }
     var groups = placement.groups;
-    var nodes = [fullWidthNote('Khớp đủ sở thích đã chọn (' + groups.full.length + ')', 'personal-tier-title')];
+    var nodes = [fullWidthNote(groups.full.length
+      ? 'Khớp đủ sở thích đã chọn (' + groups.full.length + ')'
+      : 'Chưa có nơi nào hợp đủ mọi sở thích. Bạn có thể thử những gợi ý gần nhất bên dưới.', 'personal-tier-title')];
     groups.full.forEach(function (place) { nodes.push(makePlaceCard(place, true)); });
     nodes.push(fullWidthNote('Khớp một phần sở thích đã chọn (' + groups.partial.length + ')', 'personal-tier-title personal-tier-title--partial'));
+    var hiddenCards = [];
     groups.partial.forEach(function (place, index) {
       var card = makePlaceCard(place, true);
-      if (index >= PARTIAL_PREVIEW) card.hidden = true;
+      if (index >= PARTIAL_PREVIEW) {
+        hiddenCards.push(card);
+        if (pendingReturnFocus && pendingReturnFocus.placeKey === place.key) partialExpanded = true;
+      }
       nodes.push(card);
     });
     if (groups.partial.length > PARTIAL_PREVIEW) {
@@ -404,17 +416,15 @@
       var more = document.createElement('button');
       more.type = 'button';
       more.className = 'personal-tier-more';
-      more.setAttribute('aria-expanded', 'false');
-      more.textContent = 'Xem thêm ' + hiddenCount + ' điểm khớp một phần';
+      function syncPartialCards() {
+        hiddenCards.forEach(function (card) { card.hidden = !partialExpanded; });
+        more.setAttribute('aria-expanded', String(partialExpanded));
+        more.textContent = partialExpanded ? 'Thu gọn danh sách' : 'Xem thêm ' + hiddenCount + ' điểm khớp một phần';
+      }
+      syncPartialCards();
       more.addEventListener('click', function () {
         partialExpanded = !partialExpanded;
-        groups.partial.forEach(function (place, index) {
-          if (index < PARTIAL_PREVIEW) return;
-          var card = resultsGrid.querySelector('.personal-card[data-place-key="' + place.key + '"]');
-          if (card) card.hidden = !partialExpanded;
-        });
-        more.setAttribute('aria-expanded', partialExpanded ? 'true' : 'false');
-        more.textContent = partialExpanded ? 'Thu gọn danh sách' : 'Xem thêm ' + hiddenCount + ' điểm khớp một phần';
+        syncPartialCards();
       });
       nodes.push(more);
     }

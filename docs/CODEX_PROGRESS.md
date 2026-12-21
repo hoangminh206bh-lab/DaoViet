@@ -35,3 +35,7 @@ Kiểm tra cấu trúc ghi công và kích thước 39 + 21 ảnh địa danh qu
 - Dịch thêm nhãn, chú thích 3D, gợi ý trang chủ, điểm tiếp theo ven biển, biểu mẫu và hướng dẫn planner. Đổi câu kỹ thuật thành hướng dẫn kiểm tra lối vào, tuyến đường và giá. Giữ nguyên phép tính.
 - qa-language-navigation.cjs kiểm 404 mô phỏng, không mất state/nội dung liên hệ, tính hợp lệ biểu mẫu và đổi tiếng sau tạo lịch, kể cả trở về vi. QA planner-state, coastal, featured, stage-pages, check-page-meta và các kiểm tra planner đạt. Chưa xác nhận toàn bộ nội dung dài trong mục mở rộng (đặc biệt giá Datanla, mẹo và ghi chú nguồn).
 - Tiếp theo giai đoạn 4, bảo vệ bản nháp, chuyển ngày, giờ ghé và chia sẻ.
+
+## Giai đoạn 4a · gợi ý
+- Mốc trước bước này fe600fd. Khi không nơi nào khớp toàn bộ, trước đây danh sách phẳng có thể hiện cả 39 địa danh. Nay chỉ hiện 6 gợi ý khớp một phần trước, có nút xem thêm, khôi phục thẻ đã mở và thêm thẳng vào lịch từ gợi ý hoặc yêu thích. Bỏ mô tả mã nội bộ. Bảo toàn thứ tự xếp hạng và lý do từng nơi.
+- qa-trip-workflow.cjs đã chọn cả 7 sở thích, mở rộng danh sách rồi thêm điểm ở 360 và 1366 px. 189 tổ hợp, kiểm tra lịch sử, thẻ và hồi quy trình duyệt 5 ngôn ngữ đạt.

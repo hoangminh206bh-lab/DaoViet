@@ -252,32 +252,32 @@
     en: [
       [/^Sở thích khớp \((\d+)\)$/, 'Matching interests ($1)'],
       [/^Mở bản đồ ảnh (.+)$/, 'Open the $1 photo map'],
-      [/^(\d+) địa danh có ít nhất một sở thích được chọn\. Sắp xếp theo số sở thích khớp giảm dần; khi hòa, theo tên tiếng Việt rồi mã vùng và mã địa danh\.$/,
-        '$1 places share at least one selected interest. Sorted by the number of matching interests, then by Vietnamese name, region code and place code.'],
+      [/^(\d+) địa danh có ít nhất một sở thích được chọn\. Những nơi hợp với nhiều sở thích hơn được gợi ý trước\.$/,
+        '$1 places share at least one selected interest. Places matching more interests appear first.'],
       [/^Chưa có địa danh nào trong (.+) được gắn với (.+)\. Thử đổi vùng đất hoặc chỉnh sở thích\.$/,
         'No place in $1 is linked to $2. Try another destination or adjust your interests.']
     ],
     'zh-Hans': [
       [/^Sở thích khớp \((\d+)\)$/, '符合的兴趣（$1）'],
       [/^Mở bản đồ ảnh (.+)$/, '打开$1图片地图'],
-      [/^(\d+) địa danh có ít nhất một sở thích được chọn\. Sắp xếp theo số sở thích khớp giảm dần; khi hòa, theo tên tiếng Việt rồi mã vùng và mã địa danh\.$/,
-        '$1 个地点至少符合一个所选兴趣。按符合兴趣数量从多到少排序，数量相同时按越南语名称、地区代码和地点代码排序。'],
+      [/^(\d+) địa danh có ít nhất một sở thích được chọn\. Những nơi hợp với nhiều sở thích hơn được gợi ý trước\.$/,
+        '$1 个地点至少符合一个所选兴趣。匹配更多兴趣的地点会优先显示。'],
       [/^Chưa có địa danh nào trong (.+) được gắn với (.+)\. Thử đổi vùng đất hoặc chỉnh sở thích\.$/,
         '$1 中没有与 $2 相关的地点。请更换目的地或调整兴趣。']
     ],
     ko: [
       [/^Sở thích khớp \((\d+)\)$/, '일치하는 관심사 ($1)'],
       [/^Mở bản đồ ảnh (.+)$/, '$1 사진 지도 열기'],
-      [/^(\d+) địa danh có ít nhất một sở thích được chọn\. Sắp xếp theo số sở thích khớp giảm dần; khi hòa, theo tên tiếng Việt rồi mã vùng và mã địa danh\.$/,
-        '선택한 관심사가 하나 이상 일치하는 장소가 $1곳입니다. 일치하는 관심사 수가 많은 순으로, 같으면 베트남어 이름과 지역 코드, 장소 코드 순으로 정렬합니다.'],
+      [/^(\d+) địa danh có ít nhất một sở thích được chọn\. Những nơi hợp với nhiều sở thích hơn được gợi ý trước\.$/,
+        '선택한 관심사가 하나 이상 일치하는 장소가 $1곳입니다. 더 많은 관심사와 맞는 곳부터 보여 드려요.'],
       [/^Chưa có địa danh nào trong (.+) được gắn với (.+)\. Thử đổi vùng đất hoặc chỉnh sở thích\.$/,
         '$1에서 $2와 연결된 장소가 없습니다. 다른 목적지를 고르거나 관심사를 조정해 보세요.']
     ],
     ja: [
       [/^Sở thích khớp \((\d+)\)$/, '一致する興味（$1）'],
       [/^Mở bản đồ ảnh (.+)$/, '$1の写真マップを開く'],
-      [/^(\d+) địa danh có ít nhất một sở thích được chọn\. Sắp xếp theo số sở thích khớp giảm dần; khi hòa, theo tên tiếng Việt rồi mã vùng và mã địa danh\.$/,
-        '選んだ興味に1つ以上当てはまる場所が$1か所あります。一致する興味の数が多い順、同じ場合はベトナム語名・地域コード・場所コードの順に並べています。'],
+      [/^(\d+) địa danh có ít nhất một sở thích được chọn\. Những nơi hợp với nhiều sở thích hơn được gợi ý trước\.$/,
+        '選んだ興味に1つ以上当てはまる場所が$1か所あります。興味に多く当てはまる場所から表示します。'],
       [/^Chưa có địa danh nào trong (.+) được gắn với (.+)\. Thử đổi vùng đất hoặc chỉnh sở thích\.$/,
         '$1には$2に関連する場所がありません。目的地を変えるか、興味を調整してください。']
     ]
