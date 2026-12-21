@@ -246,13 +246,101 @@
       [/^Tổng các khoản đã có số liệu: (.+) · còn (\d+) mục chưa đủ số liệu\/đang rà soát$/, '数値のある項目の合計：$1 · 残り $2 件は数値未入力または確認中'],
     ]
   };
-  function byPattern(text) {
-    const list = PATTERNS[lang];
-    if (!list) return undefined;
+
+  /* Chuỗi sinh động của khối gợi ý sở thích (kết quả tìm, số đếm, thẻ gợi ý). */
+  const MORE_PATTERNS = {
+    en: [
+      [/^Sở thích khớp \((\d+)\)$/, 'Matching interests ($1)'],
+      [/^Mở bản đồ ảnh (.+)$/, 'Open the $1 photo map'],
+      [/^(\d+) địa danh có ít nhất một sở thích được chọn\. Sắp xếp theo số sở thích khớp giảm dần; khi hòa, theo tên tiếng Việt rồi mã vùng và mã địa danh\.$/,
+        '$1 places share at least one selected interest. Sorted by the number of matching interests, then by Vietnamese name, region code and place code.'],
+      [/^Chưa có địa danh nào trong (.+) được gắn với (.+)\. Thử đổi vùng đất hoặc chỉnh sở thích\.$/,
+        'No place in $1 is linked to $2. Try another destination or adjust your interests.']
+    ],
+    'zh-Hans': [
+      [/^Sở thích khớp \((\d+)\)$/, '符合的兴趣（$1）'],
+      [/^Mở bản đồ ảnh (.+)$/, '打开$1图片地图'],
+      [/^(\d+) địa danh có ít nhất một sở thích được chọn\. Sắp xếp theo số sở thích khớp giảm dần; khi hòa, theo tên tiếng Việt rồi mã vùng và mã địa danh\.$/,
+        '$1 个地点至少符合一个所选兴趣。按符合兴趣数量从多到少排序，数量相同时按越南语名称、地区代码和地点代码排序。'],
+      [/^Chưa có địa danh nào trong (.+) được gắn với (.+)\. Thử đổi vùng đất hoặc chỉnh sở thích\.$/,
+        '$1 中没有与 $2 相关的地点。请更换目的地或调整兴趣。']
+    ],
+    ko: [
+      [/^Sở thích khớp \((\d+)\)$/, '일치하는 관심사 ($1)'],
+      [/^Mở bản đồ ảnh (.+)$/, '$1 사진 지도 열기'],
+      [/^(\d+) địa danh có ít nhất một sở thích được chọn\. Sắp xếp theo số sở thích khớp giảm dần; khi hòa, theo tên tiếng Việt rồi mã vùng và mã địa danh\.$/,
+        '선택한 관심사가 하나 이상 일치하는 장소가 $1곳입니다. 일치하는 관심사 수가 많은 순으로, 같으면 베트남어 이름과 지역 코드, 장소 코드 순으로 정렬합니다.'],
+      [/^Chưa có địa danh nào trong (.+) được gắn với (.+)\. Thử đổi vùng đất hoặc chỉnh sở thích\.$/,
+        '$1에서 $2와 연결된 장소가 없습니다. 다른 목적지를 고르거나 관심사를 조정해 보세요.']
+    ],
+    ja: [
+      [/^Sở thích khớp \((\d+)\)$/, '一致する興味（$1）'],
+      [/^Mở bản đồ ảnh (.+)$/, '$1の写真マップを開く'],
+      [/^(\d+) địa danh có ít nhất một sở thích được chọn\. Sắp xếp theo số sở thích khớp giảm dần; khi hòa, theo tên tiếng Việt rồi mã vùng và mã địa danh\.$/,
+        '選んだ興味に1つ以上当てはまる場所が$1か所あります。一致する興味の数が多い順、同じ場合はベトナム語名・地域コード・場所コードの順に並べています。'],
+      [/^Chưa có địa danh nào trong (.+) được gắn với (.+)\. Thử đổi vùng đất hoặc chỉnh sở thích\.$/,
+        '$1には$2に関連する場所がありません。目的地を変えるか、興味を調整してください。']
+    ]
+  };
+
+  /* Bản dịch nội dung địa danh (data/place-content.js) tra theo nguyên câu, dựng
+     một lần cho mỗi ngôn ngữ để chuỗi do JavaScript sinh ra cũng dịch được. */
+  let placeCache = { lang: null, map: null };
+  function placeDict() {
+    const pack = window.DV_PLACE_CONTENT;
+    if (!pack) return null;
+    if (placeCache.lang === lang) return placeCache.map;
+    const map = new Map();
+    Object.keys(pack).forEach((id) => {
+      const dictForPlace = pack[id] && pack[id][lang];
+      if (!dictForPlace) return;
+      Object.keys(dictForPlace).forEach((key) => {
+        if (!map.has(key)) map.set(key, dictForPlace[key]);
+      });
+    });
+    placeCache = { lang: lang, map: map };
+    return map;
+  }
+
+  function dictLookup(source) {
+    if (!source) return undefined;
     const d = dict();
+    if (d[source] !== undefined) return d[source];
+    const map = placeDict();
+    if (map && map.has(source)) return map.get(source);
+    return undefined;
+  }
+
+  /* Một cụm có thể là tên riêng, "Tên · Vùng" hoặc danh sách sở thích ngăn bằng
+     dấu phẩy: dịch từng phần nếu từ điển có, phần nào không có thì giữ nguyên. */
+  function translateSegment(value) {
+    const direct = dictLookup(value);
+    if (direct !== undefined) return direct;
+    const separators = [' · ', ', '];
+    for (const sep of separators) {
+      const parts = value.split(sep);
+      if (parts.length < 2) continue;
+      let changed = false;
+      const mapped = parts.map((part) => {
+        const hit = dictLookup(part.trim());
+        if (hit === undefined) return part;
+        changed = true;
+        return hit;
+      });
+      if (changed) return mapped.join(sep);
+    }
+    return undefined;
+  }
+
+  function byPattern(text) {
+    const list = (PATTERNS[lang] || []).concat(MORE_PATTERNS[lang] || []);
+    if (!list.length) return undefined;
     /* Nhóm bắt được có thể là tên riêng ("Đà Lạt · 15 điểm dừng…"): dịch luôn
        phần tên nếu từ điển có, còn lại giữ nguyên. */
-    const fill = (g) => (d[g] !== undefined ? d[g] : g);
+    const fill = (g) => {
+      const hit = translateSegment(g);
+      return hit === undefined ? g : hit;
+    };
     for (const [re, out] of list) {
       const m = text.match(re);
       if (m) return out.replace(/\$(\d)/g, (w, i) => fill(m[Number(i)] || ''));
@@ -262,18 +350,19 @@
 
   /* Tra một chuỗi: đúng nguyên văn → mẫu có số → nhãn kèm số đếm ở cuối. */
   function lookup(source) {
-    const d = dict();
-    if (d[source] !== undefined) return d[source];
+    const exact = dictLookup(source);
+    if (exact !== undefined) return exact;
     // "12. Chợ đêm Đà Lạt": dịch phần sau số thứ tự, giữ nguyên số.
     const numbered = /^(\d+\.\s*)(\S.*)$/.exec(source);
     if (numbered) {
-      const inner = d[numbered[2]] !== undefined ? d[numbered[2]] : undefined;
+      const inner = translateSegment(numbered[2]);
       if (inner !== undefined) return numbered[1] + inner;
     }
     const pat = byPattern(source);
     if (pat !== undefined) return pat;
     const counted = /^(.+?)\s*\((\d+)\)$/.exec(source);
-    if (counted && d[counted[1]] !== undefined) return d[counted[1]] + ' (' + counted[2] + ')';
+    const countedLabel = counted ? translateSegment(counted[1]) : undefined;
+    if (counted && countedLabel !== undefined) return countedLabel + ' (' + counted[2] + ')';
     const stacked = /^(.+?)\n(\d+)$/.exec(source);
     if (stacked && d[stacked[1]] !== undefined) return d[stacked[1]] + '\n' + stacked[2];
     return undefined;

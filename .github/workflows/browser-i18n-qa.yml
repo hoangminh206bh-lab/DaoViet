@@ -25,3 +25,7 @@ jobs:
           DV_BASE_URL=http://127.0.0.1:4189/ node scripts/qa-featured-i18n.cjs
 
           DV_BASE_URL=http://127.0.0.1:4189/ node scripts/qa-planner-state-i18n.cjs
+
+          # Bấm chọn sở thích → Xem gợi ý, kiểm tra chuỗi sinh động ở 5 ngôn ngữ,
+          # nhánh khôi phục localStorage và nút "Bản đồ ảnh" ở khối Vũng Tàu.
+          DV_BASE_URL=http://127.0.0.1:4189/ node scripts/test-personalization-i18n-browser.cjs

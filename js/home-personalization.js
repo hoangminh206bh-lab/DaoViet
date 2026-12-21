@@ -103,7 +103,11 @@
         ? 'Trình duyệt đang chặn lưu trữ; lựa chọn chỉ được giữ tạm trong phiên này.'
         : 'Trình duyệt đang chặn lưu trữ; thay đổi chỉ được giữ tạm trong phiên này.';
     }
-    saveStatus.textContent = prefix ? prefix + ' ' + message : message;
+    // Hai nút chữ riêng để bộ dịch giao diện dịch được từng câu ("Đã khôi phục
+    // lựa chọn." + "Đã lưu trên trình duyệt này.") thay vì một câu ghép không có trong từ điển.
+    saveStatus.replaceChildren();
+    if (prefix) saveStatus.appendChild(document.createTextNode(prefix + ' '));
+    saveStatus.appendChild(document.createTextNode(message));
   }
 
   function buildControls() {
