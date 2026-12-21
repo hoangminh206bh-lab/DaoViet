@@ -1,0 +1,26 @@
+name: Independent UX audit (21 Dec)
+on:
+  push:
+    branches: [qa/ux-sitemap-20261221]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        script: [qa-site-browser.cjs, qa-coastal-browser.cjs, qa-dalat-3d-browser.cjs, qa-accessibility-browser.cjs]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false playwright axe-core
+      - run: npx playwright install --with-deps chromium
+      - name: Run browser audit
+        run: |
+          python3 -m http.server 4189 --bind 127.0.0.1 > /tmp/dv-http.log 2>&1 &
+          for i in {1..30}; do curl -fsS http://127.0.0.1:4189/index.html >/dev/null && break; sleep 1; done
+          DV_BASE_URL=http://127.0.0.1:4189/ AXE_REPORT_ONLY=1 node scripts/${{ matrix.script }}
