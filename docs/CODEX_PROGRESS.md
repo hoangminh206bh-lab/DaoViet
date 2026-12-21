@@ -68,3 +68,6 @@ Kiểm tra cấu trúc ghi công và kích thước 39 + 21 ảnh địa danh qu
 ## Kiểm tra bổ sung giai đoạn 6
 - Mốc trước bước này 8716e8b. Đã tái sử dụng bản dịch trong data/place-content.js cho hướng dẫn khi mở lịch bằng ngôn ngữ khác, tách nội dung nguồn khỏi nhãn, dịch 38 gợi ý thời điểm của 39 nơi cùng nhãn giá Datanla, giữ riêng chữ do người dùng gõ khi in. Ngày lịch dùng ngôn ngữ đang chọn.
 - Đã khôi phục phiên, kiểm tra lại main, diff và nhật ký. Sửa bộ kiểm thử dùng đúng id itinerary-date-label. qa-language-navigation, qa-trip-workflow, qa-planner-state-i18n và check-trip-planner-integration đạt. Đã kiểm tra quay về tiếng Việt, giữ giờ, ghi chú trùng từ trong từ điển, ngày và nội dung in. Chưa xác nhận thủ công mọi biến thể thông báo động, chi phí và tài liệu nguồn.
+
+## Đóng gói nghiệm thu
+- Mốc trước bước này 2d68220. Đổi tham số bộ nhớ đệm cho CSS, JS và từ điển đã thay đổi, sinh lại từ mẫu bằng build-destinations.cjs. Bộ chụp chờ lớp mở đầu 3D thật sự ẩn. Đã kiểm tra lại metadata, tích hợp, dữ liệu dự phòng, hotfix và hero. stage-pages.py đóng gói 201 tệp, 46 URL và 1.641 tham chiếu. Tiếp theo vòng 3 tại /DaoViet/.

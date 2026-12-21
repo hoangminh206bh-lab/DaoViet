@@ -51,7 +51,10 @@ const problems = [];
       if (process.env.DV_SHOTS && [390, 1366].includes(width)) {
         fs.mkdirSync(process.env.DV_SHOTS, { recursive: true });
         const name = (path || 'index.html').replaceAll('/', '-').replace('.html', '');
-        if (path === 'dalat-3d.html') await page.waitForSelector('#loader.done', { state: 'attached' });
+        if (path === 'dalat-3d.html') {
+          await page.waitForSelector('#loader.done', { state: 'attached' });
+          await page.waitForSelector('#loader', { state: 'hidden' });
+        }
         await page.screenshot({ path: process.env.DV_SHOTS + '/' + width + '-' + name + '.jpg', quality: 84 });
       }
       const info = await page.evaluate(() => ({
