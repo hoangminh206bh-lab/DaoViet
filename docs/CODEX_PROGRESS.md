@@ -1,0 +1,25 @@
+# Dạo Việt · Bàn giao codex/platform
+
+## Mốc và vòng kiểm tra 1 (trước sửa)
+- Nền ổn định gần nhất là `65c595b08240dc8894720e6751d3cefcc73a6a98`, trùng origin/main, backup/pre-codex-20261221 và Pages build (GitHub API, PR #48 đã gộp). Không có PR mở lúc bắt đầu. Issue #39 mở, V6 thử riêng. Proxy từ chối kết nối trực tiếp github.io và baotang.longdinhtea.com (403 CONNECT), chưa kết luận về HTTP 503 tại nguồn.
+- Đã chạy toàn bộ scripts/check-*, test-*, qa-* bằng Node 24, Chromium + Playwright, axe-core và stage-pages.py. Kiểm tra dữ liệu, 39 địa danh, 15 điểm 3D, bộ lọc, tour có/không WebGL, 49 ca ghim/khung nhìn, lịch sử, yêu thích, 189 tổ hợp, planner, 46 URL × 5 ngôn ngữ chạy được. 28 phát hiện chuỗi thuộc tiêu đề tài liệu nguồn. Xem lại ảnh đầu trang desktop. Chưa chứng minh vị trí địa lý thực bằng thử nghiệm DOM.
+
+### Lỗi xác minh cần sửa
+1. stage-pages.py dừng vì danh sách phát hành cũ. Thiếu 404, manifest và biểu tượng, đếm 15+8 thay vì 23+16. _config.yml chưa loại dữ liệu đầu vào, tệp tạm và ảnh thử.
+2. axe báo label-content-name-mismatch ở 390 và 1440 px. Số ghim Vũng Tàu, số chương ven biển và nhãn planner không có trong tên trợ năng. Bộ sinh planner còn sinh dấu nháy thừa ở liên kết về trang chủ.
+3. 404 chỉ tiếng Việt, tài nguyên tương đối trỏ sai khi truy cập URL sâu. Planner còn thuật ngữ nội bộ trong chuỗi bản đồ. Kiểm tra thêm các trạng thái sau tương tác.
+4. Bộ kiểm tra planner còn báo cáo 35 địa danh dù dữ liệu đã tăng. Cần đối chiếu phạm vi thật.
+
+### Nguồn ảnh
+Kiểm tra cấu trúc ghi công và kích thước 39 + 21 ảnh địa danh qua check-image-licenses.cjs, đối chiếu PHOTO-SOURCES.md và Nguon-Anh-Ban-Do-Vung-Tau.md. Không thấy nhãn nguồn “Chưa xác định” trong bộ ảnh địa danh đã kiểm. Chưa xác minh độc lập mọi giấy phép. Ba nơi Chợ Xóm Lưới, Aqua Adventure, Bảo tàng Trà Long Đỉnh chỉ dẫn nguồn. Tám tệp thử có sẵn thiếu hồ sơ quyền, không dùng trên site và không tự xác nhận quyền. Danh sách sau thuộc lịch sử kho, loại khỏi Pages trong bước sửa.
+
+- image-search/ch-x-m-l-i-v-ng-t-u-h-i-s-n-1.webp
+- image-search/ch-x-m-l-i-v-ng-t-u-h-i-s-n-2.jpg
+- image-search/ch-x-m-l-i-v-ng-t-u-h-i-s-n-3.jpg
+- image-search/ch-x-m-l-i-v-ng-t-u-h-i-s-n-4.jpg
+- image-search/ch-x-m-l-i-v-ng-t-u-h-i-s-n-5.jpg
+- image-search/sun-world-vung-tau-aqua-adventure-water--1.webp
+- image-search/sun-world-vung-tau-aqua-adventure-water--2.jpg
+- image-search/sun-world-vung-tau-aqua-adventure-water--3.jpg
+
+Đang làm giai đoạn 1. Tiếp theo kiểm tra lại bản đóng gói, đa ngôn ngữ, planner, tour và bản đồ, bố cục, hiệu năng, cổng dữ liệu hai vùng và V6, nghiệm thu toàn site. Không đổi ID, ghim hay nhánh sao lưu.
