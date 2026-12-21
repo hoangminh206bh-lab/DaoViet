@@ -102,7 +102,8 @@ window.DA_LAT_DETAILS = [
     "id": "lamvien",
     "stop": "lm-2",
     "groups": [
-      "culture"
+      "culture",
+      "urban"
     ],
     "name": "Quảng trường Lâm Viên",
     "category": "KIẾN TRÚC BÊN HỒ",
@@ -1641,7 +1642,8 @@ window.DA_LAT_DETAILS = [
     "stop": "lm-20",
     "tour": false,
     "groups": [
-      "nature"
+      "nature",
+      "urban"
     ],
     "name": "Hồ Than Thở",
     "category": "HỒ VÀ RỪNG THÔNG PHÍA ĐÔNG",
@@ -1906,8 +1908,8 @@ window.GROUPS = [
   },
   {
     id: 'urban', name: 'Dạo phố và không gian ven hồ',
-    description: 'Một điểm dạo giữa trung tâm, nơi mặt nước và nhịp phố cùng hiện diện.',
-    landmarks: ['xuanhuong']
+    description: 'Ba điểm dạo ven hồ và quảng trường: mặt nước, hàng cây và nhịp phố cùng hiện diện.',
+    landmarks: ['xuanhuong', 'lamvien', 'ho-than-tho']
   },
   {
     id: 'food', name: 'Ẩm thực và chợ đêm',
