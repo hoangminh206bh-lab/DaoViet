@@ -29,3 +29,9 @@ Kiểm tra cấu trúc ghi công và kích thước 39 + 21 ảnh địa danh qu
 - Sửa liên kết planner mất #vung-dat, kiểm đủ 39 đích thêm điểm, sửa tra cứu nhãn xuống dòng dùng biến ngoài phạm vi. Đã chạy lại kiểm tra tạo lịch, tích hợp, stage3, ảnh và bản đồ di động.
 - Đổi nhãn ghim lấy số và tên từ nội dung, giữ tên khi CSS ẩn trên di động. Sửa tên liên kết chương và nút planner. axe kiểm riêng 3 trang ở desktop và ghim ở 390 px hết lỗi tên đã nêu sau khi thêm khoảng trắng giữa số và tên. Sẽ chạy lại toàn bộ axe ở vòng nghiệm thu.
 - Tiếp theo xử lý 404 và phần dịch còn thiếu khi mở các mục thu gọn trong planner. Mốc kiểm toán b90cf6d.
+
+## Giai đoạn 6 · điều hướng và bản dịch
+- Mốc trước bước này 6894271. Tái hiện và sửa mất history.state khi đổi tiếng, mô tả trang không khôi phục, placeholder liên hệ và bộ tải trước của Chromium gọi sai 4 tài nguyên ở URL 404 sâu. Trang lỗi dùng base của dự án Pages và bộ chọn chung. Không sửa đường gửi thư.
+- Dịch thêm nhãn, chú thích 3D, gợi ý trang chủ, điểm tiếp theo ven biển, biểu mẫu và hướng dẫn planner. Đổi câu kỹ thuật thành hướng dẫn kiểm tra lối vào, tuyến đường và giá. Giữ nguyên phép tính.
+- qa-language-navigation.cjs kiểm 404 mô phỏng, không mất state/nội dung liên hệ, tính hợp lệ biểu mẫu và đổi tiếng sau tạo lịch, kể cả trở về vi. QA planner-state, coastal, featured, stage-pages, check-page-meta và các kiểm tra planner đạt. Chưa xác nhận toàn bộ nội dung dài trong mục mở rộng (đặc biệt giá Datanla, mẹo và ghi chú nguồn).
+- Tiếp theo giai đoạn 4, bảo vệ bản nháp, chuyển ngày, giờ ghé và chia sẻ.

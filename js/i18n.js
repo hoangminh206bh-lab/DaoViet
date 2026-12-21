@@ -332,6 +332,22 @@
     return undefined;
   }
 
+  // Planner messages with variable stops and counts. Only translate interface text.
+  const plannerPatterns = [
+    [/^Tìm phòng ở (.+) trên Booking\.com ↗$/, 'Find rooms in $1 on Booking.com ↗', 'Booking.comで$1の宿を探す ↗', 'Booking.com에서 $1 숙소 찾기 ↗', '在 Booking.com 查找$1住宿 ↗'],
+    [/^Tìm khu vực quanh (.+) trên Booking\.com ↗$/, 'Search near $1 on Booking.com ↗', 'Booking.comで$1周辺を検索 ↗', 'Booking.com에서 $1 주변 검색 ↗', '在 Booking.com 搜索$1附近 ↗'],
+    [/^＋ Thêm Ngày (\d+)$/, '＋ Add to day $1', '＋ $1日目に追加', '＋ $1일차에 추가', '＋ 添加到第$1天'],
+    [/^Đã thêm · Ngày (\d+)$/, 'Added · Day $1', '追加済み · $1日目', '추가됨 · $1일차', '已添加 · 第$1天'],
+    [/^(\d+) \/ (\d+) điểm trong bộ lọc$/, '$1 / $2 places match', '$2件中$1件が一致', '$2곳 중 $1곳 일치', '符合条件：$1 / $2'],
+    [/^Nhập số người lớn và trẻ em theo hạng giá; tổng số được tính không vượt quá (\d+) khách trong chuyến đi\.$/, 'Enter adults and children by fare, up to $1 in total.', '券種別に大人と子供の人数を入力してください（計$1名まで）。', '요금별 성인과 어린이 수를 입력하세요. 최대 $1명입니다.', '按票种输入成人及儿童人数，合计不超过$1人。'],
+    [/^(.+) · vị trí tham khảo theo nguồn · dùng cho ước tính chim bay sơ bộ, không phải lối vào\/đường đi chính xác$/, '$1 · Approximate position for straight-line estimates only. Check access.', '$1 · 直線距離の目安です。入口をご確認ください。', '$1 · 직선거리 계산용 참고 위치입니다. 입구를 확인하세요.', '$1 · 仅供估算直线距离，请核实入口。'],
+    [/^Dạo Việt ước tính tại điểm: ([\d–]+) phút · (.+)\. Không gồm đường đi, chờ lượt hoặc ăn uống\.$/, 'Allow $1 min on site · $2. Excludes travel, queues and meals.', '滞在目安$1分 · $2。移動、待ち時間、食事を除きます。', '예상 체류 $1분 · $2. 이동, 대기, 식사 제외.', '预计停留$1分钟 · $2。不含交通、排队和用餐。'],
+    [/^Tổng thời gian tham quan tại điểm ước tính: ([\d,–.]+) giờ cho (\d+\/\d+) điểm\. Ước tính Dạo Việt; chưa gồm di chuyển, ăn uống, nghỉ, xếp hàng hoặc thời tiết\.$/, 'Estimated visits: $1 h for $2 stops. Allow extra time for travel, meals, rest, queues and weather.', '滞在目安：$2か所で$1時間。移動、食事、休憩、待ち時間、天候の影響は別です。', '$2곳 예상 체류 $1시간. 이동, 식사, 휴식, 대기, 날씨는 별도입니다.', '预计$2站共停留$1小时。请另留交通、用餐、休息、排队及天气影响的时间。'],
+    [/^Đã gợi ý lịch (\d+) ngày: giữ (\d+) điểm tự chọn\/đã khoá, thêm (\d+) gợi ý\. (\d+) địa danh chưa xếp vì nhịp\/ngày, thời lượng hoặc lựa chọn vùng\. Cụm gần dùng pin tham khảo; không tính đường bộ hay thời gian di chuyển\.$/, 'Suggestion for $1 days: kept $2, added $3. $4 places left out based on pace, duration or region. Travel time and routes excluded.', '$1日間の提案：$2件を維持、$3件を追加。ペース・日程・地域により$4件は未配置。移動時間・経路は含みません。', '$1일 일정: $2곳 유지, $3곳 추가. 속도, 기간, 지역에 따라 $4곳 제외. 경로와 이동 시간은 별도입니다.', '$1天建议：保留$2站，新增$3站。因节奏、时长或地区未排入$4处。不含路线和交通时间。'],
+    [/^Gợi ý tìm quanh cụm (.+): các pin tham khảo nằm trong ngưỡng 5 km đường thẳng quanh (.+)\. Đây chỉ là ước tính theo đường thẳng, không xác nhận đường bộ, cổng vào hay chỗ nghỉ\.$/, 'Search near $1. Pins are within 5 km of $2 in a straight line. Check routes, entrances and stays.', '$1周辺を検索。$2から直線5km以内です。経路、入口、宿を確認してください。', '$1 주변 검색. $2에서 직선 5km 이내입니다. 도로, 입구, 숙소를 확인하세요.', '搜索$1附近。距$2直线5公里以内，请核实路线、入口和住宿。'],
+    [/^(?:Gợi ý · )?Gần (.+) · cụm (\d+) điểm$/, 'Near $1 · $2 stops', '$1周辺 · $2か所', '$1 근처 · $2곳', '$1附近 · $2站']
+  ];
+
   function byPattern(text) {
     const list = (PATTERNS[lang] || []).concat(MORE_PATTERNS[lang] || []);
     if (!list.length) return undefined;
@@ -341,6 +357,13 @@
       const hit = translateSegment(g);
       return hit === undefined ? g : hit;
     };
+    const column = ['en', 'ja', 'ko', 'zh-Hans'].indexOf(lang) + 1;
+    if (column && document.getElementById('trip-planner')) {
+      for (const row of plannerPatterns) {
+        const match = text.match(row[0]);
+        if (match) return row[column].replace(/\$(\d)/g, (_, i) => fill(match[i]));
+      }
+    }
     for (const [re, out] of list) {
       const m = text.match(re);
       if (m) return out.replace(/\$(\d)/g, (w, i) => fill(m[Number(i)] || ''));
@@ -357,6 +380,11 @@
     if (numbered) {
       const inner = translateSegment(numbered[2]);
       if (inner !== undefined) return numbered[1] + inner;
+    }
+    if (source.includes(' · ')) {
+      const parts = source.split(' · ');
+      const mapped = parts.map(part => dictLookup(part));
+      if (mapped.every(part => part !== undefined)) return mapped.join(' · ');
     }
     const pat = byPattern(source);
     if (pat !== undefined) return pat;
@@ -385,7 +413,7 @@
     const raw = node.nodeValue;
     if (!raw) return;
     const trimmed = raw.trim();
-    if (!trimmed || trimmed.length > 240) return;
+    if (!trimmed || trimmed.length > 600) return;
     const hit = lookup(trimmed);
     if (hit === undefined) return;
     if (!textOrigin.has(node)) textOrigin.set(node, raw);
@@ -402,7 +430,7 @@
       const value = el.getAttribute && el.getAttribute(attr);
       if (!value) return;
       const hit = lookup(value.trim());
-      if (hit === undefined) return;
+      if (hit === undefined || hit === value) return;
       let box = attrOrigin.get(el);
       if (!box) { box = {}; attrOrigin.set(el, box); }
       if (!(attr in box)) box[attr] = value;
@@ -412,6 +440,7 @@
 
   function walk(root) {
     if (!root) return;
+    if (root.parentElement?.closest('[data-dv-raw], pre, textarea, [contenteditable]')) return;
     if (root.nodeType === 3) { translateText(root); return; }
     if (root.nodeType !== 1 && root.nodeType !== 9 && root.nodeType !== 11) return;
     if (root.nodeType === 1) {
@@ -459,6 +488,11 @@
   function restore() {
     // Trả toàn bộ câu đã dịch về tiếng Việt trước khi đổi ngôn ngữ.
     const doc = document;
+    const description = doc.querySelector('meta[name="description"]');
+    if (description && attrOrigin.has(description)) {
+      description.content = attrOrigin.get(description).content;
+      attrOrigin.delete(description);
+    }
     const walker = doc.createTreeWalker(doc.body || doc.documentElement, NodeFilter.SHOW_TEXT, null);
     let node = walker.nextNode();
     while (node) {
@@ -533,7 +567,10 @@
       if (desc) {
         const value = desc.getAttribute('content') || '';
         const hit = dict()[value.trim()];
-        if (hit !== undefined) desc.setAttribute('content', hit);
+        if (hit !== undefined) {
+          attrOrigin.set(desc, { content: value });
+          desc.content = hit;
+        }
       }
     } else if (titleOrigin.value !== null) {
       document.title = titleOrigin.value;
@@ -579,7 +616,7 @@
       const url = new URL(location.href);
       if (value === 'vi') url.searchParams.delete('lang');
       else url.searchParams.set('lang', value);
-      history.replaceState(null, '', url.href);
+      history.replaceState(history.state, '', url.href);
       apply(value);
     });
     label.append(icon, select);
@@ -596,7 +633,7 @@
         record.addedNodes.forEach((node) => {
           if (node.nodeType === 1 || node.nodeType === 3) walk(node);
         });
-        if (record.type === 'characterData' && record.target.nodeType === 3) translateText(record.target);
+        if (record.type === 'characterData') walk(record.target);
         if (record.type === 'attributes' && record.target.nodeType === 1) translateAttrs(record.target);
       });
       applying = false;

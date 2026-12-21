@@ -1,0 +1,58 @@
+/* Run against a static server. Simulate Pages returning 404.html at a nested URL. */
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+const base = new URL(process.env.DV_BASE_URL || 'http://127.0.0.1:4189/');
+const languages = ['en', 'ja', 'ko', 'zh-Hans', 'vi'];
+
+(async () => {
+  const browser = await chromium.launch({ executablePath: process.env.CHROME_BIN || undefined, args: ['--no-sandbox'] });
+  try {
+    const page = await browser.newPage({ viewport: { width: 320, height: 780 }, reducedMotion: 'reduce' });
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    page.on('response', res => {
+      if (res.url().startsWith(base.origin) && !res.request().isNavigationRequest() && res.status() >= 400) errors.push(res.url());
+    });
+    const missing = new URL('/DaoViet/dia-danh/dalat/missing?lang=en', base);
+    await page.route('**/*', route => {
+      const url = new URL(route.request().url());
+      if (url.origin !== base.origin) return route.abort();
+      if (url.href === missing.href) return route.fulfill({ path: '404.html', status: 404, contentType: 'text/html' });
+      return route.continue({ url: new URL(url.pathname.replace(/^\/DaoViet\//, '') + url.search, base).href });
+    });
+    assert.equal((await page.goto(missing.href)).status(), 404);
+    assert.equal(await page.title(), 'Page not found · Dạo Việt');
+    assert.equal(new URL(await page.locator('.brand').evaluate(a => a.href)).pathname, '/DaoViet/index.html');
+    await page.evaluate(() => history.replaceState({ stop: 7 }, '', location.href));
+    const switcher = page.locator('#dv-language-select');
+    for (const language of languages) {
+      await switcher.selectOption(language);
+      assert.equal(await page.evaluate(() => history.state.stop), 7);
+      assert.equal(await page.evaluate(() => document.documentElement.lang), language);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
+      assert.equal((await page.locator('h1').innerText()).includes('Trang này'), language === 'vi');
+    }
+    assert.match(await page.locator('meta[name=description]').getAttribute('content'), /^Đường dẫn/);
+    await page.goto(new URL('lienhe.html', base).href);
+    const message = page.locator('#contact-message');
+    const placeholder = await message.getAttribute('placeholder');
+    await message.fill('Đà Lạt');
+    for (const language of languages) {
+      await switcher.selectOption(language);
+      assert.equal(await message.inputValue(), 'Đà Lạt');
+      assert.equal(await message.getAttribute('placeholder') === placeholder, language === 'vi');
+    }
+    assert.equal(await page.locator('form').first().evaluate(f => f.checkValidity()), false);
+    await page.goto(new URL('lap-ke-hoach.html', base).href);
+    await page.click('#generate-itinerary');
+    await page.waitForSelector('.stop-main');
+    for (const language of languages) {
+      await switcher.selectOption(language);
+      assert.equal((await page.locator('#measure-route').textContent()).includes('Đo khoảng'), language === 'vi');
+      assert.equal((await page.locator('#interest-options').textContent()).includes('Chụp ảnh'), language === 'vi');
+      assert.doesNotMatch(await page.locator('main').textContent(), /source-backed|heuristic|Haversine|Prototype/);
+    }
+    assert.deepEqual(errors, []);
+    console.log('PASS nested Pages 404, history, contact fields, expanded planner labels and Vietnamese return');
+  } finally { await browser.close(); }
+})().catch(error => { console.error(error); process.exitCode = 1; });

@@ -200,7 +200,7 @@
                   <a class="external-search-link" id="hotel-search" href="https://www.google.com/maps/" target="_blank" rel="noopener noreferrer">Tìm chỗ nghỉ trên Google Maps <span aria-hidden="true">↗</span></a>
                   <a class="external-search-link external-search-secondary" id="booking-search" href="https://www.booking.com/" target="_blank" rel="noopener noreferrer">Tìm phòng trên Booking.com <span aria-hidden="true">↗</span></a>
                 </div>
-                <p class="field-hint">Maps tìm quanh tên điểm/cụm; Booking.com dùng tên điểm neo. Đây là gợi ý chim bay, không phải khu vực đường bộ đã xác nhận. Không có tên khách sạn, giá, đánh giá hoặc phòng trống trong Dạo Việt; ngày và số khách cần chọn ở dịch vụ ngoài.</p>
+                <p class="field-hint">Tìm quanh địa danh trên Maps hoặc Booking.com. Không có tên khách sạn, giá, đánh giá hoặc phòng trống trên Dạo Việt. Kiểm tra đường đi, ngày ở, số khách, giá và phòng trống tại dịch vụ bạn chọn.</p>
               </section>
               <label class="field-label day-note-label" for="day-lodging">Chỗ nghỉ bạn đã chọn / điểm xuất phát hôm nay <span class="field-optional">tuỳ chọn</span></label>
               <div class="lodging-origin-row"><input class="text-input" id="day-lodging" type="text" maxlength="180" autocomplete="off" placeholder="Nhập tên hoặc địa chỉ bạn tự xác nhận"><button class="button button-outline button-small" id="start-day-from-lodging" type="button" disabled>Mở chặng tới điểm đầu</button></div>
@@ -217,10 +217,10 @@
               <label class="route-waypoints-label" for="route-waypoints">Đi qua (tuỳ chọn, chọn nhiều điểm trong ngày)</label>
               <select class="text-input route-waypoints" id="route-waypoints" multiple size="3" aria-describedby="route-waypoints-hint"></select>
               <p class="field-hint" id="route-waypoints-hint">Giữ Ctrl (Windows/Linux) hoặc Command (Mac) để chọn nhiều điểm. Thứ tự trên lịch vẫn do bạn tự sắp xếp.</p>
-              <div class="route-actions"><button type="button" class="button button-primary button-small" id="measure-route">Đo chim bay</button><button type="button" class="button button-outline button-small" id="auto-order-stops">Gợi ý thứ tự sơ bộ</button><button type="button" class="button button-outline button-small" id="open-route-map" disabled>Mở Google Maps</button></div>
-              <p class="route-result" id="route-result" role="status" aria-live="polite">Chưa đo chặng. Vị trí source-backed được dùng cho ước tính chim bay sơ bộ; không khẳng định đường bộ, thời gian lái xe hoặc lối vào chính xác.</p>
+              <div class="route-actions"><button type="button" class="button button-primary button-small" id="measure-route">Đo khoảng cách thẳng</button><button type="button" class="button button-outline button-small" id="auto-order-stops">Gợi ý thứ tự sơ bộ</button><button type="button" class="button button-outline button-small" id="open-route-map" disabled>Mở Google Maps</button></div>
+              <p class="route-result" id="route-result" role="status" aria-live="polite">Chưa đo chặng. Vị trí tham khảo được dùng cho ước tính đường thẳng sơ bộ; không khẳng định đường bộ, thời gian lái xe hoặc lối vào chính xác.</p>
               <div class="route-suggestion" id="route-suggestion" hidden><p id="route-suggestion-text"></p><button type="button" class="button button-outline button-small" id="apply-route-suggestion">Áp dụng thứ tự sơ bộ</button></div>
-              <p class="field-hint">Khoảng cách là Haversine giữa các tọa độ tham khảo; gợi ý thứ tự là heuristic và giữ điểm đầu hiện tại. Không phải quãng đường bộ hoặc thời gian lái xe, không xác nhận lối vào. Link Maps dùng tên điểm, không dùng pin source-backed, và giới hạn 3 điểm qua ở cấu hình này.</p>
+              <p class="field-hint">Gợi ý giữ nguyên điểm đầu và dựa trên khoảng cách thẳng. Hãy kiểm tra đường đi, thời gian và cổng vào trên Maps. Mỗi liên kết dùng tên địa danh và tối đa 3 điểm trung gian.</p>
             </section>
             </details>
             <div class="itinerary-actions" aria-label="Chia sẻ và xuất hành trình">
@@ -261,13 +261,13 @@
               </div>
             </div>
             <section class="proximity-tools" aria-labelledby="proximity-tools-title">
-              <div class="proximity-heading"><div><p class="eyebrow">VỊ TRÍ THAM KHẢO CÓ NGUỒN</p><h3 id="proximity-tools-title">So sánh độ gần</h3></div><span>ước tính chim bay</span></div>
+              <div class="proximity-heading"><div><p class="eyebrow">VỊ TRÍ THAM KHẢO CÓ NGUỒN</p><h3 id="proximity-tools-title">So sánh độ gần</h3></div><span>ước tính đường thẳng</span></div>
               <label class="field-label" for="nearby-anchor">Sắp xếp từ điểm mốc
                 <select class="text-input select-input" id="nearby-anchor"><option value="">Chọn địa danh làm mốc…</option></select>
               </label>
               <div class="proximity-actions"><button class="button button-outline button-small" id="sort-nearby" type="button" disabled>Sắp gần nhất trước</button><button class="button button-quiet button-small" id="clear-nearby-sort" type="button" disabled>Khôi phục</button></div>
               <button class="button button-outline button-small cluster-action" id="suggest-place-clusters" type="button" disabled>Gợi ý cụm gần nhau · ≤5 km</button>
-              <p class="field-hint">Khoảng cách Haversine dùng pin tham khảo source-backed/verified. Cụm là heuristic quanh một điểm mốc; không phải quãng đường bộ, thời gian lái xe hay lối vào chính xác.</p>
+              <p class="field-hint">Các điểm được nhóm theo khoảng cách thẳng quanh một điểm mốc. Đây không phải quãng đường bộ hoặc thời gian lái xe.</p>
               <div class="nearby-clusters-output" id="nearby-clusters-output" role="status" aria-live="polite" hidden></div>
             </section>
             <div class="priorities-overview" id="priorities-overview" aria-live="polite"></div>
@@ -283,10 +283,10 @@
               <summary>Bản đồ điểm đến</summary>
               <section class="map-panel" aria-labelledby="map-title">
                 <div class="map-heading"><div><p class="eyebrow">PIN THAM KHẢO CÓ NGUỒN · KHÔNG ĐỒNG NGHĨA LỐI VÀO</p><h3 id="map-title">Bản đồ điểm đến</h3></div><button class="button button-outline button-small" type="button" id="load-map">Kiểm tra pin</button></div>
-                <p class="field-hint map-status" id="map-status" role="status" aria-live="polite">Bản đồ chưa tải. Pin source-backed là vị trí tham khảo; có thể dùng ước tính đường chim bay sơ bộ, không xác nhận lối vào, đường bộ hoặc thời gian.</p>
-                <p class="field-hint map-point-note">Popup ghi nguồn từng pin. Vị trí source-backed có thể tham gia đo chim bay, sắp theo độ gần, gợi ý cụm và thứ tự sơ bộ; kết quả chỉ tham khảo, không dùng khẳng định quãng đường bộ, thời gian lái xe hay lối vào chính xác. Access point vẫn cần xác minh riêng.</p>
+                <p class="field-hint map-status" id="map-status" role="status" aria-live="polite">Bản đồ chưa tải. Ghim trên bản đồ là vị trí tham khảo; có thể dùng ước tính đường chim bay sơ bộ, không xác nhận lối vào, đường bộ hoặc thời gian.</p>
+                <p class="field-hint map-point-note">Chọn một ghim để xem nguồn. Vị trí chỉ để tham khảo, hãy kiểm tra lối vào và thời gian đi thực tế.</p>
                 <div id="trip-map" class="trip-map" role="region" aria-label="Bản đồ tương tác các vị trí tham khảo có nguồn; không phải bản đồ lối vào hoặc dẫn đường chính xác" hidden></div>
-                <div class="map-legend" id="map-legend" hidden><span><i class="legend-dot legend-stop"></i>Đang trong lịch</span><span><i class="legend-dot legend-reference"></i>Vị trí tham khảo source-backed · không nhất thiết là lối vào</span><span><i class="legend-dot legend-access"></i>Lối vào/điểm tiếp cận đã xác minh</span><span id="airline-legend" hidden><i class="legend-line"></i>Đường chim bay · không phải đường bộ</span></div>
+                <div class="map-legend" id="map-legend" hidden><span><i class="legend-dot legend-stop"></i>Đang trong lịch</span><span><i class="legend-dot legend-reference"></i>Vị trí tham khảo theo nguồn · không nhất thiết là lối vào</span><span><i class="legend-dot legend-access"></i>Lối vào/điểm tiếp cận đã xác minh</span><span id="airline-legend" hidden><i class="legend-line"></i>Đường chim bay · không phải đường bộ</span></div>
                 <p class="field-hint map-attribution" id="map-attribution" hidden></p>
               </section>
 
@@ -319,7 +319,7 @@
             <details class="budget-details" id="budget-details">
               <summary>Chi tiết các khoản & cách tính</summary>
               <div class="budget-details-content">
-                <p class="field-hint">Khoản bạn nhập sẽ hiện nhãn “Bạn nhập”. Chỉ khi bấm nút áp dụng, khoản mới được ghi là “Ước tính Dạo Việt”. Các khoản máy tính không tự đổi/xoá; khi đầu vào lệch, “Cần rà soát” sẽ giữ số cũ và tạm loại khỏi tổng đến khi bạn chọn cập nhật, giữ hoặc bỏ. Mỗi khoản chọn cả nhóm hoặc mỗi người; để trống nghĩa là chưa biết.</p>
+                <p class="field-hint">Khoản bạn nhập sẽ hiện nhãn “Bạn nhập”. Chọn cả nhóm hoặc mỗi người. Để trống nếu chưa biết. Khoản “Cần rà soát” được giữ lại nhưng tạm loại khỏi tổng đến khi bạn cập nhật, giữ hoặc bỏ.</p>
               <div class="cost-list" aria-label="Các khoản dự chi; mỗi dòng chọn cách tính">
                 <div class="cost-row"><div class="cost-row-meta"><label for="cost-transport">Đi lại, chưa gồm nhiên liệu</label><select class="cost-basis" id="cost-basis-transport" aria-label="Cách tính khoản đi lại"><option value="shared">Cả nhóm</option><option value="person">Mỗi người</option></select></div><div class="money-field"><input id="cost-transport" type="number" min="0" max="1000000000000" step="10000" inputmode="numeric" placeholder="Chưa nhập" aria-label="Chi phí đi lại bằng đồng Việt Nam"><span>₫</span></div></div>
                 <div class="cost-row"><div class="cost-row-meta"><label for="cost-fuel">Nhiên liệu</label><select class="cost-basis" id="cost-basis-fuel" aria-label="Cách tính khoản nhiên liệu"><option value="shared">Cả nhóm</option><option value="person">Mỗi người</option></select></div><div class="money-field"><input id="cost-fuel" type="number" min="0" max="1000000000000" step="10000" inputmode="numeric" placeholder="Chưa nhập" aria-label="Chi phí nhiên liệu bằng đồng Việt Nam"><span>₫</span></div></div>
@@ -377,7 +377,7 @@
                 <label for="fuel-price">Giá nhiên liệu (đồng/L)<input class="text-input" id="fuel-price" type="number" min="1" max="10000000" step="100" inputmode="numeric" placeholder="Nhập giá hiện tại"></label>
               </div>
               <div class="field-row fuel-distance-row"><label class="field-label" for="verified-distance">Tổng quãng đường đường bộ (km)<span class="field-optional">do bạn xác nhận</span></label><input class="text-input" id="verified-distance" type="number" min="0.1" max="100000" step="0.1" inputmode="decimal" placeholder="Nhập quãng đường đã kiểm tra"></div>
-              <p class="field-hint">Tự mở <a href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer">Google Maps</a> để xem tổng đường bộ rồi nhập vào đây. Prototype không dùng khoảng cách chim bay thay đường lái xe.</p>
+              <p class="field-hint">Tự mở <a href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer">Google Maps</a> để tra quãng đường rồi nhập vào đây. Dạo Việt không dùng khoảng cách chim bay thay đường lái xe.</p>
               <p class="field-hint fuel-estimate-status" id="fuel-estimate-status" role="status" aria-live="polite">Chưa tính: cần mức tiêu hao, giá nhiên liệu và quãng đường đường bộ do bạn nhập.</p>
               <button type="button" class="button button-outline button-small fuel-apply" id="apply-fuel-estimate" disabled>Ghi riêng vào Nhiên liệu</button>
             </section>

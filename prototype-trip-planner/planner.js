@@ -1281,7 +1281,7 @@
       bookingQuery = selected.anchor.name + ', ' + selected.anchor.regionName + ', Việt Nam';
       if (selected.members.length > 1 && selected.hasReferenceCoordinate) {
         recommendationText = 'Gợi ý tìm quanh cụm ' + selected.members.map(function (entry) { return entry.place.name; }).join(', ')
-          + ': các pin tham khảo nằm trong ngưỡng 5 km đường thẳng quanh ' + selected.anchor.name + '. Đây chỉ là heuristic theo chim bay, không xác nhận đường bộ, cổng vào hay chỗ nghỉ.';
+          + ': các pin tham khảo nằm trong ngưỡng 5 km đường thẳng quanh ' + selected.anchor.name + '. Đây chỉ là ước tính theo đường thẳng, không xác nhận đường bộ, cổng vào hay chỗ nghỉ.';
       } else {
         recommendationText = 'Gợi ý tìm quanh ' + selected.anchor.name + ' vì đây là một điểm dừng bạn đã chọn. Pin chỉ là vị trí tham khảo; không xác nhận khoảng cách đường bộ, lối vào hay chỗ nghỉ.';
       }
@@ -2345,7 +2345,7 @@
       mapState.markerLayer = window.L.layerGroup().addTo(mapState.instance);
       var tileLayer = window.L.tileLayer(OSM_TILE_URL, { maxZoom: 19, attribution: OSM_TILE_ATTRIBUTION, updateWhenIdle: true, keepBuffer: 1 });
       tileLayer.on('tileerror', function () {
-        nodes.mapStatus.textContent = 'Một số tile không tải được từ máy chủ OSM công cộng. Thử lại sau; pin source-backed là vị trí tham khảo để ước tính chim bay sơ bộ, không xác nhận lối vào hay đường đi.';
+        nodes.mapStatus.textContent = 'Không tải được một phần bản đồ. Hãy thử lại sau. Các ghim là vị trí tham khảo để ước tính chim bay sơ bộ, không xác nhận lối vào hay đường đi.';
       });
       tileLayer.addTo(mapState.instance);
       window.L.control.attribution({ prefix: false }).addTo(mapState.instance);
@@ -2356,7 +2356,7 @@
       nodes.mapLegend.hidden = false;
       drawMeasuredLine();
       nodes.mapButton.textContent = 'Ẩn bản đồ';
-      nodes.mapStatus.textContent = 'Đang hiển thị ' + mappedPlaces.length + '/' + PLACES.length + ' địa danh có pin. ' + coordinateCounts.reference + ' vị trí tham khảo (' + coordinateCounts.sourceBacked + ' source-backed, chưa xác minh độc lập); ' + coordinateCounts.access + ' lối vào/điểm tiếp cận đã xác minh. Source-backed có thể dùng cho ước tính chim bay, sắp gần và gợi ý sơ bộ; không phải lối vào, đường bộ hay thời gian lái xe. Tile chỉ tải sau thao tác này; nhà cung cấp có thể nhận IP/Referer.';
+      nodes.mapStatus.textContent = 'Đang hiển thị ' + mappedPlaces.length + '/' + PLACES.length + ' địa danh có pin. ' + coordinateCounts.reference + ' vị trí tham khảo (' + coordinateCounts.sourceBacked + ' theo nguồn, chưa xác minh độc lập); ' + coordinateCounts.access + ' lối vào/điểm tiếp cận đã xác minh. Source-backed có thể dùng cho ước tính chim bay, sắp gần và gợi ý sơ bộ; không phải lối vào, đường bộ hay thời gian lái xe. Tile chỉ tải sau thao tác này; nhà cung cấp có thể nhận IP/Referer.';
       window.setTimeout(function () { if (mapState.instance) mapState.instance.invalidateSize(); }, 80);
       return;
     }
@@ -2431,7 +2431,7 @@
         var distanceLabel = document.createElement('p');
         distanceLabel.className = 'place-proximity-distance';
         distanceLabel.textContent = '~' + proximityDistance.toLocaleString('vi-VN', { maximumFractionDigits: 1 })
-          + ' km chim bay từ ' + proximityAnchor.name + ' · tham khảo';
+          + ' km đường thẳng từ ' + proximityAnchor.name + ' · tham khảo';
         card.appendChild(distanceLabel);
       }
     }
@@ -2574,7 +2574,7 @@
       return;
     }
     var intro = document.createElement('p');
-    intro.textContent = 'Cụm tham khảo · mỗi điểm trong nhóm cách điểm mốc cụm không quá ' + NEARBY_CLUSTER_RADIUS_KM + ' km chim bay:';
+    intro.textContent = 'Cụm tham khảo · mỗi điểm trong nhóm cách điểm mốc cụm không quá ' + NEARBY_CLUSTER_RADIUS_KM + ' km đường thẳng:';
     output.appendChild(intro);
     result.clusters.forEach(function (cluster, index) {
       var line = document.createElement('p');
@@ -2968,10 +2968,10 @@
     var dayRegions = Array.from(new Set(places.map(function (place) { return place.regionId; })));
     var completeCoordinates = places.length >= 2 && places.every(function (place) { return Boolean(place.coordinates); });
     nodes.suggestRoute.disabled = !completeCoordinates || dayRegions.length !== 1;
-    nodes.routeModeBadge.textContent = PLACES.some(function (place) { return Boolean(place.coordinates); }) ? 'THAM KHẢO · CHIM BAY' : 'Chưa có pin tham khảo';
+    nodes.routeModeBadge.textContent = PLACES.some(function (place) { return Boolean(place.coordinates); }) ? 'KHOẢNG CÁCH THẲNG' : 'Chưa có pin tham khảo';
     nodes.routeResult.textContent = !validEndpoints
       ? (places.length < 2 ? 'Thêm ít nhất hai điểm vào ngày này để chọn A và B.' : 'Chọn hai điểm khác nhau để đo hoặc mở tuyến.')
-      : 'Chọn “Đo chim bay” để tính khoảng cách thẳng tham khảo. Tọa độ source-backed có thể dùng cho phép tính sơ bộ, nhưng không đại diện lối vào, quãng đường bộ hay thời gian lái xe.';
+      : 'Chọn “Đo khoảng cách thẳng” để tính khoảng cách thẳng tham khảo. Tọa độ tham khảo có thể dùng cho phép tính sơ bộ, nhưng không đại diện lối vào, quãng đường bộ hay thời gian lái xe.';
     nodes.routeSuggestion.hidden = true;
     routeSuggestionKeys = null;
   }
@@ -3044,7 +3044,7 @@
     if (!route.origin || route.points.some(function (place) { return !place.coordinates; })) {
       var missing = route.points.filter(function (place) { return !place.coordinates; }).map(function (place) {
         return place.referenceCoordinates && place.referenceCoordinates.status === 'source-backed'
-          ? place.name + ' (tọa độ tham khảo source-backed chưa phân giải được)'
+          ? place.name + ' (tọa độ tham khảo chưa phân giải được)'
           : place.name + ' (chưa có tọa độ tham khảo có nguồn)';
       });
       if (!route.origin) missing.unshift('chỗ nghỉ nhập tay (chưa có tọa độ để tính)');
@@ -3064,11 +3064,11 @@
     }
     mapState.measuredPoints = route.points.slice();
     drawMeasuredLine();
-    nodes.routeModeBadge.textContent = 'THAM KHẢO · CHIM BAY';
+    nodes.routeModeBadge.textContent = 'KHOẢNG CÁCH THẲNG';
     var sourceBackedPoints = route.points.filter(function (place) { return place.coordinates.status === 'source-backed'; });
     var referencePoints = route.points.filter(function (place) { return place.coordinatesRole !== 'access'; });
     var coordinateCaveat = sourceBackedPoints.length
-      ? ' Dùng pin source-backed tham khảo cho: ' + sourceBackedPoints.map(function (place) { return place.name; }).join(', ') + '; chưa xác minh độc lập và không đại diện lối vào.'
+      ? ' Dùng ghim tham khảo cho: ' + sourceBackedPoints.map(function (place) { return place.name; }).join(', ') + '; chưa xác minh độc lập và không đại diện lối vào.'
       : (referencePoints.length
         ? ' Dùng vị trí tham khảo, không nhất thiết là lối vào: ' + referencePoints.map(function (place) { return place.name; }).join(', ') + '.'
         : ' Các tọa độ là access point đã xác minh, nhưng khoảng cách vẫn là đường thẳng.');
@@ -3118,10 +3118,10 @@
     }
     var sourceBackedPins = places.filter(function (place) { return place.coordinates.status === 'source-backed'; });
     var pinCaveat = sourceBackedPins.length
-      ? ' Dùng pin source-backed tham khảo cho: ' + sourceBackedPins.map(function (place) { return place.name; }).join(', ') + '; chưa xác minh độc lập và không xác nhận lối vào.'
+      ? ' Dùng ghim tham khảo cho: ' + sourceBackedPins.map(function (place) { return place.name; }).join(', ') + '; chưa xác minh độc lập và không xác nhận lối vào.'
       : ' Thứ tự dùng tọa độ địa danh tham khảo, không nhất thiết là lối vào.';
-    nodes.routeModeBadge.textContent = 'THAM KHẢO · CHIM BAY';
-    nodes.routeSuggestionText.textContent = 'Thứ tự tham quan sơ bộ (heuristic chim bay, giữ nguyên điểm đầu hiện tại): '
+    nodes.routeModeBadge.textContent = 'KHOẢNG CÁCH THẲNG';
+    nodes.routeSuggestionText.textContent = 'Thứ tự tham quan sơ bộ (theo khoảng cách thẳng, giữ nguyên điểm đầu hiện tại): '
       + ordered.map(function (stop) { return PLACE_INDEX[stop.key].name; }).join(' → ')
       + '. Tổng đường thẳng theo thứ tự hiện tại: ' + currentDistance.toLocaleString('vi-VN', { maximumFractionDigits: 1 })
       + ' km; theo gợi ý: ' + proposedDistance.toLocaleString('vi-VN', { maximumFractionDigits: 1 }) + ' km.'
@@ -3137,7 +3137,7 @@
     day.stops = routeSuggestionKeys.map(function (key) { return stopByKey[key]; }).filter(Boolean);
     routeSuggestionKeys = null;
     afterEdit({ places: true, itinerary: true });
-    showNotice('Đã áp dụng thứ tự tham quan sơ bộ theo chim bay. Hãy tự kiểm tra đường bộ, thời gian và lối vào; gợi ý không xác nhận các thông tin đó.');
+    showNotice('Đã áp dụng thứ tự tham quan sơ bộ theo đường thẳng. Hãy tự kiểm tra đường bộ, thời gian và lối vào; gợi ý không xác nhận các thông tin đó.');
   }
 
   function renderDayGuidance(day) {
@@ -3175,7 +3175,7 @@
     }
     if (!nodes.dayWarnings.children.length) {
       var clear = document.createElement('li');
-      clear.textContent = 'Chưa có cảnh báo từ các heuristic này; vẫn cần kiểm tra giờ mở cửa và đường thực tế.';
+      clear.textContent = 'Chưa có cảnh báo từ lịch hiện tại; vẫn cần kiểm tra giờ mở cửa và đường thực tế.';
       nodes.dayWarnings.appendChild(clear);
     }
     nodes.dayWarnings.hidden = false;
@@ -3548,7 +3548,7 @@
     var help = byId('replace-stop-help');
     help.textContent = alternatives.length
       ? 'Đang thay ' + (currentPlace ? currentPlace.name : 'điểm này') + ' trong Ngày ' + (dayIndex + 1)
-        + '. Chỉ hiện địa danh cùng vùng chưa có trong lịch; độ gần là chim bay tham khảo, không phải đường vào hay tuyến đường.'
+        + '. Chỉ hiện địa danh cùng vùng chưa có trong lịch; độ gần là khoảng cách thẳng tham khảo, không phải đường vào hay tuyến đường.'
         + (current.mustVisit.indexOf(stop.key) !== -1 ? ' Điểm cũ đang bắt buộc: xác nhận thay sẽ bỏ cờ bắt buộc và đánh dấu điểm cũ là “Bỏ qua”.' : '')
       : 'Không còn địa danh khác trong cùng vùng phù hợp bộ lọc (đã xếp, bỏ qua hoặc không có trong danh mục).';
     if (!alternatives.length) nodes.replaceStopStatus.textContent = 'Thử bỏ dấu “Bỏ qua” hoặc chọn vùng khác trước.';
