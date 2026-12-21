@@ -1,0 +1,29 @@
+name: Full site translation audit
+on:
+  push:
+    branches: [qa/i18n-full-site-20261221]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+      - name: Audit 42 URLs in 5 languages
+        run: |
+          python3 -m http.server 4189 --bind 127.0.0.1 > /tmp/daoviet-http.log 2>&1 &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:4189/index.html >/dev/null && break; sleep 1; done
+          DV_BASE_URL=http://127.0.0.1:4189/ node scripts/qa-i18n-sitemap.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: full-site-i18n-audit
+          path: i18n-site-audit.json
