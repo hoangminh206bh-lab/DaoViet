@@ -190,9 +190,9 @@
       button.style.top = (point.y * 100).toFixed(3) + '%';
       button.dataset.place = place.id;
       var number = places.indexOf(place) + 1;
-      button.innerHTML = '<span class="pmap-pin-dot" aria-hidden="true">' + number + '</span>' +
-        '<span class="pmap-pin-name">' + escapeHtml(place.name) + '</span>';
-      button.setAttribute('aria-label', 'Mở không gian ' + place.name);
+      button.innerHTML = '<span class="pmap-pin-dot" id="pmap-number-' + number + '">' + number + '</span> ' +
+        '<span class="pmap-pin-name" id="pmap-name-' + number + '">' + escapeHtml(place.name) + '</span>';
+      button.setAttribute('aria-labelledby', 'pmap-number-' + number + ' pmap-name-' + number);
       button.addEventListener('click', function (event) {
         event.preventDefault();
         activate(place.id, { from: 'pin' });

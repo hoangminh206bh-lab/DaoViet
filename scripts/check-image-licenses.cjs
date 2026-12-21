@@ -147,7 +147,7 @@ for (const dir of ['', 'js', 'css', 'data', 'prototype-trip-planner', 'dia-danh'
   const base = path.join(root, dir);
   if (!fs.existsSync(base)) continue;
   for (const name of fs.readdirSync(base)) {
-    if (!/\.(html|css|js|json)$/.test(name)) continue;
+    if (!/\.(html|css|js|json|webmanifest)$/.test(name)) continue;
     const file = path.join(base, name);
     if (fs.statSync(file).isFile()) sourceText.push(fs.readFileSync(file, 'utf8'));
   }
@@ -186,5 +186,5 @@ if (problems.length) {
 }
 console.log(
   'PASS: ' + info.dalat + ' ảnh Đà Lạt + ' + info.vungTau + ' ảnh Vũng Tàu có ghi công, giấy phép và kích thước khớp tệp (' +
-  info.files + ' tệp); không ảnh mồ côi; PHOTO-SOURCES đủ; ảnh lưu trữ bị loại khỏi Pages.'
+  info.files + ' tệp); PHOTO-SOURCES đủ; ảnh lưu trữ bị loại khỏi Pages.'
 );

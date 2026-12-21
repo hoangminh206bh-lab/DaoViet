@@ -15,7 +15,7 @@ const rootRewrites=[
  [/\bhref="\.\.\/(css|js|data|images)\//g,'href="$1/'],
  [/\bsrc="\.\.\/(css|js|data|images)\//g,'src="$1/'],
  [/\bhref="\.\.\/site\.webmanifest"/g,'href="site.webmanifest"'],
- [/\bhref="\.\.\/index\.html/g,'href="index.html"'],
+ [/\bhref="\.\.\/index\.html/g,'href="index.html'],
  [/\bcontent="\.\.\/"/g,'content="./"'],
  [/\bhref="planner\.css\?/g,'href="prototype-trip-planner/planner.css?'],
  [/\bsrc="(coordinate-utils|stage3-utils|stage4-utils|planner)\.js\?/g,'src="prototype-trip-planner/$1.js?']

@@ -23,3 +23,9 @@ Kiểm tra cấu trúc ghi công và kích thước 39 + 21 ảnh địa danh qu
 - image-search/sun-world-vung-tau-aqua-adventure-water--3.jpg
 
 Đang làm giai đoạn 1. Tiếp theo kiểm tra lại bản đóng gói, đa ngôn ngữ, planner, tour và bản đồ, bố cục, hiệu năng, cổng dữ liệu hai vùng và V6, nghiệm thu toàn site. Không đổi ID, ghim hay nhánh sao lưu.
+
+## Sửa nền
+- Khớp danh sách đóng gói với đúng 39 trang, 7 mục điều hướng và tài nguyên nhận diện, loại thư mục thử khỏi bản phát hành. stage-pages.py kiểm 201 tệp và 1.643 tham chiếu. Sửa cảnh báo ảnh để đọc cả manifest và báo chính xác hai lớp sương chưa dùng.
+- Sửa liên kết planner mất #vung-dat, kiểm đủ 39 đích thêm điểm, sửa tra cứu nhãn xuống dòng dùng biến ngoài phạm vi. Đã chạy lại kiểm tra tạo lịch, tích hợp, stage3, ảnh và bản đồ di động.
+- Đổi nhãn ghim lấy số và tên từ nội dung, giữ tên khi CSS ẩn trên di động. Sửa tên liên kết chương và nút planner. axe kiểm riêng 3 trang ở desktop và ghim ở 390 px hết lỗi tên đã nêu sau khi thêm khoảng trắng giữa số và tên. Sẽ chạy lại toàn bộ axe ở vòng nghiệm thu.
+- Tiếp theo xử lý 404 và phần dịch còn thiếu khi mở các mục thu gọn trong planner. Mốc kiểm toán b90cf6d.

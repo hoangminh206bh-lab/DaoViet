@@ -364,7 +364,8 @@
     const countedLabel = counted ? translateSegment(counted[1]) : undefined;
     if (counted && countedLabel !== undefined) return countedLabel + ' (' + counted[2] + ')';
     const stacked = /^(.+?)\n(\d+)$/.exec(source);
-    if (stacked && d[stacked[1]] !== undefined) return d[stacked[1]] + '\n' + stacked[2];
+    const label = stacked && dictLookup(stacked[1]);
+    if (stacked && label !== undefined) return label + '\n' + stacked[2];
     return undefined;
   }
 
