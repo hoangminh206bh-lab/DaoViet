@@ -111,7 +111,7 @@ const expected = lang => (lang === 'vi'
         await browserContext.close();
       }
     }
-    console.log('PASS: gợi ý "Buổi sớm nhìn ghe về" ở Bãi Trước dịch đủ 5 ngôn ngữ, có trích dẫn SGGP, giữ ảnh chính và 14 địa danh Vũng Tàu, không tràn ngang, không lỗi JavaScript.');
+    console.log('PASS: gợi ý "Buổi sớm nhìn ghe về" ở Bãi Trước dịch đủ 5 ngôn ngữ, có trích dẫn SGGP, giữ ảnh chính và 16 địa danh Vũng Tàu, không tràn ngang, không lỗi JavaScript.');
   } finally {
     await browser.close();
   }

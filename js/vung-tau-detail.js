@@ -125,7 +125,11 @@ function setMetaDescription(value) {
       const licenseCredit = item.license === 'Public domain'
         ? `<a href="${escapeHtml(item.licenseUrl)}" target="_blank" rel="noopener noreferrer">Tình trạng bản quyền: phạm vi công cộng</a>`
         : `giấy phép <a href="${escapeHtml(item.licenseUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.license)}</a>`;
-      return `<li><strong>${escapeHtml(item.author)}</strong>${item.workTitle ? ', <em>' + escapeHtml(item.workTitle) + '</em>' : ''}, ${item.dateLabel ? escapeHtml(item.dateLabel) : 'ảnh tư liệu năm ' + escapeHtml(item.year)}. <a href="${escapeHtml(item.sourceUrl)}" target="_blank" rel="noopener noreferrer">Trang hồ sơ ảnh trên Wikimedia Commons</a>; ${licenseCredit}. Ảnh đã đổi kích thước và chuyển sang WebP.</li>`;
+      /* Ảnh lấy từ kho khác Commons (ví dụ khung hình video CC BY) ghi rõ nguồn và
+         cách chỉnh sửa thực tế; ảnh Commons giữ nguyên câu ghi công cũ. */
+      const sourceLabel = item.sourceLabel ? `Xem nguồn ảnh trên ${escapeHtml(item.sourceLabel)}` : 'Trang hồ sơ ảnh trên Wikimedia Commons';
+      const modification = escapeHtml(item.modification || 'Ảnh đã đổi kích thước và chuyển sang WebP.');
+      return `<li><strong>${escapeHtml(item.author)}</strong>${item.workTitle ? ', <em>' + escapeHtml(item.workTitle) + '</em>' : ''}, ${item.dateLabel ? escapeHtml(item.dateLabel) : 'ảnh tư liệu năm ' + escapeHtml(item.year)}. <a href="${escapeHtml(item.sourceUrl)}" target="_blank" rel="noopener noreferrer">${sourceLabel}</a>; ${licenseCredit}. ${modification}</li>`;
     }).join('');
   }
 
