@@ -1,28 +1,35 @@
 #!/usr/bin/env bash
 # Tải đoạn ngắn của các video CC BY và trích khung hình tĩnh để đối chiếu.
 # Chạy trên GitHub Actions (runner có Internet); kết quả đưa ra thư mục out/.
-set -euo pipefail
+set -uo pipefail
 out=${1:-out}
 mkdir -p "$out"
+exec > >(tee -a "$out/run.log") 2>&1
+
+echo "== yt-dlp $(yt-dlp --version 2>&1 | head -1)"
+ffmpeg -version 2>&1 | head -1
 
 grab() {
   local name=$1 url=$2 start=$3 end=$4 seek=$5
   echo "== $name  $url  [$start → $end]"
   rm -f "/tmp/${name}".*
-  yt-dlp --no-warnings --no-playlist \
-    -f "bv*[height<=2160]+ba/b[height<=2160]" \
-    --download-sections "*${start}-${end}" --force-keyframes-at-cuts \
-    -o "/tmp/${name}.%(ext)s" "$url" || {
-      echo "!! yt-dlp thất bại cho $name"; return 0;
-    }
+  if ! yt-dlp --no-warnings --no-playlist --retries 3 \
+      -f "bv*[height<=2160]+ba/b[height<=2160]/bv*+ba/b" \
+      --download-sections "*${start}-${end}" --force-keyframes-at-cuts \
+      -o "/tmp/${name}.%(ext)s" "$url"; then
+    echo "!! yt-dlp thất bại cho $name (mã $?)"
+    yt-dlp --no-playlist -F "$url" 2>&1 | tail -25
+    return 0
+  fi
   local file
   file=$(ls /tmp/"${name}".* 2>/dev/null | head -1 || true)
   [ -n "$file" ] || { echo "!! không có tệp cho $name"; return 0; }
-  for offset in -3 0 3; do
+  ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 "$file" > "$out/${name}-source.txt" 2>/dev/null
+  echo "   nguồn: $file $(cat "$out/${name}-source.txt" 2>/dev/null)"
+  for offset in -4 0 4; do
     local t=$((seek + offset))
     ffmpeg -v error -y -ss "$t" -i "$file" -frames:v 1 -q:v 1 "$out/${name}-${t}.png"
   done
-  ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 "$file" > "$out/${name}-source.txt" || true
   rm -f "$file"
 }
 

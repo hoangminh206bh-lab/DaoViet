@@ -6,7 +6,7 @@ on:
       - 'tools/fetch-licensed-frames.sh'
       - '.github/workflows/fetch-licensed-frames.yml'
 permissions:
-  contents: read
+  contents: write
 jobs:
   frames:
     runs-on: ubuntu-latest
@@ -19,11 +19,12 @@ jobs:
           sudo apt-get install -y -qq ffmpeg
           python3 -m pip install --quiet --upgrade yt-dlp
       - name: Extract frames
-        run: bash tools/fetch-licensed-frames.sh out || true
-      - name: List results
-        run: ls -l out || true
-      - uses: actions/upload-artifact@v4
-        with:
-          name: licensed-frames
-          path: out/
-          if-no-files-found: warn
+        run: bash tools/fetch-licensed-frames.sh out
+      - name: Publish results to handoff branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B handoff/frames-arena
+          git add -f out
+          git commit -q -m "Khung hình CC BY trích từ video (tự động)" || true
+          git push -f origin handoff/frames-arena
