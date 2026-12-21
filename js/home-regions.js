@@ -39,7 +39,11 @@
       var body = el('div', 'featured-body');
       body.appendChild(el('p', 'eyebrow', region ? region.name : place.regionName));
       body.appendChild(el('h3', '', place.name));
-      body.appendChild(el('span', 'region-stats', 'Khám phá →'));
+      var explore = el('span', 'region-stats', 'Khám phá ');
+      var arrow = el('span', '', '→');
+      arrow.setAttribute('aria-hidden', 'true');
+      explore.appendChild(arrow);
+      body.appendChild(explore);
       link.appendChild(body);
       card.appendChild(link);
       if (window.DAO_VIET_FAVORITES) {
