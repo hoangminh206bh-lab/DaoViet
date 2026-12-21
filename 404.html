@@ -12,10 +12,19 @@
   <script>
     if (!location.pathname.startsWith('/DaoViet/')) document.querySelector('base').remove();
   </script>
-  <link rel="stylesheet" href="css/i18n.css">
-  <script defer src="data/i18n-strings.js"></script>
-  <script defer src="data/i18n-pages.js"></script>
-  <script defer src="js/i18n.js"></script>
+  <script>
+    // Local servers may mount at /. Avoid speculative fetches before the base is resolved.
+    const style = document.createElement('link');
+    style.rel = 'stylesheet';
+    style.href = 'css/i18n.css';
+    document.head.append(style);
+    for (const path of ['data/i18n-strings.js', 'data/i18n-pages.js', 'js/i18n.js']) {
+      const script = document.createElement('script');
+      script.async = false;
+      script.src = path;
+      document.head.append(script);
+    }
+  </script>
   <link rel="icon" href="images/brand/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="images/brand/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="images/brand/apple-touch-icon.png">

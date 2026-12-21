@@ -43,3 +43,9 @@ Kiểm tra cấu trúc ghi công và kích thước 39 + 21 ảnh địa danh qu
 ## Giai đoạn 4b · lịch trình
 - Mốc trước bước này 473fa66. Thêm giờ dự kiến theo điểm, chuyển ngày có xác nhận bằng nút, giữ giờ và ghi chú khi tạo lại, lưu, in và xuất. Không đổi khóa lưu v1. Kiểm ngày không tồn tại, chặn mất bản cũ khi đầy, ghi bản nháp còn chờ khi rời trang. Tóm tắt mặc định không kèm ghi chú, mở lại luôn tắt; tệp JSON vẫn có dữ liệu riêng.
 - qa-trip-workflow.cjs ở 360/1366 px đã kiểm chuyển ngày, đổi thứ tự, qua tháng, tải lại ngay khi gõ, lưu/mở/xoá, tạo lại, JSON thật, xem trước và mô phỏng navigator.share, dữ liệu v1 và JSON hỏng. Không kiểm bảng chia sẻ thiết bị thật. Các kiểm tra planner hiện có đạt, hai kiểm tra phiên bản cache cập nhật chính xác theo bản JS mới.
+
+## Giai đoạn 3 và hiệu năng 3D
+- Mốc trước bước này d4dd2b2. Phát hiện và sửa lọc Vũng Tàu chỉ nhận nhom, ghim sai cảnh trong lúc chờ ảnh hoặc ảnh lỗi, nhóm cũ lấn át URL chỉ định địa danh. Hỗ trợ cả group và nhom. Đà Lạt ẩn lối vào tour khi không có điểm phù hợp, mở tại mốc tìm thấy. Không di chuyển ghim theo phỏng đoán.
+- qa-region-filters.cjs đạt ở 320, 768 và 1366 px với lọc rỗng, 2 tham số, lỗi ảnh chủ động, 7 ghim và đối chiếu ảnh panel với dữ liệu. test-photo-map-mobile đạt. qa-dalat-3d-browser đạt 15 điểm, 4 nhóm, 6 kích thước, camera, bàn phím, cảm ứng mô phỏng, giảm chuyển động, có và không WebGL, tắt JS.
+- Tour chỉ nạp khung ảnh gần vị trí cuộn, bỏ vẽ khung vô hình và hàm dựng nền cũ. Giới hạn chờ bằng bộ hẹn giờ 600 ms thay vì 12 giây, không chặn thao tác. Chưa đo trên GPU thật.
+- Qua xem ảnh chụp phát hiện trang quốc tế ghi 38 trong cả 4 bản dịch. Đã dùng độ dài danh mục, kiểm lại check-international-guide và test-release-hotfix. 404 tránh tải trước sai thư mục khi chạy tại gốc, qa-language-navigation đạt.

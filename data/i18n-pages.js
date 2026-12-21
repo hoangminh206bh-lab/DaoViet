@@ -2403,6 +2403,9 @@
   const strings = window.DV_I18N_STRINGS?.strings;
   if (!strings) return;
   const labels = {
+    "Nhóm này chưa có địa danh được định vị trên ảnh. Chọn địa danh trong danh sách để xem chi tiết.": ["No pins for this group yet. Choose a place from the list for details.", "このグループにはまだピンがありません。一覧から場所を選んでください。", "이 그룹에는 핀이 없습니다. 목록에서 장소를 선택하세요.", "本组暂无标记，请从列表选择地点查看详情。"],
+    "Không tải được ảnh. Chọn góc nhìn khác hoặc mở địa danh từ danh sách.": ["Photo unavailable. Choose another view or open a place from the list.", "写真を読み込めません。別の眺めか一覧から場所を選んでください。", "사진을 불러올 수 없습니다. 다른 보기나 목록에서 장소를 선택하세요.", "照片加载失败，请切换视角或从列表打开地点。"],
+    "Không tìm thấy địa danh phù hợp. Thử tên khác hoặc chọn Tất cả.": ["No matching places. Try another name or select All.", "該当する場所がありません。別の名前か「すべて」をお試しください。", "일치하는 장소가 없습니다. 다른 이름이나 전체를 선택하세요.", "没有符合条件的地点，请尝试其他名称或选择全部。"],
     "Ghi chú được ẩn khi chia sẻ, trừ khi bạn chọn gửi kèm. Tệp JSON chứa toàn bộ kế hoạch, kể cả dữ liệu riêng tư.": ["Notes stay private unless you include them. The JSON file contains the entire plan, including private data.", "メモは選択した場合のみ共有します。JSONファイルには個人情報を含むプラン全体が入ります。", "메모는 선택한 경우에만 공유됩니다. JSON 파일에는 개인 정보를 포함한 전체 계획이 들어갑니다.", "默认不分享备注，除非主动勾选。JSON 文件包含完整计划，包括私人数据。"],
     "Đã đầy danh sách. Hãy xuất và xoá một bản lưu trước khi lưu chuyến mới.": ["The list is full. Export and delete a saved trip before saving a new one.", "保存上限です。既存の旅をエクスポートして削除してから保存してください。", "목록이 가득 찼습니다. 기존 여행을 내보낸 후 삭제하고 새 여행을 저장하세요.", "列表已满，请导出并删除一份旧计划再保存。"],
     "Chưa thêm điểm dừng": ["No stops yet", "立ち寄り先なし", "추가한 장소 없음", "尚未添加地点"],

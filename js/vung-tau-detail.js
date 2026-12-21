@@ -22,7 +22,7 @@ function setMetaDescription(value) {
   const content = document.getElementById('detail-content');
   const error = document.getElementById('detail-error');
   const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
-  const groupId = params.get('nhom');
+  const groupId = params.get('nhom') || params.get('group');
   const validGroup = data && data.groups.some((group) => group.id === groupId) ? groupId : 'all';
   const returnGroup = place && validGroup !== 'all' && place.groupIds.includes(validGroup) ? validGroup : 'all';
   const fromTour = Boolean(place && params.get('from') === 'tour');

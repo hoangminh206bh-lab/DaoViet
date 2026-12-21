@@ -74,6 +74,7 @@
   /* Câu có số thay đổi (Ngày 3, 12 điểm) không thể khoá theo nguyên câu. */
   const PATTERNS = {
     en: [
+      [/^(\d+) địa danh phù hợp\.$/, 'Found $1 places.'],
       [/^(\d+) điểm dừng · (\d+) ngày$/, "$1 stops · $2 days"],
       [/^Giữ (.+) khi làm mới gợi ý$/, "Keep $1 when regenerating suggestions"],
       [/^Bỏ giữ (.+) khi làm mới gợi ý$/, "Unpin $1 when regenerating suggestions"],
@@ -117,6 +118,7 @@
       [/^Tổng các khoản đã có số liệu: (.+) · còn (\d+) mục chưa đủ số liệu\/đang rà soát$/, 'Total of items with figures: $1 · $2 items still need figures or are being checked'],
     ],
     'zh-Hans': [
+      [/^(\d+) địa danh phù hợp\.$/, '找到 $1 个地点。'],
       [/^(\d+) điểm dừng · (\d+) ngày$/, "$1 个停留点 · $2 天"],
       [/^Giữ (.+) khi làm mới gợi ý$/, "重新生成推荐时保留 $1"],
       [/^Bỏ giữ (.+) khi làm mới gợi ý$/, "重新生成推荐时取消固定 $1"],
@@ -160,6 +162,7 @@
       [/^Tổng các khoản đã có số liệu: (.+) · còn (\d+) mục chưa đủ số liệu\/đang rà soát$/, '已有数字的项目合计：$1 · 还有 $2 项缺少数字或正在核对'],
     ],
     ko: [
+      [/^(\d+) địa danh phù hợp\.$/, '$1곳을 찾았습니다.'],
       [/^(\d+) điểm dừng · (\d+) ngày$/, "$1곳 · $2일"],
       [/^Giữ (.+) khi làm mới gợi ý$/, "추천을 새로 만들 때 $1 유지"],
       [/^Bỏ giữ (.+) khi làm mới gợi ý$/, "추천을 새로 만들 때 $1 고정 해제"],
@@ -203,6 +206,7 @@
       [/^Tổng các khoản đã có số liệu: (.+) · còn (\d+) mục chưa đủ số liệu\/đang rà soát$/, '숫자가 있는 항목 합계: $1 · $2개 항목은 아직 숫자가 없거나 확인 중'],
     ],
     ja: [
+      [/^(\d+) địa danh phù hợp\.$/, '$1件見つかりました。'],
       [/^(\d+) điểm dừng · (\d+) ngày$/, "$1か所 · $2日"],
       [/^Giữ (.+) khi làm mới gợi ý$/, "提案を更新する際に $1 を保持"],
       [/^Bỏ giữ (.+) khi làm mới gợi ý$/, "提案を更新する際に $1 の固定を解除"],

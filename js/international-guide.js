@@ -90,7 +90,7 @@
     document.getElementById('intl-footer').innerHTML='<p class="intl-brand">DẠO VIỆT</p><p>'+e(t.motto)+'</p><div class="intl-actions">'+btn(t.switchOriginal,viHref())+btn(t.contact,'lienhe.html')+'</div><p>'+e(t.photoNote)+'</p>'+coverCredits+(places.length?'<details class="intl-details"><summary>'+e(t.sources)+'</summary><ul>'+places.map(credits).join('')+'</ul></details>':'');
   }
   function home(){
-    main.innerHTML='<section class="intl-hero"><img src="images/final/dalat-mist-desktop.webp" alt="" fetchpriority="high"><div class="intl-wrap"><p class="intl-kicker">'+e(t.tagline)+'</p><h1>'+e(t.title)+'</h1><p>'+e(t.intro)+'</p><div class="intl-actions">'+btn(t.explore,'#international-regions',true)+btn(t.planner,'lap-ke-hoach.html?lang='+encodeURIComponent(language))+'</div></div></section><section id="international-regions" class="intl-wrap intl-section"><h2>'+e(t.regions)+'</h2><div class="intl-grid">'+regionCard('dalat')+regionCard('vung-tau')+'</div>'+notice()+'</section>';
+    main.innerHTML='<section class="intl-hero"><img src="images/final/dalat-mist-desktop.webp" alt="" fetchpriority="high"><div class="intl-wrap"><p class="intl-kicker">'+e(t.tagline)+'</p><h1>'+e(t.title)+'</h1><p>'+e(t.intro.replace('{count}', String(catalog.length)))+'</p><div class="intl-actions">'+btn(t.explore,'#international-regions',true)+btn(t.planner,'lap-ke-hoach.html?lang='+encodeURIComponent(language))+'</div></div></section><section id="international-regions" class="intl-wrap intl-section"><h2>'+e(t.regions)+'</h2><div class="intl-grid">'+regionCard('dalat')+regionCard('vung-tau')+'</div>'+notice()+'</section>';
     footer();
   }
   function list(){

@@ -25,3 +25,5 @@
 .vt-footer .vt-credit a:hover{color:#fff}
 .vt-footer .vt-author{color:#f6c453;font-weight:600}
 .vt-card:not(.vt-card-has-image){align-self:start}
+/* Author styles on calls to action must not override a filtered-out tour. */
+#group-tour[hidden] { display: none; }

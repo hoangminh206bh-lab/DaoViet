@@ -10,6 +10,7 @@ assert.equal(places.length,39);
 assert.deepEqual(Array.from(d.languages,x=>x[0]),['vi','en','zh-Hans','ko','ja']);
 assert.deepEqual(Object.keys(d.places).sort(),places.map(p=>p.id).sort());
 for(const lang of ['en','zh-Hans','ko','ja']){
+ assert.match(d.ui[lang].intro, /\{count\}/, 'guide introduction uses the live catalog size');
  assert.deepEqual(Object.keys(d.ui[lang]).sort(),Object.keys(d.ui.en).sort());
  for(const p of places){const v=d.places[p.id][lang];assert.equal(v.length,3,p.id+' '+lang);assert(v.every(x=>typeof x==='string'&&x.trim().length>0));}
 }
@@ -24,4 +25,4 @@ assert.doesNotMatch(read('js/international-guide.js'),/hanh-trinh-ven-bien/);
 assert.doesNotMatch(read('js/international-guide.js'),/fetch\(|XMLHttpRequest|translate\.google/i);
 assert.match(read('js/international-guide.js'),/core\.STORAGE_KEY/);
 assert.match(read('sitemap.xml'),/\/international\.html<\/loc>/);
-console.log('PASS: 5 locale choices, 35 catalog identities × 4 translated names, descriptions and practical notes; route and shared-storage checks.');
+console.log('PASS: 5 locale choices, 39 catalog identities × 4 translated names, descriptions and practical notes; route and shared-storage checks.');
