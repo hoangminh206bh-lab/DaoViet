@@ -14,13 +14,19 @@ assert.notEqual(regionsStart, -1, 'homepage should have a stable region anchor')
 const regionChapters = html.slice(regionsStart, regionsEnd);
 const staticLinks = [...regionChapters.matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*>/g)].map(match => match[1]);
 const pageLinks = [...new Set(staticLinks.filter(href => !href.startsWith('#')))].sort();
-assert.deepEqual(pageLinks, ['dalat-3d.html', 'dalat.html', 'lap-ke-hoach.html', 'vung-tau.html'],
-  'the region stage keeps both overviews, the Đà Lạt 3D route and one planner entry');
-pageLinks.forEach(href => assert.ok(fs.existsSync(path.join(ROOT, href)), 'existing target ' + href));
+assert.deepEqual(pageLinks, ['dalat-3d.html', 'dalat.html', 'lap-ke-hoach.html', 'vung-tau.html', 'vung-tau.html#ban-do'],
+  'the region stage keeps both overviews, the Đà Lạt 3D route, the Vũng Tàu photo map and one planner entry');
+pageLinks.forEach(href => assert.ok(fs.existsSync(path.join(ROOT, href.split('#')[0])), 'existing target ' + href));
 assert.match(regionChapters, /21 địa danh · 4 nhóm trải nghiệm/);
 assert.match(regionChapters, /14 địa danh · 5 nhóm trải nghiệm/);
 assert.match(regionChapters, /href="dalat\.html"[\s\S]*?21 địa danh|21 địa danh[\s\S]*?href="dalat\.html"/);
 assert.match(regionChapters, /href="vung-tau\.html"[\s\S]*?14 địa danh|14 địa danh[\s\S]*?href="vung-tau\.html"/);
+assert.match(regionChapters, /<a class="journey-cta journey-cta--ghost" href="dalat-3d\.html"[^>]*>Hành trình 3D<\/a>/,
+  'Đà Lạt keeps its 3D ghost button');
+assert.match(regionChapters, /<a class="journey-cta journey-cta--ghost" href="vung-tau\.html#ban-do"[^>]*>Bản đồ ảnh<\/a>/,
+  'Vũng Tàu has the matching photo-map ghost button');
+assert.match(regionChapters, /href="vung-tau\.html#ban-do"[^>]*aria-label="Mở bản đồ ảnh Vũng Tàu"/,
+  'the photo-map button needs its own accessible name');
 assert.doesNotMatch(html, /id="region-grid"|home-static-region-card/, 'do not duplicate the region picker');
 assert.doesNotMatch(regionChapters, /<script\b/, 'chapters must not require JavaScript');
 console.log('PASS: the region stage retains both overviews, Đà Lạt 3D, the planner entry and all counts.');

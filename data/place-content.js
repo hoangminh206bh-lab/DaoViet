@@ -2257,3 +2257,376 @@ window.DV_PLACE_CONTENT = {
     });
   });
 })();
+
+/* Đợt 8 — bản dịch câu "vì sao gợi ý" cho thẻ gợi ý ở trang chủ.
+ * Khoá là nguyên câu tiếng Việt trong data/dalat.js và data/vung-tau.js, đúng
+ * quy ước của tệp này: bộ dịch giao diện tra theo câu gốc khi thẻ được dựng. */
+(() => {
+  const pack = window.DV_PLACE_CONTENT || (window.DV_PLACE_CONTENT = {});
+  const add = {
+  "en": {
+      "xuanhuong": {
+        "Mặt hồ hình lưỡi liềm và đường bờ ngay trung tâm tạo một quãng dạo giữa nhịp phố.": "The crescent-shaped lake and its shoreline path sit right in the centre, making a short walk amid the city's rhythm."
+      },
+      "lamvien": {
+        "Hai công trình kính hình dã quỳ và atisô tạo hình khối dễ ngắm, dễ chụp cạnh hồ.": "Two glass pavilions shaped like a wild sunflower and an artichoke give easy forms to admire and photograph beside the lake."
+      },
+      "langbiang": {
+        "Tầm nhìn từ đồi Radar xuống thung lũng đi cùng câu chuyện K’Lang và H’Biang gắn với ngọn núi.": "The view from Radar hill down into the valley comes with the story of K'Lang and H'Biang, bound to the mountain."
+      },
+      "caudat": {
+        "Những luống chè xếp lớp trên triền cao nguyên kết hợp cảnh quan với lịch sử trồng chè lâu năm.": "Terraced tea rows layered across the highland slope pair the scenery with a long history of tea growing."
+      },
+      "ga": {
+        "Mặt tiền ba chóp nhọn gợi dáng núi Langbiang hoặc nhà rông, bên cạnh câu chuyện tuyến đường sắt xưa.": "The triple-spire façade echoes Mount Langbiang or a communal house, alongside the story of the old railway."
+      },
+      "dinh": {
+        "Kiến trúc và các không gian trong Dinh III giúp hình dung đời sống hoàng tộc trên cao nguyên.": "The architecture and rooms of Dinh III let you picture royal life on the highlands."
+      },
+      "datanla": {
+        "Mặt thác cao giữa rừng thông tạo điểm dừng cảnh quan cho người muốn ngắm thiên nhiên.": "The tall waterfall face amid the pine forest makes a scenic stop for anyone who wants to look at nature."
+      },
+      "thunglungtinhyeu": {
+        "Hồ Đa Thiện, rừng thông và vườn hoa tạo nhiều cảnh để đi dạo hoặc chụp ảnh.": "Da Thien lake, pine woods and flower gardens give plenty of scenes for a walk or a photo."
+      },
+      "truclam": {
+        "Thiền viện trên núi Phụng Hoàng gắn với Thiền phái Trúc Lâm và nhịp tham quan tĩnh lặng.": "The monastery on Phụng Hoàng mountain belongs to the Trúc Lâm Zen school and invites a quiet visit."
+      },
+      "tuyenlam": {
+        "Mặt hồ rộng dưới núi Phụng Hoàng gợi một điểm dừng ngắm cảnh giữa không gian ngoài trời.": "The broad lake below Phụng Hoàng mountain makes a scenic stop in the open air."
+      },
+      "vuonhoa": {
+        "Các khu trưng bày hoa và cây cảnh cho thấy một lát cắt đời sống làm vườn của Đà Lạt.": "The flower and bonsai displays show a slice of Da Lat's gardening life."
+      },
+      "nhathotho": {
+        "Tháp chuông và cột thu lôi hình con gà tạo dấu mốc kiến trúc gắn với lịch sử giáo phận.": "The bell tower and the rooster-shaped lightning rod make an architectural landmark tied to the diocese's history."
+      },
+      "linhphuoc": {
+        "Rồng, cột và tháp ghép từ sành sứ tạo nhiều chi tiết thủ công để quan sát ở Trại Mát.": "Dragons, pillars and towers pieced together from broken ceramics give plenty of handwork to study at Trại Mát."
+      },
+      "domainemarie": {
+        "Mặt tiền tường hồng, cửa sổ tròn và mái dốc là những chi tiết kiến trúc dễ quan sát.": "The pink walls, round windows and steep roof make details that are easy to take in."
+      },
+      "chodem": {
+        "Khu chợ gần Chợ Đà Lạt gắn với nhịp sinh hoạt tối và đời sống ẩm thực trong phố.": "The market area near Da Lat market ties into the evening rhythm and the city's food life."
+      },
+      "bai-sau": {
+        "Bờ biển dọc Thùy Vân tạo góc nhìn hướng biển; ảnh và thông tin tiện ích là tư liệu, nên kiểm tra trước chuyến đi.": "The shoreline along Thùy Vân opens a view toward the sea; photos and practical details are reference material, so check them before you go."
+      },
+      "thap-quang-truong-tam-thang": {
+        "Các trụ cao dần hướng ra biển tạo đường nét có thể quan sát từ xa rồi lại gần.": "The pillars rising toward the sea form a line you can read from afar, then up close."
+      },
+      "bach-dinh": {
+        "Mái ngói, tường trắng và cửa vòm cùng vị trí trên sườn Núi Lớn kể một phần lịch sử kiến trúc thành phố.": "Tiled roof, white walls and arched windows, together with the spot on the Núi Lớn slope, tell part of the city's architectural history."
+      },
+      "bai-truoc": {
+        "Bờ vịnh sát khu phố, hợp để ngắm thuyền và hoàng hôn; nếu muốn yên tĩnh, hãy chọn giờ vắng.": "The bay shore sits close to the city blocks and suits boat-watching and sunsets; for quiet, pick an off-peak hour."
+      },
+      "hai-dang-vung-tau": {
+        "Ngọn tháp trắng trên Núi Nhỏ gắn với lịch sử hàng hải, còn đường lên mở ra góc nhìn xuống phố biển.": "The white tower on Núi Nhỏ ties to maritime history, and the climb opens a view down over the seaside city."
+      },
+      "mui-nghinh-phong": {
+        "Mũi đá nhô ra giữa biển và sườn núi cho góc nhìn hai phía; chỉ đứng ở lối được phép.": "The rocky cape pushing out between sea and hillside gives views both ways; stay on the permitted path only."
+      },
+      "tuong-chua-kito-vua": {
+        "Tượng trên Núi Nhỏ kết hợp dấu mốc kiến trúc tôn giáo với hành trình bậc đá; khu vực bên trong có thể không mở.": "The statue on Núi Nhỏ pairs a religious landmark with a climb of stone steps; the interior may not be open."
+      },
+      "dinh-than-thang-tam": {
+        "Đình, Lăng Ông Nam Hải và Miếu Bà Ngũ Hành cho thấy tín ngưỡng làng biển; đây là không gian thờ tự.": "The communal house, Lăng Ông Nam Hải and Miếu Bà Ngũ Hành show fishing-village beliefs; these are places of worship."
+      },
+      "nha-lon-long-son": {
+        "Quần thể cho thấy cách một cộng đồng lập làng và giữ nếp sinh hoạt tín ngưỡng, khác với tuyến dạo bán đảo.": "The complex shows how a community settled and kept its devotional routine, unlike the peninsula walk."
+      },
+      "ho-may-park": {
+        "Cáp treo lên Núi Lớn cho góc nhìn thành phố từ trên cao, khác hẳn một buổi dạo dọc Bãi Trước.": "The cable car up Núi Lớn gives a city view from above, quite unlike a walk along Bãi Trước."
+      },
+      "thich-ca-phat-dai": {
+        "Các lớp công trình theo sườn Núi Lớn cho thấy Vũng Tàu ngoài bãi biển, ở một nhịp đi chậm hơn.": "The terraced buildings along the Núi Lớn slope show a Vung Tau beyond the beach, at a slower pace."
+      },
+      "bao-tang-ba-ria-vung-tau": {
+        "Một chặng trong nhà để hiểu lớp khảo cổ, văn hóa và lịch sử của vùng biển, khác với các điểm ngắm cảnh ngoài trời.": "An indoor stop for the archaeology, culture and history of the coastal region, unlike the open-air viewpoints."
+      },
+      "xom-chai-long-son": {
+        "Một cách hiểu Vũng Tàu qua sinh kế và bữa ăn của cư dân vùng nước lợ, không lặp lại các điểm ngắm cảnh.": "A way to read Vung Tau through the livelihoods and meals of people in the brackish-water area, without repeating the viewpoints."
+      },
+      "hon-ba": {
+        "Một điểm ngắm biển có câu chuyện tín ngưỡng, kèm lưu ý an toàn rõ ràng về thủy triều.": "A sea-view stop with a devotional story and clear tide-safety notes."
+      }
+  },
+  "zh-Hans": {
+      "xuanhuong": {
+        "Mặt hồ hình lưỡi liềm và đường bờ ngay trung tâm tạo một quãng dạo giữa nhịp phố.": "月牙形的湖面与湖岸步道就在市中心，适合在城市节奏中走上一段。"
+      },
+      "lamvien": {
+        "Hai công trình kính hình dã quỳ và atisô tạo hình khối dễ ngắm, dễ chụp cạnh hồ.": "两座玻璃建筑分别取形于野向日葵和洋蓟，造型清晰，就在湖边，便于观赏和拍照。"
+      },
+      "langbiang": {
+        "Tầm nhìn từ đồi Radar xuống thung lũng đi cùng câu chuyện K’Lang và H’Biang gắn với ngọn núi.": "从雷达山俯瞰山谷的视野，伴随着与这座山相连的 K'Lang 与 H'Biang 传说。"
+      },
+      "caudat": {
+        "Những luống chè xếp lớp trên triền cao nguyên kết hợp cảnh quan với lịch sử trồng chè lâu năm.": "高原坡地上层层叠叠的茶垄，把风景与悠久的种茶历史连在一起。"
+      },
+      "ga": {
+        "Mặt tiền ba chóp nhọn gợi dáng núi Langbiang hoặc nhà rông, bên cạnh câu chuyện tuyến đường sắt xưa.": "三个尖顶的正面让人想起朗边山或村社公房，旁边还有旧铁路的故事。"
+      },
+      "dinh": {
+        "Kiến trúc và các không gian trong Dinh III giúp hình dung đời sống hoàng tộc trên cao nguyên.": "第三行宫的建築与空间，让人想象高原上的皇室生活。"
+      },
+      "datanla": {
+        "Mặt thác cao giữa rừng thông tạo điểm dừng cảnh quan cho người muốn ngắm thiên nhiên.": "松林间高耸的瀑布，为想看自然的人提供一个景观停留点。"
+      },
+      "thunglungtinhyeu": {
+        "Hồ Đa Thiện, rừng thông và vườn hoa tạo nhiều cảnh để đi dạo hoặc chụp ảnh.": "多善湖、松林和花园提供多样的景致，适合散步或拍照。"
+      },
+      "truclam": {
+        "Thiền viện trên núi Phụng Hoàng gắn với Thiền phái Trúc Lâm và nhịp tham quan tĩnh lặng.": "凤凰山上的禅院属于竹林禅派，参访节奏安静。"
+      },
+      "tuyenlam": {
+        "Mặt hồ rộng dưới núi Phụng Hoàng gợi một điểm dừng ngắm cảnh giữa không gian ngoài trời.": "凤凰山下开阔的湖面，是户外空间里的观景停留点。"
+      },
+      "vuonhoa": {
+        "Các khu trưng bày hoa và cây cảnh cho thấy một lát cắt đời sống làm vườn của Đà Lạt.": "花卉与盆景展示区展现了达拉特园艺生活的一个侧面。"
+      },
+      "nhathotho": {
+        "Tháp chuông và cột thu lôi hình con gà tạo dấu mốc kiến trúc gắn với lịch sử giáo phận.": "钟楼与公鸡造型的避雷针构成与教区历史相连的建筑地标。"
+      },
+      "linhphuoc": {
+        "Rồng, cột và tháp ghép từ sành sứ tạo nhiều chi tiết thủ công để quan sát ở Trại Mát.": "用碎瓷拼成的龙、柱与塔，在茶马特一带有许多手工细节可看。"
+      },
+      "domainemarie": {
+        "Mặt tiền tường hồng, cửa sổ tròn và mái dốc là những chi tiết kiến trúc dễ quan sát.": "粉色墙面、圆窗和陡坡屋顶都是易于观察的建筑细节。"
+      },
+      "chodem": {
+        "Khu chợ gần Chợ Đà Lạt gắn với nhịp sinh hoạt tối và đời sống ẩm thực trong phố.": "大叻市场一带的集市与夜晚的生活节奏和城市饮食文化相连。"
+      },
+      "bai-sau": {
+        "Bờ biển dọc Thùy Vân tạo góc nhìn hướng biển; ảnh và thông tin tiện ích là tư liệu, nên kiểm tra trước chuyến đi.": "沿翠云路的海岸提供朝海的视野；照片与实用信息属参考资料，出行前请核实。"
+      },
+      "thap-quang-truong-tam-thang": {
+        "Các trụ cao dần hướng ra biển tạo đường nét có thể quan sát từ xa rồi lại gần.": "逐渐增高、朝向大海的柱子，形成远处与近处都能观察的线条。"
+      },
+      "bach-dinh": {
+        "Mái ngói, tường trắng và cửa vòm cùng vị trí trên sườn Núi Lớn kể một phần lịch sử kiến trúc thành phố.": "瓦顶、白墙与拱窗，加上位于大山山坡的位置，讲述这座城市建筑史的一部分。"
+      },
+      "bai-truoc": {
+        "Bờ vịnh sát khu phố, hợp để ngắm thuyền và hoàng hôn; nếu muốn yên tĩnh, hãy chọn giờ vắng.": "海湾岸线紧邻街区，适合看船和日落；想安静的话，请挑人少的时段。"
+      },
+      "hai-dang-vung-tau": {
+        "Ngọn tháp trắng trên Núi Nhỏ gắn với lịch sử hàng hải, còn đường lên mở ra góc nhìn xuống phố biển.": "小山上的白塔与航海历史相连，上山的路还能俯瞰海滨城市。"
+      },
+      "mui-nghinh-phong": {
+        "Mũi đá nhô ra giữa biển và sườn núi cho góc nhìn hai phía; chỉ đứng ở lối được phép.": "伸向海中的岩石岬角与山坡形成两侧视野；请只在获准的通道停留。"
+      },
+      "tuong-chua-kito-vua": {
+        "Tượng trên Núi Nhỏ kết hợp dấu mốc kiến trúc tôn giáo với hành trình bậc đá; khu vực bên trong có thể không mở.": "小山上的雕像既是宗教建筑地标，也是一段石阶之路；内部区域可能不开放。"
+      },
+      "dinh-than-thang-tam": {
+        "Đình, Lăng Ông Nam Hải và Miếu Bà Ngũ Hành cho thấy tín ngưỡng làng biển; đây là không gian thờ tự.": "亭、南海翁陵与五行婆庙展现渔村信仰；这里是祭祀空间。"
+      },
+      "nha-lon-long-son": {
+        "Quần thể cho thấy cách một cộng đồng lập làng và giữ nếp sinh hoạt tín ngưỡng, khác với tuyến dạo bán đảo.": "这片建筑群展示一个社群如何立村并保持信仰生活，与半岛漫步的路线不同。"
+      },
+      "ho-may-park": {
+        "Cáp treo lên Núi Lớn cho góc nhìn thành phố từ trên cao, khác hẳn một buổi dạo dọc Bãi Trước.": "乘缆车上大山可从高处看城市，与沿前滩散步完全不同。"
+      },
+      "thich-ca-phat-dai": {
+        "Các lớp công trình theo sườn Núi Lớn cho thấy Vũng Tàu ngoài bãi biển, ở một nhịp đi chậm hơn.": "沿大山山坡层叠的建筑，展现海滩之外、节奏更慢的头顿。"
+      },
+      "bao-tang-ba-ria-vung-tau": {
+        "Một chặng trong nhà để hiểu lớp khảo cổ, văn hóa và lịch sử của vùng biển, khác với các điểm ngắm cảnh ngoài trời.": "一段室内行程，了解这一海滨地区的考古、文化与历史，与户外观景点不同。"
+      },
+      "xom-chai-long-son": {
+        "Một cách hiểu Vũng Tàu qua sinh kế và bữa ăn của cư dân vùng nước lợ, không lặp lại các điểm ngắm cảnh.": "从咸淡水地带居民的营生与餐食理解头顿，不与观景点重复。"
+      },
+      "hon-ba": {
+        "Một điểm ngắm biển có câu chuyện tín ngưỡng, kèm lưu ý an toàn rõ ràng về thủy triều.": "一处观海点，带有信仰故事，并有明确的潮汐安全提醒。"
+      }
+  },
+  "ko": {
+      "xuanhuong": {
+        "Mặt hồ hình lưỡi liềm và đường bờ ngay trung tâm tạo một quãng dạo giữa nhịp phố.": "초승달 모양의 호수와 호숫가 길이 도심 한가운데 있어 도시의 리듬 속에서 걷기 좋습니다."
+      },
+      "lamvien": {
+        "Hai công trình kính hình dã quỳ và atisô tạo hình khối dễ ngắm, dễ chụp cạnh hồ.": "야생 해바라기와 아티초크 모양의 유리 구조물 두 개가 호숫가에 있어 보기도, 사진 찍기도 좋습니다."
+      },
+      "langbiang": {
+        "Tầm nhìn từ đồi Radar xuống thung lũng đi cùng câu chuyện K’Lang và H’Biang gắn với ngọn núi.": "라다르 언덕에서 내려다보는 계곡 전망과 함께, 이 산에 얽힌 K'Lang과 H'Biang 이야기도 만날 수 있습니다."
+      },
+      "caudat": {
+        "Những luống chè xếp lớp trên triền cao nguyên kết hợp cảnh quan với lịch sử trồng chè lâu năm.": "고원 비탈에 층층이 이어진 차밭은 풍경과 오랜 차 재배 역사를 함께 보여 줍니다."
+      },
+      "ga": {
+        "Mặt tiền ba chóp nhọn gợi dáng núi Langbiang hoặc nhà rông, bên cạnh câu chuyện tuyến đường sắt xưa.": "세 개의 첨탑이 있는 정면은 랑비앙산이나 공동 가옥을 떠올리게 하고, 옛 철도 이야기도 함께합니다."
+      },
+      "dinh": {
+        "Kiến trúc và các không gian trong Dinh III giúp hình dung đời sống hoàng tộc trên cao nguyên.": "3대 별장의 건축과 공간은 고원에서의 왕실 생활을 상상하게 합니다."
+      },
+      "datanla": {
+        "Mặt thác cao giữa rừng thông tạo điểm dừng cảnh quan cho người muốn ngắm thiên nhiên.": "소나무 숲 사이 높은 폭포는 자연을 보고 싶은 이에게 좋은 경관 정류점이 됩니다."
+      },
+      "thunglungtinhyeu": {
+        "Hồ Đa Thiện, rừng thông và vườn hoa tạo nhiều cảnh để đi dạo hoặc chụp ảnh.": "다티엔 호수와 소나무 숲, 꽃밭이 어우러져 산책과 사진 찍기에 좋은 장면이 많습니다."
+      },
+      "truclam": {
+        "Thiền viện trên núi Phụng Hoàng gắn với Thiền phái Trúc Lâm và nhịp tham quan tĩnh lặng.": "푸엉호앙산의 선원은 죽림 선파와 이어져 조용한 참배의 흐름을 만듭니다."
+      },
+      "tuyenlam": {
+        "Mặt hồ rộng dưới núi Phụng Hoàng gợi một điểm dừng ngắm cảnh giữa không gian ngoài trời.": "푸엉호앙산 아래 넓은 호수는 야외에서 경치를 즐기는 정류점이 됩니다."
+      },
+      "vuonhoa": {
+        "Các khu trưng bày hoa và cây cảnh cho thấy một lát cắt đời sống làm vườn của Đà Lạt.": "꽃과 분재 전시 구역은 달랏의 정원 생활을 엿보게 합니다."
+      },
+      "nhathotho": {
+        "Tháp chuông và cột thu lôi hình con gà tạo dấu mốc kiến trúc gắn với lịch sử giáo phận.": "종탑과 닭 모양 피뢰침은 교구의 역사와 이어진 건축적 표지가 됩니다."
+      },
+      "linhphuoc": {
+        "Rồng, cột và tháp ghép từ sành sứ tạo nhiều chi tiết thủ công để quan sát ở Trại Mát.": "도자기 조각으로 이어 붙인 용과 기둥, 탑은 짜이맛에서 볼 수 있는 수작업 디테일을 풍부하게 만듭니다."
+      },
+      "domainemarie": {
+        "Mặt tiền tường hồng, cửa sổ tròn và mái dốc là những chi tiết kiến trúc dễ quan sát.": "분홍빛 벽과 둥근 창, 가파른 지붕은 눈에 잘 들어오는 건축 디테일입니다."
+      },
+      "chodem": {
+        "Khu chợ gần Chợ Đà Lạt gắn với nhịp sinh hoạt tối và đời sống ẩm thực trong phố.": "달랏 시장 근처의 저잣거리는 저녁의 생활 리듬과 도시의 음식 문화로 이어집니다."
+      },
+      "bai-sau": {
+        "Bờ biển dọc Thùy Vân tạo góc nhìn hướng biển; ảnh và thông tin tiện ích là tư liệu, nên kiểm tra trước chuyến đi.": "투이번 길을 따라 이어지는 해안은 바다 쪽 전망을 열어 줍니다. 사진과 편의 정보는 참고 자료이니 방문 전에 확인하세요."
+      },
+      "thap-quang-truong-tam-thang": {
+        "Các trụ cao dần hướng ra biển tạo đường nét có thể quan sát từ xa rồi lại gần.": "바다를 향해 점점 높아지는 기둥은 멀리서도 가까이서도 읽히는 선을 만듭니다."
+      },
+      "bach-dinh": {
+        "Mái ngói, tường trắng và cửa vòm cùng vị trí trên sườn Núi Lớn kể một phần lịch sử kiến trúc thành phố.": "기와지붕과 흰 벽, 아치 창, 그리고 누이런 산비탈이라는 위치가 도시 건축사의 한 부분을 들려줍니다."
+      },
+      "bai-truoc": {
+        "Bờ vịnh sát khu phố, hợp để ngắm thuyền và hoàng hôn; nếu muốn yên tĩnh, hãy chọn giờ vắng.": "만의 해안은 시가지와 가까워 배와 노을을 보기 좋습니다. 조용함을 원하면 한산한 시간을 고르세요."
+      },
+      "hai-dang-vung-tau": {
+        "Ngọn tháp trắng trên Núi Nhỏ gắn với lịch sử hàng hải, còn đường lên mở ra góc nhìn xuống phố biển.": "누이노 산의 흰 등대는 해양 역사와 이어지고, 오르는 길에서 해안 도시를 내려다볼 수 있습니다."
+      },
+      "mui-nghinh-phong": {
+        "Mũi đá nhô ra giữa biển và sườn núi cho góc nhìn hai phía; chỉ đứng ở lối được phép.": "바다와 산비탈 사이로 뻗은 바위 갑은 양쪽 전망을 열어 줍니다. 허용된 길에만 서세요."
+      },
+      "tuong-chua-kito-vua": {
+        "Tượng trên Núi Nhỏ kết hợp dấu mốc kiến trúc tôn giáo với hành trình bậc đá; khu vực bên trong có thể không mở.": "누이노 산의 성상은 종교적 건축 표지와 돌계단 오르기를 함께합니다. 내부는 열리지 않을 수 있습니다."
+      },
+      "dinh-than-thang-tam": {
+        "Đình, Lăng Ông Nam Hải và Miếu Bà Ngũ Hành cho thấy tín ngưỡng làng biển; đây là không gian thờ tự.": "정과 남해 옹릉, 오행 바이 미에우는 어촌 신앙을 보여 줍니다. 제를 올리는 공간입니다."
+      },
+      "nha-lon-long-son": {
+        "Quần thể cho thấy cách một cộng đồng lập làng và giữ nếp sinh hoạt tín ngưỡng, khác với tuyến dạo bán đảo.": "이 건축군은 한 공동체가 마을을 이루고 신앙 생활을 이어 온 방식을 보여 주며, 반도 산책길과는 다른 결을 줍니다."
+      },
+      "ho-may-park": {
+        "Cáp treo lên Núi Lớn cho góc nhìn thành phố từ trên cao, khác hẳn một buổi dạo dọc Bãi Trước.": "누이런 산으로 오르는 케이블카는 도시를 위에서 내려다보게 해 주며, 바이쯕을 걷는 시간과는 사뭇 다릅니다."
+      },
+      "thich-ca-phat-dai": {
+        "Các lớp công trình theo sườn Núi Lớn cho thấy Vũng Tàu ngoài bãi biển, ở một nhịp đi chậm hơn.": "누이런 산비탈을 따라 층을 이룬 건축물은 해변 밖, 더 느린 리듬의 붕따우를 보여 줍니다."
+      },
+      "bao-tang-ba-ria-vung-tau": {
+        "Một chặng trong nhà để hiểu lớp khảo cổ, văn hóa và lịch sử của vùng biển, khác với các điểm ngắm cảnh ngoài trời.": "해안 지역의 고고학과 문화, 역사를 이해하는 실내 코스로, 야외 전망 명소와는 다릅니다."
+      },
+      "xom-chai-long-son": {
+        "Một cách hiểu Vũng Tàu qua sinh kế và bữa ăn của cư dân vùng nước lợ, không lặp lại các điểm ngắm cảnh.": "기수 지역 주민의 생업과 식사로 붕따우를 이해하는 방식이며, 전망 명소와 겹치지 않습니다."
+      },
+      "hon-ba": {
+        "Một điểm ngắm biển có câu chuyện tín ngưỡng, kèm lưu ý an toàn rõ ràng về thủy triều.": "신앙 이야기와 함께 명확한 조수 안전 안내가 붙은 바다 전망 지점입니다."
+      }
+  },
+  "ja": {
+      "xuanhuong": {
+        "Mặt hồ hình lưỡi liềm và đường bờ ngay trung tâm tạo một quãng dạo giữa nhịp phố.": "三日月形の湖と湖岸の道が市の中心にあり、街のリズムの中で歩ける散策路になっています。"
+      },
+      "lamvien": {
+        "Hai công trình kính hình dã quỳ và atisô tạo hình khối dễ ngắm, dễ chụp cạnh hồ.": "野生のヒマワリとアーティチョークをかたどったガラスの建物が湖のほとりにあり、眺めても撮っても絵になります。"
+      },
+      "langbiang": {
+        "Tầm nhìn từ đồi Radar xuống thung lũng đi cùng câu chuyện K’Lang và H’Biang gắn với ngọn núi.": "ラダルの丘から谷を見下ろす眺めに、この山にまつわる K'Lang と H'Biang の物語が重なります。"
+      },
+      "caudat": {
+        "Những luống chè xếp lớp trên triền cao nguyên kết hợp cảnh quan với lịch sử trồng chè lâu năm.": "高原の斜面に層をなす茶畑は、景色と長い茶栽培の歴史を重ねて見せてくれます。"
+      },
+      "ga": {
+        "Mặt tiền ba chóp nhọn gợi dáng núi Langbiang hoặc nhà rông, bên cạnh câu chuyện tuyến đường sắt xưa.": "三つの尖塔を持つ正面はランギアン山やニャーロンを思わせ、古い鉄道の物語も添えます。"
+      },
+      "dinh": {
+        "Kiến trúc và các không gian trong Dinh III giúp hình dung đời sống hoàng tộc trên cao nguyên.": "第三離宮の建築と室内から、高原での王族の暮らしが思い描けます。"
+      },
+      "datanla": {
+        "Mặt thác cao giữa rừng thông tạo điểm dừng cảnh quan cho người muốn ngắm thiên nhiên.": "松林の中に落ちる高い滝は、自然を眺めたい人に向く景観の立ち寄り先です。"
+      },
+      "thunglungtinhyeu": {
+        "Hồ Đa Thiện, rừng thông và vườn hoa tạo nhiều cảnh để đi dạo hoặc chụp ảnh.": "ダティエン湖、松林、花の庭がそろい、散策にも写真にも場面が豊かです。"
+      },
+      "truclam": {
+        "Thiền viện trên núi Phụng Hoàng gắn với Thiền phái Trúc Lâm và nhịp tham quan tĩnh lặng.": "フンホアン山の禅院は竹林禅派に連なり、静かな参拝の時間が流れます。"
+      },
+      "tuyenlam": {
+        "Mặt hồ rộng dưới núi Phụng Hoàng gợi một điểm dừng ngắm cảnh giữa không gian ngoài trời.": "フンホアン山の下に広がる湖は、屋外で景色を楽しむ立ち寄り先になります。"
+      },
+      "vuonhoa": {
+        "Các khu trưng bày hoa và cây cảnh cho thấy một lát cắt đời sống làm vườn của Đà Lạt.": "花と盆栽の展示は、ダラットの園芸の暮らしを切り取って見せてくれます。"
+      },
+      "nhathotho": {
+        "Tháp chuông và cột thu lôi hình con gà tạo dấu mốc kiến trúc gắn với lịch sử giáo phận.": "鐘楼と鶏の形をした避雷針は、教区の歴史に結びつく建築の目印です。"
+      },
+      "linhphuoc": {
+        "Rồng, cột và tháp ghép từ sành sứ tạo nhiều chi tiết thủ công để quan sát ở Trại Mát.": "陶磁器片で組み上げた龍・柱・塔は、チャイマットで見て楽しめる手仕事の細部を数多く生んでいます。"
+      },
+      "domainemarie": {
+        "Mặt tiền tường hồng, cửa sổ tròn và mái dốc là những chi tiết kiến trúc dễ quan sát.": "ピンクの壁、丸い窓、急勾配の屋根は、見やすい建築の細部です。"
+      },
+      "chodem": {
+        "Khu chợ gần Chợ Đà Lạt gắn với nhịp sinh hoạt tối và đời sống ẩm thực trong phố.": "ダラット市場周辺の市場街は、夜の生活のリズムと街の食の暮らしにつながります。"
+      },
+      "bai-sau": {
+        "Bờ biển dọc Thùy Vân tạo góc nhìn hướng biển; ảnh và thông tin tiện ích là tư liệu, nên kiểm tra trước chuyến đi.": "トゥイヴァン通り沿いの海岸は海を望む視界を開きます。写真と利便情報は参考資料なので、出発前に確認してください。"
+      },
+      "thap-quang-truong-tam-thang": {
+        "Các trụ cao dần hướng ra biển tạo đường nét có thể quan sát từ xa rồi lại gần.": "海に向かって高さを増す柱は、遠くからも近くからも見て取れる線をつくります。"
+      },
+      "bach-dinh": {
+        "Mái ngói, tường trắng và cửa vòm cùng vị trí trên sườn Núi Lớn kể một phần lịch sử kiến trúc thành phố.": "瓦屋根、白い壁、アーチ窓、そしてヌイロン山の斜面という立地が、街の建築史の一部を語ります。"
+      },
+      "bai-truoc": {
+        "Bờ vịnh sát khu phố, hợp để ngắm thuyền và hoàng hôn; nếu muốn yên tĩnh, hãy chọn giờ vắng.": "湾の岸辺は市街地に近く、船と夕日を眺めるのに向きます。静かに過ごしたいなら空いた時間帯を選んでください。"
+      },
+      "hai-dang-vung-tau": {
+        "Ngọn tháp trắng trên Núi Nhỏ gắn với lịch sử hàng hải, còn đường lên mở ra góc nhìn xuống phố biển.": "ヌイニョー山の白い灯台は海運の歴史に連なり、登り道からは海辺の街を見下ろせます。"
+      },
+      "mui-nghinh-phong": {
+        "Mũi đá nhô ra giữa biển và sườn núi cho góc nhìn hai phía; chỉ đứng ở lối được phép.": "海と山肌の間に突き出た岩の岬は両側の眺めを開きます。立ってよい通路のみ利用してください。"
+      },
+      "tuong-chua-kito-vua": {
+        "Tượng trên Núi Nhỏ kết hợp dấu mốc kiến trúc tôn giáo với hành trình bậc đá; khu vực bên trong có thể không mở.": "ヌイニョー山の像は宗教建築の目印と石段の道のりを兼ねます。内部は公開されていない場合があります。"
+      },
+      "dinh-than-thang-tam": {
+        "Đình, Lăng Ông Nam Hải và Miếu Bà Ngũ Hành cho thấy tín ngưỡng làng biển; đây là không gian thờ tự.": "集落の亭、南海翁陵、五行婆廟は漁村の信仰を示します。ここは祭祀の空間です。"
+      },
+      "nha-lon-long-son": {
+        "Quần thể cho thấy cách một cộng đồng lập làng và giữ nếp sinh hoạt tín ngưỡng, khác với tuyến dạo bán đảo.": "この建造物群は、一つの共同体が村を開き信仰の暮らしを保ってきた姿を示し、半島の散策路とは趣が異なります。"
+      },
+      "ho-may-park": {
+        "Cáp treo lên Núi Lớn cho góc nhìn thành phố từ trên cao, khác hẳn một buổi dạo dọc Bãi Trước.": "ヌイロン山へ上がるケーブルカーからは街を上から見渡せ、バイチュック沿いの散歩とはまったく違う体験になります。"
+      },
+      "thich-ca-phat-dai": {
+        "Các lớp công trình theo sườn Núi Lớn cho thấy Vũng Tàu ngoài bãi biển, ở một nhịp đi chậm hơn.": "ヌイロン山の斜面に層をなす建造物は、ビーチとは別の、ゆったりしたテンポのブンタウを見せてくれます。"
+      },
+      "bao-tang-ba-ria-vung-tau": {
+        "Một chặng trong nhà để hiểu lớp khảo cổ, văn hóa và lịch sử của vùng biển, khác với các điểm ngắm cảnh ngoài trời.": "海辺の地域の考古・文化・歴史を知る室内の立ち寄り先で、屋外の展望スポットとは性格が異なります。"
+      },
+      "xom-chai-long-son": {
+        "Một cách hiểu Vũng Tàu qua sinh kế và bữa ăn của cư dân vùng nước lợ, không lặp lại các điểm ngắm cảnh.": "汽水域の暮らしと食卓からブンタウを読む方法で、展望スポットとは重なりません。"
+      },
+      "hon-ba": {
+        "Một điểm ngắm biển có câu chuyện tín ngưỡng, kèm lưu ý an toàn rõ ràng về thủy triều.": "信仰の物語を伴う海の眺めどころで、潮位に関する安全の注意もはっきり示されています。"
+      }
+  }
+  };
+  Object.keys(add).forEach(function (lang) {
+    const perPlace = add[lang];
+    Object.keys(perPlace).forEach(function (id) {
+      pack[id] = pack[id] || {};
+      pack[id][lang] = pack[id][lang] || {};
+      Object.keys(perPlace[id]).forEach(function (key) { pack[id][lang][key] = perPlace[id][key]; });
+    });
+  });
+})();

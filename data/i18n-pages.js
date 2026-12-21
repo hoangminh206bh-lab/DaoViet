@@ -2280,3 +2280,112 @@
     "Dạo Việt — về trang chủ": "Dạo Việt — 首页"
   }
 }; Object.entries(extra).forEach(([lang, labels]) => Object.assign(strings[lang], labels)); })();
+
+/* Đợt 8 — nhãn sinh động của khối gợi ý sở thích và bảng yêu thích ở trang chủ.
+ * Cùng quy ước: khoá là câu tiếng Việt gốc do JavaScript ghi vào DOM. */
+(() => {
+  const base = window.DV_I18N_STRINGS;
+  if (!base || !base.strings) return;
+  const add = {
+  "en": {
+    "Ảnh:": "Photo:",
+    "Đã lưu trên trình duyệt này.": "Saved in this browser.",
+    "Đã khôi phục lựa chọn.": "Your choices were restored.",
+    "Lựa chọn sẽ được lưu trên trình duyệt này khi bạn thay đổi.": "Your choices are saved in this browser as soon as you change them.",
+    "Trình duyệt đang chặn lưu trữ; lựa chọn chỉ được giữ tạm trong phiên này.": "This browser is blocking storage; your choices last only for this session.",
+    "Trình duyệt đang chặn lưu trữ; thay đổi chỉ được giữ tạm trong phiên này.": "This browser is blocking storage; changes last only for this session.",
+    "Đã bỏ địa danh cũ không còn trong dữ liệu.": "Removed an old place that is no longer in the data.",
+    "Đang mở danh sách địa danh…": "Loading the place list…",
+    "Chưa tải được danh sách địa danh. Lựa chọn của bạn vẫn còn; hãy thử tải lại.": "Could not load the place list. Your choices are still here; try loading again.",
+    "Thử tải lại": "Try loading again",
+    "Đang mở danh sách yêu thích…": "Opening your favourites…",
+    "Chưa tải được danh sách yêu thích. Hãy thử lại.": "Could not load your favourites. Please try again.",
+    "Bạn chưa lưu địa danh nào. Hãy chọn “Lưu yêu thích” trên một thẻ gợi ý; mở chi tiết không tự lưu địa danh.": "You have not saved any place yet. Choose “Save to favourites” on a suggestion card; opening details does not save a place.",
+    "Đã lưu yêu thích.": "Saved to favourites.",
+    "Đã bỏ lưu yêu thích.": "Removed from favourites.",
+    "Danh sách yêu thích đã được đồng bộ.": "Your favourites list is in sync.",
+    "Đã xóa sở thích; vùng đất và yêu thích được giữ.": "Interests cleared; your destination and favourites are kept.",
+    "Đã xóa sở thích.": "Interests cleared.",
+    "Đã đặt lại bộ lọc; danh sách yêu thích không bị xóa.": "Filters reset; your favourites list is left untouched.",
+    "Đã đặt lại bộ lọc.": "Filters reset.",
+    "Chưa chọn sở thích. Hãy chọn một hoặc nhiều mục rồi xem gợi ý; yêu thích đã lưu vẫn được giữ riêng.": "No interests selected yet. Pick one or more, then view suggestions; saved favourites stay separate.",
+    "Điểm dừng được gắn với những sở thích bạn đã chọn.": "A stop that is linked to the interests you picked."
+  },
+  "zh-Hans": {
+    "Ảnh:": "照片：",
+    "Đã lưu trên trình duyệt này.": "已保存在此浏览器。",
+    "Đã khôi phục lựa chọn.": "已恢复您的选择。",
+    "Lựa chọn sẽ được lưu trên trình duyệt này khi bạn thay đổi.": "您一更改，选择就会保存在此浏览器中。",
+    "Trình duyệt đang chặn lưu trữ; lựa chọn chỉ được giữ tạm trong phiên này.": "浏览器正在阻止存储；选择仅在本会话中暂时保留。",
+    "Trình duyệt đang chặn lưu trữ; thay đổi chỉ được giữ tạm trong phiên này.": "浏览器正在阻止存储；更改仅在本会话中暂时保留。",
+    "Đã bỏ địa danh cũ không còn trong dữ liệu.": "已移除数据中不再存在的旧地点。",
+    "Đang mở danh sách địa danh…": "正在加载地点列表…",
+    "Chưa tải được danh sách địa danh. Lựa chọn của bạn vẫn còn; hãy thử tải lại.": "无法加载地点列表。您的选择仍然保留，请尝试重新加载。",
+    "Thử tải lại": "重试加载",
+    "Đang mở danh sách yêu thích…": "正在打开收藏列表…",
+    "Chưa tải được danh sách yêu thích. Hãy thử lại.": "无法加载收藏列表，请重试。",
+    "Bạn chưa lưu địa danh nào. Hãy chọn “Lưu yêu thích” trên một thẻ gợi ý; mở chi tiết không tự lưu địa danh.": "您还没有收藏任何地点。请在推荐卡片上选择“收藏”；打开详情不会自动收藏。",
+    "Đã lưu yêu thích.": "已加入收藏。",
+    "Đã bỏ lưu yêu thích.": "已取消收藏。",
+    "Danh sách yêu thích đã được đồng bộ.": "收藏列表已同步。",
+    "Đã xóa sở thích; vùng đất và yêu thích được giữ.": "已清除兴趣；目的地与收藏保持不变。",
+    "Đã xóa sở thích.": "已清除兴趣。",
+    "Đã đặt lại bộ lọc; danh sách yêu thích không bị xóa.": "已重置筛选；收藏列表未被删除。",
+    "Đã đặt lại bộ lọc.": "已重置筛选。",
+    "Chưa chọn sở thích. Hãy chọn một hoặc nhiều mục rồi xem gợi ý; yêu thích đã lưu vẫn được giữ riêng.": "尚未选择兴趣。请选一个或多个兴趣再查看推荐；已收藏的地点仍单独保留。",
+    "Điểm dừng được gắn với những sở thích bạn đã chọn.": "这个停留点与您选择的兴趣相关。"
+  },
+  "ko": {
+    "Ảnh:": "사진:",
+    "Đã lưu trên trình duyệt này.": "이 브라우저에 저장되었습니다.",
+    "Đã khôi phục lựa chọn.": "선택을 복원했습니다.",
+    "Lựa chọn sẽ được lưu trên trình duyệt này khi bạn thay đổi.": "변경하는 즉시 이 브라우저에 선택이 저장됩니다.",
+    "Trình duyệt đang chặn lưu trữ; lựa chọn chỉ được giữ tạm trong phiên này.": "브라우저가 저장을 차단하고 있어 선택은 이번 세션에서만 유지됩니다.",
+    "Trình duyệt đang chặn lưu trữ; thay đổi chỉ được giữ tạm trong phiên này.": "브라우저가 저장을 차단하고 있어 변경 사항은 이번 세션에서만 유지됩니다.",
+    "Đã bỏ địa danh cũ không còn trong dữ liệu.": "데이터에 더 이상 없는 이전 장소를 삭제했습니다.",
+    "Đang mở danh sách địa danh…": "장소 목록을 불러오는 중…",
+    "Chưa tải được danh sách địa danh. Lựa chọn của bạn vẫn còn; hãy thử tải lại.": "장소 목록을 불러오지 못했습니다. 선택은 그대로 있으니 다시 불러와 주세요.",
+    "Thử tải lại": "다시 불러오기",
+    "Đang mở danh sách yêu thích…": "즐겨찾기 목록을 여는 중…",
+    "Chưa tải được danh sách yêu thích. Hãy thử lại.": "즐겨찾기 목록을 불러오지 못했습니다. 다시 시도해 주세요.",
+    "Bạn chưa lưu địa danh nào. Hãy chọn “Lưu yêu thích” trên một thẻ gợi ý; mở chi tiết không tự lưu địa danh.": "아직 저장한 장소가 없습니다. 추천 카드에서 “즐겨찾기 저장”을 선택하세요. 상세를 열어도 자동 저장되지 않습니다.",
+    "Đã lưu yêu thích.": "즐겨찾기에 저장했습니다.",
+    "Đã bỏ lưu yêu thích.": "즐겨찾기에서 삭제했습니다.",
+    "Danh sách yêu thích đã được đồng bộ.": "즐겨찾기 목록이 동기화되었습니다.",
+    "Đã xóa sở thích; vùng đất và yêu thích được giữ.": "관심사를 지웠습니다. 지역과 즐겨찾기는 그대로 유지됩니다.",
+    "Đã xóa sở thích.": "관심사를 지웠습니다.",
+    "Đã đặt lại bộ lọc; danh sách yêu thích không bị xóa.": "필터를 초기화했습니다. 즐겨찾기 목록은 삭제되지 않았습니다.",
+    "Đã đặt lại bộ lọc.": "필터를 초기화했습니다.",
+    "Chưa chọn sở thích. Hãy chọn một hoặc nhiều mục rồi xem gợi ý; yêu thích đã lưu vẫn được giữ riêng.": "아직 선택한 관심사가 없습니다. 하나 이상 고른 뒤 추천을 확인하세요. 저장한 즐겨찾기는 따로 유지됩니다.",
+    "Điểm dừng được gắn với những sở thích bạn đã chọn.": "선택한 관심사와 연결된 장소입니다."
+  },
+  "ja": {
+    "Ảnh:": "写真:",
+    "Đã lưu trên trình duyệt này.": "このブラウザに保存されています。",
+    "Đã khôi phục lựa chọn.": "選択を復元しました。",
+    "Lựa chọn sẽ được lưu trên trình duyệt này khi bạn thay đổi.": "変更すると、その選択はこのブラウザに保存されます。",
+    "Trình duyệt đang chặn lưu trữ; lựa chọn chỉ được giữ tạm trong phiên này.": "ブラウザが保存をブロックしているため、選択はこのセッション内だけ保持されます。",
+    "Trình duyệt đang chặn lưu trữ; thay đổi chỉ được giữ tạm trong phiên này.": "ブラウザが保存をブロックしているため、変更はこのセッション内だけ保持されます。",
+    "Đã bỏ địa danh cũ không còn trong dữ liệu.": "データに存在しなくなった古い場所を削除しました。",
+    "Đang mở danh sách địa danh…": "場所の一覧を読み込んでいます…",
+    "Chưa tải được danh sách địa danh. Lựa chọn của bạn vẫn còn; hãy thử tải lại.": "場所の一覧を読み込めませんでした。選択は残っています。もう一度読み込んでください。",
+    "Thử tải lại": "もう一度読み込む",
+    "Đang mở danh sách yêu thích…": "お気に入りを開いています…",
+    "Chưa tải được danh sách yêu thích. Hãy thử lại.": "お気に入りを読み込めませんでした。もう一度お試しください。",
+    "Bạn chưa lưu địa danh nào. Hãy chọn “Lưu yêu thích” trên một thẻ gợi ý; mở chi tiết không tự lưu địa danh.": "まだ保存した場所はありません。おすすめカードの「お気に入りに保存」を選んでください。詳細を開いても自動保存はされません。",
+    "Đã lưu yêu thích.": "お気に入りに保存しました。",
+    "Đã bỏ lưu yêu thích.": "お気に入りから削除しました。",
+    "Danh sách yêu thích đã được đồng bộ.": "お気に入り一覧を同期しました。",
+    "Đã xóa sở thích; vùng đất và yêu thích được giữ.": "興味を消しました。地域とお気に入りはそのまま残ります。",
+    "Đã xóa sở thích.": "興味を消しました。",
+    "Đã đặt lại bộ lọc; danh sách yêu thích không bị xóa.": "絞り込みを初期化しました。お気に入り一覧は削除されていません。",
+    "Đã đặt lại bộ lọc.": "絞り込みを初期化しました。",
+    "Chưa chọn sở thích. Hãy chọn một hoặc nhiều mục rồi xem gợi ý; yêu thích đã lưu vẫn được giữ riêng.": "興味がまだ選ばれていません。1つ以上選んでからおすすめを見てください。保存済みのお気に入りは別に残ります。",
+    "Điểm dừng được gắn với những sở thích bạn đã chọn.": "選んだ興味に関わる立ち寄り先です。"
+  }
+  };
+  for (const code of Object.keys(add)) {
+    if (!base.strings[code]) base.strings[code] = {};
+    Object.assign(base.strings[code], add[code]);
+  }
+})();

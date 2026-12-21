@@ -59,6 +59,7 @@ node scripts/test-personal-card-layout.cjs # hồi quy flex card, nút wrap và 
 node scripts/check-trip-planner-integration.cjs # entry lập kế hoạch, handoff, 23 trang chi tiết và Pages
 node scripts/build-destinations.cjs       # sinh 23 trang chi tiết, entry planner và sitemap
 node scripts/test-panorama-v6-source.cjs  # hồ sơ Panorama V6: checksum, một không gian, 9 neo, 5 ngôn ngữ
+DV_BASE_URL=http://127.0.0.1:4189/ node scripts/test-personalization-i18n-browser.cjs # bấm chọn sở thích → Xem gợi ý, kiểm chuỗi sinh động ở 5 ngôn ngữ, khôi phục localStorage và nút Bản đồ ảnh
 ```
 
 Sau khi sửa `data/*.js`, chạy `build-destinations.cjs` rồi kiểm tra lại hai script kiểm dữ liệu.
@@ -68,6 +69,10 @@ Sau khi sửa `data/*.js`, chạy `build-destinations.cjs` rồi kiểm tra lạ
 `js/personalization-core.js` xếp hạng 35 địa danh theo số sở thích khớp (phép OR, giữ nguyên thứ tự dữ liệu khi bằng điểm).
 Khi chọn **từ hai sở thích trở lên**, `groupByMatchTier` tách kết quả thành hai tầng — khớp đủ mọi sở thích đã chọn và khớp một phần —
 và trang chủ hiện tầng khớp đủ trước, tầng khớp một phần sau (8 thẻ đầu, nút "Xem thêm" mở dần, `aria-expanded` theo trạng thái).
+Kết quả sau khi bấm **Xem gợi ý** là nội dung do JavaScript sinh ra, nên mọi câu ở đó
+("N địa danh có ít nhất một sở thích được chọn…", "Sở thích khớp (n)", "Ảnh:", mô tả từng địa danh)
+đều phải có bản dịch trong `data/i18n-pages.js` hoặc `data/place-content.js`;
+`js/i18n.js` tra thêm từ điển theo địa danh và dịch từng phần của cụm "Tên · Vùng" để nhãn aria-label cũng đổi ngôn ngữ.
 Chọn một sở thích hoặc chỉ có kết quả ở một tầng thì lưới giữ phẳng như trước; ID địa danh và thứ tự trong mỗi tầng không đổi.
 
 ### Kiểm thử trình duyệt
