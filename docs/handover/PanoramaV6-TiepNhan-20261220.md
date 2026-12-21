@@ -118,36 +118,54 @@ github/npm/pypi nên không tải trực tiếp được tệp Commons; không d
 - **Ảnh tạm 2 neo không được gọi là bản hoàn chỉnh**: banner 5 ngôn ngữ ghi rõ "Ảnh tạm 2 neo (Bãi Sau,
   Hòn Bà) — không phải Panorama V6 hoàn chỉnh".
 
-### Ảnh chủ dự án chọn 21/12 (Lao Động / Sở Du lịch) — đã chuẩn bị, chưa có tệp
+### Ảnh chủ dự án chọn 21/12 (Lao Động / Sở Du lịch) — đã nhận tệp, đối chiếu 2 neo
 
-Chủ dự án chọn ảnh đầu tiên trong bài
-[Vũng Tàu kêu gọi đầu tư 4 khu đô thị khủng](https://laodong.vn/photo/vung-tau-keu-goi-dau-tu-4-khu-do-thi-khung-1276212.ldo)
-(Thành An, 14/12/2023), ghi công dưới ảnh **"Ảnh: Sở Du lịch"**, tệp 1200 × 675 (16:9),
-SHA-256 `c06f297c2d708f9483bf65930a59707e8dfb4acfe3043f9f5d4b3ecd93bca444`:
+Chủ dự án gửi kèm tệp trong hội thoại 21/12. **SHA-256 khớp đúng bản đã nêu ở issue #39**:
+`c06f297c2d708f9483bf65930a59707e8dfb4acfe3043f9f5d4b3ecd93bca444`, JPEG 1200 × 675 (16:9), 149 547 byte.
 
-`https://media-cdn-v2.laodong.vn/storage/newsportal/2023/12/5/1276212/Toan-Canh-VT---So-DL.jpg`
+Nguồn: bài [Vũng Tàu kêu gọi đầu tư 4 khu đô thị khủng](https://laodong.vn/photo/vung-tau-keu-goi-dau-tu-4-khu-do-thi-khung-1276212.ldo)
+(Thành An, 14/12/2023), ghi công dưới ảnh **"Ảnh: Sở Du lịch"**, ngày chụp chưa xác định.
+Bài báo **không nêu giấy phép tái sử dụng** ⇒ tệp nằm ngoài git
+(`prototype-vung-tau-photo-map/assets/toan-canh-vt-so-dl.jpg` có trong `.gitignore`), chỉ dùng cho preview thử.
 
-**Không tải được tệp trong sandbox** (ghi lỗi thay vì xin ZIP):
+Ghi chú kỹ thuật: sandbox **không tải được** `media-cdn-v2.laodong.vn` (`curl` → `http=000`,
+`urllib` → `TLS/SSL connection has been closed (EOF)`, DNS vẫn phân giải `128.1.50.189`), nên tệp phải vào qua hội thoại/GitHub.
 
-| Lần thử | Kết quả |
-| --- | --- |
-| `curl` tới `media-cdn-v2.laodong.vn` và `laodong.vn` | `http=000`, 0 byte |
-| `urllib` cùng URL | `URLError: TLS/SSL connection has been closed (EOF)` |
-| DNS | phân giải được (`128.1.50.189`) — chặn ở tầng ra ngoài, không phải sai tên miền |
+#### Neo đối chiếu trực tiếp trên chính ảnh 1200 × 675
 
-Sandbox chỉ ra ngoài được `github.com`, `codeload.github.com`, `api.github.com`, `registry.npmjs.org`,
-`pypi.org`; vì vậy tệp phải vào qua GitHub (nhánh handoff hoặc tệp đính kèm issue), không qua CDN báo.
+| Địa danh | pixel | tỷ lệ 0–1 | Căn cứ |
+| --- | --- | --- | --- |
+| `bai-sau` | 945, 295 | 0.7875, 0.437037 | dải cát dài phía đông, sát chân các toà cao tầng Thùy Vân; mẫu màu cát khô (199,165,117) |
+| `bai-truoc` | 149, 262 | 0.124167, 0.388148 | cung cát cong phía tây có kè/đường ven biển và phố liền sau; mẫu (211,187,151) |
 
-Đã chuẩn bị sẵn trong mã:
+Cả hai neo đã kiểm bằng mẫu màu điểm ảnh **và** ảnh chụp có khoanh tròn ở 7×.
 
-- `scene.js` có không gian `laodong`: 1200 × 675, ghi công "Sở Du lịch", URL bài báo + URL ảnh trực tiếp,
-  `rightsStatus: 'unverified'`, `license: null`, `sha256` để kiểm khi có tệp, **`points: {}`** — chưa đối chiếu
-  neo nào và **không** chép toạ độ của ảnh 4000 × 2000.
-- `DAO_VIET_PHOTO_SPACE_ORDER = ['laodong', 'v6', 'standin']`: đặt tệp vào `prototype-vung-tau-photo-map/assets/`
-  là preview tự dùng ảnh này; thiếu tệp thì tự lùi về ảnh V6 rồi ảnh tạm có giấy phép.
-- Trạng thái ảnh chưa có neo: hiện ghi chú "chưa đối chiếu neo nào trên ảnh này" (5 ngôn ngữ), ẩn thẻ và
-  điều hướng điểm, vẫn giữ liên kết danh mục 14 địa danh.
-- Ảnh 16:9 được nạp theo kích thước thật (`naturalWidth/Height`) nên giữ đúng tỉ lệ, không bị kéo giãn.
+#### 7 địa danh còn lại: **không ghim** trên ảnh này (không phỏng đoán)
 
-**Việc còn lại khi có tệp:** kiểm SHA-256 → mở ảnh → đối chiếu từng neo trên chính ảnh 16:9 → điền `points` →
-gửi bảng neo cho chủ dự án duyệt → chỉ sau đó mới bỏ nhãn "chưa phát hành".
+Ảnh chụp từ trên cao phía **nam Núi Nhỏ, hướng bắc**, nên:
+
+- `mui-nghinh-phong`, `hon-ba`, `tuong-chua-kito-vua`, `hai-dang-vung-tau` — nằm **sau lưng máy ảnh**
+  (mũi đất và đảo nhỏ ở phía nam), không có trong khung.
+- `bach-dinh`, `dinh-than-thang-tam`, `bao-tang-ba-ria-vung-tau` — nằm trong dải đô thị; ở 1200 × 675
+  (≈ 4 m/điểm ảnh) mỗi công trình chỉ rộng vài điểm ảnh, không đủ căn cứ để ghim.
+  Có một toà trắng mái ngói trên đồi phía bắc Bãi Trước **có thể** là Bạch Dinh nhưng chưa dám khẳng định.
+
+⇒ Trạng thái hiện tại: `2/14 điểm có neo trên ảnh`, banner 5 ngôn ngữ ghi rõ *"Ảnh thử 16:9 (Ảnh: Sở Du lịch,
+báo Lao Động) — mới đối chiếu 2 neo, chưa có giấy phép tái sử dụng nên không phát hành."*
+12 địa danh còn lại vẫn mở bình thường từ danh mục, không bịa vị trí.
+
+#### Thay đổi kỹ thuật kèm theo
+
+- `scene.js`: thêm `laodong` (1200 × 675, `points` 2 neo ở trên), `DAO_VIET_PHOTO_SPACE_ORDER = ['laodong', 'v6', 'standin']`.
+- `map.js`: `loadCandidates()` lùi ảnh theo thứ tự khi thiếu tệp; ghi chú khi ảnh chưa có neo;
+  **mức thu nhỏ khi mở trang = vừa đủ phủ kín khung** (`coverZoom × 1.001`) thay cho hằng số 1.32 —
+  ảnh 2:1 cần ≈ 1.34, ảnh 16:9 chỉ cần ≈ 1.20 nên hai neo ở hai bãi cùng nằm trong khung khi mở trang.
+- `i18n.js`: `assetNoteLaodong` + `noAnchors` cho cả 5 ngôn ngữ.
+- QA: `geometry()`/khối 16:9 đo **điểm neo** của ghim qua `offsetLeft` × tỉ lệ camera (không dùng tâm nhãn,
+  vì nhãn bị đẩy sang mép khi gần biên); ảnh Lao Động luôn bị route 404/giả lập trong QA để kết quả
+  không phụ thuộc tệp cục bộ.
+
+#### Việc còn lại
+
+Cần chủ dự án quyết định: (1) chấp nhận 2 neo trên ảnh 16:9 này, hay (2) cấp ảnh phân giải cao hơn/khung rộng
+hơn để đối chiếu thêm, hay (3) giữ ảnh V6 4000 × 2000 khi quyền được xác minh.

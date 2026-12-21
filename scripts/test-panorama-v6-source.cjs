@@ -75,8 +75,25 @@ assert.match(picked.author, /Sở Du lịch/, ok('ghi công "Sở Du lịch" nh�
 assert.match(picked.sourceUrl, /laodong\.vn\/photo\//, ok('dẫn đúng bài báo nguồn'));
 assert.match(picked.originalUrl, /media-cdn-v2\.laodong\.vn\/.*Toan-Canh-VT---So-DL\.jpg/, ok('giữ URL ảnh trực tiếp'));
 assert.equal(picked.sha256, 'c06f297c2d708f9483bf65930a59707e8dfb4acfe3043f9f5d4b3ecd93bca444', ok('lưu SHA-256 của tệp sẽ dùng'));
-assert.equal(Object.keys(picked.points).length, 0, ok('chưa đối chiếu neo nào trên ảnh 16:9'));
-assert.equal(Object.keys(picked.points).some((id) => id in space.points), false, ok('không chép toạ độ ảnh 4000×2000 sang ảnh mới'));
+const pickedIds = Object.keys(picked.points).sort();
+assert.equal(pickedIds.join(','), 'bai-sau,bai-truoc', ok('ảnh 16:9 chỉ ghim 2 bãi biển đã đối chiếu trên chính ảnh'));
+assert.equal(picked.points['bai-sau'].pixelX, 945, ok('neo Bãi Sau: pixelX 945'));
+assert.equal(picked.points['bai-sau'].pixelY, 295, ok('neo Bãi Sau: pixelY 295'));
+assert.equal(picked.points['bai-truoc'].pixelX, 149, ok('neo Bãi Trước: pixelX 149'));
+assert.equal(picked.points['bai-truoc'].pixelY, 262, ok('neo Bãi Trước: pixelY 262'));
+for (const id of pickedIds) {
+  const p16 = picked.points[id], pV6 = space.points[id];
+  assert.ok(pV6, ok('neo ' + id + ' có trong bảng V6 để so sánh'));
+  assert.ok(Math.abs(p16.x - pV6.x) > 0.02 || Math.abs(p16.y - pV6.y) > 0.02,
+    ok('neo ' + id + ' đối chiếu lại trên ảnh 16:9, không chép tỷ lệ ảnh 4000×2000'));
+  assert.ok(Math.abs(p16.x * 1200 - p16.pixelX) <= 1 && Math.abs(p16.y * 675 - p16.pixelY) <= 1,
+    ok('neo ' + id + ' khớp giữa pixel và tỷ lệ 0–1'));
+}
+const i18nFile = read(path.join(proto, 'i18n.js'));
+assert.equal((i18nFile.match(/assetNoteLaodong:/g) || []).length, 5, ok('có ghi chú ảnh Lao Động ở cả 5 ngôn ngữ'));
+assert.match(i18nFile, /16:9/, ok('ghi chú ảnh Lao Động nói rõ 16:9'));
+assert.match(read(path.join(proto, 'README.md')), /laodong/, ok('README prototype ghi không gian laodong'));
+assert.match(read('.gitignore'), /toan-canh-vt-so-dl\.jpg/, ok('ảnh Lao Động nằm trong .gitignore, không commit'));
 assert.equal(Array.from(scene.DAO_VIET_PHOTO_SPACE_ORDER).join(','), 'laodong,v6,standin', ok('thứ tự thử ảnh: Lao Động → V6 → ảnh tạm'));
 if (fs.existsSync(path.join(proto, 'assets', 'toan-canh-vt-so-dl.jpg'))) {
   assert.equal(sha(path.join(proto, 'assets', 'toan-canh-vt-so-dl.jpg')), picked.sha256, ok('ảnh Lao Động đúng SHA-256 khi có tệp'));
@@ -149,4 +166,4 @@ for (const file of htmlRefs) {
 assert.equal(fs.existsSync(asset), false, ok('không commit ảnh panorama V6'));
 assert.equal(fs.existsSync('images/photo-map/hai-bo-bien.webp'), false, ok('không có bản sao trong images/'));
 
-console.log(`PASS: ${checks} kiểm tra — 20 tệp bàn giao V6 (18 checksum khớp, 2 ảnh chưa phát hành), bản thử một không gian 4000×2000 với 9 neo đối chiếu 21/12, 5 địa danh ngoài bản đồ, không danh sách trong khung, vuốt/mũi tên/bàn phím, hover 1.03–1.05, 5 ngôn ngữ, không ảnh panorama nào trong repo.`);
+console.log(`PASS: ${checks} kiểm tra — 20 tệp bàn giao V6 (18 checksum khớp, 2 ảnh chưa phát hành), bản thử một không gian 4000×2000 với 9 neo đối chiếu 21/12, ảnh 16:9 Lao Động/Sở Du lịch với 2 neo đối chiếu lại, 5 địa danh ngoài bản đồ, không danh sách trong khung, vuốt/mũi tên/bàn phím, hover 1.03–1.05, 5 ngôn ngữ, không ảnh panorama nào trong repo.`);

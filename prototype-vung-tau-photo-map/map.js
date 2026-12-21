@@ -96,7 +96,11 @@
     const sw = photo.naturalWidth * fit, sh = photo.naturalHeight * fit;
     const p = current && pointOf(current.id);
     const max = clamp(1.10 / fit, 1, 2.2);
-    const zoom = clamp(manual?.zoom ?? (p ? 1.32 : 1), 1, max);
+    // Mức thu nhỏ vừa đủ phủ kín khung (không hở viền) nhưng giữ được nhiều ảnh nhất:
+    // ảnh 2:1 cần ~1.34, ảnh 16:9 chỉ cần ~1.20 nên hai neo ở hai bãi vẫn nằm trong khung khi mở trang.
+    const coverZoom = Math.max(w / photo.naturalWidth, h / photo.naturalHeight) / fit;
+    const homeZoom = clamp(coverZoom * 1.001, 1, max);
+    const zoom = clamp(manual?.zoom ?? (p ? homeZoom : 1), 1, max);
     const fx = manual?.x ?? p?.x ?? 0.5, fy = manual?.y ?? p?.y ?? 0.5;
     const tx = centerWithin(w, sw * zoom, w * 0.5 - fx * sw * zoom);
     const ty = centerWithin(h, sh * zoom, h * 0.5 - fy * sh * zoom);
@@ -266,7 +270,8 @@
     if (noAnchors) noAnchors.hidden = !(available && anchors.length === 0);
     get('map-error').hidden = available;
     get('view-controls').hidden = !available;
-    get('asset-note').textContent = t(space.id === 'v6' ? 'assetNoteV6' : 'assetNoteStandin');
+    const noteKey = space.id === 'v6' ? 'assetNoteV6' : space.id === 'laodong' ? 'assetNoteLaodong' : 'assetNoteStandin';
+    get('asset-note').textContent = t(noteKey);
     renderCredit();
     if (anchors.length) {
       const restored = anchors.findIndex((place) => place.id === initialState.place);

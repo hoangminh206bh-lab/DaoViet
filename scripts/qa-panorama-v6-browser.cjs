@@ -76,20 +76,28 @@ const drag = (page, dx) => page.evaluate((shift) => {
 }, dx);
 
 
-const geometry = (page) => page.evaluate(() => {
+const ANCHOR_HELPER = `(pin) => {
+  const cam = document.getElementById('camera');
+  const cr = cam.getBoundingClientRect();
+  const scale = cr.width / (cam.offsetWidth || 1);
+  return { x: cr.left + pin.offsetLeft * scale, y: cr.top + pin.offsetTop * scale };
+}`;
+const geometry = (page) => page.evaluate((helper) => {
+  const anchorOf = eval(helper);
   const img = document.getElementById('panorama').getBoundingClientRect();
   const viewport = document.getElementById('viewport').getBoundingClientRect();
-  const pin = document.querySelector('.pin[data-place="bai-sau"]').getBoundingClientRect();
+  const pinEl = document.querySelector('.pin[data-place="bai-sau"]');
+  const pin = anchorOf(pinEl);
   return {
     image: { left: img.left, top: img.top, right: img.right, bottom: img.bottom, width: img.width, height: img.height },
     viewport: { left: viewport.left, top: viewport.top, right: viewport.right, bottom: viewport.bottom },
-    pin: { x: pin.left + pin.width / 2, y: pin.top + pin.height / 2 },
+    pin,
     expected: { x: img.left + 0.335 * img.width, y: img.top + 0.64 * img.height },
     scrollWidth: document.documentElement.scrollWidth,
     innerWidth: window.innerWidth,
     zoom: Number(getComputedStyle(document.getElementById('camera')).getPropertyValue('--zoom'))
   };
-});
+}, ANCHOR_HELPER);
 const assertCovered = (geo, tag, when) => {
   assert.ok(geo.image.left <= geo.viewport.left + 0.6, `${tag}: ${when} không lộ mép trái`);
   assert.ok(geo.image.right >= geo.viewport.right - 0.6, `${tag}: ${when} không lộ mép phải`);
@@ -111,6 +119,13 @@ const read = (page) => page.evaluate(() => ({
   detail: document.getElementById('detail-link').getAttribute('href'),
   overflow: document.documentElement.scrollWidth - window.innerWidth,
   zoom: Number(getComputedStyle(document.getElementById('camera')).getPropertyValue('--zoom')),
+  homeZoom: (() => {
+    const viewport = document.getElementById('viewport');
+    const photo = document.getElementById('panorama');
+    const w = viewport.clientWidth, h = viewport.clientHeight;
+    const fit = Math.min(w / photo.naturalWidth, h / photo.naturalHeight);
+    return Math.max(w / photo.naturalWidth, h / photo.naturalHeight) / fit;
+  })(),
   arrowVisible: !document.getElementById('next-place').hidden
 }));
 
@@ -123,8 +138,10 @@ const read = (page) => page.evaluate(() => ({
       if (settings.interceptV6 !== false && url.endsWith('/prototype-vung-tau-photo-map/assets/hai-bo-bien.webp')) {
         return route.fulfill({ status: 200, contentType: 'image/svg+xml', body: proxyPanorama });
       }
-      if (settings.interceptLaodong && url.endsWith('/prototype-vung-tau-photo-map/assets/toan-canh-vt-so-dl.jpg')) {
-        return route.fulfill({ status: 200, contentType: 'image/svg+xml', body: proxyLaodong });
+      if (url.endsWith('/prototype-vung-tau-photo-map/assets/toan-canh-vt-so-dl.jpg')) {
+        if (settings.interceptLaodong) return route.fulfill({ status: 200, contentType: 'image/svg+xml', body: proxyLaodong });
+        // Tệp ảnh thật nằm ngoài git: chặn để kết quả QA không phụ thuộc máy đang chạy.
+        return route.fulfill({ status: 404, contentType: 'text/plain', body: 'blocked in qa' });
       }
       if (!url.startsWith(base)) return route.abort();
       return route.continue();
@@ -216,7 +233,9 @@ const read = (page) => page.evaluate(() => ({
     assertCovered(await geometry(page), tag, 'sau khi kéo ảnh');
     await page.evaluate(() => document.getElementById('reset-view').click());
     await page.waitForTimeout(300);
-    assert.ok(Math.abs((await read(page)).zoom - 1.32) < 0.08, `${tag}: "Về toàn cảnh" trả về mức lấy nét`);
+    const resetState = await read(page);
+    assert.ok(Math.abs(resetState.zoom - resetState.homeZoom) < 0.02,
+      `${tag}: "Về toàn cảnh" trả về mức vừa đủ phủ kín (${resetState.zoom.toFixed(2)} vs ${resetState.homeZoom.toFixed(2)})`);
     assertCovered(await geometry(page), tag, 'sau khi về toàn cảnh');
 
     /* ---------- thao tác nhanh ---------- */
@@ -253,14 +272,15 @@ const read = (page) => page.evaluate(() => ({
     assert.equal((await read(v6)).counter, '2/9', `${tag}: V6 vuốt đổi điểm`);
 
     /* vị trí ghim đúng toạ độ chuẩn hoá của ảnh 4000×2000 */
-    const pinBox = await v6.evaluate(() => {
+    const pinBox = await v6.evaluate((helper) => {
+      const anchorOf = eval(helper);
       const pin = document.querySelector('.pin[data-place="bai-sau"]');
-      const viewport = document.getElementById('viewport');
-      const p = pin.getBoundingClientRect(), v = viewport.getBoundingClientRect();
-      return { x: (p.left + p.width / 2 - v.left) / v.width, y: (p.top + p.height / 2 - v.top) / v.height };
-    });
-    assert.ok(Math.abs(pinBox.x - 0.65) < 0.06 && Math.abs(pinBox.y - 0.541) < 0.06,
-      `${tag}: ghim Bãi Sau nằm đúng toạ độ V6 (${pinBox.x.toFixed(2)},${pinBox.y.toFixed(2)})`);
+      const a = anchorOf(pin);
+      const img = document.getElementById('panorama').getBoundingClientRect();
+      return { x: (a.x - img.left) / img.width, y: (a.y - img.top) / img.height };
+    }, ANCHOR_HELPER);
+    assert.ok(Math.abs(pinBox.x - 0.65) < 0.006 && Math.abs(pinBox.y - 0.541) < 0.006,
+      `${tag}: ghim Bãi Sau nằm đúng toạ độ V6 (${pinBox.x.toFixed(3)},${pinBox.y.toFixed(3)})`);
 
     /* ---------- chuyển cảnh sang chi tiết + khôi phục góc nhìn ---------- */
     stage = `${tag} detail`;
@@ -286,34 +306,65 @@ const read = (page) => page.evaluate(() => ({
     await v6Context.close();
   }
 
-  /* ---------- ảnh 16:9 của chủ dự án: nạp được nhưng chưa đối chiếu neo ---------- */
+  /* ---------- ảnh 16:9 của chủ dự án: 2 neo đã đối chiếu trên chính ảnh ---------- */
   stage = 'laodong';
-  {
-    const context = await newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }, { interceptV6: false, interceptLaodong: true });
+  for (const [width, height] of [[320, 700], [1366, 768]]) {
+    const context = await newContext({ viewport: { width, height }, isMobile: width < 500, hasTouch: width < 500 },
+      { interceptV6: false, interceptLaodong: true });
     const page = await context.newPage();
-    watch(page, 'laodong');
+    watch(page, `laodong-${width}`);
     await page.goto(`${base}${pagePath}?space=laodong`, { waitUntil: 'load' });
-    await page.waitForFunction(() => document.getElementById('frame-status').textContent.trim() === '0/14 điểm có neo trên ảnh');
-    const state = await page.evaluate(() => ({
-      pins: document.querySelectorAll('.pin').length,
-      noteHidden: document.getElementById('no-anchors').hidden,
-      note: document.getElementById('no-anchors').textContent.trim(),
-      cardHidden: document.getElementById('place-card').hidden,
-      navHidden: document.getElementById('card-next').hidden,
-      credit: document.getElementById('scene-credit').textContent,
-      creditLinks: [...document.getElementById('scene-credit').querySelectorAll('a')].map((a) => a.href),
-      naturalWidth: document.getElementById('panorama').naturalWidth,
-      overflow: document.documentElement.scrollWidth - window.innerWidth
-    }));
-    assert.equal(state.pins, 0, 'laodong: chưa đối chiếu nên không có ghim nào');
-    assert.equal(state.noteHidden, false, 'laodong: hiện ghi chú chưa có neo');
-    assert.match(state.note, /chưa đối chiếu neo/, 'laodong: ghi chú nói rõ chưa đối chiếu');
-    assert.equal(state.cardHidden, true, 'laodong: không mở thẻ địa danh khi chưa có neo');
-    assert.equal(state.navHidden, true, 'laodong: ẩn điều hướng điểm');
-    assert.match(state.credit, /Sở Du lịch/, 'laodong: ghi công "Sở Du lịch"');
-    assert.ok(state.creditLinks.some((href) => href.includes('laodong.vn/photo/')), 'laodong: dẫn trang nguồn báo Lao Động');
-    assert.ok(state.naturalWidth > 0, 'laodong: ảnh 16:9 nạp được');
-    if (state.overflow > 1) problems.push(`laodong: tràn ngang ${state.overflow}px`);
+    await page.waitForFunction(() => document.getElementById('frame-status').textContent.includes('/14'));
+    const state = await page.evaluate(() => {
+      const img = document.getElementById('panorama').getBoundingClientRect();
+      const box = document.getElementById('viewport').getBoundingClientRect();
+      const cam = document.getElementById('camera');
+      const cr = cam.getBoundingClientRect();
+      const scale = cr.width / (cam.offsetWidth || 1);
+      const pins = {};
+      for (const pin of document.querySelectorAll('.pin')) {
+        pins[pin.dataset.place] = { cx: cr.left + pin.offsetLeft * scale, cy: cr.top + pin.offsetTop * scale, hidden: pin.classList.contains('pin-outside') };
+      }
+      return {
+        n: document.querySelectorAll('.pin').length,
+        status: document.getElementById('frame-status').textContent.trim(),
+        noteHidden: document.getElementById('no-anchors').hidden,
+        cardHidden: document.getElementById('place-card').hidden,
+        counter: document.getElementById('place-counter').textContent.trim(),
+        credit: document.getElementById('scene-credit').textContent,
+        creditLinks: [...document.getElementById('scene-credit').querySelectorAll('a')].map((a) => a.href),
+        banner: document.getElementById('asset-note').textContent.trim(),
+        naturalWidth: document.getElementById('panorama').naturalWidth,
+        naturalHeight: document.getElementById('panorama').naturalHeight,
+        img: { left: img.left, top: img.top, w: img.width, h: img.height },
+        box: { w: box.width, h: box.height },
+        pins
+      };
+    });
+    assert.equal(state.n, 2, `laodong@${width}: đúng 2 ghim (Bãi Sau, Bãi Trước)`);
+    assert.equal(state.status, '2/14 điểm có neo trên ảnh', `laodong@${width}: đếm đúng 2/14`);
+    assert.equal(state.noteHidden, true, `laodong@${width}: không hiện ghi chú thiếu neo`);
+    assert.equal(state.cardHidden, false, `laodong@${width}: mở thẻ địa danh đầu tiên`);
+    assert.equal(state.counter, '1/2', `laodong@${width}: bộ đếm 1/2`);
+    assert.match(state.credit, /Sở Du lịch/, `laodong@${width}: ghi công "Sở Du lịch"`);
+    assert.ok(state.creditLinks.some((href) => href.includes('laodong.vn/photo/')), `laodong@${width}: dẫn trang nguồn báo Lao Động`);
+    assert.match(state.banner, /16:9/, `laodong@${width}: banner nói rõ ảnh thử 16:9`);
+    assert.match(state.banner, /chưa có giấy phép/i, `laodong@${width}: banner nêu chưa có giấy phép`);
+    assert.equal(state.naturalWidth, 1200, `laodong@${width}: đúng tỉ lệ ảnh 1200`);
+    assert.equal(state.naturalHeight, 675, `laodong@${width}: đúng tỉ lệ ảnh 675`);
+    const expected = { 'bai-sau': [0.7875, 0.437037], 'bai-truoc': [0.124167, 0.388148] };
+    for (const [id, [x, y]] of Object.entries(expected)) {
+      const pin = state.pins[id];
+      assert.ok(pin, `laodong@${width}: có ghim ${id}`);
+      assert.ok(Math.abs(pin.cx - (state.img.left + x * state.img.w)) <= 1.2, `laodong@${width}: ${id} đúng trục x của neo`);
+      assert.ok(Math.abs(pin.cy - (state.img.top + y * state.img.h)) <= 1.2, `laodong@${width}: ${id} đúng trục y của neo`);
+      assert.equal(pin.hidden, false, `laodong@${width}: ${id} nằm trong khung khi mở trang`);
+    }
+    if (state.img.width + 1 < state.box.w || state.img.height + 1 < state.box.h) {
+      problems.push(`laodong@${width}: ảnh không phủ kín khung`);
+    }
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    if (overflow > 1) problems.push(`laodong@${width}: tràn ngang ${overflow}px`);
     await context.close();
   }
 
@@ -418,7 +469,7 @@ const read = (page) => page.evaluate(() => ({
   assert.deepEqual(errors, [], 'không có lỗi JavaScript');
   assert.deepEqual(bad, [], 'không có tài nguyên nội bộ lỗi');
   assert.deepEqual(problems, [], 'không có lỗi bố cục');
-  console.log('PASS: Panorama V6 (UX 21/12) ở 320/390/430/1366 — không còn danh sách trong khung; vuốt trái/phải, mũi tên, bàn phím đổi điểm; pinch và kéo ảnh zoom không đổi điểm; thao tác nhanh giữ thẻ ↔ ghim đồng bộ; V6 9 neo đúng toạ độ, mặc định lùi về ảnh Pexels có giấy phép; Back khôi phục điểm và zoom; hover 1.03–1.05 không đổi layout; 5 ngôn ngữ; reduced-motion; tắt JS vẫn có liên kết; không lỗi JS/404/tràn ngang.');
+  console.log('PASS: Panorama V6 (UX 21/12) ở 320/390/430/1366 — không còn danh sách trong khung; vuốt trái/phải, mũi tên, bàn phím đổi điểm; pinch và kéo ảnh zoom không đổi điểm; thao tác nhanh giữ thẻ ↔ ghim đồng bộ; V6 9 neo đúng toạ độ, mặc định lùi về ảnh Pexels có giấy phép; Back khôi phục điểm và zoom; hover 1.03–1.05 không đổi layout; ảnh 16:9 của chủ dự án với 2 neo đối chiếu trên chính ảnh; 5 ngôn ngữ; reduced-motion; tắt JS vẫn có liên kết; không lỗi JS/404/tràn ngang.');
 })().catch((error) => {
   console.error(`FAIL [${stage}] ${error && error.message}`);
   console.log(JSON.stringify({ errors, bad, problems }, null, 2));

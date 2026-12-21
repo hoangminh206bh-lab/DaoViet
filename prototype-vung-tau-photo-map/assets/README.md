@@ -11,12 +11,11 @@
 
 ## Không có trong repo
 
-- `toan-canh-vt-so-dl.jpg` — JPEG 1200 × 675 (16:9), SHA-256
-  `c06f297c2d708f9483bf65930a59707e8dfb4acfe3043f9f5d4b3ecd93bca444`.
-  Ảnh chủ dự án chọn từ bài Lao Động 14/12/2023, ghi công dưới ảnh "Ảnh: Sở Du lịch";
-  bài báo **không nêu giấy phép tái sử dụng**. Không tải được trong sandbox
-  (`TLS/SSL connection has been closed`), cần đưa vào qua GitHub rồi đặt cục bộ — không `git add`.
-  Đặt tệp vào đây thì preview tự dùng ảnh này trước (xem `DAO_VIET_PHOTO_SPACE_ORDER`).
+- `toan-canh-vt-so-dl.jpg` — **có trong workspace nhưng nằm ngoài git** (đã ghi trong `.gitignore`).
+  JPEG 1200 × 675 (16:9), 149 547 byte, SHA-256
+  `c06f297c2d708f9483bf65930a59707e8dfb4acfe3043f9f5d4b3ecd93bca444` (khớp bản chủ dự án gửi).
+  Nguồn: bài Lao Động 14/12/2023, ghi công dưới ảnh "Ảnh: Sở Du lịch", **không nêu giấy phép tái sử dụng**.
+  Trang tự dùng ảnh này trước (xem `DAO_VIET_PHOTO_SPACE_ORDER`); 2 neo đã đối chiếu trên chính ảnh.
 
 - `hai-bo-bien.webp` — WebP 4000 × 2000, SHA-256
   `3ccdd0fcb4eaa10eda5b46ceaf28617622699d51f9d7f1b3a22afea39f685fdf`.

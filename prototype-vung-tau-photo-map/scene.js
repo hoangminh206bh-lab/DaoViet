@@ -56,9 +56,13 @@ window.DAO_VIET_PHOTO_SPACES = {
     rightsStatus: 'unverified',
     sha256: 'c06f297c2d708f9483bf65930a59707e8dfb4acfe3043f9f5d4b3ecd93bca444',
     note: 'Bài báo không nêu giấy phép tái sử dụng; ảnh chỉ dùng để thử riêng, chưa phát hành.',
-    // Chưa có tệp trong sandbox nên chưa đối chiếu được neo nào.
-    // Không chép toạ độ của ảnh 4000×2000 sang ảnh 16:9 này.
-    points: {}
+    // Đối chiếu trực tiếp trên chính ảnh 1200×675 (21/12/2026). Không chép toạ độ ảnh 4000×2000.
+    // Chỉ 2 bãi biển đủ rõ để ghim: 4 địa danh nằm sau lưng máy ảnh (phía nam Núi Nhỏ), 3 công trình
+    // trong dải đô thị chỉ rộng vài pixel nên chưa xác minh được — xem docs/handover.
+    points: {
+      'bai-sau': { pixelX: 945, pixelY: 295, x: 0.7875, y: 0.437037 },
+      'bai-truoc': { pixelX: 149, pixelY: 262, x: 0.124167, y: 0.388148 }
+    }
   },
   standin: {
     id: 'standin',
