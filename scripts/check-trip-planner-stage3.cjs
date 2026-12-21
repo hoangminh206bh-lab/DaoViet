@@ -32,8 +32,8 @@ const allPlaces = dalat.map((place) => ({
 const placeByKey = new Map(allPlaces.map((place) => [place.key, place]));
 const fixture = JSON.parse(fs.readFileSync(path.join(root, 'prototype-trip-planner/fixtures/stage3-itineraries.json'), 'utf8'));
 
-assert.equal(allPlaces.length, 35, 'all 21 Da Lat and 14 Vung Tau catalog places remain available');
-assert.equal(allPlaces.filter((place) => place.referenceCoordinates?.status === 'source-backed').length, 33, 'the Stage 3 work retains all 33 source-backed reference pins (the Da Lat cable-car entry and Xóm chài Long Sơn have no source coordinates)');
+assert.equal(allPlaces.length, 36, 'all 22 Da Lat and 14 Vung Tau catalog places remain available');
+assert.equal(allPlaces.filter((place) => place.referenceCoordinates?.status === 'source-backed').length, 34, 'the Stage 3 work retains all 34 source-backed reference pins (the Da Lat cable-car entry and Xóm chài Long Sơn have no source coordinates)');
 assert.equal(allPlaces.filter((place) => place.accessPoint).length, 0, 'no reference location is promoted to an access point');
 assert.equal(
   JSON.stringify(Object.keys(stage3.VISIT_GUIDANCE).sort()),

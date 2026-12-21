@@ -25,11 +25,11 @@ const assertImage = (regionId, place, image, credit) => {
   check(Boolean(credit?.author && credit?.sourceUrl && credit?.license), `${regionId}:${place.id} image needs the existing author/source/license record`);
 };
 
-check(dalat.length === 21, `Expected 21 Dalat places, got ${dalat.length}`);
+check(dalat.length === 22, `Expected 22 Dalat places, got ${dalat.length}`);
 check(context.window.GROUPS.length === 4, `Expected 4 Dalat groups, got ${context.window.GROUPS.length}`);
 check(vungTau.places.length === 14, `Expected 14 Vung Tau places, got ${vungTau.places.length}`);
 check(vungTau.groups.length === 5, `Expected 5 Vung Tau groups, got ${vungTau.groups.length}`);
-check(all.length === 35, `Expected 35 places, got ${all.length}`);
+check(all.length === 36, `Expected 36 places, got ${all.length}`);
 check(JSON.stringify(core.INTEREST_IDS) === JSON.stringify(EXPECTED_INTERESTS), 'The catalog must keep exactly the seven approved shared IDs in stable order');
 check(new Set(all.map((place) => `${place.regionId}:${place.id}`)).size === all.length, 'Region-scoped place keys must be unique');
 
@@ -65,4 +65,4 @@ if (fail.length) {
   console.error('FAIL\n' + fail.join('\n'));
   process.exit(1);
 }
-console.log('PASS: audited all 35 places; 7 shared IDs; 21/4 Dalat and 14/5 Vung Tau; 35 reasons and credited images; approved Vung Tau tag corrections.');
+console.log('PASS: audited all 36 places; 7 shared IDs; 22/4 Dalat and 14/5 Vung Tau; 36 reasons and credited images; approved Vung Tau tag corrections.');

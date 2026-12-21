@@ -9,7 +9,7 @@ window.DV_INTERNATIONAL = {
   ui: {
     en: {
       storageBlocked:'Storage is blocked; changes may only last while this page is open.', rightsNote:'The photo license does not establish separate rights in the work depicted.',
-      language:'Language', home:'Home', regions:'Destinations', title:'Vietnam, at your own pace', tagline:'From misty highlands to the coast', intro:'Discover 35 carefully selected places in Da Lat and Vung Tau. Find places you want to visit, save them and start planning your independent trip.',
+      language:'Language', home:'Home', regions:'Destinations', title:'Vietnam, at your own pace', tagline:'From misty highlands to the coast', intro:'Discover 36 carefully selected places in Da Lat and Vung Tau. Find places you want to visit, save them and start planning your independent trip.',
       explore:'Explore destinations', all:'All destinations', dalat:'Da Lat', vt:'Vung Tau', dalatDesc:'Pine forests, lakes, tea hills and heritage in the Central Highlands.', vtDesc:'Rocky headlands, beaches and the heritage of a coastal city.',
       places:'Places to visit', search:'Search destinations', searchPlaceholder:'Search in your language or Vietnamese…', noResults:'No matching places. Try another name.', count:'places', place:'Destination', localName:'Vietnamese name · useful for maps and signs', tip:'Before you go', details:'Full original article (Vietnamese)', map:'Find on Google Maps', mapNote:'Search by name, not a verified entrance or a road route.',
       add:'Add to trip planner', saved:'Saved', favorite:'Save to favorites', remove:'Remove from favorites', favorites:'Favorites', emptyFavorites:'No saved places yet.', storageNote:'Favorites are stored on this device only.', planner:'Trip planner', plannerDesc:'Build a day-by-day itinerary, reorder stops, enter your budget and open map links. The existing full planner is still in Vietnamese. Your selected place is carried into it.', openPlanner:'Open planner (Vietnamese)', plannerSteps:'Choose a destination and dates, pick interests, then generate or manually edit your days. The budget includes only known or entered amounts. Road distances, live hotel availability and current prices are not provided.', plannerNotice:'Planner controls and detailed source articles are currently in Vietnamese. This international guide is a concise translated edition, not a full translation of every tool.',
@@ -18,7 +18,7 @@ window.DV_INTERNATIONAL = {
     },
     'zh-Hans': {
       storageBlocked:'浏览器已禁止本地存储，修改可能仅在当前页面有效。', rightsNote:'照片许可不代表已取得照片中艺术作品的独立授权。',
-      language:'语言',home:'首页',regions:'目的地',title:'按自己的节奏探索越南',tagline:'从云雾高原到海滨',intro:'探索大叻与头顿的35处精选景点，挑选心仪地点、收藏并规划自由行。',
+      language:'语言',home:'首页',regions:'目的地',title:'按自己的节奏探索越南',tagline:'从云雾高原到海滨',intro:'探索大叻与头顿的36处精选景点，挑选心仪地点、收藏并规划自由行。',
       explore:'探索目的地',all:'全部目的地',dalat:'大叻',vt:'头顿',dalatDesc:'中央高原的松林、湖泊、茶山与文化遗产。',vtDesc:'岩石海角、海滩与海滨城市的历史遗产。',
       places:'必访景点',search:'搜索景点',searchPlaceholder:'输入中文、英文或越南语地名…',noResults:'没有匹配的景点，请尝试其他名称。',count:'处景点',place:'景点',localName:'越南语地名 · 方便查地图和路标',tip:'出发前须知',details:'越南语完整原文',map:'在 Google 地图搜索',mapNote:'按地名搜索，并非已核实的入口或道路路线。',
       add:'添加到行程规划',saved:'已收藏',favorite:'收藏景点',remove:'取消收藏',favorites:'收藏夹',emptyFavorites:'暂无收藏。',storageNote:'收藏仅保存在此设备。',planner:'行程规划',plannerDesc:'逐天安排景点、调整顺序、输入预算并打开地图链接。现有完整规划工具仍为越南语，所选景点可带入其中。',openPlanner:'打开规划工具（越南语）',plannerSteps:'选择目的地、日期和兴趣，再生成或手动编辑行程。预算仅统计已有数据或自行输入的金额；不提供道路距离、实时房态或实时价格。',plannerNotice:'目前规划工具和详细原文仍为越南语。本国际指南提供精简译文，并非所有功能的完整翻译。',
@@ -27,7 +27,7 @@ window.DV_INTERNATIONAL = {
     },
     ko: {
       storageBlocked:'브라우저가 저장을 차단하여 변경 사항이 이 페이지에서만 유지될 수 있습니다.', rightsNote:'사진 라이선스는 사진 속 작품에 대한 별도의 권리를 보장하지 않습니다.',
-      language:'언어',home:'홈',regions:'여행지',title:'나만의 속도로 만나는 베트남',tagline:'안개 낀 고원에서 바닷가까지',intro:'달랏과 붕따우의 엄선된 35곳을 둘러보고, 가고 싶은 장소를 저장해 자유여행을 준비하세요.',
+      language:'언어',home:'홈',regions:'여행지',title:'나만의 속도로 만나는 베트남',tagline:'안개 낀 고원에서 바닷가까지',intro:'달랏과 붕따우의 엄선된 36곳을 둘러보고, 가고 싶은 장소를 저장해 자유여행을 준비하세요.',
       explore:'여행지 둘러보기',all:'모든 여행지',dalat:'달랏',vt:'붕따우',dalatDesc:'중부 고원의 소나무 숲, 호수, 차밭과 문화유산.',vtDesc:'바위 곶, 해변, 그리고 해안 도시의 역사.',
       places:'가볼 만한 곳',search:'여행지 검색',searchPlaceholder:'한국어 또는 베트남어 지명 검색…',noResults:'일치하는 장소가 없습니다. 다른 이름을 검색해 보세요.',count:'곳',place:'여행지',localName:'베트남어 지명 · 지도와 표지판 확인용',tip:'방문 전 확인',details:'베트남어 원문 전체 보기',map:'Google 지도에서 검색',mapNote:'이름으로 검색하며, 확인된 입구나 도로 경로가 아닙니다.',
       add:'여행 일정에 추가',saved:'저장됨',favorite:'즐겨찾기 추가',remove:'즐겨찾기 삭제',favorites:'즐겨찾기',emptyFavorites:'저장한 장소가 없습니다.',storageNote:'즐겨찾기는 이 기기에만 저장됩니다.',planner:'여행 일정 계획',plannerDesc:'날짜별 일정을 만들고 장소 순서를 변경하며 예산을 입력하고 지도 링크를 엽니다. 기존 전체 계획 도구는 아직 베트남어이며 선택한 장소가 전달됩니다.',openPlanner:'계획 도구 열기 (베트남어)',plannerSteps:'목적지와 날짜, 관심사를 선택한 후 일정을 생성하거나 직접 편집하세요. 예산은 확인되거나 입력한 금액만 합산합니다. 도로 거리, 실시간 숙소 공실이나 가격은 제공하지 않습니다.',plannerNotice:'일정 계획 도구와 상세 원문은 현재 베트남어입니다. 국제판은 간략한 번역 가이드이며 모든 기능의 완전한 번역은 아닙니다.',
@@ -36,7 +36,7 @@ window.DV_INTERNATIONAL = {
     },
     ja: {
       storageBlocked:'ブラウザーが保存をブロックしているため、変更はこのページを開いている間だけ有効な場合があります。', rightsNote:'写真のライセンスは、写っている作品に関する別個の権利を保証するものではありません。',
-      language:'言語',home:'ホーム',regions:'旅行先',title:'自分のペースでベトナムへ',tagline:'霧の高原から海辺へ',intro:'ダラットとブンタウの厳選35スポットを巡り、気になる場所を保存して個人旅行を計画しましょう。',
+      language:'言語',home:'ホーム',regions:'旅行先',title:'自分のペースでベトナムへ',tagline:'霧の高原から海辺へ',intro:'ダラットとブンタウの厳選36スポットを巡り、気になる場所を保存して個人旅行を計画しましょう。',
       explore:'旅行先を探す',all:'すべての旅行先',dalat:'ダラット',vt:'ブンタウ',dalatDesc:'中部高原の松林、湖、茶畑と文化遺産。',vtDesc:'岩の岬、ビーチ、海辺の街の歴史。',
       places:'おすすめスポット',search:'スポットを検索',searchPlaceholder:'日本語またはベトナム語の地名で検索…',noResults:'一致するスポットがありません。別の名前で検索してください。',count:'スポット',place:'スポット',localName:'ベトナム語の地名 · 地図や標識の確認用',tip:'訪問前の注意',details:'詳しい原文（ベトナム語）',map:'Google マップで検索',mapNote:'地名で検索します。確認済みの入口や道路経路ではありません。',
       add:'旅程に追加',saved:'保存済み',favorite:'お気に入りに追加',remove:'お気に入りから削除',favorites:'お気に入り',emptyFavorites:'保存したスポットはありません。',storageNote:'お気に入りはこの端末のみに保存します。',planner:'旅程プランナー',plannerDesc:'日別の旅程を作成し、順序や予算を調整し、地図リンクを開けます。既存の詳細プランナーは現在ベトナム語ですが、選択した場所を引き継ぎます。',openPlanner:'プランナーを開く（ベトナム語）',plannerSteps:'旅行先、日数、興味を選び、旅程を提案させるか手動で編集します。予算には確認済み・入力済みの金額のみを含めます。道路距離、宿泊施設の空室や最新価格は提供しません。',plannerNotice:'現在、詳細プランナーと記事原文はベトナム語です。この国際版は要点を翻訳したガイドであり、すべての機能の完全な翻訳ではありません。',
@@ -290,6 +290,13 @@ window.DV_INTERNATIONAL = {
       'zh-Hans':['胜三神亭','海滨居民的信仰建筑群，包含不同祭祀空间。','衣着得体，轻声交谈，拍照前先征得同意。'],
       ko:['탕땀 공동 사당','해안 마을 주민의 신앙 시설로 서로 다른 제례 공간이 모여 있습니다.','단정한 복장으로 조용히 관람하고 촬영 전 허락을 받으세요.'],
       ja:['タンタム共同祠堂','海辺の集落の信仰施設で、異なる祭祀空間から成ります。','慎みある服装で静かに見学し、撮影前に許可を得てください。']
+    },
+    'ca-phe-tung':{
+      vi: ["Cà phê Tùng"],
+      en:['Tùng Coffee','A phin coffee café on Khu Hòa Bình in central Da Lat, a short walk from the market.','Opening hours and prices change; ask at the café. The area is busy in the evening.'],
+      'zh-Hans':['松咖啡','位于大叻市中心 Hòa Bình 街区、距市场不远的滴漏咖啡馆。','营业时间与价格常有变动，请到店询问；该街区傍晚人多。'],
+      ko:['뚱 커피','달랏 중심 호아빈 구역, 시장에서 걸어갈 수 있는 핀 커피 카페입니다.','영업시간과 가격은 변동이 있으니 매장에서 확인하세요. 저녁에는 이 구역이 붐빕니다.'],
+      ja:['トゥン・コーヒー','ダラット中心部ホアビン地区、市場から歩けるフィンコーヒーの店です。','営業時間と価格は変わるため店で確認を。夕方はこの地区が混み合います。']
     }
   }
 };

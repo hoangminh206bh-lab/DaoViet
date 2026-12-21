@@ -30,14 +30,14 @@ function guide(query, mutate) {
 
 const data=guide('?lang=en').ctx;
 const destinations=[...data.DA_LAT_DETAILS.map(p=>({region:'dalat',id:p.id})),...data.DAO_VIET_VUNG_TAU.VUNG_TAU_DATA.places.map(p=>({region:'vung-tau',id:p.id}))];
-assert.equal(destinations.length,35);
+assert.equal(destinations.length,36);
 let checks=0;
 for(const lang of ['en','ja','ko','zh-Hans']){
   const home=guide('?lang='+lang);
   assert.ok(home.main.includes(home.ctx.DV_INTERNATIONAL.ui[lang].title),lang+' home');
-  assert.match(home.main,/ · 21/);assert.match(home.main,/ · 14/);
+  assert.match(home.main,/ · 22/);assert.match(home.main,/ · 14/);
   assert.match(home.footer,/index\.html\?lang=vi/);
-  for(const [region,count] of [['dalat',21],['vung-tau',14]]) {
+  for(const [region,count] of [['dalat',22],['vung-tau',14]]) {
     const list=guide('?lang='+lang+'&region='+region);
     assert.equal((list.grid.match(/class="intl-card"/g)||[]).length,count,lang+' list '+region);
     assert.equal((list.grid.match(/<img /g)||[]).length,count,lang+' cards with photos '+region);

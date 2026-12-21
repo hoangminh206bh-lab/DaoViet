@@ -1,5 +1,7 @@
-/* Dữ liệu 17 địa danh Đà Lạt. Đợt G: 15 địa danh (đối chiếu 15/12/2026); Gói 01 của Dot bổ sung
-   Bảo tàng Lâm Đồng và Đồi Robin – Cáp treo Đà Lạt (đối chiếu 20/12/2026).
+/* Dữ liệu 22 địa danh Đà Lạt. Đợt G: 15 địa danh (đối chiếu 15/12/2026); Gói 01 của Dot bổ sung
+   Bảo tàng Lâm Đồng và Đồi Robin – Cáp treo Đà Lạt (đối chiếu 20/12/2026); Gói 03 bổ sung
+   Thác Prenn, Thung lũng Vàng, Hồ Than Thở, Chùa Linh Sơn; hồ sơ 21/12/2026 bổ sung
+   Cà phê Tùng (nhóm Ẩm thực và chợ đêm, ảnh tư liệu 2011 của Diane Selwyn, CC BY-SA 3.0).
    Ảnh, giấy phép và tác giả giữ nguyên theo bản đã nghiệm thu. Không còn lớp ghi đè nào: mọi trường nằm ở đây. */
 window.DA_LAT_DETAILS = [
   {
@@ -1842,6 +1844,88 @@ window.DA_LAT_DETAILS = [
         }
       }
     }
+  },
+  {
+    "id": "ca-phe-tung",
+    "stop": "lm-22",
+    "groups": [
+      "food"
+    ],
+    "tour": false,
+    "name": "Cà phê Tùng",
+    "category": "ẨM THỰC VÀ CHỢ ĐÊM",
+    "subtitle": "Cà phê phin và nhạc xưa trong khu Hòa Bình",
+    "lead": "Cà phê Tùng ở 6 Khu Hòa Bình, phường Xuân Hương – Đà Lạt. Quán nằm trong khu phố quanh chợ trung tâm, phục vụ cà phê phin; đây là chỗ ngồi lại giữa một vòng dạo quanh khu Hòa Bình.",
+    "interests": [
+      "am-thuc"
+    ],
+    "recommendationReason": "Một điểm dừng nhỏ cho người thích cà phê phin và nhạc xưa, khác với việc ăn vặt và đi dọc các sạp ở chợ đêm.",
+    "experienceNote": "Có thể ghé nghỉ chân giữa một vòng đi bộ quanh trung tâm; đây là trải nghiệm ngồi lại, không phải điểm tham quan có vé.",
+    "facts": [
+      "Số 6 Khu Hòa Bình, phường Xuân Hương – Đà Lạt (theo nguồn bản đồ)",
+      "Giờ mở cửa và giá đồ uống: hỏi trực tiếp tại quán",
+      "Ảnh tư liệu năm 2011 của Diane Selwyn, CC BY-SA 3.0; bản web thu nhỏ và chuyển WebP, không cắt."
+    ],
+    "sections": [
+      {
+        "id": "khong-gian",
+        "title": "Không gian quán",
+        "text": "Quán nằm trong khu Hòa Bình, gần chợ trung tâm Đà Lạt. Dãy ghế da và ô cửa kính in chữ Tùng là chi tiết nhìn thấy trong ảnh tư liệu năm 2011; nội thất hiện nay có thể đã thay đổi."
+      },
+      {
+        "id": "thuc-te",
+        "title": "Thông tin thực tế",
+        "text": "Hồ sơ này không ghi giờ mở cửa, giá đồ uống hay năm mở quán vì các nguồn chưa thống nhất; hỏi trực tiếp tại quán. Khu Hòa Bình đông người vào buổi tối, nên đi bộ hoặc theo chỉ dẫn gửi xe tại chỗ."
+      },
+      {
+        "id": "nguon",
+        "title": "Nguồn tham khảo",
+        "kind": "sources",
+        "sources": [
+          {
+            "label": "Cà phê Tùng",
+            "publisher": "Cổng Du lịch Lâm Đồng",
+            "url": "https://visitlamdong.vn/vi/caphetungdl",
+            "note": "Trang giới thiệu điểm đến trong khu Hòa Bình; không dùng cho giờ mở cửa hay giá."
+          },
+          {
+            "label": "Đà Lạt không thiếu quán cà phê đẹp, sao Cà phê Tùng vẫn đông khách",
+            "publisher": "Thanh Niên",
+            "url": "https://thanhnien.vn/da-lat-khong-thieu-quan-ca-phe-dep-sao-ca-phe-tung-van-dong-khach-185261023104929051.htm",
+            "note": "Bài ghi nhận tại quán ngày 23/10/2026; chỉ dùng cho bối cảnh, không lấy giá hay giờ."
+          }
+        ]
+      }
+    ],
+    "image": "images/detail-photos/ca-phe-tung-2011.webp",
+    "imageAlt": "Dãy ghế da và ô cửa kính in chữ Tùng nhìn ra khu Hòa Bình.",
+    "imageCaption": "Ảnh tư liệu năm 2011, Cà phê Tùng.",
+    "imageCredit": {
+      "author": "Diane Selwyn",
+      "workTitle": "Cafe Tùng 4.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cafe_T%C3%B9ng_4.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "modification": "Đã giảm kích thước và chuyển WebP từ bản gốc 2770 × 2081; không cắt."
+    },
+    "imageWidth": 1440,
+    "imageHeight": 1082,
+    "location": {
+      "coordinates": {
+        "latitude": 11.943865,
+        "longitude": 108.4358513,
+        "pointType": "area_reference",
+        "sourceIds": [
+          "osm_ca_phe_tung"
+        ],
+        "verification": {
+          "status": "source-backed",
+          "checkedOn": "2026-12-21",
+          "note": "Node OpenStreetMap của quán trong khu Hòa Bình; toạ độ tham khảo, không phải cổng hay bãi gửi xe."
+        }
+      }
+    }
   }
 ];
 
@@ -1866,7 +1950,8 @@ window.DA_LAT_COORDINATE_SOURCES = [
   { id: 'tt02_2021_lang_biang', title: 'Thông tư 02/2021/TT-BTNMT — Khu du lịch Núi Lang Biang, PDF trang 116', publisher: 'Bộ Tài nguyên và Môi trường', url: 'https://datafiles.chinhphu.vn/cpp/files/vbpq/2021/05/02-btnmt.pdf#page=116', checkedOn: '2026-12-16', scope: 'Nguồn người dùng cung cấp: tọa độ địa lý VN-2000 12°01′18″N, 108°25′21″E; tọa độ được chuyển sang WGS 84 bằng EPSG operation 6960. Điểm danh mục khu du lịch, không phải cổng hay access point.' },
   { id: 'epsg_vn2000_wgs84_6960', title: 'VN-2000 to WGS 84 (2) — EPSG coordinate operation 6960', publisher: 'IOGP / EPSG Geodetic Parameter Dataset', url: 'https://epsg.org/transformation_6960/VN-2000-to-WGS-84-2.html', checkedOn: '2026-12-16', scope: 'Phép chuyển EPSG:4756 → EPSG:4326, phạm vi Vietnam onshore, accuracy công bố 1 m; tham số 7: dx −191.90441429 m, dy −39.30318279 m, dz −111.45032835 m, rx −0.00928836″, ry 0.01975479″, rz −0.00427372″, scale +0.252906278 ppm (coordinate-frame convention). Đây là nguồn phương pháp chuyển hệ, không phải phép đo tọa độ độc lập.' },
   { id: 'osm_ho_than_tho', title: 'Hồ Than Thở — OpenStreetMap way 473771570', publisher: 'OpenStreetMap', url: 'https://www.openstreetmap.org/way/473771570', checkedOn: '2026-12-20', scope: 'Tâm mặt nước hồ theo way trong hồ sơ Gói 03; chỉ pin tham khảo, không phải lối vào hay bãi xe.' },
-  { id: 'osm_chua_linh_son', title: 'Chùa Linh Sơn — OpenStreetMap way 361851927', publisher: 'OpenStreetMap', url: 'https://www.openstreetmap.org/way/361851927', checkedOn: '2026-12-20', scope: 'Điểm đại diện cơ sở thờ tự trong hồ sơ Gói 03; không xác nhận cổng hay lối vào.' }
+  { id: 'osm_chua_linh_son', title: 'Chùa Linh Sơn — OpenStreetMap way 361851927', publisher: 'OpenStreetMap', url: 'https://www.openstreetmap.org/way/361851927', checkedOn: '2026-12-20', scope: 'Điểm đại diện cơ sở thờ tự trong hồ sơ Gói 03; không xác nhận cổng hay lối vào.' },
+  { id: 'osm_ca_phe_tung', title: 'Cà phê Tùng — OpenStreetMap node 6152520385', publisher: 'OpenStreetMap', url: 'https://www.openstreetmap.org/node/6152520385', checkedOn: '2026-12-21', scope: 'Node quán trong khu Hòa Bình theo hồ sơ bàn giao 21/12; toạ độ tham khảo, không phải cổng, bãi gửi xe hay điểm đỗ xe.' }
 ];
 
 (function integrateSourceBackedDalatReferences() {
@@ -1913,7 +1998,7 @@ window.GROUPS = [
   },
   {
     id: 'food', name: 'Ẩm thực và chợ đêm',
-    description: 'Một điểm trải nghiệm ẩm thực và hoạt động chợ vào buổi tối.',
-    landmarks: ['chodem']
+    description: 'Hai điểm: chợ đêm trung tâm và một quán cà phê phin trong khu Hòa Bình, cho trải nghiệm ẩm thực và nhịp phố buổi tối.',
+    landmarks: ['chodem', 'ca-phe-tung']
   }
 ];

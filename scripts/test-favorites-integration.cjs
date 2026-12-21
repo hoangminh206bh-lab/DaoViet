@@ -217,7 +217,7 @@ function verifyAllSurfacesAndSeo() {
     const dir = path.join(ROOT, 'dia-danh', region);
     for (const file of fs.readdirSync(dir).filter((name) => name.endsWith('.html'))) generated.push({ region, file, html: fs.readFileSync(path.join(dir, file), 'utf8') });
   }
-  assert.equal(generated.length, 35, 'all approved static detail SEO URLs should be generated');
+  assert.equal(generated.length, 36, 'all approved static detail SEO URLs should be generated');
   for (const item of generated) {
     assert.match(item.html, new RegExp('data-favorite-region="' + item.region + '"'));
     assert.match(item.html, /data-favorite-place-id="[a-z0-9-]+"/);
