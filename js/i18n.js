@@ -74,6 +74,9 @@
   /* Câu có số thay đổi (Ngày 3, 12 điểm) không thể khoá theo nguyên câu. */
   const PATTERNS = {
     en: [
+      [/^(\d+) điểm dừng · (\d+) ngày$/, "$1 stops · $2 days"],
+      [/^Giữ (.+) khi làm mới gợi ý$/, "Keep $1 when regenerating suggestions"],
+      [/^Bỏ giữ (.+) khi làm mới gợi ý$/, "Unpin $1 when regenerating suggestions"],
       [/^Thêm (.+) vào Ngày (\d+)$/, "Add $1 to day $2"],
       [/^Thêm (.+) vào yêu thích dùng chung$/, "Add $1 to shared favourites"],
       [/^Tác giả: (.+) · Tác phẩm:(.*)$/, "Author: $1 · Work:$2"],
@@ -110,6 +113,9 @@
       [/^Tổng các khoản đã có số liệu: (.+) · còn (\d+) mục chưa đủ số liệu\/đang rà soát$/, 'Total of items with figures: $1 · $2 items still need figures or are being checked'],
     ],
     'zh-Hans': [
+      [/^(\d+) điểm dừng · (\d+) ngày$/, "$1 个停留点 · $2 天"],
+      [/^Giữ (.+) khi làm mới gợi ý$/, "重新生成推荐时保留 $1"],
+      [/^Bỏ giữ (.+) khi làm mới gợi ý$/, "重新生成推荐时取消固定 $1"],
       [/^Thêm (.+) vào Ngày (\d+)$/, "将 $1 添加到第 $2 天"],
       [/^Thêm (.+) vào yêu thích dùng chung$/, "将 $1 添加到共享收藏"],
       [/^Tác giả: (.+) · Tác phẩm:(.*)$/, "作者：$1 · 作品：$2"],
@@ -146,6 +152,9 @@
       [/^Tổng các khoản đã có số liệu: (.+) · còn (\d+) mục chưa đủ số liệu\/đang rà soát$/, '已有数字的项目合计：$1 · 还有 $2 项缺少数字或正在核对'],
     ],
     ko: [
+      [/^(\d+) điểm dừng · (\d+) ngày$/, "$1곳 · $2일"],
+      [/^Giữ (.+) khi làm mới gợi ý$/, "추천을 새로 만들 때 $1 유지"],
+      [/^Bỏ giữ (.+) khi làm mới gợi ý$/, "추천을 새로 만들 때 $1 고정 해제"],
       [/^Thêm (.+) vào Ngày (\d+)$/, "$1을(를) $2일차에 추가"],
       [/^Thêm (.+) vào yêu thích dùng chung$/, "$1을(를) 공용 즐겨찾기에 추가"],
       [/^Tác giả: (.+) · Tác phẩm:(.*)$/, "작가: $1 · 작품:$2"],
@@ -182,6 +191,9 @@
       [/^Tổng các khoản đã có số liệu: (.+) · còn (\d+) mục chưa đủ số liệu\/đang rà soát$/, '숫자가 있는 항목 합계: $1 · $2개 항목은 아직 숫자가 없거나 확인 중'],
     ],
     ja: [
+      [/^(\d+) điểm dừng · (\d+) ngày$/, "$1か所 · $2日"],
+      [/^Giữ (.+) khi làm mới gợi ý$/, "提案を更新する際に $1 を保持"],
+      [/^Bỏ giữ (.+) khi làm mới gợi ý$/, "提案を更新する際に $1 の固定を解除"],
       [/^Thêm (.+) vào Ngày (\d+)$/, "$1 を $2 日目に追加"],
       [/^Thêm (.+) vào yêu thích dùng chung$/, "$1 を共通のお気に入りに追加"],
       [/^Tác giả: (.+) · Tác phẩm:(.*)$/, "作者: $1 · 作品:$2"],
