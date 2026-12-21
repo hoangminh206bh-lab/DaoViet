@@ -2403,6 +2403,9 @@
   const strings = window.DV_I18N_STRINGS?.strings;
   if (!strings) return;
   const labels = {
+    "Phan Thiết · Miền nắng gió": ["Phan Thiết · Land of sun and wind", "Phan Thiết · 風と陽光の大地", "Phan Thiết · 햇살과 바람의 땅", "Phan Thiết · 阳光与海风之地"],
+    "Hà Giang · Qua miền đá": ["Hà Giang · Across the rocky highlands", "Hà Giang · 岩山の高原を越えて", "Hà Giang · 바위 고원을 지나", "Hà Giang · 穿越石山高原"],
+    "Sắp ra mắt": ["Coming soon", "近日公開", "공개 예정", "即将上线"],
     "Nhóm này chưa có địa danh được định vị trên ảnh. Chọn địa danh trong danh sách để xem chi tiết.": ["No pins for this group yet. Choose a place from the list for details.", "このグループにはまだピンがありません。一覧から場所を選んでください。", "이 그룹에는 핀이 없습니다. 목록에서 장소를 선택하세요.", "本组暂无标记，请从列表选择地点查看详情。"],
     "Không tải được ảnh. Chọn góc nhìn khác hoặc mở địa danh từ danh sách.": ["Photo unavailable. Choose another view or open a place from the list.", "写真を読み込めません。別の眺めか一覧から場所を選んでください。", "사진을 불러올 수 없습니다. 다른 보기나 목록에서 장소를 선택하세요.", "照片加载失败，请切换视角或从列表打开地点。"],
     "Không tìm thấy địa danh phù hợp. Thử tên khác hoặc chọn Tất cả.": ["No matching places. Try another name or select All.", "該当する場所がありません。別の名前か「すべて」をお試しください。", "일치하는 장소가 없습니다. 다른 이름이나 전체를 선택하세요.", "没有符合条件的地点，请尝试其他名称或选择全部。"],

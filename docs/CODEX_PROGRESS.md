@@ -53,3 +53,8 @@ Kiểm tra cấu trúc ghi công và kích thước 39 + 21 ảnh địa danh qu
 ## Giai đoạn 7 và 2 · hiển thị
 - Mốc trước bước này 5df548c. Xem ảnh chụp 390 và 1366 px trên trang chủ, thẻ gợi ý, hai vùng, bản đồ, 3D, hành trình, planner, liên hệ, 404 và chi tiết. Đã giới hạn độ dời tiêu đề cho desktop, tăng tương phản nền chữ, vùng chạm, thu gọn phần đầu planner di động, làm rõ khung dẫn nguồn ở ba nơi chưa có quyền đăng ảnh.
 - Kiểm tra thẻ, ảnh hero, tích hợp planner, featured-i18n và trip-workflow đạt. Mở rộng qa-site-browser thêm 768 và 1280 px, kiểm ID trùng và alt, chụp khi đặt DV_SHOTS. Sắp kiểm tra bản dựng tĩnh sau khi xét nguồn cho hai vùng mới.
+
+## Giai đoạn 5 và Panorama V6 · điều kiện phát hành
+- Mốc trước bước này 747203f. Giữ Hà Giang và Phan Thiết ở trạng thái sắp ra mắt, thể hiện dưới gợi ý tuyến trên trang chủ. Chưa có bộ ảnh kèm quyền và thông tin thực địa đủ để xuất bản. Truy cập trực tiếp Vietnam Travel, Commons và Pexels từ môi trường này bị từ chối. Không thêm trang rỗng vào sitemap. Đã đổi cả 5 ngôn ngữ ở 320 px và chạy test-home-region-fallback.cjs.
+- Giữ V6 độc lập theo hồ sơ prototype-vung-tau-photo-map/assets/README.md và Issue #39. Ảnh Pexels Bãi Sau 1920 × 1080 chỉ có một bờ và hai neo. Hồ sơ hai tệp hai bờ 4000 × 2000 (hai-bo-bien.webp, panorama-original-4000x2000.jpg) và toan-canh-vt-so-dl.jpg chưa có quyền đăng lại. Không công bố chúng. Kiểm tra tương tác trên ảnh thử không chứng minh vị trí neo trên ảnh đích.
+- Đang nghiệm thu toàn site tại /DaoViet/ trên máy chủ tĩnh.
