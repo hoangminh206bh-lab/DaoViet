@@ -19,3 +19,18 @@
 .final-route-disclosure summary h2 { display:inline; margin:0 0 0 .3em; font-size:clamp(1.32rem,2.2vw,1.8rem); color:#f6eadd; }
 .final-route-disclosure[open] .section-desc { margin:0 0 1rem; }
 .final-featured-fallback a:focus-visible,.final-route-disclosure summary:focus-visible { outline:2px solid var(--gold); outline-offset:4px; }
+
+.upcoming-regions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .8rem clamp(24px, 5vw, 72px);
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  color: #e8e4db;
+  line-height: 1.6;
+}
+.upcoming-regions strong { color: var(--gold); }
+@media (max-width: 768px) {
+  .upcoming-regions { flex-direction: column; gap: .4rem; }
+}

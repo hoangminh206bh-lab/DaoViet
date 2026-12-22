@@ -19,7 +19,7 @@
   }
   const t=data.ui[language], main=document.getElementById('intl-main'), nav=document.getElementById('intl-nav');
   document.documentElement.lang=language;
-  const region=['dalat','vung-tau'].includes(search.get('region'))?search.get('region'):'';
+  const region=['dalat','vung-tau','ha-giang','phan-thiet'].includes(search.get('region'))?search.get('region'):'';
   const placeId=search.get('place')||'';
   const view=['planner','three','coastal','favorites','contact'].includes(search.get('view'))?search.get('view'):'';
   const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -32,21 +32,29 @@
   const ctx={region,place:placeId,view};
   const rawDalat=Array.isArray(window.DA_LAT_DETAILS)?window.DA_LAT_DETAILS:[];
   const rawVT=window.DAO_VIET_VUNG_TAU?.VUNG_TAU_DATA?.places||[];
-  const catalog=[...rawDalat.map(p=>({p,region:'dalat'})),...rawVT.map(p=>({p,region:'vung-tau'}))].map(({p,region})=>{
+  const rawHG=window.DAO_VIET_HA_GIANG?.HA_GIANG_DATA?.places||[];
+  const rawPT=window.DAO_VIET_PHAN_THIET?.PHAN_THIET_DATA?.places||[];
+  const catalog=[
+    ...rawDalat.map(p=>({p,region:'dalat'})),
+    ...rawVT.map(p=>({p,region:'vung-tau'})),
+    ...rawHG.map(p=>({p,region:'ha-giang'})),
+    ...rawPT.map(p=>({p,region:'phan-thiet'}))
+  ].map(({p,region})=>{
     const translated=data.places[p.id]?.[language];
     const media=region==='dalat'?(p.image && p.imageCredit ? {...p.imageCredit,file:p.image,width:p.imageWidth,height:p.imageHeight}:null):p.media?.find(m=>m.role==='primary'&&m.rightsStatus==='approved');
     return {id:p.id,region,vi:p.name,name:translated?.[0]||p.name,desc:translated?.[1]||'',tip:translated?.[2]||'',media,key:region+':'+p.id};
   });
   const selected=catalog.find(p=>p.id===placeId&&p.region===region);
-  const regionNames={dalat:t.dalat,'vung-tau':t.vt};
-  const regionalImages={dalat:'images/final/dalat-mist-desktop.webp','vung-tau':'images/final/vung-tau-sunset-desktop.webp'};
-  const regionLead={dalat:t.dalatDesc,'vung-tau':t.vtDesc};
+  const regionNames={dalat:t.dalat,'vung-tau':t.vt,'ha-giang':t.hg||'Ha Giang','phan-thiet':t.pt||'Phan Thiet'};
+  const regionalImages={dalat:'images/final/dalat-mist-desktop.webp','vung-tau':'images/final/vung-tau-sunset-desktop.webp','ha-giang':'images/ha-giang/hero.webp','phan-thiet':'images/phan-thiet/hero.webp'};
+  const regionLead={dalat:t.dalatDesc,'vung-tau':t.vtDesc,'ha-giang':t.hgDesc||'','phan-thiet':t.ptDesc||''};
   const core=window.DAO_VIET_PERSONALIZATION_CORE;
-  const store=core?.getSharedStorage(),opts={regionIds:['dalat','vung-tau'],placeKeys:catalog.map(p=>p.key)};
+  const store=core?.getSharedStorage(),opts={regionIds:['dalat','vung-tau','ha-giang','phan-thiet'],placeKeys:catalog.map(p=>p.key)};
   const read=()=>core?.sanitizeState(store.read(core.STORAGE_KEY),opts)||{favorites:[]};
   const detailHref=p=>'dia-danh/'+p.region+'/'+p.id+'.html';
   const plannerHref=p=>'lap-ke-hoach.html?add='+encodeURIComponent(p.key)+'&lang='+encodeURIComponent(language);
-  const mapsHref=p=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.vi+', '+(p.region==='dalat'?'Đà Lạt':'Vũng Tàu')+', Việt Nam');
+  const viRegionNames={dalat:'Đà Lạt','vung-tau':'Vũng Tàu','ha-giang':'Hà Giang','phan-thiet':'Phan Thiết'};
+  const mapsHref=p=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.vi+', '+(viRegionNames[p.region]||p.region)+', Việt Nam');
   function viHref(){
     if(selected)return detailHref(selected)+'?lang=vi';
     if(view==='planner')return 'lap-ke-hoach.html?lang=vi';
@@ -69,9 +77,13 @@
   nav.setAttribute('aria-label',t.regions);
   const navLink=(label,href,active)=>'<a href="'+e(href)+'"'+(active?' aria-current="page"':'')+'>'+e(label)+'</a>';
   nav.innerHTML=[
-    navLink(t.home,route(),!region&&!view),navLink(t.dalat,route({region:'dalat'}),region==='dalat'&&!placeId),
+    navLink(t.home,route(),!region&&!view),
+    navLink(t.dalat,route({region:'dalat'}),region==='dalat'&&!placeId),
     navLink(t.vt,route({region:'vung-tau'}),region==='vung-tau'&&!placeId),
-    navLink(t.favorites,route({view:'favorites'}),view==='favorites'),navLink(t.planner,route({view:'planner'}),view==='planner')
+    navLink(regionNames['ha-giang'],route({region:'ha-giang'}),region==='ha-giang'&&!placeId),
+    navLink(regionNames['phan-thiet'],route({region:'phan-thiet'}),region==='phan-thiet'&&!placeId),
+    navLink(t.favorites,route({view:'favorites'}),view==='favorites'),
+    navLink(t.planner,route({view:'planner'}),view==='planner')
   ].join('');
   const btn=(label,href,primary=false)=>'<a class="intl-btn'+(primary?' primary':'')+'" href="'+e(href)+'">'+e(label)+'</a>';
   const notice=()=>'<p class="intl-notice">'+e(t.plannerNotice)+'</p>';
@@ -84,20 +96,20 @@
     return '<li>'+e(p.name)+' · '+e(m.author)+' · '+e(m.workTitle||m.title||'')+' · <a href="'+e(m.sourceUrl)+'">'+e(t.sources)+'</a> · <a href="'+e(m.licenseUrl)+'">'+e(m.license)+'</a>'+(m.modification?' · <span lang="vi">'+e(m.modification)+'</span>':'')+'</li>';
   };
   const card=p=>'<article class="intl-card"><a href="'+e(route({region:p.region,place:p.id}))+'" aria-label="'+e(p.name)+'">'+photo(p)+'</a><div class="intl-card-body"><h3><a href="'+e(route({region:p.region,place:p.id}))+'">'+e(p.name)+'</a></h3><p lang="vi" class="intl-viname">'+e(p.vi)+'</p><p>'+e(p.desc)+'</p><div class="intl-actions">'+favorite(p)+btn(t.place,route({region:p.region,place:p.id}))+'</div></div></article>';
-  const regionCard=r=>'<article class="intl-region-card"><img src="'+e(regionalImages[r])+'" loading="lazy" decoding="async" alt=""><div><h2>'+e(regionNames[r])+'</h2><p>'+e(regionLead[r])+'</p><div class="intl-actions">'+btn(t.explore+' · '+catalog.filter(p=>p.region===r).length,route({region:r}),true)+btn(r==='dalat'?t.three:t.coast,route({view:r==='dalat'?'three':'coastal'}))+'</div></div></article>';
-  const coverCredits='<details class="intl-details"><summary>'+e(t.heroCredits)+'</summary><p><a href="https://www.pexels.com/photo/misty-pine-forest-in-da-l-t-vietnam-31013295/">Nguyên Đoàn / Pexels</a> · <a href="https://www.pexels.com/photo/sunset-over-the-ocean-in-vung-tau-vietnam-35372427/">Duy Quang / Pexels</a> · <a href="https://www.pexels.com/license/">Pexels License</a></p></details>';
+  const regionCard=r=>'<article class="intl-region-card"><img src="'+e(regionalImages[r])+'" loading="lazy" decoding="async" alt=""><div><h2>'+e(regionNames[r])+'</h2><p>'+e(regionLead[r])+'</p><div class="intl-actions">'+btn(t.explore+' · '+catalog.filter(p=>p.region===r).length,route({region:r}),true)+(r==='dalat'?btn(t.three,route({view:'three'})):r==='vung-tau'?btn(t.coast,route({view:'coastal'})):btn(t.switchOriginal,r+'.html?lang=vi'))+'</div></div></article>';
+  const coverCredits='<details class="intl-details"><summary>'+e(t.heroCredits)+'</summary><p><a href="https://www.pexels.com/photo/misty-pine-forest-in-da-l-t-vietnam-31013295/">Nguyên Đoàn / Pexels</a> · <a href="https://www.pexels.com/photo/sunset-over-the-ocean-in-vung-tau-vietnam-35372427/">Duy Quang / Pexels</a> · <a href="https://www.pexels.com/license/">Pexels License</a> · <a href="https://commons.wikimedia.org/wiki/File:Mapileng_mountains.jpg">NKSTTSSHNVN / CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Mui_Ne_-_White_sanddunes.JPG">Chris Blackhead / CC BY-SA 3.0</a></p></details>';
   function footer(places=[]){
     document.getElementById('intl-footer').innerHTML='<p class="intl-brand">DẠO VIỆT</p><p>'+e(t.motto)+'</p><div class="intl-actions">'+btn(t.switchOriginal,viHref())+btn(t.contact,'lienhe.html')+'</div><p>'+e(t.photoNote)+'</p>'+coverCredits+(places.length?'<details class="intl-details"><summary>'+e(t.sources)+'</summary><ul>'+places.map(credits).join('')+'</ul></details>':'');
   }
   function home(){
-    main.innerHTML='<section class="intl-hero"><img src="images/final/dalat-mist-desktop.webp" alt="" fetchpriority="high"><div class="intl-wrap"><p class="intl-kicker">'+e(t.tagline)+'</p><h1>'+e(t.title)+'</h1><p>'+e(t.intro)+'</p><div class="intl-actions">'+btn(t.explore,'#international-regions',true)+btn(t.planner,'lap-ke-hoach.html?lang='+encodeURIComponent(language))+'</div></div></section><section id="international-regions" class="intl-wrap intl-section"><h2>'+e(t.regions)+'</h2><div class="intl-grid">'+regionCard('dalat')+regionCard('vung-tau')+'</div>'+notice()+'</section>';
+    main.innerHTML='<section class="intl-hero"><img src="images/final/dalat-mist-desktop.webp" alt="" fetchpriority="high"><div class="intl-wrap"><p class="intl-kicker">'+e(t.tagline)+'</p><h1>'+e(t.title)+'</h1><p>'+e(t.intro.replace('{count}', String(catalog.length)))+'</p><div class="intl-actions">'+btn(t.explore,'#international-regions',true)+btn(t.planner,'lap-ke-hoach.html?lang='+encodeURIComponent(language))+'</div></div></section><section id="international-regions" class="intl-wrap intl-section"><h2>'+e(t.regions)+'</h2><div class="intl-grid">'+regionCard('dalat')+regionCard('vung-tau')+regionCard('ha-giang')+regionCard('phan-thiet')+'</div>'+notice()+'</section>';
     footer();
   }
   function list(){
     const favoriteView=view==='favorites';
     const title=favoriteView?t.favorites:regionNames[region]||t.all;
     const possible=favoriteView?catalog.filter(p=>read().favorites.includes(p.key)):catalog.filter(p=>!region||p.region===region);
-    main.innerHTML=(favoriteView?pageHead(title,t.storageNote):'<section class="intl-hero"><img src="'+e(regionalImages[region]||regionalImages.dalat)+'" alt="" fetchpriority="high"><div class="intl-wrap"><p class="intl-kicker">'+e(t.regions)+'</p><h1>'+e(title)+'</h1><p>'+e(regionLead[region]||'')+'</p><div class="intl-actions">'+btn(t.planner,'lap-ke-hoach.html?lang='+encodeURIComponent(language))+btn(region==='dalat'?t.three:t.coast,route({view:region==='dalat'?'three':'coastal'}),true)+'</div></div></section>')+
+    main.innerHTML=(favoriteView?pageHead(title,t.storageNote):'<section class="intl-hero"><img src="'+e(regionalImages[region]||regionalImages.dalat)+'" alt="" fetchpriority="high"><div class="intl-wrap"><p class="intl-kicker">'+e(t.regions)+'</p><h1>'+e(title)+'</h1><p>'+e(regionLead[region]||'')+'</p><div class="intl-actions">'+btn(t.planner,'lap-ke-hoach.html?lang='+encodeURIComponent(language))+(region==='dalat'?btn(t.three,route({view:'three'}),true):region==='vung-tau'?btn(t.coast,route({view:'coastal'}),true):btn(t.switchOriginal,region+'.html?lang=vi',true))+'</div></div></section>')+
       '<section class="intl-wrap intl-section"><h2>'+e(favoriteView?t.favorites:t.places)+'</h2><div class="intl-filter"><label for="intl-search">'+e(t.search)+'</label><input type="search" id="intl-search" placeholder="'+e(t.searchPlaceholder)+'"></div><p class="intl-count" id="intl-count" role="status"></p><div class="intl-grid" id="intl-grid"></div></section>';
     const input=document.getElementById('intl-search'),grid=document.getElementById('intl-grid'),cnt=document.getElementById('intl-count');
     const norm=x=>String(x).normalize('NFD').replace(/\p{M}/gu,'').toLocaleLowerCase(language).replaceAll('đ','d');

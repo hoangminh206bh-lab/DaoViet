@@ -5,10 +5,10 @@
   var core = window.DAO_VIET_PERSONALIZATION_CORE;
   if (!core) return;
 
-  var REGION_IDS = ['dalat', 'vung-tau'];
+  var REGION_IDS = ['dalat', 'vung-tau', 'ha-giang', 'phan-thiet'];
   var OPTIONS = { regionIds: REGION_IDS };
   var store = core.getSharedStorage();
-  var REGION_NAMES = { dalat: 'Đà Lạt', 'vung-tau': 'Vũng Tàu' };
+  var REGION_NAMES = { dalat: 'Đà Lạt', 'vung-tau': 'Vũng Tàu', 'ha-giang': 'Hà Giang', 'phan-thiet': 'Phan Thiết' };
   var BUTTON_SELECTOR = '[data-dv-favorite]';
   var KEY_PATTERN = /^([a-z0-9]+(?:-[a-z0-9]+)*):([a-z0-9]+(?:-[a-z0-9]+)*)$/;
 

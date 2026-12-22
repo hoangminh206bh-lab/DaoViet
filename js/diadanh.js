@@ -2,20 +2,11 @@
   'use strict';
   var main = document.getElementById('main-content');
   var entries = window.DA_LAT_DETAILS || [];
-  var rawQuery = window.location.search;
-  if (rawQuery.charAt(0) === '?') rawQuery = rawQuery.substring(1);
-  var query = rawQuery.split('&');
-  var requestedId = document.body.dataset.placeId || '';
-  var from3d = false;
-  var returnGroup = '';
-  for (var q = 0; q < query.length; q += 1) {
-    var pair = query[q].split('=');
-    var key = decodeURIComponent(pair[0]);
-    var value = decodeURIComponent(pair.slice(1).join('=') || '');
-    if (key === 'id') requestedId = value;
-    if (key === 'from' && value === '3d') from3d = true;
-    if (key === 'group') returnGroup = value;
-  }
+  var params = new URLSearchParams(window.location.search);
+  var requestedId = params.get('id') || document.body.dataset.placeId || '';
+  var from3d = params.get('from') === '3d';
+  var returnGroup = params.get('group') || params.get('nhom') || '';
+  if (!entries.length && document.getElementById('static-intro')) return;
   var entry = entries.filter(function (item) { return item.id === requestedId; })[0];
 
   function escapeHtml(value) {
@@ -166,6 +157,9 @@
   var plannerUrl = new URL('lap-ke-hoach.html', document.baseURI);
   plannerUrl.searchParams.set('add', 'dalat:' + entry.id);
   var plannerLinkMarkup = '<a class="dv-detail-plan" href="' + escapeHtml(plannerUrl.href) + '">Thêm vào kế hoạch <span aria-hidden="true">→</span></a>';
+  var tripQueueMarkup = window.DAO_VIET_TRIP_QUEUE
+    ? window.DAO_VIET_TRIP_QUEUE.buttonMarkup({ regionId: 'dalat', placeId: entry.id, name: entry.name, image: entry.image || '' }, 'dv-detail-trip-add')
+    : '';
   /* Địa danh chưa có ảnh đủ quyền: không dựng <img> rỗng, chỉ dẫn tới trang ảnh gốc. */
   var heroMarkup = entry.image
     ? '<figure class="hero-image dv-detail-image"><img src="' + escapeHtml(entry.image) + '" alt="' + escapeHtml(entry.imageAlt) + '" width="' + escapeHtml(entry.imageWidth || 1000) + '" height="' + escapeHtml(entry.imageHeight || 562) + '" fetchpriority="high" decoding="async">' + heroCaption + '</figure>'
@@ -187,7 +181,7 @@
   main.innerHTML = '<article class="page-wrap">' +
     '<nav class="breadcrumbs" aria-label="Đường dẫn"><a href="index.html">Dạo Việt</a><span aria-hidden="true">›</span><a href="dalat.html">Đà Lạt</a><span aria-hidden="true">›</span><a href="' + escapeHtml(entry.tour === false ? 'dalat.html#dia-danh' : 'dalat-3d.html#' + entry.stop) + '">' + escapeHtml(entry.name) + '</a></nav>' +
     '<header class="detail-hero dv-detail-hero"><div class="hero-copy dv-detail-copy"><p class="eyebrow dv-detail-eyebrow">' + escapeHtml(entry.category) + '</p><h1 class="dv-detail-heading">' + escapeHtml(entry.name) + '</h1>' +
-    '<p class="lede dv-detail-lede">' + escapeHtml(entry.lead) + '</p>' + factsMarkup + '<div class="dv-detail-actions">' + plannerLinkMarkup + favoriteMarkup + '</div>' +
+    '<p class="lede dv-detail-lede">' + escapeHtml(entry.lead) + '</p>' + factsMarkup + '<div class="dv-detail-actions">' + plannerLinkMarkup + tripQueueMarkup + favoriteMarkup + '</div>' +
     '<div class="dv-detail-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(entry.name + ', Đà Lạt, Lâm Đồng') + '" target="_blank" rel="noopener">Tìm trên bản đồ ↗</a>' + (entry.tour === false ? '<a href="dalat.html#dia-danh">Xem trong danh mục Đà Lạt →</a>' : '<a href="dalat-3d.html#' + entry.stop + '">Xem địa danh này trong 3D →</a>') + '</div></div>' +
     heroMarkup + '</header>' +
     (practical && typeof practical.text === 'string' && practical.text.trim() ? '<section class="dv-practical"><h2>Thông tin tham quan</h2><p>' + escapeHtml(practical.text) + '</p></section>' : '') +
@@ -195,6 +189,7 @@
     secondaryGallery +
     '<div class="content-grid">' + cards + '</div></article>';
   if (window.DAO_VIET_FAVORITES) window.DAO_VIET_FAVORITES.refresh();
+  if (window.DAO_VIET_TRIP_QUEUE) window.DAO_VIET_TRIP_QUEUE.refresh(main);
   var siteFooter = document.querySelector('footer.site-footer');
   var footerDivider = siteFooter && siteFooter.querySelector('.dv-detail-footer-divider');
   if (siteFooter && footerDivider && sources) {

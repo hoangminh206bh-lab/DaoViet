@@ -124,6 +124,10 @@
     addNames(window.DA_LAT_DETAILS);
     var vt = window.DAO_VIET_VUNG_TAU && window.DAO_VIET_VUNG_TAU.VUNG_TAU_DATA;
     addNames(vt && vt.places);
+    var hg = window.DAO_VIET_HA_GIANG && window.DAO_VIET_HA_GIANG.HA_GIANG_DATA;
+    addNames(hg && hg.places);
+    var pt = window.DAO_VIET_PHAN_THIET && window.DAO_VIET_PHAN_THIET.PHAN_THIET_DATA;
+    addNames(pt && pt.places);
     Object.keys(guide).forEach(function (pid) {
       var entry = guide[pid] && guide[pid][lang];
       var name = entry && entry[0];

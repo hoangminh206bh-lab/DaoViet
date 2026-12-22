@@ -14,24 +14,32 @@ function setMetaDescription(value) {
 }
 
 
-  const moduleData = window.DAO_VIET_VUNG_TAU;
-  const data = moduleData && moduleData.VUNG_TAU_DATA;
+  const regionId = (document.body && document.body.dataset && document.body.dataset.region) || 'vung-tau';
+  const REGION_INFO = {
+    'vung-tau': { name: 'Vũng Tàu', page: 'vung-tau.html', detailBase: 'dia-danh/vung-tau/', template: 'vung-tau-diem-den.html', mod: window.DAO_VIET_VUNG_TAU, key: 'VUNG_TAU_DATA' },
+    'ha-giang': { name: 'Hà Giang', page: 'ha-giang.html', detailBase: 'dia-danh/ha-giang/', template: 'ha-giang-diem-den.html', mod: window.DAO_VIET_HA_GIANG, key: 'HA_GIANG_DATA' },
+    'phan-thiet': { name: 'Phan Thiết', page: 'phan-thiet.html', detailBase: 'dia-danh/phan-thiet/', template: 'phan-thiet-diem-den.html', mod: window.DAO_VIET_PHAN_THIET, key: 'PHAN_THIET_DATA' }
+  };
+  const info = REGION_INFO[regionId] || REGION_INFO['vung-tau'];
+  const moduleData = info.mod;
+  const data = moduleData && moduleData[info.key];
+  if (!data?.places?.length && document.getElementById('static-intro')) return;
   const params = new URLSearchParams(window.location.search);
   const requestedId = params.get('id') || document.body.dataset.placeId;
   const place = data && data.places.find((item) => item.id === requestedId);
   const content = document.getElementById('detail-content');
   const error = document.getElementById('detail-error');
   const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
-  const groupId = params.get('nhom');
+  const groupId = params.get('nhom') || params.get('group');
   const validGroup = data && data.groups.some((group) => group.id === groupId) ? groupId : 'all';
   const returnGroup = place && validGroup !== 'all' && place.groupIds.includes(validGroup) ? validGroup : 'all';
-  const fromTour = Boolean(place && params.get('from') === 'tour');
-  const returnUrl = fromTour ? `vung-tau-3d.html#${encodeURIComponent(place.id)}` : `vung-tau.html${returnGroup === 'all' ? '' : `?nhom=${encodeURIComponent(returnGroup)}`}${place ? `#diem-${encodeURIComponent(place.id)}` : ''}`;
+  const fromTour = Boolean(regionId === 'vung-tau' && place && params.get('from') === 'tour');
+  const returnUrl = fromTour ? `vung-tau-3d.html#${encodeURIComponent(place.id)}` : `${info.page}${returnGroup === 'all' ? '' : `?nhom=${encodeURIComponent(returnGroup)}`}${place ? `#diem-${encodeURIComponent(place.id)}` : ''}`;
   document.getElementById('detail-return').href = returnUrl;
   if (fromTour) {
     document.getElementById('detail-return').textContent = '← Quay lại hành trình 3D';
   }
-  document.getElementById('error-return').href = `vung-tau.html${validGroup === 'all' ? '' : `?nhom=${encodeURIComponent(validGroup)}`}`;
+  document.getElementById('error-return').href = `${info.page}${validGroup === 'all' ? '' : `?nhom=${encodeURIComponent(validGroup)}`}`;
   if (!place) {
     error.hidden = false;
     document.title = 'Không tìm thấy địa danh — Dạo Việt';
@@ -40,21 +48,38 @@ function setMetaDescription(value) {
   }
   document.getElementById('static-intro')?.remove();
   content.hidden = false;
-  document.documentElement.setAttribute('data-region', 'vung-tau');
-  setDocumentTitle(`${place.name} — Vũng Tàu | Dạo Việt`);
+  document.documentElement.setAttribute('data-region', regionId);
+  setDocumentTitle(`${place.name} — ${info.name} | Dạo Việt`);
   setMetaDescription(place.content.introduction);
   if (!document.querySelector('link[rel=canonical]')) {
     const canonical = document.createElement('link');
     canonical.rel = 'canonical';
-    canonical.href = new URL('dia-danh/vung-tau/' + place.id + '.html', document.baseURI).href;
+    canonical.href = new URL(info.detailBase + place.id + '.html', document.baseURI).href;
     document.head.appendChild(canonical);
   }
   document.getElementById('detail-title').textContent = place.name;
   const favoriteSlot = document.getElementById('detail-favorite-slot');
   if (favoriteSlot && window.DAO_VIET_FAVORITES) {
-    favoriteSlot.appendChild(window.DAO_VIET_FAVORITES.createButton({ regionId: 'vung-tau', placeId: place.id, name: place.name }, 'dv-detail-favorite'));
+    favoriteSlot.appendChild(window.DAO_VIET_FAVORITES.createButton({ regionId: regionId, placeId: place.id, name: place.name }, 'dv-detail-favorite'));
   }
-  document.getElementById('detail-crumbs').innerHTML = `<a href="index.html">Dạo Việt</a><span aria-hidden="true">›</span><a href="vung-tau.html">Vũng Tàu</a><span aria-hidden="true">›</span><span aria-current="page">${escapeHtml(place.name)}</span>`;
+  const detailActions = document.getElementById('detail-actions');
+  const firstApproved = (place.media || []).find((item) => item.rightsStatus === 'approved');
+  if (detailActions && window.DAO_VIET_TRIP_QUEUE && typeof window.DAO_VIET_TRIP_QUEUE.createButton === 'function') {
+    const tripBtn = window.DAO_VIET_TRIP_QUEUE.createButton({
+      regionId: regionId,
+      placeId: place.id,
+      name: place.name,
+      image: firstApproved ? firstApproved.file : ''
+    }, 'dv-detail-trip-add');
+    if (tripBtn) {
+      if (favoriteSlot && favoriteSlot.parentNode === detailActions) {
+        detailActions.insertBefore(tripBtn, favoriteSlot);
+      } else {
+        detailActions.appendChild(tripBtn);
+      }
+    }
+  }
+  document.getElementById('detail-crumbs').innerHTML = `<a href="index.html">Dạo Việt</a><span aria-hidden="true">›</span><a href="${info.page}">${escapeHtml(info.name)}</a><span aria-hidden="true">›</span><span aria-current="page">${escapeHtml(place.name)}</span>`;
 
   const sourcesById = new Map(data.sources.map((source) => [source.id, source]));
   // Số trích dẫn gán theo thứ tự xuất hiện; danh sách nguồn cuối trang dùng cùng thứ tự.
@@ -98,7 +123,7 @@ function setMetaDescription(value) {
   }
 
   const plannerUrl = new URL('lap-ke-hoach.html', document.baseURI);
-  plannerUrl.searchParams.set('add', 'vung-tau:' + place.id);
+  plannerUrl.searchParams.set('add', regionId + ':' + place.id);
   document.getElementById('detail-planner-link').href = plannerUrl.href;
 
   const photoRef = sourcesById.get(place.photoReferenceId);
@@ -179,6 +204,8 @@ function setMetaDescription(value) {
   const notes = (place.content.preparation || []).filter((item) => !/ảnh đại diện|giờ mở, lịch nhạc nước|không dùng giờ\/giá trong nguồn cũ|nguồn VNAT năm|VNAT năm \d{4} nêu/i.test(item));
   document.getElementById('detail-notes').innerHTML = notes.map((item) => `<li>${escapeHtml(item)}</li>`).join('');
   document.getElementById('notes-section').hidden = notes.length === 0;
+  const columnsWrap = document.querySelector('.vtd-columns');
+  if (columnsWrap) columnsWrap.hidden = experiences.length === 0 && notes.length === 0;
 
   const facts = (place.facts || []).filter((fact) => fact.verification?.status !== 'partial' && Array.isArray(fact.sourceIds) && fact.sourceIds.some((id) => sourcesById.has(id)));
   document.getElementById('detail-facts').innerHTML = facts.map((fact) => `<li>${escapeHtml(fact.text)}${citeAll(fact.sourceIds)}</li>`).join('');

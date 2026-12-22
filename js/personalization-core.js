@@ -18,7 +18,7 @@
   ]);
   /* `vui-choi` thêm cùng Gói 02 (Hồ Mây Park) — nhóm vui chơi có vé, tách khỏi ẩm thực. */
   var INTEREST_IDS = ['thien-nhien', 'chup-anh', 'yen-tinh', 'phieu-luu', 'van-hoa', 'am-thuc', 'vui-choi'];
-  var DEFAULT_REGIONS = ['dalat', 'vung-tau'];
+  var DEFAULT_REGIONS = ['dalat', 'vung-tau', 'ha-giang', 'phan-thiet'];
   var idPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
   var favoritePattern = /^([a-z0-9]+(?:-[a-z0-9]+)*):([a-z0-9]+(?:-[a-z0-9]+)*)$/;
   var nameCollator = typeof Intl !== 'undefined' && Intl.Collator

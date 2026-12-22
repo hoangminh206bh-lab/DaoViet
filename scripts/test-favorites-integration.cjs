@@ -110,7 +110,7 @@ function verifyMigrationAndNoDuplicates() {
     version: 1,
     selectedInterests: ['chup-anh', 'chup-anh', 'unknown'],
     region: 'dalat',
-    favorites: ['dalat:ga', 'dalat:ga', 'vung-tau:bai-sau', 'invalid-place', 'ha-giang:unknown']
+    favorites: ['dalat:ga', 'dalat:ga', 'vung-tau:bai-sau', 'invalid-place', 'unknown-region:place']
   }));
   const app = createEnvironment({ localValues });
   assert.equal(app.context.DAO_VIET_PERSONALIZATION_CORE.getSharedStorage(), app.context.DAO_VIET_PERSONALIZATION_CORE.getSharedStorage(), 'one page should use a single shared storage adapter');
@@ -198,13 +198,13 @@ function verifyAllSurfacesAndSeo() {
   }
 
   const overview = fs.readFileSync(path.join(ROOT, 'js/vung-tau-overview.js'), 'utf8');
-  assert.match(overview, /buttonMarkup\(\{ regionId: dalat \? 'dalat' : 'vung-tau', placeId: place\.id, name: place\.name \}, 'vt-card-favorite'\)/);
+  assert.match(overview, /buttonMarkup\(\{ regionId: regionId, placeId: place\.id, name: place\.name \}, 'vt-card-favorite'\)/);
   assert.match(overview, /<a class="vt-card-open"[\s\S]*?<\/a>\$\{favoriteMarkup\}<\/article>/, 'favorite controls must be siblings of detail links, never nested inside them');
 
   const dalatRuntime = fs.readFileSync(path.join(ROOT, 'js/diadanh.js'), 'utf8');
   const vtRuntime = fs.readFileSync(path.join(ROOT, 'js/vung-tau-detail.js'), 'utf8');
   assert.match(dalatRuntime, /buttonMarkup\(\{ regionId: 'dalat', placeId: entry\.id, name: entry\.name \}, 'dv-detail-favorite'\)/);
-  assert.match(vtRuntime, /createButton\(\{ regionId: 'vung-tau', placeId: place\.id, name: place\.name \}, 'dv-detail-favorite'\)/);
+  assert.match(vtRuntime, /createButton\(\{ regionId: regionId, placeId: place\.id, name: place\.name \}, 'dv-detail-favorite'\)/);
   for (const template of ['diadanh.html', 'vung-tau-diem-den.html']) {
     const html = fs.readFileSync(path.join(ROOT, template), 'utf8');
     assert.match(html, /css\/favorites\.css\?v=[\w.-]+/);

@@ -7,7 +7,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const core = require('../js/personalization-core.js');
 const EXPECTED_INTERESTS = ['thien-nhien', 'chup-anh', 'yen-tinh', 'phieu-luu', 'van-hoa', 'am-thuc'];
-const REGION_IDS = ['dalat', 'vung-tau'];
+const REGION_IDS = ['dalat', 'vung-tau', 'ha-giang', 'phan-thiet'];
 const ROOT = path.resolve(__dirname, '..');
 
 const browserDocument = { dispatchEvent() {} };
@@ -15,16 +15,18 @@ const context = { document: browserDocument, console, CustomEvent: function (nam
 context.window = context; // In a browser, window and globalThis are the same object.
 const browserWindow = context;
 vm.createContext(context);
-for (const file of ['data/dalat.js', 'data/vung-tau.js', 'js/home-catalog.js']) {
+for (const file of ['data/dalat.js', 'data/vung-tau.js', 'data/ha-giang.js', 'data/phan-thiet.js', 'js/home-catalog.js']) {
   vm.runInContext(fs.readFileSync(path.join(ROOT, file), 'utf8'), context, { filename: file });
 }
 const catalog = browserWindow.DAO_VIET_HOME_CATALOG;
 assert.ok(catalog.isReady(), 'existing region scripts should satisfy the catalog without reloading');
 const places = Array.from(catalog.getPlaces());
-assert.equal(places.length, 39);
+assert.equal(places.length, 77);
 assert.deepEqual(Array.from(catalog.regionIds), REGION_IDS);
 assert.equal(places.filter((place) => place.regionId === 'dalat').length, 23);
 assert.equal(places.filter((place) => place.regionId === 'vung-tau').length, 16);
+assert.equal(places.filter((place) => place.regionId === 'ha-giang').length, 19);
+assert.equal(places.filter((place) => place.regionId === 'phan-thiet').length, 19);
 /* Đợt 12: ba điểm chưa lưu tệp ảnh (nguồn chưa xác nhận quyền đăng lại) — bắt buộc có link ảnh gốc. */
 const PENDING_PHOTO = new Set(['cho-xom-luoi', 'aqua-adventure', 'bao-tang-tra-long-dinh']);
 for (const place of places) {
@@ -72,7 +74,7 @@ for (let mask = 1; mask < (1 << EXPECTED_INTERESTS.length); mask++) {
     oracleCases += 1;
   }
 }
-assert.equal(oracleCases, 189, 'must test all 63 non-empty interest combinations against all 3 region filters');
+assert.equal(oracleCases, 315, 'must test all 63 non-empty interest combinations against all 5 region filters');
 assert.deepEqual(core.rankPlaces(places, [], 'all'), [], 'no selected interests should return no results');
 assert.deepEqual(core.rankPlaces(places, ['unknown-tag'], 'all'), [], 'unknown tags should not match');
 // Gói 03: Xóm chài Long Sơn là điểm duy nhất của Vũng Tàu mang tag am-thuc (nhà bè, nghề nuôi thủy sản).

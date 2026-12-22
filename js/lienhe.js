@@ -56,6 +56,42 @@
 
   let sending = false;
 
+  (function prefillFromQuery() {
+    let params;
+    try {
+      params = new URLSearchParams(window.location.search);
+    } catch (_) {
+      return;
+    }
+    const rawType = (params.get('type') || '').trim();
+    if (rawType && !titleField.value) {
+      const typeMap = {
+        feedback: 'Góp ý nội dung',
+        bug: 'Báo lỗi website',
+        place: 'Thông tin địa danh',
+        image: 'Hình ảnh và bản quyền',
+        copyright: 'Hình ảnh và bản quyền',
+        other: 'Khác'
+      };
+      const candidate = typeMap[rawType.toLowerCase()] || rawType;
+      const match = Array.from(titleField.options).find(
+        (opt) => opt.value === candidate || opt.value.toLowerCase() === candidate.toLowerCase()
+      );
+      if (match) titleField.value = match.value;
+    }
+
+    const from = (params.get('from') || '').trim();
+    const page = (params.get('page') || '').trim();
+    const place = (params.get('place') || '').trim();
+    const contextParts = [];
+    if (from) contextParts.push('Vùng / nguồn: ' + from);
+    if (place) contextParts.push('Địa danh: ' + place);
+    if (page) contextParts.push('Trang: ' + page);
+    if (contextParts.length && !messageField.value.trim()) {
+      messageField.value = contextParts.join(' · ') + '\n\n';
+    }
+  })();
+
   function setStatus(message, state = '') {
     status.textContent = message;
     status.dataset.state = state;

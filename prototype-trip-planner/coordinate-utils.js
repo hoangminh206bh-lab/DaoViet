@@ -200,7 +200,7 @@
   function coordinateSummary(place) {
     var reference = place && place.referenceCoordinates;
     if (reference && reference.status === 'source-backed') {
-      return 'vị trí tham khảo source-backed · dùng cho ước tính chim bay sơ bộ, không phải lối vào/đường đi chính xác';
+      return 'vị trí tham khảo theo nguồn · dùng cho ước tính chim bay sơ bộ, không phải lối vào/đường đi chính xác';
     }
     if (!place || !place.coordinates) return 'chưa có tọa độ tham khảo có nguồn';
     var label = place.coordinatesRole === 'access'

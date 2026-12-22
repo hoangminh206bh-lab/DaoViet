@@ -14,8 +14,8 @@ assert.notEqual(regionsStart, -1, 'homepage should have a stable region anchor')
 const regionChapters = html.slice(regionsStart, regionsEnd);
 const staticLinks = [...regionChapters.matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*>/g)].map(match => match[1]);
 const pageLinks = [...new Set(staticLinks.filter(href => !href.startsWith('#')))].sort();
-assert.deepEqual(pageLinks, ['dalat-3d.html', 'dalat.html', 'lap-ke-hoach.html', 'vung-tau.html', 'vung-tau.html#ban-do'],
-  'the region stage keeps both overviews, the Đà Lạt 3D route, the Vũng Tàu photo map and one planner entry');
+assert.deepEqual(pageLinks, ['dalat-3d.html', 'dalat.html', 'ha-giang-3d.html', 'ha-giang.html', 'lap-ke-hoach.html', 'phan-thiet-3d.html', 'phan-thiet.html', 'vung-tau.html', 'vung-tau.html#ban-do'],
+  'the region stage keeps all four overviews, Đà Lạt/Hà Giang/Phan Thiết 3D routes, the Vũng Tàu photo map and one planner entry');
 pageLinks.forEach(href => assert.ok(fs.existsSync(path.join(ROOT, href.split('#')[0])), 'existing target ' + href));
 assert.match(regionChapters, /23 địa danh · 4 nhóm trải nghiệm/);
 assert.match(regionChapters, /16 địa danh · 5 nhóm trải nghiệm/);
@@ -97,13 +97,15 @@ function createEnvironment(blockedRegion) {
   const document = {
     head: {
       appendChild(script) {
-        const regionId = script.src.indexOf('data/dalat.js') === 0 ? 'dalat' : 'vung-tau';
+        const regionId = script.src.indexOf('data/dalat.js') === 0 ? 'dalat'
+          : script.src.indexOf('data/ha-giang.js') === 0 ? 'ha-giang'
+            : script.src.indexOf('data/phan-thiet.js') === 0 ? 'phan-thiet' : 'vung-tau';
         queueMicrotask(() => {
           if (regionId === blockedRegion) {
             script.onerror();
             return;
           }
-          const dataFile = regionId === 'dalat' ? 'data/dalat.js' : 'data/vung-tau.js';
+          const dataFile = 'data/' + regionId + '.js';
           vm.runInContext(fs.readFileSync(path.join(ROOT, dataFile), 'utf8'), context, { filename: dataFile });
           script.onload();
         });

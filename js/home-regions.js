@@ -20,7 +20,7 @@
   function render() {
     if (rendered || !catalog.isReady()) return;
     var records = [];
-    var picks = [['dalat', 'ga'], ['dalat', 'caudat'], ['vung-tau', 'bach-dinh'], ['vung-tau', 'mui-nghinh-phong']];
+    var picks = [['dalat', 'ga'], ['vung-tau', 'bach-dinh'], ['ha-giang', 'deo-ma-pi-leng'], ['phan-thiet', 'bau-trang']];
     var featuredCards = [];
     picks.forEach(function (pair) {
       var place = catalog.getPlace(pair[0], pair[1]);
@@ -50,6 +50,12 @@
         card.appendChild(window.DAO_VIET_FAVORITES.createButton({
           regionId: place.regionId, placeId: place.id, name: place.name
         }, 'featured-favorite-button'));
+      }
+      if (window.DAO_VIET_TRIP_QUEUE && typeof window.DAO_VIET_TRIP_QUEUE.createButton === 'function') {
+        var tripBtn = window.DAO_VIET_TRIP_QUEUE.createButton({
+          regionId: place.regionId, placeId: place.id, name: place.name, image: place.image.file
+        }, 'featured-trip-add');
+        if (tripBtn) card.appendChild(tripBtn);
       }
       featuredCards.push(card);
       records.push({

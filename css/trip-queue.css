@@ -1,0 +1,615 @@
+/* Shared multi-select Trip Queue controls, header trigger, drawer, and toast — separate from Favorites and Trip Draft. */
+.dv-trip-add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 9px 15px;
+  border: 1px solid rgba(246, 196, 83, 0.42);
+  border-radius: 999px;
+  background: rgba(12, 19, 36, 0.72);
+  color: #f4efe4;
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+}
+
+.dv-trip-add:hover:not(:disabled) {
+  border-color: #f6c453;
+  background: rgba(246, 196, 83, 0.16);
+  color: #ffffff;
+}
+
+.dv-trip-add:focus-visible,
+.dv-trip-trigger:focus-visible,
+.dv-trip-drawer__close:focus-visible,
+.dv-trip-drawer__btn:focus-visible,
+.dv-trip-toast__btn:focus-visible {
+  outline: 2px solid #f6c453;
+  outline-offset: 2px;
+}
+
+.dv-trip-add.is-queued {
+  border-color: #d9944a;
+  background: #d9944a;
+  color: #11151d;
+  font-weight: 700;
+}
+
+.dv-trip-add.is-queued:hover:not(:disabled) {
+  border-color: #ebb76a;
+  background: #ebb76a;
+  color: #11151d;
+}
+
+.dv-trip-add:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Light theme contexts (if rendered on light card surfaces) */
+.trip-planner .dv-trip-add,
+.dv-light-surface .dv-trip-add {
+  border-color: rgba(41, 76, 60, 0.24);
+  background: rgba(255, 254, 250, 0.94);
+  color: #204233;
+}
+
+.trip-planner .dv-trip-add.is-queued,
+.dv-light-surface .dv-trip-add.is-queued {
+  border-color: #294c3c;
+  background: #294c3c;
+  color: #ffffff;
+}
+
+/* Homepage featured cards & personalization recommendations */
+.dv-featured-card:has(.featured-trip-add) .featured-favorite-button {
+  margin-bottom: 10px;
+}
+
+.featured-trip-add {
+  width: calc(100% - 36px);
+  margin: 0 18px 18px;
+}
+
+.personal-card-actions .dv-trip-add {
+  min-height: 46px;
+  padding: 9px 14px;
+}
+
+/* Region overview cards */
+.vt-card:has(.vt-card-trip-add) .vt-card-favorite {
+  margin-bottom: 10px;
+}
+
+.vt-card-trip-add {
+  width: calc(100% - 40px);
+  margin: 0 20px 18px;
+}
+
+/* Detail action bar */
+.dv-detail-trip-add {
+  min-height: 46px;
+}
+
+/* Dalat 3D scroll cards & Photo Map panel */
+.tour-card-trip-add {
+  margin-top: 10px;
+  min-height: 42px;
+  padding: 8px 14px;
+  font-size: 12.5px;
+}
+
+.pmap-actions .dv-trip-add {
+  min-height: 42px;
+  padding: 8px 14px;
+}
+
+/* Living World 3D fallback card footer */
+.lw-fb-card__link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.lw-fb-card__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px 14px;
+  margin-top: auto;
+}
+
+.lw-fb-card__foot .dv-trip-add {
+  min-height: 38px;
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+.lw-fb-card__more {
+  margin-left: auto;
+  color: var(--lw-accent, #f6c453);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.lw-fb-card__more:hover {
+  text-decoration: underline;
+}
+
+/* Header slots & trigger */
+.vt-crumb-tools,
+.dv-detail-top-actions,
+.dv-tour-top-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
+.vt-crumb-bar .vt-crumb-tools {
+  margin-left: auto;
+}
+
+.dv-detail-top-actions {
+  margin-left: auto;
+}
+
+.dv-tour-top-actions {
+  margin-left: auto;
+}
+
+.site-header:has(.dv-detail-top-actions) .dv-language,
+.vt-site-header:has(.dv-detail-top-actions) .dv-language,
+.vt-crumb-bar:has(.vt-crumb-tools) .dv-language {
+  margin-left: 0;
+}
+
+.dv-trip-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 999px;
+  background: rgba(16, 23, 45, 0.86);
+  color: #eef2ff;
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.dv-trip-trigger:hover {
+  border-color: #f6c453;
+  background: rgba(246, 196, 83, 0.16);
+  color: #ffffff;
+}
+
+.lw-top-actions .dv-trip-trigger {
+  min-height: 40px;
+  padding: 0 12px;
+  background: var(--lw-surface, rgba(12, 20, 24, 0.9));
+  border-color: rgba(255, 249, 239, 0.22);
+}
+
+.topnav .dv-trip-trigger {
+  min-height: 38px;
+  padding: 0 12px;
+}
+
+.dv-trip-trigger__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #e09145;
+  color: #11151d;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.dv-trip-trigger.is-empty .dv-trip-trigger__count {
+  background: rgba(255, 255, 255, 0.18);
+  color: #eef2ff;
+}
+
+.bar-actions .dv-trip-trigger {
+  min-height: 44px;
+  border-color: rgba(255, 255, 255, 0.26);
+  background: rgba(16, 23, 45, 0.88);
+  color: #eef2ff;
+}
+
+.bar-actions .dv-trip-trigger.is-empty .dv-trip-trigger__count {
+  background: rgba(255, 255, 255, 0.16);
+  color: #eef2ff;
+}
+
+.dv-trip-trigger--float {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 940;
+  min-height: 44px;
+  border-color: rgba(224, 145, 69, 0.55);
+  background: rgba(15, 22, 34, 0.94);
+  color: #f4f1ea;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.34);
+}
+
+/* Toast */
+.dv-trip-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  z-index: 970;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: min(92vw, 480px);
+  padding: 10px 14px;
+  border: 1px solid rgba(224, 145, 69, 0.45);
+  border-radius: 12px;
+  background: rgba(15, 22, 34, 0.96);
+  color: #f5f2ea;
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+  transform: translate(-50%, 16px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+body.lw-body .dv-trip-toast {
+  top: 66px;
+  bottom: auto;
+  transform: translate(-50%, -12px);
+}
+
+.dv-trip-toast.is-visible {
+  transform: translate(-50%, 0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.dv-trip-toast__btn {
+  flex: 0 0 auto;
+  min-height: 32px;
+  padding: 5px 10px;
+  border: 1px solid rgba(224, 145, 69, 0.55);
+  border-radius: 8px;
+  background: #e09145;
+  color: #11151d;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* Drawer */
+.dv-trip-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 980;
+  background: rgba(9, 13, 21, 0.62);
+  backdrop-filter: blur(4px);
+}
+
+.dv-trip-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 990;
+  display: flex;
+  flex-direction: column;
+  width: min(100vw, 410px);
+  background: #fffefa;
+  color: #1f2821;
+  border-left: 1px solid #d9dacd;
+  box-shadow: -16px 0 44px rgba(10, 16, 26, 0.28);
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+}
+
+.dv-trip-drawer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+  border-bottom: 1px solid #e4e5d8;
+}
+
+.dv-trip-drawer__eyebrow {
+  margin: 0 0 3px;
+  color: #556757;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.dv-trip-drawer__title {
+  margin: 0;
+  color: #1c392d;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.dv-trip-drawer__close {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #d9dcd0;
+  border-radius: 10px;
+  background: #fff;
+  color: #202720;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.dv-trip-drawer__body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 14px 18px;
+}
+
+.dv-trip-drawer__empty {
+  padding: 24px 14px;
+  border: 1px dashed #cfd4c6;
+  border-radius: 12px;
+  background: #f5f3ec;
+  color: #4d584e;
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.dv-trip-drawer__list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dv-trip-drawer__item {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 11px;
+  padding: 9px;
+  border: 1px solid #e3e4d8;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.dv-trip-drawer__thumb {
+  width: 56px;
+  height: 46px;
+  border-radius: 8px;
+  object-fit: cover;
+  background: #e6e7dd;
+}
+
+.dv-trip-drawer__meta {
+  min-width: 0;
+}
+
+.dv-trip-drawer__name {
+  display: block;
+  color: #1c392d;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dv-trip-drawer__name:hover {
+  color: #cc704c;
+}
+
+.dv-trip-drawer__region {
+  display: block;
+  margin-top: 2px;
+  color: #626d62;
+  font-size: 12px;
+}
+
+.dv-trip-drawer__remove {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #e1e3d8;
+  border-radius: 8px;
+  background: #faf9f4;
+  color: #556155;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.dv-trip-drawer__remove:hover {
+  border-color: #cc704c;
+  color: #cc704c;
+}
+
+.dv-trip-drawer__foot {
+  display: grid;
+  gap: 8px;
+  padding: 14px 18px 18px;
+  border-top: 1px solid #e4e5d8;
+  background: #faf8f1;
+}
+
+.dv-trip-drawer__foot-row {
+  display: flex;
+  gap: 8px;
+}
+
+.dv-trip-drawer__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid #d5d9cb;
+  border-radius: 10px;
+  background: #fff;
+  color: #203128;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  flex: 1 1 auto;
+}
+
+.dv-trip-drawer__btn--primary {
+  border-color: #294c3c;
+  background: #294c3c;
+  color: #ffffff;
+}
+
+.dv-trip-drawer__btn--primary:hover {
+  background: #1c392d;
+}
+
+.dv-trip-drawer__btn--quiet {
+  border-color: transparent;
+  background: transparent;
+  color: #6a7368;
+}
+
+/* Planner Queue Import Banner */
+.queue-import-banner {
+  margin-bottom: 14px;
+  padding: 14px 16px;
+  border: 1px solid #c9d7c3;
+  border-radius: 14px;
+  background: #f1f6ee;
+  color: #1f3227;
+}
+
+.queue-import-banner__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.queue-import-banner__title {
+  margin: 0;
+  color: #1c392d;
+  font-family: Georgia, serif;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.queue-import-banner__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.queue-import-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border: 1px solid #cad6c5;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 12.5px;
+  color: #263a2e;
+}
+
+.queue-import-chip button {
+  border: 0;
+  padding: 0 2px;
+  background: transparent;
+  color: #6e786e;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.queue-import-chip button:hover {
+  color: #cc704c;
+}
+
+.queue-import-banner__note {
+  margin: 9px 0 0;
+  color: #4b5a4e;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.queue-import-banner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+@media (max-width: 600px) {
+  .featured-trip-add {
+    width: calc(100% - 28px);
+    margin: 0 14px 16px;
+  }
+
+  .dv-trip-trigger {
+    padding: 6px 9px;
+    font-size: 12px;
+  }
+
+  .dv-trip-trigger--float {
+    right: 12px;
+    bottom: 12px;
+  }
+
+  .dv-trip-toast {
+    bottom: 66px;
+    width: calc(100vw - 24px);
+    padding: 9px 12px;
+    font-size: 12.5px;
+  }
+
+  body.lw-body .dv-trip-toast {
+    top: 62px;
+    bottom: auto;
+    transform: translate(-50%, -12px);
+  }
+}
+
+@media (max-width: 420px) {
+  .dv-trip-trigger__label {
+    display: none;
+  }
+}

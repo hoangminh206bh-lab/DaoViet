@@ -9,8 +9,8 @@ window.DV_INTERNATIONAL = {
   ui: {
     en: {
       storageBlocked:'Storage is blocked; changes may only last while this page is open.', rightsNote:'The photo license does not establish separate rights in the work depicted.',
-      language:'Language', home:'Home', regions:'Destinations', title:'Vietnam, at your own pace', tagline:'From misty highlands to the coast', intro:'Discover 38 carefully selected places in Da Lat and Vung Tau. Find places you want to visit, save them and start planning your independent trip.',
-      explore:'Explore destinations', all:'All destinations', dalat:'Da Lat', vt:'Vung Tau', dalatDesc:'Pine forests, lakes, tea hills and heritage in the Central Highlands.', vtDesc:'Rocky headlands, beaches and the heritage of a coastal city.',
+      language:'Language', home:'Home', regions:'Destinations', title:'Vietnam, at your own pace', tagline:'From rocky highlands to coastal dunes', intro:'Discover {count} carefully selected places in Da Lat, Vung Tau, Ha Giang and Phan Thiet. Find places you want to visit, save them and start planning your independent trip.',
+      explore:'Explore destinations', all:'All destinations', dalat:'Da Lat', vt:'Vung Tau', hg:'Ha Giang', pt:'Phan Thiet', dalatDesc:'Pine forests, lakes, tea hills and heritage in the Central Highlands.', vtDesc:'Rocky headlands, beaches and the heritage of a coastal city.', hgDesc:'Limestone mountain passes, emerald canyons, ancient quarters and terraced valleys.', ptDesc:'Windy beaches, white and red sand dunes, fishing harbors and Cham towers.',
       places:'Places to visit', search:'Search destinations', searchPlaceholder:'Search in your language or Vietnamese…', noResults:'No matching places. Try another name.', count:'places', place:'Destination', localName:'Vietnamese name · useful for maps and signs', tip:'Before you go', details:'Full original article (Vietnamese)', map:'Find on Google Maps', mapNote:'Search by name, not a verified entrance or a road route.',
       add:'Add to trip planner', saved:'Saved', favorite:'Save to favorites', remove:'Remove from favorites', favorites:'Favorites', emptyFavorites:'No saved places yet.', storageNote:'Favorites are stored on this device only.', planner:'Trip planner', plannerDesc:'Build a day-by-day itinerary, reorder stops, enter your budget and open map links. The existing full planner is still in Vietnamese. Your selected place is carried into it.', openPlanner:'Open planner (Vietnamese)', plannerSteps:'Choose a destination and dates, pick interests, then generate or manually edit your days. The budget includes only known or entered amounts. Road distances, live hotel availability and current prices are not provided.', plannerNotice:'Planner controls and detailed source articles are currently in Vietnamese. This international guide is a concise translated edition, not a full translation of every tool.',
       three:'Da Lat 3D journey', threeDesc:'An optional visual journey through Da Lat. Its controls and stories are in Vietnamese.', coast:'Coastal journey', coastDesc:'Explore Vung Tau as a peninsula through three perspectives, rather than a list of attractions.', coastOpen:'Open coastal experience (Vietnamese)', threeOpen:'Open 3D experience (Vietnamese)', ridge:'Hills and headlands', ridgeDesc:'See the relationship between Nho Mountain and the rocky cape.', shore:'Two sides of the coast', shoreDesc:'Compare the open eastern beach and the sheltered western bay.', heritage:'Coastal heritage', heritageDesc:'Compare the village worship spaces and the hillside villa.', fullCoast:'See all sixteen Vung Tau destinations', noRoute:'The themes are for exploration, not verified driving or walking routes.',
@@ -18,8 +18,8 @@ window.DV_INTERNATIONAL = {
     },
     'zh-Hans': {
       storageBlocked:'浏览器已禁止本地存储，修改可能仅在当前页面有效。', rightsNote:'照片许可不代表已取得照片中艺术作品的独立授权。',
-      language:'语言',home:'首页',regions:'目的地',title:'按自己的节奏探索越南',tagline:'从云雾高原到海滨',intro:'探索大叻与头顿的38处精选景点，挑选心仪地点、收藏并规划自由行。',
-      explore:'探索目的地',all:'全部目的地',dalat:'大叻',vt:'头顿',dalatDesc:'中央高原的松林、湖泊、茶山与文化遗产。',vtDesc:'岩石海角、海滩与海滨城市的历史遗产。',
+      language:'语言',home:'首页',regions:'目的地',title:'按自己的节奏探索越南',tagline:'从石山高原到海岸沙丘',intro:'探索大叻、头顿、河江与藩切的{count}处精选景点，挑选心仪地点、收藏并规划自由行。',
+      explore:'探索目的地',all:'全部目的地',dalat:'大叻',vt:'头顿',hg:'河江',pt:'藩切',dalatDesc:'中央高原的松林、湖泊、茶山与文化遗产。',vtDesc:'岩石海角、海滩与海滨城市的历史遗产。',hgDesc:'石灰岩盘山公路、碧绿峡谷、老街与层叠梯田。',ptDesc:'海风沙滩、白沙丘与红沙丘、渔港与占族古塔。',
       places:'必访景点',search:'搜索景点',searchPlaceholder:'输入中文、英文或越南语地名…',noResults:'没有匹配的景点，请尝试其他名称。',count:'处景点',place:'景点',localName:'越南语地名 · 方便查地图和路标',tip:'出发前须知',details:'越南语完整原文',map:'在 Google 地图搜索',mapNote:'按地名搜索，并非已核实的入口或道路路线。',
       add:'添加到行程规划',saved:'已收藏',favorite:'收藏景点',remove:'取消收藏',favorites:'收藏夹',emptyFavorites:'暂无收藏。',storageNote:'收藏仅保存在此设备。',planner:'行程规划',plannerDesc:'逐天安排景点、调整顺序、输入预算并打开地图链接。现有完整规划工具仍为越南语，所选景点可带入其中。',openPlanner:'打开规划工具（越南语）',plannerSteps:'选择目的地、日期和兴趣，再生成或手动编辑行程。预算仅统计已有数据或自行输入的金额；不提供道路距离、实时房态或实时价格。',plannerNotice:'目前规划工具和详细原文仍为越南语。本国际指南提供精简译文，并非所有功能的完整翻译。',
       three:'大叻 3D 之旅',threeDesc:'可选的大叻视觉之旅，操作界面和故事使用越南语。',coast:'海滨探访之旅',coastDesc:'从三个角度认识头顿半岛，而非逐个浏览景点列表。',coastOpen:'打开海滨体验（越南语）',threeOpen:'打开 3D 体验（越南语）',ridge:'山丘与海角',ridgeDesc:'观察小山与岩石海角之间的关系。',shore:'两侧海岸',shoreDesc:'比较开阔的东侧海滩与西侧海湾。',heritage:'海滨历史遗产',heritageDesc:'对比渔村祭祀空间与山坡别墅。',fullCoast:'查看头顿全部十六处景点',noRoute:'主题仅用于探索，不是经过核实的驾车或步行路线。',
@@ -27,8 +27,8 @@ window.DV_INTERNATIONAL = {
     },
     ko: {
       storageBlocked:'브라우저가 저장을 차단하여 변경 사항이 이 페이지에서만 유지될 수 있습니다.', rightsNote:'사진 라이선스는 사진 속 작품에 대한 별도의 권리를 보장하지 않습니다.',
-      language:'언어',home:'홈',regions:'여행지',title:'나만의 속도로 만나는 베트남',tagline:'안개 낀 고원에서 바닷가까지',intro:'달랏과 붕따우의 엄선된 38곳을 둘러보고, 가고 싶은 장소를 저장해 자유여행을 준비하세요.',
-      explore:'여행지 둘러보기',all:'모든 여행지',dalat:'달랏',vt:'붕따우',dalatDesc:'중부 고원의 소나무 숲, 호수, 차밭과 문화유산.',vtDesc:'바위 곶, 해변, 그리고 해안 도시의 역사.',
+      language:'언어',home:'홈',regions:'여행지',title:'나만의 속도로 만나는 베트남',tagline:'바위 고원에서 해안 사구까지',intro:'달랏, 붕따우, 하장, 판티엣의 엄선된 {count}곳을 둘러보고, 가고 싶은 장소를 저장해 자유여행을 준비하세요.',
+      explore:'여행지 둘러보기',all:'모든 여행지',dalat:'달랏',vt:'붕따우',hg:'하장',pt:'판티엣',dalatDesc:'중부 고원의 소나무 숲, 호수, 차밭과 문화유산.',vtDesc:'바위 곶, 해변, 그리고 해안 도시의 역사.',hgDesc:'석회암 고갯길, 에메랄드빛 협곡, 옛 거리와 계단식 논.',ptDesc:'바람 부는 해변, 백사구와 적사구, 어촌 항구와 참파 탑.',
       places:'가볼 만한 곳',search:'여행지 검색',searchPlaceholder:'한국어 또는 베트남어 지명 검색…',noResults:'일치하는 장소가 없습니다. 다른 이름을 검색해 보세요.',count:'곳',place:'여행지',localName:'베트남어 지명 · 지도와 표지판 확인용',tip:'방문 전 확인',details:'베트남어 원문 전체 보기',map:'Google 지도에서 검색',mapNote:'이름으로 검색하며, 확인된 입구나 도로 경로가 아닙니다.',
       add:'여행 일정에 추가',saved:'저장됨',favorite:'즐겨찾기 추가',remove:'즐겨찾기 삭제',favorites:'즐겨찾기',emptyFavorites:'저장한 장소가 없습니다.',storageNote:'즐겨찾기는 이 기기에만 저장됩니다.',planner:'여행 일정 계획',plannerDesc:'날짜별 일정을 만들고 장소 순서를 변경하며 예산을 입력하고 지도 링크를 엽니다. 기존 전체 계획 도구는 아직 베트남어이며 선택한 장소가 전달됩니다.',openPlanner:'계획 도구 열기 (베트남어)',plannerSteps:'목적지와 날짜, 관심사를 선택한 후 일정을 생성하거나 직접 편집하세요. 예산은 확인되거나 입력한 금액만 합산합니다. 도로 거리, 실시간 숙소 공실이나 가격은 제공하지 않습니다.',plannerNotice:'일정 계획 도구와 상세 원문은 현재 베트남어입니다. 국제판은 간략한 번역 가이드이며 모든 기능의 완전한 번역은 아닙니다.',
       three:'달랏 3D 여행',threeDesc:'선택형 달랏 시각 여행입니다. 조작과 이야기 내용은 베트남어입니다.',coast:'해안 탐방',coastDesc:'관광지 목록이 아니라 세 가지 시선으로 붕따우 반도를 살펴보세요.',coastOpen:'해안 체험 열기 (베트남어)',threeOpen:'3D 체험 열기 (베트남어)',ridge:'산과 바위 곶',ridgeDesc:'누이뇨 산과 바위 곶의 관계를 살펴보세요.',shore:'두 해안',shoreDesc:'동쪽의 열린 해변과 서쪽의 만을 비교하세요.',heritage:'해안 도시의 유산',heritageDesc:'어촌의 제례 공간과 언덕의 별장을 비교하세요.',fullCoast:'붕따우 16곳 모두 보기',noRoute:'테마는 탐방을 위한 것으로 확인된 차량 또는 도보 경로가 아닙니다.',
@@ -36,8 +36,8 @@ window.DV_INTERNATIONAL = {
     },
     ja: {
       storageBlocked:'ブラウザーが保存をブロックしているため、変更はこのページを開いている間だけ有効な場合があります。', rightsNote:'写真のライセンスは、写っている作品に関する別個の権利を保証するものではありません。',
-      language:'言語',home:'ホーム',regions:'旅行先',title:'自分のペースでベトナムへ',tagline:'霧の高原から海辺へ',intro:'ダラットとブンタウの厳選38スポットを巡り、気になる場所を保存して個人旅行を計画しましょう。',
-      explore:'旅行先を探す',all:'すべての旅行先',dalat:'ダラット',vt:'ブンタウ',dalatDesc:'中部高原の松林、湖、茶畑と文化遺産。',vtDesc:'岩の岬、ビーチ、海辺の街の歴史。',
+      language:'言語',home:'ホーム',regions:'旅行先',title:'自分のペースでベトナムへ',tagline:'石山高原から海辺の砂丘へ',intro:'ダラット、ブンタウ、ハザン、ファンティエットの厳選{count}スポットを巡り、気になる場所を保存して個人旅行を計画しましょう。',
+      explore:'旅行先を探す',all:'すべての旅行先',dalat:'ダラット',vt:'ブンタウ',hg:'ハザン',pt:'ファンティエット',dalatDesc:'中部高原の松林、湖、茶畑と文化遺産。',vtDesc:'岩の岬、ビーチ、海辺の街の歴史。',hgDesc:'石灰岩の峠道、碧い渓谷、古い街並みと棚田。',ptDesc:'風吹く海辺、白い砂丘と赤い砂丘、漁港とチャム塔。',
       places:'おすすめスポット',search:'スポットを検索',searchPlaceholder:'日本語またはベトナム語の地名で検索…',noResults:'一致するスポットがありません。別の名前で検索してください。',count:'スポット',place:'スポット',localName:'ベトナム語の地名 · 地図や標識の確認用',tip:'訪問前の注意',details:'詳しい原文（ベトナム語）',map:'Google マップで検索',mapNote:'地名で検索します。確認済みの入口や道路経路ではありません。',
       add:'旅程に追加',saved:'保存済み',favorite:'お気に入りに追加',remove:'お気に入りから削除',favorites:'お気に入り',emptyFavorites:'保存したスポットはありません。',storageNote:'お気に入りはこの端末のみに保存します。',planner:'旅程プランナー',plannerDesc:'日別の旅程を作成し、順序や予算を調整し、地図リンクを開けます。既存の詳細プランナーは現在ベトナム語ですが、選択した場所を引き継ぎます。',openPlanner:'プランナーを開く（ベトナム語）',plannerSteps:'旅行先、日数、興味を選び、旅程を提案させるか手動で編集します。予算には確認済み・入力済みの金額のみを含めます。道路距離、宿泊施設の空室や最新価格は提供しません。',plannerNotice:'現在、詳細プランナーと記事原文はベトナム語です。この国際版は要点を翻訳したガイドであり、すべての機能の完全な翻訳ではありません。',
       three:'ダラット 3D の旅',threeDesc:'ダラットの任意のビジュアル体験です。操作と解説はベトナム語です。',coast:'海辺の散策',coastDesc:'観光地の一覧ではなく、三つの視点でブンタウ半島を見つめます。',coastOpen:'海辺の体験を開く（ベトナム語）',threeOpen:'3D 体験を開く（ベトナム語）',ridge:'山と岩の岬',ridgeDesc:'ヌイニョ山と岩の岬のつながりを眺めます。',shore:'二つの海岸',shoreDesc:'東の開けた海岸と西の湾を比較します。',heritage:'海辺の歴史遺産',heritageDesc:'漁村の信仰施設と丘の別荘の違いを見つけます。',fullCoast:'ブンタウの全16スポットを見る',noRoute:'テーマは探索のためのもので、確認済みの車・徒歩ルートではありません。',
@@ -318,6 +318,272 @@ window.DV_INTERNATIONAL = {
       'zh-Hans':['Long Dinh 茶博物馆','位于 Trạm Hành 乡 Phát Chi 村，沿 Cầu Đất 方向距市中心约 20 公里，陈列约 200 件实物，并设有品种茶园与品茶区。','套票、开放时间与价格由运营方公布，出发前请确认；地点远离步行可达的市中心。'],
       ko:['Long Dinh 차 박물관','짬하인 촌 Phát Chi 마을에 있으며 Cầu Đất 방면으로 중심가에서 약 20km 떨어져 있습니다. 약 200점의 유물과 품종 차밭, 시음 공간이 있습니다.','프로그램과 운영 시간, 가격은 운영사가 정하므로 방문 전에 확인하세요. 걸어서 갈 수 있는 중심가에서 꽤 멉니다.'],
       ja:['Long Dinh 茶博物館','チャムハイン社 Phát Chi 村にあり、Cầu Đất 方向へ中心部から約20km。約200点の資料と品種茶园、試飲スペースがあります。','プラン・時間・料金は運営者が定めるため訪問前に確認を。歩ける中心部からはかなり離れています。']
+    },
+    'deo-ma-pi-leng':{
+      vi: ["Đèo Mã Pí Lèng"],
+      en:['Ma Pi Leng Pass','A dramatic limestone mountain pass on National Route 4C linking Dong Van and Meo Vac.','Stop only at wide, safe pull-outs and bring a windbreaker; fog can roll in quickly.'],
+      'zh-Hans':['马皮冷山口','4C 国道上连接同文与苗旺的壮阔石灰岩盘山公路。','请仅在宽阔安全的路边停靠，并带防风外套，山雾变化很快。'],
+      ko:['마피렝 고개','동반과 메오박을 잇는 4C 국도의 웅장한 석회암 고갯길입니다.','넓고 안전한 지점에서만 정차하고, 안개가 빠르게 낄 수 있으니 바람막이를 챙기세요.'],
+      ja:['マーピーレン峠','ドンヴァンとメオヴァックを結ぶ国道4C号の雄大な石灰岩の峠道です。','広い安全な退避場所でのみ停車し、霧が出やすいので防風ジャケットを持参してください。']
+    },
+    'song-nho-que':{
+      vi: ["Sông Nho Quế và Hẻm Tu Sản"],
+      en:['Nho Que River & Tu San Gorge','A ribbon of emerald water winding between towering limestone cliffs below Ma Pi Leng Pass.','Confirm active boat piers, weather and seasonal water conditions before descending to the river.'],
+      'zh-Hans':['儒桂河与土产峡谷','位于马皮冷山口下方、穿梭在陡峭石灰岩绝壁之间的碧绿河流。','下到河边乘船前，请先确认码头开放情况、天气与水情。'],
+      ko:['뇨꿰강과 뚜산 협곡','마피렝 고개 아래 깎아지른 석회암 절벽 사이를 흐르는 에메랄드빛 강입니다.','강변으로 내려가기 전 선착장 운영 여부, 날씨, 수량을 확인하세요.'],
+      ja:['ニョークエ川とトゥサン渓谷','マーピーレン峠の下、そびえ立つ石灰岩の崖の間を流れる碧い川です。','川辺へ下りる前に、船着き場の運行状況・天候・水況を確認してください。']
+    },
+    'cot-co-lung-cu':{
+      vi: ["Cột cờ Lũng Cú"],
+      en:['Lung Cu Flag Tower','A landmark tower atop Dragon Mountain near Vietnam’s northernmost borderland.','Wear grippy shoes for the stone steps and check morning visibility before climbing.'],
+      'zh-Hans':['龙鼓旗塔','矗立于越南最北端边境附近的龙山之巅，视野开阔。','请穿防滑鞋攀登石阶，建议上午天气清朗时前往。'],
+      ko:['룽꾸 국기탑','베트남 최북단 접경 지역 용산 정상에 세워진 상징적인 탑입니다.','돌계단이 많으니 미끄럼 방지 신발을 신고, 맑은 오전 시간 방문을 권합니다.'],
+      ja:['ルンクーフラッグタワー','ベトナム最北端の国境付近、龍山の頂に立つ象徴的な塔です。','石段が多いため滑りにくい靴で、見晴らしの良い午前中の訪問がおすすめです。']
+    },
+    'pho-co-dong-van':{
+      vi: ["Phố cổ Đồng Văn"],
+      en:['Dong Van Old Quarter','Historic rammed-earth houses with yin-yang tiled roofs framed by karst peaks.','Best explored slowly on foot in the morning; bring warm layers for mountain evenings.'],
+      'zh-Hans':['同文老街','坐落在喀斯特山谷中的百年夯土老屋与阴阳瓦街区。','适合清晨慢步游览；山区夜晚降温快，请准备保暖衣物。'],
+      ko:['동반 구시가지','석회암 봉우리 사이에 자리한 흙벽과 음양 기와지붕의 옛 거리입니다.','아침에 천천히 걸으며 둘러보기 좋으며 밤에는 쌀쌀하니 겉옷을 준비하세요.'],
+      ja:['ドンヴァン旧市街','カルストの山々に囲まれた、土壁と陰陽瓦の古い家並みです。','朝の穏やかな時間に歩くのがおすすめ。夜は冷え込むため上着を持参してください。']
+    },
+    'dinh-vua-meo':{
+      vi: ["Dinh thự họ Vương (Sà Phìn)"],
+      en:['Vuong Palace (Sa Phin)','A stone-and-timber mansion tucked into Sa Phin valley reflecting local heritage and early 20th-century craftsmanship.','Check opening hours and ticket fees at the entrance, and avoid touching aged wood carvings.'],
+      'zh-Hans':['王氏宅邸（萨芬）','藏身于萨芬山谷的石木结构古宅，展现当地历史与二十世纪初建筑工艺。','请在入口核实开放时间与门票，并勿触碰古老木雕。'],
+      ko:['브엉 가문 저택 (사핀)','사핀 계곡 안에 자리한 석조·목조 저택으로 20세기 초 지역 역사와 건축 양식을 간직합니다.','입구에서 운영 시간과 입장료를 확인하고 오래된 목각을 만지지 마세요.'],
+      ja:['ヴオン家の邸宅（サーフィン）','サーフィン渓谷に佇む石と木の邸宅。20世紀初頭の歴史と意匠が息づいています。','開館時間と入場料は入口で確認し、古い木彫りには触れないでください。']
+    },
+    'hoang-su-phi':{
+      vi: ["Ruộng bậc thang Hoàng Su Phì (Bản Luốc)"],
+      en:['Hoang Su Phi Terraces (Ban Luoc)','Sweeping terraced rice fields climbing misty mountain slopes in western Ha Giang.','Mountain roads are narrow and steep; stay on public trails and respect local farmland.'],
+      'zh-Hans':['黄树肥梯田（本洛村）','层层叠叠延绵至云雾山坡的壮丽梯田景观。','进村山路狭窄陡峭，请走公共步道并爱护农田。'],
+      ko:['호앙수피 계단식 논 (반루옥)','안개 낀 서쪽 산비탈을 따라 펼쳐지는 광활한 계단식 논입니다.','산길이 좁고 가파르니 지정된 길만 이용하고 주민의 농지를 존중해 주세요.'],
+      ja:['ホアンスーフィーの棚田（バンルオック）','霧の山斜面に幾重にも連なる美しい棚田の風景です。','山道は狭く急なため、遊歩道から外れず現地の農地を大切にしてください。']
+    },
+    'mui-ne':{
+      vi: ["Biển Mũi Né"],
+      en:['Mui Ne Beach','A sunlit coastal stretch known for steady sea breezes, kiteboarding and calm morning walks.','Bring strong sun protection and keep clear of active kiteboarding launch zones.'],
+      'zh-Hans':['美奈海滩','阳光充足、海风稳定的海岸线，以风筝冲浪与宁静清晨著称。','注意防晒，戏水时请避开风筝冲浪起降区。'],
+      ko:['무이네 해변','따사로운 햇살과 일정한 해풍으로 카이트보딩과 아침 산책이 인기인 해변입니다.','자외선 차단을 철저히 하고 카이트보딩 구역과는 거리를 두세요.'],
+      ja:['ムイネービーチ','安定した海風と陽光に恵まれ、カイトボードや朝の散歩で知られる海岸です。','日焼け対策をしっかり行い、カイトボードの発着エリアを避けて楽しんでください。']
+    },
+    'bau-trang':{
+      vi: ["Bàu Trắng"],
+      en:['White Sand Dunes (Bau Trang)','Freshwater lakes framed by wide ivory sand dunes along the coastal road north of Mui Ne.','Visit near sunrise to avoid midday heat and protect cameras from wind-blown sand.'],
+      'zh-Hans':['白沙丘（白湖）','位于美奈东北沿海公路旁，碧蓝淡水湖与洁白沙丘相映成趣。','建议日出前前往避开正午酷热，并注意保护相机免受风沙侵袭。'],
+      ko:['바우짱 (화이트 샌드 듄)','무이네 북동쪽 해안길에 자리한, 맑은 담수호와 흰 모래 언덕이 대비를 이루는 풍경입니다.','한낮 더위를 피해 일출 무렵에 방문하고 모래바람으로부터 카메라를 보호하세요.'],
+      ja:['バウチャン（白い砂丘）','ムイネー北東の海岸沿いに広がる、淡水湖と白い砂丘の鮮やかな対比です。','日中の暑さを避けて日の出頃に訪れ、カメラを砂ぼこりから守ってください。']
+    },
+    'doi-cat-bay':{
+      vi: ["Đồi cát bay Mũi Né"],
+      en:['Red Sand Dunes','Rolling amber dunes close to Mui Ne town, constantly reshaped by coastal winds.','Skip midday hours when the sand gets hot and confirm rental prices before sledding.'],
+      'zh-Hans':['美奈红沙丘','紧邻美奈镇的琥珀色沙丘，随海风不断变化出细腻沙纹。','正午沙面烫脚，建议清晨或黄昏前往；滑沙前请先询价。'],
+      ko:['무이네 붉은 사구','해풍에 따라 모래 결이 끊임없이 바뀌는 황토빛 사구입니다.','한낮에는 모래가 뜨거우니 아침이나 해질녘에 방문하고 썰매 요금을 미리 확인하세요.'],
+      ja:['ムイネー赤い砂丘','海風によって毎日姿を変える、ムイネー近くの琥珀色の砂丘です。','真昼は砂が熱いため朝夕に訪れ、サンドボードは利用前に料金を確認してください。']
+    },
+    'suoi-tien-mui-ne':{
+      vi: ["Suối Tiên Mũi Né"],
+      en:['Fairy Stream','A shallow, ankle-deep stream winding between eroded red and white sandstone cliffs.','Do not climb the fragile sand walls, and avoid wading during heavy rain.'],
+      'zh-Hans':['仙女溪','浅至脚踝的小溪穿行于红白相间的砂岩与粘土悬崖之间。','请勿攀爬脆弱的沙壁，强降雨期间请勿下水。'],
+      ko:['요정의 샘 (수오이띠엔)','붉고 흰 사암 절벽 사이로 발목 깊이의 얕은 시내가 흐르는 산책로입니다.','약한 모래 절벽에 오르지 말고 폭우 시에는 입장을 피하세요.'],
+      ja:['フェアリーストリーム（妖精の渓流）','赤と白の砂岩の崖の間を、足首ほどの浅い小川が縫うように流れます。','もろい砂壁には登らず、大雨の際は立ち入らないでください。']
+    },
+    'lang-chai-mui-ne':{
+      vi: ["Làng chài Mũi Né"],
+      en:['Mui Ne Fishing Village','A lively morning harbor packed with traditional fishing boats and coracles.','Early morning offers the clearest view of coastal life; keep walkways clear for fishers.'],
+      'zh-Hans':['美奈渔村','清晨停满传统渔船与簸箕船的活力海湾。','清晨最能感受渔村日常，拍照时请勿阻挡渔民作业通道。'],
+      ko:['무이네 어촌 마을','아침마다 전통 어선과 둥근 바구니 배가 가득 모이는 활기찬 항구입니다.','이른 아침이 가장 생동감 있으며 어민들의 작업 동선을 방해하지 않도록 주의하세요.'],
+      ja:['ムイネー漁村','朝の湾に伝統的な漁船やお椀型の小舟がびっしり並ぶ活気ある港です。','早朝が最も賑わいますが、漁師の方々の作業を妨げないよう配慮してください。']
+    },
+    'thap-po-sah-inu':{
+      vi: ["Tháp Pô Sah Inư"],
+      en:['Po Sah Inu Cham Towers','Graceful ancient Cham brick towers overlooking Phan Thiet bay from Ba Nai Hill.','Dress modestly, keep quiet inside the heritage grounds and confirm opening hours at the gate.'],
+      'zh-Hans':['波沙努占族古塔','矗立于巴乃山丘之上、俯瞰藩切海湾的优雅红砖占族古塔群。','进入遗址请着装得体、保持安静，并在门口核对开放时间。'],
+      ko:['포사히누 참파 탑','바나이 언덕 위에서 판티엣 만을 내려다보는 우아한 붉은 벽돌 참파 유적입니다.','단정한 복장으로 조용히 관람하고 입구에서 운영 시간을 확인하세요.'],
+      ja:['ポーシャイヌ・チャム塔','バーナイ丘の上からファンティエット湾を見渡す、気品あるレンガ造りのチャム遺跡です。','控えめな服装で静かに見学し、開館時間を入口で確認してください。']
+    },
+    'doc-tham-ma':{
+      vi: ["Dốc Thẩm Mã"],
+      en:['Tham Ma Slope','A dramatic nine-switchback mountain road curving up into the limestone highlands between Yen Minh and Dong Van.','Pull over only at designated viewpoints above the bends and keep clear of passing motorbikes.'],
+      'zh-Hans':['审马坡','蜿蜒于安明与同文之间的九连发夹弯盘山公路。','请在弯道上方宽阔处停靠观景，注意避让过往车辆。'],
+      ko:['탐마 고개','옌민과 동반 사이를 아홉 번 굽이쳐 오르는 석회암 산악 고갯길입니다.','굽이 위 지정된 전망 구역에만 정차하고 통행 차량에 유의하세요.'],
+      ja:['タムマー坂','イエンミンとドンヴァンを結ぶ九十九折りの山岳道路です。','見晴らしの良い安全な退避場所でのみ停車し、通行車両に注意してください。']
+    },
+    'doc-bac-sum':{
+      vi: ["Dốc Bắc Sum"],
+      en:['Bac Sum Pass','A winding ascent marking the scenic gateway up onto the Dong Van Karst Plateau.','Fog often gathers along the upper bends; slow down and check brakes before descending.'],
+      'zh-Hans':['北森坡','通往同文岩石高原门户的盘山长坡。','高处弯道常有浓雾，上下坡请减速并检查刹车。'],
+      ko:['박숨 고개','동반 카르스트 고원으로 들어서는 관문의 굽이진 산길입니다.','상단 구간에 안개가 자주 끼므로 서행하고 브레이크를 점검하세요.'],
+      ja:['バックスム峠','ドンヴァン・カルスト高原の玄関口となる長いつづら折りの峠道です。','上部は霧が出やすいため減速し、下り前にブレーキを確認してください。']
+    },
+    'nui-doi-quan-ba':{
+      vi: ["Núi Đôi Quản Bạ"],
+      en:['Quan Ba Twin Mountains','A pair of symmetrical limestone hills rising out of Tam Son valley, framed by clouds and fields.','Clear mornings offer the best contrast from Heaven Gate viewpoint.'],
+      'zh-Hans':['管簿双山','矗立于三山谷地中的对称石灰岩双峰。','晴朗清晨从天门观景台俯瞰视野最清晰。'],
+      ko:['꽌바 쌍둥이 산','땀선 계곡 가운데 솟아오른 대칭형 석회암 쌍봉입니다.','맑은 오전 천문 전망대에서 가장 선명한 풍경을 볼 수 있습니다.'],
+      ja:['クアンバー双子山','タムソン渓谷に浮かぶ左右対称の石灰岩の双耳峰です。','晴れた朝の天門展望台から最も美しく眺められます。']
+    },
+    'bai-da-mat-trang':{
+      vi: ["Bãi đá Mặt Trăng Đồng Văn"],
+      en:['Dong Van Moon Rock Field','Pale weathered karst formations scattered across high slopes like a lunar landscape.','Walk carefully along sturdy paths; rock edges are sharp and slippery in mist.'],
+      'zh-Hans':['同文月球石滩','高坡上风化苍白的石灰岩群，地貌宛如月球表面。','请沿稳固步道行走，雾天岩石锋利且湿滑。'],
+      ko:['동반 달의 바위 지대','높은 능선을 따라 풍화된 창백한 석회암이 달 표면처럼 펼쳐집니다.','안개 낀 날 바위 모서리가 미끄럽고 날카로우니 지정된 길로 걸으세요.'],
+      ja:['ドンヴァン月の岩原','高原の斜面に白く風化した石灰岩が広がる幻想的な地形です。','霧の日は岩が滑りやすく鋭いため、安定した歩道を歩いてください。']
+    },
+    'thung-lung-du-gia':{
+      vi: ["Thung lũng Du Già"],
+      en:['Du Gia Valley','A quiet green valley of terraced rice paddies, streams and Tay stilted homes far off the main loop.','Allow extra riding time on rural mountain roads and respect local village quiet hours.'],
+      'zh-Hans':['杜家山谷','远离主干道的宁静翠绿山谷，梯田、溪流与岱依族高脚屋交错。','乡村山路耗时较长，请预留时间并尊重村落作息。'],
+      ko:['두자 계곡','주요 순환로에서 벗어난 조용한 계곡으로 계단식 논과 계곡물, 따이족 가옥이 어우러집니다.','산골 도로 이동 시간을 넉넉히 잡고 마을의 조용한 분위기를 존중하세요.'],
+      ja:['ズーザー渓谷','主要ルートから外れた静かな谷で、棚田や清流、タイ族の高床住居が点在します。','山道の移動時間に余裕を持ち、村の暮らしを尊重してください。']
+    },
+    'giang-chu-phin':{
+      vi: ["Bản Giàng Chu Phìn"],
+      en:['Giang Chu Phin Village','A highland Hmong hamlet overlooking the sweeping ridges of Meo Vac district.','Village locations are regional references; greet residents politely before photographing homes.'],
+      'zh-Hans':['江朱芬村','俯瞰苗旺群山脊线的赫蒙族高山村落。','位置为区域参考；拍摄民居前请先礼貌征得居民同意。'],
+      ko:['장추핀 마을','메오박 능선을 내려다보는 몽족 고산 마을입니다.','좌표는 지역 참고치이며 가옥 촬영 전 주민에게 먼저 양해를 구하세요.'],
+      ja:['ザンチューフィン村','メオヴァックの山稜を見下ろすモン族の高地集落です。','位置は地域参考値です。民家の撮影前には住民へ配慮をお願いします。']
+    },
+    'cho-phien-meo-vac':{
+      vi: ["Chợ phiên Mèo Vạc"],
+      en:['Meo Vac Sunday Market','A vibrant weekly highland market where ethnic communities gather to trade produce, textiles and livestock.','Held mainly on Sunday mornings; arrive early and keep lanes clear for traders.'],
+      'zh-Hans':['苗旺周日集市','各民族群众每周聚集交易农产、织品与牲畜的高原集市。','多于周日上午举行，建议早到并勿堵塞摊主通道。'],
+      ko:['메오박 일요 시장','소수민족 주민들이 농산물, 직물, 가축을 거래하는 활기찬 고산 장날입니다.','주로 일요일 오전에 열리며 일찍 방문하고 상인 동선을 방해하지 마세요.'],
+      ja:['メオヴァック日曜市','近隣の民族が農産物や織物、家畜を取引する活気ある高原の定期市です。','主に日曜の朝に開かれます。早めに向かい、商いの妨げにならないよう歩きましょう。']
+    },
+    'cho-tinh-khau-vai':{
+      vi: ["Chợ tình Khâu Vai"],
+      en:['Khau Vai Love Market','A historic annual gathering in Meo Vac held on the 27th day of the 3rd lunar month.','Outside festival dates the area is a quiet stone market yard; verify lunar dates before planning a trip.'],
+      'zh-Hans':['丘怀情歌集市','每年农历三月廿七于苗旺举行的传统民俗聚会。','非节庆日为安静的石砌集市；出行前请核对农历日期。'],
+      ko:['커우바이 사랑 시장','매년 음력 3월 27일 메오박에서 열리는 유서 깊은 전통 모임입니다.','축제 외 기간에는 조용한 돌 장터이므로 방문 전 음력 날짜를 확인하세요.'],
+      ja:['カウヴァイ恋市場','毎年旧暦3月27日にメオヴァックで開かれる伝統的な集いの場です。','祭典日以外は静かな石造りの市場です。訪問前に旧暦の日程を確認してください。']
+    },
+    'cot-moc-km0-ha-giang':{
+      vi: ["Cột mốc Km0 Hà Giang"],
+      en:['Ha Giang Km0 Milestone','The symbolic riverside starting point of the northern loop in central Ha Giang city.','Step safely off the roadway when taking photos by the stone marker.'],
+      'zh-Hans':['河江零公里界碑','位于河江市中心江畔、北越环线的象征性起点。','拍照时请远离机动车道，注意交通安全。'],
+      ko:['하장 0km 이정표','하장 시내 강변에 자리한 북부 루프의 상징적인 출발점입니다.','사진 촬영 시 차도로 나가지 말고 안전 거리를 지키세요.'],
+      ja:['ハザン0kmマイルストーン','ハザン市街の川沿いに立つ、北部ループの象徴的な出発点です。','撮影時は車道に出ないよう安全に注意してください。']
+    },
+    'cau-treo-ban-nhung':{
+      vi: ["Cầu treo Bản Nhùng"],
+      en:['Ban Nhung Suspension Bridge','A steel-cable footbridge crossing a rocky river valley in the Hoang Su Phi mountain region.','Confirm road conditions in rainy months and avoid crossing if water surges or winds strengthen.'],
+      'zh-Hans':['本农吊桥','横跨黄树肥山区岩石河谷的钢缆人行吊桥。','雨季请提前核实路况，遇山洪或强风请勿过桥。'],
+      ko:['반늉 출렁다리','호앙수피 산악 계곡을 가로지르는 철선 보행 현수교입니다.','우기에는 도로 상태를 확인하고 급류나 강풍 시 건너지 마세요.'],
+      ja:['バンニュン吊り橋','ホアンスーフィーの渓谷を渡るワイヤー製の歩行者用吊り橋です。','雨季は道路状況を確認し、増水や強風時は渡らないでください。']
+    },
+    'ruong-bac-thang-yen-minh':{
+      vi: ["Ruộng bậc thang Yên Minh"],
+      en:['Yen Minh Terraced Fields','Sweeping green-and-gold rice terraces carved across pine-framed slopes around Yen Minh.','Colors peak from May–June water season to September–October harvest; stay off planted dikes.'],
+      'zh-Hans':['安明梯田','镶嵌在松林山坡间的层叠绿色与金色梯田。','五六月灌水季与九十月丰收季最为迷人，请勿踩踏田埂。'],
+      ko:['옌민 계단식 논','소나무 능선 아래 펼쳐진 초록빛과 황금빛의 계단식 논입니다.','5~6월 물대기 시기와 9~10월 수확기가 절정이며 논둑을 밟지 마세요.'],
+      ja:['イエンミンの棚田','松林に抱かれた斜面に連なる緑と黄金色の棚田です。','5〜6月の田植え期と9〜10月の収穫期が見頃。畦道には立ち入らないでください。']
+    },
+    'thung-lung-pa-vi':{
+      vi: ["Thung lũng Pả Vi"],
+      en:['Pa Vi Valley','A Hmong cultural village cluster nestled beneath towering limestone walls at the foot of Ma Pi Leng.','Explore on foot and check homestay etiquette when entering courtyard areas.'],
+      'zh-Hans':['巴伟山谷','坐落在马皮冷山口脚下陡峭石灰岩绝壁下的赫蒙族村落。','适合步行漫游，进入庭院前请尊重民宿与村民礼仪。'],
+      ko:['파비 계곡','마피렝 고개 아래 거대한 석회암 절벽 밑에 자리한 몽족 마을입니다.','걸어서 둘러보기 좋으며 마당 방문 시 주민과 숙소 예절을 지켜주세요.'],
+      ja:['パーヴィ渓谷','マーピーレン峠の麓、切り立つ石灰岩の崖下に広がるモン族の集落です。','散策に最適ですが、中庭に入る際は住民や宿のルールを守ってください。']
+    },
+    'cao-nguyen-sa-phin':{
+      vi: ["Cao nguyên Sà Phìn"],
+      en:['Sa Phin Highland Valley','An open karst basin encircling the historic Vuong Palace and misty terraced stone walls.','Bring a light jacket year-round; afternoon fog cools the basin swiftly.'],
+      'zh-Hans':['萨芬高原谷地','环绕王氏宅邸与石墙梯田的开阔喀斯特盆地。','四季建议随身带薄外套，午后起雾降温较快。'],
+      ko:['사핀 고원 계곡','브엉 가문 저택과 돌담 밭을 감싸고 있는 탁 트인 카르스트 분지입니다.','오후 안개에 기온이 빠르게 내려가므로 사계절 가벼운 겉옷을 챙기세요.'],
+      ja:['サーフィン高原盆地','ヴオン家の邸宅と石垣の畑を囲む開けたカルスト盆地です。','午後は霧で冷え込みやすいため、一年を通して上着があると安心です。']
+    },
+    'bai-da-ong-dia':{
+      vi: ["Bãi đá Ông Địa"],
+      en:['Ong Dia Rock Beach','A crescent bay with wave-washed granite boulders and shallow turquoise water near Mui Ne.','Watch footing on wet algae-covered rocks and check tide levels before swimming.'],
+      'zh-Hans':['地公石滩','位于美奈附近，花岗岩礁石与碧蓝浅滩相映的新月形海湾。','湿滑礁石表面多海藻，下水前请留意潮汐。'],
+      ko:['옹디아 바위 해변','무이네 인근의 둥근 화강암 바위와 얕은 에메랄드빛 바다가 어우러진 만입니다.','젖은 바위 위는 미끄러우니 주의하고 입수 전 조수 간만을 확인하세요.'],
+      ja:['オンディア岩ビーチ','ムイネー近くの波に洗われた花崗岩と浅い海が広がる湾です。','苔で濡れた岩は滑りやすく、遊泳前に潮の満ち引きを確認してください。']
+    },
+    'bai-bien-co-thach':{
+      vi: ["Biển Cổ Thạch"],
+      en:['Co Thach Seven-Color Pebble Beach','A northern Binh Thuan shore famed for smooth multicolored pebbles and mossy basalt rocks.','Do not remove pebbles from the beach; mossy season is typically strongest in early spring.'],
+      'zh-Hans':['古石七彩卵石滩','以圆润七彩鹅卵石与苔藓礁石闻名的海岸。','请勿带走海滩卵石；绿苔奇观多见于早春。'],
+      ko:['꼬탁 칠색 자갈 해변','둥글고 다채로운 자갈과 이끼 낀 기암으로 유명한 해변입니다.','해변의 자갈을 가져가지 마시고 이끼 절경은 주로 초봄에 뚜렷합니다.'],
+      ja:['コータック七色石海岸','丸く色とりどりの小石と苔むした岩礁で知られる海岸です。','小石は持ち帰らないでください。苔の景色は早春に見頃を迎えることが多いです。']
+    },
+    'thac-ta-pua':{
+      vi: ["Thác Tà Pứa"],
+      en:['Ta Pua Waterfall','A tiered highland waterfall tucked amid green forest west of Phan Thiet.','Wear trail-gripping shoes and skip swimming after heavy upland rainfall.'],
+      'zh-Hans':['塔普阿瀑布','位于藩切以西翠绿林间的多层山地瀑布。','请穿防滑户外鞋，上游暴雨后请勿下水。'],
+      ko:['따뿌아 폭포','판티엣 서쪽 울창한 숲속에 숨어 있는 다단 산지 폭포입니다.','미끄럼 방지 신발을 신고 상류 폭우 뒤에는 입수를 피하세요.'],
+      ja:['タプアの滝','ファンティエット西方の深い森に抱かれた多段の滝です。','滑りにくい靴で訪れ、上流で大雨の降った後は遊泳を控えてください。']
+    },
+    'toan-canh-phan-thiet':{
+      vi: ["Bãi Đồi Dương & Phố biển Phan Thiết"],
+      en:['Doi Duong Beach & Phan Thiet Seafront','A breezy pine-lined city beach ideal for golden sunrises and evening walks by locals.','Popular at dawn and dusk; bring sun protection and light drinking water.'],
+      'zh-Hans':['杜阳海滩与藩切海滨','松林环绕的市区海滩，是当地人迎日出与晚间散步的热门去处。','清晨与黄昏最宜人，请做好防晒并自备饮水。'],
+      ko:['도이즈엉 해변과 판티엣 해안가','현지인들이 일출과 저녁 산책을 즐기는 솔숲 해변입니다.','새벽과 해질녘이 쾌적하며 자외선 차단제와 물을 챙기세요.'],
+      ja:['ドイズオン海岸と市街の海辺','松林に縁取られた市民の憩いの海岸で、朝日や夕方の散歩に最適です。','朝夕が心地よく、日焼け対策と飲み水を持参してください。']
+    },
+    'canh-dong-dien-gio-tuy-phong':{
+      vi: ["Cánh đồng điện gió Tuy Phong"],
+      en:['Tuy Phong Wind Farm','Tall white wind turbines sweeping across arid coastal hills under vast blue skies.','Coordinates reference the general district landscape; stay off fenced service roads.'],
+      'zh-Hans':['绥丰风电场','白色风机绵延于辽阔干旱海岸丘陵之上。','位置为区域参考；请勿擅入封闭运维道路。'],
+      ko:['뚜이퐁 풍력 단지','광활한 해안 언덕을 따라 흰 풍력 발전기가 줄지어 선 풍경입니다.','좌표는 지역 참고용이며 통제된 관리 도로 출입은 삼가세요.'],
+      ja:['トゥイフォン風力発電所','広大な乾燥した海岸の丘に白い風車が並ぶ壮観な景色です。','位置は地域参考値です。立入禁止の管理道路には入らないでください。']
+    },
+    'hai-dang-ke-ga':{
+      vi: ["Hải đăng Kê Gà"],
+      en:['Ke Ga Lighthouse','An iconic 19th-century granite lighthouse rising from a rocky offshore islet south of Phan Thiet.','Boat crossings depend on wind and wave height; confirm active safety permission on shore.'],
+      'zh-Hans':['鸡牙灯塔','矗立于藩切以南离岸花岗岩小岛上的十九世纪百年灯塔。','渡船受风浪影响较大，请在岸边确认当天的通航安全许可。'],
+      ko:['께가 등대','판티엣 남쪽 화강암 섬 위에 세워진 19세기 역사 등대입니다.','배편은 파도와 바람에 따라 달라지므로 현장에서 안전 운항 여부를 확인하세요.'],
+      ja:['ケーガー灯台','ファンティエット南の岩礁の島に建つ19世紀の石造り灯台です。','渡し船は風波に左右されるため、岸辺で当日の運航状況を確認してください。']
+    },
+    'dinh-van-thuy-tu':{
+      vi: ["Dinh Vạn Thủy Tú"],
+      en:['Van Thuy Tu Temple','A historic fishermen’s temple housing centuries-old whale skeletons and coastal ritual heritage.','Dress modestly, speak softly and ask before photographing sacred altars.'],
+      'zh-Hans':['万水秀神殿','供奉海神并珍藏百年鲸鱼骨架的历史渔民祠庙。','入内请着装得体、轻声慢行，拍摄神坛前请征得同意。'],
+      ko:['반투이뚜 사당','수백 년 된 고래 뼈와 해양 신앙 유산을 간직한 역사적인 어민 사당입니다.','단정한 복장으로 조용히 관람하고 제단 촬영 전 양해를 구하세요.'],
+      ja:['ヴァントゥイトゥ祠堂','数百年前からのクジラの骨格と漁民の信仰遺産を収める歴史的な祠堂です。','慎みある服装で静かに見学し、祭壇の撮影前は許可を得てください。']
+    },
+    'truong-duc-thanh':{
+      vi: ["Trường Dục Thanh"],
+      en:['Duc Thanh School Relic','A tranquil riverside wooden school complex preserving early 20th-century heritage.','Check current museum visiting hours and maintain quiet inside heritage rooms.'],
+      'zh-Hans':['育青学校遗址','静谧河畔的木构古校建筑群，保存二十世纪初教育与历史记忆。','请核实开放时间，并在室内展室保持安静。'],
+      ko:['둑타인 학교 유적','조용한 강변의 목조 학교 건물군으로 20세기 초 역사 유산을 보존합니다.','개관 시간을 확인하고 전시실 안에서는 정숙해 주세요.'],
+      ja:['ドゥックタイン学校遺跡','静かな川沿いに建つ木造の旧校舎群で、20世紀初頭の歴史を伝えます。','開館時間を確認し、館内では静かに見学してください。']
+    },
+    'nui-ta-cu':{
+      vi: ["Chùa Núi Tà Cú"],
+      en:['Ta Cu Mountain Pagoda','Forested mountain temples reached by cable car or steep steps, home to monumental Buddhist statues.','Bring water and grippy shoes if hiking; verify cable-car hours before going.'],
+      'zh-Hans':['塔古山寺','可乘缆车或攀登石阶抵达的林间古刹，以巨型佛像闻名。','徒步请自备饮水与防滑鞋，出行前核实缆车班次。'],
+      ko:['따꾸산 사찰','케이블카나 산길로 오를 수 있는 숲속 사찰로 대형 불상으로 유명합니다.','등산 시 물과 등산화를 준비하고 케이블카 운영 시간을 확인하세요.'],
+      ja:['タークー山寺','ロープウェイや石段で上る森の中の寺院で、巨大な仏像が知られています。','徒歩の場合は水と滑りにくい靴を用意し、ロープウェイの時間を確認してください。']
+    },
+    'ga-phan-thiet':{
+      vi: ["Ga Phan Thiết"],
+      en:['Phan Thiet Railway Station','The city’s serene coastal railway gateway serving trains linking Ho Chi Minh City and Binh Thuan.','Check live schedules with Vietnam Railways before heading to the platform.'],
+      'zh-Hans':['藩切火车站','连接胡志明市与当地的铁路门户车站。','前往站台前请在官方渠道核对实时班次。'],
+      ko:['판티엣 기차역','호찌민시와 연결되는 해안 도시의 철도 관문입니다.','승강장 이동 전 공식 시간표를 다시 확인하세요.'],
+      ja:['ファンティエット駅','ホーチミン市などと結ばれる街の鉄道の玄関口です。','出発前に公式の最新時刻表を確認してください。']
+    },
+    'nha-tho-phan-thiet':{
+      vi: ["Nhà thờ Chính tòa Phan Thiết"],
+      en:['Phan Thiet Cathedral','An architectural landmark church in central Phan Thiet framed by quiet courtyards.','Worship comes first; confirm visiting hours and keep silence during services.'],
+      'zh-Hans':['藩切主教座堂','位于藩切市中心的宁静地标教堂。','弥撒与礼拜优先，请确认参观时间并在仪式期间保持安静。'],
+      ko:['판티엣 대성당','도심 속 고요한 안뜰을 품은 랜드마크 성당입니다.','미사가 우선이므로 관람 가능 시간을 확인하고 예배 중 정숙하세요.'],
+      ja:['ファンティエット大聖堂','市街地の静かな中庭に佇むランドマークの聖堂です。','礼拝が優先されます。見学時間を確認し、ミサ中は静かにお願いします。']
+    },
+    'dao-phu-quy':{
+      vi: ["Đảo Phú Quý"],
+      en:['Phu Quy Island','A breezy volcanic offshore island with clear coral coves, cliff trails and coastal fishing hamlets.','Check high-speed ferry weather advisories in advance, especially during monsoon months.'],
+      'zh-Hans':['富贵岛','海风清澈、拥有火山岩悬崖与珊瑚湾的离岸小岛。','季风期请提前关注高速客船天气通告。'],
+      ko:['푸꾸이 섬','화산암 절벽과 맑은 산호 만, 어촌이 어우러진 외해의 섬입니다.','계절풍 기간에는 고속선 운항 여부와 기상 안내를 미리 확인하세요.'],
+      ja:['フークイ島','火山岩の崖と澄んだ珊瑚の入江、漁村が広がる離島の美しい島です。','モンスーン期は高速船の運航と気象情報を事前に確認してください。']
+    },
+    'bai-ca-duoc':{
+      vi: ["Bãi Cà Dược (Linh Thứu)"],
+      en:['Ca Duoc Beach (Linh Thuu)','A quiet sandy bay framed by low rocky headlands along the southern Binh Thuan coastline.','Bring water and shade as services are sparse; swim only in calm conditions.'],
+      'zh-Hans':['嘉若海滩（灵鹫）','低矮岩角环抱的宁静沙滩海湾，游人稀少。','周边补给较少，请自带饮水与遮阳用品，仅在风平浪静时下水。'],
+      ko:['까즈억 해변 (린투우)','낮은 바위 곶이 감싸는 한적한 해변입니다.','편의시설이 적으니 물과 그늘막을 챙기고 잔잔한 날에만 입수하세요.'],
+      ja:['カードゥオック海岸（リントゥウ）','低い岩岬に守られた静かな砂浜の湾です。','売店が少ないため水と日除けを用意し、穏やかな海況のときのみ入水してください。']
     }
   }
 };

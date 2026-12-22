@@ -140,6 +140,44 @@
           }
         };
       }
+    },
+    {
+      id: 'ha-giang', name: 'Hà Giang',
+      lead: 'Đèo Mã Pí Lèng, hẻm Tu Sản, cột cờ Lũng Cú, phố cổ Đồng Văn và ruộng bậc thang.',
+      pageUrl: 'ha-giang.html', detailPage: 'dia-danh/ha-giang/',
+      preferredPlaceId: 'deo-ma-pi-leng', dataSrc: 'data/ha-giang.js?v=20261221-r4',
+      readData: function () {
+        var data = window.DAO_VIET_HA_GIANG && window.DAO_VIET_HA_GIANG.HA_GIANG_DATA;
+        return { places: data && Array.isArray(data.places) ? data.places : [], groups: data && Array.isArray(data.groups) ? data.groups : [] };
+      },
+      getGroupCount: function (data) { return data.groups.length; },
+      getCardImage: vungTauImage,
+      getPhotoReference: function () { return null; },
+      getHomeImage: function (places, preferredId) {
+        var place = places.find(function (item) { return item.id === preferredId; }) || places[0];
+        var image = vungTauImage(place);
+        if (!image) return null;
+        return { file: image.file, width: image.width, height: image.height, alt: image.alt, placeName: place.name, credit: { author: image.author, title: image.title, source: image.sourceUrl, license: image.license, licenseUrl: image.licenseUrl, edit: 'Ảnh đã tối ưu kích thước.' } };
+      }
+    },
+    {
+      id: 'phan-thiet', name: 'Phan Thiết',
+      lead: 'Biển gió Mũi Né, Bàu Trắng, đồi cát bay, Suối Tiên, làng chài và tháp Pô Sah Inư.',
+      pageUrl: 'phan-thiet.html', detailPage: 'dia-danh/phan-thiet/',
+      preferredPlaceId: 'bau-trang', dataSrc: 'data/phan-thiet.js?v=20261221-r4',
+      readData: function () {
+        var data = window.DAO_VIET_PHAN_THIET && window.DAO_VIET_PHAN_THIET.PHAN_THIET_DATA;
+        return { places: data && Array.isArray(data.places) ? data.places : [], groups: data && Array.isArray(data.groups) ? data.groups : [] };
+      },
+      getGroupCount: function (data) { return data.groups.length; },
+      getCardImage: vungTauImage,
+      getPhotoReference: function () { return null; },
+      getHomeImage: function (places, preferredId) {
+        var place = places.find(function (item) { return item.id === preferredId; }) || places[0];
+        var image = vungTauImage(place);
+        if (!image) return null;
+        return { file: image.file, width: image.width, height: image.height, alt: image.alt, placeName: place.name, credit: { author: image.author, title: image.title, source: image.sourceUrl, license: image.license, licenseUrl: image.licenseUrl, edit: 'Ảnh đã tối ưu kích thước.' } };
+      }
     }
   ];
 

@@ -8,7 +8,7 @@ const vm = require('node:vm');
 const core = require('../js/personalization-core.js');
 const ROOT = path.resolve(__dirname, '..');
 const REGION_IDS = ['dalat', 'vung-tau'];
-const DATA_FILES = ['data/dalat.js', 'data/vung-tau.js'];
+const DATA_FILES = ['data/dalat.js', 'data/vung-tau.js', 'data/ha-giang.js', 'data/phan-thiet.js'];
 
 function selectorMatches(node, selector) {
   if (selector === 'button') return node.tagName === 'BUTTON';

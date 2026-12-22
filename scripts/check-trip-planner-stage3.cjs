@@ -138,4 +138,4 @@ assert.match(html, /Không có tên khách sạn, giá, đánh giá hoặc phòn
 assert.match(html, /không dùng khoảng cách chim bay thay đường lái xe/i);
 assert.match(html, /Mỗi người/);
 
-console.log('PASS: Stage 3 catalog coverage 35/35; one eligible ticket; cost math, unknown-state handling, shared/per-person conversion, rooms × nights, user-entered road-distance fuel, lodging clusters, on-site estimates, density/distance warnings, and required UI controls.');
+console.log('PASS: Stage 3 catalog coverage 39/39; one eligible ticket; cost math, unknown-state handling, shared/per-person conversion, rooms × nights, user-entered road-distance fuel, lodging clusters, on-site estimates, density/distance warnings, and required UI controls.');

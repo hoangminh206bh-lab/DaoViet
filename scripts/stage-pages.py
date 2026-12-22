@@ -19,8 +19,9 @@ ROOT = Path(__file__).resolve().parent.parent
 PUBLIC = 'https://hoangminh206bh-lab.github.io/DaoViet/'
 PREFIX = urlsplit(PUBLIC).path
 ENTRY_PAGES = {
-    'index.html', 'dalat.html', 'dalat-3d.html', 'diadanh.html', 'international.html',
+    '404.html', 'index.html', 'dalat.html', 'dalat-3d.html', 'diadanh.html', 'international.html',
     'vung-tau.html', 'hanh-trinh-ven-bien.html', 'vung-tau-3d.html', 'vung-tau-diem-den.html',
+    'ha-giang.html', 'ha-giang-3d.html', 'ha-giang-diem-den.html', 'phan-thiet.html', 'phan-thiet-3d.html', 'phan-thiet-diem-den.html',
     'lap-ke-hoach.html', 'lienhe.html', 'lienhe-thanhcong.html',
 }
 PLANNER_ASSETS = {'prototype-trip-planner/' + name for name in (
@@ -33,10 +34,13 @@ VENDOR_ASSETS = {
 } | {'libs/leaflet/images/' + name for name in (
     'layers-2x.png', 'layers.png', 'marker-icon-2x.png', 'marker-icon.png', 'marker-shadow.png',
 )}
-REQUIRED = ENTRY_PAGES | PLANNER_ASSETS | VENDOR_ASSETS | {'robots.txt', 'sitemap.xml'}
-DETAIL = re.compile(r'dia-danh/(dalat|vung-tau)/[a-z0-9-]+\.html')
+REQUIRED = ENTRY_PAGES | PLANNER_ASSETS | VENDOR_ASSETS | {
+    'robots.txt', 'sitemap.xml', 'site.webmanifest', 'images/brand/favicon.svg',
+    'images/brand/favicon-32.png', 'images/brand/apple-touch-icon.png', 'images/brand/icon-512.png',
+}
+DETAIL = re.compile(r'dia-danh/(dalat|vung-tau|ha-giang|phan-thiet)/[a-z0-9-]+\.html')
 CODE = re.compile(r'(?:css/[a-z0-9-]+\.css|(?:data|js)/[a-z0-9-]+\.js)')
-PHOTO = re.compile(r'images/(?:(?:detail-photos|detail-secondary(?:-2)?|final|vung-tau|photo-map)/[a-z0-9-]+|love-valley-sourced)\.webp')
+PHOTO = re.compile(r'images/(?:(?:detail-photos|detail-secondary(?:-2)?|final|vung-tau|ha-giang|phan-thiet|photo-map)/[a-z0-9-]+|love-valley-sourced)\.webp')
 CSS_URL = re.compile(r'url\(\s*(?:"([^"]+)"|\x27([^\x27]+)\x27|([^\x27"\s)]+))\s*\)', re.I)
 PHOTO_LITERAL = re.compile(r"""['"]((?:\./)?images/[^'"\n]+\.(?:webp|jpe?g|png))['"]""", re.I)
 
@@ -142,14 +146,14 @@ def build(output=None):
                 f'Missing regular runtime file inside the source checkout: {p}')
     detail_paths = {p for p in allowed if DETAIL.fullmatch(p)}
     detail_counts = {region: sum(path.startswith(f'dia-danh/{region}/') for path in detail_paths)
-                     for region in ('dalat', 'vung-tau')}
-    require(detail_counts == {'dalat': 15, 'vung-tau': 8}, f'Unexpected destination counts: {detail_counts}')
+                     for region in ('dalat', 'vung-tau', 'ha-giang', 'phan-thiet')}
+    require(detail_counts == {'dalat': 23, 'vung-tau': 16, 'ha-giang': 19, 'phan-thiet': 19}, f'Unexpected destination counts: {detail_counts}')
     sitemap = ElementTree.fromstring(read('sitemap.xml'))
     raw_urls = [e.text for e in sitemap.findall('.//{*}loc')]
     sitemap_entries = [site_path(url, PUBLIC) for url in raw_urls]
-    listed = {'international.html', 'index.html', 'dalat.html', 'dalat-3d.html', 'vung-tau.html', 'lap-ke-hoach.html', 'lienhe.html'} | detail_paths
+    listed = {'international.html', 'index.html', 'dalat.html', 'dalat-3d.html', 'vung-tau.html', 'ha-giang.html', 'ha-giang-3d.html', 'phan-thiet.html', 'phan-thiet-3d.html', 'lap-ke-hoach.html', 'lienhe.html'} | detail_paths
     require(set(sitemap_entries) == listed and len(sitemap_entries) == len(listed),
-            'Sitemap must list the 23 destinations and the six public navigation entries exactly once')
+            'Sitemap must list the 77 destinations and the eleven public navigation entries exactly once')
     checked = verify_links(allowed)
     digest = sha256()
     total = 0

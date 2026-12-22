@@ -22,26 +22,31 @@ function guide(query, mutate) {
     addEventListener(){}
   });
   ctx.window=ctx;
-  for(const f of ['data/dalat.js','data/vung-tau.js','data/international-guide.js','js/personalization-core.js']) vm.runInContext(read(f),ctx,{filename:f});
+  for(const f of ['data/dalat.js','data/vung-tau.js','data/ha-giang.js','data/phan-thiet.js','data/international-guide.js','js/personalization-core.js']) vm.runInContext(read(f),ctx,{filename:f});
   if(mutate) mutate(ctx);
   vm.runInContext(read('js/international-guide.js'),ctx,{filename:'js/international-guide.js'});
   return {ctx,nodes,storage,main:element('intl-main').innerHTML,grid:element('intl-grid').innerHTML,footer:element('intl-footer').innerHTML};
 }
 
 const data=guide('?lang=en').ctx;
-const destinations=[...data.DA_LAT_DETAILS.map(p=>({region:'dalat',id:p.id})),...data.DAO_VIET_VUNG_TAU.VUNG_TAU_DATA.places.map(p=>({region:'vung-tau',id:p.id}))];
-assert.equal(destinations.length,39);
+const destinations=[
+  ...data.DA_LAT_DETAILS.map(p=>({region:'dalat',id:p.id})),
+  ...data.DAO_VIET_VUNG_TAU.VUNG_TAU_DATA.places.map(p=>({region:'vung-tau',id:p.id})),
+  ...data.DAO_VIET_HA_GIANG.HA_GIANG_DATA.places.map(p=>({region:'ha-giang',id:p.id})),
+  ...data.DAO_VIET_PHAN_THIET.PHAN_THIET_DATA.places.map(p=>({region:'phan-thiet',id:p.id}))
+];
+assert.equal(destinations.length,77);
 let checks=0;
 for(const lang of ['en','ja','ko','zh-Hans']){
   const home=guide('?lang='+lang);
   assert.ok(home.main.includes(home.ctx.DV_INTERNATIONAL.ui[lang].title),lang+' home');
-  assert.match(home.main,/ · 23/);assert.match(home.main,/ · 16/);
+  assert.match(home.main,/ · 23/);assert.match(home.main,/ · 16/);assert.match(home.main,/ · 19/);
   assert.match(home.footer,/index\.html\?lang=vi/);
-  for(const [region,count] of [['dalat',23],['vung-tau',16]]) {
+  for(const [region,count] of [['dalat',23],['vung-tau',16],['ha-giang',19],['phan-thiet',19]]) {
     const list=guide('?lang='+lang+'&region='+region);
     assert.equal((list.grid.match(/class="intl-card"/g)||[]).length,count,lang+' list '+region);
     /* Đợt 12: ba điểm dẫn link ảnh gốc thay vì lưu tệp nên chưa có ảnh trên thẻ. */
-    const pending = region==='vung-tau' ? 2 : 1;
+    const pending = region==='vung-tau' ? 2 : region==='dalat' ? 1 : 0;
     assert.equal((list.grid.match(/<img /g)||[]).length,count-pending,lang+' cards with photos '+region);
   }
   for(const p of destinations){

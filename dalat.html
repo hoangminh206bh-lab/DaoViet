@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/vung-tau.css?v=20261221-longdinh1">
+  <link rel="stylesheet" href="css/vung-tau.css?v=platform-1">
   <style>
     /* Region overview refinements; hero art is in css/region-hero.css. */
     .vt-hero-actions{display:flex;flex-wrap:wrap;gap:10px}
@@ -36,12 +36,13 @@
   <link rel="stylesheet" href="css/experience.css?v=20261216-hf2">
   <link rel="stylesheet" href="css/typography.css?v=20261216-major1">
   <link rel="stylesheet" href="css/favorites.css?v=20261216-j3">
+  <link rel="stylesheet" href="css/trip-queue.css?v=20261221-q1">
   <link rel="stylesheet" href="css/region-hero.css?v=20261218-region-polish1">
   <link rel="stylesheet" href="css/i18n.css?v=20261221cjk2">
   <script defer src="data/i18n-strings.js?v=20261220b"></script>
-  <script defer src="data/i18n-pages.js?v=20261221-longdinh1"></script>
-  <script defer src="js/i18n.js?v=20261221-i18nfix1"></script>
-  <script defer src="data/international-guide.js?v=20261221-longdinh1"></script>
+  <script defer src="data/i18n-pages.js?v=20261221-p1"></script>
+  <script defer src="js/i18n.js?v=platform-1"></script>
+  <script defer src="data/international-guide.js?v=platform-1"></script>
   <script defer src="data/place-content.js?v=20261221-longdinh1"></script>
   <script defer src="js/i18n-registry.js?v=20261221-g2"></script>
   <script defer src="js/place-content.js?v=20261221-g2"></script>
@@ -73,6 +74,7 @@
       <span class="vt-crumb-sep" aria-hidden="true">›</span>
       <span class="vt-crumb-cur">Đà Lạt</span>
     </span>
+    <span class="vt-crumb-tools" data-dv-trip-trigger-slot></span>
   </nav>
   <main>
     <section class="region-hero region-hero--dalat" aria-labelledby="page-title">
@@ -89,7 +91,7 @@
         <p class="region-hero__eyebrow">Dạo Việt · Cao nguyên</p>
         <h1 id="page-title" class="region-hero__title"><span>Đà Lạt</span><span class="region-hero__title-texture" aria-hidden="true">Đà Lạt</span></h1>
         <p class="vt-lead">Rừng thông trong sương, hồ giữa phố và những con dốc để dạo theo nhịp riêng.</p>
-        <div class="vt-count"><strong id="total-count">…</strong><span>địa danh để khám phá</span></div>
+        <div class="vt-count"><strong id="total-count">23</strong><span>địa danh để khám phá</span></div>
       </div>
       <div class="vt-hero-actions region-hero__actions">
         <a class="vt-cta" href="lap-ke-hoach.html">Lên kế hoạch chuyến đi <span aria-hidden="true">→</span></a>
@@ -100,7 +102,7 @@
 
     <span id="experience-groups"></span><span id="group-results"></span><span id="all-destinations"></span><section id="dia-danh" class="vt-places" aria-labelledby="places-title" tabindex="-1">
       <div class="vt-section-head">
-        <div><p class="vt-eyebrow">Khám phá theo nhóm</p><h2 id="places-title">Đang tải địa danh</h2></div>
+        <div><p class="vt-eyebrow">Khám phá theo nhóm</p><h2 id="places-title">23 địa danh Đà Lạt</h2></div>
         <p class="vt-section-note">Chọn nhóm để lọc, hoặc xem tất cả địa danh.</p>
       </div>
       <div class="vt-filters" role="group" aria-label="Lọc địa danh theo nhóm">
@@ -108,8 +110,32 @@
         <div id="group-filters" class="vt-filter-list"></div>
       </div>
       <div class="dv-filter-tools"><label for="place-search">Tìm địa danh</label><input id="place-search" type="search" placeholder="Nhập tên địa danh…" autocomplete="off"><a id="group-tour" class="vt-cta vt-cta-alt" href="dalat-3d.html">Khám phá 3D →</a></div>
-      <p id="filter-status" class="vt-status" role="status" aria-live="polite">Đang tải danh sách địa danh…</p>
-      <div id="place-list" class="vt-grid" aria-label="Danh sách địa danh"></div>
+      <p id="filter-status" class="vt-status" role="status" aria-live="polite"></p>
+      <div id="place-list" class="vt-grid" aria-label="Danh sách địa danh">
+        <a class="vt-index-link" href="dia-danh/dalat/xuanhuong.html">Hồ Xuân Hương</a>
+        <a class="vt-index-link" href="dia-danh/dalat/lamvien.html">Quảng trường Lâm Viên</a>
+        <a class="vt-index-link" href="dia-danh/dalat/langbiang.html">Núi Langbiang</a>
+        <a class="vt-index-link" href="dia-danh/dalat/caudat.html">Đồi chè Cầu Đất</a>
+        <a class="vt-index-link" href="dia-danh/dalat/ga.html">Ga Đà Lạt</a>
+        <a class="vt-index-link" href="dia-danh/dalat/dinh.html">Dinh Bảo Đại (Dinh III)</a>
+        <a class="vt-index-link" href="dia-danh/dalat/datanla.html">Thác Datanla</a>
+        <a class="vt-index-link" href="dia-danh/dalat/thunglungtinhyeu.html">Thung lũng Tình Yêu</a>
+        <a class="vt-index-link" href="dia-danh/dalat/truclam.html">Thiền viện Trúc Lâm</a>
+        <a class="vt-index-link" href="dia-danh/dalat/tuyenlam.html">Hồ Tuyền Lâm</a>
+        <a class="vt-index-link" href="dia-danh/dalat/vuonhoa.html">Vườn hoa thành phố Đà Lạt</a>
+        <a class="vt-index-link" href="dia-danh/dalat/nhathotho.html">Nhà thờ Chính tòa Đà Lạt</a>
+        <a class="vt-index-link" href="dia-danh/dalat/linhphuoc.html">Chùa Linh Phước</a>
+        <a class="vt-index-link" href="dia-danh/dalat/domainemarie.html">Nhà thờ Domaine de Marie</a>
+        <a class="vt-index-link" href="dia-danh/dalat/chodem.html">Chợ đêm Đà Lạt</a>
+        <a class="vt-index-link" href="dia-danh/dalat/bao-tang-lam-dong.html">Bảo tàng Lâm Đồng</a>
+        <a class="vt-index-link" href="dia-danh/dalat/cap-treo-da-lat.html">Đồi Robin và Cáp treo Đà Lạt</a>
+        <a class="vt-index-link" href="dia-danh/dalat/thac-prenn.html">Thác Prenn</a>
+        <a class="vt-index-link" href="dia-danh/dalat/thung-lung-vang.html">Thung lũng Vàng</a>
+        <a class="vt-index-link" href="dia-danh/dalat/ho-than-tho.html">Hồ Than Thở</a>
+        <a class="vt-index-link" href="dia-danh/dalat/chua-linh-son.html">Chùa Linh Sơn</a>
+        <a class="vt-index-link" href="dia-danh/dalat/ca-phe-tung.html">Cà phê Tùng</a>
+        <a class="vt-index-link" href="dia-danh/dalat/bao-tang-tra-long-dinh.html">Bảo tàng Trà Long Đỉnh</a>
+      </div>
     </section>
   </main>
   <footer class="vt-footer">
@@ -130,7 +156,8 @@
   <script defer src="data/dalat.js?v=20261221-longdinh1"></script>
   <script defer src="js/personalization-core.js?v=20261220-tiers1"></script>
   <script defer src="js/favorites.js?v=20261216-j3"></script>
-  <script defer src="js/vung-tau-overview.js?v=20261220-hotfix1"></script>
+  <script defer src="js/trip-queue.js?v=20261221-q1"></script>
+  <script defer src="js/vung-tau-overview.js?v=20261221-p1"></script>
 <script>setTimeout(function(){var f=document.getElementById('filter-status');if(f&&/Đang tải/.test(f.textContent))f.textContent='Chưa tải được danh sách địa danh. Hãy tải lại trang.';},8000);</script>
 </body>
 </html>

@@ -150,6 +150,11 @@
     sceneIndex = index;
     var version = ++sceneVersion;
     stage.style.aspectRatio = scene.width + ' / ' + scene.height;
+    // Never present coordinates from the previous photo while this scene loads.
+    pinsHost.textContent = '';
+    pinNodes.clear();
+    var errorMessage = host.querySelector('.pmap-error');
+    if (errorMessage) errorMessage.hidden = true;
     photo.src = scene.src;
     photo.width = scene.width;
     photo.height = scene.height;
@@ -162,18 +167,21 @@
       ' · <a href="' + escapeHtml(scene.sourceUrl) + '" rel="noopener noreferrer" target="_blank">Nguồn ảnh</a>' +
       ' · <a href="' + escapeHtml(scene.licenseUrl) + '" rel="noopener noreferrer" target="_blank">' + escapeHtml(scene.license) + '</a>' +
       ' · <span>' + escapeHtml(scene.title) + '</span>';
-    var ready = photo.complete && photo.naturalWidth ? Promise.resolve() : new Promise(function (resolve) {
-      photo.addEventListener('load', resolve, { once: true });
-      photo.addEventListener('error', resolve, { once: true });
-      setTimeout(resolve, 4000);
-    });
-    ready.then(function () {
+    function revealScene() {
       if (version !== sceneVersion) return;
+      if (!photo.naturalWidth) {
+        if (errorMessage) errorMessage.hidden = false;
+        return;
+      }
+      if (errorMessage) errorMessage.hidden = true;
       layoutPlane();
       paintPins();
       // Dùng đúng ý định camera hiện tại, không suy ra từ activeId (tránh tự phóng lại khi ảnh/font tải xong).
       applyCamera(focusPoint, { immediate: Boolean(opts && opts.immediate) });
-    });
+    }
+    photo.onload = revealScene;
+    photo.onerror = revealScene;
+    if (photo.complete) revealScene();
   }
 
   function paintPins() {
@@ -190,9 +198,9 @@
       button.style.top = (point.y * 100).toFixed(3) + '%';
       button.dataset.place = place.id;
       var number = places.indexOf(place) + 1;
-      button.innerHTML = '<span class="pmap-pin-dot" aria-hidden="true">' + number + '</span>' +
-        '<span class="pmap-pin-name">' + escapeHtml(place.name) + '</span>';
-      button.setAttribute('aria-label', 'Mở không gian ' + place.name);
+      button.innerHTML = '<span class="pmap-pin-dot" id="pmap-number-' + number + '">' + number + '</span> ' +
+        '<span class="pmap-pin-name" id="pmap-name-' + number + '">' + escapeHtml(place.name) + '</span>';
+      button.setAttribute('aria-labelledby', 'pmap-number-' + number + ' pmap-name-' + number);
       button.addEventListener('click', function (event) {
         event.preventDefault();
         activate(place.id, { from: 'pin' });
@@ -281,6 +289,9 @@
     var favorite = window.DAO_VIET_FAVORITES && typeof window.DAO_VIET_FAVORITES.buttonMarkup === 'function'
       ? window.DAO_VIET_FAVORITES.buttonMarkup({ regionId: 'vung-tau', placeId: place.id, name: place.name }, 'pmap-fav')
       : '';
+    var tripAdd = window.DAO_VIET_TRIP_QUEUE && typeof window.DAO_VIET_TRIP_QUEUE.buttonMarkup === 'function'
+      ? window.DAO_VIET_TRIP_QUEUE.buttonMarkup({ regionId: 'vung-tau', placeId: place.id, name: place.name, image: media ? media.file : '' }, 'pmap-trip-add')
+      : '';
     panelHost.innerHTML =
       (media ? '<figure class="pmap-thumb-wrap"><img class="pmap-thumb" src="' + escapeHtml(media.file) + '" alt="' + escapeHtml(media.alt || place.name) + '" width="' + media.width + '" height="' + media.height + '" loading="lazy" decoding="async">' + (place.id === 'bai-sau' ? '<figcaption>Ảnh tư liệu năm 2013.</figcaption>' : '') + '</figure>' : '') +
       '<p class="pmap-panel-groups">' + escapeHtml(tags.join(' · ') || 'Điểm dừng') + '</p>' +
@@ -292,8 +303,10 @@
       '<div class="pmap-actions">' +
         '<a class="pmap-open" href="' + detailHref(place) + '"' + (located ? ' data-open-place="' + escapeHtml(place.id) + '">Bước vào không gian' : '>Xem chi tiết') + ' <span aria-hidden="true">→</span></a>' +
         '<a class="pmap-open pmap-open--ghost" href="' + plannerHref(place) + '">Thêm vào lịch trình</a>' +
+        tripAdd +
         favorite +
       '</div>';
+    if (window.DAO_VIET_TRIP_QUEUE) window.DAO_VIET_TRIP_QUEUE.refresh(panelHost);
     var opener = panelHost.querySelector('[data-open-place]');
     if (opener) opener.addEventListener('click', function (event) {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
@@ -396,6 +409,8 @@
     try { saved = JSON.parse(sessionStorage.getItem('dv:photoMapState') || 'null'); } catch (error) { saved = null; }
     var placeParam = stateParams.get('place');
     var sceneParam = stateParams.has('view') ? Number(stateParams.get('view')) : NaN;
+    // Explicit links take precedence over the previous session's scene/filter.
+    if ((placeParam && placeById(placeParam)) || (Number.isInteger(sceneParam) && scenes[sceneParam])) saved = null;
     if (placeParam && placeById(placeParam)) activeId = placeParam;
     if (!activeId && saved && saved.place && placeById(saved.place)) activeId = saved.place;
     if (Number.isInteger(sceneParam) && scenes[sceneParam]) sceneIndex = sceneParam;
@@ -423,7 +438,8 @@
   renderFilters();
   renderList();
   renderScene(sceneIndex, { immediate: true });
-  setGroup((saved && saved.group) || 'all');
+  var requestedGroup = stateParams.get('nhom') || stateParams.get('group');
+  setGroup(stateParams.has('place') ? 'all' : requestedGroup || (saved && saved.group) || 'all');
   // Quay lại từ trang chi tiết: giữ địa danh đang xem trong danh sách nhưng mở ở toàn cảnh,
   // không tự phóng vào ghim (tránh phải bấm "Toàn cảnh" mỗi lần quay lại).
   if (activeId) { updateSelection(); focusPoint = null; applyCamera(null, { immediate: true }); }

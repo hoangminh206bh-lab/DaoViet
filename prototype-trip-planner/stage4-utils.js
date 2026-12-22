@@ -94,6 +94,7 @@
   function cloneStop(stop) {
     return {
       key: stop.key,
+      time: typeof stop.time === 'string' ? stop.time : '',
       note: typeof stop.note === 'string' ? stop.note : '',
       source: stop.source === 'suggested' ? 'suggested' : 'manual',
       locked: Boolean(stop.locked)
@@ -128,47 +129,104 @@
     return byKey;
   }
 
+  var REGION_ORDER = ['dalat', 'vung-tau', 'ha-giang', 'phan-thiet'];
+
   function initialRegions(days, destinationId, eligiblePlaces, mandatoryKeys, fixedDays, options) {
-    var result = days.map(function (day, index) {
-      var fromFixed = day.regionId;
-      return fromFixed || '';
+    options = options || {};
+    var result = days.map(function (day) {
+      return day.regionId || '';
     });
     if (destinationId !== 'both') {
       result.forEach(function (region, index) { if (!region && !days[index].mixedRegion) result[index] = destinationId; });
       return result;
     }
 
-    var mustByRegion = { dalat: 0, 'vung-tau': 0 };
+    var availableRegions = REGION_ORDER.filter(function (region) {
+      return eligiblePlaces.some(function (place) { return regionOf(place) === region; });
+    });
+    if (!availableRegions.length) return result;
+
+    var mustByRegion = Object.create(null);
+    var favByRegion = Object.create(null);
+    var fixedCount = Object.create(null);
+    var interestScoreByRegion = Object.create(null);
+    availableRegions.forEach(function (region) {
+      mustByRegion[region] = 0;
+      favByRegion[region] = 0;
+      fixedCount[region] = 0;
+      interestScoreByRegion[region] = 0;
+    });
+
     mandatoryKeys.forEach(function (key) {
       var region = regionOf(eligiblePlaces.find(function (place) { return keyOf(place) === key; }));
       if (Object.prototype.hasOwnProperty.call(mustByRegion, region)) mustByRegion[region] += 1;
     });
-    var fixedCount = { dalat: 0, 'vung-tau': 0 };
-    result.forEach(function (region) { if (Object.prototype.hasOwnProperty.call(fixedCount, region)) fixedCount[region] += 1; });
+    list(options.favorites).forEach(function (key) {
+      var region = regionOf(eligiblePlaces.find(function (place) { return keyOf(place) === key; }));
+      if (Object.prototype.hasOwnProperty.call(favByRegion, region)) favByRegion[region] += 1;
+    });
+    eligiblePlaces.forEach(function (place) {
+      var region = regionOf(place);
+      if (!Object.prototype.hasOwnProperty.call(interestScoreByRegion, region)) return;
+      interestScoreByRegion[region] += matchCount(place, options.interests);
+    });
+    result.forEach(function (region) {
+      if (Object.prototype.hasOwnProperty.call(fixedCount, region)) fixedCount[region] += 1;
+    });
+
     var emptyIndices = result.map(function (region, index) { return !region && !days[index].mixedRegion ? index : -1; }).filter(function (index) { return index >= 0; });
     if (!emptyIndices.length) return result;
 
     var totalDays = result.length;
-    var dalatWeight = 15 + mustByRegion.dalat * 2;
-    var vungWeight = 8 + mustByRegion['vung-tau'] * 2;
-    var targetDalat = Math.round(totalDays * dalatWeight / (dalatWeight + vungWeight));
-    if (totalDays >= 2) targetDalat = Math.max(1, Math.min(totalDays - 1, targetDalat));
-    else {
-      if (mustByRegion.dalat > mustByRegion['vung-tau']) targetDalat = 1;
-      else if (mustByRegion.dalat < mustByRegion['vung-tau']) targetDalat = 0;
-      else targetDalat = 1;
+    var activePriorityRegions = availableRegions.filter(function (region) {
+      return mustByRegion[region] > 0 || favByRegion[region] > 0 || fixedCount[region] > 0;
+    });
+    var pool = activePriorityRegions.length
+      ? activePriorityRegions.slice()
+      : availableRegions.slice();
+
+    pool.sort(function (left, right) {
+      return (mustByRegion[right] - mustByRegion[left])
+        || (favByRegion[right] - favByRegion[left])
+        || (interestScoreByRegion[right] - interestScoreByRegion[left])
+        || (fixedCount[right] - fixedCount[left])
+        || (REGION_ORDER.indexOf(left) - REGION_ORDER.indexOf(right));
+    });
+
+    if (pool.length > totalDays) {
+      pool = pool.slice(0, totalDays);
     }
-    var targets = { dalat: targetDalat, 'vung-tau': totalDays - targetDalat };
-    if (totalDays >= 2) {
-      if (mustByRegion.dalat && !targets.dalat) { targets.dalat = 1; targets['vung-tau'] -= 1; }
-      if (mustByRegion['vung-tau'] && !targets['vung-tau']) { targets['vung-tau'] = 1; targets.dalat -= 1; }
+
+    var targets = Object.create(null);
+    availableRegions.forEach(function (region) { targets[region] = fixedCount[region]; });
+    var remainingEmpty = emptyIndices.length;
+
+    // First give each selected region without a fixed day at least 1 day while empty slots remain.
+    pool.forEach(function (region) {
+      if (!remainingEmpty) return;
+      if (targets[region] === 0) {
+        targets[region] += 1;
+        remainingEmpty -= 1;
+      }
+    });
+
+    // Distribute remaining days across the pool by mustVisit / favorite / place density.
+    while (remainingEmpty > 0) {
+      pool.sort(function (left, right) {
+        var scoreLeft = (mustByRegion[left] * 4 + favByRegion[left] * 2 + 1) / (targets[left] + 1);
+        var scoreRight = (mustByRegion[right] * 4 + favByRegion[right] * 2 + 1) / (targets[right] + 1);
+        if (scoreRight !== scoreLeft) return scoreRight - scoreLeft;
+        return REGION_ORDER.indexOf(left) - REGION_ORDER.indexOf(right);
+      });
+      targets[pool[0]] += 1;
+      remainingEmpty -= 1;
     }
+
+    var assigned = Object.assign({}, fixedCount);
     emptyIndices.forEach(function (index) {
-      var dalatDeficit = targets.dalat - fixedCount.dalat;
-      var vungDeficit = targets['vung-tau'] - fixedCount['vung-tau'];
-      var region = dalatDeficit >= vungDeficit ? 'dalat' : 'vung-tau';
-      result[index] = region;
-      fixedCount[region] += 1;
+      var candidate = pool.find(function (region) { return (targets[region] - assigned[region]) > 0; }) || pool[0];
+      result[index] = candidate;
+      assigned[candidate] += 1;
     });
     return result;
   }
@@ -271,7 +329,7 @@
       return destinationId === 'both' || regionOf(place) === destinationId || isMust || selected.has(key);
     });
     var eligibleByKey = new Map(candidatePlaces.map(function (place) { return [keyOf(place), place]; }));
-    var assignments = initialRegions(states, destinationId, candidatePlaces, mandatoryKeys, fixedDays, { interests: interests });
+    var assignments = initialRegions(states, destinationId, candidatePlaces, mandatoryKeys, fixedDays, { interests: interests, favorites: favorites });
     states.forEach(function (day, index) { if (!day.regionId && assignments[index]) day.regionId = assignments[index]; });
     var hasBudget = input.budgetPerPerson !== null && input.budgetPerPerson !== undefined && input.budgetPerPerson !== '';
     var options = {

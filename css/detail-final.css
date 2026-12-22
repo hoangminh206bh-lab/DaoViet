@@ -180,3 +180,28 @@
   .dv-final-detail :is(.dv-detail-hero .hero-image, .dv-detail-hero #detail-media) { grid-row: auto; }
   .dv-final-detail .dv-detail-image img { max-height: min(62vh, 460px); }
 }
+
+/* A source link occupies the photo slot when republication rights are unclear. */
+.dv-photo-reference, #detail-photo-reference:not([hidden]) {
+  align-self: center;
+  min-width: 0;
+  padding: clamp(20px, 3vw, 38px);
+  margin: 0;
+  border: 1px solid #77839f;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #1d2944, #11192f);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.dv-photo-ref-label { color: #f7d78c; font-size: .94rem; font-weight: 600; }
+:is(.dv-photo-reference, #detail-photo-reference) a {
+  display: block;
+  min-height: 44px;
+  margin-top: 12px;
+  color: #f4f6ff;
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+  text-decoration-color: #90a4c7;
+  text-underline-offset: .23em;
+}
+:is(.dv-photo-reference, #detail-photo-reference) a::after { content: ' ↗'; color: #f7d78c; }
+:is(.dv-photo-reference, #detail-photo-reference) a:focus-visible { outline: 3px solid #f7d78c; outline-offset: 5px; }
