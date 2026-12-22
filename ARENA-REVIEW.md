@@ -1,0 +1,2 @@
+# Archive reference
+Arena GPT-6 Luna Max, 23 Dec 2026 (Vietnam). Independent preview; not a release. Tested two selections and import into day 1, mobile planner. All 53 downloaded source files preserved including 12 image assets and lockfile. Data, image rights and routes require independent audit. No deploy workflow included. Original conversation: https://arena.ai/c/01a29e85-ebc5-71a6-bf70-cddcf1cfdc86
