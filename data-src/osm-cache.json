@@ -1,0 +1,432 @@
+{
+ "pho-co-ha-noi": null,
+ "lang-gom-bat-trang": null,
+ "cho-dong-xuan": {
+  "lat": 21.0382556,
+  "lng": 105.849671,
+  "osm": "way/1212230635",
+  "name": "Chợ Đồng Xuân",
+  "cls": "amenity:marketplace",
+  "km": 1
+ },
+ "ban-cat-cat": {
+  "lat": 22.5460748,
+  "lng": 103.364883,
+  "osm": "node/6720352113",
+  "name": "Bản Phai Cát",
+  "cls": "place:village",
+  "km": 55
+ },
+ "thung-lung-muong-hoa": null,
+ "nha-tho-da-sapa": null,
+ "tam-coc": {
+  "lat": 20.2163426,
+  "lng": 105.937457,
+  "osm": "node/4567308091",
+  "name": "Tam Cốc -Bích Động",
+  "cls": "tourism:attraction",
+  "km": 5
+ },
+ "co-do-hoa-lu": {
+  "lat": 20.283483,
+  "lng": 105.8995986,
+  "osm": "way/1362974362",
+  "name": "Cố đô Hoa Lư",
+  "cls": "tourism:attraction",
+  "km": 8
+ },
+ "khu-bao-ton-van-long": null,
+ "dao-ti-top": null,
+ "lang-chai-cua-van": null,
+ "doi-che-trai-tim": {
+  "lat": 20.8908694,
+  "lng": 104.686543,
+  "osm": "node/6888754586",
+  "name": "Đồi Chè Trái Tim",
+  "cls": "tourism:viewpoint",
+  "km": 7
+ },
+ "cau-kinh-bach-long": {
+  "lat": 20.8493845,
+  "lng": 104.5697494,
+  "osm": "way/1497497881",
+  "name": "Cầu kính Bạch Long",
+  "cls": "highway:footway",
+  "km": 7
+ },
+ "rung-thong-ban-ang": {
+  "lat": 20.8291258,
+  "lng": 104.6289091,
+  "osm": "node/14491584215",
+  "name": "Rừng Thông Bản Áng",
+  "cls": "tourism:attraction",
+  "km": 3
+ },
+ "ban-lac": {
+  "lat": 20.6512272,
+  "lng": 105.0717114,
+  "osm": "node/3778314444",
+  "name": "Bản Lác",
+  "cls": "place:hamlet",
+  "km": 2
+ },
+ "ban-pom-coong": null,
+ "thung-lung-mai-chau": null,
+ "vuon-quoc-gia-cat-ba": {
+  "lat": 20.8063272,
+  "lng": 107.0383362,
+  "osm": "relation/15979700",
+  "name": "Vườn quốc gia Cát Bà",
+  "cls": "boundary:national_park",
+  "km": 4
+ },
+ "phao-dai-than-cong": null,
+ "ruong-bac-thang-mu-cang-chai": null,
+ "doi-mam-xoi": null,
+ "lang-co": null,
+ "cau-rong": {
+  "lat": 16.0611682,
+  "lng": 108.2278968,
+  "osm": "way/694831926",
+  "name": "Cầu Rồng",
+  "cls": "man_made:bridge",
+  "km": 3
+ },
+ "ngu-hanh-son": {
+  "lat": 16.00402,
+  "lng": 108.2627745,
+  "osm": "relation/8552348",
+  "name": "Ngũ Hành Sơn",
+  "cls": "natural:wood",
+  "km": 9
+ },
+ "nha-tho-con-ga": {
+  "lat": 16.0666827,
+  "lng": 108.2230584,
+  "osm": "way/404714309",
+  "name": "Nhà thờ Chính tòa Đà Nẵng",
+  "cls": "amenity:place_of_worship",
+  "km": 3
+ },
+ "rung-dua-bay-mau": {
+  "lat": 15.8855608,
+  "lng": 108.3678833,
+  "osm": "way/255701731",
+  "name": "Đường Rừng Dừa Bảy Mẫu",
+  "cls": "highway:tertiary",
+  "km": 3
+ },
+ "lang-gom-thanh-ha": null,
+ "lang-rau-tra-que": null,
+ "bien-an-bang": null,
+ "dong-phong-nha": null,
+ "hang-en": {
+  "lat": 17.4348771,
+  "lng": 106.2997788,
+  "osm": "node/6358064546",
+  "name": "Hang Én",
+  "cls": "natural:cave_entrance",
+  "km": 17
+ },
+ "song-chay-hang-toi": null,
+ "ky-co": {
+  "lat": 13.8501214,
+  "lng": 109.2923346,
+  "osm": "node/3619562896",
+  "name": "Kỳ Co",
+  "cls": "natural:beach",
+  "km": 11
+ },
+ "eo-gio": {
+  "lat": 13.8848604,
+  "lng": 109.2919889,
+  "osm": "node/6339512329",
+  "name": "Eo Gio",
+  "cls": "shop:ticket",
+  "km": 14
+ },
+ "thap-doi": {
+  "lat": 13.7862534,
+  "lng": 109.2110825,
+  "osm": "node/1534828632",
+  "name": "Tháp Đôi",
+  "cls": "historic:ruins",
+  "km": 2
+ },
+ "thap-banh-it": {
+  "lat": 13.8682306,
+  "lng": 109.1355971,
+  "osm": "node/14500699369",
+  "name": "Tháp Bánh Ít",
+  "cls": "historic:ruins",
+  "km": 14
+ },
+ "hon-kho": {
+  "lat": 13.7644024,
+  "lng": 109.2993139,
+  "osm": "way/186491956",
+  "name": "Hòn Khô",
+  "cls": "place:islet",
+  "km": 8
+ },
+ "bai-xep": {
+  "lat": 13.1906362,
+  "lng": 109.302014,
+  "osm": "node/4172081938",
+  "name": "Bãi Xép",
+  "cls": "tourism:attraction",
+  "km": 25
+ },
+ "chua-long-son": {
+  "lat": 12.2513064,
+  "lng": 109.1806381,
+  "osm": "way/196896036",
+  "name": "Chùa Long Sơn",
+  "cls": "amenity:place_of_worship",
+  "km": 2
+ },
+ "nha-tho-nui": {
+  "lat": 12.2467333,
+  "lng": 109.188137,
+  "osm": "way/162818208",
+  "name": "Nhà thờ Chính tòa Nha Trang",
+  "cls": "amenity:place_of_worship",
+  "km": 1
+ },
+ "hon-chong": {
+  "lat": 12.2726524,
+  "lng": 109.2063781,
+  "osm": "way/792392852",
+  "name": "Hòn Chồng",
+  "cls": "natural:bare_rock",
+  "km": 4
+ },
+ "hon-mun": null,
+ "bao-tang-the-gioi-ca-phe": {
+  "lat": 12.6908584,
+  "lng": 108.0445203,
+  "osm": "way/1545026830",
+  "name": "Bảo tàng Thế giới Cà phê",
+  "cls": "tourism:museum",
+  "km": 3
+ },
+ "ho-lak": {
+  "lat": 12.4232112,
+  "lng": 108.1776243,
+  "osm": "relation/7074662",
+  "name": "Hồ Lắk",
+  "cls": "water:lake",
+  "km": 31
+ },
+ "buon-don": {
+  "lat": 12.7733151,
+  "lng": 107.9460244,
+  "osm": "node/8301731620",
+  "name": "QT Tấn Phúc ( Đinh Thị Gian ) thôn 1, xã Tân Hoà.Buôn Đôn",
+  "cls": "amenity:pharmacy",
+  "km": 15
+ },
+ "nha-day-buon-ma-thuot": {
+  "lat": 12.6769539,
+  "lng": 108.0465393,
+  "osm": "node/1730268393",
+  "name": "Di Tích Lịch Sử Nhà Đày Buôn Ma Thuộc",
+  "cls": "historic:memorial",
+  "km": 1
+ },
+ "hon-rom": {
+  "lat": 10.9549065,
+  "lng": 108.3352589,
+  "osm": "node/11542212858",
+  "name": "Hòn Rơm",
+  "cls": "natural:peak",
+  "km": 6
+ },
+ "cong-to-vo": {
+  "lat": 15.389188,
+  "lng": 109.099072,
+  "osm": "node/14475234922",
+  "name": "Cổng Tò Vò",
+  "cls": "natural:arch",
+  "km": 2
+ },
+ "chua-hang-ly-son": null,
+ "nui-thoi-loi": null,
+ "hang-cau": null,
+ "dao-be": null,
+ "cho-noi-cai-rang": {
+  "lat": 10.0023957,
+  "lng": 105.7443925,
+  "osm": "way/1455066447",
+  "name": "Chợ nổi Cái Răng",
+  "cls": "amenity:marketplace",
+  "km": 5
+ },
+ "ben-ninh-kieu": {
+  "lat": 10.0315282,
+  "lng": 105.7875681,
+  "osm": "node/4547623589",
+  "name": "Khu ăn uống chợ đêm bến Ninh Kiều",
+  "cls": "amenity:marketplace",
+  "km": 5
+ },
+ "nha-co-binh-thuy": {
+  "lat": 10.066996,
+  "lng": 105.7496309,
+  "osm": "node/1797968016",
+  "name": "Nhà cổ Bình Thủy",
+  "cls": "historic:archaeological_site",
+  "km": 2
+ },
+ "vuon-co-bang-lang": null,
+ "cho-noi-phong-dien": {
+  "lat": 9.9937435,
+  "lng": 105.6677136,
+  "osm": "node/3867250436",
+  "name": "Chợ nổi Phong Điền",
+  "cls": "amenity:marketplace",
+  "km": 10
+ },
+ "thien-vien-truc-lam-phuong-nam": {
+  "lat": 9.9905362,
+  "lng": 105.7047189,
+  "osm": "node/11920014768",
+  "name": "Thiền viện Trúc Lâm Phương Nam",
+  "cls": "highway:bus_stop",
+  "km": 8
+ },
+ "lang-keo-dua": null,
+ "san-chim-vam-ho": {
+  "lat": 10.1643497,
+  "lng": 106.6150857,
+  "osm": "relation/17275931",
+  "name": "Sân chim Vàm Hồ",
+  "cls": "leisure:nature_reserve",
+  "km": 28
+ },
+ "khu-di-tich-nguyen-dinh-chieu": null,
+ "mieu-ba-chua-xu": {
+  "lat": 10.6821149,
+  "lng": 105.0801686,
+  "osm": "way/1159104301",
+  "name": "Miếu Bà Chúa Xứ",
+  "cls": "amenity:place_of_worship",
+  "km": 4
+ },
+ "nui-sam": {
+  "lat": 10.6758122,
+  "lng": 105.0769105,
+  "osm": "way/582186971",
+  "name": "Núi Sam",
+  "cls": "natural:wood",
+  "km": 5
+ },
+ "chua-tay-an": {
+  "lat": 10.6811524,
+  "lng": 105.0809482,
+  "osm": "way/1159104319",
+  "name": "Chùa Tây An",
+  "cls": "landuse:religious",
+  "km": 4
+ },
+ "lang-thoai-ngoc-hau": {
+  "lat": 10.6818334,
+  "lng": 105.0791369,
+  "osm": "way/1159104308",
+  "name": "Lăng Thoại Ngọc Hầu",
+  "cls": "landuse:religious",
+  "km": 5
+ },
+ "cap-treo-hon-thom": {
+  "lat": 9.9920077,
+  "lng": 104.0124425,
+  "osm": "way/547376982",
+  "name": "Cáp treo Hòn Thơm",
+  "cls": "aerialway:gondola",
+  "km": 33
+ },
+ "lang-chai-ham-ninh": null,
+ "vuon-quoc-gia-phu-quoc": {
+  "lat": 10.3643268,
+  "lng": 103.9917269,
+  "osm": "node/10736277208",
+  "name": "Điểm Tạp Trung Tham Quan Vườn quốc gia Phú Quốc",
+  "cls": "tourism:attraction",
+  "km": 8
+ },
+ "bai-khem": {
+  "lat": 10.0357738,
+  "lng": 104.030634,
+  "osm": "way/152288136",
+  "name": "Bãi Khem",
+  "cls": "natural:beach",
+  "km": 29
+ },
+ "suoi-tranh": {
+  "lat": 10.1837812,
+  "lng": 104.0153429,
+  "osm": "node/357411250",
+  "name": "Suối Tranh",
+  "cls": "waterway:waterfall",
+  "km": 12
+ },
+ "nha-tu-con-dao": null,
+ "nghia-trang-hang-duong": {
+  "lat": 8.6926506,
+  "lng": 106.6141994,
+  "osm": "way/751256733",
+  "name": "Nhà quản Trang - Nghĩa trang hàng dương",
+  "cls": "building:yes",
+  "km": 1
+ },
+ "bai-dam-trau": {
+  "lat": 8.7327538,
+  "lng": 106.6233174,
+  "osm": "node/13387807084",
+  "name": "Bãi Đầm Trầu",
+  "cls": "highway:bus_stop",
+  "km": 5
+ },
+ "vuon-quoc-gia-con-dao": {
+  "lat": 8.6691065,
+  "lng": 106.6879299,
+  "osm": "relation/7144054",
+  "name": "Vườn quốc gia Côn Đảo",
+  "cls": "boundary:national_park",
+  "km": 9
+ },
+ "chua-nui-mot": null,
+ "toa-thanh-cao-dai": null,
+ "ho-dau-tieng": {
+  "lat": 11.459395,
+  "lng": 106.3849837,
+  "osm": "relation/1079082",
+  "name": "Hồ Dầu Tiếng",
+  "cls": "water:reservoir",
+  "km": 35
+ },
+ "vuon-quoc-gia-lo-go-xa-mat": {
+  "lat": 11.5909501,
+  "lng": 105.8859374,
+  "osm": "relation/7145523",
+  "name": "Vườn quốc gia Lò Gò - Xa Mát",
+  "cls": "boundary:national_park",
+  "km": 39
+ },
+ "khu-du-lich-buu-long": {
+  "lat": 10.9629837,
+  "lng": 106.7936911,
+  "osm": "way/972604563",
+  "name": "Khu du lịch Bửu Long",
+  "cls": "leisure:park",
+  "km": 3
+ },
+ "ho-tri-an": {
+  "lat": 11.18006,
+  "lng": 107.1527297,
+  "osm": "relation/1079086",
+  "name": "Hồ Trị An",
+  "cls": "water:reservoir",
+  "km": 44
+ }
+}
