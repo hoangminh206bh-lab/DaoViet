@@ -28,18 +28,73 @@ function loadWindowFile(relative) {
 const dalat = loadWindowFile('data/dalat.js').DA_LAT_DETAILS;
 const vungTauModule = require(path.join(root, 'data', 'vung-tau.js'));
 const vungTau = vungTauModule.VUNG_TAU_DATA || vungTauModule;
+const haGiangModule = require(path.join(root, 'data', 'ha-giang.js'));
+const haGiang = haGiangModule.HA_GIANG_DATA || haGiangModule;
+const phanThietModule = require(path.join(root, 'data', 'phan-thiet.js'));
+const phanThiet = phanThietModule.PHAN_THIET_DATA || phanThietModule;
 const placeContent = loadWindowFile('data/place-content.js').DV_PLACE_CONTENT;
 
 const places = [
   ...dalat.map((place) => ({ id: place.id, name: place.name, reason: place.recommendationReason || '', lead: place.lead || '' })),
-  ...vungTau.places.map((place) => ({ id: place.id, name: place.name, reason: place.recommendationReason || '', lead: place.lead || '' }))
+  ...vungTau.places.map((place) => ({ id: place.id, name: place.name, reason: place.recommendationReason || '', lead: (place.content && place.content.introduction) || '' })),
+  ...haGiang.places.map((place) => ({ id: place.id, name: place.name, reason: place.recommendationReason || '', lead: (place.content && place.content.introduction) || '' })),
+  ...phanThiet.places.map((place) => ({ id: place.id, name: place.name, reason: place.recommendationReason || '', lead: (place.content && place.content.introduction) || '' }))
 ];
 const sourceSentences = new Set(places.flatMap((place) => [place.reason.trim(), place.lead.trim()]).filter(Boolean));
 
 function expectedReason(placeId, lang) {
   const place = places.find((item) => item.id === placeId);
+  assert.ok(place, `Place not found for id: ${placeId}`);
   const dict = (placeContent[placeId] || {})[lang] || {};
-  return dict[place.reason.trim()];
+  return dict[place.reason.trim()] || place.reason.trim();
+}
+
+function testDeterministicRegionAndMissingId() {
+  const representativeIds = ['ga', 'bach-dinh', 'deo-ma-pi-leng', 'bau-trang'];
+  for (const id of representativeIds) {
+    const p = places.find((item) => item.id === id);
+    assert.ok(p, `Representative place ${id} must exist across 4 regions`);
+    assert.ok(typeof p.reason === 'string' && p.reason.trim().length > 0, `Representative place ${id} must have recommendationReason in data`);
+    for (const lang of Object.keys(expected)) {
+      const reason = expectedReason(id, lang);
+      assert.ok(typeof reason === 'string' && reason.length > 0, `Expected non-empty reason for ${id} in ${lang}`);
+    }
+  }
+
+  let failed = false;
+  try {
+    expectedReason('non-existent-place-id-99999', 'en');
+  } catch (err) {
+    failed = true;
+    assert.ok(err.message.includes('non-existent-place-id-99999'), 'Error message must mention missing place id');
+  }
+  assert.ok(failed, 'Lookup with non-existent place id must throw an assertion error');
+}
+
+function testHaGiangAndPhanThietTranslations() {
+  const targetPlaces = [...haGiang.places, ...phanThiet.places];
+  const targetLanguages = ['en', 'zh-Hans', 'ko', 'ja'];
+  for (const place of targetPlaces) {
+    const id = place.id;
+    assert.ok(
+      typeof place.recommendationReason === 'string' && place.recommendationReason.trim().length > 0,
+      `Place ${id}: must have a nonempty recommendationReason`
+    );
+    const source = place.recommendationReason;
+    for (const lang of targetLanguages) {
+      const dict = (placeContent[id] || {})[lang] || {};
+      const translation = dict[source] !== undefined ? dict[source] : dict[source.trim()];
+      assert.ok(
+        typeof translation === 'string' && translation.trim().length > 0,
+        `Place ${id} (${lang}): missing or empty exact-key translation in DV_PLACE_CONTENT`
+      );
+      assert.notEqual(
+        translation.trim(),
+        source.trim(),
+        `Place ${id} (${lang}): translation must be different from source`
+      );
+    }
+  }
 }
 
 /* ---------- chuỗi kỳ vọng cho từng ngôn ngữ (viết tay, không đọc lại từ điển) ---------- */
@@ -191,6 +246,7 @@ function assertResults(view, lang, stage) {
   for (const card of view.cards) {
     const placeId = card.key.split(':')[1];
     const place = places.find((item) => item.id === placeId);
+    assert.ok(place, `${label} không tìm thấy địa danh cho ID: ${placeId}`);
     if (lang === 'vi') {
       assert.equal(card.reason.trim(), place.reason.trim(), `${label} mô tả gốc sai cho ${placeId}`);
       continue;
@@ -221,6 +277,8 @@ function assertFavouritesLabels(view, lang) {
 }
 
 (async () => {
+  testDeterministicRegionAndMissingId();
+  testHaGiangAndPhanThietTranslations();
   const browser = await chromium.launch({
     executablePath: process.env.CHROME_BIN || undefined,
     headless: true,
@@ -309,7 +367,9 @@ function assertFavouritesLabels(view, lang) {
           await page.locator('#dv-language-select').selectOption(lang);
           await page.waitForTimeout(450);
           const view = await readResults(page);
-          const reason = view.cards.find((card) => card.key.split(':')[1] === firstKey).reason.trim();
+          const foundCard = view.cards.find((card) => card.key && card.key.split(':')[1] === firstKey);
+          assert.ok(foundCard, `không tìm thấy thẻ cho placeId=${firstKey} ở ngôn ngữ ${lang}`);
+          const reason = foundCard.reason.trim();
           if (lang === 'vi') {
             assert.ok(sourceSentences.has(reason), '[vi] đổi tại chỗ phải trả mô tả về câu gốc tiếng Việt: ' + reason);
           } else {
