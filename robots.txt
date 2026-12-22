@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://hoangminh206bh-lab.github.io/DaoViet/sitemap.xml
