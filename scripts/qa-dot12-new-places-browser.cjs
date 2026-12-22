@@ -151,7 +151,7 @@ const places = IDS.map(id => {
         }
         await page.goto(new URL('index.html?lang=vi', base).href, { waitUntil: 'load' });
         const heroCount = await page.evaluate(() => document.getElementById('hero-place-count')?.textContent.trim());
-        assert.equal(heroCount, '39', `trang chủ ghi tổng 39 địa danh @${width}`);
+        assert.equal(heroCount, '77', `trang chủ ghi tổng 77 địa danh @${width}`);
         const regionMeta = await page.evaluate(() => [...document.querySelectorAll('.journey-meta')].map(node => node.textContent.trim()));
         assert(regionMeta.includes('16 địa danh · 5 nhóm trải nghiệm'), `trang chủ ghi Vũng Tàu 16 địa danh @${width}`);
         assert(regionMeta.includes('23 địa danh · 4 nhóm trải nghiệm'), `trang chủ ghi Đà Lạt 23 địa danh @${width}`);
