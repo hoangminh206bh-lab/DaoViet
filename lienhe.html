@@ -21,27 +21,27 @@
   <main id="main" tabindex="-1">
     <section class="page-head">
       <div class="wrap">
-        <p class="eyebrow text-seal">KẾT NỐI VỚI DẠO VIỆT</p>
-        <h1 id="contact-title" class="page-title">Liên hệ với Dạo Việt</h1>
-        <p class="text-ink-2" style="margin-top:10px;max-width:600px;">Có góp ý về địa danh, báo lỗi website hoặc muốn phản ánh về hình ảnh &amp; bản quyền? Gửi tin nhắn trực tiếp cho Dạo Việt tại đây.</p>
+        <p class="eyebrow text-seal" data-ct="ct.kicker">KẾT NỐI VỚI DẠO VIỆT</p>
+        <h1 id="contact-title" class="page-title" data-ct="ct.title">Liên hệ với Dạo Việt</h1>
+        <p class="text-ink-2" style="margin-top:10px;max-width:600px;" data-ct="ct.lead">Có góp ý về địa danh, báo lỗi website hoặc muốn phản ánh về hình ảnh &amp; bản quyền? Gửi tin nhắn trực tiếp cho Dạo Việt tại đây.</p>
       </div>
     </section>
 
     <section class="wrap contact-grid" id="hinh-anh" aria-labelledby="contact-title">
       <div style="display:flex;flex-direction:column;gap:20px;">
         <div class="planner-day" style="margin:0;">
-          <p class="eyebrow text-seal">Về dự án</p>
-          <p class="font-display" style="font-size:1.65rem;margin-top:6px;">Dạo Việt — Đi chậm, nhìn kỹ</p>
-          <p class="text-ink-2" style="margin-top:10px;font-size:.94rem;">
+          <p class="eyebrow text-seal" data-ct="ct.about.k">Về dự án</p>
+          <p class="font-display" style="font-size:1.65rem;margin-top:6px;" data-ct="ct.about.t">Dạo Việt — Đi chậm, nhìn kỹ</p>
+          <p id="ct-about-desc" class="text-ink-2" style="margin-top:10px;font-size:.94rem;">
             Dự án giới thiệu du lịch Việt Nam với 244 địa danh thuộc 31 vùng đất, xây dựng thuần HTML, CSS và JavaScript.
           </p>
           <ul style="margin-top:16px;display:flex;flex-direction:column;gap:8px;font-size:.9rem;">
-            <li><strong>Tác giả:</strong> Hoàng Văn Minh</li>
-            <li><strong>Ghi công ảnh:</strong> <a href="./ghi-cong.html">Xem trang Nguồn dữ liệu &amp; ghi công</a></li>
+            <li><strong data-ct="ct.author.k">Tác giả</strong>: Hoàng Văn Minh</li>
+            <li><strong data-ct="ct.credits.k">Ghi công ảnh</strong>: <a href="./ghi-cong.html" data-ct="ct.credits.link">Xem trang Nguồn dữ liệu &amp; ghi công</a></li>
           </ul>
         </div>
 
-        <div class="notice">
+        <div class="notice" data-ct="ct.privacy">
           Thông tin bạn cung cấp chỉ được dùng để tiếp nhận và phản hồi góp ý. Vui lòng không gửi mật khẩu hoặc dữ liệu nhạy cảm.
         </div>
       </div>
@@ -49,59 +49,77 @@
       <div class="contact-card">
         <form id="contact-form" method="post" novalidate style="display:flex;flex-direction:column;gap:16px;">
           <div class="contact-honeypot" aria-hidden="true">
-            <label for="contact-website">Để trống mục này</label>
+            <label for="contact-website">Leave empty</label>
             <input id="contact-website" type="text" name="contact_website" tabindex="-1" autocomplete="off" />
           </div>
 
           <div style="display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));">
             <label>
-              <span class="eyebrow text-mute">Họ và tên <span aria-hidden="true">*</span></span>
-              <input id="contact-name" class="field" style="margin-top:6px;" type="text" name="name" autocomplete="name" maxlength="120" required placeholder="Tên của bạn" />
+              <span class="eyebrow text-mute"><span data-ct="ct.name">Họ và tên</span> <span aria-hidden="true">*</span></span>
+              <input id="contact-name" class="field" style="margin-top:6px;" type="text" name="name" autocomplete="name" maxlength="120" required placeholder="Tên của bạn" data-ct-ph="ct.name.ph" />
             </label>
             <label>
-              <span class="eyebrow text-mute">Email <span aria-hidden="true">*</span></span>
-              <input id="contact-email" class="field" style="margin-top:6px;" type="email" name="email" autocomplete="email" maxlength="200" required placeholder="ban@example.com" />
+              <span class="eyebrow text-mute"><span data-ct="ct.email">Email</span> <span aria-hidden="true">*</span></span>
+              <input id="contact-email" class="field" style="margin-top:6px;" type="email" name="email" autocomplete="email" maxlength="200" required placeholder="ban@example.com" data-ct-ph="ct.email.ph" />
             </label>
           </div>
 
           <label>
-            <span class="eyebrow text-mute">Bạn muốn liên hệ về việc gì? <span aria-hidden="true">*</span></span>
+            <span class="eyebrow text-mute"><span data-ct="ct.topic">Bạn muốn liên hệ về việc gì?</span> <span aria-hidden="true">*</span></span>
             <select id="contact-type" class="field" style="margin-top:6px;" name="title" required>
-              <option value="">Chọn một nội dung</option>
-              <option value="Góp ý nội dung">Góp ý nội dung</option>
-              <option value="Báo lỗi website">Báo lỗi website</option>
-              <option value="Thông tin địa danh">Thông tin địa danh</option>
-              <option value="Hình ảnh và bản quyền">Hình ảnh / ghi công / yêu cầu gỡ ảnh</option>
-              <option value="Khác">Khác</option>
+              <option value="" data-ct="ct.topic.0">Chọn một nội dung</option>
+              <option value="Góp ý nội dung" data-ct="ct.topic.1">Góp ý nội dung</option>
+              <option value="Báo lỗi website" data-ct="ct.topic.2">Báo lỗi website</option>
+              <option value="Thông tin địa danh" data-ct="ct.topic.3">Thông tin địa danh</option>
+              <option value="Hình ảnh và bản quyền" data-ct="ct.topic.4">Hình ảnh / ghi công / yêu cầu gỡ ảnh</option>
+              <option value="Khác" data-ct="ct.topic.5">Khác</option>
             </select>
           </label>
 
           <label>
-            <span class="eyebrow text-mute">Nội dung <span aria-hidden="true">*</span></span>
-            <textarea id="contact-message" class="field" style="margin-top:6px;" name="message" rows="6" maxlength="5000" required placeholder="Viết nội dung bạn muốn gửi. Nếu báo lỗi hoặc phản ánh hình ảnh, hãy ghi tên trang, vị trí liên quan và lý do."></textarea>
+            <span class="eyebrow text-mute"><span data-ct="ct.msg">Nội dung</span> <span aria-hidden="true">*</span></span>
+            <textarea id="contact-message" class="field" style="margin-top:6px;" name="message" rows="6" maxlength="5000" required placeholder="Viết nội dung bạn muốn gửi. Nếu báo lỗi hoặc phản ánh hình ảnh, hãy ghi tên trang, vị trí liên quan và lý do." data-ct-ph="ct.msg.ph"></textarea>
           </label>
 
           <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;">
             <button id="contact-submit" class="btn btn-solid" type="submit" disabled>
-              <span id="contact-submit-label">Gửi phản hồi</span> <span aria-hidden="true">→</span>
+              <span id="contact-submit-label" data-ct="ct.send">Gửi phản hồi</span> <span aria-hidden="true">→</span>
             </button>
           </div>
 
           <p id="contact-status" role="status" aria-live="polite" aria-atomic="true" style="font-size:.9rem;min-height:1.4em;color:var(--seal);"></p>
           <div id="contact-fallback" style="display:none;flex-wrap:wrap;gap:10px;align-items:center;">
-            <button id="contact-copy" type="button" class="btn btn-sm">Sao chép nội dung để gửi lại</button>
+            <button id="contact-copy" type="button" class="btn btn-sm" data-ct="ct.copy">Sao chép nội dung để gửi lại</button>
           </div>
         </form>
-        <p id="contact-note" class="text-mute" style="margin-top:10px;font-size:.82rem;">Nếu trình duyệt ngoại tuyến hoặc không kết nối được dịch vụ gửi thư, hệ thống sẽ báo rõ trạng thái thực tế.</p>
-        <noscript><p class="notice notice-warn">Biểu mẫu cần bật JavaScript để gửi phản hồi.</p></noscript>
+        <p id="contact-note" class="text-mute" style="margin-top:10px;font-size:.82rem;" data-ct="ct.note">Nếu trình duyệt ngoại tuyến hoặc không kết nối được dịch vụ gửi thư, hệ thống sẽ báo rõ trạng thái thực tế.</p>
+        <noscript><p class="notice notice-warn">JavaScript is required to submit this contact form.</p></noscript>
       </div>
     </section>
   </main>
 
   <script type="module">
-    import { loadCoreData } from "./js/app/data.js";
-    import { initShell } from "./js/app/shell.js";
-    loadCoreData().finally(() => initShell({ active: "contact", hideDock: true }));
+    import { PLACES, REGIONS, loadCoreData } from "./js/app/data.js";
+    import { initShell, t } from "./js/app/shell.js";
+
+    function applyContactLang() {
+      document.title = `${t("ct.title")} — Dạo Việt`;
+      document.querySelectorAll("[data-ct]").forEach((el) => {
+        el.textContent = t(el.dataset.ct);
+      });
+      document.querySelectorAll("[data-ct-ph]").forEach((el) => {
+        el.placeholder = t(el.dataset.ctPh);
+      });
+      const aboutDesc = document.getElementById("ct-about-desc");
+      if (aboutDesc) {
+        aboutDesc.textContent = t("ct.about.d", { p: PLACES.length || 244, r: REGIONS.length || 31 });
+      }
+    }
+
+    loadCoreData().finally(() => {
+      initShell({ active: "contact", hideDock: true, onLangChange: applyContactLang });
+      applyContactLang();
+    });
   </script>
 </body>
 </html>

@@ -11,15 +11,17 @@ const params = new URLSearchParams(location.search);
 const placeId = params.get("id") || "deo-ma-pi-leng";
 let miniMap = null;
 
-function figureHtml(c, tint) {
-  const capText = `${c.caption ? c.caption + " · " : ""}${t("photo")}: ${c.author || "—"} · ${c.license || ""}`;
+function figureHtml(c, tint, full, lang) {
+  const cap = c.caption ? tx(c.caption, full, lang) : "";
+  const alt = c.alt ? tx(c.alt, full, lang) : cap;
+  const capText = `${cap ? cap + " · " : ""}${t("photo")}: ${c.author || "—"} · ${c.license || ""}`;
   return `
     <figure style="margin-block:32px;">
       <button type="button" data-action="lightbox" data-src="./img/${esc(c.file)}" data-cap="${esc(capText)}" style="display:block;width:100%;border-radius:10px;overflow:hidden;cursor:zoom-in;" aria-label="${esc(t("lightbox.open"))}">
-        ${imgHtml(`./img/${c.file}`, c.alt || c.caption || "", { cls: "mask-reveal", tint, style: `aspect-ratio:${c.w || 4}/${c.h || 3};` })}
+        ${imgHtml(`./img/${c.file}`, alt || "", { cls: "mask-reveal", tint, style: `aspect-ratio:${c.w || 4}/${c.h || 3};` })}
       </button>
       <figcaption class="text-mute" style="margin-top:8px;font-size:.78rem;">
-        ${c.caption ? `<span>${esc(c.caption)} </span>` : ""}
+        ${cap ? `<span>${esc(cap)} </span>` : ""}
         ${esc(t("photo"))}: ${esc(c.author || "—")} · ${c.licenseUrl ? `<a href="${esc(c.licenseUrl)}" target="_blank" rel="noreferrer">${esc(c.license)}</a>` : esc(c.license || "")}
         ${c.sourceUrl ? ` · <a href="${esc(c.sourceUrl)}" target="_blank" rel="noreferrer">${esc(t("source"))}</a>` : ""}
       </figcaption>
@@ -64,7 +66,7 @@ function renderPage() {
         <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.78) 0%,rgba(0,0,0,.1) 50%,rgba(0,0,0,.46) 100%);"></div>
         ${!p.img ? `<div style="position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:rgba(255,255,255,.82);font-size:.9rem;">${esc(t("stage.noimg"))}</div>` : ""}
         <div class="wrap" style="position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:36px;">
-          <p id="dt-kicker" class="eyebrow" style="color:rgba(255,255,255,.86);">${esc(groupName(p.r, p.g) || regionName(r, lang))}</p>
+          <p id="dt-kicker" class="eyebrow" style="color:rgba(255,255,255,.86);">${esc((lang === "vi" && groupName(p.r, p.g)) || regionName(r, lang))}</p>
           <h1 class="font-display balance" style="margin-top:8px;font-weight:300;font-size:clamp(2.4rem,8vw,6.4rem);line-height:.95;letter-spacing:-.02em;">${esc(placeName(p, lang))}</h1>
           <p id="dt-sub" style="margin-top:10px;max-width:640px;font-size:1.05rem;color:rgba(255,255,255,.9);"></p>
           <p id="dt-credit" style="margin-top:10px;font-size:11.5px;color:rgba(255,255,255,.74);"></p>
@@ -184,7 +186,7 @@ function renderPage() {
 
   // Load full place JSON
   loadPlace(p.id).then((full) => {
-    if (full.kicker) document.getElementById("dt-kicker").textContent = full.kicker;
+    if (full.kicker && lang === "vi") document.getElementById("dt-kicker").textContent = full.kicker;
     if (full.subtitle && lang === "vi") document.getElementById("dt-sub").textContent = full.subtitle;
     if (full.image) {
       document.getElementById("dt-credit").innerHTML = `${esc(t("photo"))}: ${esc(full.image.author || "—")} · ${esc(full.image.license || "")}` +
@@ -200,7 +202,7 @@ function renderPage() {
       <dt class="text-mute">${esc(t("ticket"))}</dt>
       <dd>${tk ? `${tk.amount && !tk.unverified ? `<strong>${esc(fmtMoney(tk.amount, lang))} </strong>` : ""}${tk.unverified ? `<span style="background:#fef3c7;color:#78350f;padding:1px 6px;border-radius:4px;font-size:.75rem;margin-right:4px;">${esc(t("unverified"))}</span>` : ""}${esc(tx(tk.text, full, lang))}` : esc(t("na"))}</dd>
       <dt class="text-mute">${esc(t("hours"))}</dt>
-      <dd>${esc(full.hours || t("hours.na"))}</dd>
+      <dd>${esc(full.hours ? tx(full.hours, full, lang) : t("hours.na"))}</dd>
       <dt class="text-mute">${esc(t("coords"))}</dt>
       <dd>${hasCoords(p) ? `${p.lat.toFixed(4)}, ${p.lng.toFixed(4)}<span class="text-mute" style="display:block;font-size:.76rem;">${esc(t("coords.type." + (p.cs || "area_reference")))}</span>` : esc(t("coords.none"))}</dd>
     `;
@@ -215,7 +217,7 @@ function renderPage() {
       <p class="drop-cap font-display pretty reveal" style="font-size:clamp(1.25rem,2.3vw,1.55rem);line-height:1.58;">${esc(tx(full.intro, full, lang))}</p>
       ${lang === "en" && p.se && !full.trMap ? `<p style="margin-top:16px;border-left:2px solid var(--seal);padding-left:14px;color:var(--ink-2);">${esc(p.se)}</p>` : ""}
       ${full.special ? `<p class="reveal" style="margin-top:24px;border-left:2px solid var(--seal);padding-left:16px;font-size:1.08rem;font-style:italic;color:var(--ink-2);">${esc(tx(full.special, full, lang))}</p>` : ""}
-      ${full.pick ? `<div class="notice reveal" style="margin-top:20px;"><strong>${esc(t("detail.pick"))}:</strong> ${esc(full.pick)}</div>` : ""}
+      ${full.pick ? `<div class="notice reveal" style="margin-top:20px;"><strong>${esc(t("detail.pick"))}:</strong> ${esc(tx(full.pick, full, lang))}</div>` : ""}
 
       ${full.experiences?.length ? `
         <section style="margin-top:42px;">
@@ -225,16 +227,16 @@ function renderPage() {
           </ol>
         </section>` : ""}
 
-      ${gal[0] ? figureHtml(gal[0], r.theme[1]) : ""}
+      ${gal[0] ? figureHtml(gal[0], r.theme[1], full, lang) : ""}
 
       ${sections.map((s, i) => `
         <section style="margin-top:42px;">
           <h2 class="font-display reveal" style="font-weight:400;font-size:clamp(1.7rem,3.4vw,2.35rem);line-height:1.15;">${esc(tx(s.title, full, lang))}</h2>
           <p class="pretty reveal" style="margin-top:12px;font-size:1.05rem;line-height:1.72;">${esc(tx(s.text, full, lang))}</p>
-          ${gal[i + 1] ? figureHtml(gal[i + 1], r.theme[1]) : ""}
+          ${gal[i + 1] ? figureHtml(gal[i + 1], r.theme[1], full, lang) : ""}
         </section>`).join("")}
 
-      ${gal.slice(sections.length + 1).map((c) => figureHtml(c, r.theme[1])).join("")}
+      ${gal.slice(sections.length + 1).map((c) => figureHtml(c, r.theme[1], full, lang)).join("")}
 
       ${full.facts?.length ? `
         <section style="margin-top:42px;">

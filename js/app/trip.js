@@ -15,7 +15,7 @@ const TILE_URL = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/Wo
 const TEMPLATES = [
   {
     id: "dalat-3d",
-    title: { vi: "Đà Lạt 3 ngày 2 đêm", en: "Da Lat 3D2N", zh: "大叻 3天2晚", ko: "달랏 2박 3일", ja: "ダラット 2泊3日" },
+    title: { vi: "Đà Lạt 3 ngày 2 đêm", en: "Da Lat · 3 days, 2 nights", zh: "大叻 3天2晚", ko: "달랏 2박 3일", ja: "ダラット 2泊3日" },
     sub: { vi: "Hồ Tuyền Lâm · Cầu Đất · Phố sương mù", en: "Tuyen Lam · Cau Dat · Misty pine hills", zh: "泉林湖 · 求达茶丘 · 雾城", ko: "뚜옌럼 · 꺼우닷 · 안개 도시", ja: "トゥエンラム湖・カウダット茶畑" },
     days: [
       ["tuyenlam", "truclam", "datanla"],
@@ -25,7 +25,7 @@ const TEMPLATES = [
   },
   {
     id: "hagiang-3d",
-    title: { vi: "Hà Giang Loop 3 ngày", en: "Ha Giang Loop 3D", zh: "河江环线 3天", ko: "하장 루프 3일", ja: "ハザンループ 3日間" },
+    title: { vi: "Hà Giang Loop 3 ngày", en: "Ha Giang Loop · 3 days", zh: "河江环线 3天", ko: "하장 루프 3일", ja: "ハザンループ 3日間" },
     sub: { vi: "Quản Bạ · Đồng Văn · Đèo Mã Pí Lèng", en: "Quan Ba · Dong Van · Ma Pi Leng Pass", zh: "管簿 · 同文 · 马皮岭", ko: "꽌바 · 동반 · 마피렝 고개", ja: "クアンバー・ドンヴァン・マーピーレン峠" },
     days: [
       ["cot-moc-km0-ha-giang", "doc-bac-sum", "nui-doi-quan-ba"],
@@ -35,7 +35,7 @@ const TEMPLATES = [
   },
   {
     id: "central-3d",
-    title: { vi: "Huế – Đà Nẵng – Hội An 3 ngày", en: "Hue – Da Nang – Hoi An 3D", zh: "顺化–岘港–会安 3天", ko: "후에·다낭·호이안 3일", ja: "フエ・ダナン・ホイアン 3日間" },
+    title: { vi: "Huế – Đà Nẵng – Hội An 3 ngày", en: "Hue – Da Nang – Hoi An · 3 days", zh: "顺化–岘港–会安 3天", ko: "후에·다낭·호이안 3일", ja: "フエ・ダナン・ホイアン 3日間" },
     sub: { vi: "Di sản cố đô · Đèo Hải Vân · Phố cổ đèn lồng", en: "Imperial heritage · Hai Van Pass · Lantern town", zh: "古都遗产 · 海云岭 · 灯笼古镇", ko: "고도 유산 · 하이반 고개 · 올드타운", ja: "古都遺産・ハイヴァン峠・ランタンの町" },
     days: [
       ["dai-noi-hue", "chua-thien-mu", "lang-khai-dinh"],
@@ -45,7 +45,7 @@ const TEMPLATES = [
   },
   {
     id: "phuquoc-2d",
-    title: { vi: "Phú Quốc 2 ngày 1 đêm", en: "Phu Quoc 2D1N", zh: "富国岛 2天1晚", ko: "푸꾸옥 1박 2일", ja: "フーコック 1泊2日" },
+    title: { vi: "Phú Quốc 2 ngày 1 đêm", en: "Phu Quoc · 2 days, 1 night", zh: "富国岛 2天1晚", ko: "푸꾸옥 1박 2일", ja: "フーコック 1泊2日" },
     sub: { vi: "Nam đảo · Bãi Sao · Làng chài Hàm Ninh", en: "South island · Sao Beach · Ham Ninh", zh: "南岛 · 白沙滩 · 函宁渔村", ko: "남부 섬 · 사오 비치 · 함닌 마을", ja: "南部・サオビーチ・ハムニン漁村" },
     days: [
       ["bai-sao", "nha-tu-phu-quoc", "cap-treo-hon-thom"],
@@ -54,7 +54,7 @@ const TEMPLATES = [
   },
   {
     id: "vungtau-2d",
-    title: { vi: "Vũng Tàu cuối tuần 2 ngày", en: "Vung Tau Weekend 2D", zh: "头顿周末 2天", ko: "붕따우 주말 2일", ja: "ブンタウ週末 2日間" },
+    title: { vi: "Vũng Tàu cuối tuần 2 ngày", en: "Vung Tau Weekend · 2 days", zh: "头顿周末 2天", ko: "붕따우 주말 2일", ja: "ブンタウ週末 2日間" },
     sub: { vi: "Bãi Trước · Bạch Dinh · Mũi Nghinh Phong", en: "Front Beach · White Palace · Nghinh Phong Cape", zh: "前滩 · 白宫 · 迎风角", ko: "바이쯔억 · 바익딘 · 응잉퐁 곶", ja: "フロントビーチ・白宮・ギンフォン岬" },
     days: [
       ["bai-truoc", "bach-dinh", "hai-dang-vung-tau"],
@@ -294,7 +294,7 @@ function renderPage() {
           <span class="eyebrow" style="color:rgba(244,239,230,.7);">${esc(t("plan.total"))}</span>
           <p class="font-display tabular" style="font-size:1.75rem;margin-top:6px;">${esc(fmtMoney(grandTotal, lang))}</p>
           <p style="font-size:.76rem;color:rgba(244,239,230,.72);margin-top:2px;">
-            ${esc(t("count.places", { n: totalStops }))} · ${plan.days.length} ${esc(t("days"))}
+            ${esc(t("count.places", { n: totalStops }))} · ${plan.days.length} ${esc(lang === "en" && plan.days.length === 1 ? "day" : t("days"))}
             ${unknownTickets ? ` · ${unknownTickets} ${esc(t("unverified").toLowerCase())}` : ""}
           </p>
         </div>
