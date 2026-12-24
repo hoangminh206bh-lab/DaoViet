@@ -1,0 +1,26 @@
+name: Cinematic build and browser QA
+on:
+  push:
+    branches: [aistudio/cinematic-final-20261223]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - run: npm run lint && npm run build
+      - run: npm install --no-save --package-lock=false playwright && npx playwright install --with-deps chromium
+      - name: Serve built site and check responsive pages
+        run: |
+          mkdir -p /tmp/dv-qa
+          ln -s "$PWD/dist" /tmp/dv-qa/DaoViet
+          python3 -m http.server 4180 --bind 127.0.0.1 --directory /tmp/dv-qa >/tmp/dv-http.log 2>&1 &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:4180/DaoViet/index.html >/dev/null && break; sleep 1; done
+          node scripts/qa-cinematic.cjs

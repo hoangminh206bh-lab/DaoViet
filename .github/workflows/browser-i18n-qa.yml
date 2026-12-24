@@ -14,11 +14,23 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Build cinematic site when using Vite
+        if: ${{ hashFiles('vite.config.ts') != '' }}
+        run: npm ci --no-audit --no-fund && npm run lint && npm run build
       - name: Install browser test dependencies
         run: |
           npm install --no-save --package-lock=false playwright
           npx playwright install --with-deps chromium
-      - name: Start static site and run targeted regression
+      - name: Test cinematic build under project subpath
+        if: ${{ hashFiles('vite.config.ts') != '' }}
+        run: |
+          mkdir -p /tmp/dv-qa
+          ln -s "$PWD/dist" /tmp/dv-qa/DaoViet
+          python3 -m http.server 4180 --bind 127.0.0.1 --directory /tmp/dv-qa >/tmp/dv-http.log 2>&1 &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:4180/DaoViet/index.html >/dev/null && break; sleep 1; done
+          node scripts/qa-cinematic.cjs
+      - name: Start legacy static site and run targeted regression
+        if: ${{ hashFiles('vite.config.ts') == '' }}
         run: |
           python3 -m http.server 4189 --bind 127.0.0.1 > /tmp/daoviet-http.log 2>&1 &
           for i in {1..20}; do curl -fsS http://127.0.0.1:4189/index.html >/dev/null && break; sleep 1; done
