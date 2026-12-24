@@ -256,14 +256,35 @@ function renderPage() {
     }
   };
 
+  const stageEl = document.getElementById("dv-stage");
+  let stageReqId = 0;
+
   const updateStage = () => {
+    const reqId = ++stageReqId;
     const place = selectedPlaceId ? placeById(selectedPlaceId) : null;
     const src = place && place.img ? hero(place.id) : regionHero(r);
+    const fallbackSrc = regionHero(r);
     const noImg = Boolean(place && !place.img);
 
+    stageEl.classList.toggle("is-contain", containMode);
     bgEl.classList.toggle("is-contain", containMode);
-    bgEl.innerHTML = (containMode && src ? `<img class="stage__blur-back" src="${esc(src)}" alt="">` : "") +
-      (src ? `<img src="${esc(src)}" alt="${esc(place ? placeName(place, lang) : regionName(r, lang))}" style="${noImg ? "filter:blur(6px) brightness(.7);" : ""}">` : "");
+    bgEl.innerHTML = (containMode && src ? `<img class="stage__blur-back" src="${esc(src)}" alt="" aria-hidden="true">` : "") +
+      (src ? `<img class="stage__main-img" src="${esc(src)}" alt="${esc(place ? placeName(place, lang) : regionName(r, lang))}" loading="eager" decoding="async" style="${noImg ? "filter:blur(6px) brightness(.7);" : ""}">` : "");
+    const mainImg = bgEl.querySelector(".stage__main-img");
+    if (mainImg) {
+      const markLoaded = () => mainImg.classList.add("is-loaded");
+      if (mainImg.complete && mainImg.naturalWidth > 0) markLoaded();
+      else mainImg.addEventListener("load", markLoaded, { once: true });
+      mainImg.addEventListener("error", () => {
+        if (fallbackSrc && mainImg.getAttribute("src") !== fallbackSrc) {
+          mainImg.src = fallbackSrc;
+          const blurImg = bgEl.querySelector(".stage__blur-back");
+          if (blurImg) blurImg.src = fallbackSrc;
+        } else {
+          mainImg.style.display = "none";
+        }
+      }, { once: true });
+    }
     noImgEl.style.display = noImg ? "block" : "none";
 
     kickerEl.textContent = place
@@ -273,9 +294,10 @@ function renderPage() {
     subEl.textContent = place ? clipText(placeShort(place, lang), 135) : regionTagline(r, lang);
     creditEl.textContent = "";
 
-    if (place && place.img) {
-      loadPlace(place.id).then((full) => {
-        if (selectedPlaceId !== place.id || !full?.image) return;
+    const creditId = place && place.img ? place.id : (!place && r.hero ? r.hero : null);
+    if (creditId) {
+      loadPlace(creditId).then((full) => {
+        if (reqId !== stageReqId || !full?.image) return;
         creditEl.textContent = `${t("photo")}: ${full.image.author || "—"} · ${full.image.license || ""}`;
       }).catch(() => {});
     }
@@ -323,7 +345,6 @@ function renderPage() {
 
   // Swipe support
   let pt = null;
-  const stageEl = document.getElementById("dv-stage");
   stageEl.addEventListener("pointerdown", (e) => { pt = { x: e.clientX, y: e.clientY }; });
   stageEl.addEventListener("pointerup", (e) => {
     if (!pt) return;

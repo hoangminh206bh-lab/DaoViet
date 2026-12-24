@@ -1,7 +1,7 @@
 // Dạo Việt — Favorites & Travel Journal Controller (Pure Vanilla ES Module)
 import { PLACES, esc, loadCoreData, placeById, placeName, placeShort, regionById, regionName, thumb } from "./data.js";
 import { favStore, importToPlan, journalStore, langStore, newId, sortedByRegion, visitedStore } from "./store.js";
-import { favBtnHtml, icon, imgHtml, initShell, selectBtnHtml, t } from "./shell.js";
+import { favBtnHtml, hydrateImages, icon, imgHtml, initShell, selectBtnHtml, t } from "./shell.js";
 
 const mode = document.body.dataset.page === "journal" ? "journal" : "fav";
 let statusMsg = "";
@@ -43,7 +43,7 @@ function renderFavs() {
                 <div class="place-card__body">
                   <p class="eyebrow text-seal" style="font-size:.66rem;">${esc(regionName(r, lang))}</p>
                   <a href="./dia-danh.html?id=${encodeURIComponent(id)}" class="place-card__title" style="margin-top:4px;">${esc(placeName(p, lang))}</a>
-                  <p class="text-ink-2" style="margin-top:6px;font-size:.86rem;">${esc(placeShort(p, lang).slice(0, 110))}</p>
+                  <p class="text-ink-2" style="margin-top:6px;font-size:.86rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${esc(placeShort(p, lang))}</p>
                 </div>
               </article>`;
           }).join("")}
@@ -59,6 +59,7 @@ function renderFavs() {
     </section>
   `;
 
+  hydrateImages(root);
   const btn = root.querySelector("#fv-to-plan");
   if (btn) btn.addEventListener("click", () => {
     const res = importToPlan(favStore.get());

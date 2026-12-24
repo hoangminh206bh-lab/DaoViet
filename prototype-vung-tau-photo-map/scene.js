@@ -86,9 +86,9 @@ window.DAO_VIET_PHOTO_SPACES = {
   }
 };
 
-/* Thứ tự thử ảnh: ảnh chủ dự án chọn (Lao Động/Sở Du lịch) → ảnh duyệt V6 → ảnh tạm có giấy phép.
- * Trang tự bỏ qua ảnh thiếu tệp nên khi chủ dự án đặt tệp vào assets/, preview tự dùng ảnh đó. */
-window.DAO_VIET_PHOTO_SPACE_ORDER = ['laodong', 'v6', 'standin'];
+/* Mặc định dùng ảnh đã xác minh giấy phép (`standin`) có sẵn trong repo để không phát sinh lỗi 404.
+ * Các phương án chưa phát hành (`laodong`, `v6`) vẫn giữ nguyên cấu hình để xem thử qua ?space=... khi cần. */
+window.DAO_VIET_PHOTO_SPACE_ORDER = ['standin'];
 
 /* Tương thích với spatial-arrival.js / mã V6 cũ: luôn là MỘT không gian. */
 window.DAO_VIET_PHOTO_SCENE = window.DAO_VIET_PHOTO_SPACES.v6;

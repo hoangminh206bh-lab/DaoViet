@@ -7,7 +7,7 @@ import {
   basketStore, favStore, importToPlan, langStore, newDay, newId, planStore,
   plannedIds, savedTripsStore, sortedByRegion,
 } from "./store.js";
-import { icon, imgHtml, initShell, t } from "./shell.js";
+import { hydrateImages, icon, imgHtml, initShell, t } from "./shell.js";
 
 const DAY_COLORS = ["#a8412a", "#2f4a3a", "#1d4ed8", "#b45309", "#7c3aed", "#0f766e", "#be123c"];
 const TILE_URL = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}";
@@ -386,6 +386,8 @@ function renderPage() {
       </section>
     </section>
   `;
+
+  hydrateImages(root);
 
   // Render Leaflet route map
   if (hasMappedStops) renderRouteMap(plan, lang);
