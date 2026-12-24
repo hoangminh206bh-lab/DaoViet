@@ -1,36 +1,11 @@
 {
   "name": "daoviet",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "Dạo Việt — Khám phá các vùng đất Việt Nam",
+  "description": "Dạo Việt — Khám phá du lịch Việt Nam (Thuần HTML, CSS, JavaScript — không dùng framework)",
   "scripts": {
-    "dev": "node server.js",
-    "start": "node server.js",
-    "build": "vite build",
-    "lint": "tsc --noEmit && node --check server.js",
-    "preview": "vite preview"
-  },
-  "engines": {
-    "node": ">=18"
-  },
-  "dependencies": {
-    "@tailwindcss/vite": "^4.3.5",
-    "@types/leaflet": "^1.9.23",
-    "@types/node": "^26.6.12",
-    "@types/react": "^19.3.4",
-    "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.4.0",
-    "clsx": "^2.1.1",
-    "express": "^4.21.2",
-    "framer-motion": "^15.0.3",
-    "leaflet": "^1.9.4",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "react-router-dom": "^7.18.8",
-    "tailwind-merge": "^3.7.3",
-    "tailwindcss": "^4.3.5",
-    "typescript": "^7.1.2",
-    "vite": "^8.4.5"
+    "dev": "python3 -m http.server 8080",
+    "lint": "for f in js/app/*.js; do node --check \"$f\" || exit 1; done"
   }
 }

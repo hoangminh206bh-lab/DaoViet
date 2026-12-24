@@ -1,0 +1,362 @@
+// Dạo Việt — Shared Page Shell (Header, Footer, SelectionDock, Icons, Reveal, Lightbox)
+import { LANGS, PLACES, REGIONS, esc, tFor } from "./data.js";
+import { basketStore, favStore, importToPlan, isReducedMotion, langStore, motionStore, planStore, plannedIds, toggleIn } from "./store.js";
+
+const ICON_PATHS = {
+  arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  left: '<path d="M15 6l-6 6 6 6"/>',
+  right: '<path d="M9 6l6 6-6 6"/>',
+  up: '<path d="M6 15l6-6 6 6"/>',
+  down: '<path d="M6 9l6 6 6-6"/>',
+  close: '<path d="M6 6l12 12M18 6L6 18"/>',
+  menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+  heart: '<path d="M12 20s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  check: '<path d="M5 13l4 4L19 7"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 10v6M12 7h.01"/>',
+  expand: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
+  pin: '<path d="M12 21s-6-5.5-6-11a6 6 0 1 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/>',
+  trash: '<path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13"/>',
+  print: '<path d="M6 9V4h12v5M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v6H6z"/>',
+};
+
+export function icon(name, size = 18, filled = false) {
+  const fill = filled ? "currentColor" : "none";
+  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${fill}" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON_PATHS[name] || ""}</svg>`;
+}
+
+export function t(key, vars) {
+  return tFor(langStore.get(), key, vars);
+}
+
+export function favBtnHtml(id, { light = false, label = false } = {}) {
+  const on = favStore.get().includes(id);
+  const txt = on ? t("fav.remove") : t("fav.add");
+  return `<button type="button" class="icon-btn${light ? " is-light" : ""}${label ? " is-label" : ""}" data-action="fav" data-id="${esc(id)}" aria-pressed="${on}" aria-label="${esc(txt)}" title="${esc(txt)}">${icon("heart", 18, on)}${label ? `<span>${esc(on ? t("fav.saved") : t("fav.short"))}</span>` : ""}</button>`;
+}
+
+export function selectBtnHtml(id, { light = false, label = false } = {}) {
+  const on = basketStore.get().includes(id);
+  const txt = on ? t("sel.remove") : t("sel.add");
+  return `<button type="button" class="icon-btn${light ? " is-light" : ""}${label ? " is-label" : ""}" data-action="select" data-id="${esc(id)}" aria-pressed="${on}" aria-label="${esc(txt)}" title="${esc(txt)}">${icon(on ? "check" : "plus", 18)}${label ? `<span>${esc(on ? t("sel.on") : t("sel.short"))}</span>` : ""}</button>`;
+}
+
+export function imgHtml(src, alt, { cls = "", tint = "#1c1a16", eager = false, contain = false, style = "" } = {}) {
+  if (!src) {
+    return `<div class="dv-img ${cls}" style="background:${esc(tint)};${style}"><div class="dv-img__fallback">${esc(t("img.missing"))}</div></div>`;
+  }
+  return `<div class="dv-img${contain ? " is-contain" : ""} ${cls}" style="background:${esc(tint)};${style}">
+    <img src="${esc(src)}" alt="${esc(alt || "")}" loading="${eager ? "eager" : "lazy"}" decoding="${eager ? "sync" : "async"}" onload="this.classList.add('is-loaded')" onerror="this.style.display='none'">
+  </div>`;
+}
+
+// Observe reveal elements
+let revealObserver = null;
+export function observeReveals(root = document) {
+  const els = root.querySelectorAll(".reveal:not(.is-in), .mask-reveal:not(.is-in)");
+  if (!els.length) return;
+  if (isReducedMotion() || !("IntersectionObserver" in window)) {
+    els.forEach((el) => el.classList.add("is-in"));
+    return;
+  }
+  if (!revealObserver) {
+    revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((en) => {
+          if (en.isIntersecting) {
+            en.target.classList.add("is-in");
+            revealObserver.unobserve(en.target);
+          }
+        });
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.05 }
+    );
+  }
+  els.forEach((el) => revealObserver.observe(el));
+}
+
+// Sync motion preference class on <html>
+export function syncMotionClass() {
+  document.documentElement.classList.toggle("reduce-motion", motionStore.get());
+}
+
+// Lightbox
+let lbEl = null;
+export function openLightbox(src, caption = "") {
+  if (!lbEl) {
+    lbEl = document.createElement("div");
+    lbEl.className = "lightbox";
+    lbEl.setAttribute("role", "dialog");
+    lbEl.setAttribute("aria-modal", "true");
+    lbEl.innerHTML = `<button type="button" class="lightbox__close" aria-label="Close">${icon("close", 22)}</button><img class="lightbox__img" src="" alt=""><p class="lightbox__cap"></p>`;
+    document.body.appendChild(lbEl);
+    lbEl.querySelector(".lightbox__close").addEventListener("click", closeLightbox);
+    lbEl.addEventListener("click", (e) => { if (e.target === lbEl) closeLightbox(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && lbEl.classList.contains("is-open")) closeLightbox(); });
+  }
+  lbEl.querySelector(".lightbox__img").src = src;
+  lbEl.querySelector(".lightbox__cap").textContent = caption;
+  lbEl.classList.add("is-open");
+  document.body.style.overflow = "hidden";
+}
+export function closeLightbox() {
+  if (!lbEl) return;
+  lbEl.classList.remove("is-open");
+  document.body.style.overflow = "";
+}
+
+// Global event delegation for fav / select / lightbox buttons
+let delegated = false;
+function setupDelegation() {
+  if (delegated) return;
+  delegated = true;
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-action]");
+    if (!btn) return;
+    const act = btn.dataset.action;
+    const id = btn.dataset.id;
+    if (act === "fav" && id) {
+      e.preventDefault();
+      toggleIn(favStore, id);
+      syncActionButtons();
+    } else if (act === "select" && id) {
+      e.preventDefault();
+      toggleIn(basketStore, id);
+      syncActionButtons();
+    } else if (act === "lightbox" && btn.dataset.src) {
+      e.preventDefault();
+      openLightbox(btn.dataset.src, btn.dataset.cap || "");
+    }
+  });
+}
+
+export function syncActionButtons() {
+  const favs = favStore.get();
+  const basket = basketStore.get();
+  document.querySelectorAll('[data-action="fav"]').forEach((btn) => {
+    const id = btn.dataset.id;
+    const on = favs.includes(id);
+    const label = btn.classList.contains("is-label");
+    btn.setAttribute("aria-pressed", String(on));
+    const txt = on ? t("fav.remove") : t("fav.add");
+    btn.setAttribute("aria-label", txt);
+    btn.title = txt;
+    btn.innerHTML = icon("heart", 18, on) + (label ? `<span>${esc(on ? t("fav.saved") : t("fav.short"))}</span>` : "");
+  });
+  document.querySelectorAll('[data-action="select"]').forEach((btn) => {
+    const id = btn.dataset.id;
+    const on = basket.includes(id);
+    const label = btn.classList.contains("is-label");
+    btn.setAttribute("aria-pressed", String(on));
+    const txt = on ? t("sel.remove") : t("sel.add");
+    btn.setAttribute("aria-label", txt);
+    btn.title = txt;
+    btn.innerHTML = icon(on ? "check" : "plus", 18) + (label ? `<span>${esc(on ? t("sel.on") : t("sel.short"))}</span>` : "");
+  });
+}
+
+/**
+ * Initialize shared Header, Footer, SelectionDock, language switcher & motion toggle.
+ * @param {{ active: string, overlay?: boolean, hideDock?: boolean, onLangChange?: () => void }} opts
+ */
+export function initShell(opts = {}) {
+  const { active = "", overlay = false, hideDock = false, onLangChange } = opts;
+  setupDelegation();
+  syncMotionClass();
+
+  let headerEl = document.getElementById("dv-header");
+  let drawerEl = document.getElementById("dv-mobile-nav");
+  let footerEl = document.getElementById("dv-footer");
+  let dockEl = document.getElementById("dv-dock");
+  let drawerOpen = false;
+  let dockMsg = "";
+  let dockTimer = 0;
+
+  if (!headerEl) {
+    headerEl = document.createElement("header");
+    headerEl.id = "dv-header";
+    headerEl.className = "site-header";
+    document.body.prepend(headerEl);
+  }
+  if (!drawerEl) {
+    drawerEl = document.createElement("div");
+    drawerEl.id = "dv-mobile-nav";
+    drawerEl.className = "mobile-drawer";
+    drawerEl.setAttribute("role", "dialog");
+    drawerEl.setAttribute("aria-modal", "true");
+    headerEl.after(drawerEl);
+  }
+  if (!dockEl) {
+    dockEl = document.createElement("aside");
+    dockEl.id = "dv-dock";
+    dockEl.className = "selection-dock no-print";
+    document.body.appendChild(dockEl);
+  }
+  if (!footerEl) {
+    footerEl = document.createElement("footer");
+    footerEl.id = "dv-footer";
+    footerEl.className = "site-footer";
+    document.body.appendChild(footerEl);
+  }
+
+  const updateHeaderStyle = () => {
+    const scrolled = window.scrollY > 40;
+    const isLight = overlay && !scrolled && !drawerOpen;
+    headerEl.classList.toggle("is-light", isLight);
+    headerEl.classList.toggle("is-solid", !isLight);
+  };
+
+  const renderHeader = () => {
+    const lang = langStore.get();
+    document.documentElement.lang = lang === "zh" ? "zh-Hans" : lang;
+    const basketCount = basketStore.get().length;
+    const plannedCount = plannedIds(planStore.get()).size;
+    const favCount = favStore.get().length;
+    const tripBadge = basketCount + plannedCount;
+    const reduced = motionStore.get();
+
+    const links = [
+      { id: "explore", href: "./kham-pha.html", label: t("nav.explore") },
+      { id: "map", href: "./ban-do.html", label: t("nav.map") },
+      { id: "trip", href: "./chuyen-di.html", label: t("nav.trip"), badge: tripBadge },
+      { id: "fav", href: "./yeu-thich.html", label: t("nav.fav"), badge: favCount },
+      { id: "journal", href: "./nhat-ky.html", label: t("nav.journal") },
+      { id: "contact", href: "./lienhe.html", label: t("nav.contact") },
+    ];
+
+    headerEl.innerHTML = `
+      <div class="wrap-wide site-header__inner">
+        <a href="./index.html" class="brand-mark" aria-label="Dạo Việt">Dạo Việt<span class="dot" aria-hidden="true">.</span></a>
+        <nav class="nav-desktop" aria-label="${esc(t("nav.main"))}">
+          ${links.map((l) => `<a href="${l.href}" class="nav-link${active === l.id ? " is-active" : ""}">${esc(l.label)}${l.badge ? `<span class="nav-badge">${l.badge}</span>` : ""}</a>`).join("")}
+        </nav>
+        <div class="header-actions">
+          <button type="button" id="dv-motion-btn" class="motion-toggle" aria-pressed="${reduced}" title="${esc(reduced ? t("motion.on") : t("motion.reduce"))}">${esc(t("motion.reduce"))}</button>
+          <label class="sr-only" for="dv-lang-sel">${esc(t("nav.lang"))}</label>
+          <select id="dv-lang-sel" class="lang-select">
+            ${LANGS.map((l) => `<option value="${l.id}"${l.id === lang ? " selected" : ""}>${esc(l.native)}</option>`).join("")}
+          </select>
+          <button type="button" id="dv-menu-btn" class="menu-btn" aria-expanded="${drawerOpen}" aria-controls="dv-mobile-nav" aria-label="${esc(drawerOpen ? t("nav.close") : t("nav.menu"))}">
+            ${icon(drawerOpen ? "close" : "menu", 24)}
+          </button>
+        </div>
+      </div>`;
+
+    const allMobileLinks = [
+      { id: "home", href: "./index.html", label: t("nav.home") },
+      ...links,
+      { id: "credits", href: "./ghi-cong.html", label: t("nav.credits") },
+    ];
+    drawerEl.setAttribute("aria-label", t("nav.menu"));
+    drawerEl.innerHTML = `<nav>${allMobileLinks.map((l, i) => `
+      <a href="${l.href}" class="mobile-drawer__link">
+        <span><span class="mobile-drawer__num">${String(i + 1).padStart(2, "0")}</span>${esc(l.label)}</span>
+        ${l.badge ? `<span class="nav-badge">${l.badge}</span>` : ""}
+      </a>`).join("")}</nav>`;
+
+    headerEl.querySelector("#dv-lang-sel").addEventListener("change", (e) => {
+      langStore.set(e.target.value);
+    });
+    headerEl.querySelector("#dv-motion-btn").addEventListener("click", () => {
+      motionStore.set((v) => !v);
+      syncMotionClass();
+      renderHeader();
+    });
+    headerEl.querySelector("#dv-menu-btn").addEventListener("click", () => {
+      drawerOpen = !drawerOpen;
+      drawerEl.classList.toggle("is-open", drawerOpen);
+      document.body.style.overflow = drawerOpen ? "hidden" : "";
+      updateHeaderStyle();
+      renderHeader();
+    });
+    updateHeaderStyle();
+  };
+
+  const renderFooter = () => {
+    const pCount = PLACES.length || 244;
+    const rCount = REGIONS.length || 31;
+    footerEl.innerHTML = `
+      <div class="wrap-wide site-footer__grid">
+        <div>
+          <p class="font-display" style="font-size:1.9rem;">Dạo Việt<span class="text-seal">.</span></p>
+          <p style="margin-top:8px;max-width:420px;color:rgba(244,239,230,.72);font-size:.94rem;">${esc(t("foot.tag"))}</p>
+          <p style="margin-top:20px;font-size:.84rem;color:rgba(244,239,230,.58);">${esc(t("foot.stats", { p: pCount, r: rCount }))}</p>
+        </div>
+        <nav class="site-footer__nav" aria-label="${esc(t("foot.nav"))}">
+          <a href="./kham-pha.html">${esc(t("nav.explore"))}</a>
+          <a href="./ban-do.html">${esc(t("nav.map"))}</a>
+          <a href="./chuyen-di.html">${esc(t("nav.trip"))}</a>
+          <a href="./yeu-thich.html">${esc(t("nav.fav"))}</a>
+          <a href="./nhat-ky.html">${esc(t("nav.journal"))}</a>
+        </nav>
+        <nav class="site-footer__nav" aria-label="${esc(t("foot.about"))}">
+          <a href="./lienhe.html">${esc(t("nav.contact"))}</a>
+          <a href="./hanh-trinh-ven-bien.html">${esc(t("nav.coastal"))}</a>
+          <a href="./international.html">${esc(t("nav.intl"))}</a>
+          <a href="./ghi-cong.html">${esc(t("nav.credits"))}</a>
+          <a href="https://github.com/hoangminh206bh-lab/DaoViet" target="_blank" rel="noreferrer">GitHub ↗</a>
+        </nav>
+      </div>
+      <div class="site-footer__bottom">
+        <div class="wrap-wide site-footer__bottom-inner">
+          <span>© Dạo Việt — Hoàng Văn Minh.</span>
+          <span>${esc(t("foot.photos"))}</span>
+        </div>
+      </div>`;
+  };
+
+  const renderDock = () => {
+    const basket = basketStore.get();
+    const show = !hideDock && (basket.length > 0 || Boolean(dockMsg));
+    dockEl.classList.toggle("is-visible", show);
+    if (!show) return;
+    dockEl.setAttribute("aria-label", t("dock.label"));
+    dockEl.innerHTML = `
+      <p class="selection-dock__msg" aria-live="polite">
+        ${dockMsg ? `<span class="accent">${esc(dockMsg)}</span>` : esc(t("dock.count", { n: basket.length }))}
+      </p>
+      <div class="selection-dock__actions">
+        <a href="./chuyen-di.html" class="btn btn-light btn-sm">${esc(t("dock.view"))}</a>
+        ${basket.length ? `<button type="button" id="dv-dock-import" class="btn btn-seal btn-sm">${esc(t("dock.import"))}</button>` : ""}
+      </div>`;
+    const impBtn = dockEl.querySelector("#dv-dock-import");
+    if (impBtn) {
+      impBtn.addEventListener("click", () => {
+        const res = importToPlan(basketStore.get());
+        dockMsg = t("dock.done", { a: res.added, s: res.skipped });
+        clearTimeout(dockTimer);
+        dockTimer = setTimeout(() => { dockMsg = ""; renderDock(); }, 4200);
+        renderDock();
+        renderHeader();
+      });
+    }
+  };
+
+  window.addEventListener("scroll", updateHeaderStyle, { passive: true });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && drawerOpen) {
+      drawerOpen = false;
+      drawerEl.classList.remove("is-open");
+      document.body.style.overflow = "";
+      updateHeaderStyle();
+      renderHeader();
+    }
+  });
+
+  renderHeader();
+  renderFooter();
+  renderDock();
+
+  favStore.subscribe(() => { renderHeader(); syncActionButtons(); });
+  basketStore.subscribe(() => { renderHeader(); renderDock(); syncActionButtons(); });
+  planStore.subscribe(() => { renderHeader(); });
+  langStore.subscribe(() => {
+    renderHeader();
+    renderFooter();
+    renderDock();
+    if (onLangChange) onLangChange();
+  });
+
+  return { renderHeader, renderFooter, renderDock };
+}

@@ -1,19 +1,43 @@
 <!doctype html>
 <html lang="vi">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Dạo Việt — Đi chậm, nhìn kỹ | Khám phá du lịch Việt Nam</title>
-    <meta name="description" content="Dạo Việt: hành trình xuyên Việt qua ảnh toàn cảnh, 244 địa danh, 31 vùng đất, bản đồ, lịch trình nhiều ngày và nhật ký chuyến đi. Phát triển bởi Hoàng Văn Minh." />
-    <meta property="og:title" content="Dạo Việt — Đi chậm, nhìn kỹ | Khám phá du lịch Việt Nam" />
-    <meta property="og:description" content="Hành trình xuyên Việt qua ảnh toàn cảnh, 244 địa danh, 31 vùng đất, bản đồ, lịch trình nhiều ngày và nhật ký chuyến đi." />
-    <meta name="theme-color" content="#f4efe6" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..800,0..100;1,9..144,300..800,0..100&display=swap" rel="stylesheet" />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dạo Việt — Đi chậm, nhìn kỹ</title>
+  <meta name="description" content="Dạo Việt — Khám phá 244 địa danh thuộc 31 vùng đất Việt Nam với trải nghiệm điện ảnh, bản đồ tương tác, cẩm nang du lịch và công cụ lập kế hoạch chuyến đi." />
+  <meta name="theme-color" content="#f4efe6" />
+  <link rel="icon" href="./images/brand/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="./images/brand/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="manifest" href="./site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/cinematic.css" />
+  <script>
+    // Tương thích các đường dẫn hash cũ (#/vung/..., #/dia-danh/..., #/ban-do, #/chuyen-di...)
+    (function () {
+      var h = location.hash || "";
+      if (!h.startsWith("#/")) return;
+      var parts = h.slice(2).split("?");
+      var path = parts[0].replace(/^\/+|\/+$/g, "");
+      var qs = parts[1] ? "&" + parts[1] : "";
+      if (path.startsWith("vung/")) location.replace("./vung-dat.html?r=" + encodeURIComponent(path.slice(5)) + qs);
+      else if (path === "dia-danh") location.replace("./kham-pha.html" + (parts[1] ? "?" + parts[1] : ""));
+      else if (path.startsWith("dia-danh/")) location.replace("./dia-danh.html?id=" + encodeURIComponent(path.slice(9)) + qs);
+      else if (path === "ban-do") location.replace("./ban-do.html" + (parts[1] ? "?" + parts[1] : ""));
+      else if (path === "chuyen-di") location.replace("./chuyen-di.html" + (parts[1] ? "?" + parts[1] : ""));
+      else if (path === "yeu-thich") location.replace("./yeu-thich.html");
+      else if (path === "nhat-ky") location.replace("./nhat-ky.html");
+      else if (path === "ghi-cong") location.replace("./ghi-cong.html");
+      else if (path === "gop-y") location.replace("./lienhe.html");
+    })();
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Bỏ qua đến nội dung</a>
+  <main id="main" tabindex="-1">
+    <div id="home-root"></div>
+  </main>
+  <script type="module" src="./js/app/home.js"></script>
+</body>
 </html>
