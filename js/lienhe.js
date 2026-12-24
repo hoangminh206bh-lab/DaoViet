@@ -163,13 +163,16 @@
         EMAILJS_CONFIG.templateId,
         {
           name: nameField.value,
+          from_name: nameField.value,
           email: emailField.value,
+          from_email: emailField.value,
+          reply_to: emailField.value,
           title: titleField.value,
+          subject: '[Dạo Việt] ' + titleField.value,
           message: messageField.value
         },
         {
           publicKey: EMAILJS_CONFIG.publicKey,
-          blockHeadless: true,
           limitRate: { id: 'daoviet-contact-form', throttle: RATE_LIMIT_MS },
           storageProvider: rateStorage
         }
@@ -181,9 +184,34 @@
       }
 
       form.reset();
+      const fb = document.getElementById('contact-fallback');
+      if (fb) fb.style.display = 'none';
       setStatus('Gửi phản hồi thành công! Cảm ơn bạn đã đóng góp ý kiến giúp Dạo Việt ngày càng hoàn thiện.', 'success');
     } catch (error) {
-      setStatus(errorMessage(error), 'error');
+      const detail = error && (error.text || error.message) ? ' (' + String(error.text || error.message).slice(0, 100) + ')' : '';
+      setStatus(errorMessage(error) + detail, 'error');
+      const fb = document.getElementById('contact-fallback');
+      if (fb) {
+        fb.style.display = 'flex';
+        const mailto = document.getElementById('contact-mailto');
+        if (mailto) {
+          const subj = encodeURIComponent('[Dạo Việt] ' + titleField.value);
+          const body = encodeURIComponent(
+            'Họ và tên: ' + nameField.value + '\nEmail: ' + emailField.value + '\nNội dung:\n' + messageField.value
+          );
+          mailto.href = 'mailto:?subject=' + subj + '&body=' + body;
+        }
+        const copyBtn = document.getElementById('contact-copy');
+        if (copyBtn) {
+          copyBtn.onclick = () => {
+            const text = '[' + titleField.value + '] ' + nameField.value + ' (' + emailField.value + ')\n\n' + messageField.value;
+            navigator.clipboard?.writeText(text).then(() => {
+              copyBtn.textContent = 'Đã sao chép ✓';
+              setTimeout(() => { copyBtn.textContent = 'Sao chép nội dung'; }, 2500);
+            }).catch(() => {});
+          };
+        }
+      }
     } finally {
       sending = false;
       submitButton.disabled = false;

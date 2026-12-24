@@ -309,16 +309,16 @@ function renderHome() {
       if (ghostEl) ghostEl.style.transform = `translate3d(${(-prog * 22).toFixed(2)}%, 0, 0)`;
     }
 
-    // 2. Prologue word reveal
+    // 2. Prologue word reveal (finishes cleanly as section reaches mid-viewport)
     if (prologueEl && wordSpans.length) {
       if (reduced) {
         wordSpans.forEach((s) => (s.style.opacity = "1"));
       } else {
         const rect = prologueEl.getBoundingClientRect();
-        const prog = clamp((vh * 0.85 - rect.top) / Math.max(1, rect.height + vh * 0.35));
+        const prog = clamp((vh * 0.92 - rect.top) / Math.max(1, rect.height + vh * 0.08));
         const n = wordSpans.length;
         for (let i = 0; i < n; i++) {
-          const op = clamp((prog - i / n) / (2.2 / n), 0.16, 1);
+          const op = clamp((prog * 1.18 - i / n) / (1.8 / n), 0.28, 1);
           wordSpans[i].style.opacity = op.toFixed(2);
         }
       }

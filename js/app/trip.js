@@ -36,7 +36,7 @@ function renderPage() {
       else unknownTickets++;
     });
   });
-  const grandTotal = knownTickets + dayExpenses * plan.people;
+  const grandTotal = knownTickets + dayExpenses;
 
   const root = document.getElementById("trip-root");
   root.innerHTML = `
@@ -159,8 +159,8 @@ function renderPage() {
               </label>
               ${["lodging", "food", "transport", "other"].map((k) => `
                 <label>
-                  <span class="eyebrow text-mute">${esc(t("cost." + k))} (₫/ng)</span>
-                  <input type="number" min="0" step="50000" class="field" data-day-cost="${di}:${k}" value="${day[k] || ""}" placeholder="0" style="margin-top:4px;min-height:38px;">
+                  <span class="eyebrow text-mute" style="text-transform:none;letter-spacing:.04em;">${esc(t("cost." + k))}</span>
+                  <input type="number" min="0" step="50000" class="field" data-day-cost="${di}:${k}" value="${day[k] || ""}" placeholder="0 ₫" style="margin-top:4px;min-height:38px;">
                 </label>`).join("")}
             </div>
           </section>`).join("")}
