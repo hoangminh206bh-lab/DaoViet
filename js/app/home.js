@@ -389,7 +389,7 @@ function renderCompass() {
       <label>
         <span class="eyebrow text-mute">${esc(t("pref.days"))}</span>
         <select id="cp-days" class="field" style="margin-top:8px;">
-          ${Array.from({ length: 14 }, (_, i) => i + 1).map((d) => `<option value="${d}"${prefs.days === d ? " selected" : ""}>${esc(t("pref.nd", { n: d }))}</option>`).join("")}
+          ${Array.from({ length: 14 }, (_, i) => i + 1).map((d) => `<option value="${d}"${prefs.days === d ? " selected" : ""}>${esc(lang === "en" && d === 1 ? "1 day" : t("pref.nd", { n: d }))}</option>`).join("")}
         </select>
       </label>
       <div>

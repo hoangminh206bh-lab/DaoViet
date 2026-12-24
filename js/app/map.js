@@ -1,4 +1,5 @@
 // Dạo Việt — Interactive Map Page (Pure Vanilla ES Module + Local Leaflet)
+// Uses label-free CartoDB Voyager base tiles + Vietnamese sovereignty labels (Hoàng Sa, Trường Sa, Biển Đông)
 import {
   INTERESTS, MACROS, PLACES, REGIONS, esc, hasCoords, loadCoreData, norm,
   placeName, placeShort, regionById, regionName, thumb,
@@ -6,18 +7,68 @@ import {
 import { langStore } from "./store.js";
 import { favBtnHtml, imgHtml, initShell, selectBtnHtml, t } from "./shell.js";
 
+const TILE_URL = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Terrain_Base/MapServer/tile/{z}/{y}/{x}";
+const TILE_ATTR = "Tiles © Esri — USGS, NOAA";
+const VN_BOUNDS = [[7.0, 101.5], [24.2, 117.8]];
+
+const SOVEREIGNTY = {
+  vi: { hs: "Quần đảo Hoàng Sa (Việt Nam)", ts: "Quần đảo Trường Sa (Việt Nam)", sea: "Biển Đông" },
+  en: { hs: "Hoang Sa Archipelago (Vietnam)", ts: "Truong Sa Archipelago (Vietnam)", sea: "East Sea (Biển Đông)" },
+  zh: { hs: "Hoang Sa (Vietnam)", ts: "Truong Sa (Vietnam)", sea: "Biển Đông" },
+  ko: { hs: "호앙사 군도 (베트남)", ts: "쯔엉사 군도 (베트남)", sea: "동해 (Biển Đông)" },
+  ja: { hs: "ホアンサ諸島（ベトナム）", ts: "チュオンサ諸島（ベトナム）", sea: "東海（Biển Đông）" },
+};
+
 const params = new URLSearchParams(location.search);
 const state = {
   q: params.get("q") || "",
   macro: params.get("m") || "",
   region: params.get("r") || "",
   interest: params.get("i") || "",
-  activeId: null,
 };
 
 let map = null;
 let markersLayer = null;
+let labelsLayer = null;
 const markerById = new Map();
+
+function addVietnamLabels(lang) {
+  if (!labelsLayer || !window.L) return;
+  labelsLayer.clearLayers();
+  const s = SOVEREIGNTY[lang] || SOVEREIGNTY.vi;
+
+  // Biển Đông + Quần đảo Hoàng Sa & Trường Sa (Việt Nam)
+  window.L.marker([13.9, 112.1], {
+    interactive: false,
+    icon: window.L.divIcon({ className: "", html: `<div class="map-sea-label">${esc(s.sea)}</div>`, iconSize: [140, 20], iconAnchor: [70, 10] }),
+  }).addTo(labelsLayer);
+
+  window.L.marker([16.5, 112.0], {
+    interactive: false,
+    icon: window.L.divIcon({ className: "", html: `<div class="map-sovereignty-label">★ ${esc(s.hs)}</div>`, iconSize: [210, 24], iconAnchor: [105, 12] }),
+  }).addTo(labelsLayer);
+
+  window.L.marker([10.0, 114.2], {
+    interactive: false,
+    icon: window.L.divIcon({ className: "", html: `<div class="map-sovereignty-label">★ ${esc(s.ts)}</div>`, iconSize: [210, 24], iconAnchor: [105, 12] }),
+  }).addTo(labelsLayer);
+
+  // Subtle Vietnamese labels for major regions
+  const majorIds = ["ha-noi", "ha-giang", "ha-long", "hue", "da-nang", "nha-trang", "da-lat", "tp-ho-chi-minh", "can-tho", "phu-quoc"];
+  majorIds.forEach((id) => {
+    const r = regionById(id);
+    if (!r) return;
+    window.L.marker([r.center[0] + 0.12, r.center[1]], {
+      interactive: false,
+      icon: window.L.divIcon({
+        className: "",
+        html: `<div class="map-region-label">${esc(regionName(r, lang))}</div>`,
+        iconSize: [90, 16],
+        iconAnchor: [45, 8],
+      }),
+    }).addTo(labelsLayer);
+  });
+}
 
 function getFiltered() {
   const lang = langStore.get();
@@ -87,11 +138,12 @@ function updateMarkersAndList() {
       fillColor: color,
       fillOpacity: 0.92,
     });
+    const shortTxt = placeShort(p, lang);
     const popupHtml = `
       <div style="min-width:210px;max-width:260px;font-family:var(--font-sans);">
         <p style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#a8412a;margin:0 0 2px;">${esc(regionName(r, lang))}</p>
         <p style="font-weight:600;font-size:15px;margin:0 0 6px;">${esc(placeName(p, lang))}</p>
-        <p style="font-size:12.5px;color:#4a463d;margin:0 0 10px;line-height:1.45;">${esc(placeShort(p, lang).slice(0, 110))}</p>
+        <p style="font-size:12.5px;color:#4a463d;margin:0 0 10px;line-height:1.45;">${esc(shortTxt)}</p>
         <div style="display:flex;align-items:center;gap:6px;">
           <a href="./dia-danh.html?id=${encodeURIComponent(p.id)}" class="btn btn-solid btn-sm" style="color:#f4efe6;text-decoration:none;">${esc(t("read.full"))}</a>
           ${favBtnHtml(p.id)}
@@ -105,7 +157,11 @@ function updateMarkersAndList() {
   });
 
   if (bounds.length) {
-    map.fitBounds(bounds, { padding: [36, 36], maxZoom: 12 });
+    if (!state.region && !state.macro && !state.q && !state.interest) {
+      map.fitBounds([[8.3, 102.2], [23.4, 114.8]], { padding: [24, 24] });
+    } else {
+      map.fitBounds(bounds, { padding: [36, 36], maxZoom: 12 });
+    }
   }
 }
 
@@ -128,7 +184,7 @@ function renderPage() {
     <section class="wrap-wide map-layout">
       <aside style="display:flex;flex-direction:column;gap:12px;">
         <input id="mp-q" type="search" class="field" value="${esc(state.q)}" placeholder="${esc(t("hero.search.ph"))}">
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <div class="map-filter-row">
           <select id="mp-macro" class="field">
             <option value="">${esc(t("all"))}</option>
             ${MACROS.map((m) => `<option value="${m.id}"${state.macro === m.id ? " selected" : ""}>${esc(t(m.key))}</option>`).join("")}
@@ -147,18 +203,29 @@ function renderPage() {
       </aside>
       <div>
         <div id="mp-canvas" class="map-canvas" role="region" aria-label="${esc(t("nav.map"))}"></div>
-        <p class="text-mute" style="margin-top:8px;font-size:.78rem;">${esc(t("cr.d4"))} OpenStreetMap · ${esc(t("cr.coords.d"))}</p>
+        <p class="text-mute" style="margin-top:8px;font-size:.78rem;">${esc(t("cr.d4"))} Esri World Terrain · Nhãn lãnh thổ &amp; hải đảo (Hoàng Sa, Trường Sa, Biển Đông) hiển thị theo tiếng Việt. ${esc(t("cr.coords.d"))}</p>
       </div>
     </section>
   `;
 
   if (window.L) {
-    map = window.L.map("mp-canvas", { zoomControl: true }).setView([16.0, 106.8], 6);
-    window.L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      attribution: "© OpenStreetMap contributors",
-      maxZoom: 18,
+    map = window.L.map("mp-canvas", {
+      zoomControl: true,
+      minZoom: 5,
+      maxZoom: 15,
+      maxBounds: VN_BOUNDS,
+      maxBoundsViscosity: 0.75,
+    }).setView([15.8, 108.5], 6);
+
+    window.L.tileLayer(TILE_URL, {
+      attribution: TILE_ATTR,
+      maxNativeZoom: 13,
+      maxZoom: 15,
     }).addTo(map);
+
+    labelsLayer = window.L.layerGroup().addTo(map);
     markersLayer = window.L.layerGroup().addTo(map);
+    addVietnamLabels(lang);
   }
 
   root.querySelector("#mp-q").addEventListener("input", (e) => { state.q = e.target.value; updateMarkersAndList(); });

@@ -331,7 +331,7 @@ export const DICT = {
   "dock.import": ["Nhập vào lịch trình", "Import to plan", "导入行程", "일정에 추가", "行程に追加"],
   "dock.done": ["Đã thêm {a}, bỏ qua {s} trùng", "Added {a}, skipped {s} duplicates", "已添加 {a}，跳过 {s} 重复项", "{a}개 추가, 중복 {s}개 건너뜀", "{a} 件追加、重複 {s} 件をスキップ"],
   "region.opt3d": ["Trải nghiệm tương tác tùy chọn", "Optional interactive tours", "可选互动体验", "선택형 인터랙티브 체험", "任意のインタラクティブ体験"],
-  "region.opt3d.d": ["Không gian 3D / bản đồ ảnh từ phiên bản trước của Dạo Việt — mở riêng khi thiết bị hỗ trợ.", "Legacy 3D / photo-map tours from the earlier Dạo Việt build — open separately if supported.", "源自 Dạo Việt 先前版本的 3D / 照片地图——设备支持时可单独打开。", "이전 Dạo Việt 버전의 3D / 사진 지도 체험으로, 지원 기기에서 별도로 열 수 있습니다.", "以前の Dạo Việt 版の 3D・写真マップ体験です。対応端末で別途開けます。"],
+  "region.opt3d.d": ["Không gian 3D / bản đồ ảnh tương tác — mở riêng khi thiết bị hỗ trợ.", "Interactive 3D space / photo map — open separately on supported devices.", "互动 3D 空间与照片地图——设备支持时可单独打开。", "인터랙티브 3D 공간 / 사진 지도 체험 — 지원 기기에서 별도로 열 수 있습니다.", "インタラクティブな3D空間・写真マップ体験（対応端末で別途開けます）。"],
   "region.open3d": ["Mở hành trình 3D", "Open 3D tour", "打开 3D 旅程", "3D 투어 열기", "3D ツアーを開く"],
   "region.openPhotoMap": ["Mở bản đồ ảnh", "Open photo map", "打开照片地图", "사진 지도 열기", "写真マップを開く"],
   "confirm.yes": ["Xác nhận", "Confirm", "确认", "확인", "確認"],
