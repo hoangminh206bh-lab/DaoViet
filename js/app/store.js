@@ -160,6 +160,13 @@ export function importToPlan(ids) {
   return { added: fresh.length, skipped };
 }
 
+// Saved multiple trips
+export const savedTripsStore = makeStore("savedTrips", [], (v) =>
+  Array.isArray(v)
+    ? v.filter((t) => t && typeof t.id === "string" && typeof t.name === "string" && t.plan && Array.isArray(t.plan.days))
+    : []
+);
+
 // Travel Journal
 export const journalStore = makeStore("journal", [], (v) =>
   Array.isArray(v)

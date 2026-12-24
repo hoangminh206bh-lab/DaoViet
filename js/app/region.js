@@ -8,11 +8,7 @@ import { isReducedMotion, journeyPos, langStore, toggleIn, visitedStore } from "
 import { favBtnHtml, icon, imgHtml, initShell, observeReveals, selectBtnHtml, t } from "./shell.js";
 
 const OPTIONAL_TOURS = {
-  "da-lat": [{ href: "./dalat-3d.html", key: "region.open3d" }],
-  "vung-tau": [
-    { href: "./vung-tau-3d.html", key: "region.open3d" },
-    { href: "./prototype-vung-tau-photo-map/", key: "region.openPhotoMap" },
-  ],
+  "vung-tau": [{ href: "./prototype-vung-tau-photo-map/", key: "region.openPhotoMap" }],
   "ha-giang": [{ href: "./ha-giang-3d.html", key: "region.open3d" }],
   "phan-thiet": [{ href: "./phan-thiet-3d.html", key: "region.open3d" }],
 };

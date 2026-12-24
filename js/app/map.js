@@ -219,7 +219,7 @@ function renderPage() {
 
     window.L.tileLayer(TILE_URL, {
       attribution: TILE_ATTR,
-      maxNativeZoom: 13,
+      maxNativeZoom: 9,
       maxZoom: 15,
     }).addTo(map);
 
