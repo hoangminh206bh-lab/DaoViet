@@ -15,10 +15,10 @@ function renderList() {
 
   const listEl = document.getElementById("cr-list");
   const countEl = document.getElementById("cr-count");
-  if (countEl) countEl.textContent = `${rows.length} / ${allCredits.length}`;
+  if (countEl) countEl.textContent = `(${rows.length} / ${allCredits.length})`;
   if (!listEl) return;
 
-  listEl.innerHTML = rows.slice(0, 120).map((c) => {
+  listEl.innerHTML = rows.map((c) => {
     const r = regionById(c.region);
     return `
       <li style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.88rem;">

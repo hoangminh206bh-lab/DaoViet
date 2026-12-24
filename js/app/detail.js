@@ -159,13 +159,14 @@ function renderPage() {
     b.textContent = on ? t("visited.yes") : t("visited.mark");
   });
 
-  // Mini Leaflet map
+  // Mini Leaflet map (keyless Esri World Light Gray Base)
   if (hasCoords(p) && window.L) {
     const mapEl = document.getElementById("dt-minimap");
     miniMap = window.L.map(mapEl, { zoomControl: true, scrollWheelZoom: false }).setView([p.lat, p.lng], p.cs === "area_reference" ? 11 : 13);
-    window.L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      attribution: "© OpenStreetMap",
-      maxZoom: 18,
+    window.L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
+      attribution: "Tiles © Esri",
+      maxNativeZoom: 16,
+      maxZoom: 17,
     }).addTo(miniMap);
     window.L.circleMarker([p.lat, p.lng], { radius: 8, color: "#fff", weight: 2, fillColor: r.theme[1] || "#a8412a", fillOpacity: 0.95 })
       .addTo(miniMap)

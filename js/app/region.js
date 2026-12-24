@@ -136,7 +136,10 @@ function renderPage() {
               <p style="margin-top:4px;font-size:.9rem;opacity:.78;">${esc(t("region.opt3d.d"))}</p>
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:10px;">
-              ${tours.map((item) => `<a href="${esc(item.href)}" class="btn">${esc(t(item.key))} ${icon("arrow", 16)}</a>`).join("")}
+              ${tours.map((item) => {
+                const lq = lang === "vi" ? "" : `?lang=${lang === "zh" ? "zh-Hans" : lang}`;
+                return `<a href="${esc(item.href + lq)}" class="btn">${esc(t(item.key))} ${icon("arrow", 16)}</a>`;
+              }).join("")}
             </div>
           </div>` : ""}
       </section>

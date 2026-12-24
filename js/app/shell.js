@@ -232,6 +232,8 @@ export function initShell(opts = {}) {
   const renderHeader = () => {
     const lang = langStore.get();
     document.documentElement.lang = lang === "zh" ? "zh-Hans" : lang;
+    const skipEl = document.querySelector(".skip-link");
+    if (skipEl) skipEl.textContent = t("nav.skip");
     const basketCount = basketStore.get().length;
     const plannedCount = plannedIds(planStore.get()).size;
     const favCount = favStore.get().length;

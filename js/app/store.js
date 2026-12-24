@@ -60,6 +60,17 @@ const detectLang = () => {
 };
 export const langStore = makeStore("lang", detectLang(), (v) => (LANG_IDS.includes(v) ? v : "vi"));
 
+// Đồng bộ khóa ngôn ngữ với các trang 3D tĩnh (js/i18n.js đọc 'dao-viet.language')
+const syncLegacyLang = (l) => {
+  try {
+    const mapped = l === "zh" ? "zh-Hans" : l;
+    if (mapped === "vi") localStorage.removeItem("dao-viet.language");
+    else localStorage.setItem("dao-viet.language", mapped);
+  } catch { /* ignore */ }
+};
+syncLegacyLang(langStore.get());
+langStore.subscribe(syncLegacyLang);
+
 // Reduced motion user preference
 export const motionStore = makeStore("reduceMotion", false, (v) => Boolean(v));
 export const isReducedMotion = () =>
