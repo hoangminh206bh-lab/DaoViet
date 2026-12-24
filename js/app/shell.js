@@ -1,5 +1,5 @@
 // Dạo Việt — Shared Page Shell (Header, Footer, SelectionDock, Icons, Reveal, Lightbox)
-import { LANGS, PLACES, REGIONS, esc, tFor } from "./data.js";
+import { LANGS, PLACES, REGIONS, esc, placeById, placeName, tFor } from "./data.js";
 import { basketStore, favStore, importToPlan, isReducedMotion, langStore, motionStore, planStore, plannedIds, toggleIn } from "./store.js";
 
 const ICON_PATHS = {
@@ -44,14 +44,22 @@ export function selectBtnHtml(id, { light = false, label = false } = {}) {
 
 export function imgHtml(src, alt, { cls = "", tint = "#1c1a16", eager = false, contain = false, style = "" } = {}) {
   if (!src) {
-    return `<div class="dv-img ${cls}" style="background:${esc(tint)};${style}"><div class="dv-img__fallback">${esc(t("img.missing"))}</div></div>`;
+    return `<div class="dv-img dv-img--placeholder ${cls}" style="background:${esc(tint)};${style}">
+      <svg class="dv-img__topo" viewBox="0 0 240 180" fill="none" aria-hidden="true">
+        <circle cx="120" cy="90" r="34" stroke="currentColor" stroke-opacity=".16"/>
+        <circle cx="120" cy="90" r="64" stroke="currentColor" stroke-opacity=".12"/>
+        <circle cx="120" cy="90" r="96" stroke="currentColor" stroke-opacity=".08"/>
+        <path d="M10 135 Q70 95 125 118 T230 85" stroke="currentColor" stroke-opacity=".18" stroke-width="1.2"/>
+      </svg>
+      <div class="dv-img__fallback"><span>${esc(t("img.missing"))}</span></div>
+    </div>`;
   }
   return `<div class="dv-img${contain ? " is-contain" : ""} ${cls}" style="background:${esc(tint)};${style}">
     <img src="${esc(src)}" alt="${esc(alt || "")}" loading="${eager ? "eager" : "lazy"}" decoding="${eager ? "sync" : "async"}" onload="this.classList.add('is-loaded')" onerror="this.style.display='none'">
   </div>`;
 }
 
-// Observe reveal elements
+// Observe reveal elements with subtle stagger cascade
 let revealObserver = null;
 export function observeReveals(root = document) {
   const els = root.querySelectorAll(".reveal:not(.is-in), .mask-reveal:not(.is-in)");
@@ -60,6 +68,11 @@ export function observeReveals(root = document) {
     els.forEach((el) => el.classList.add("is-in"));
     return;
   }
+  els.forEach((el, idx) => {
+    if (!el.style.transitionDelay) {
+      el.style.transitionDelay = `${(idx % 4) * 55}ms`;
+    }
+  });
   if (!revealObserver) {
     revealObserver = new IntersectionObserver(
       (entries) => {
@@ -70,7 +83,7 @@ export function observeReveals(root = document) {
           }
         });
       },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.05 }
+      { rootMargin: "0px 0px -6% 0px", threshold: 0.04 }
     );
   }
   els.forEach((el) => revealObserver.observe(el));
@@ -169,15 +182,22 @@ export function initShell(opts = {}) {
   let drawerEl = document.getElementById("dv-mobile-nav");
   let footerEl = document.getElementById("dv-footer");
   let dockEl = document.getElementById("dv-dock");
+  let progEl = document.getElementById("dv-read-progress");
   let drawerOpen = false;
-  let dockMsg = "";
-  let dockTimer = 0;
+  let dockExpanded = false;
 
+  if (!progEl) {
+    progEl = document.createElement("div");
+    progEl.id = "dv-read-progress";
+    progEl.className = "read-progress no-print";
+    progEl.setAttribute("aria-hidden", "true");
+    document.body.prepend(progEl);
+  }
   if (!headerEl) {
     headerEl = document.createElement("header");
     headerEl.id = "dv-header";
     headerEl.className = "site-header";
-    document.body.prepend(headerEl);
+    progEl.after(headerEl);
   }
   if (!drawerEl) {
     drawerEl = document.createElement("div");
@@ -205,6 +225,8 @@ export function initShell(opts = {}) {
     const isLight = overlay && !scrolled && !drawerOpen;
     headerEl.classList.toggle("is-light", isLight);
     headerEl.classList.toggle("is-solid", !isLight);
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    progEl.style.width = `${Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100)).toFixed(1)}%`;
   };
 
   const renderHeader = () => {
@@ -217,6 +239,7 @@ export function initShell(opts = {}) {
     const reduced = motionStore.get();
 
     const links = [
+      { id: "home", href: "./index.html", label: t("nav.home") },
       { id: "explore", href: "./kham-pha.html", label: t("nav.explore") },
       { id: "map", href: "./ban-do.html", label: t("nav.map") },
       { id: "trip", href: "./chuyen-di.html", label: t("nav.trip"), badge: tripBadge },
@@ -244,7 +267,6 @@ export function initShell(opts = {}) {
       </div>`;
 
     const allMobileLinks = [
-      { id: "home", href: "./index.html", label: t("nav.home") },
       ...links,
       { id: "credits", href: "./ghi-cong.html", label: t("nav.credits") },
     ];
@@ -307,30 +329,60 @@ export function initShell(opts = {}) {
   };
 
   const renderDock = () => {
+    const lang = langStore.get();
     const basket = basketStore.get();
-    const show = !hideDock && (basket.length > 0 || Boolean(dockMsg));
+    if (!basket.length) dockExpanded = false;
+    const show = !hideDock && basket.length > 0;
     dockEl.classList.toggle("is-visible", show);
     if (!show) return;
     dockEl.setAttribute("aria-label", t("dock.label"));
+
+    const trayHtml = dockExpanded ? `
+      <div class="selection-dock__tray">
+        ${basket.map((id) => {
+          const p = placeById(id);
+          const label = p ? placeName(p, lang) : id;
+          return `<div class="selection-dock__row">
+            <a href="./dia-danh.html?id=${encodeURIComponent(id)}">${esc(label)}</a>
+            <button type="button" class="selection-dock__rm" data-dock-rm="${esc(id)}" aria-label="${esc(t("delete"))} ${esc(label)}" title="${esc(t("delete"))}">×</button>
+          </div>`;
+        }).join("")}
+      </div>` : "";
+
     dockEl.innerHTML = `
-      <p class="selection-dock__msg" aria-live="polite">
-        ${dockMsg ? `<span class="accent">${esc(dockMsg)}</span>` : esc(t("dock.count", { n: basket.length }))}
-      </p>
-      <div class="selection-dock__actions">
-        <a href="./chuyen-di.html" class="btn btn-light btn-sm">${esc(t("dock.view"))}</a>
-        ${basket.length ? `<button type="button" id="dv-dock-import" class="btn btn-seal btn-sm">${esc(t("dock.import"))}</button>` : ""}
+      ${trayHtml}
+      <div class="selection-dock__bar">
+        <button type="button" id="dv-dock-toggle" class="selection-dock__toggle" aria-expanded="${dockExpanded}">
+          <span>${esc(t("dock.count", { n: basket.length }))}</span>
+          ${icon(dockExpanded ? "down" : "up", 15)}
+        </button>
+        <div class="selection-dock__actions">
+          <button type="button" id="dv-dock-clear" class="icon-btn is-light" style="min-width:34px;min-height:34px;" aria-label="${esc(t("plan.basket.clear"))}" title="${esc(t("plan.basket.clear"))}">
+            ${icon("trash", 15)}
+          </button>
+          <button type="button" id="dv-dock-go" class="btn btn-seal btn-sm">
+            ${esc(t("plan.open"))} ${icon("arrow", 14)}
+          </button>
+        </div>
       </div>`;
-    const impBtn = dockEl.querySelector("#dv-dock-import");
-    if (impBtn) {
-      impBtn.addEventListener("click", () => {
-        const res = importToPlan(basketStore.get());
-        dockMsg = t("dock.done", { a: res.added, s: res.skipped });
-        clearTimeout(dockTimer);
-        dockTimer = setTimeout(() => { dockMsg = ""; renderDock(); }, 4200);
-        renderDock();
-        renderHeader();
+
+    dockEl.querySelector("#dv-dock-toggle").addEventListener("click", () => {
+      dockExpanded = !dockExpanded;
+      renderDock();
+    });
+    dockEl.querySelector("#dv-dock-clear").addEventListener("click", () => {
+      basketStore.set([]);
+    });
+    dockEl.querySelector("#dv-dock-go").addEventListener("click", () => {
+      importToPlan(basketStore.get());
+      location.href = "./chuyen-di.html";
+    });
+    dockEl.querySelectorAll("[data-dock-rm]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const rmId = btn.dataset.dockRm;
+        basketStore.set((prev) => prev.filter((x) => x !== rmId));
       });
-    }
+    });
   };
 
   window.addEventListener("scroll", updateHeaderStyle, { passive: true });
