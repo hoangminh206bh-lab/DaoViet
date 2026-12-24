@@ -193,21 +193,13 @@
       const fb = document.getElementById('contact-fallback');
       if (fb) {
         fb.style.display = 'flex';
-        const ghLink = document.getElementById('contact-github');
-        if (ghLink) {
-          const subj = encodeURIComponent('[Dạo Việt] ' + titleField.value);
-          const body = encodeURIComponent(
-            'Người gửi: ' + nameField.value + '\nEmail: ' + emailField.value + '\n\n' + messageField.value
-          );
-          ghLink.href = 'https://github.com/hoangminh206bh-lab/DaoViet/issues/new?title=' + subj + '&body=' + body;
-        }
         const copyBtn = document.getElementById('contact-copy');
         if (copyBtn) {
           copyBtn.onclick = () => {
             const text = '[' + titleField.value + '] ' + nameField.value + ' (' + emailField.value + ')\n\n' + messageField.value;
             navigator.clipboard?.writeText(text).then(() => {
               copyBtn.textContent = 'Đã sao chép ✓';
-              setTimeout(() => { copyBtn.textContent = 'Sao chép nội dung'; }, 2500);
+              setTimeout(() => { copyBtn.textContent = 'Sao chép nội dung để gửi lại'; }, 2500);
             }).catch(() => {});
           };
         }

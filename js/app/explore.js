@@ -1,9 +1,10 @@
-// Dạo Việt — Explore & Filter All Places (Pure Vanilla ES Module)
+// Dạo Việt — Explore & Filter All Places + Editorial Quick Preview Drawer (Pure Vanilla ES Module)
 import {
-  INTERESTS, MACROS, PLACES, REGIONS, esc, loadCoreData, norm, placeName,
-  placeShort, regionById, regionName, thumb,
+  INTERESTS, MACROS, PLACES, REGIONS, esc, fmtMoney, groupName, hero,
+  loadCoreData, loadPlace, norm, placeById, placeName, placeShort, regionById,
+  regionName, thumb, tx,
 } from "./data.js";
-import { langStore, prefStore } from "./store.js";
+import { importToPlan, langStore, prefStore } from "./store.js";
 import { placeScore } from "./reco.js";
 import { favBtnHtml, icon, imgHtml, initShell, observeReveals, selectBtnHtml, t } from "./shell.js";
 
@@ -19,6 +20,108 @@ const state = {
   sort: params.get("sort") || "default",
   limit: PAGE_SIZE,
 };
+
+let qvBackdrop = null;
+let qvDrawer = null;
+let qvPlaceId = null;
+
+function ensureQuickView() {
+  if (qvDrawer) return;
+  qvBackdrop = document.createElement("div");
+  qvBackdrop.className = "qv-backdrop no-print";
+  qvDrawer = document.createElement("aside");
+  qvDrawer.className = "qv-drawer no-print";
+  qvDrawer.setAttribute("role", "dialog");
+  qvDrawer.setAttribute("aria-modal", "true");
+  qvDrawer.setAttribute("aria-hidden", "true");
+  document.body.append(qvBackdrop, qvDrawer);
+
+  qvBackdrop.addEventListener("click", closeQuickView);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && qvPlaceId) closeQuickView();
+  });
+}
+
+function closeQuickView() {
+  qvPlaceId = null;
+  if (qvBackdrop) qvBackdrop.classList.remove("is-open");
+  if (qvDrawer) {
+    qvDrawer.classList.remove("is-open");
+    qvDrawer.setAttribute("aria-hidden", "true");
+  }
+  document.body.style.overflow = "";
+}
+
+function openQuickView(id) {
+  ensureQuickView();
+  const p = placeById(id);
+  if (!p) return;
+  qvPlaceId = id;
+  const lang = langStore.get();
+  const r = regionById(p.r);
+
+  qvDrawer.setAttribute("aria-hidden", "false");
+  qvDrawer.setAttribute("aria-label", placeName(p, lang));
+  qvDrawer.innerHTML = `
+    <div class="qv-drawer__head">
+      <div style="min-width:0;">
+        <p class="eyebrow text-seal">${esc(regionName(r, lang))} · ${esc(groupName(p.r, p.g) || "")}</p>
+        <h2 class="font-display" style="font-size:1.65rem;line-height:1.15;margin-top:2px;">${esc(placeName(p, lang))}</h2>
+      </div>
+      <button type="button" id="qv-close" class="icon-btn" aria-label="${esc(t("close"))}">${icon("close", 22)}</button>
+    </div>
+    <div class="qv-drawer__body">
+      <div style="border-radius:10px;overflow:hidden;aspect-ratio:16/10;margin-bottom:16px;">
+        ${imgHtml(p.img ? hero(p.id) : null, placeName(p, lang), { tint: r?.theme?.[0] || "#2e3b36", eager: true, style: "width:100%;height:100%;" })}
+      </div>
+      <div id="qv-content">
+        <p class="text-ink-2">${esc(placeShort(p, lang))}</p>
+        <p class="text-mute" style="margin-top:10px;font-size:.84rem;">${esc(t("loading"))}</p>
+      </div>
+    </div>
+    <div class="qv-drawer__foot">
+      ${favBtnHtml(p.id)}
+      ${selectBtnHtml(p.id)}
+      <button type="button" id="qv-add-plan" class="btn btn-sm">${esc(t("plan.add"))}</button>
+      <a href="./dia-danh.html?id=${encodeURIComponent(p.id)}" class="btn btn-solid btn-sm" style="margin-left:auto;">${esc(t("read.full"))} ${icon("arrow", 15)}</a>
+    </div>
+  `;
+
+  qvDrawer.querySelector("#qv-close").addEventListener("click", closeQuickView);
+  qvDrawer.querySelector("#qv-add-plan").addEventListener("click", (ev) => {
+    const res = importToPlan([p.id]);
+    ev.currentTarget.textContent = res.added ? t("plan.added1") : t("plan.exists");
+  });
+
+  qvBackdrop.classList.add("is-open");
+  qvDrawer.classList.add("is-open");
+  document.body.style.overflow = "hidden";
+
+  loadPlace(p.id).then((full) => {
+    if (qvPlaceId !== p.id) return;
+    const box = qvDrawer.querySelector("#qv-content");
+    if (!box) return;
+    const tk = full.ticket;
+    box.innerHTML = `
+      <p style="font-size:.98rem;line-height:1.68;">${esc(tx(full.intro, full, lang))}</p>
+      ${full.experiences?.length ? `
+        <div style="margin-top:16px;">
+          <p class="eyebrow text-seal" style="margin-bottom:8px;">${esc(t("detail.exp"))}</p>
+          <ul style="display:flex;flex-direction:column;gap:8px;font-size:.9rem;color:var(--ink-2);">
+            ${full.experiences.slice(0, 3).map((e) => `<li style="border-left:2px solid var(--seal);padding-left:10px;">${esc(tx(e, full, lang))}</li>`).join("")}
+          </ul>
+        </div>` : ""}
+      <dl style="margin-top:18px;padding-top:14px;border-top:1px solid var(--line);display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:.86rem;">
+        <dt class="text-mute">${esc(t("duration"))}</dt>
+        <dd>${esc(full.durationMin ? `${full.durationMin} ${t("min")}${full.durationEst ? ` (${t("estimate")})` : ""}` : t("na"))}</dd>
+        <dt class="text-mute">${esc(t("ticket"))}</dt>
+        <dd>${esc(tk ? (tk.amount && !tk.unverified ? fmtMoney(tk.amount, lang) + " — " : "") + (tk.unverified ? t("unverified") + ": " : "") + tx(tk.text, full, lang) : t("na"))}</dd>
+        <dt class="text-mute">${esc(t("hours"))}</dt>
+        <dd>${esc(full.hours || t("hours.na"))}</dd>
+      </dl>
+    `;
+  }).catch(() => {});
+}
 
 function syncUrl() {
   const p = new URLSearchParams();
@@ -81,12 +184,13 @@ function renderResults() {
       <article class="place-card reveal">
         <div class="place-card__media">
           <a href="./dia-danh.html?id=${encodeURIComponent(p.id)}" style="display:block;width:100%;height:100%;">
-            ${imgHtml(p.img ? thumb(p.id) : null, placeName(p, lang), { cls: "h-full", tint: r?.theme?.[0] || "#2e3b36", style: "width:100%;height:100%;" })}
+            ${imgHtml(p.img ? thumb(p.id) : null, placeName(p, lang), { tint: r?.theme?.[0] || "#2e3b36", style: "width:100%;height:100%;" })}
           </a>
           <div class="place-card__actions">
             ${favBtnHtml(p.id, { light: true })}
             ${selectBtnHtml(p.id, { light: true })}
           </div>
+          <button type="button" class="place-card__qv" data-qv-id="${esc(p.id)}">${esc(t("quick.view"))}</button>
         </div>
         <div class="place-card__body">
           <p class="eyebrow text-seal" style="font-size:.68rem;">
@@ -99,6 +203,10 @@ function renderResults() {
         </div>
       </article>`;
   }).join("");
+
+  grid.querySelectorAll("[data-qv-id]").forEach((btn) => {
+    btn.addEventListener("click", () => openQuickView(btn.dataset.qvId));
+  });
 
   const moreWrap = document.getElementById("ex-more-wrap");
   if (moreWrap) {

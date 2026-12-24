@@ -899,29 +899,118 @@ html.reduce-motion .journey__sticky { position: relative; height: auto; }
   text-shadow: 0 0 3px #fff, 0 0 3px #fff;
 }
 
-/* ---------- Trip Planner ---------- */
+/* ---------- Trip Planner Route Pins & Templates ---------- */
 .planner-day {
   background: var(--paper-card); border: 1px solid var(--line);
-  border-radius: 12px; padding: 20px; margin-bottom: 20px;
+  border-radius: 12px; padding: clamp(16px, 2.5vw, 22px); margin-bottom: 18px;
 }
 .planner-item {
   display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
   padding: 12px 0; border-bottom: 1px solid var(--line);
 }
 .planner-item:last-child { border-bottom: 0; }
+.route-pin {
+  width: 30px; height: 30px; border-radius: 50%;
+  color: #fff; font-size: 11px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  border: 2px solid #fff; box-shadow: 0 4px 12px rgba(0,0,0,.32);
+}
+.tpl-grid {
+  display: grid; gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+}
+.tpl-card {
+  display: flex; flex-direction: column;
+  padding: 14px 16px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--paper);
+  transition: border-color .25s, transform .25s var(--ease);
+}
+.tpl-card:hover { border-color: var(--ink); transform: translateY(-2px); }
+
+/* ---------- Explore Quick Preview Button & Slide-over Drawer ---------- */
+.place-card__qv {
+  position: absolute; left: 10px; bottom: 10px; z-index: 3;
+  padding: 5px 12px; border-radius: 999px;
+  font-size: .76rem; font-weight: 500;
+  background: rgba(28, 26, 22, .76); color: #fff;
+  border: 1px solid rgba(255,255,255,.28);
+  backdrop-filter: blur(8px);
+  opacity: .92;
+  transition: background-color .22s, transform .22s var(--ease), opacity .22s;
+}
+.place-card:hover .place-card__qv { opacity: 1; }
+.place-card__qv:hover { background: var(--seal); border-color: var(--seal); }
+
+.qv-backdrop {
+  position: fixed; inset: 0; z-index: 1260;
+  background: rgba(16, 14, 12, .52); backdrop-filter: blur(4px);
+  opacity: 0; pointer-events: none; transition: opacity .3s var(--ease);
+}
+.qv-backdrop.is-open { opacity: 1; pointer-events: auto; }
+.qv-drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 1270;
+  width: min(500px, 100vw);
+  background: var(--paper); color: var(--ink);
+  box-shadow: -16px 0 48px rgba(0,0,0,.28);
+  display: flex; flex-direction: column;
+  transform: translateX(100%);
+  transition: transform .36s var(--ease);
+}
+.qv-drawer.is-open { transform: translateX(0); }
+.qv-drawer__head {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+  padding: 18px 20px; border-bottom: 1px solid var(--line);
+}
+.qv-drawer__body { flex: 1; overflow-y: auto; padding: 18px 20px; }
+.qv-drawer__foot {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  padding: 12px 18px; border-top: 1px solid var(--line); background: var(--paper-card);
+}
 
 /* ---------- Contact Page (lienhe.html) ---------- */
 .contact-grid {
-  display: grid; gap: 40px; padding-block: 44px 20px;
+  display: grid; gap: 36px; padding-block: 36px 20px;
 }
 @media (min-width: 960px) {
   .contact-grid { grid-template-columns: 1fr 1.25fr; align-items: start; }
 }
 .contact-card {
   background: var(--paper-card); border: 1px solid var(--line);
-  border-radius: 14px; padding: clamp(22px, 4vw, 36px);
+  border-radius: 14px; padding: clamp(20px, 3.6vw, 34px);
 }
 .contact-honeypot { position: absolute; left: -9999px; opacity: 0; pointer-events: none; }
+
+/* ---------- Mobile & Laptop Responsive + Performance Optimizations ---------- */
+.bento-sec, .compass, .region-index {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 560px;
+}
+@media (max-width: 767px) {
+  /* Pause continuous Ken Burns zoom on phones to keep 60fps smooth scroll & save battery */
+  .hero__slide.is-active img,
+  .stage__bg img { animation: none !important; }
+  .page-head { padding-top: calc(var(--header-h) + 32px); padding-bottom: 24px; }
+  .hero__content { padding: 92px 18px 86px; gap: 20px; }
+  .hero-search { padding: 5px 5px 5px 14px; }
+  .hero-search .btn-solid { width: 100%; }
+  .map-layout { display: flex; flex-direction: column-reverse; }
+  .map-canvas { height: 52svh; min-height: 320px; }
+  .detail-hero { height: 64svh; min-height: 380px; }
+  .detail-grid { padding-block: 28px; gap: 32px; }
+  .stage__title { font-size: clamp(2rem, 9.5vw, 3.4rem); }
+  .qv-drawer {
+    top: auto; left: 0; right: 0; width: 100%; height: 84svh;
+    border-radius: 18px 18px 0 0;
+    transform: translateY(100%);
+  }
+  .qv-drawer.is-open { transform: translateY(0); }
+}
+@media (min-width: 1024px) and (max-width: 1440px) {
+  /* Laptop 1280px / 1366px / 1440px balanced proportions */
+  .hero__title { font-size: clamp(3.2rem, 7.6vw, 6.4rem); }
+  .bento-grid { grid-template-rows: 240px 240px; }
+  .map-canvas { height: min(74vh, 600px); }
+}
 
 /* ---------- Reduced Motion & Print ---------- */
 html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after {
