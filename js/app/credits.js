@@ -52,7 +52,7 @@ function renderPage() {
           <li>${esc(t("cr.d1"))} <strong>Dạo Việt</strong> (<a href="https://github.com/hoangminh206bh-lab/DaoViet" target="_blank" rel="noreferrer">GitHub ↗</a>).</li>
           <li>${esc(t("cr.d2", { p: PLACES.length }))}</li>
           <li>${esc(t("cr.d3"))} <a href="https://commons.wikimedia.org/" target="_blank" rel="noreferrer">Wikimedia Commons</a>.</li>
-          <li>${esc(t("cr.d4"))} <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a> + Leaflet.</li>
+          <li>${esc(t("cr.d4"))} <a href="https://www.esri.com/" target="_blank" rel="noreferrer">Esri</a> (World Terrain / Light Gray Canvas) + <a href="https://leafletjs.com/" target="_blank" rel="noreferrer">Leaflet</a>.</li>
           <li>${esc(t("cr.d5"))}</li>
           <li><strong>${esc(t("cr.coords"))}:</strong> ${esc(t("cr.coords.d"))}</li>
         </ul>

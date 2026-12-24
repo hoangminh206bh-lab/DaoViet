@@ -163,8 +163,7 @@
     get('place-summary').textContent = current.content.introduction;
     get('place-counter').textContent = t('counter', { n: index + 1, total: anchors.length });
     detailLink.href = destinationFor(current).href;
-    const planner = new URL('../lap-ke-hoach.html', document.baseURI);
-    planner.searchParams.set('add', 'vung-tau:' + current.id);
+    const planner = new URL('../chuyen-di.html', document.baseURI);
     get('planner-link').href = planner.href;
     const favorite = window.DAO_VIET_FAVORITES?.createButton({ regionId: 'vung-tau', placeId: current.id, name: current.name }, 'action');
     get('favorite-slot').replaceChildren(...(favorite ? [favorite] : []));
@@ -319,18 +318,9 @@
   }
 
   /* ---------- chuyển cảnh sang trang chi tiết ---------- */
-  function destinationFor(place, returnState) {
-    const url = new URL('../dia-danh/vung-tau/' + encodeURIComponent(place.id) + '.html', document.baseURI);
-    url.searchParams.set('from', 'photo-map');
-    url.searchParams.set('space', space?.id || 'v6');
-    if (returnState) {
-      url.searchParams.set('returnPlace', returnState.place || 'overview');
-      url.searchParams.set('returnY', String(Math.round(returnState.y)));
-      if (returnState.manual) {
-        const { zoom, x, y } = returnState.manual;
-        url.searchParams.set('returnView', [zoom, x, y].map((v) => v.toFixed(6)).join(','));
-      }
-    }
+  function destinationFor(place) {
+    const url = new URL('../dia-danh.html', document.baseURI);
+    url.searchParams.set('id', place.id);
     return url;
   }
 

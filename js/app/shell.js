@@ -55,13 +55,20 @@ export function imgHtml(src, alt, { cls = "", tint = "#1c1a16", eager = false, c
     </div>`;
   }
   return `<div class="dv-img${contain ? " is-contain" : ""} ${cls}" style="background:${esc(tint)};${style}">
-    <img src="${esc(src)}" alt="${esc(alt || "")}" loading="${eager ? "eager" : "lazy"}" decoding="${eager ? "sync" : "async"}" onload="this.classList.add('is-loaded')" onerror="this.style.display='none'">
+    <img src="${esc(src)}" alt="${esc(alt || "")}" loading="${eager ? "eager" : "lazy"}" decoding="${eager ? "sync" : "async"}" onload="this.classList.add('is-loaded')" onerror="this.style.display='none';this.parentElement.classList.add('dv-img--placeholder')">
   </div>`;
+}
+
+export function hydrateImages(root = document) {
+  root.querySelectorAll(".dv-img img:not(.is-loaded)").forEach((img) => {
+    if (img.complete && img.naturalWidth > 0) img.classList.add("is-loaded");
+  });
 }
 
 // Observe reveal elements with subtle stagger cascade
 let revealObserver = null;
 export function observeReveals(root = document) {
+  hydrateImages(root);
   const els = root.querySelectorAll(".reveal:not(.is-in), .mask-reveal:not(.is-in)");
   if (!els.length) return;
   if (isReducedMotion() || !("IntersectionObserver" in window)) {

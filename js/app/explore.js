@@ -6,7 +6,7 @@ import {
 } from "./data.js";
 import { importToPlan, langStore, prefStore } from "./store.js";
 import { placeScore } from "./reco.js";
-import { favBtnHtml, icon, imgHtml, initShell, observeReveals, selectBtnHtml, t } from "./shell.js";
+import { favBtnHtml, hydrateImages, icon, imgHtml, initShell, observeReveals, selectBtnHtml, t } from "./shell.js";
 
 const PAGE_SIZE = 30;
 const params = new URLSearchParams(location.search);
@@ -87,6 +87,7 @@ function openQuickView(id) {
     </div>
   `;
 
+  hydrateImages(qvDrawer);
   qvDrawer.querySelector("#qv-close").addEventListener("click", closeQuickView);
   qvDrawer.querySelector("#qv-add-plan").addEventListener("click", (ev) => {
     const res = importToPlan([p.id]);

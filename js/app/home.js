@@ -5,7 +5,7 @@ import {
 } from "./data.js";
 import { isReducedMotion, langStore, prefStore } from "./store.js";
 import { topPlaces, topRegions } from "./reco.js";
-import { favBtnHtml, icon, imgHtml, initShell, observeReveals, selectBtnHtml, t } from "./shell.js";
+import { favBtnHtml, hydrateImages, icon, imgHtml, initShell, observeReveals, selectBtnHtml, t } from "./shell.js";
 
 const HERO_REGIONS = ["ha-giang", "ha-long", "hoi-an", "da-lat", "phu-quoc"];
 const JOURNEY_REGIONS = ["ha-giang", "ha-long", "hoi-an", "da-lat", "phan-thiet", "vung-tau", "phu-quoc"];
@@ -272,6 +272,8 @@ function renderHome() {
   document.querySelectorAll("[data-j-go]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const i = Number(btn.dataset.jGo);
+      const targetImg = journeyEl?.querySelector(`[data-j-layer="${i}"] img`);
+      if (targetImg) targetImg.loading = "eager";
       const top = journeyEl.getBoundingClientRect().top + window.scrollY;
       const travel = Math.max(1, journeyEl.offsetHeight - window.innerHeight);
       window.scrollTo({ top: top + ((i + 0.08) / journeyRegs.length) * travel, behavior: isReducedMotion() ? "auto" : "smooth" });
@@ -461,6 +463,7 @@ function renderCompass() {
     patch({ interests: cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id] });
   }));
   host.querySelector("#cp-more-int").addEventListener("click", () => { showMoreInterests = !showMoreInterests; renderCompass(); });
+  hydrateImages(host);
 }
 
 loadCoreData().then(() => {

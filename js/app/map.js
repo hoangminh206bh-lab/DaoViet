@@ -1,11 +1,11 @@
 // Dạo Việt — Interactive Map Page (Pure Vanilla ES Module + Local Leaflet)
-// Uses label-free CartoDB Voyager base tiles + Vietnamese sovereignty labels (Hoàng Sa, Trường Sa, Biển Đông)
+// Uses label-free Esri World Terrain base tiles + Vietnamese sovereignty labels (Hoàng Sa, Trường Sa, Biển Đông)
 import {
   INTERESTS, MACROS, PLACES, REGIONS, esc, hasCoords, loadCoreData, norm,
   placeName, placeShort, regionById, regionName, thumb,
 } from "./data.js";
 import { langStore } from "./store.js";
-import { favBtnHtml, imgHtml, initShell, selectBtnHtml, t } from "./shell.js";
+import { favBtnHtml, hydrateImages, imgHtml, initShell, selectBtnHtml, t } from "./shell.js";
 
 const TILE_URL = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Terrain_Base/MapServer/tile/{z}/{y}/{x}";
 const TILE_ATTR = "Tiles © Esri — USGS, NOAA";
@@ -112,6 +112,7 @@ function updateMarkersAndList() {
         }).join("")
       : `<li class="notice">${esc(t("explore.empty"))}</li>`;
 
+    hydrateImages(listEl);
     listEl.querySelectorAll("[data-mp-focus]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const m = markerById.get(btn.dataset.mpFocus);
@@ -203,7 +204,7 @@ function renderPage() {
       </aside>
       <div>
         <div id="mp-canvas" class="map-canvas" role="region" aria-label="${esc(t("nav.map"))}"></div>
-        <p class="text-mute" style="margin-top:8px;font-size:.78rem;">${esc(t("cr.d4"))} Esri World Terrain · Nhãn lãnh thổ &amp; hải đảo (Hoàng Sa, Trường Sa, Biển Đông) hiển thị theo tiếng Việt. ${esc(t("cr.coords.d"))}</p>
+        <p class="text-mute" style="margin-top:8px;font-size:.78rem;">${esc(t("cr.d4"))} ${esc(t("map.sovereignty.note"))} ${esc(t("cr.coords.d"))}</p>
       </div>
     </section>
   `;
