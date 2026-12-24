@@ -22,7 +22,7 @@ const routes=['index.html','lienhe.html','hanh-trinh-ven-bien.html','internation
     pg.on('response',r=>{if(r.url().startsWith(base)&&r.status()>=400)err.push(r.status()+' '+r.url())});
     try{
      const response=await pg.goto(base+path,{waitUntil:'domcontentloaded'});assert.equal(response.status(),200);
-     if(path.startsWith('index.html'))await pg.locator('#root header').waitFor();
+     if(path.startsWith('index.html'))await pg.locator('#lang-sel').waitFor();
      else await pg.locator('body').waitFor();
      await pg.waitForTimeout(350);
      const info=await pg.evaluate(()=>({text:document.body.innerText.trim(),overflow:document.documentElement.scrollWidth-innerWidth,broken:[...document.images].filter(i=>i.complete&&!i.naturalWidth&&i.src.startsWith(location.origin)).map(i=>i.src)}));
@@ -38,9 +38,9 @@ const routes=['index.html','lienhe.html','hanh-trinh-ven-bien.html','internation
   try {
    await pg.goto(base+'lap-ke-hoach.html?add=vung-tau%3Abai-truoc');
    await pg.waitForURL('**/index.html#/chuyen-di');
-   await pg.locator('#root header').waitFor();
+   await pg.locator('#lang-sel').waitFor();
    const read=()=>pg.evaluate(()=>JSON.parse(localStorage.getItem('daoviet.v2.plan')).days.flatMap(d=>d.items));
-   assert.equal((await read()).filter(x=>x==='bai-truoc').length,1);await pg.reload();await pg.locator('#root header').waitFor();assert.equal((await read()).filter(x=>x==='bai-truoc').length,1);
+   assert.equal((await read()).filter(x=>x==='bai-truoc').length,1);await pg.reload();await pg.locator('#lang-sel').waitFor();assert.equal((await read()).filter(x=>x==='bai-truoc').length,1);
    console.log('PASS planner bridge and persistence');
   } catch(e){failures.push({path:'legacy planner bridge',error:String(e)})}finally{await ctx.close()}
  }finally{await browser.close()}
