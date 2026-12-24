@@ -1,7 +1,8 @@
 // Dạo Việt — Home Page Controller (Pure Vanilla ES Module)
 import {
   INTERESTS, MACROS, PLACES, REGIONS, esc, hero, loadCoreData, loadPlace,
-  monthName, placeName, regionById, regionHero, regionName, regionTagline, thumb,
+  monthName, placeName, regionBest, regionById, regionHero, regionName,
+  regionTagline, thumb,
 } from "./data.js";
 import { isReducedMotion, langStore, prefStore } from "./store.js";
 import { topPlaces, topRegions } from "./reco.js";
@@ -191,7 +192,7 @@ function renderHome() {
             <img id="r-preview-img" src="${esc(regionHero(REGIONS[1] || REGIONS[0]))}" alt="">
           </div>
           <p id="r-preview-cap" class="text-mute" style="margin-top:10px;font-size:.86rem;">
-            ${esc(regionName(REGIONS[1] || REGIONS[0], lang))} — ${esc((REGIONS[1] || REGIONS[0]).best)}
+            ${esc(regionName(REGIONS[1] || REGIONS[0], lang))} — ${esc(regionBest(REGIONS[1] || REGIONS[0], lang))}
           </p>
         </aside>
       </div>
@@ -258,7 +259,7 @@ function renderHome() {
       if (!r || !prevImg) return;
       const src = regionHero(r);
       if (src) prevImg.src = src;
-      if (prevCap) prevCap.textContent = `${regionName(r, lang)} — ${r.best}`;
+      if (prevCap) prevCap.textContent = `${regionName(r, lang)} — ${regionBest(r, lang)}`;
     };
     a.addEventListener("mouseenter", showPreview);
     a.addEventListener("focus", showPreview);

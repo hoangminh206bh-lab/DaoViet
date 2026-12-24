@@ -118,7 +118,7 @@ function openQuickView(id) {
         <dt class="text-mute">${esc(t("ticket"))}</dt>
         <dd>${esc(tk ? (tk.amount && !tk.unverified ? fmtMoney(tk.amount, lang) + " — " : "") + (tk.unverified ? t("unverified") + ": " : "") + tx(tk.text, full, lang) : t("na"))}</dd>
         <dt class="text-mute">${esc(t("hours"))}</dt>
-        <dd>${esc(full.hours || t("hours.na"))}</dd>
+        <dd>${esc(full.hours ? tx(full.hours, full, lang) : t("hours.na"))}</dd>
       </dl>
     `;
   }).catch(() => {});
@@ -249,7 +249,7 @@ function renderPage() {
         <div>
           <label class="sr-only" for="ex-macro">${esc(t("macro.all"))}</label>
           <select id="ex-macro" class="field">
-            <option value="">${esc(t("all"))} — Bắc / Trung / Nam</option>
+            <option value="">${esc(t("macro.all.opt"))}</option>
             ${MACROS.map((m) => `<option value="${m.id}"${state.macro === m.id ? " selected" : ""}>${esc(t(m.key))}</option>`).join("")}
           </select>
         </div>

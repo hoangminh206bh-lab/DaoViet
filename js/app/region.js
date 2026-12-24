@@ -1,14 +1,14 @@
 // Dạo Việt — Region Panorama Stage & Story Controller (Pure Vanilla ES Module)
 import {
   REGIONS, esc, fmtMoney, groupName, hero, loadCoreData, loadPlace, monthName,
-  placeById, placeName, placeShort, placesOfRegion, regionById, regionHero,
-  regionIndex, regionName, regionTagline, shortIsOriginal, thumb, tx,
+  placeById, placeName, placeShort, placesOfRegion, regionBest, regionById,
+  regionEn, regionHero, regionIndex, regionName, regionTagline, shortIsOriginal,
+  thumb, tx,
 } from "./data.js";
 import { isReducedMotion, journeyPos, langStore, toggleIn, visitedStore } from "./store.js";
 import { favBtnHtml, icon, imgHtml, initShell, observeReveals, selectBtnHtml, t } from "./shell.js";
 
 const OPTIONAL_TOURS = {
-  "vung-tau": [{ href: "./prototype-vung-tau-photo-map/", key: "region.openPhotoMap" }],
   "ha-giang": [{ href: "./ha-giang-3d.html", key: "region.open3d" }],
   "phan-thiet": [{ href: "./phan-thiet-3d.html", key: "region.open3d" }],
 };
@@ -40,6 +40,15 @@ function renderPage() {
   const prevR = REGIONS[(idx - 1 + REGIONS.length) % REGIONS.length];
   const nextR = REGIONS[(idx + 1) % REGIONS.length];
   const tours = OPTIONAL_TOURS[r.id] || [];
+  const rEn = lang === "en" ? regionEn(r) : null;
+  const rIntro = rEn?.intro || r.intro;
+  const rWhy = rEn?.why || r.why;
+  const rBest = regionBest(r, lang);
+  const rBestNote = rEn?.bestNote || r.bestNote;
+  const rTransport = rEn?.transport || r.transport;
+  const rFood = rEn?.food || r.food;
+  const rTips = rEn?.tips || r.tips;
+  const showViOnly = lang !== "vi" && !rEn;
 
   const root = document.getElementById("region-root");
   root.innerHTML = `
@@ -92,8 +101,8 @@ function renderPage() {
           <div>
             <p class="eyebrow" style="opacity:.8;">${esc(t("region.story"))}</p>
             <h2 class="font-display balance reveal" style="margin-top:10px;font-weight:300;font-size:clamp(1.9rem,4.4vw,3.4rem);line-height:1.08;">${esc(regionTagline(r, lang))}</h2>
-            <p class="drop-cap pretty reveal" style="margin-top:24px;font-size:1.08rem;line-height:1.7;">${esc(r.intro)}</p>
-            ${lang !== "vi" ? `<p style="margin-top:10px;font-size:.78rem;opacity:.7;">${esc(t("region.vi.only"))}</p>` : ""}
+            <p class="drop-cap pretty reveal" style="margin-top:24px;font-size:1.08rem;line-height:1.7;">${esc(rIntro)}</p>
+            ${showViOnly ? `<p style="margin-top:10px;font-size:.78rem;opacity:.7;">${esc(t("region.vi.only"))}</p>` : ""}
           </div>
           ${r.hero ? `<div class="mask-reveal" style="border-radius:14px;overflow:hidden;aspect-ratio:4/3;">${imgHtml(regionHero(r), regionName(r, lang), { tint: r.theme[1], style: "width:100%;height:100%;" })}</div>` : ""}
         </div>
@@ -102,27 +111,27 @@ function renderPage() {
           <div>
             <h3 class="eyebrow">${esc(t("region.why"))}</h3>
             <ol style="margin-top:14px;display:flex;flex-direction:column;gap:12px;">
-              ${r.why.map((w, k) => `<li style="display:flex;gap:14px;"><span class="font-display" style="font-size:1.7rem;line-height:1;opacity:.5;">${k + 1}</span><span>${esc(w)}</span></li>`).join("")}
+              ${rWhy.map((w, k) => `<li style="display:flex;gap:14px;"><span class="font-display" style="font-size:1.7rem;line-height:1;opacity:.5;">${k + 1}</span><span>${esc(w)}</span></li>`).join("")}
             </ol>
           </div>
           <div>
-            <h3 class="eyebrow">${esc(t("best"))} — ${esc(r.best)}</h3>
-            <div role="img" aria-label="${esc(r.best)}" style="margin-top:14px;display:grid;grid-template-columns:repeat(12,1fr);gap:4px;">
+            <h3 class="eyebrow">${esc(t("best"))} — ${esc(rBest)}</h3>
+            <div role="img" aria-label="${esc(rBest)}" style="margin-top:14px;display:grid;grid-template-columns:repeat(12,1fr);gap:4px;">
               ${Array.from({ length: 12 }, (_, m) => m + 1).map((m) => `
                 <div style="text-align:center;">
                   <div style="height:36px;border-radius:4px;background:${r.bestM.includes(m) ? esc(r.theme[1]) : "rgba(0,0,0,.08)"};"></div>
                   <span style="display:block;margin-top:4px;font-size:11px;opacity:.75;">${lang === "vi" ? m : esc(monthName(m, lang).replace(/月|월/, "").slice(0, 3))}</span>
                 </div>`).join("")}
             </div>
-            <p style="margin-top:12px;font-size:.9rem;opacity:.85;">${esc(r.bestNote)}</p>
+            <p style="margin-top:12px;font-size:.9rem;opacity:.85;">${esc(rBestNote)}</p>
             <p style="margin-top:12px;font-size:.9rem;"><strong>${esc(t("region.days"))}:</strong> ${r.days[0]}–${r.days[1]} ${esc(t("days"))}</p>
           </div>
         </div>
 
         <dl style="margin-top:40px;padding-top:32px;border-top:1px solid rgba(0,0,0,.16);display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));">
-          <div><dt class="eyebrow">${esc(t("transport"))}</dt><dd style="margin-top:8px;font-size:.95rem;">${esc(r.transport)}</dd></div>
-          <div><dt class="eyebrow">${esc(t("food"))}</dt><dd style="margin-top:8px;font-size:.95rem;">${esc(r.food)}</dd></div>
-          <div><dt class="eyebrow">${esc(t("tips"))}</dt><dd style="margin-top:8px;font-size:.95rem;"><ul style="list-style:disc;padding-left:18px;display:flex;flex-direction:column;gap:4px;">${r.tips.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></dd></div>
+          <div><dt class="eyebrow">${esc(t("transport"))}</dt><dd style="margin-top:8px;font-size:.95rem;">${esc(rTransport)}</dd></div>
+          <div><dt class="eyebrow">${esc(t("food"))}</dt><dd style="margin-top:8px;font-size:.95rem;">${esc(rFood)}</dd></div>
+          <div><dt class="eyebrow">${esc(t("tips"))}</dt><dd style="margin-top:8px;font-size:.95rem;"><ul style="list-style:disc;padding-left:18px;display:flex;flex-direction:column;gap:4px;">${rTips.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></dd></div>
         </dl>
 
         ${tours.length ? `
@@ -217,7 +226,7 @@ function renderPage() {
       </div>
       <div id="st-drawer-body" style="flex:1;overflow-y:auto;padding:16px 18px;font-size:.94rem;line-height:1.65;">
         ${!place
-          ? `<p>${esc(r.intro)}</p><p style="margin-top:10px;"><strong>${esc(t("best"))}:</strong> ${esc(r.best)}</p><p style="margin-top:8px;"><strong>${esc(t("transport"))}:</strong> ${esc(r.transport)}</p>`
+          ? `<p>${esc(rIntro)}</p><p style="margin-top:10px;"><strong>${esc(t("best"))}:</strong> ${esc(rBest)}</p><p style="margin-top:8px;"><strong>${esc(t("transport"))}:</strong> ${esc(rTransport)}</p>`
           : `<p class="text-mute">${esc(t("loading"))}</p>`}
       </div>
       ${place ? `

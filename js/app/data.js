@@ -23,6 +23,7 @@ export const INTERESTS = [
 export let PLACES = [];
 export let REGIONS = [];
 export let LEGACY_GROUPS = {};
+export let REGIONS_EN = {};
 
 let pMap = new Map();
 let rMap = new Map();
@@ -34,13 +35,15 @@ export function loadCoreData() {
       fetch("./data/index.json").then((r) => { if (!r.ok) throw new Error("index.json " + r.status); return r.json(); }),
       fetch("./data/regions.json").then((r) => { if (!r.ok) throw new Error("regions.json " + r.status); return r.json(); }),
       fetch("./data/legacy-groups.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
-    ]).then(([places, regions, lg]) => {
+      fetch("./data/regions-en.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
+    ]).then(([places, regions, lg, regEn]) => {
       PLACES = places;
       REGIONS = regions;
       LEGACY_GROUPS = lg || {};
+      REGIONS_EN = regEn || {};
       pMap = new Map(PLACES.map((p) => [p.id, p]));
       rMap = new Map(REGIONS.map((r) => [r.id, r]));
-      return { PLACES, REGIONS, LEGACY_GROUPS };
+      return { PLACES, REGIONS, LEGACY_GROUPS, REGIONS_EN };
     });
   }
   return initPromise;
@@ -97,6 +100,31 @@ export function regionName(r, lang) {
 
 export const regionTagline = (r, lang) => (!r ? "" : (lang === "vi" ? r.tagline : r.en || r.tagline));
 
+export const regionEn = (r) => (r && REGIONS_EN[r.id]) || null;
+
+export function regionBest(r, lang) {
+  if (!r) return "";
+  if (lang === "vi") return r.best || "";
+  if (lang === "en" && REGIONS_EN[r.id]?.best) return REGIONS_EN[r.id].best;
+  const ms = Array.isArray(r.bestM) ? [...new Set(r.bestM)].sort((a, b) => a - b) : [];
+  if (!ms.length) return r.best || "";
+  const ranges = [];
+  let start = ms[0], prev = ms[0];
+  for (let i = 1; i < ms.length; i++) {
+    if (ms[i] === prev + 1) { prev = ms[i]; }
+    else { ranges.push([start, prev]); start = prev = ms[i]; }
+  }
+  ranges.push([start, prev]);
+  // Merge year-wrap range (e.g. [1,3] + [11,12] -> [11,3])
+  if (ranges.length > 1 && ranges[0][0] === 1 && ranges[ranges.length - 1][1] === 12) {
+    const first = ranges.shift();
+    const last = ranges.pop();
+    ranges.unshift([last[0], first[1]]);
+  }
+  const sep = lang === "en" ? " & " : " / ";
+  return ranges.map(([a, b]) => (a === b ? monthName(a, lang) : `${monthName(a, lang)} – ${monthName(b, lang)}`)).join(sep);
+}
+
 function tidySnippet(s) {
   if (!s) return "";
   if (s.length === 150 && !/[.!?…]$/.test(s)) {
@@ -119,7 +147,10 @@ export function tx(text, full, lang) {
 }
 
 export function hasTranslation(full, lang) {
-  return lang === "vi" || !!(full?.trMap && full.trMap[nmKey(lang)] && Object.keys(full.trMap[nmKey(lang)]).length);
+  if (lang === "vi") return true;
+  const map = full?.trMap?.[nmKey(lang)];
+  if (!map) return false;
+  return full.intro ? Boolean(map[full.intro]) : Object.keys(map).length > 0;
 }
 
 export function haversineKm(a, b) {

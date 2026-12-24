@@ -1,0 +1,502 @@
+{
+  "ha-noi": {
+    "best": "September – November and March – April",
+    "bestNote": "Cool autumn air is ideal for walking; summer is hot and humid with heavy showers.",
+    "intro": "Hanoi is easiest to enjoy when you slow down: an early walk around the lake, a coffee tucked inside a narrow alley, then wandering streets still named after old crafts. The city tells its story through moss-covered tile roofs, dracontomelon trees, and colonial facades standing beside ancient temples.",
+    "why": [
+      "Nearly a thousand years of urban history visible right at street level",
+      "Rich street food culture with different dishes for every hour of the day",
+      "Easy base to combine with Ninh Binh, Ha Long Bay, or Mai Chau on a short trip"
+    ],
+    "transport": "Served by Noi Bai International Airport, Hanoi Railway Station, and intercity buses. Walk inside the Old Quarter; use ride-hailing apps or taxis farther out.",
+    "food": "Pho, bun cha, bun thang, cha ca La Vong, egg coffee, Thanh Tri steamed rice rolls, morning sticky rice.",
+    "tips": [
+      "The weekend pedestrian zone around Hoan Kiem Lake gets busy in the evening",
+      "Cross streets at a slow, steady pace rather than running",
+      "Dress modestly when visiting temples and pagodas"
+    ]
+  },
+  "ha-giang": {
+    "best": "September – November and March – April",
+    "bestNote": "Golden rice peaks late September to October; buckwheat flowers bloom October to November; rainy season brings slippery, landslide-prone roads.",
+    "intro": "Ha Giang is a vast grey limestone plateau stretching from Quan Ba to Meo Vac, where mountain passes cling to cliff faces, the Nho Que River carves deep gorges below, and highland markets gather on set days. Going slowly, pausing in villages, and staying overnight is the clearest way to understand this land.",
+    "why": [
+      "Dramatic mountain passes and karst plateau landscapes found few places else",
+      "Diverse ethnic highland cultures, weekly markets, and historic rammed-earth houses",
+      "Hoang Su Phi terraced rice fields shifting color with the seasons"
+    ],
+    "transport": "About 6–7 hours from Hanoi by sleeper bus or private car to Ha Giang City. On the plateau, hire a car with a local driver or ride a motorbike only if experienced with steep passes.",
+    "food": "Thang co, smoked buffalo meat, egg steamed rice rolls, men men, corn wine, au tau porridge.",
+    "tips": [
+      "Check weather and road conditions before departing",
+      "Mountain passes are narrow — avoid riding at night or in thick fog",
+      "Carry valid identification when traveling in border areas"
+    ]
+  },
+  "sa-pa": {
+    "best": "September – November and March – May",
+    "bestNote": "Golden rice season usually falls in late September to early October; winter can be bitterly cold with occasional frost.",
+    "intro": "Sitting around 1,500 meters above sea level, Sa Pa is a town where mist can envelop the streets in minutes and suddenly lift to reveal an entire valley. Beyond town lie Hmong, Dao, and Tay villages and terraced rice fields that change color every season.",
+    "why": [
+      "Fansipan Peak — the Roof of Indochina — accessible by cable car",
+      "Terraced rice valleys that transform dramatically across the year",
+      "Ethnic villages reachable on day hikes from town"
+    ],
+    "transport": "Overnight train from Hanoi to Lao Cai Station or expressway bus, followed by roughly an hour uphill to Sa Pa.",
+    "food": "Thang co, local highland pork, fresh salmon hotpot, mountain greens, smoked buffalo meat, apple-cider wine.",
+    "tips": [
+      "Pack warm layers and a rain jacket even in summer",
+      "Trails get slippery in mist — wear shoes with reliable grip for village walks",
+      "Agree on prices upfront before hiring a local guide"
+    ]
+  },
+  "ninh-binh": {
+    "best": "May – June (golden rice) and December – March",
+    "bestNote": "The main rice harvest turns golden in May–June; September–October is also scenic though rainier.",
+    "intro": "In Ninh Binh, sheer limestone karsts rise straight out of rice paddies and winding rivers. Gliding by rowboat through Trang An or Tam Coc, the steady dip of oars is the main sound; farther afield lie Hoa Lu ancient capital, Phat Diem stone cathedral, and hillside pagodas.",
+    "why": [
+      "Karst landscapes anchored by the UNESCO World Heritage Trang An complex",
+      "Hand-rowed boat trips through limestone caves and rice valleys",
+      "Only 90–100 km from Hanoi, easy for a day trip or overnight stay"
+    ],
+    "transport": "About 2 hours by train or bus from Hanoi. Get around locally by motorbike, bicycle, or electric cart.",
+    "food": "Mountain goat dishes, crispy scorched rice (com chay), eel vermicelli, mountain snails, Yen Mac fermented pork.",
+    "tips": [
+      "Take boat trips early in the morning to avoid crowds",
+      "Boat docks follow fixed routes — check each itinerary carefully before buying tickets",
+      "Bring a hat and sun protection since boats have little shade"
+    ]
+  },
+  "ha-long": {
+    "best": "March – May and September – November",
+    "bestNote": "Summer brings storms and showers; winter can be cold and foggy with reduced visibility.",
+    "intro": "Ha Long Bay is defined by thousands of limestone islands rising from calm emerald water, shifting color with the clouds and hour of day. Explore by cruise boat, kayak into quiet grottos, or visit floating fishing villages that still live with the tide.",
+    "why": [
+      "UNESCO World Natural Heritage seascape",
+      "Sea caves and floating fishing communities right inside the bay",
+      "Flexible for either a day cruise or an overnight stay on the water"
+    ],
+    "transport": "Roughly 2.5 hours from Hanoi via expressway. Sightseeing boats depart from licensed ports — always book with accredited operators.",
+    "food": "Ha Long hand-pounded squid cakes, sea worms (sa sung), horseshoe clam, fresh seafood, gai sticky rice cake.",
+    "tips": [
+      "Check marine weather forecasts — boats may be suspended during strong winds",
+      "Choose licensed cruise operators with proper safety gear and life jackets"
+    ]
+  },
+  "cao-bang": {
+    "best": "September – November",
+    "bestNote": "Waterfalls run fullest from June to September; autumn brings golden rice and clear skies.",
+    "intro": "Cao Bang is remote and quieter than most northern destinations. Ban Gioc Waterfall cascades right along the border, limestone caverns line peaceful mountain roads, and Pac Bo preserves a pivotal chapter of modern Vietnamese history.",
+    "why": [
+      "Ban Gioc Waterfall, one of the grandest waterfalls in the region",
+      "Uncrowded mountain roads well suited to slow travel",
+      "Part of the Non Nuoc Cao Bang UNESCO Global Geopark"
+    ],
+    "transport": "About 6–7 hours by road from Hanoi; locally, rent a car or join a tour since highlights are spread far apart.",
+    "food": "Seven-spice roast duck, broth rice rolls (banh cuon canh), duck-filled pastries, smoked sausage, Trung Khanh chestnuts.",
+    "tips": [
+      "Sights are widely spaced — group stops along a logical loop",
+      "Bring identification documents when visiting border zones"
+    ]
+  },
+  "moc-chau": {
+    "best": "November – March",
+    "bestNote": "Plum blossoms typically peak in January–February; buckwheat blooms in October–November in select villages.",
+    "intro": "Resting at roughly 1,000 meters elevation, Moc Chau is a cool plateau of rolling tea hills, pastures, and pine woods. Late winter plum and peach blossoms wash the hillsides in clouds of white and pale pink.",
+    "why": [
+      "Expansive tea plantations and grasslands made for unhurried days",
+      "Plum and peach blossom season at the turn of winter",
+      "About 180 km from Hanoi"
+    ],
+    "transport": "Roughly 4 hours from Hanoi by bus or private car along National Highway 6.",
+    "food": "Fresh local dairy and yogurt, highland beef, cat cabbage, grilled stream fish.",
+    "tips": [
+      "Weekends during blossom season get crowded — visit on weekdays if possible",
+      "Nights turn chilly, so bring a warm jacket"
+    ]
+  },
+  "mai-chau": {
+    "best": "September – October and March – April",
+    "bestNote": "Golden rice harvest generally peaks in September and October.",
+    "intro": "Mai Chau is a compact valley cradled by mountains, where Thai communities preserve rows of wooden stilt houses overlooking rice fields. Spending a night in a village captures the valley's gentle pace — and Pu Luong lies just beyond the pass.",
+    "why": [
+      "Traditional Thai stilt houses and handwoven brocade craft",
+      "Sweeping rice-valley views from Thung Khe Pass",
+      "About 140 km from Hanoi"
+    ],
+    "transport": "3–4 hours by road from Hanoi; explore the valley villages on foot or by bicycle.",
+    "food": "Bamboo-tube sticky rice (com lam), grilled stream fish, smoked buffalo meat, rice wine, five-color sticky rice.",
+    "tips": [
+      "Stilt-house homestays are widely available — book ahead on weekends",
+      "The onward road to Pu Luong features steep mountain passes"
+    ]
+  },
+  "cat-ba": {
+    "best": "April – October",
+    "bestNote": "Swimming season runs May through September; storm season can linger into October.",
+    "intro": "Cat Ba is the largest island in its archipelago, combining a coastal harbor town with a forested national park. From here you can slip into quieter Lan Ha Bay by boat or climb to the old hilltop fort for sweeping island views.",
+    "why": [
+      "Home to Cat Ba National Park and serene Lan Ha Bay",
+      "Kayaking through calmer, less crowded coves than Ha Long Bay",
+      "Reachable from Hanoi in roughly half a day"
+    ],
+    "transport": "Travel from Hanoi to Hai Phong ports, then cross to the island by high-speed boat, ferry, or cable car.",
+    "food": "Fresh seafood, grouper, squid, blue crab, clams.",
+    "tips": [
+      "Summer weekends are very busy on the island",
+      "Check ferry and speedboat schedules in advance"
+    ]
+  },
+  "hue": {
+    "best": "February – April",
+    "bestNote": "September–December brings heavy rain and occasional flooding; summer is hot.",
+    "intro": "Hue never rushes. Royal tombs nestled in pine woods, moss-toned citadel walls, and the slow-moving Perfume River set a rhythm all their own. Visiting Hue means stepping through imperial architecture, refined cuisine, and gentle drizzling afternoons.",
+    "why": [
+      "Complex of Hue Monuments, a UNESCO World Cultural Heritage site",
+      "Both royal court cuisine and beloved local Hue street specialties",
+      "Unrushed pace suited to solo travelers and couples alike"
+    ],
+    "transport": "Served by Phu Bai Airport and Hue Railway Station. Royal tombs sit 6–15 km from the center — reach them by motorbike, bicycle, or river boat.",
+    "food": "Bun bo Hue, clam rice (com hen), banh beo, banh nam, banh loc, Hue sweet soups (che), banh khoai.",
+    "tips": [
+      "Imperial grounds and tombs are sprawling — expect plenty of walking in the sun",
+      "Pack rain gear if visiting during the wet season"
+    ]
+  },
+  "da-nang": {
+    "best": "February – May",
+    "bestNote": "Heavy rain and rough seas are common from September to December.",
+    "intro": "Da Nang pairs long sandy beaches right inside the city with the forested Son Tra Peninsula to the east and the Ba Na mountains to the west. After dusk, illuminated bridges across the Han River anchor the city's evening life.",
+    "why": [
+      "Beaches, forested peninsula, and city life packed into one destination",
+      "Effortless gateway to pair with Hoi An and Hue",
+      "Scenic Hai Van Pass linking north toward Hue"
+    ],
+    "transport": "Served by Da Nang International Airport and railway station. The compact city is easy to navigate by ride-hailing apps.",
+    "food": "Mi Quang, pork rice-paper rolls, fish-cake noodle soup, banh xeo, fresh coastal seafood.",
+    "tips": [
+      "Ba Na Hills draws heavy crowds — arrive early in the morning",
+      "Roads up Son Tra Peninsula are steep and winding; ride cautiously"
+    ]
+  },
+  "hoi-an": {
+    "best": "February – April",
+    "bestNote": "Rain and occasional river flooding can occur between October and December.",
+    "intro": "Hoi An is a historic trading port where timber shophouses, assembly halls, and narrow lanes hug the Hoai River. Quiet at dawn and glowing with lanterns by night, the old town is ringed by vegetable villages, pottery kilns, and water-coconut groves.",
+    "why": [
+      "UNESCO World Heritage Ancient Town",
+      "Traditional craft villages and countryside just outside the center",
+      "An Bang Beach only a few kilometers away"
+    ],
+    "transport": "About 30 km from Da Nang. Motor vehicles are restricted in the Ancient Town — explore on foot or by bicycle.",
+    "food": "Cao lau, mi Quang, Hoi An chicken rice, banh mi, white-rose dumplings, crispy wontons.",
+    "tips": [
+      "Entrance tickets apply to historic houses and halls inside the Ancient Town",
+      "Full-moon lantern nights follow the lunar calendar — verify dates before going"
+    ]
+  },
+  "phong-nha": {
+    "best": "February – August",
+    "bestNote": "Rainy season (September–November) may close certain caves due to rising river levels.",
+    "intro": "Phong Nha – Ke Bang is a karst wilderness concealing some of the largest caves on Earth. Cruising into Phong Nha Cave, descending into Paradise Cave, or swimming at Mooc Spring introduces a landscape whose greatest wonders lie underground.",
+    "why": [
+      "UNESCO World Natural Heritage National Park",
+      "Home to Son Doong, the largest known cave in the world",
+      "Routes ranging from easy family visits to multi-day expeditions"
+    ],
+    "transport": "Dong Hoi Airport is roughly 45 km away. From Phong Nha town, explore by motorbike, electric shuttle, or licensed tour.",
+    "food": "Braised eel, banh beo, Quang Binh chao canh noodle soup, local beef, crispy pancakes.",
+    "tips": [
+      "Son Doong and adventure caves require licensed tour permits booked well ahead",
+      "Wear high-grip footwear and pack dry clothes for river-cave routes"
+    ]
+  },
+  "quy-nhon": {
+    "best": "February – August",
+    "bestNote": "Storm and rainy season typically falls from September through December.",
+    "intro": "Quy Nhon moves at a calmer pace than larger beach cities. Coastal roads lead to Eo Gio, Ky Co, and Ghenh Rang, while ancient brick Cham towers stand right amidst neighborhood streets.",
+    "why": [
+      "Clear turquoise water and sweeping coastal headlands",
+      "Centuries-old Cham towers right inside the city",
+      "Noticeably less crowded than Nha Trang or Da Nang"
+    ],
+    "transport": "Phu Cat Airport sits about 30 km out; also served by Dieu Tri Railway Station. Use ride-hailing cars or rent a motorbike.",
+    "food": "Fish-cake noodle soup, jumping-shrimp banh xeo, Cho Huyen fermented pork, fresh seafood, banh it la gai.",
+    "tips": [
+      "Take speedboats to Ky Co in the morning when seas are calmest",
+      "Check tide tables before exploring rocky coves"
+    ]
+  },
+  "phu-yen": {
+    "best": "January – August",
+    "bestNote": "Rainfall and coastal storms concentrate between September and December.",
+    "intro": "Phu Yen offers an uncrowded coastline where hexagonal basalt columns stack along Ganh Da Dia and quiet bays tuck behind rocky capes. O Loan Lagoon and Nhan Tower reveal a gentler rhythm rooted in coastal village life.",
+    "why": [
+      "Ganh Da Dia basalt cliffs, a Special National Scenic Site",
+      "Mui Dien Cape, one of the earliest sunrise points on mainland Vietnam",
+      "Unspoiled, uncrowded beaches"
+    ],
+    "transport": "Served by Tuy Hoa Airport and railway station. Major sights sit 30–50 km apart, so renting a motorbike or car works best.",
+    "food": "Ocean tuna eye stew, O Loan blood cockles, seafood banh xeo, chive rice-noodle soup, Vung Ro seafood.",
+    "tips": [
+      "Visit Ganh Da Dia when seas are calm — basalt rocks can be slippery",
+      "The road to Mui Dien is quiet; start early for sunrise"
+    ]
+  },
+  "nha-trang": {
+    "best": "January – August",
+    "bestNote": "Rainy season concentrates from September through December.",
+    "intro": "Nha Trang is a sunlit coastal city almost year-round. Beyond its sweeping beachfront and island-hopping boat trips, the city holds the still-active Ponagar Cham Towers, a hilltop pagoda, and lively seaside seafood eateries.",
+    "why": [
+      "Nha Trang Bay dotted with coral islands",
+      "Living Ponagar Cham heritage right inside the city",
+      "Easy access to snorkeling, island cruises, and seafood"
+    ],
+    "transport": "Cam Ranh International Airport is roughly 30 km south; central Nha Trang Railway Station. Use taxis or ride-hailing in town.",
+    "food": "Jellyfish noodle soup, fish noodle soup, Ninh Hoa grilled pork rolls, banh can, fresh seafood, fish-cake noodle soup.",
+    "tips": [
+      "Book island tours ahead and check daily sea conditions",
+      "Bring reef-safe sunscreen for boat and beach days"
+    ]
+  },
+  "da-lat": {
+    "best": "November – March",
+    "bestNote": "Dry season brings crisp, sunny skies; May through October typically sees afternoon showers.",
+    "intro": "Perched on the Lam Vien Plateau at roughly 1,500 meters elevation, Da Lat is best experienced without packing your schedule too tightly: stroll by the lake, linger over highland coffee, head out to rolling tea hills, and visit French-era villas and tranquil pagodas set among pine forests.",
+    "why": [
+      "Cool highland climate all year round",
+      "Pine hills, lakes, waterfalls, and tea estates all within easy reach",
+      "Rich legacy of French colonial architecture and hilltop pagodas"
+    ],
+    "transport": "Lien Khuong Airport lies about 30 km from the center; sleeper and limousine buses from Ho Chi Minh City take roughly 6–7 hours.",
+    "food": "Grilled rice paper (banh trang nuong), chicken hotpot with la e basil, steamed rice sheets with chicken, warm soy milk, artichoke tea, highland coffee.",
+    "tips": [
+      "Early mornings and evenings are chilly — pack a light jacket",
+      "Central streets get busy with traffic on weekends and public holidays"
+    ]
+  },
+  "buon-ma-thuot": {
+    "best": "November – April",
+    "bestNote": "Coffee blossoms usually bloom in February–March; rainy season runs from May to October.",
+    "intro": "Buon Ma Thuot is Vietnam's coffee capital and a cultural gateway to the Ede and M'nong peoples of the Central Highlands. Day trips reach Dray Nur Waterfall, Buon Don, and Lak Lake; during coffee-blossom season, sweet white blooms scent the countryside.",
+    "why": [
+      "Iconic highland coffee region with its own dedicated museum",
+      "Ede longhouse traditions and Central Highlands gong culture",
+      "Major waterfalls and natural lakes within a 60 km radius"
+    ],
+    "transport": "Served by Buon Ma Thuot Airport and intercity buses from Da Lat and Nha Trang. Sights are spread out, making a rental car or motorbike convenient.",
+    "food": "Highland coffee, dry pho, red noodle soup (bun do), grilled chicken with bamboo rice, canh thut, jar rice wine.",
+    "tips": [
+      "Choose ethical, elephant-friendly observation sanctuaries rather than riding",
+      "Check local festival dates before planning your trip"
+    ]
+  },
+  "phan-thiet": {
+    "best": "November – April",
+    "bestNote": "Dry season is sunny with brisk coastal winds toward year-end.",
+    "intro": "Phan Thiet is a working port city along the Ca Ty River, where Van Thuy Tu Temple, Duc Thanh School, and Cham towers weave together layered coastal history. North lie Co Thach and Ca Duoc beaches; south rise Ke Ga Lighthouse and Ta Cu Mountain.",
+    "why": [
+      "Cham heritage, historic schools, and maritime temples within one city",
+      "Unspoiled coastline stretching both north and south of town",
+      "Pairs naturally with nearby Mui Ne"
+    ],
+    "transport": "Roughly 4 hours from Ho Chi Minh City by expressway bus, or by train to Phan Thiet Station. Rent a motorbike to explore coastal roads.",
+    "food": "Fish-cake noodle soup, banh hoi with shrimp floss, sun-dried squid, traditional fish sauce, fresh seafood.",
+    "tips": [
+      "Sun and sea breeze are strong year-round — bring sunglasses and a hat",
+      "Sights span wide distances; group stops by northern or southern coast"
+    ]
+  },
+  "mui-ne": {
+    "best": "November – April",
+    "bestNote": "Steady dry-season winds are ideal for kitesurfing; visit sand dunes at dawn or late afternoon.",
+    "intro": "Mui Ne stretches along a sunlit coast of golden and red sand dunes, a shallow canyon stream, and a bay filled with round basket boats. Brisk trade winds make it a kitesurfing hub, while dawn at the fishing village reveals boats returning with the night's catch.",
+    "why": [
+      "Rolling sand dunes and sea beaches in a single day",
+      "Lively sunrise fish market at the fishing village",
+      "Only about 20 km from central Phan Thiet"
+    ],
+    "transport": "20 km from Phan Thiet; get around by motorbike, jeep tour, or ride-hailing since the dunes sit far apart.",
+    "food": "Crispy banh xeo, banh can, fresh grilled seafood, Phan Thiet fish sauce, sun-dried squid.",
+    "tips": [
+      "Confirm jeep and sandboarding prices upfront before setting off",
+      "Avoid visiting the sand dunes at midday when sand gets scorching hot"
+    ]
+  },
+  "tp-ho-chi-minh": {
+    "best": "December – April",
+    "bestNote": "Rainy season runs May through November, usually in brief afternoon downpours.",
+    "intro": "Ho Chi Minh City is experienced first through sound: motorbikes, street vendors, and the clink of iced coffee glasses. Pause for a moment and you'll find a red-brick cathedral, a French-era post office, bustling Cho Lon markets, and gleaming skyscrapers all within a few kilometers.",
+    "why": [
+      "Electric urban energy with street food available around the clock",
+      "French colonial landmarks, wartime museums, and historic Chinatown",
+      "Convenient hub for Cu Chi, Can Gio, and the Mekong Delta"
+    ],
+    "transport": "Served by Tan Son Nhat International Airport, Metro Line 1 (Ben Thanh – Suoi Tien), and city buses; central District 1 is walkable.",
+    "food": "Hu tieu, broken rice (com tam), banh mi, southern pho, street snails, iced milk coffee, sweet soups.",
+    "tips": [
+      "Expect heavy traffic during morning and evening rush hours",
+      "Keep phones secured when walking near busy roadsides"
+    ]
+  },
+  "vung-tau": {
+    "best": "November – April",
+    "bestNote": "Dry season brings clear skies; weekends and holidays get very crowded.",
+    "intro": "Vung Tau is the closest coastal getaway to Ho Chi Minh City, easy even as a day trip. Front Beach and Back Beach frame the shoreline, while Big Mountain and Small Mountain hold the Christ the King statue, an old lighthouse, and the scenic curve around Nghinh Phong Cape.",
+    "why": [
+      "Roughly 100 km from Ho Chi Minh City",
+      "Beaches, coastal hills, and heritage villas in one compact peninsula",
+      "Golden sunsets at Nghinh Phong Cape"
+    ],
+    "transport": "Expressway bus, private car, or high-speed ferry from Ho Chi Minh City. Explore town by motorbike, bicycle, or taxi.",
+    "food": "Crispy mini pancakes (banh khot), stingray hotpot, banh beo, fresh seafood, noodle soups.",
+    "tips": [
+      "Arrive early on weekends and holidays to beat crowds",
+      "Some landmarks (lighthouse, White Palace) have specific opening hours — check ahead"
+    ]
+  },
+  "can-tho": {
+    "best": "December – April",
+    "bestNote": "Flood season (September–November) offers distinctive landscapes though some areas flood; dry season is easier to navigate.",
+    "intro": "Can Tho is the heart of the Mekong Delta. Cai Rang Floating Market convenes at daybreak on the river, Bang Lang Stork Sanctuary fills at dusk, and Binh Thuy Ancient House offers a window into traditional Southern Vietnamese life.",
+    "why": [
+      "Early-morning Cai Rang Floating Market",
+      "Orchard canals, fruit gardens, and historic riverside homes",
+      "Combines smoothly with Ben Tre and Chau Doc for a Mekong itinerary"
+    ],
+    "transport": "About 3.5 hours via expressway from Ho Chi Minh City, or fly into Can Tho Airport. Visit floating markets by local boat.",
+    "food": "Bun rieu, fermented fish hotpot (lau mam), banh xeo, crispy banh cong, magenta-leaf sticky rice cakes, tropical fruit.",
+    "tips": [
+      "The floating market winds down quickly after 8:00 AM",
+      "Agree on boat rental fares clearly before boarding"
+    ]
+  },
+  "ben-tre": {
+    "best": "December – April",
+    "bestNote": "Dry season is easiest to explore; rainy season can make islet trails muddy.",
+    "intro": "Ben Tre is the land of coconuts, river islets mid-stream along the Tien River, and shaded palm-lined canals. Paddling a sampan through nipa-palm creeks, watching coconut candy being made, and resting at a riverside stop capture daily life here.",
+    "why": [
+      "Rich craft traditions built around the coconut palm",
+      "Peaceful narrow waterways explored by hand-rowed sampan",
+      "About 85 km from Ho Chi Minh City"
+    ],
+    "transport": "About 2.5 hours by bus from Ho Chi Minh City; cross to the river islets by boat.",
+    "food": "Coconut candy, Mekong banh xeo, straw-grilled snakehead fish, fresh coconut water.",
+    "tips": [
+      "A half-day boat route works well if you are short on time",
+      "Confirm local coconut-candy workshops are open before visiting"
+    ]
+  },
+  "chau-doc": {
+    "best": "September – November",
+    "bestNote": "Tra Su Cajuput Forest looks most vibrant during the high-water season (roughly September–November).",
+    "intro": "Near the Cambodian border, Chau Doc is a cultural crossroads of Kinh, Khmer, Cham, and Hoa communities. From Ba Chua Xu Temple at the foot of Sam Mountain to the duckweed-carpeted canals of Tra Su Cajuput Forest, the region weaves spirituality and wetlands together.",
+    "why": [
+      "Pilgrimage traditions and panoramic views around Sam Mountain",
+      "Tra Su Cajuput Forest glowing emerald during high-water season",
+      "Historic Cham villages and mosques along the Hau River"
+    ],
+    "transport": "About 6 hours by bus from Ho Chi Minh City or 3 hours from Can Tho. Tra Su Forest sits about 25 km from town.",
+    "food": "Chau Doc fermented fish specialties, fish noodle soup, lau mam, palm-sugar beef dishes, palm-sugar sponge cake.",
+    "tips": [
+      "Pilgrimage festival season (Via Ba) is extremely busy",
+      "Dress modestly when entering temples, pagodas, and mosques"
+    ]
+  },
+  "phu-quoc": {
+    "best": "November – April",
+    "bestNote": "Rainy season runs from May through October with rougher seas.",
+    "intro": "Vietnam's largest island, Phu Quoc pairs sunset beaches on its west coast with powdery white coves like Sao Beach on the east. Dense national park forest still covers the north, while Duong Dong town and its night market anchor evening dining.",
+    "why": [
+      "White-sand beaches and clear warm water",
+      "Dramatic west-coast sunsets",
+      "Preserved national park forest and traditional fishing villages"
+    ],
+    "transport": "Served by Phu Quoc International Airport. Rent a motorbike, car, or taxi since northern and southern sights are far apart.",
+    "food": "Herring salad, stir-noodle soup (bun quay), grilled sea urchin, Ham Ninh crab, traditional fish sauce, wild sim berry wine.",
+    "tips": [
+      "The island is large — group daily stops by north, south, or west coast",
+      "Rough weather in the rainy season can cancel boat trips"
+    ]
+  },
+  "con-dao": {
+    "best": "March – September",
+    "bestNote": "Sea turtle nesting typically runs from May to September under National Park conservation rules.",
+    "intro": "Con Dao is both a solemn memorial of Vietnam's prison history and a pristine marine national park of forested hills and rocky coves. Its quiet atmosphere draws travelers for remembrance, forest trails, and regulated sea-turtle conservation.",
+    "why": [
+      "Deeply significant historic prison relics and memorials",
+      "Protected rainforest, reefs, and marine national park",
+      "Peaceful, unhurried island atmosphere"
+    ],
+    "transport": "Direct flights from Ho Chi Minh City, or seasonal high-speed ferries from Tran De (Can Tho). Explore the island by motorbike or electric cart.",
+    "food": "Fresh seafood, moon shells (oc vu nang), grouper, shrimp salad.",
+    "tips": [
+      "Dress respectfully when visiting Hang Duong Cemetery and prison sites",
+      "Book flights early as seat capacity is limited"
+    ]
+  },
+  "tay-ninh": {
+    "best": "November – April",
+    "bestNote": "Dry season makes mountain trails safer; rainy season slopes get slick.",
+    "intro": "Tay Ninh is home to Ba Den Mountain — the highest peak in southern Vietnam — the colorful Cao Dai Holy See, and vast Dau Tieng Lake. Close enough to Ho Chi Minh City for a day trip, you can still catch sunrise above the clouds.",
+    "why": [
+      "Ba Den Mountain, the rooftop of southern Vietnam",
+      "The ornate Cao Dai Holy See and its midday ceremony",
+      "About 100 km from Ho Chi Minh City"
+    ],
+    "transport": "Roughly 2.5 hours by bus or private car from Ho Chi Minh City; hire local transport between sights.",
+    "food": "Trang Bang thick noodle soup, dew-dried rice paper, shrimp salt, Ba Den custard apple.",
+    "tips": [
+      "Dress modestly at the Holy See and observe ceremonies from designated visitor galleries",
+      "Start mountain hikes early to avoid midday heat"
+    ]
+  },
+  "dong-nai": {
+    "best": "December – April",
+    "bestNote": "Rainy season runs May through October, making forest tracks muddy.",
+    "intro": "Dong Nai blends primary tropical rainforest at Cat Tien National Park with centuries-old heritage at Tran Bien Temple of Literature and quiet river islands along the Dong Nai River. Ideal for either a forest overnight or a cultural day near Bien Hoa.",
+    "why": [
+      "Cat Tien National Park, a UNESCO Biosphere Reserve",
+      "Historic cultural monuments along the Dong Nai River",
+      "Easy access from Ho Chi Minh City"
+    ],
+    "transport": "Bien Hoa sits 30 km from Ho Chi Minh City; Cat Tien is about 150 km away and best enjoyed with an overnight stay.",
+    "food": "Grilled free-range chicken, river catfish, Tan Trieu pomelo, crispy banana fritters.",
+    "tips": [
+      "Check Cat Tien National Park ticket and trail regulations before arrival",
+      "Bring insect repellent and closed-toe walking shoes"
+    ]
+  },
+  "mu-cang-chai": {
+    "best": "May – June and September – October",
+    "bestNote": "Water-pouring season (May–June) and golden harvest (September–October) are peak times; winter is cold and quiet.",
+    "intro": "In Mu Cang Chai, sculpted rice terraces wrap entire mountainsides, transforming from mirrored water pools to lush emerald and glowing harvest gold across the year.",
+    "why": [
+      "Rice terraces recognized as a Special National Monument",
+      "Khau Pha Pass linking scenic Tu Le and Mu Cang Chai",
+      "Panoramic views accessible from roadside stops and ridge trails"
+    ],
+    "transport": "About 280–300 km from Hanoi (6–7 hours across mountain passes); requires a confident driver or intercity bus.",
+    "food": "Stream fish, highland chicken, five-color sticky rice, wild mountain greens.",
+    "tips": [
+      "Harvest-season weekends book out quickly — reserve lodging in advance",
+      "Avoid crossing mountain passes in heavy rain or dense fog"
+    ]
+  },
+  "ly-son": {
+    "best": "March – August",
+    "bestNote": "Calm summer seas are best for high-speed ferries; rough winter winds can suspend sailings.",
+    "intro": "Ly Son is a volcanic island defined by ancient craters, natural sea-arch cliffs, and fragrant garlic fields hugging white coral sand.",
+    "why": [
+      "Sea arches and coastal cliffs carved from ancient volcanic rock",
+      "Compact main island easily explored in 1–2 days",
+      "Rich maritime history tied to Quang Ngai's coastal heritage"
+    ],
+    "transport": "40–60 minutes by high-speed ferry from Sa Ky Port (Quang Ngai); always verify ferry schedules ahead.",
+    "food": "Garlic shoot salad, wild seaweed, fresh island seafood, braised scad.",
+    "tips": [
+      "Check marine wind and wave forecasts before heading to the port",
+      "Island lanes are narrow — ride motorbikes slowly and wear a helmet"
+    ]
+  }
+}

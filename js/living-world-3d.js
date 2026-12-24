@@ -153,25 +153,25 @@
 
   var MOODS = isPT ? {
     dawn: {
-      skyTop: 0x263c68, skyMid: 0xe69e7c, skyHorizon: 0xf7cfa0,
-      fog: 0xe8baa0, fogDensity: 0.0052,
-      sunColor: 0xffd2a1, sunIntensity: 1.45, sunPos: new THREE.Vector3(-85, 38, -110),
-      hemiSky: 0x9ec0ea, hemiGround: 0x7c5b43, hemiIntensity: 0.72,
-      waterDeep: 0x0b4b69, waterShallow: 0x2ba0ab, sunGlint: 0xffe4b3
+      skyTop: 0x26445c, skyMid: 0xd9a87e, skyHorizon: 0xf4dec2,
+      fog: 0xe4c7a8, fogDensity: 0.0052,
+      sunColor: 0xffd9a8, sunIntensity: 1.45, sunPos: new THREE.Vector3(-85, 38, -110),
+      hemiSky: 0xb6cde0, hemiGround: 0x7c5b43, hemiIntensity: 0.74,
+      waterDeep: 0x0e4c63, waterShallow: 0x2d8f99, sunGlint: 0xffe8c2
     },
     noon: {
-      skyTop: 0x1c79c4, skyMid: 0x62b4e5, skyHorizon: 0xd9edf7,
-      fog: 0xcbe4f2, fogDensity: 0.0038,
+      skyTop: 0x226898, skyMid: 0x6eaac9, skyHorizon: 0xe6e4dc,
+      fog: 0xd8dfd9, fogDensity: 0.0038,
       sunColor: 0xfff7e6, sunIntensity: 1.7, sunPos: new THREE.Vector3(60, 120, -65),
-      hemiSky: 0x9fe0ff, hemiGround: 0xc7a77a, hemiIntensity: 0.85,
-      waterDeep: 0x085a82, waterShallow: 0x1fb3be, sunGlint: 0xffffff
+      hemiSky: 0xb8dcf0, hemiGround: 0xc2a278, hemiIntensity: 0.85,
+      waterDeep: 0x0d5473, waterShallow: 0x2597a1, sunGlint: 0xffffff
     },
     dusk: {
-      skyTop: 0x15152b, skyMid: 0x5c2f42, skyHorizon: 0xdf8249,
-      fog: 0x512e3d, fogDensity: 0.006,
-      sunColor: 0xff9f59, sunIntensity: 1.5, sunPos: new THREE.Vector3(-105, 22, -90),
-      hemiSky: 0x7d6da6, hemiGround: 0x452c22, hemiIntensity: 0.58,
-      waterDeep: 0x0b223a, waterShallow: 0x25697a, sunGlint: 0xffbe7b
+      skyTop: 0x1c2530, skyMid: 0x8f5438, skyHorizon: 0xe6a66c,
+      fog: 0x5a4032, fogDensity: 0.0058,
+      sunColor: 0xffab66, sunIntensity: 1.5, sunPos: new THREE.Vector3(-105, 22, -90),
+      hemiSky: 0xb08b6e, hemiGround: 0x452c22, hemiIntensity: 0.62,
+      waterDeep: 0x122838, waterShallow: 0x2e6470, sunGlint: 0xffc688
     }
   } : {
     dawn: {
@@ -947,8 +947,8 @@
         portalCredit.textContent = 'Nguồn ảnh: Wikimedia Commons';
       }
     }
-    if (portalDetailLink) portalDetailLink.href = detailDir + p.id + '.html';
-    if (portalPlanLink) portalPlanLink.href = 'lap-ke-hoach.html?add=' + encodeURIComponent(regionId + ':' + p.id);
+    if (portalDetailLink) portalDetailLink.href = 'dia-danh.html?id=' + encodeURIComponent(p.id);
+    if (portalPlanLink) portalPlanLink.href = 'chuyen-di.html';
     if (portalMore) portalMore.open = false;
     if (portalTripBtn) {
       portalTripBtn.setAttribute('data-trip-region', regionId);
