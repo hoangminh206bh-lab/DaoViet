@@ -285,6 +285,8 @@ test('Ghi công ảnh nằm cuối trang, không đè lên ảnh, đủ tác gi�
     await page.waitForLoadState('networkidle').catch(() => {});
     const root = await page.locator('#home-root, #region-root, #detail-root').first().innerText();
     assert.doesNotMatch(root, /CC BY|CC0|Pexels License|Public Domain/i, `${path}: còn giấy phép hiện sẵn trên trang`);
+    const top = await page.locator('#dv-hero, #dv-stage, #dt-hero').first().innerText();
+    assert.doesNotMatch(top, /°N|©|Ảnh:|Photo:/, `${path}: còn chữ phụ đè lên ảnh đầu trang`);
     await page.click('#dv-photo-credits summary');
     await page.waitForSelector('#dv-photo-credits .photo-credits__list li');
     const block = page.locator('#dv-photo-credits');

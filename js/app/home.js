@@ -8,7 +8,7 @@ import { favStore, isReducedMotion, langStore, planStore, plannedIds, prefStore 
 import { topPlaces, topRegions } from "./reco.js";
 import { creditsBlockHtml, favBtnHtml, hydrateImages, icon, imgHtml, initShell, keepFocus, observeReveals, selectBtnHtml, showLoadError, t, wireCreditsBlock } from "./shell.js";
 
-const HERO_REGIONS = ["hoi-an", "ha-long", "ha-giang", "da-lat", "phu-quoc"];
+const HERO_REGIONS = ["da-lat", "ha-long", "ha-giang", "ninh-binh", "phu-quoc"];
 const JOURNEY_REGIONS = ["ha-giang", "hoi-an", "da-lat", "phu-quoc"];
 const BENTO_REGIONS = ["ninh-binh", "sa-pa", "hue", "nha-trang"];
 
@@ -88,7 +88,6 @@ function renderHome() {
       </div>
       <div class="hero__scrim"></div>
       <div class="hero__mist"></div>
-      <div class="hero__ghost" id="hero-ghost" aria-hidden="true">${lang === "vi" ? "chậm · kỹ · chậm · kỹ" : "slow · close · slow"}</div>
 
       <div class="hero__content" id="hero-content">
         <div>
@@ -113,9 +112,6 @@ function renderHome() {
           </div>
 
           <div class="hero__meta">
-            <div>
-              <span id="hero-loc">${esc(regionName(curHero, lang))} · ${curHero.center[0].toFixed(1)}°N, ${curHero.center[1].toFixed(1)}°E</span>
-            </div>
             <span class="scroll-cue" aria-hidden="true"><span></span></span>
           </div>
         </div>
@@ -280,10 +276,8 @@ function renderHome() {
     document.querySelectorAll("[data-orbital]").forEach((b, i) => b.setAttribute("aria-current", i === idx ? "true" : "false"));
     const enterLink = document.getElementById("hero-enter-link");
     const enterReg = document.getElementById("hero-enter-region");
-    const loc = document.getElementById("hero-loc");
     if (enterLink) enterLink.href = `./vung-dat.html?r=${encodeURIComponent(r.id)}`;
     if (enterReg) enterReg.textContent = regionName(r, lang);
-    if (loc) loc.textContent = `${regionName(r, lang)} · ${r.center[0].toFixed(1)}°N, ${r.center[1].toFixed(1)}°E`;
   };
   document.querySelectorAll("[data-orbital]").forEach((btn) => {
     btn.addEventListener("click", () => setHeroScene(Number(btn.dataset.orbital)));
@@ -323,7 +317,6 @@ function renderHome() {
   // Scroll Choreography Engine (Hero Parallax + Prologue Word Lit + Sticky Journey Clip-Path)
   const heroEl = document.getElementById("dv-hero");
   const slidesEl = document.getElementById("hero-slides");
-  const ghostEl = document.getElementById("hero-ghost");
   const prologueEl = document.getElementById("dv-prologue");
   const wordSpans = prologueEl ? [...prologueEl.querySelectorAll(".prologue__word")] : [];
   const layers = [...document.querySelectorAll("[data-j-layer]")];
@@ -348,7 +341,6 @@ function renderHome() {
       const rect = heroEl.getBoundingClientRect();
       const prog = clamp(-rect.top / Math.max(1, rect.height));
       if (slidesEl) slidesEl.style.transform = `translate3d(0, ${(prog * 18).toFixed(2)}%, 0)`;
-      if (ghostEl) ghostEl.style.transform = `translate3d(${(-prog * 22).toFixed(2)}%, 0, 0)`;
     }
 
     // 2. Prologue word reveal (finishes cleanly as section reaches mid-viewport)

@@ -298,7 +298,7 @@ function renderPage() {
 
     kickerEl.textContent = place
       ? `${String(places.indexOf(place) + 1).padStart(2, "0")} / ${String(places.length).padStart(2, "0")} · ${groupName(place.r, place.g) || regionName(r, lang)}`
-      : `${t("macro." + r.macro)} · ${r.center[0].toFixed(1)}°N, ${r.center[1].toFixed(1)}°E`;
+      : t("macro." + r.macro);
     titleEl.textContent = place ? placeName(place, lang) : regionName(r, lang);
     subEl.textContent = place ? clipText(placeShort(place, lang), 135) : regionTagline(r, lang);
 
