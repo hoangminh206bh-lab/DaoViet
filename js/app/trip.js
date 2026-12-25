@@ -1,13 +1,14 @@
 // Dạo Việt — Upgraded Trip Planner (Route Map per Day + Share Link + 1-Click Templates + Multi-Trip Saver)
 import {
-  esc, fmtMoney, hasCoords, haversineKm, loadCoreData, placeById, placeName,
-  regionById, regionName, thumb,
+  esc, fmtMoney, googleMapsDirUrl, hasCoords, haversineKm, loadCoreData, loadPlace,
+  placeById, placeName, regionById, regionName, thumb, tripDate,
 } from "./data.js";
 import {
-  basketStore, favStore, importToPlan, langStore, newDay, newId, planStore,
-  plannedIds, savedTripsStore, sortedByRegion,
+  basketStore, favStore, importToPlan, langStore, legacyKeyToId, newDay, newId, planStore,
+  plannedIds, prefStore, savedTripsStore, sortedByRegion, takeLegacyQueue,
 } from "./store.js";
-import { hydrateImages, icon, imgHtml, initShell, t } from "./shell.js";
+import { PLACES_PER_DAY, buildItinerary } from "./reco.js";
+import { hydrateImages, icon, imgHtml, initShell, keepFocus, showLoadError, t } from "./shell.js";
 
 const DAY_COLORS = ["#a8412a", "#2f4a3a", "#1d4ed8", "#b45309", "#7c3aed", "#0f766e", "#be123c"];
 const TILE_URL = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}";
@@ -64,6 +65,7 @@ const TEMPLATES = [
 ];
 
 let statusMsg = "";
+let undoPlan = null;
 let routeMap = null;
 let sharedPreview = null;
 
@@ -71,9 +73,10 @@ function parseSharedFromUrl() {
   const sp = new URLSearchParams(location.search);
   const raw = sp.get("plan");
   if (!raw) return null;
+  const seen = new Set();
   const days = raw
     .split("|")
-    .map((seg) => seg.split(",").map((x) => x.trim()).filter((id) => !!placeById(id)))
+    .map((seg) => seg.split(",").map((x) => x.trim()).filter((id) => placeById(id) && !seen.has(id) && seen.add(id)))
     .filter((arr) => arr.length > 0);
   if (!days.length) return null;
   const people = Math.max(1, Math.min(50, Number(sp.get("n")) || 2));
@@ -143,14 +146,87 @@ function renderRouteMap(plan, lang) {
     }
   });
 
-  if (bounds.length === 1) routeMap.setView(bounds[0], 12);
-  else if (bounds.length > 1) routeMap.fitBounds(bounds, { padding: [36, 36], maxZoom: 13 });
+  // Không chạy hiệu ứng: bản đồ có thể bị vẽ lại trước khi hiệu ứng kết thúc
+  if (bounds.length === 1) routeMap.setView(bounds[0], 12, { animate: false });
+  else if (bounds.length > 1) routeMap.fitBounds(bounds, { padding: [36, 36], maxZoom: 13, animate: false });
 }
 
-function setPlan(updater) {
+const clone = (x) => JSON.parse(JSON.stringify(x));
+const COST_KEYS = ["lodging", "food", "transport", "other"];
+const planHasContent = (p) =>
+  p.days.some((d) => d.items.length || d.note || COST_KEYS.some((k) => d[k])) || Object.values(p.placeNotes || {}).some(Boolean);
+
+const rerender = () => keepFocus(document.getElementById("trip-root"), renderPage);
+
+function setPlan(updater, msg = "") {
+  undoPlan = null;
+  statusMsg = msg;
+  planStore.set(updater);
+  rerender();
+}
+
+// Thao tác làm mất dữ liệu đã nhập: giữ bản cũ để hoàn tác và đưa thông báo vào tầm nhìn
+function replacePlan(updater, msg) {
+  const before = planStore.get();
+  undoPlan = planHasContent(before) ? clone(before) : null;
+  statusMsg = msg;
   planStore.set(updater);
   renderPage();
+  document.getElementById("tr-notice")?.scrollIntoView({ block: "center", behavior: "instant" });
+  document.getElementById("tr-undo")?.focus({ preventScroll: true });
 }
+
+// Sửa một ô nhập: không vẽ lại trang, để phím Tab còn đi tiếp được
+function editPlan(updater) {
+  undoPlan = null;
+  statusMsg = "";
+  document.getElementById("tr-notice")?.remove();
+  planStore.set(updater);
+  refreshSummary();
+}
+
+// Giá trong index không phân biệt "miễn phí" đã xác nhận với chưa xác minh, nên phải đọc dữ liệu chi tiết
+const freeTickets = new Map();
+function checkFreeTicket(id) {
+  if (freeTickets.has(id)) return;
+  freeTickets.set(id, false);
+  loadPlace(id).then((full) => {
+    if (full.ticket?.amount !== 0 || full.ticket.unverified) return;
+    freeTickets.set(id, true);
+    refreshSummary();
+  }).catch(() => freeTickets.delete(id));
+}
+
+function refreshSummary() {
+  const lang = langStore.get();
+  const plan = planStore.get();
+  let total = 0, unknown = 0, stops = 0;
+  plan.days.forEach((d, di) => {
+    COST_KEYS.forEach((k) => { total += d[k] || 0; });
+    d.items.forEach((id) => {
+      const p = placeById(id);
+      if (!p) return;
+      stops++;
+      if (p.tk > 0) { total += p.tk * plan.people; return; }
+      checkFreeTicket(id);
+      if (!freeTickets.get(id)) unknown++;
+    });
+    const dateEl = document.querySelector(`[data-day-date="${di}"]`);
+    const date = tripDate(plan.start, di, lang);
+    if (dateEl) dateEl.textContent = date ? `· ${date}` : "";
+  });
+  const totalEl = document.getElementById("tr-total");
+  if (!totalEl) return;
+  totalEl.textContent = fmtMoney(total, lang);
+  document.getElementById("tr-total-meta").textContent = [
+    t("count.places", { n: stops }),
+    `${plan.days.length} ${lang === "en" && plan.days.length === 1 ? "day" : t("days")}`,
+    unknown ? `${t("ticket")}: ${unknown} ${t("unverified").toLowerCase()}` : "",
+  ].filter(Boolean).join(" · ");
+  document.getElementById("tr-start").closest("label").classList.toggle("no-print", !plan.start);
+}
+
+const kmLabel = (km) => (km > 0 ? `~${km < 10 ? km.toFixed(1) : Math.round(km)} km ${t("plan.crow")}` : "");
 
 function renderPage() {
   const lang = langStore.get();
@@ -163,19 +239,6 @@ function renderPage() {
   const inPlan = plannedIds(plan);
   const totalStops = inPlan.size;
   const hasMappedStops = plan.days.some((d) => d.items.some((id) => hasCoords(placeById(id))));
-
-  let knownTickets = 0;
-  let unknownTickets = 0;
-  let dayExpenses = 0;
-  plan.days.forEach((d) => {
-    dayExpenses += (d.lodging || 0) + (d.food || 0) + (d.transport || 0) + (d.other || 0);
-    d.items.forEach((id) => {
-      const p = placeById(id);
-      if (p?.tk && p.tk > 0) knownTickets += p.tk * plan.people;
-      else unknownTickets++;
-    });
-  });
-  const grandTotal = knownTickets + dayExpenses;
 
   const root = document.getElementById("trip-root");
   root.innerHTML = `
@@ -198,14 +261,17 @@ function renderPage() {
     <section class="wrap" style="padding-top:24px;">
       ${sharedPreview ? `
         <div class="notice notice-ok no-print" style="margin-bottom:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
-          <span>${esc(t("plan.shared.banner", { d: sharedPreview.days.length, p: sharedPreview.totalPlaces }))}</span>
+          <span>${esc(t(sharedPreview.auto ? "plan.auto.banner" : "plan.shared.banner", { d: sharedPreview.days.length, p: sharedPreview.totalPlaces }))}</span>
           <div style="display:flex;gap:8px;">
             <button type="button" id="tr-apply-shared" class="btn btn-solid btn-sm">${esc(t("plan.shared.apply"))}</button>
             <button type="button" id="tr-dismiss-shared" class="btn btn-sm">${esc(t("close"))}</button>
           </div>
         </div>` : ""}
 
-      ${statusMsg ? `<div class="notice notice-ok" role="status" style="margin-bottom:20px;">${esc(statusMsg)}</div>` : ""}
+      ${statusMsg ? `<div id="tr-notice" class="notice notice-ok no-print" role="status" style="margin-bottom:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+        <span>${esc(statusMsg)}</span>
+        ${undoPlan ? `<button type="button" id="tr-undo" class="btn btn-solid btn-sm">${esc(t("plan.undo"))}</button>` : ""}
+      </div>` : ""}
 
       <!-- 1. SELECTION BASKET -->
       <div class="planner-day no-print" style="background:var(--paper-2);">
@@ -250,7 +316,7 @@ function renderPage() {
               <p class="text-ink-2" style="font-size:.82rem;margin-top:4px;flex:1;">${esc(tpl.sub[lang] || tpl.sub.vi)}</p>
               <div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px;gap:8px;">
                 <span class="text-mute" style="font-size:.76rem;">${tpl.days.length} ${esc(t("days"))} · ${esc(t("count.places", { n: count }))}</span>
-                <button type="button" class="btn btn-solid btn-sm" data-apply-tpl="${esc(tpl.id)}">${esc(t("plan.tpl.apply"))}</button>
+                <button type="button" class="btn btn-solid btn-sm" style="white-space:nowrap;flex-shrink:0;" data-apply-tpl="${esc(tpl.id)}">${esc(t("plan.tpl.apply"))}</button>
               </div>
             </div>`;
           }).join("")}
@@ -266,7 +332,7 @@ function renderPage() {
               const km = dayDistanceKm(d.items);
               return `<span style="display:inline-flex;align-items:center;gap:5px;font-size:.78rem;">
                 <span style="width:10px;height:10px;border-radius:50%;background:${DAY_COLORS[di % DAY_COLORS.length]};display:inline-block;"></span>
-                ${esc(t("plan.day", { n: di + 1 }))}${km > 0 ? ` (~${km < 10 ? km.toFixed(1) : Math.round(km)} km)` : ""}
+                ${esc(t("plan.day", { n: di + 1 }))}${km > 0 ? ` (${esc(kmLabel(km))})` : ""}
               </span>`;
             }).join("")}
           </div>
@@ -286,17 +352,14 @@ function renderPage() {
           <span class="eyebrow text-mute">${esc(t("plan.people"))}</span>
           <input id="tr-people" type="number" min="1" max="50" class="field" style="margin-top:8px;" value="${plan.people}">
         </label>
-        <label class="planner-day" style="margin:0;">
+        <label class="planner-day no-print" style="margin:0;">
           <span class="eyebrow text-mute">${esc(t("plan.pace"))}</span>
           <input id="tr-pace" type="number" min="1" max="8" class="field" style="margin-top:8px;" value="${plan.pace}">
         </label>
         <div class="planner-day" style="margin:0;background:var(--ink);color:var(--paper);">
           <span class="eyebrow" style="color:rgba(244,239,230,.7);">${esc(t("plan.total"))}</span>
-          <p class="font-display tabular" style="font-size:1.75rem;margin-top:6px;">${esc(fmtMoney(grandTotal, lang))}</p>
-          <p style="font-size:.76rem;color:rgba(244,239,230,.72);margin-top:2px;">
-            ${esc(t("count.places", { n: totalStops }))} · ${plan.days.length} ${esc(lang === "en" && plan.days.length === 1 ? "day" : t("days"))}
-            ${unknownTickets ? ` · ${unknownTickets} ${esc(t("unverified").toLowerCase())}` : ""}
-          </p>
+          <p id="tr-total" class="font-display tabular" style="font-size:1.75rem;margin-top:6px;"></p>
+          <p id="tr-total-meta" style="font-size:.76rem;color:rgba(244,239,230,.72);margin-top:2px;"></p>
         </div>
       </div>
 
@@ -308,12 +371,16 @@ function renderPage() {
           return `
           <section class="planner-day" data-day-idx="${di}" style="border-left:4px solid ${color};">
             <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line);">
-              <h2 class="font-display" style="font-size:1.6rem;font-weight:400;display:flex;align-items:center;gap:8px;">
+              <h2 class="font-display" style="font-size:1.6rem;font-weight:400;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;">
                 <span style="width:10px;height:10px;border-radius:50%;background:${color};display:inline-block;"></span>
                 ${esc(t("plan.day", { n: di + 1 }))}
-                <span class="text-mute" style="font-family:var(--font-sans);font-size:.82rem;">(${day.items.length}${km > 0 ? ` · ~${km < 10 ? km.toFixed(1) : Math.round(km)} km` : ""})</span>
+                <span data-day-date="${di}" style="font-size:1.1rem;"></span>
+                <span class="text-mute" style="font-family:var(--font-sans);font-size:.82rem;">(${esc(t("count.places", { n: day.items.length }))}${km > 0 ? ` · ${esc(kmLabel(km))}` : ""})</span>
               </h2>
-              ${plan.days.length > 1 ? `<button type="button" class="btn btn-sm no-print" data-rm-day="${di}">${icon("trash", 14)} ${esc(t("delete"))}</button>` : ""}
+              <div class="no-print" style="display:flex;flex-wrap:wrap;gap:8px;">
+                ${day.items.length ? `<a class="btn btn-sm" href="${esc(googleMapsDirUrl(day.items.map(placeById).filter(Boolean)))}" target="_blank" rel="noreferrer">${icon("pin", 14)} ${esc(t("plan.gmaps"))} ↗</a>` : ""}
+                ${plan.days.length > 1 ? `<button type="button" class="btn btn-sm" data-rm-day="${di}" aria-label="${esc(t("delete"))} — ${esc(t("plan.day", { n: di + 1 }))}">${icon("trash", 14)} ${esc(t("delete"))}</button>` : ""}
+              </div>
             </div>
 
             ${day.items.length ? `
@@ -335,12 +402,12 @@ function renderPage() {
                         <button type="button" class="icon-btn" data-mv-up="${di}:${ii}" ${ii === 0 ? "disabled" : ""} aria-label="${esc(t("up"))}">${icon("up", 16)}</button>
                         <button type="button" class="icon-btn" data-mv-dn="${di}:${ii}" ${ii === day.items.length - 1 ? "disabled" : ""} aria-label="${esc(t("down"))}">${icon("down", 16)}</button>
                         ${plan.days.length > 1 ? `
-                          <select class="field" style="width:auto;min-height:36px;padding:2px 8px;font-size:.8rem;" data-mv-day="${di}:${ii}" aria-label="Move day">
+                          <select class="field" style="width:auto;min-height:36px;padding:2px 8px;font-size:.8rem;" data-mv-day="${di}:${ii}" aria-label="${esc(t("plan.moveto"))} — ${esc(placeName(p, lang))}">
                             ${plan.days.map((_, td) => `<option value="${td}"${td === di ? " selected" : ""}>${esc(t("plan.day", { n: td + 1 }))}</option>`).join("")}
                           </select>` : ""}
                         <button type="button" class="icon-btn" data-rm-item="${di}:${ii}" aria-label="${esc(t("delete"))}">${icon("trash", 16)}</button>
                       </div>
-                      <input type="text" class="field" data-place-note="${esc(id)}" value="${esc(plan.placeNotes[id] || "")}" placeholder="${esc(t("plan.note.ph"))}" style="min-height:36px;font-size:.84rem;margin-top:4px;">
+                      <input type="text" class="field" data-place-note="${esc(id)}" aria-label="${esc(t("plan.note.edit"))} — ${esc(placeName(p, lang))}" value="${esc(plan.placeNotes[id] || "")}" placeholder="${esc(t("plan.note.ph"))}" style="min-height:36px;font-size:.84rem;margin-top:4px;">
                     </div>`;
                 }).join("")}
               </div>` : `<p class="text-mute" style="padding:18px 0;font-size:.9rem;">${esc(t("plan.day.empty"))}</p>`}
@@ -348,9 +415,9 @@ function renderPage() {
             <div style="margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));">
               <label style="grid-column:1/-1;">
                 <span class="eyebrow text-mute">${esc(t("plan.day.note"))}</span>
-                <input type="text" class="field" data-day-note="${di}" value="${esc(day.note)}" style="margin-top:4px;min-height:38px;">
+                <input type="text" class="field" data-day-note="${di}" placeholder=" " value="${esc(day.note)}" style="margin-top:4px;min-height:38px;">
               </label>
-              ${["lodging", "food", "transport", "other"].map((k) => `
+              ${COST_KEYS.map((k) => `
                 <label>
                   <span class="eyebrow text-mute" style="text-transform:none;letter-spacing:.04em;">${esc(t("cost." + k))}</span>
                   <input type="number" min="0" step="50000" class="field" data-day-cost="${di}:${k}" value="${day[k] || ""}" placeholder="0 ₫" style="margin-top:4px;min-height:38px;">
@@ -388,6 +455,7 @@ function renderPage() {
   `;
 
   hydrateImages(root);
+  refreshSummary();
 
   // Render Leaflet route map
   if (hasMappedStops) renderRouteMap(plan, lang);
@@ -396,19 +464,22 @@ function renderPage() {
   root.querySelector("#tr-add-day").addEventListener("click", () => setPlan((p) => ({ ...p, days: [...p.days, newDay()] })));
   root.querySelector("#tr-print").addEventListener("click", () => window.print());
   const resetBtn = root.querySelector("#tr-reset");
-  if (resetBtn) resetBtn.addEventListener("click", () => {
-    statusMsg = "";
-    setPlan((p) => ({ ...p, days: [newDay()], placeNotes: {} }));
+  if (resetBtn) resetBtn.addEventListener("click", () =>
+    replacePlan((p) => ({ ...p, days: [newDay()], placeNotes: {} }), t("plan.reset.done")));
+  root.querySelector("#tr-undo")?.addEventListener("click", () => {
+    const before = undoPlan;
+    setPlan(() => before, t("plan.undo.done"));
   });
   const shareBtn = root.querySelector("#tr-share");
   if (shareBtn) shareBtn.addEventListener("click", () => {
     const url = buildShareUrl(planStore.get());
-    navigator.clipboard?.writeText(url).then(() => {
+    const manual = () => window.prompt(t("plan.share"), url);
+    if (!navigator.clipboard) { manual(); return; }
+    navigator.clipboard.writeText(url).then(() => {
+      undoPlan = null;
       statusMsg = t("plan.share.ok");
-      renderPage();
-    }).catch(() => {
-      window.prompt(t("plan.share"), url);
-    });
+      rerender();
+    }).catch(manual);
   });
 
   const applyShared = root.querySelector("#tr-apply-shared");
@@ -416,8 +487,8 @@ function renderPage() {
     const sp = sharedPreview;
     sharedPreview = null;
     history.replaceState(null, "", "./chuyen-di.html");
-    statusMsg = t("plan.shared.apply") + " ✓";
-    setPlan((p) => ({ ...p, people: sp.people, days: sp.days.map((items) => newDay(items)) }));
+    if (sp.auto) applyAuto(sp.days);
+    else replacePlan((p) => ({ ...p, people: sp.people, days: sp.days.map((items) => newDay(items)) }), t("plan.shared.apply") + " ✓");
   });
   const dismissShared = root.querySelector("#tr-dismiss-shared");
   if (dismissShared) dismissShared.addEventListener("click", () => {
@@ -430,35 +501,44 @@ function renderPage() {
     const tpl = TEMPLATES.find((x) => x.id === btn.dataset.applyTpl);
     if (!tpl) return;
     const validDays = tpl.days.map((arr) => arr.filter((id) => !!placeById(id))).filter((a) => a.length);
-    statusMsg = `${tpl.title[lang] || tpl.title.vi} ✓`;
-    setPlan((p) => ({ ...p, days: validDays.map((items) => newDay(items)) }));
+    replacePlan((p) => ({ ...p, days: validDays.map((items) => newDay(items)) }), `${tpl.title[lang] || tpl.title.vi} ✓`);
   }));
 
-  root.querySelector("#tr-start").addEventListener("change", (e) => setPlan((p) => ({ ...p, start: e.target.value })));
-  root.querySelector("#tr-people").addEventListener("change", (e) => setPlan((p) => ({ ...p, people: Math.max(1, Number(e.target.value) || 1) })));
-  root.querySelector("#tr-pace").addEventListener("change", (e) => setPlan((p) => ({ ...p, pace: Math.min(8, Math.max(1, Number(e.target.value) || 3)) })));
+  root.querySelector("#tr-start").addEventListener("change", (e) => editPlan((p) => ({ ...p, start: e.target.value })));
+  root.querySelector("#tr-people").addEventListener("change", (e) => {
+    const people = Math.min(50, Math.max(1, Math.round(Number(e.target.value)) || 1));
+    e.target.value = people;
+    editPlan((p) => ({ ...p, people }));
+  });
+  root.querySelector("#tr-pace").addEventListener("change", (e) => {
+    const pace = Math.min(8, Math.max(1, Math.round(Number(e.target.value)) || 3));
+    e.target.value = pace;
+    editPlan((p) => ({ ...p, pace }));
+  });
 
   const impBasket = root.querySelector("#tr-import-basket");
   if (impBasket) impBasket.addEventListener("click", () => {
-    const res = importToPlan(basketStore.get());
-    statusMsg = t("dock.done", { a: res.added, s: res.skipped });
-    renderPage();
+    importIds(basketStore.get());
+    basketStore.set([]);
+    rerender();
   });
   const clrBasket = root.querySelector("#tr-clear-basket");
-  if (clrBasket) clrBasket.addEventListener("click", () => { basketStore.set([]); renderPage(); });
+  if (clrBasket) clrBasket.addEventListener("click", () => { basketStore.set([]); rerender(); });
   const impFavs = root.querySelector("#tr-import-favs");
   if (impFavs) impFavs.addEventListener("click", () => {
-    const res = importToPlan(favStore.get());
-    statusMsg = t("dock.done", { a: res.added, s: res.skipped });
-    renderPage();
+    importIds(favStore.get());
+    rerender();
   });
   root.querySelectorAll("[data-rm-basket]").forEach((b) => b.addEventListener("click", () => {
     basketStore.set((arr) => arr.filter((x) => x !== b.dataset.rmBasket));
-    renderPage();
+    rerender();
   }));
   root.querySelectorAll("[data-rm-day]").forEach((b) => b.addEventListener("click", () => {
     const di = Number(b.dataset.rmDay);
-    setPlan((p) => ({ ...p, days: p.days.filter((_, i) => i !== di) }));
+    const d = planStore.get().days[di];
+    const drop = (p) => ({ ...p, days: p.days.filter((_, i) => i !== di) });
+    if (d.items.length || d.note || COST_KEYS.some((k) => d[k])) replacePlan(drop, t("plan.day.removed", { n: di + 1 }));
+    else setPlan(drop);
   }));
   root.querySelectorAll("[data-rm-item]").forEach((b) => b.addEventListener("click", () => {
     const [di, ii] = b.dataset.rmItem.split(":").map(Number);
@@ -507,16 +587,16 @@ function renderPage() {
   }));
   root.querySelectorAll("[data-day-note]").forEach((inp) => inp.addEventListener("change", () => {
     const di = Number(inp.dataset.dayNote);
-    planStore.set((p) => ({ ...p, days: p.days.map((d, i) => i === di ? { ...d, note: inp.value } : d) }));
+    editPlan((p) => ({ ...p, days: p.days.map((d, i) => i === di ? { ...d, note: inp.value } : d) }));
   }));
   root.querySelectorAll("[data-place-note]").forEach((inp) => inp.addEventListener("change", () => {
     const pid = inp.dataset.placeNote;
-    planStore.set((p) => ({ ...p, placeNotes: { ...p.placeNotes, [pid]: inp.value } }));
+    editPlan((p) => ({ ...p, placeNotes: { ...p.placeNotes, [pid]: inp.value } }));
   }));
   root.querySelectorAll("[data-day-cost]").forEach((inp) => inp.addEventListener("change", () => {
     const [di, k] = inp.dataset.dayCost.split(":");
     const val = Math.max(0, Number(inp.value) || 0);
-    setPlan((p) => ({ ...p, days: p.days.map((d, i) => i === Number(di) ? { ...d, [k]: val } : d) }));
+    editPlan((p) => ({ ...p, days: p.days.map((d, i) => i === Number(di) ? { ...d, [k]: val } : d) }));
   }));
 
   // Multi-trip save / load / delete
@@ -524,25 +604,60 @@ function renderPage() {
     ev.preventDefault();
     const name = root.querySelector("#tr-save-name").value.trim();
     if (!name || totalStops === 0) return;
-    const snap = JSON.parse(JSON.stringify(planStore.get()));
+    const snap = clone(planStore.get());
     savedTripsStore.set((prev) => [{ id: newId(), name, plan: snap }, ...prev]);
+    undoPlan = null;
     statusMsg = `${t("plan.saved.save")}: ${name} ✓`;
     renderPage();
+    document.getElementById("tr-notice")?.scrollIntoView({ block: "center", behavior: "instant" });
   });
   root.querySelectorAll("[data-load-trip]").forEach((btn) => btn.addEventListener("click", () => {
     const found = savedTripsStore.get().find((x) => x.id === btn.dataset.loadTrip);
     if (!found) return;
-    statusMsg = `${found.name} ✓`;
-    setPlan(() => JSON.parse(JSON.stringify(found.plan)));
+    replacePlan(() => clone(found.plan), `${found.name} ✓`);
   }));
   root.querySelectorAll("[data-del-trip]").forEach((btn) => btn.addEventListener("click", () => {
-    savedTripsStore.set((prev) => prev.filter((x) => x.id !== btn.dataset.delTrip));
-    renderPage();
+    const trip = savedTripsStore.get().find((x) => x.id === btn.dataset.delTrip);
+    if (!trip || !window.confirm(t("plan.trip.del.confirm", { n: trip.name }))) return;
+    savedTripsStore.set((prev) => prev.filter((x) => x.id !== trip.id));
+    rerender();
   }));
+}
+
+function importIds(ids) {
+  const res = importToPlan(ids);
+  undoPlan = null;
+  statusMsg = t("dock.done", { a: res.added, s: res.skipped });
+}
+
+function applyAuto(days) {
+  replacePlan(
+    (p) => ({ ...p, pace: PLACES_PER_DAY[prefStore.get().pace] || p.pace, days: days.map((items) => newDay(items)) }),
+    t("plan.auto.done")
+  );
 }
 
 loadCoreData().then(() => {
   sharedPreview = parseSharedFromUrl();
+
+  // Điểm chọn từ trang 3D / trang chi tiết cũ (hàng đợi riêng hoặc ?add=dalat:ga)
+  const sp = new URLSearchParams(location.search);
+  const incoming = [...new Set([...takeLegacyQueue(), ...sp.getAll("add").map(legacyKeyToId)])].filter((id) => placeById(id));
+  if (incoming.length) importIds(incoming);
+
+  // Lịch gợi ý từ La bàn: chỉ tự áp dụng khi lịch đang trống
+  let auto = null;
+  if (sp.has("auto")) {
+    const days = buildItinerary(prefStore.get());
+    if (planHasContent(planStore.get())) sharedPreview = { days, auto: true, totalPlaces: days.flat().length };
+    else auto = days;
+  }
+  if (sp.has("add") || sp.has("auto") || sp.has("lang")) {
+    ["add", "auto", "lang"].forEach((k) => sp.delete(k));
+    history.replaceState(null, "", `./chuyen-di.html${sp.size ? `?${sp}` : ""}`);
+  }
+
   initShell({ active: "trip", hideDock: true, onLangChange: renderPage });
   renderPage();
-});
+  if (auto) applyAuto(auto);
+}).catch((err) => showLoadError("trip-root", "trip", err));

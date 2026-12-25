@@ -1,7 +1,7 @@
 // Dạo Việt — Favorites & Travel Journal Controller (Pure Vanilla ES Module)
 import { PLACES, esc, loadCoreData, placeById, placeName, placeShort, regionById, regionName, thumb } from "./data.js";
 import { favStore, importToPlan, journalStore, langStore, newId, sortedByRegion, visitedStore } from "./store.js";
-import { favBtnHtml, hydrateImages, icon, imgHtml, initShell, selectBtnHtml, t } from "./shell.js";
+import { favBtnHtml, hydrateImages, icon, imgHtml, initShell, showLoadError, selectBtnHtml, t } from "./shell.js";
 
 const mode = document.body.dataset.page === "journal" ? "journal" : "fav";
 let statusMsg = "";
@@ -157,4 +157,4 @@ loadCoreData().then(() => {
   initShell({ active: mode, onLangChange: render });
   favStore.subscribe(() => { if (mode === "fav") renderFavs(); });
   render();
-});
+}).catch((err) => showLoadError("personal-root", mode, err));

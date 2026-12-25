@@ -6,7 +6,7 @@ import {
   thumb, tx,
 } from "./data.js";
 import { isReducedMotion, journeyPos, langStore, toggleIn, visitedStore } from "./store.js";
-import { favBtnHtml, icon, imgHtml, initShell, observeReveals, selectBtnHtml, t } from "./shell.js";
+import { favBtnHtml, icon, imgHtml, initShell, showLoadError, observeReveals, selectBtnHtml, t } from "./shell.js";
 
 const OPTIONAL_TOURS = {
   "ha-giang": [{ href: "./ha-giang-3d.html", key: "region.open3d" }],
@@ -314,7 +314,11 @@ function renderPage() {
     railEl.querySelectorAll("[data-st-sel]").forEach((btn) => {
       const on = (btn.dataset.stSel || null) === selectedPlaceId;
       btn.setAttribute("aria-selected", String(on));
-      if (on) btn.scrollIntoView({ inline: "center", block: "nearest", behavior: isReducedMotion() ? "auto" : "smooth" });
+      // Chỉ cuộn ngang thanh tab; scrollIntoView sẽ kéo cả trang về đầu
+      if (on) railEl.scrollTo({
+        left: railEl.scrollLeft + btn.getBoundingClientRect().left - railEl.getBoundingClientRect().left - (railEl.clientWidth - btn.offsetWidth) / 2,
+        behavior: isReducedMotion() ? "auto" : "smooth",
+      });
     });
 
     // Preload neighbors
@@ -364,7 +368,9 @@ function renderPage() {
 
   // Keyboard navigation
   keyHandler = (e) => {
-    if (e.target.matches("input,textarea,select")) return;
+    if (e.target.matches("input,textarea,select") || e.altKey || e.ctrlKey || e.metaKey) return;
+    // Đang đọc phần dưới thì phím mũi tên không đổi khung hình phía trên
+    if (stageEl.getBoundingClientRect().bottom < window.innerHeight * 0.4) return;
     if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
     else if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
     else if (e.key === "Escape") {
@@ -381,4 +387,4 @@ function renderPage() {
 loadCoreData().then(() => {
   initShell({ active: "region", overlay: true, hideDock: true, onLangChange: renderPage });
   renderPage();
-});
+}).catch((err) => showLoadError("region-root", "region", err));

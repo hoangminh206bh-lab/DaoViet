@@ -1,7 +1,7 @@
 // Dạo Việt — Credits & Data Sources Page Controller (Pure Vanilla ES Module)
 import { PLACES, REGIONS, esc, loadCoreData, loadCredits, norm, regionById, regionName } from "./data.js";
 import { langStore } from "./store.js";
-import { initShell, t } from "./shell.js";
+import { initShell, showLoadError, t } from "./shell.js";
 
 let allCredits = [];
 let filterQ = "";
@@ -76,4 +76,4 @@ Promise.all([loadCoreData(), loadCredits().catch(() => [])]).then(([, credits]) 
   allCredits = credits || [];
   initShell({ active: "credits", onLangChange: renderPage });
   renderPage();
-});
+}).catch((err) => showLoadError("credits-root", "credits", err));

@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 jobs:
-  featured-i18n:
+  current-site:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -14,39 +14,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Build cinematic site when using Vite
-        if: ${{ hashFiles('vite.config.ts') != '' }}
-        run: npm ci --no-audit --no-fund && npm run lint && npm run build
       - name: Install browser test dependencies
         run: |
           npm install --no-save --package-lock=false playwright
           npx playwright install --with-deps chromium
-      - name: Test cinematic build under project subpath
-        if: ${{ hashFiles('vite.config.ts') != '' }}
-        run: |
-          mkdir -p /tmp/dv-qa
-          ln -s "$PWD/dist" /tmp/dv-qa/DaoViet
-          python3 -m http.server 4180 --bind 127.0.0.1 --directory /tmp/dv-qa >/tmp/dv-http.log 2>&1 &
-          for i in {1..20}; do curl -fsS http://127.0.0.1:4180/DaoViet/index.html >/dev/null && break; sleep 1; done
-          node scripts/qa-cinematic.cjs
-      - name: Start legacy static site and run targeted regression
-        if: ${{ hashFiles('vite.config.ts') == '' }}
+      # Các script qa-featured-i18n, qa-planner-state-i18n, test-personalization-i18n-browser,
+      # qa-bai-truoc-ghe-ve-browser và qa-dot12-new-places-browser kiểm giao diện đã gỡ
+      # nên không còn chạy ở đây; hành vi hiện tại nằm trong qa-current-site.cjs.
+      - name: Test the current site
         run: |
           python3 -m http.server 4189 --bind 127.0.0.1 > /tmp/daoviet-http.log 2>&1 &
           for i in {1..20}; do curl -fsS http://127.0.0.1:4189/index.html >/dev/null && break; sleep 1; done
-          DV_BASE_URL=http://127.0.0.1:4189/ node scripts/qa-featured-i18n.cjs
-
-          DV_BASE_URL=http://127.0.0.1:4189/ node scripts/qa-planner-state-i18n.cjs
-
-          # Bấm chọn sở thích → Xem gợi ý, kiểm tra chuỗi sinh động ở 5 ngôn ngữ,
-          # nhánh khôi phục localStorage và nút "Bản đồ ảnh" ở khối Vũng Tàu.
-          DV_BASE_URL=http://127.0.0.1:4189/ node scripts/test-personalization-i18n-browser.cjs
-
+          DV_BASE_URL=http://127.0.0.1:4189/ node scripts/qa-current-site.cjs
           # Trang chi tiết Cà phê Tùng: 5 ngôn ngữ, ghi công ảnh tư liệu 2011, nguồn tham khảo.
           DV_BASE_URL=http://127.0.0.1:4189/ node scripts/qa-detail-i18n-browser.cjs
-
-          # Bãi Trước: gợi ý "Buổi sớm nhìn ghe về" ở 5 ngôn ngữ, giữ ảnh chính và 16 địa danh.
-          DV_BASE_URL=http://127.0.0.1:4189/ node scripts/qa-bai-truoc-ghe-ve-browser.cjs
-
-          # Ba địa danh mới của đợt 12 (2 Vũng Tàu, 1 Đà Lạt): 5 ngôn ngữ, 4 bề rộng, nguồn, dòng dẫn ảnh gốc và danh mục 16/23 thẻ.
-          DV_BASE_URL=http://127.0.0.1:4189/ node scripts/qa-dot12-new-places-browser.cjs

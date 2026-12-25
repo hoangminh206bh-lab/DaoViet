@@ -1,22 +1,22 @@
 // Dạo Việt — Interactive Map Page (Pure Vanilla ES Module + Local Leaflet)
 // Uses label-free Esri World Terrain base tiles + Vietnamese sovereignty labels (Hoàng Sa, Trường Sa, Biển Đông)
 import {
-  INTERESTS, MACROS, PLACES, REGIONS, esc, hasCoords, loadCoreData, norm,
+  INTERESTS, MACROS, PLACES, REGIONS, esc, hasCoords, loadCoreData, matchPlace,
   placeName, placeShort, regionById, regionName, thumb,
 } from "./data.js";
 import { langStore } from "./store.js";
-import { favBtnHtml, hydrateImages, imgHtml, initShell, selectBtnHtml, t } from "./shell.js";
+import { favBtnHtml, hydrateImages, imgHtml, initShell, keepFocus, selectBtnHtml, showLoadError, t } from "./shell.js";
 
 const TILE_URL = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Terrain_Base/MapServer/tile/{z}/{y}/{x}";
 const TILE_ATTR = "Tiles © Esri — USGS, NOAA";
 const VN_BOUNDS = [[7.0, 101.5], [24.2, 117.8]];
 
 const SOVEREIGNTY = {
-  vi: { hs: "Quần đảo Hoàng Sa (Việt Nam)", ts: "Quần đảo Trường Sa (Việt Nam)", sea: "Biển Đông" },
+  vi: { hs: "Quần đảo Hoàng\u00a0Sa (Việt\u00a0Nam)", ts: "Quần đảo Trường\u00a0Sa (Việt\u00a0Nam)", sea: "Biển Đông" },
   en: { hs: "Hoang Sa Archipelago (Vietnam)", ts: "Truong Sa Archipelago (Vietnam)", sea: "East Sea (Biển Đông)" },
   zh: { hs: "Hoang Sa (Vietnam)", ts: "Truong Sa (Vietnam)", sea: "Biển Đông" },
-  ko: { hs: "호앙사 군도 (베트남)", ts: "쯔엉사 군도 (베트남)", sea: "동해 (Biển Đông)" },
-  ja: { hs: "ホアンサ諸島（ベトナム）", ts: "チュオンサ諸島（ベトナム）", sea: "東海（Biển Đông）" },
+  ko: { hs: "호앙사 군도 (베트남)", ts: "쯔엉사 군도 (베트남)", sea: "Biển Đông (비엔동)" },
+  ja: { hs: "ホアンサ諸島（ベトナム）", ts: "チュオンサ諸島（ベトナム）", sea: "Biển Đông（ビエンドン）" },
 };
 
 const params = new URLSearchParams(location.search);
@@ -38,19 +38,19 @@ function addVietnamLabels(lang) {
   const s = SOVEREIGNTY[lang] || SOVEREIGNTY.vi;
 
   // Biển Đông + Quần đảo Hoàng Sa & Trường Sa (Việt Nam)
-  window.L.marker([13.9, 112.1], {
+  window.L.marker([13.4, 113.2], {
     interactive: false,
     icon: window.L.divIcon({ className: "", html: `<div class="map-sea-label">${esc(s.sea)}</div>`, iconSize: [140, 20], iconAnchor: [70, 10] }),
   }).addTo(labelsLayer);
 
-  window.L.marker([16.5, 112.0], {
+  window.L.marker([16.5, 112.5], {
     interactive: false,
-    icon: window.L.divIcon({ className: "", html: `<div class="map-sovereignty-label">★ ${esc(s.hs)}</div>`, iconSize: [210, 24], iconAnchor: [105, 12] }),
+    icon: window.L.divIcon({ className: "", html: `<div class="map-sovereignty-label">★ ${esc(s.hs)}</div>`, iconSize: [106, 50], iconAnchor: [53, 25] }),
   }).addTo(labelsLayer);
 
-  window.L.marker([10.0, 114.2], {
+  window.L.marker([9.6, 113.2], {
     interactive: false,
-    icon: window.L.divIcon({ className: "", html: `<div class="map-sovereignty-label">★ ${esc(s.ts)}</div>`, iconSize: [210, 24], iconAnchor: [105, 12] }),
+    icon: window.L.divIcon({ className: "", html: `<div class="map-sovereignty-label">★ ${esc(s.ts)}</div>`, iconSize: [106, 50], iconAnchor: [53, 25] }),
   }).addTo(labelsLayer);
 
   // Subtle Vietnamese labels for major regions
@@ -68,22 +68,32 @@ function addVietnamLabels(lang) {
       }),
     }).addTo(labelsLayer);
   });
+  cullLabels();
+}
+
+// Ở mức thu phóng nhỏ, ẩn tên vùng nào đè lên nhãn đã đặt trước (nhãn biển đảo luôn giữ)
+function cullLabels() {
+  const placed = [];
+  labelsLayer.eachLayer((m) => {
+    const el = m.getElement()?.firstElementChild;
+    if (!el) return;
+    const b = el.getBoundingClientRect();
+    const hit = el.classList.contains("map-region-label") &&
+      placed.some((a) => b.left < a.right + 4 && b.right + 4 > a.left && b.top < a.bottom && b.bottom > a.top);
+    el.style.visibility = hit ? "hidden" : "";
+    if (!hit) placed.push(b);
+  });
 }
 
 function getFiltered() {
   const lang = langStore.get();
-  const nq = norm(state.q);
   return PLACES.filter((p) => {
     if (!hasCoords(p)) return false;
     const r = regionById(p.r);
     if (state.macro && r?.macro !== state.macro) return false;
     if (state.region && p.r !== state.region) return false;
     if (state.interest && !p.i.includes(state.interest)) return false;
-    if (nq) {
-      const hay = norm(`${p.n} ${placeName(p, lang)} ${r?.name || ""} ${regionName(r, lang)}`);
-      if (!hay.includes(nq)) return false;
-    }
-    return true;
+    return matchPlace(p, state.q, lang) > 0;
   });
 }
 
@@ -159,9 +169,9 @@ function updateMarkersAndList() {
 
   if (bounds.length) {
     if (!state.region && !state.macro && !state.q && !state.interest) {
-      map.fitBounds([[8.3, 102.2], [23.4, 114.8]], { padding: [24, 24] });
+      map.fitBounds([[8.3, 102.2], [23.4, 114.8]], { padding: [24, 24], animate: false });
     } else {
-      map.fitBounds(bounds, { padding: [36, 36], maxZoom: 12 });
+      map.fitBounds(bounds, { padding: [36, 36], maxZoom: 12, animate: false });
     }
   }
 }
@@ -184,18 +194,18 @@ function renderPage() {
 
     <section class="wrap-wide map-layout">
       <aside style="display:flex;flex-direction:column;gap:12px;">
-        <input id="mp-q" type="search" class="field" value="${esc(state.q)}" placeholder="${esc(t("hero.search.ph"))}">
+        <input id="mp-q" type="search" class="field" aria-label="${esc(t("search"))}" value="${esc(state.q)}" placeholder="${esc(t("hero.search.ph"))}">
         <div class="map-filter-row">
-          <select id="mp-macro" class="field">
+          <select id="mp-macro" class="field" aria-label="${esc(t("macro.all"))}">
             <option value="">${esc(t("all"))}</option>
             ${MACROS.map((m) => `<option value="${m.id}"${state.macro === m.id ? " selected" : ""}>${esc(t(m.key))}</option>`).join("")}
           </select>
-          <select id="mp-region" class="field">
+          <select id="mp-region" class="field" aria-label="${esc(t("region"))}">
             <option value="">${esc(t("region"))}</option>
             ${REGIONS.map((r) => `<option value="${r.id}"${state.region === r.id ? " selected" : ""}>${esc(regionName(r, lang))}</option>`).join("")}
           </select>
         </div>
-        <select id="mp-int" class="field">
+        <select id="mp-int" class="field" aria-label="${esc(t("pref.interests"))}">
           <option value="">${esc(t("pref.interests"))} — ${esc(t("all"))}</option>
           ${INTERESTS.map((i) => `<option value="${i}"${state.interest === i ? " selected" : ""}>${esc(t("int." + i))}</option>`).join("")}
         </select>
@@ -227,10 +237,11 @@ function renderPage() {
     labelsLayer = window.L.layerGroup().addTo(map);
     markersLayer = window.L.layerGroup().addTo(map);
     addVietnamLabels(lang);
+    map.on("zoomend", () => requestAnimationFrame(() => { if (map) cullLabels(); }));
   }
 
   root.querySelector("#mp-q").addEventListener("input", (e) => { state.q = e.target.value; updateMarkersAndList(); });
-  root.querySelector("#mp-macro").addEventListener("change", (e) => { state.macro = e.target.value; state.region = ""; renderPage(); });
+  root.querySelector("#mp-macro").addEventListener("change", (e) => { state.macro = e.target.value; state.region = ""; keepFocus(root, renderPage); });
   root.querySelector("#mp-region").addEventListener("change", (e) => { state.region = e.target.value; updateMarkersAndList(); });
   root.querySelector("#mp-int").addEventListener("change", (e) => { state.interest = e.target.value; updateMarkersAndList(); });
 
@@ -240,4 +251,4 @@ function renderPage() {
 loadCoreData().then(() => {
   initShell({ active: "map", onLangChange: renderPage });
   renderPage();
-});
+}).catch((err) => showLoadError("map-root", "map", err));

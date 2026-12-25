@@ -5,7 +5,7 @@ import {
   placeShort, regionById, regionName, thumb, tx,
 } from "./data.js";
 import { importToPlan, isReducedMotion, langStore, toggleIn, visitedStore } from "./store.js";
-import { favBtnHtml, icon, imgHtml, initShell, observeReveals, selectBtnHtml, t } from "./shell.js";
+import { favBtnHtml, icon, imgHtml, initShell, showLoadError, observeReveals, selectBtnHtml, t } from "./shell.js";
 
 const params = new URLSearchParams(location.search);
 const placeId = params.get("id") || "deo-ma-pi-leng";
@@ -67,17 +67,17 @@ function renderPage() {
         ${!p.img ? `<div style="position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:rgba(255,255,255,.82);font-size:.9rem;">${esc(t("stage.noimg"))}</div>` : ""}
         <div class="wrap" style="position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:36px;">
           <p id="dt-kicker" class="eyebrow" style="color:rgba(255,255,255,.86);">${esc((lang === "vi" && groupName(p.r, p.g)) || regionName(r, lang))}</p>
-          <h1 class="font-display balance" style="margin-top:8px;font-weight:300;font-size:clamp(2.4rem,8vw,6.4rem);line-height:.95;letter-spacing:-.02em;">${esc(placeName(p, lang))}</h1>
+          <h1 class="font-display balance" style="margin-top:8px;font-weight:300;font-size:clamp(2.4rem,8vw,6.4rem);line-height:1.1;letter-spacing:-.02em;">${esc(placeName(p, lang))}</h1>
           <p id="dt-sub" style="margin-top:10px;max-width:640px;font-size:1.05rem;color:rgba(255,255,255,.9);"></p>
           <p id="dt-credit" style="margin-top:10px;font-size:11.5px;color:rgba(255,255,255,.74);"></p>
         </div>
       </section>
 
       <div class="detail-bar no-print">
-        <div class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-block:6px;">
-          <a href="./vung-dat.html?r=${encodeURIComponent(p.r)}" class="icon-btn is-label" style="text-decoration:none;">${icon("left", 16)} <span>${esc(regionName(r, lang))}</span></a>
-          <a href="./vung-dat.html?r=${encodeURIComponent(p.r)}&p=${encodeURIComponent(p.id)}" style="font-size:.86rem;text-underline-offset:4px;">${esc(t("detail.in.journey"))}</a>
-          <div style="margin-left:auto;display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
+        <div class="wrap detail-bar__inner">
+          <a href="./vung-dat.html?r=${encodeURIComponent(p.r)}" class="icon-btn is-label detail-bar__region">${icon("left", 16)} <span>${esc(regionName(r, lang))}</span></a>
+          <a href="./vung-dat.html?r=${encodeURIComponent(p.r)}&p=${encodeURIComponent(p.id)}" class="detail-bar__journey">${esc(t("detail.in.journey"))}</a>
+          <div class="detail-bar__actions">
             ${favBtnHtml(p.id, { label: true })}
             ${selectBtnHtml(p.id, { label: true })}
             <button type="button" id="dt-add-plan" class="btn btn-solid btn-sm">${esc(t("plan.add"))}</button>
@@ -271,4 +271,4 @@ function renderPage() {
 loadCoreData().then(() => {
   initShell({ active: "explore", overlay: true, onLangChange: renderPage });
   renderPage();
-});
+}).catch((err) => showLoadError("detail-root", "explore", err));

@@ -1,12 +1,12 @@
 // Dạo Việt — Explore & Filter All Places + Editorial Quick Preview Drawer (Pure Vanilla ES Module)
 import {
   INTERESTS, MACROS, PLACES, REGIONS, esc, fmtMoney, groupName, hero,
-  loadCoreData, loadPlace, norm, placeById, placeName, placeShort, regionById,
+  loadCoreData, loadPlace, matchPlace, placeById, placeName, placeShort, regionById,
   regionName, thumb, tx,
 } from "./data.js";
 import { importToPlan, langStore, prefStore } from "./store.js";
 import { placeScore } from "./reco.js";
-import { favBtnHtml, hydrateImages, icon, imgHtml, initShell, observeReveals, selectBtnHtml, t } from "./shell.js";
+import { favBtnHtml, hydrateImages, icon, imgHtml, initShell, keepFocus, observeReveals, showLoadError, selectBtnHtml, t } from "./shell.js";
 
 const PAGE_SIZE = 30;
 const params = new URLSearchParams(location.search);
@@ -24,6 +24,7 @@ const state = {
 let qvBackdrop = null;
 let qvDrawer = null;
 let qvPlaceId = null;
+let qvOpener = null;
 
 function ensureQuickView() {
   if (qvDrawer) return;
@@ -34,11 +35,19 @@ function ensureQuickView() {
   qvDrawer.setAttribute("role", "dialog");
   qvDrawer.setAttribute("aria-modal", "true");
   qvDrawer.setAttribute("aria-hidden", "true");
+  qvDrawer.inert = true;
   document.body.append(qvBackdrop, qvDrawer);
 
   qvBackdrop.addEventListener("click", closeQuickView);
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && qvPlaceId) closeQuickView();
+    if (!qvPlaceId) return;
+    if (e.key === "Escape") closeQuickView();
+    if (e.key === "Tab") {
+      const items = [...qvDrawer.querySelectorAll("a[href],button")];
+      const first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
   });
 }
 
@@ -48,8 +57,11 @@ function closeQuickView() {
   if (qvDrawer) {
     qvDrawer.classList.remove("is-open");
     qvDrawer.setAttribute("aria-hidden", "true");
+    qvDrawer.inert = true;
   }
   document.body.style.overflow = "";
+  if (qvOpener?.isConnected) qvOpener.focus({ preventScroll: true });
+  qvOpener = null;
 }
 
 function openQuickView(id) {
@@ -57,6 +69,8 @@ function openQuickView(id) {
   const p = placeById(id);
   if (!p) return;
   qvPlaceId = id;
+  qvOpener = document.activeElement;
+  qvDrawer.inert = false;
   const lang = langStore.get();
   const r = regionById(p.r);
 
@@ -97,6 +111,7 @@ function openQuickView(id) {
   qvBackdrop.classList.add("is-open");
   qvDrawer.classList.add("is-open");
   document.body.style.overflow = "hidden";
+  qvDrawer.querySelector("#qv-close").focus({ preventScroll: true });
 
   loadPlace(p.id).then((full) => {
     if (qvPlaceId !== p.id) return;
@@ -138,7 +153,6 @@ function syncUrl() {
 
 function getFiltered() {
   const lang = langStore.get();
-  const nq = norm(state.q);
   const prefs = prefStore.get();
   let list = PLACES.filter((p) => {
     const r = regionById(p.r);
@@ -146,17 +160,15 @@ function getFiltered() {
     if (state.region && p.r !== state.region) return false;
     if (state.interest && !p.i.includes(state.interest)) return false;
     if (state.onlyImg && !p.img) return false;
-    if (nq) {
-      const hay = norm(`${p.n} ${placeName(p, lang)} ${(p.aka || []).join(" ")} ${r?.name || ""} ${regionName(r, lang)} ${p.s}`);
-      if (!hay.includes(nq)) return false;
-    }
-    return true;
+    return matchPlace(p, state.q, lang) > 0;
   });
 
   if (state.sort === "fit") {
     list = [...list].sort((a, b) => placeScore(b, prefs) - placeScore(a, prefs));
   } else if (state.sort === "az") {
     list = [...list].sort((a, b) => placeName(a, lang).localeCompare(placeName(b, lang), lang));
+  } else if (state.q.trim()) {
+    list = [...list].sort((a, b) => matchPlace(b, state.q, lang) - matchPlace(a, state.q, lang));
   }
   return list;
 }
@@ -168,6 +180,9 @@ function renderResults() {
 
   const countEl = document.getElementById("ex-count");
   if (countEl) countEl.textContent = t("count.places", { n: list.length });
+
+  const resetBtn = document.getElementById("ex-reset");
+  if (resetBtn) resetBtn.style.display = state.q || state.macro || state.region || state.interest || state.onlyImg ? "" : "none";
 
   const grid = document.getElementById("ex-grid");
   if (!grid) return;
@@ -271,8 +286,10 @@ function renderPage() {
       </div>
 
       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-bottom:18px;border-bottom:1px solid var(--line);">
+        <div class="ex-chips no-scrollbar">
         <button type="button" class="chip" data-ex-int="" aria-pressed="${state.interest === ""}">${esc(t("all"))}</button>
-        ${INTERESTS.slice(0, 10).map((i) => `<button type="button" class="chip" data-ex-int="${i}" aria-pressed="${state.interest === i}">${esc(t("int." + i))}</button>`).join("")}
+        ${INTERESTS.map((i) => `<button type="button" class="chip" data-ex-int="${i}" aria-pressed="${state.interest === i}">${esc(t("int." + i))}</button>`).join("")}
+        </div>
         <label style="margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:.84rem;cursor:pointer;">
           <input id="ex-img" type="checkbox"${state.onlyImg ? " checked" : ""}> ${esc(t("filter.img"))}
         </label>
@@ -280,8 +297,7 @@ function renderPage() {
 
       <div style="display:flex;align-items:center;justify-content:space-between;padding-block:16px;">
         <p id="ex-count" class="eyebrow text-mute"></p>
-        ${(state.q || state.macro || state.region || state.interest || state.onlyImg)
-          ? `<button type="button" id="ex-reset" class="btn btn-sm">${esc(t("reset"))}</button>` : ""}
+        <button type="button" id="ex-reset" class="btn btn-sm">${esc(t("reset"))}</button>
       </div>
 
       <div id="ex-grid" class="place-grid"></div>
@@ -290,7 +306,7 @@ function renderPage() {
   `;
 
   root.querySelector("#ex-q").addEventListener("input", (e) => { state.q = e.target.value; state.limit = PAGE_SIZE; syncUrl(); renderResults(); });
-  root.querySelector("#ex-macro").addEventListener("change", (e) => { state.macro = e.target.value; state.region = ""; state.limit = PAGE_SIZE; syncUrl(); renderPage(); });
+  root.querySelector("#ex-macro").addEventListener("change", (e) => { state.macro = e.target.value; state.region = ""; state.limit = PAGE_SIZE; syncUrl(); keepFocus(root, renderPage); });
   root.querySelector("#ex-region").addEventListener("change", (e) => { state.region = e.target.value; state.limit = PAGE_SIZE; syncUrl(); renderResults(); });
   root.querySelector("#ex-sort").addEventListener("change", (e) => { state.sort = e.target.value; state.limit = PAGE_SIZE; syncUrl(); renderResults(); });
   root.querySelector("#ex-img").addEventListener("change", (e) => { state.onlyImg = e.target.checked; state.limit = PAGE_SIZE; syncUrl(); renderResults(); });
@@ -298,16 +314,16 @@ function renderPage() {
     state.interest = b.dataset.exInt;
     state.limit = PAGE_SIZE;
     syncUrl();
-    renderPage();
+    const chips = root.querySelector(".ex-chips").scrollLeft;
+    keepFocus(root, renderPage);
+    root.querySelector(".ex-chips").scrollLeft = chips;
   }));
-  const resetBtn = root.querySelector("#ex-reset");
-  if (resetBtn) {
-    resetBtn.addEventListener("click", () => {
-      Object.assign(state, { q: "", macro: "", region: "", interest: "", onlyImg: false, sort: "default", limit: PAGE_SIZE });
-      syncUrl();
-      renderPage();
-    });
-  }
+  root.querySelector("#ex-reset").addEventListener("click", () => {
+    Object.assign(state, { q: "", macro: "", region: "", interest: "", onlyImg: false, sort: "default", limit: PAGE_SIZE });
+    syncUrl();
+    renderPage();
+    root.querySelector("#ex-q").focus({ preventScroll: true });
+  });
 
   renderResults();
 }
@@ -315,4 +331,4 @@ function renderPage() {
 loadCoreData().then(() => {
   initShell({ active: "explore", onLangChange: renderPage });
   renderPage();
-});
+}).catch((err) => showLoadError("explore-root", "explore", err));

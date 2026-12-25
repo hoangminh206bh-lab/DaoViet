@@ -87,6 +87,15 @@ export function monthName(m, lang) {
   return new Intl.DateTimeFormat(loc, { month: "short" }).format(new Date(2026, m - 1, 1));
 }
 
+// Ngày thứ di (0-based) tính từ ngày khởi hành "YYYY-MM-DD"; trả "" nếu chưa chọn ngày
+export function tripDate(start, di, lang) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(start || "");
+  if (!m) return "";
+  const loc = { vi: "vi-VN", en: "en-GB", zh: "zh-CN", ko: "ko-KR", ja: "ja-JP" }[lang] || "vi-VN";
+  return new Intl.DateTimeFormat(loc, { weekday: "short", day: "numeric", month: "numeric" })
+    .format(new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]) + di));
+}
+
 export function placeName(p, lang) {
   return (lang !== "vi" && p?.nm && p.nm[nmKey(lang)]) || p?.n || "";
 }
@@ -163,7 +172,48 @@ export function haversineKm(a, b) {
 export const hasCoords = (p) => p && typeof p.lat === "number" && typeof p.lng === "number";
 
 export const norm = (s) =>
-  String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase().trim();
+  String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase().replace(/\s+/g, " ").trim();
+
+// Tên gọi khác của vùng mà khách hay gõ
+const REGION_ALIASES = {
+  "tp-ho-chi-minh": "hcm tphcm hcmc sg saigon ho chi minh city",
+  "ha-noi": "hn hanoi",
+  "da-nang": "dn danang",
+  "buon-ma-thuot": "bmt",
+  "phan-thiet": "binh thuan",
+  "mui-ne": "phan thiet binh thuan",
+};
+const words = (s) => norm(s).replace(/[^\p{L}\p{M}\p{N}]+/gu, " ").trim();
+const hayCache = new Map();
+function placeHay(p, lang) {
+  const key = `${lang}:${p.id}`;
+  let h = hayCache.get(key);
+  if (!h) {
+    const r = rMap.get(p.r);
+    const name = words(`${p.n} ${placeName(p, lang)} ${(p.aka || []).join(" ")}`);
+    const region = words(`${r?.name || ""} ${regionName(r, lang)} ${regionName(r, "en")} ${REGION_ALIASES[p.r] || ""}`);
+    const all = ` ${name} ${region} ${words(`${p.s} ${placeShort(p, lang)}`)}`;
+    h = { name, region, all, tight: `${name} ${region}`.replaceAll(" ", "") };
+    hayCache.set(key, h);
+  }
+  return h;
+}
+
+/**
+ * Mức khớp của một địa danh với từ khóa: 0 = không khớp, số càng lớn càng sát.
+ * Không phân biệt dấu, thứ tự từ hay cách viết liền ("sapa", "saigon").
+ */
+export function matchPlace(p, query, lang) {
+  const q = words(query);
+  if (!q) return 1;
+  const h = placeHay(p, lang);
+  const tight = q.replaceAll(" ", "");
+  if (h.name.includes(q)) return 5;
+  if (h.region.includes(q)) return 4;
+  if (tight.length >= 4 && h.tight.includes(tight)) return 3;
+  if (h.all.includes(q)) return 2;
+  return q.split(" ").every((w) => h.all.includes(` ${w}`) || (w.length >= 4 && h.tight.includes(w))) ? 1 : 0;
+}
 
 const placeCache = new Map();
 export function loadPlace(id) {
@@ -196,6 +246,17 @@ export const fmtMoney = (n, lang) =>
 
 export const mapsUrl = (lat, lng) => `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=15/${lat}/${lng}`;
 export const googleMapsUrl = (lat, lng) => `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
+
+// Chỉ đường qua các điểm trong một ngày; nơi chưa có tọa độ thì tìm theo tên
+export function googleMapsDirUrl(places) {
+  const pts = places.slice(0, 11).map((p) => (hasCoords(p) ? `${p.lat},${p.lng}` : `${p.n}, ${rMap.get(p.r)?.name || ""}, Việt Nam`));
+  if (!pts.length) return "";
+  const u = new URL("https://www.google.com/maps/dir/?api=1&travelmode=driving");
+  if (pts.length > 1) u.searchParams.set("origin", pts[0]);
+  u.searchParams.set("destination", pts[pts.length - 1]);
+  if (pts.length > 2) u.searchParams.set("waypoints", pts.slice(1, -1).join("|"));
+  return u.href;
+}
 
 export const esc = (s) =>
   String(s ?? "")

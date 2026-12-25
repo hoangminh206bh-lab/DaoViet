@@ -37,6 +37,10 @@ jobs:
           done
           echo "All pure vanilla HTML pages and ES modules verified."
 
+      # Chỉ xóa trong máy build; repo vẫn giữ. Site không dùng các tệp này khi chạy.
+      - name: Leave internal files out of the public site
+        run: rm -rf docs scripts README.md metadata.json package.json
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 

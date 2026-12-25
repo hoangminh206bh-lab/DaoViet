@@ -6,7 +6,7 @@ import {
 } from "./data.js";
 import { isReducedMotion, langStore, prefStore } from "./store.js";
 import { topPlaces, topRegions } from "./reco.js";
-import { favBtnHtml, hydrateImages, icon, imgHtml, initShell, observeReveals, selectBtnHtml, t } from "./shell.js";
+import { favBtnHtml, hydrateImages, icon, imgHtml, initShell, keepFocus, observeReveals, selectBtnHtml, showLoadError, t } from "./shell.js";
 
 const HERO_REGIONS = ["ha-giang", "ha-long", "hoi-an", "da-lat", "phu-quoc"];
 const JOURNEY_REGIONS = ["ha-giang", "ha-long", "hoi-an", "da-lat", "phan-thiet", "vung-tau", "phu-quoc"];
@@ -143,7 +143,7 @@ function renderHome() {
       <p class="eyebrow text-seal reveal">${esc(t("bento.k"))}</p>
       <h2 id="bento-h" class="font-display balance reveal" style="margin-top:10px;font-weight:300;font-size:clamp(2rem,4.6vw,3.8rem);line-height:1.05;">${esc(t("bento.title"))}</h2>
       <div class="bento-grid">
-        ${bentoRegs.slice(0, 3).map((r, i) => `
+        ${bentoRegs.map((r, i) => `
           <a href="./vung-dat.html?r=${encodeURIComponent(r.id)}" class="bento-card${i === 0 ? " bento-card--lead" : ""} reveal">
             <img src="${esc(regionHero(r))}" alt="${esc(regionName(r, lang))}" loading="lazy">
             <div class="bento-card__scrim"></div>
@@ -432,6 +432,10 @@ function renderCompass() {
               ${imgHtml(regionHero(r), "", { cls: "compass__reg-thumb", tint: r.theme[0] })}
             </a>
           </li>`).join("")}
+        <li style="list-style:none;padding-top:22px;">
+          <a href="./chuyen-di.html?auto=1" class="btn btn-seal">${esc(t("home.compass.make"))} ${icon("arrow", 16)}</a>
+          <p class="text-ink-2" style="margin-top:8px;font-size:.86rem;max-width:46ch;">${esc(t("home.compass.make.d", { n: prefs.days }))}</p>
+        </li>
       </ol>
       <div>
         <p class="eyebrow text-mute">${esc(t("home.compass.places"))}</p>
@@ -453,7 +457,7 @@ function renderCompass() {
     </div>
   `;
 
-  const patch = (p) => { prefStore.set({ ...prefStore.get(), ...p, touched: true }); renderCompass(); };
+  const patch = (p) => { prefStore.set({ ...prefStore.get(), ...p, touched: true }); keepFocus(host, renderCompass); };
   host.querySelector("#cp-month").addEventListener("change", (e) => patch({ month: Number(e.target.value) }));
   host.querySelector("#cp-days").addEventListener("change", (e) => patch({ days: Number(e.target.value) }));
   host.querySelector("#cp-budget").addEventListener("change", (e) => patch({ budget: e.target.value }));
@@ -463,13 +467,11 @@ function renderCompass() {
     const cur = prefStore.get().interests;
     patch({ interests: cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id] });
   }));
-  host.querySelector("#cp-more-int").addEventListener("click", () => { showMoreInterests = !showMoreInterests; renderCompass(); });
+  host.querySelector("#cp-more-int").addEventListener("click", () => { showMoreInterests = !showMoreInterests; keepFocus(host, renderCompass); });
   hydrateImages(host);
 }
 
 loadCoreData().then(() => {
   initShell({ active: "home", overlay: true, onLangChange: renderHome });
   renderHome();
-}).catch((err) => {
-  document.getElementById("home-root").innerHTML = `<div class="wrap" style="padding:120px 20px;"><p class="notice notice-warn">Không tải được dữ liệu Dạo Việt: ${esc(err.message)}</p></div>`;
-});
+}).catch((err) => showLoadError("home-root", "home", err));

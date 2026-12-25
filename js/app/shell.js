@@ -1,6 +1,6 @@
 // Dạo Việt — Shared Page Shell (Header, Footer, SelectionDock, Icons, Reveal, Lightbox)
 import { LANGS, PLACES, REGIONS, esc, placeById, placeName, tFor } from "./data.js";
-import { basketStore, favStore, importToPlan, isReducedMotion, langStore, motionStore, planStore, plannedIds, toggleIn } from "./store.js";
+import { basketStore, favStore, importToPlan, isReducedMotion, langStore, motionStore, planStore, plannedIds, takeLegacyQueue, toggleIn } from "./store.js";
 
 const ICON_PATHS = {
   arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
@@ -63,6 +63,32 @@ export function hydrateImages(root = document) {
   root.querySelectorAll(".dv-img img:not(.is-loaded)").forEach((img) => {
     if (img.complete && img.naturalWidth > 0) img.classList.add("is-loaded");
   });
+}
+
+/** Vẽ lại một vùng mà không làm mất con trỏ của người dùng bàn phím. */
+export function keepFocus(root, render) {
+  const el = document.activeElement;
+  let sel = "";
+  if (el && root?.contains(el)) {
+    const data = [...el.attributes].find((a) => a.name.startsWith("data-") && a.name !== "data-action");
+    if (el.id) sel = `#${CSS.escape(el.id)}`;
+    else if (data) sel = `[${data.name}="${CSS.escape(data.value)}"]`;
+  }
+  render();
+  if (sel) root.querySelector(sel)?.focus({ preventScroll: true });
+}
+
+/** Báo lỗi tải dữ liệu kèm nút thử lại, thay cho trang trắng. */
+export function showLoadError(rootId, active, err) {
+  console.error(err);
+  if (!document.getElementById("dv-header")) initShell({ active, hideDock: true, onLangChange: () => showLoadError(rootId, active, err) });
+  const root = document.getElementById(rootId);
+  if (!root) return;
+  root.innerHTML = `<div class="wrap" style="padding:130px 20px 80px;text-align:center;">
+    <p class="notice notice-warn" role="alert">${esc(t("err.load"))}</p>
+    <button type="button" class="btn btn-solid" style="margin-top:18px;">${esc(t("err.retry"))}</button>
+  </div>`;
+  root.querySelector("button").addEventListener("click", () => location.reload());
 }
 
 // Observe reveal elements with subtle stagger cascade
@@ -184,6 +210,8 @@ export function initShell(opts = {}) {
   const { active = "", overlay = false, hideDock = false, onLangChange } = opts;
   setupDelegation();
   syncMotionClass();
+  const fromLegacy = takeLegacyQueue();
+  if (fromLegacy.length) basketStore.set((prev) => [...new Set([...prev, ...fromLegacy])]);
 
   let headerEl = document.getElementById("dv-header");
   let drawerEl = document.getElementById("dv-mobile-nav");
@@ -241,10 +269,8 @@ export function initShell(opts = {}) {
     document.documentElement.lang = lang === "zh" ? "zh-Hans" : lang;
     const skipEl = document.querySelector(".skip-link");
     if (skipEl) skipEl.textContent = t("nav.skip");
-    const basketCount = basketStore.get().length;
-    const plannedCount = plannedIds(planStore.get()).size;
     const favCount = favStore.get().length;
-    const tripBadge = basketCount + plannedCount;
+    const tripBadge = new Set([...basketStore.get(), ...plannedIds(planStore.get())]).size;
     const reduced = motionStore.get();
 
     const links = [
@@ -384,6 +410,7 @@ export function initShell(opts = {}) {
     });
     dockEl.querySelector("#dv-dock-go").addEventListener("click", () => {
       importToPlan(basketStore.get());
+      basketStore.set([]);
       location.href = "./chuyen-di.html";
     });
     dockEl.querySelectorAll("[data-dock-rm]").forEach((btn) => {

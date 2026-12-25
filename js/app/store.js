@@ -1,5 +1,5 @@
 // Dạo Việt — Reactive localStorage Store (Pure Vanilla ES Module, Zero Framework)
-import { placeById, regionIndex } from "./data.js";
+import { PLACES, placeById, regionIndex } from "./data.js";
 
 const PREFIX = "daoviet.v2.";
 
@@ -51,14 +51,21 @@ export const toggleIn = (store, id) =>
 // Language (vi, en, zh, ko, ja)
 const LANG_IDS = ["vi", "en", "zh", "ko", "ja"];
 const detectLang = () => {
-  const n = (navigator.language || "vi").toLowerCase();
+  const n = (navigator.language || "en").toLowerCase();
   if (n.startsWith("zh")) return "zh";
   if (n.startsWith("ko")) return "ko";
   if (n.startsWith("ja")) return "ja";
-  if (n.startsWith("en")) return "en";
-  return "vi";
+  if (n.startsWith("vi")) return "vi";
+  return "en";
 };
 export const langStore = makeStore("lang", detectLang(), (v) => (LANG_IDS.includes(v) ? v : "vi"));
+
+// Liên kết từ trang cũ / trang quốc tế mang theo ?lang=
+const urlLang = new URLSearchParams(location.search).get("lang");
+if (urlLang) {
+  const l = urlLang.toLowerCase().startsWith("zh") ? "zh" : urlLang;
+  if (LANG_IDS.includes(l)) langStore.set(l);
+}
 
 // Đồng bộ khóa ngôn ngữ với các trang 3D tĩnh (js/i18n.js đọc 'dao-viet.language')
 const syncLegacyLang = (l) => {
@@ -158,6 +165,21 @@ export function importToPlan(ids) {
   }
   planStore.set({ ...cur, days });
   return { added: fresh.length, skipped };
+}
+
+// Các trang 3D / trang chi tiết cũ lưu lựa chọn ở khóa riêng, dạng "dalat:ga".
+// Lấy ra một lần rồi xóa khóa cũ để điểm đã gỡ không quay lại.
+const LEGACY_QUEUE_KEY = "dao-viet.trip-queue.v1";
+export const legacyKeyToId = (key) => String(key || "").trim().split(":").pop();
+export function takeLegacyQueue() {
+  if (!PLACES.length) return [];
+  try {
+    const raw = localStorage.getItem(LEGACY_QUEUE_KEY);
+    if (!raw) return [];
+    localStorage.removeItem(LEGACY_QUEUE_KEY);
+    const items = JSON.parse(raw)?.items;
+    return cleanIds(Array.isArray(items) ? items.map(legacyKeyToId) : []).filter((id) => placeById(id));
+  } catch { return []; }
 }
 
 // Saved multiple trips
