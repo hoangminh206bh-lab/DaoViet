@@ -1,5 +1,5 @@
 // Dạo Việt — Shared Page Shell (Header, Footer, SelectionDock, Icons, Reveal, Lightbox)
-import { LANGS, PLACES, REGIONS, esc, placeById, placeName, tFor } from "./data.js";
+import { LANGS, PLACES, REGIONS, esc, loadCredits, placeById, placeName, tFor } from "./data.js";
 import { basketStore, favStore, importToPlan, isReducedMotion, langStore, motionStore, planStore, plannedIds, takeLegacyQueue, toggleIn } from "./store.js";
 
 const ICON_PATHS = {
@@ -206,6 +206,49 @@ export function syncActionButtons() {
  * Initialize shared Header, Footer, SelectionDock, language switcher & motion toggle.
  * @param {{ active: string, overlay?: boolean, hideDock?: boolean, onLangChange?: () => void }} opts
  */
+/** Khối "Nguồn & giấy phép" cuối trang: ghi công ở đây, không đè chữ lên ảnh. */
+export function creditsBlockHtml() {
+  return `
+    <section class="photo-credits no-print" id="dv-photo-credits">
+      <details class="wrap">
+        <summary>${esc(t("credits.block"))}</summary>
+        <div data-credits-refs></div>
+        <div data-credits-photos><p>${esc(t("loading"))}</p></div>
+        <p><a href="./ghi-cong.html">${esc(t("credits.all"))}</a></p>
+      </details>
+    </section>`;
+}
+
+/** Khi mở khối, liệt kê ảnh đang có trong trang; extraIds là ảnh chỉ hiện khi rê chuột hoặc chuyển cảnh. */
+export function wireCreditsBlock(root, extraIds = []) {
+  const box = root.querySelector("#dv-photo-credits details");
+  box?.addEventListener("toggle", async () => {
+    if (!box.open) return;
+    const out = box.querySelector("[data-credits-photos]");
+    try {
+      const all = await loadCredits();
+      const files = new Set();
+      root.querySelectorAll("img").forEach((img) => {
+        const m = (img.getAttribute("src") || "").match(/img\/([htg])\/([\w-]+\.webp)/);
+        if (m) files.add(`${m[1] === "t" ? "h" : m[1]}/${m[2]}`);
+      });
+      extraIds.forEach((id) => files.add(`h/${id}.webp`));
+      const byFile = new Map(all.map((c) => [c.file, c]));
+      const lang = langStore.get();
+      const rows = [...files].map((f) => byFile.get(f)).filter(Boolean).map((c) => {
+        const place = placeById(c.id);
+        const lic = c.licenseUrl ? `<a href="${esc(c.licenseUrl)}" target="_blank" rel="noreferrer">${esc(c.license)}</a>` : esc(c.license || "");
+        const src = c.sourceUrl ? ` · <a href="${esc(c.sourceUrl)}" target="_blank" rel="noreferrer">${esc(t("source"))}</a>` : "";
+        const cropped = /cắt bỏ/.test(c.modification || "") ? ` · <span lang="vi">${esc(c.modification)}</span>` : "";
+        return `<li><strong>${esc(place ? placeName(place, lang) : c.name)}:</strong> ${esc(c.author || "—")} · ${lic}${src}${cropped}</li>`;
+      });
+      out.innerHTML = `<h3>${esc(t("cr.images"))}</h3><ul class="photo-credits__list">${rows.join("")}</ul><p>${esc(t("credits.mod"))}</p>`;
+    } catch {
+      out.innerHTML = "";
+    }
+  });
+}
+
 export function initShell(opts = {}) {
   const { active = "", overlay = false, hideDock = false, onLangChange } = opts;
   setupDelegation();

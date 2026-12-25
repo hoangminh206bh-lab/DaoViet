@@ -6,7 +6,7 @@ import {
   thumb, tx,
 } from "./data.js";
 import { isReducedMotion, journeyPos, langStore, toggleIn, visitedStore } from "./store.js";
-import { favBtnHtml, icon, imgHtml, initShell, showLoadError, observeReveals, selectBtnHtml, t } from "./shell.js";
+import { creditsBlockHtml, favBtnHtml, icon, imgHtml, initShell, showLoadError, observeReveals, selectBtnHtml, t, wireCreditsBlock } from "./shell.js";
 
 const OPTIONAL_TOURS = {
   "ha-giang": [{ href: "./ha-giang-3d.html", key: "region.open3d" }],
@@ -78,7 +78,6 @@ function renderPage() {
             <p id="st-kicker" class="eyebrow" style="color:rgba(255,255,255,.82);"></p>
             <h1 id="st-title" class="stage__title balance"></h1>
             <p id="st-sub" style="margin-top:6px;max-width:600px;font-size:.96rem;color:rgba(255,255,255,.9);"></p>
-            <p id="st-credit" style="margin-top:4px;font-size:11px;color:rgba(255,255,255,.72);"></p>
           </div>
           <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
             <button type="button" id="st-prev" class="btn btn-light" style="padding-inline:12px;" aria-label="${esc(t("prev"))}">${icon("left", 18)}</button>
@@ -198,7 +197,9 @@ function renderPage() {
           </a>`).join("")}
       </nav>
     </div>
+    ${creditsBlockHtml()}
   `;
+  wireCreditsBlock(root, r.hero ? [r.hero] : []);
 
   // Stage controller functions
   const bgEl = document.getElementById("st-bg");
@@ -206,7 +207,6 @@ function renderPage() {
   const kickerEl = document.getElementById("st-kicker");
   const titleEl = document.getElementById("st-title");
   const subEl = document.getElementById("st-sub");
-  const creditEl = document.getElementById("st-credit");
   const drawerEl = document.getElementById("st-drawer");
   const infoBtn = document.getElementById("st-info-btn");
   const fitBtn = document.getElementById("st-fit");
@@ -268,10 +268,8 @@ function renderPage() {
   };
 
   const stageEl = document.getElementById("dv-stage");
-  let stageReqId = 0;
 
   const updateStage = () => {
-    const reqId = ++stageReqId;
     const place = selectedPlaceId ? placeById(selectedPlaceId) : null;
     const src = place && place.img ? hero(place.id) : regionHero(r);
     const fallbackSrc = regionHero(r);
@@ -303,15 +301,6 @@ function renderPage() {
       : `${t("macro." + r.macro)} · ${r.center[0].toFixed(1)}°N, ${r.center[1].toFixed(1)}°E`;
     titleEl.textContent = place ? placeName(place, lang) : regionName(r, lang);
     subEl.textContent = place ? clipText(placeShort(place, lang), 135) : regionTagline(r, lang);
-    creditEl.textContent = "";
-
-    const creditId = place && place.img ? place.id : (!place && r.hero ? r.hero : null);
-    if (creditId) {
-      loadPlace(creditId).then((full) => {
-        if (reqId !== stageReqId || !full?.image) return;
-        creditEl.textContent = `${t("photo")}: ${full.image.author || "—"} · ${full.image.license || ""}`;
-      }).catch(() => {});
-    }
 
     railEl.querySelectorAll("[data-st-sel]").forEach((btn) => {
       const on = (btn.dataset.stSel || null) === selectedPlaceId;

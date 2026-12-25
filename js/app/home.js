@@ -1,12 +1,12 @@
 // Dạo Việt — Home Page Controller (Pure Vanilla ES Module)
 import {
-  INTERESTS, MACROS, PLACES, REGIONS, esc, hero, loadCoreData, loadPlace,
+  INTERESTS, MACROS, PLACES, REGIONS, esc, hero, loadCoreData,
   monthName, placeName, regionBest, regionById, regionHero, regionName,
   regionTagline, thumb,
 } from "./data.js";
 import { favStore, isReducedMotion, langStore, planStore, plannedIds, prefStore } from "./store.js";
 import { topPlaces, topRegions } from "./reco.js";
-import { favBtnHtml, hydrateImages, icon, imgHtml, initShell, keepFocus, observeReveals, selectBtnHtml, showLoadError, t } from "./shell.js";
+import { creditsBlockHtml, favBtnHtml, hydrateImages, icon, imgHtml, initShell, keepFocus, observeReveals, selectBtnHtml, showLoadError, t, wireCreditsBlock } from "./shell.js";
 
 const HERO_REGIONS = ["hoi-an", "ha-long", "ha-giang", "da-lat", "phu-quoc"];
 const JOURNEY_REGIONS = ["ha-giang", "hoi-an", "da-lat", "phu-quoc"];
@@ -115,7 +115,6 @@ function renderHome() {
           <div class="hero__meta">
             <div>
               <span id="hero-loc">${esc(regionName(curHero, lang))} · ${curHero.center[0].toFixed(1)}°N, ${curHero.center[1].toFixed(1)}°E</span>
-              <div id="hero-credit" style="margin-top:2px;opacity:.85;"></div>
             </div>
             <span class="scroll-cue" aria-hidden="true"><span></span></span>
           </div>
@@ -268,21 +267,11 @@ function renderHome() {
         </a>`).join("")}
       <hr class="rule rule-ink">
     </section>
+    ${creditsBlockHtml()}
   `;
+  wireCreditsBlock(root, REGIONS.map((r) => r.hero).filter(Boolean));
 
   // Wire Hero Orbital Switcher
-  const updateHeroCredit = (r) => {
-    const el = document.getElementById("hero-credit");
-    if (!el || !r.hero) return;
-    el.textContent = "";
-    loadPlace(r.hero).then((full) => {
-      if (!full?.image || document.getElementById("hero-credit") !== el) return;
-      const c = full.image;
-      el.innerHTML = `${esc(t("photo"))}: ${esc(c.author || "—")} · ${esc(c.license || "")}` +
-        (c.sourceUrl ? ` · <a href="${esc(c.sourceUrl)}" target="_blank" rel="noreferrer">${esc(t("source"))}</a>` : "");
-    }).catch(() => {});
-  };
-
   const setHeroScene = (idx) => {
     activeHero = idx;
     const r = heroScenes[idx];
@@ -295,9 +284,7 @@ function renderHome() {
     if (enterLink) enterLink.href = `./vung-dat.html?r=${encodeURIComponent(r.id)}`;
     if (enterReg) enterReg.textContent = regionName(r, lang);
     if (loc) loc.textContent = `${regionName(r, lang)} · ${r.center[0].toFixed(1)}°N, ${r.center[1].toFixed(1)}°E`;
-    updateHeroCredit(r);
   };
-  updateHeroCredit(curHero);
   document.querySelectorAll("[data-orbital]").forEach((btn) => {
     btn.addEventListener("click", () => setHeroScene(Number(btn.dataset.orbital)));
   });

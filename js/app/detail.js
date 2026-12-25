@@ -5,7 +5,7 @@ import {
   placeShort, regionById, regionName, thumb, tx,
 } from "./data.js";
 import { importToPlan, isReducedMotion, langStore, toggleIn, visitedStore } from "./store.js";
-import { favBtnHtml, icon, imgHtml, initShell, showLoadError, observeReveals, selectBtnHtml, t } from "./shell.js";
+import { creditsBlockHtml, favBtnHtml, icon, imgHtml, initShell, showLoadError, observeReveals, selectBtnHtml, t, wireCreditsBlock } from "./shell.js";
 
 const params = new URLSearchParams(location.search);
 const placeId = params.get("id") || "deo-ma-pi-leng";
@@ -14,17 +14,12 @@ let miniMap = null;
 function figureHtml(c, tint, full, lang) {
   const cap = c.caption ? tx(c.caption, full, lang) : "";
   const alt = c.alt ? tx(c.alt, full, lang) : cap;
-  const capText = `${cap ? cap + " · " : ""}${t("photo")}: ${c.author || "—"} · ${c.license || ""}`;
   return `
     <figure style="margin-block:32px;">
-      <button type="button" data-action="lightbox" data-src="./img/${esc(c.file)}" data-cap="${esc(capText)}" style="display:block;width:100%;border-radius:10px;overflow:hidden;cursor:zoom-in;" aria-label="${esc(t("lightbox.open"))}">
+      <button type="button" data-action="lightbox" data-src="./img/${esc(c.file)}" data-cap="${esc(cap)}" style="display:block;width:100%;border-radius:10px;overflow:hidden;cursor:zoom-in;" aria-label="${esc(t("lightbox.open"))}">
         ${imgHtml(`./img/${c.file}`, alt || "", { cls: "mask-reveal", tint, style: `aspect-ratio:${c.w || 4}/${c.h || 3};` })}
       </button>
-      <figcaption class="text-mute" style="margin-top:8px;font-size:.78rem;">
-        ${cap ? `<span>${esc(cap)} </span>` : ""}
-        ${esc(t("photo"))}: ${esc(c.author || "—")} · ${c.licenseUrl ? `<a href="${esc(c.licenseUrl)}" target="_blank" rel="noreferrer">${esc(c.license)}</a>` : esc(c.license || "")}
-        ${c.sourceUrl ? ` · <a href="${esc(c.sourceUrl)}" target="_blank" rel="noreferrer">${esc(t("source"))}</a>` : ""}
-      </figcaption>
+      ${cap ? `<figcaption class="text-mute" style="margin-top:8px;font-size:.85rem;">${esc(cap)}</figcaption>` : ""}
     </figure>`;
 }
 
@@ -69,7 +64,6 @@ function renderPage() {
           <p id="dt-kicker" class="eyebrow" style="color:rgba(255,255,255,.86);">${esc((lang === "vi" && groupName(p.r, p.g)) || regionName(r, lang))}</p>
           <h1 class="font-display balance" style="margin-top:8px;font-weight:300;font-size:clamp(2.4rem,8vw,6.4rem);line-height:1.1;letter-spacing:-.02em;">${esc(placeName(p, lang))}</h1>
           <p id="dt-sub" style="margin-top:10px;max-width:640px;font-size:1.05rem;color:rgba(255,255,255,.9);"></p>
-          <p id="dt-credit" style="margin-top:10px;font-size:11.5px;color:rgba(255,255,255,.74);"></p>
         </div>
       </section>
 
@@ -143,8 +137,10 @@ function renderPage() {
             </span>
           </a>`).join("")}
       </nav></div>
+      ${creditsBlockHtml()}
     </article>
   `;
+  wireCreditsBlock(root);
 
   // Wire buttons
   document.getElementById("dt-add-plan").addEventListener("click", () => {
@@ -188,10 +184,6 @@ function renderPage() {
   loadPlace(p.id).then((full) => {
     if (full.kicker && lang === "vi") document.getElementById("dt-kicker").textContent = full.kicker;
     if (full.subtitle && lang === "vi") document.getElementById("dt-sub").textContent = full.subtitle;
-    if (full.image) {
-      document.getElementById("dt-credit").innerHTML = `${esc(t("photo"))}: ${esc(full.image.author || "—")} · ${esc(full.image.license || "")}` +
-        (full.image.sourceUrl ? ` · <a href="${esc(full.image.sourceUrl)}" target="_blank" rel="noreferrer">${esc(t("source"))}</a>` : "");
-    }
 
     const tk = full.ticket;
     document.getElementById("dt-quick").innerHTML = `
@@ -253,16 +245,14 @@ function renderPage() {
           <li>${esc(t("detail.generic.note"))}</li>
         </ul>
       </section>
-
-      ${full.sources?.length ? `
-        <section style="margin-top:42px;">
-          <h2 class="eyebrow" style="border-bottom:1px solid var(--ink);padding-bottom:8px;">${esc(t("detail.sources"))}</h2>
-          <ul style="margin-top:14px;display:flex;flex-direction:column;gap:6px;font-size:.88rem;">
-            ${full.sources.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noreferrer">${esc(s.label)}</a>${s.publisher ? ` <span class="text-mute">— ${esc(s.publisher)}</span>` : ""}</li>`).join("")}
-          </ul>
-        </section>` : ""}
     `;
     observeReveals(storyEl);
+
+    if (full.sources?.length) {
+      root.querySelector("[data-credits-refs]").innerHTML = `
+        <h3>${esc(t("detail.sources"))}</h3>
+        <ul>${full.sources.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noreferrer">${esc(s.label)}</a>${s.publisher ? ` — ${esc(s.publisher)}` : ""}</li>`).join("")}</ul>`;
+    }
   }).catch(() => {
     document.getElementById("dt-story").innerHTML = `<div class="notice notice-warn">${esc(t("err.detail"))}</div><p style="margin-top:14px;font-size:1.05rem;">${esc(placeShort(p, lang))}</p>`;
   });

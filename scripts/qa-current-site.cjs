@@ -279,6 +279,21 @@ test('Điện thoại: chữ mở đầu không dính mép màn hình', async (p
   }
 }, { viewport: PHONE });
 
+test('Ghi công ảnh nằm cuối trang, không đè lên ảnh, đủ tác giả và giấy phép', async (page) => {
+  for (const [path, author] of [['index.html', 'Steffen Schmitz'], ['vung-dat.html?r=da-lat', 'Nguyên Đoàn'], ['dia-danh.html?id=xuanhuong', 'P. Hughes']]) {
+    await open(page, path, '#dv-photo-credits');
+    await page.waitForLoadState('networkidle').catch(() => {});
+    const root = await page.locator('#home-root, #region-root, #detail-root').first().innerText();
+    assert.doesNotMatch(root, /CC BY|CC0|Pexels License|Public Domain/i, `${path}: còn giấy phép hiện sẵn trên trang`);
+    await page.click('#dv-photo-credits summary');
+    await page.waitForSelector('#dv-photo-credits .photo-credits__list li');
+    const block = page.locator('#dv-photo-credits');
+    assert.ok((await block.innerText()).includes(author), `${path}: thiếu ${author}`);
+    assert.ok(await block.locator('.photo-credits__list a[href*="licens"]').count() > 0, `${path}: thiếu liên kết giấy phép`);
+    assert.ok(await page.evaluate(() => { const b = document.querySelector('#dv-photo-credits').getBoundingClientRect(); return Math.abs(b.bottom - document.querySelector('#dv-footer').getBoundingClientRect().top) < 140; }), `${path}: không nằm cuối trang`);
+  }
+});
+
 // Tách theo khổ màn hình và ngôn ngữ để chạy song song
 for (const viewport of [PHONE, DESKTOP]) for (const lang of ['vi', 'en', 'zh', 'ko', 'ja']) {
   test(`Không tràn ngang, không lỗi JS ở ${viewport.width}px (${lang})`, async (page) => {
