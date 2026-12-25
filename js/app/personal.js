@@ -1,10 +1,32 @@
 // Dạo Việt — Favorites & Travel Journal Controller (Pure Vanilla ES Module)
-import { PLACES, esc, loadCoreData, placeById, placeName, placeShort, regionById, regionName, thumb } from "./data.js";
+import { PLACES, REGIONS, esc, loadCoreData, placeById, placeName, placeShort, regionById, regionName, thumb } from "./data.js";
 import { favStore, importToPlan, journalStore, langStore, newId, sortedByRegion, visitedStore } from "./store.js";
 import { favBtnHtml, hydrateImages, icon, imgHtml, initShell, showLoadError, selectBtnHtml, t } from "./shell.js";
 
 const mode = document.body.dataset.page === "journal" ? "journal" : "fav";
 let statusMsg = "";
+
+const SUGGEST_REGIONS = ["hoi-an", "ha-long", "ninh-binh", "hue", "phu-quoc", "sa-pa"];
+
+function cardHtml(id) {
+  const lang = langStore.get();
+  const p = placeById(id);
+  const r = regionById(p.r);
+  return `
+    <article class="place-card">
+      <div class="place-card__media">
+        <a href="./dia-danh.html?id=${encodeURIComponent(id)}" style="display:block;width:100%;height:100%;">
+          ${imgHtml(p.img ? thumb(id) : null, placeName(p, lang), { tint: r?.theme?.[0] || "#2e3b36", style: "width:100%;height:100%;" })}
+        </a>
+        <div class="place-card__actions">${favBtnHtml(id, { light: true })}${selectBtnHtml(id, { light: true })}</div>
+      </div>
+      <div class="place-card__body">
+        <p class="eyebrow text-seal" style="font-size:.66rem;">${esc(regionName(r, lang))}</p>
+        <a href="./dia-danh.html?id=${encodeURIComponent(id)}" class="place-card__title" style="margin-top:4px;">${esc(placeName(p, lang))}</a>
+        <p class="text-ink-2" style="margin-top:6px;font-size:.86rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${esc(placeShort(p, lang))}</p>
+      </div>
+    </article>`;
+}
 
 function renderFavs() {
   const lang = langStore.get();
@@ -29,25 +51,10 @@ function renderFavs() {
 
       ${favs.length ? `
         <div class="place-grid">
-          ${favs.map((id) => {
-            const p = placeById(id);
-            const r = regionById(p.r);
-            return `
-              <article class="place-card">
-                <div class="place-card__media">
-                  <a href="./dia-danh.html?id=${encodeURIComponent(id)}" style="display:block;width:100%;height:100%;">
-                    ${imgHtml(p.img ? thumb(id) : null, placeName(p, lang), { tint: r?.theme?.[0] || "#2e3b36", style: "width:100%;height:100%;" })}
-                  </a>
-                  <div class="place-card__actions">${favBtnHtml(id, { light: true })}${selectBtnHtml(id, { light: true })}</div>
-                </div>
-                <div class="place-card__body">
-                  <p class="eyebrow text-seal" style="font-size:.66rem;">${esc(regionName(r, lang))}</p>
-                  <a href="./dia-danh.html?id=${encodeURIComponent(id)}" class="place-card__title" style="margin-top:4px;">${esc(placeName(p, lang))}</a>
-                  <p class="text-ink-2" style="margin-top:6px;font-size:.86rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${esc(placeShort(p, lang))}</p>
-                </div>
-              </article>`;
-          }).join("")}
-        </div>` : `<div class="notice">${esc(t("fav.empty"))} <a href="./kham-pha.html">${esc(t("nav.explore"))} →</a></div>`}
+          ${favs.map(cardHtml).join("")}
+        </div>` : `
+        <div class="notice">${esc(t("fav.empty"))}. ${esc(t("fav.hint"))} <a href="./kham-pha.html">${esc(t("nav.explore"))} →</a></div>
+        <div class="place-grid" id="fv-suggest" style="margin-top:20px;">${SUGGEST_REGIONS.map((rid) => cardHtml(REGIONS.find((r) => r.id === rid).hero)).join("")}</div>`}
 
       ${visited.length ? `
         <section style="margin-top:56px;">
@@ -83,7 +90,7 @@ function renderJournal() {
           <h1 class="page-title">${esc(t("tools.journal"))}</h1>
           <p class="text-ink-2" style="margin-top:8px;max-width:600px;">${esc(t("tools.journal.d"))}</p>
         </div>
-        <button type="button" id="jn-print" class="btn no-print">${icon("print", 16)} ${esc(t("print"))}</button>
+        <button type="button" id="jn-print" class="btn no-print">${icon("print", 16)} ${esc(t("print.journal"))}</button>
       </div>
     </section>
 

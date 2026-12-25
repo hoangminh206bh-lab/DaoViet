@@ -2,7 +2,7 @@
 import {
   INTERESTS, MACROS, PLACES, REGIONS, esc, fmtMoney, groupName, hero,
   loadCoreData, loadPlace, matchPlace, placeById, placeName, placeShort, regionById,
-  regionName, thumb, tx,
+  regionIndex, regionName, thumb, tx,
 } from "./data.js";
 import { importToPlan, langStore, prefStore } from "./store.js";
 import { placeScore } from "./reco.js";
@@ -151,6 +151,18 @@ function syncUrl() {
   history.replaceState(null, "", qs ? `./kham-pha.html?${qs}` : "./kham-pha.html");
 }
 
+/** Thứ tự mặc định: lần lượt mỗi vùng một nơi, nơi có ảnh đứng trước. */
+function mixRegions(list) {
+  const seen = new Map();
+  const turn = new Map(list.map((p) => {
+    const key = p.r + (p.img ? "" : ":0");
+    const n = seen.get(key) || 0;
+    seen.set(key, n + 1);
+    return [p, n + (p.img ? 0 : 1000)];
+  }));
+  return [...list].sort((a, b) => turn.get(a) - turn.get(b) || regionIndex(a.r) - regionIndex(b.r));
+}
+
 function getFiltered() {
   const lang = langStore.get();
   const prefs = prefStore.get();
@@ -169,6 +181,8 @@ function getFiltered() {
     list = [...list].sort((a, b) => placeName(a, lang).localeCompare(placeName(b, lang), lang));
   } else if (state.q.trim()) {
     list = [...list].sort((a, b) => matchPlace(b, state.q, lang) - matchPlace(a, state.q, lang));
+  } else {
+    list = mixRegions(list);
   }
   return list;
 }

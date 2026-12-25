@@ -197,17 +197,27 @@ function checkFreeTicket(id) {
   }).catch(() => freeTickets.delete(id));
 }
 
+// Các điểm dùng chung một vé trong ngày: chỉ tính tiền một lần mỗi ngày
+const SHARED_TICKET = {
+  "vinh-ha-long": "ha-long", "hang-sung-sot": "ha-long", "dao-ti-top": "ha-long",
+  "pho-co-hoi-an": "hoi-an", "chua-cau-hoi-an": "hoi-an",
+};
+
 function refreshSummary() {
   const lang = langStore.get();
   const plan = planStore.get();
   let total = 0, unknown = 0, stops = 0;
   plan.days.forEach((d, di) => {
     COST_KEYS.forEach((k) => { total += d[k] || 0; });
+    const paid = new Set();
     d.items.forEach((id) => {
       const p = placeById(id);
       if (!p) return;
       stops++;
-      if (p.tk > 0) { total += p.tk * plan.people; return; }
+      if (p.tk > 0) {
+        const pass = SHARED_TICKET[id] || id;
+        if (paid.has(pass)) return;
+        paid.add(pass); total += p.tk * plan.people; return; }
       checkFreeTicket(id);
       if (!freeTickets.get(id)) unknown++;
     });

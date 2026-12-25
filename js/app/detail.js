@@ -105,7 +105,7 @@ function renderPage() {
 
           ${hasCoords(p) ? `
             <div>
-              <div id="dt-minimap" style="width:100%;aspect-ratio:4/3;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#e5dfd0;"></div>
+              <div id="dt-minimap" style="isolation:isolate;width:100%;aspect-ratio:4/3;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#e5dfd0;"></div>
               <p style="margin-top:8px;display:flex;gap:14px;font-size:.86rem;">
                 <a href="${esc(mapsUrl(p.lat, p.lng))}" target="_blank" rel="noreferrer">OpenStreetMap ↗</a>
                 <a href="${esc(googleMapsUrl(p.lat, p.lng))}" target="_blank" rel="noreferrer">Google Maps ↗</a>
@@ -130,7 +130,7 @@ function renderPage() {
         </aside>
       </div>
 
-      <nav class="wrap" aria-label="${esc(t("detail.more"))}" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1px;background:var(--line);border-block:1px solid var(--line);">
+      <div class="wrap"><nav aria-label="${esc(t("detail.more"))}" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1px;background:var(--line);border-block:1px solid var(--line);">
         ${[
           { x: prev, dir: "left", k: "prev" },
           { x: next, dir: "right", k: "next" },
@@ -142,7 +142,7 @@ function renderPage() {
               <span class="font-display" style="display:block;font-size:1.55rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(placeName(x, lang))}</span>
             </span>
           </a>`).join("")}
-      </nav>
+      </nav></div>
     </article>
   `;
 

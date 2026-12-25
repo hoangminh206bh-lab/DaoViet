@@ -1,6 +1,6 @@
 // Dạo Việt — Region Panorama Stage & Story Controller (Pure Vanilla ES Module)
 import {
-  REGIONS, esc, fmtMoney, groupName, hero, loadCoreData, loadPlace, monthName,
+  PLACES, REGIONS, esc, fmtMoney, groupName, hero, loadCoreData, loadPlace, monthName,
   placeById, placeName, placeShort, placesOfRegion, regionBest, regionById,
   regionEn, regionHero, regionIndex, regionName, regionTagline, shortIsOriginal,
   thumb, tx,
@@ -48,6 +48,8 @@ function renderPage() {
   const rTransport = rEn?.transport || r.transport;
   const rFood = rEn?.food || r.food;
   const rTips = rEn?.tips || r.tips;
+  const withImg = PLACES.filter((p) => p.r === r.id && p.img);
+  const storyImg = withImg.find((p) => p.id !== r.hero) || withImg[0];
   const showViOnly = lang !== "vi" && !rEn;
 
   const root = document.getElementById("region-root");
@@ -104,7 +106,7 @@ function renderPage() {
             <p class="drop-cap pretty reveal" style="margin-top:24px;font-size:1.08rem;line-height:1.7;">${esc(rIntro)}</p>
             ${showViOnly ? `<p style="margin-top:10px;font-size:.78rem;opacity:.7;">${esc(t("region.vi.only"))}</p>` : ""}
           </div>
-          ${r.hero ? `<div class="mask-reveal" style="border-radius:14px;overflow:hidden;aspect-ratio:4/3;">${imgHtml(regionHero(r), regionName(r, lang), { tint: r.theme[1], style: "width:100%;height:100%;" })}</div>` : ""}
+          ${storyImg ? `<div class="mask-reveal" style="border-radius:14px;overflow:hidden;aspect-ratio:4/3;">${imgHtml(hero(storyImg.id), placeName(storyImg, lang), { tint: r.theme[1], style: "width:100%;height:100%;" })}</div>` : ""}
         </div>
 
         <div style="margin-top:52px;padding-top:36px;border-top:1px solid currentColor;opacity:.92;display:grid;gap:36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));">

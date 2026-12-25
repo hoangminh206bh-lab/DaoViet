@@ -225,15 +225,68 @@ test('Điện thoại: ô tìm kiếm và thanh dính nằm gọn một hàng', 
   assert.ok(bar.height < 60, `thanh dính cao ${bar.height}`);
 }, { viewport: PHONE });
 
-for (const viewport of [PHONE, DESKTOP]) {
-  test(`Không tràn ngang, không lỗi JS ở ${viewport.width}px (5 ngôn ngữ)`, async (page) => {
-    for (const lang of ['vi', 'en', 'zh', 'ko', 'ja']) {
-      for (const path of ['index.html', 'kham-pha.html', 'ban-do.html', 'chuyen-di.html', 'dia-danh.html?id=ga', 'vung-dat.html?r=hue', 'hanh-trinh-ven-bien.html', 'international.html']) {
-        await open(page, `${path}${path.includes('?') ? '&' : '?'}lang=${lang}`, '#dv-footer .site-footer__grid');
-        await page.waitForTimeout(80);
-        const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-        assert.ok(over <= 0, `${path} ${lang} tràn ${over}px`);
-      }
+test('Điểm dùng chung vé trong ngày chỉ tính tiền một lần', async (page) => {
+  const total = async (days) => {
+    await open(page, 'chuyen-di.html', TRIP);
+    await page.evaluate(([k, d]) => localStorage.setItem(k, JSON.stringify({ people: 2, days: d.map((items) => ({ items })) })), [P + 'plan', days]);
+    await open(page, 'chuyen-di.html', TRIP);
+    return Number((await page.textContent('#tr-total')).replace(/\D/g, ''));
+  };
+  assert.equal(await total([['vinh-ha-long', 'hang-sung-sot', 'dao-ti-top']]), 500000);
+  assert.equal(await total([['vinh-ha-long'], ['hang-sung-sot']]), 1000000);
+  assert.equal(await total([['pho-co-hoi-an', 'chua-cau-hoi-an', 'my-son']]), 360000);
+});
+
+test('Trang chủ: La bàn đứng trước hành trình, có 4 vùng đang vào mùa', async (page) => {
+  await open(page, 'index.html', '#compass-body select');
+  const y = (sel) => page.locator(sel).evaluate((e) => e.getBoundingClientRect().top + scrollY);
+  assert.ok(await y('#dv-compass') < await y('#dv-journey'));
+  assert.equal(await page.locator('.month-card').count(), 4);
+  assert.equal(await page.locator('#hero-resume').count(), 0);
+  await page.click('.hero__cta-row a[href="#dv-compass"]');
+  await page.waitForFunction(() => Math.abs(document.querySelector('#dv-compass').getBoundingClientRect().top) < 120);
+});
+
+test('Khách quay lại thấy chuyến đang soạn và số ngày còn lại', async (page) => {
+  await open(page, 'index.html', '#hero-search-form');
+  await page.evaluate((k) => {
+    const d = new Date(); d.setDate(d.getDate() + 5);
+    const start = [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-');
+    localStorage.setItem(k, JSON.stringify({ start, days: [{ items: ['ga', 'xuanhuong'] }, { items: ['tuyenlam'] }] }));
+  }, P + 'plan');
+  await open(page, 'index.html', '#hero-resume');
+  const text = await page.textContent('#hero-resume');
+  assert.ok(text.includes('2 ngày') && text.includes('3 địa danh') && text.includes('còn 5 ngày'), text);
+  await page.click('#hero-resume');
+  await page.waitForURL(/chuyen-di\.html/);
+});
+
+test('Khám phá mặc định trộn nhiều vùng; Yêu thích trống có gợi ý bấm tim được', async (page) => {
+  await open(page, 'kham-pha.html', '#ex-grid article');
+  const regions = await page.locator('#ex-grid article .text-seal').allTextContents();
+  assert.ok(new Set(regions.slice(0, 12)).size >= 12, regions.slice(0, 12).join(', '));
+  await open(page, 'yeu-thich.html', '#fv-suggest article');
+  assert.equal(await page.locator('#fv-suggest article').count(), 6);
+  await page.locator('#fv-suggest [data-action="fav"]').first().click();
+  await page.waitForSelector('#fv-to-plan');
+  assert.equal((await store(page, 'fav')).length, 1);
+});
+
+test('Điện thoại: chữ mở đầu không dính mép màn hình', async (page) => {
+  for (const [path, sel] of [['hanh-trinh-ven-bien.html', '.coastal-hero__title'], ['international.html', '.intl-hero__title']]) {
+    await open(page, path, sel);
+    assert.ok((await page.locator(sel).boundingBox()).x >= 16, path);
+  }
+}, { viewport: PHONE });
+
+// Tách theo khổ màn hình và ngôn ngữ để chạy song song
+for (const viewport of [PHONE, DESKTOP]) for (const lang of ['vi', 'en', 'zh', 'ko', 'ja']) {
+  test(`Không tràn ngang, không lỗi JS ở ${viewport.width}px (${lang})`, async (page) => {
+    for (const path of ['index.html', 'kham-pha.html', 'ban-do.html', 'chuyen-di.html', 'yeu-thich.html', 'dia-danh.html?id=ga', 'vung-dat.html?r=hue', 'hanh-trinh-ven-bien.html', 'international.html']) {
+      await open(page, `${path}${path.includes('?') ? '&' : '?'}lang=${lang}`, '#dv-footer .site-footer__grid');
+      await page.waitForTimeout(80);
+      const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      assert.ok(over <= 0, `${path} ${lang} tràn ${over}px`);
     }
   }, { viewport });
 }

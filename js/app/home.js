@@ -4,13 +4,13 @@ import {
   monthName, placeName, regionBest, regionById, regionHero, regionName,
   regionTagline, thumb,
 } from "./data.js";
-import { isReducedMotion, langStore, prefStore } from "./store.js";
+import { favStore, isReducedMotion, langStore, planStore, plannedIds, prefStore } from "./store.js";
 import { topPlaces, topRegions } from "./reco.js";
 import { favBtnHtml, hydrateImages, icon, imgHtml, initShell, keepFocus, observeReveals, selectBtnHtml, showLoadError, t } from "./shell.js";
 
-const HERO_REGIONS = ["ha-giang", "ha-long", "hoi-an", "da-lat", "phu-quoc"];
-const JOURNEY_REGIONS = ["ha-giang", "ha-long", "hoi-an", "da-lat", "phan-thiet", "vung-tau", "phu-quoc"];
-const BENTO_REGIONS = ["ha-giang", "ninh-binh", "hue", "phu-quoc"];
+const HERO_REGIONS = ["hoi-an", "ha-long", "ha-giang", "da-lat", "phu-quoc"];
+const JOURNEY_REGIONS = ["ha-giang", "hoi-an", "da-lat", "phu-quoc"];
+const BENTO_REGIONS = ["ninh-binh", "sa-pa", "hue", "nha-trang"];
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 
@@ -26,6 +26,41 @@ function clipFor(motion, p) {
   return `inset(0 ${(e * 100).toFixed(2)}% 0 0)`;
 }
 
+/** 4 vùng đang vào mùa: mỗi miền một nơi trước, ưu tiên vùng có mùa đẹp ngắn (dễ lỡ nhất). */
+function monthPicks(month) {
+  const pool = REGIONS.filter((r) => r.hero && r.bestM.includes(month)).sort((a, b) => a.bestM.length - b.bestM.length);
+  const first = MACROS.map((m) => pool.find((r) => r.macro === m.id)).filter(Boolean);
+  return [...first, ...pool.filter((r) => !first.includes(r))].slice(0, 4);
+}
+
+// Ảnh đại diện vùng đang chụp lúc công trình quây giàn giáo thì dùng ảnh khác cho thẻ này
+const MONTH_PHOTO = { "tp-ho-chi-minh": "buu-dien-trung-tam-sai-gon" };
+
+/** Khách quay lại: mở tiếp chuyến đang soạn, hoặc các nơi đã lưu. */
+function resumeHtml(lang) {
+  const plan = planStore.get();
+  const stops = plannedIds(plan).size;
+  const favs = favStore.get().length;
+  if (!stops && !favs) return "";
+  const info = [];
+  if (stops) {
+    const days = plan.days.length;
+    info.push(lang === "en" && days === 1 ? "1 day" : t("pref.nd", { n: days }), lang === "en" && stops === 1 ? "1 place" : t("count.places", { n: stops }));
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(plan.start);
+    if (m) {
+      const now = new Date();
+      const left = Math.round((Date.UTC(m[1], m[2] - 1, m[3]) - Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
+      if (left === 0) info.push(t("resume.today"));
+      else if (left > 0) info.push(lang === "en" && left === 1 ? "1 day to go" : t("resume.left", { n: left }));
+    }
+  } else {
+    info.push(lang === "en" && favs === 1 ? "1 place" : t("count.places", { n: favs }));
+  }
+  return `<a href="./${stops ? "chuyen-di" : "yeu-thich"}.html" class="hero-resume" id="hero-resume">
+    <span><strong>${esc(t(stops ? "resume.trip" : "resume.fav"))}</strong><span>${esc(info.join(" · "))}</span></span>${icon("arrow", 18)}
+  </a>`;
+}
+
 function renderHome() {
   if (scrollCleanup) { scrollCleanup(); scrollCleanup = null; }
   const lang = langStore.get();
@@ -36,6 +71,8 @@ function renderHome() {
   const bentoRegs = BENTO_REGIONS.map((id) => regionById(id)).filter((r) => r && r.hero);
   const counts = Object.fromEntries(REGIONS.map((r) => [r.id, PLACES.filter((p) => p.r === r.id).length]));
   const curHero = heroScenes[activeHero] || heroScenes[0];
+
+  const month = new Date().getMonth() + 1;
 
   const root = document.getElementById("home-root");
   const prologueWords = t("home.prologue").split(" ");
@@ -59,6 +96,7 @@ function renderHome() {
           <h1 class="hero__title balance">${esc(t("home.title"))}</h1>
           <p class="hero__lead pretty">${esc(t("home.lead"))}</p>
 
+          ${resumeHtml(lang)}
           <form class="hero-search" id="hero-search-form" role="search" action="./kham-pha.html" method="get">
             ${icon("search", 18)}
             <label class="sr-only" for="hero-q">${esc(t("hero.search.ph"))}</label>
@@ -67,11 +105,11 @@ function renderHome() {
           </form>
 
           <div class="hero__cta-row">
+            <a href="#dv-compass" class="btn btn-seal">${esc(t("home.compass.make"))}</a>
             <a id="hero-enter-link" href="./vung-dat.html?r=${encodeURIComponent(curHero.id)}" class="btn btn-light">
               ${esc(t("home.journey.enter"))} — <span id="hero-enter-region">${esc(regionName(curHero, lang))}</span> ${icon("arrow", 16)}
             </a>
             <a href="./ban-do.html" class="btn btn-light">${icon("pin", 16)} ${esc(t("nav.map"))}</a>
-            <a href="./chuyen-di.html" class="btn btn-light">${esc(t("nav.trip"))}</a>
           </div>
 
           <div class="hero__meta">
@@ -99,6 +137,29 @@ function renderHome() {
       <p class="prologue__text balance" id="dv-prologue" aria-label="${esc(t("home.prologue"))}">
         ${prologueWords.map((w) => `<span class="prologue__word">${esc(w)}&nbsp;</span>`).join("")}
       </p>
+    </section>
+
+    <!-- 5. PERSONALIZATION COMPASS -->
+    <section class="compass" id="dv-compass" aria-labelledby="compass-h">
+      <div class="wrap">
+        <p class="eyebrow text-seal reveal">${esc(t("home.compass.k"))}</p>
+        <h2 id="compass-h" class="font-display balance reveal" style="margin-top:10px;max-width:18ch;font-weight:300;font-size:clamp(2.1rem,5vw,4.1rem);line-height:1.04;">${esc(t("home.compass.title"))}</h2>
+        <div id="compass-body"></div>
+      </div>
+    </section>
+
+    <!-- THIS MONTH -->
+    <section class="wrap month-sec" id="dv-month" aria-labelledby="month-h">
+      <p class="eyebrow text-seal reveal">${esc(t("home.month.k"))}</p>
+      <h2 id="month-h" class="font-display balance reveal" style="margin-top:10px;font-weight:300;font-size:clamp(2rem,4.6vw,3.8rem);line-height:1.05;">${esc(t("home.month.title", { m: monthName(month, lang) }))}</h2>
+      <div class="month-grid">
+        ${monthPicks(month).map((r) => `
+          <a href="./vung-dat.html?r=${encodeURIComponent(r.id)}" class="month-card reveal">
+            <span class="month-card__media">${imgHtml(thumb(MONTH_PHOTO[r.id] || r.hero), regionName(r, lang), { tint: r.theme[0], style: "width:100%;height:100%;" })}</span>
+            <span class="month-card__name font-display">${esc(regionName(r, lang))}</span>
+            <span class="text-ink-2 month-card__note">${esc(regionTagline(r, lang))}</span>
+          </a>`).join("")}
+      </div>
     </section>
 
     <!-- 3. STICKY CROSS-VIETNAM JOURNEY -->
@@ -157,15 +218,6 @@ function renderHome() {
       </div>
     </section>
 
-    <!-- 5. PERSONALIZATION COMPASS -->
-    <section class="compass" id="dv-compass" aria-labelledby="compass-h">
-      <div class="wrap">
-        <p class="eyebrow text-seal reveal">${esc(t("home.compass.k"))}</p>
-        <h2 id="compass-h" class="font-display balance reveal" style="margin-top:10px;max-width:18ch;font-weight:300;font-size:clamp(2.1rem,5vw,4.1rem);line-height:1.04;">${esc(t("home.compass.title"))}</h2>
-        <div id="compass-body"></div>
-      </div>
-    </section>
-
     <!-- 6. 31 REGIONS INDEX + STICKY PREVIEW -->
     <section class="wrap-wide region-index" aria-labelledby="idx-h">
       <div class="region-index__grid">
@@ -189,10 +241,10 @@ function renderHome() {
         </div>
         <aside class="region-preview" aria-hidden="true">
           <div class="region-preview__frame" id="r-preview-frame">
-            <img id="r-preview-img" src="${esc(regionHero(REGIONS[1] || REGIONS[0]))}" alt="">
+            <img id="r-preview-img" src="${esc(regionHero(REGIONS[0]))}" alt="">
           </div>
           <p id="r-preview-cap" class="text-mute" style="margin-top:10px;font-size:.86rem;">
-            ${esc(regionName(REGIONS[1] || REGIONS[0], lang))} — ${esc(regionBest(REGIONS[1] || REGIONS[0], lang))}
+            ${esc(regionName(REGIONS[0], lang))} — ${esc(regionBest(REGIONS[0], lang))}
           </p>
         </aside>
       </div>
@@ -369,6 +421,7 @@ function renderHome() {
     if (rafId) cancelAnimationFrame(rafId);
   };
 
+  hydrateImages(root);
   observeReveals(root);
 }
 

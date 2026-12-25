@@ -1036,10 +1036,10 @@ html.reduce-motion .journey__sticky { position: relative; height: auto; }
 }
 .coastal-hero__copy {
   position: relative; z-index: 2;
-  padding: calc(var(--header-h) + 48px) 0 48px;
-  max-width: 720px;
+  padding-block: calc(var(--header-h) + 48px) 48px;
 }
 .coastal-hero__title {
+  max-width: 14ch;
   font-family: var(--font-display); font-weight: 400;
   font-size: clamp(2.5rem, 6.2vw, 4.8rem);
   line-height: 1.04; letter-spacing: -.02em; margin-top: 12px;
@@ -1256,7 +1256,7 @@ html.reduce-motion .journey__sticky { position: relative; height: auto; }
 }
 .intl-hero__body {
   position: relative; z-index: 2;
-  padding: calc(var(--header-h) + 44px) 0 42px;
+  padding-block: calc(var(--header-h) + 44px) 42px;
 }
 .intl-hero__title {
   font-family: var(--font-display); font-weight: 400;
@@ -1301,7 +1301,7 @@ html.reduce-motion .journey__sticky { position: relative; height: auto; }
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 275px), 1fr));
 }
 .intl-grid--regions {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
 }
 .intl-region-card, .intl-card {
   display: flex; flex-direction: column; overflow: hidden;
@@ -1452,3 +1452,30 @@ html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after 
   .planner-item { break-inside: avoid; }
   .planner-day, .planner-day * { color: #000 !important; }
 }
+
+/* Trang chủ: tiếp tục chuyến đi + tháng này đi đâu */
+.hero-resume {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  max-width: 560px; margin-top: 20px; padding: 10px 16px; border-radius: 12px;
+  background: rgba(20,18,16,.62); border: 1px solid rgba(255,255,255,.34);
+  color: #fff; text-decoration: none;
+}
+.hero-resume:hover { background: rgba(20,18,16,.8); }
+.hero-resume strong { display: block; font-weight: 600; font-size: .95rem; }
+.hero-resume span span { font-size: .84rem; color: rgba(255,255,255,.86); }
+.month-sec { padding-block: clamp(64px, 9vw, 110px); }
+.month-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 32px; }
+.month-card { display: block; text-decoration: none; color: inherit; }
+.month-card__media { display: block; aspect-ratio: 4/5; border-radius: 12px; overflow: hidden; }
+.month-card__name { display: block; margin-top: 12px; font-size: 1.5rem; line-height: 1.15; }
+.month-card__note { display: block; margin-top: 4px; font-size: .88rem; }
+.month-card:hover .month-card__name { color: var(--seal); }
+@media (max-width: 900px) { .month-grid { grid-template-columns: repeat(2, 1fr); gap: 22px 14px; } }
+@media (max-width: 480px) { .month-card__name { font-size: 1.25rem; } .month-card__note { font-size: .82rem; } }
+/* Ảnh mở đầu sáng màu: làm tối nhẹ phía sau chữ */
+.hero__scrim::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(14,12,10,.62) 0%, rgba(14,12,10,.34) 38%, transparent 66%);
+}
+.hero__content :is(.eyebrow, .hero__title, .hero__lead, .hero__meta) { text-shadow: 0 1px 14px rgba(0,0,0,.5); }
+@media (max-width: 760px) { .hero__scrim::after { background: linear-gradient(180deg, transparent 8%, rgba(14,12,10,.46) 34%, rgba(14,12,10,.4) 100%); } }
