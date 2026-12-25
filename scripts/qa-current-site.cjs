@@ -160,7 +160,7 @@ test('Phím mũi tên không kéo trang vùng về đầu', async (page) => {
   await page.waitForURL(/[?&]p=/);
 });
 
-for (const [name, path, root] of [['Trang chủ', 'index.html', 'home'], ['Khám phá', 'kham-pha.html', 'explore'], ['Bản đồ', 'ban-do.html', 'map'], ['Chuyến đi', 'chuyen-di.html', 'trip'], ['Vùng', 'vung-dat.html?r=hue', 'region'], ['Chi tiết', 'dia-danh.html?id=ga', 'detail']]) {
+for (const [name, path, root] of [['Trang chủ', 'index.html', 'home'], ['Khám phá', 'kham-pha.html', 'explore'], ['Bản đồ', 'ban-do.html', 'map'], ['Chuyến đi', 'chuyen-di.html', 'trip'], ['Vùng', 'vung-dat.html?r=hue', 'region'], ['Chi tiết', 'dia-danh.html?id=ga', 'detail'], ['Hành trình ven biển', 'hanh-trinh-ven-bien.html', 'coastal'], ['Trang quốc tế', 'international.html', 'intl']]) {
   test(`${name}: mất dữ liệu thì báo lỗi, không trắng trang`, async (page) => {
     await page.route('**/data/index.json', (r) => r.abort());
     await open(page, path, `#${root}-root [role="alert"]`);
@@ -186,6 +186,36 @@ test('Trang quốc tế dẫn sang trang Khám phá, không còn link 3D Đà L�
   assert.equal(await page.evaluate(() => document.documentElement.lang), 'ko');
 });
 
+test('Hành trình ven biển dùng giao diện mới, đủ 5 ngôn ngữ, giữ nhãn Biển Đông và nguồn ảnh', async (page) => {
+  await open(page, 'hanh-trinh-ven-bien.html?lang=en&theme=ridge', '#dv-header');
+  assert.equal(await page.evaluate(() => document.documentElement.lang), 'en');
+  assert.equal(await page.locator('[data-theme="ridge"][aria-pressed="true"]').count(), 1);
+  assert.equal(await page.locator('.coastal-chapter:not([hidden])').count(), 3);
+  const credits = await page.locator('#nguon').textContent();
+  assert.ok(credits.includes('Copernicus WorldDEM-30') && credits.includes('BrightRaven'));
+  for (const lang of ['vi', 'en', 'zh', 'ko', 'ja']) {
+    await open(page, `hanh-trinh-ven-bien.html?lang=${lang}`, '.coastal-water');
+    const water = await page.locator('.coastal-water').textContent();
+    assert.ok(water.includes('Biển Đông') && !/동해|東海|东海/.test(water), `Nhãn biển sai ở ${lang}: ${water}`);
+  }
+  await open(page, 'hanh-trinh-ven-bien.html?place=bach-dinh', '#bach-dinh');
+  assert.ok(await page.locator('#bach-dinh').isVisible());
+});
+
+test('Trang quốc tế dùng giao diện mới, giữ ?lang= ?region= ?place= và nguồn ảnh', async (page) => {
+  await open(page, 'international.html?lang=ja&region=dalat', '.intl-card');
+  assert.equal(await page.evaluate(() => document.documentElement.lang), 'ja');
+  assert.ok((await page.locator('#dv-header').count()) === 1 && (await page.locator('#dv-footer').count()) === 1);
+  assert.ok((await page.locator('.intl-card').count()) >= 10);
+  await open(page, 'international.html?lang=en&region=vung-tau&place=bach-dinh', '.intl-detail-copy h1');
+  assert.ok((await page.locator('.intl-detail-copy h1').textContent()).includes('White Palace'));
+  const creditText = await page.locator('#intl-credits').textContent();
+  assert.ok(creditText.includes('Balou46') && creditText.includes('Pexels'));
+  await open(page, 'international.html?lang=vi', '.intl-region-card');
+  assert.equal(await page.evaluate(() => document.documentElement.lang), 'vi');
+  assert.ok(page.url().includes('international.html'));
+});
+
 test('Điện thoại: ô tìm kiếm và thanh dính nằm gọn một hàng', async (page) => {
   await open(page, 'index.html', '#hero-search-form');
   const box = await page.locator('#hero-search-form').boundingBox();
@@ -198,7 +228,7 @@ test('Điện thoại: ô tìm kiếm và thanh dính nằm gọn một hàng', 
 for (const viewport of [PHONE, DESKTOP]) {
   test(`Không tràn ngang, không lỗi JS ở ${viewport.width}px (5 ngôn ngữ)`, async (page) => {
     for (const lang of ['vi', 'en', 'zh', 'ko', 'ja']) {
-      for (const path of ['index.html', 'kham-pha.html', 'ban-do.html', 'chuyen-di.html', 'dia-danh.html?id=ga', 'vung-dat.html?r=hue']) {
+      for (const path of ['index.html', 'kham-pha.html', 'ban-do.html', 'chuyen-di.html', 'dia-danh.html?id=ga', 'vung-dat.html?r=hue', 'hanh-trinh-ven-bien.html', 'international.html']) {
         await open(page, `${path}${path.includes('?') ? '&' : '?'}lang=${lang}`, '#dv-footer .site-footer__grid');
         await page.waitForTimeout(80);
         const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
