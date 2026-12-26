@@ -6,7 +6,7 @@ import {
 } from "./data.js";
 import { favStore, isReducedMotion, langStore, planStore, plannedIds, prefStore } from "./store.js";
 import { topPlaces, topRegions } from "./reco.js";
-import { creditsBlockHtml, favBtnHtml, hydrateImages, icon, imgHtml, initShell, keepFocus, observeReveals, selectBtnHtml, showLoadError, t, wireCreditsBlock } from "./shell.js";
+import { creditsBlockHtml, favBtnHtml, hydrateImages, icon, imgHtml, initShell, keepFocus, observeReveals, popLast, selectBtnHtml, setTheme, showLoadError, t, wireCreditsBlock, wirePanoramas } from "./shell.js";
 
 const HERO_REGIONS = ["da-lat", "ha-long", "ha-giang", "ninh-binh", "phu-quoc"];
 const JOURNEY_REGIONS = ["ha-giang", "hoi-an", "da-lat", "phu-quoc"];
@@ -75,7 +75,10 @@ function renderHome() {
   const month = new Date().getMonth() + 1;
 
   const root = document.getElementById("home-root");
+  setTheme(curHero.theme);
   const prologueWords = t("home.prologue").split(" ");
+  // Câu cuối của lời dẫn mang màu nổi (tiếng Trung, Nhật không cách chữ nên giữ một màu)
+  const prologuePop = prologueWords.slice(0, -1).reduce((at, w, i) => (/[.。]$/u.test(w) ? i + 1 : at), prologueWords.length);
 
   root.innerHTML = `
     <!-- 1. HERO + ORBITAL SCENE SWITCHER -->
@@ -83,7 +86,7 @@ function renderHome() {
       <div class="hero__slides" id="hero-slides">
         ${heroScenes.map((r, i) => `
           <div class="hero__slide${i === activeHero ? " is-active" : ""}" data-hero-idx="${i}" style="background:${esc(r.theme[0])}">
-            <img src="${esc(regionHero(r))}" alt="${esc(regionName(r, lang))}" loading="${i === 0 ? "eager" : "lazy"}" decoding="${i === 0 ? "sync" : "async"}">
+            <img data-pano src="${esc(regionHero(r))}" alt="${esc(regionName(r, lang))}" loading="${i === 0 ? "eager" : "lazy"}" decoding="${i === 0 ? "sync" : "async"}">
           </div>`).join("")}
       </div>
       <div class="hero__scrim"></div>
@@ -92,7 +95,7 @@ function renderHome() {
       <div class="hero__content" id="hero-content">
         <div>
           <p class="eyebrow" style="color:rgba(255,255,255,.86);">${esc(t("home.kicker"))}</p>
-          <h1 class="hero__title balance">${esc(t("home.title"))}</h1>
+          <h1 class="hero__title balance">${popLast(t("home.title"))}</h1>
           <p class="hero__lead pretty">${esc(t("home.lead"))}</p>
 
           ${resumeHtml(lang)}
@@ -127,12 +130,12 @@ function renderHome() {
     </section>
 
     <!-- 2. SCROLL-LIT PROLOGUE -->
-    <section class="wrap prologue">
+    <section class="prologue on-dark"><div class="wrap">
       <p class="eyebrow text-seal">${esc(t("home.prologue.k"))}</p>
       <p class="prologue__text balance" id="dv-prologue" aria-label="${esc(t("home.prologue"))}">
-        ${prologueWords.map((w) => `<span class="prologue__word">${esc(w)}&nbsp;</span>`).join("")}
+        ${prologueWords.map((w, i) => `<span class="prologue__word${i >= prologuePop ? " pop" : ""}">${esc(w)}&nbsp;</span>`).join("")}
       </p>
-    </section>
+    </div></section>
 
     <!-- 5. PERSONALIZATION COMPASS -->
     <section class="compass" id="dv-compass" aria-labelledby="compass-h">
@@ -149,21 +152,21 @@ function renderHome() {
       <h2 id="month-h" class="font-display balance reveal" style="margin-top:10px;font-weight:300;font-size:clamp(2rem,4.6vw,3.8rem);line-height:1.05;">${esc(t("home.month.title", { m: monthName(month, lang) }))}</h2>
       <div class="month-grid">
         ${monthPicks(month).map((r) => `
-          <a href="./vung-dat.html?r=${encodeURIComponent(r.id)}" class="month-card reveal">
+          <a href="./vung-dat.html?r=${encodeURIComponent(r.id)}" class="month-card reveal" style="--c-deep:${esc(r.theme[0])};--c-pop:${esc(r.theme[1])}">
             <span class="month-card__media">${imgHtml(thumb(MONTH_PHOTO[r.id] || r.hero), regionName(r, lang), { tint: r.theme[0], style: "width:100%;height:100%;" })}</span>
-            <span class="month-card__name font-display">${esc(regionName(r, lang))}</span>
-            <span class="text-ink-2 month-card__note">${esc(regionTagline(r, lang))}</span>
+            <span class="month-card__text"><span class="month-card__name font-display">${esc(regionName(r, lang))}</span>
+            <span class="month-card__note">${esc(regionTagline(r, lang))}</span></span>
           </a>`).join("")}
       </div>
     </section>
 
     <!-- 3. STICKY CROSS-VIETNAM JOURNEY -->
-    <section class="journey on-dark" id="dv-journey" style="height:${journeyRegs.length * 130}svh;background:${esc(journeyRegs[0].theme[0])}" aria-label="${esc(t("home.journey.k"))}">
+    <section class="journey on-dark" id="dv-journey" style="height:${journeyRegs.length * 130}svh;background:${esc(journeyRegs[0].theme[0])};--c-deep:${esc(journeyRegs[0].theme[0])};--c-pop:${esc(journeyRegs[0].theme[1])}" aria-label="${esc(t("home.journey.k"))}">
       <div class="journey__sticky">
         ${journeyRegs.map((r, i) => `
           <div class="journey__layer" data-j-layer="${i}" style="z-index:${i};${i === 0 ? "clip-path:inset(0 0 0 0)" : "clip-path:inset(0 100% 0 0)"}">
-            <div class="journey__layer-inner" data-j-inner="${i}">
-              <img src="${esc(regionHero(r))}" alt="" loading="${i < 2 ? "eager" : "lazy"}">
+            <div class="journey__layer-inner">
+              <img data-pano src="${esc(regionHero(r))}" alt="" loading="${i < 2 ? "eager" : "lazy"}">
             </div>
           </div>`).join("")}
         <div class="journey__scrim"></div>
@@ -188,7 +191,7 @@ function renderHome() {
           <h2 id="j-title" class="journey__region-name">${esc(regionName(journeyRegs[0], lang))}</h2>
           <div class="journey__bottom-row">
             <p id="j-tag" class="pretty" style="max-width:520px;font-size:1.05rem;color:rgba(255,255,255,.92);">${esc(regionTagline(journeyRegs[0], lang))}</p>
-            <a id="j-link" href="./vung-dat.html?r=${encodeURIComponent(journeyRegs[0].id)}" class="btn btn-light">${esc(t("home.journey.enter"))} ${icon("arrow", 16)}</a>
+            <a id="j-link" href="./vung-dat.html?r=${encodeURIComponent(journeyRegs[0].id)}" class="btn btn-seal">${esc(t("home.journey.enter"))} ${icon("arrow", 16)}</a>
           </div>
         </div>
       </div>
@@ -200,12 +203,12 @@ function renderHome() {
       <h2 id="bento-h" class="font-display balance reveal" style="margin-top:10px;font-weight:300;font-size:clamp(2rem,4.6vw,3.8rem);line-height:1.05;">${esc(t("bento.title"))}</h2>
       <div class="bento-grid">
         ${bentoRegs.map((r, i) => `
-          <a href="./vung-dat.html?r=${encodeURIComponent(r.id)}" class="bento-card${i === 0 ? " bento-card--lead" : ""} reveal">
+          <a href="./vung-dat.html?r=${encodeURIComponent(r.id)}" class="bento-card${i === 0 ? " bento-card--lead" : ""} reveal" style="--c-deep:${esc(r.theme[0])};--c-pop:${esc(r.theme[1])}">
             <img src="${esc(regionHero(r))}" alt="${esc(regionName(r, lang))}" loading="lazy">
             <div class="bento-card__scrim"></div>
             <span class="bento-card__num">0${i + 1}</span>
             <div class="bento-card__body">
-              <p class="eyebrow" style="color:rgba(255,255,255,.78);">${esc(t("macro." + r.macro))} · ${esc(t("count.places", { n: counts[r.id] }))}</p>
+              <p class="eyebrow">${esc(t("macro." + r.macro))} · ${esc(t("count.places", { n: counts[r.id] }))}</p>
               <h3 class="bento-card__title">${esc(regionName(r, lang))}</h3>
               <p class="bento-card__sub">${esc(regionTagline(r, lang))}</p>
             </div>
@@ -225,7 +228,7 @@ function renderHome() {
               <ul>
                 ${REGIONS.filter((r) => r.macro === m.id).map((r) => `
                   <li>
-                    <a href="./vung-dat.html?r=${encodeURIComponent(r.id)}" class="region-row" data-preview-r="${esc(r.id)}">
+                    <a href="./vung-dat.html?r=${encodeURIComponent(r.id)}" class="region-row" data-preview-r="${esc(r.id)}" style="--c-deep:${esc(r.theme[0])};--c-pop:${esc(r.theme[1])}">
                       <span class="region-row__name">${esc(regionName(r, lang))}</span>
                       <span class="region-row__tag">${esc(regionTagline(r, lang))}</span>
                       <span class="tabular text-mute" style="font-size:.78rem;flex-shrink:0;">${esc(t("count.places", { n: counts[r.id] }))}</span>
@@ -248,23 +251,23 @@ function renderHome() {
     <!-- 7. TOOLS -->
     <section class="wrap" style="padding-bottom:24px;" aria-label="${esc(t("tools.k"))}">
       <p class="eyebrow text-seal" style="margin-bottom:20px;">${esc(t("tools.k"))}</p>
-      ${[
-        { href: "./ban-do.html", k: "tools.map" },
-        { href: "./chuyen-di.html", k: "tools.trip" },
-        { href: "./nhat-ky.html", k: "tools.journal" },
+      <div class="tool-grid">${[
+        { href: "./ban-do.html", k: "tools.map", c: regionById("ha-long").theme },
+        { href: "./chuyen-di.html", k: "tools.trip", c: regionById("hoi-an").theme },
+        { href: "./nhat-ky.html", k: "tools.journal", c: regionById("ha-giang").theme },
       ].map((it, i) => `
-        <a href="${it.href}" class="tool-row reveal">
-          <span class="font-display text-mute" style="font-size:1.35rem;">0${i + 1}</span>
+        <a href="${it.href}" class="tool-row reveal" style="--c-deep:${esc(it.c[0])};--c-pop:${esc(it.c[1])}">
+          <span class="font-display pop" style="font-size:1.35rem;">0${i + 1}</span>
           <span>
             <span class="font-display" style="display:block;font-weight:300;font-size:clamp(1.7rem,4vw,3.1rem);line-height:1.05;">${esc(t(it.k))}</span>
-            <span class="text-ink-2" style="display:block;margin-top:6px;max-width:540px;font-size:.9rem;">${esc(t(it.k + ".d"))}</span>
+            <span style="display:block;margin-top:6px;max-width:540px;color:rgba(255,255,255,.84);font-size:.9rem;">${esc(t(it.k + ".d"))}</span>
           </span>
           <span class="tool-row__arrow">${icon("arrow", 26)}</span>
-        </a>`).join("")}
-      <hr class="rule rule-ink">
+        </a>`).join("")}</div>
     </section>
     ${creditsBlockHtml()}
   `;
+  wirePanoramas(root);
   wireCreditsBlock(root, REGIONS.map((r) => r.hero).filter(Boolean));
 
   // Wire Hero Orbital Switcher
@@ -278,6 +281,7 @@ function renderHome() {
     const enterReg = document.getElementById("hero-enter-region");
     if (enterLink) enterLink.href = `./vung-dat.html?r=${encodeURIComponent(r.id)}`;
     if (enterReg) enterReg.textContent = regionName(r, lang);
+    setTheme(r.theme);
   };
   document.querySelectorAll("[data-orbital]").forEach((btn) => {
     btn.addEventListener("click", () => setHeroScene(Number(btn.dataset.orbital)));
@@ -320,7 +324,6 @@ function renderHome() {
   const prologueEl = document.getElementById("dv-prologue");
   const wordSpans = prologueEl ? [...prologueEl.querySelectorAll(".prologue__word")] : [];
   const layers = [...document.querySelectorAll("[data-j-layer]")];
-  const inners = [...document.querySelectorAll("[data-j-inner]")];
   const dotBtns = [...document.querySelectorAll("[data-j-go]")];
   const jNum = document.getElementById("j-num");
   const jLat = document.getElementById("j-lat");
@@ -371,14 +374,14 @@ function renderHome() {
           const local = clamp((prog * n - (i - 0.45)) / 0.55);
           layers[i].style.clipPath = clipFor(journeyRegs[i].motion, local);
         }
-        const scale = 1.16 - clamp((prog * n - (i - 0.5)) / 1.5) * 0.14;
-        inners[i].style.transform = `scale(${scale.toFixed(3)})`;
       }
 
       if (idx !== lastJourneyIdx) {
         lastJourneyIdx = idx;
         const r = journeyRegs[idx];
         journeyEl.style.backgroundColor = r.theme[0];
+        journeyEl.style.setProperty("--c-deep", r.theme[0]);
+        journeyEl.style.setProperty("--c-pop", r.theme[1]);
         if (jNum) jNum.textContent = String(idx + 1).padStart(2, "0");
         if (jLat) jLat.textContent = `${r.center[0].toFixed(1)}°N`;
         if (jMacro) jMacro.textContent = t("macro." + r.macro);
@@ -452,9 +455,9 @@ function renderCompass() {
     <div class="compass__results" aria-live="polite">
       <ol>
         ${regs.map(({ r, reasons }, i) => `
-          <li class="compass__reg-item">
+          <li class="compass__reg-item" style="--c-deep:${esc(r.theme[0])};--c-pop:${esc(r.theme[1])}">
             <a href="./vung-dat.html?r=${encodeURIComponent(r.id)}" class="compass__reg-link">
-              <span class="font-display text-seal" style="font-size:2.6rem;line-height:1;">${i + 1}</span>
+              <span class="font-display num-pop">${i + 1}</span>
               <span>
                 <span class="font-display compass__reg-name" style="display:block;font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.1;">${esc(regionName(r, lang))}</span>
                 <span class="text-ink-2" style="display:block;margin-top:4px;font-size:.88rem;">

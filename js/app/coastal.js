@@ -1,6 +1,6 @@
 // Dạo Việt — Hành trình ven biển Vũng Tàu (Editorial Coastal Journey, 5 languages)
 import { esc, loadCoreData } from "./data.js";
-import { favBtnHtml, icon, initShell, observeReveals, selectBtnHtml, showLoadError, t } from "./shell.js";
+import { favBtnHtml, icon, initShell, observeReveals, selectBtnHtml, setTheme, showLoadError, t } from "./shell.js";
 import { langStore } from "./store.js";
 
 const SEA_LABELS = {
@@ -1019,6 +1019,7 @@ function bindEvents() {
 (async function boot() {
   try {
     await loadCoreData();
+    setTheme(["#0c3557", "#ffc552", "#e0eef8"]); // bộ màu Vũng Tàu
     initShell({
       active: "",
       overlay: true,

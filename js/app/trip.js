@@ -366,7 +366,7 @@ function renderPage() {
           <span class="eyebrow text-mute">${esc(t("plan.pace"))}</span>
           <input id="tr-pace" type="number" min="1" max="8" class="field" style="margin-top:8px;" value="${plan.pace}">
         </label>
-        <div class="planner-day" style="margin:0;background:var(--ink);color:var(--paper);">
+        <div class="planner-day" style="margin:0;background:var(--c-deep);color:#fff;border-top:6px solid var(--c-pop);">
           <span class="eyebrow" style="color:rgba(244,239,230,.7);">${esc(t("plan.total"))}</span>
           <p id="tr-total" class="font-display tabular" style="font-size:1.75rem;margin-top:6px;"></p>
           <p id="tr-total-meta" style="font-size:.76rem;color:rgba(244,239,230,.72);margin-top:2px;"></p>

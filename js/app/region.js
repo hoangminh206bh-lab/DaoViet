@@ -6,7 +6,7 @@ import {
   thumb, tx,
 } from "./data.js";
 import { isReducedMotion, journeyPos, langStore, toggleIn, visitedStore } from "./store.js";
-import { creditsBlockHtml, favBtnHtml, icon, imgHtml, initShell, showLoadError, observeReveals, selectBtnHtml, t, wireCreditsBlock } from "./shell.js";
+import { creditsBlockHtml, favBtnHtml, icon, imgHtml, initShell, showLoadError, observeReveals, selectBtnHtml, setTheme, t, wireCreditsBlock, wirePanoramas } from "./shell.js";
 
 const OPTIONAL_TOURS = {
   "ha-giang": [{ href: "./ha-giang-3d.html", key: "region.open3d" }],
@@ -53,6 +53,8 @@ function renderPage() {
   const showViOnly = lang !== "vi" && !rEn;
 
   const root = document.getElementById("region-root");
+  setTheme(r.theme);
+  document.body.classList.add("is-themed");
   root.innerHTML = `
     <!-- 1. FULLSCREEN PANORAMA STAGE -->
     <section class="stage on-dark" id="dv-stage" aria-roledescription="carousel" aria-label="${esc(regionName(r, lang))}" style="background:${esc(r.theme[0])};">
@@ -112,7 +114,7 @@ function renderPage() {
           <div>
             <h3 class="eyebrow">${esc(t("region.why"))}</h3>
             <ol style="margin-top:14px;display:flex;flex-direction:column;gap:12px;">
-              ${rWhy.map((w, k) => `<li style="display:flex;gap:14px;"><span class="font-display" style="font-size:1.7rem;line-height:1;opacity:.5;">${k + 1}</span><span>${esc(w)}</span></li>`).join("")}
+              ${rWhy.map((w, k) => `<li style="display:flex;gap:14px;align-items:center;"><span class="font-display num-pop num-pop--sm">${k + 1}</span><span>${esc(w)}</span></li>`).join("")}
             </ol>
           </div>
           <div>
@@ -129,10 +131,10 @@ function renderPage() {
           </div>
         </div>
 
-        <dl style="margin-top:40px;padding-top:32px;border-top:1px solid rgba(0,0,0,.16);display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));">
-          <div><dt class="eyebrow">${esc(t("transport"))}</dt><dd style="margin-top:8px;font-size:.95rem;">${esc(rTransport)}</dd></div>
-          <div><dt class="eyebrow">${esc(t("food"))}</dt><dd style="margin-top:8px;font-size:.95rem;">${esc(rFood)}</dd></div>
-          <div><dt class="eyebrow">${esc(t("tips"))}</dt><dd style="margin-top:8px;font-size:.95rem;"><ul style="list-style:disc;padding-left:18px;display:flex;flex-direction:column;gap:4px;">${rTips.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></dd></div>
+        <dl class="deep-panel on-dark" style="margin-top:40px;display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));">
+          <div><dt class="eyebrow pop">${esc(t("transport"))}</dt><dd style="margin-top:8px;font-size:.95rem;">${esc(rTransport)}</dd></div>
+          <div><dt class="eyebrow pop">${esc(t("food"))}</dt><dd style="margin-top:8px;font-size:.95rem;">${esc(rFood)}</dd></div>
+          <div><dt class="eyebrow pop">${esc(t("tips"))}</dt><dd style="margin-top:8px;font-size:.95rem;"><ul style="list-style:disc;padding-left:18px;display:flex;flex-direction:column;gap:4px;">${rTips.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></dd></div>
         </dl>
 
         ${tours.length ? `
@@ -186,11 +188,11 @@ function renderPage() {
           { x: prevR, k: "region.prev", dir: "left" },
           { x: nextR, k: "region.next", dir: "right" },
         ].map(({ x, k, dir }) => `
-          <a href="./vung-dat.html?r=${encodeURIComponent(x.id)}" class="on-dark" style="position:relative;display:flex;align-items:flex-end;justify-content:space-between;min-height:240px;padding:28px 32px;color:#fff;text-decoration:none;overflow:hidden;background:${esc(x.theme[0])};${dir === "left" ? "flex-direction:row-reverse;" : ""}">
+          <a href="./vung-dat.html?r=${encodeURIComponent(x.id)}" class="on-dark" style="position:relative;display:flex;align-items:flex-end;justify-content:space-between;min-height:240px;padding:28px 32px;color:#fff;text-decoration:none;overflow:hidden;background:${esc(x.theme[0])};--c-pop:${esc(x.theme[1])};${dir === "left" ? "flex-direction:row-reverse;" : ""}">
             ${x.hero ? `<img src="${esc(regionHero(x))}" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75;">` : ""}
             <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.72),rgba(0,0,0,.15));"></div>
             <div style="position:relative;z-index:2;">
-              <p class="eyebrow" style="color:rgba(255,255,255,.8);">${esc(t(k))}</p>
+              <p class="eyebrow pop">${esc(t(k))}</p>
               <p class="font-display" style="font-size:clamp(2rem,4vw,3.4rem);font-weight:300;">${esc(regionName(x, lang))}</p>
             </div>
             <span style="position:relative;z-index:2;">${icon(dir, 32)}</span>
@@ -278,8 +280,9 @@ function renderPage() {
     stageEl.classList.toggle("is-contain", containMode);
     bgEl.classList.toggle("is-contain", containMode);
     bgEl.innerHTML = (containMode && src ? `<img class="stage__blur-back" src="${esc(src)}" alt="" aria-hidden="true">` : "") +
-      (src ? `<img class="stage__main-img" src="${esc(src)}" alt="${esc(place ? placeName(place, lang) : regionName(r, lang))}" loading="eager" decoding="async" style="${noImg ? "filter:blur(6px) brightness(.7);" : ""}">` : "");
+      (src ? `<img class="stage__main-img"${containMode ? "" : " data-pano"} src="${esc(src)}" alt="${esc(place ? placeName(place, lang) : regionName(r, lang))}" loading="eager" decoding="async" style="${noImg ? "filter:blur(6px) brightness(.7);" : ""}">` : "");
     const mainImg = bgEl.querySelector(".stage__main-img");
+    if (!containMode) wirePanoramas(bgEl);
     if (mainImg) {
       const markLoaded = () => mainImg.classList.add("is-loaded");
       if (mainImg.complete && mainImg.naturalWidth > 0) markLoaded();

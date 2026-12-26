@@ -18,7 +18,7 @@ import {
   thumb,
   tx,
 } from "./data.js";
-import { favBtnHtml, icon, initShell, observeReveals, selectBtnHtml, showLoadError, t } from "./shell.js";
+import { favBtnHtml, icon, initShell, observeReveals, selectBtnHtml, setTheme, showLoadError, t } from "./shell.js";
 import { favStore, langStore } from "./store.js";
 
 const CURATED_REGIONS = [
@@ -592,6 +592,7 @@ async function render() {
       }
     }
 
+    setTheme(["#231f45", "#ff9b72", "#efeaf5"]);
     initShell({
       active: "",
       overlay: false,

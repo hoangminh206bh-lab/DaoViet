@@ -141,10 +141,10 @@ function updateMarkersAndList() {
   const bounds = [];
   list.forEach((p) => {
     const r = regionById(p.r);
-    const color = r?.theme?.[1] || "#a8412a";
+    const [edge, color] = r?.theme || ["#0f3a30", "#ffc233"];
     const m = window.L.circleMarker([p.lat, p.lng], {
       radius: 7,
-      color: "#fff",
+      color: edge,
       weight: 2,
       fillColor: color,
       fillOpacity: 0.92,
@@ -152,7 +152,7 @@ function updateMarkersAndList() {
     const shortTxt = placeShort(p, lang);
     const popupHtml = `
       <div style="min-width:210px;max-width:260px;font-family:var(--font-sans);">
-        <p style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#a8412a;margin:0 0 2px;">${esc(regionName(r, lang))}</p>
+        <p style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:${edge};font-weight:600;margin:0 0 2px;">${esc(regionName(r, lang))}</p>
         <p style="font-weight:600;font-size:15px;margin:0 0 6px;">${esc(placeName(p, lang))}</p>
         <p style="font-size:12.5px;color:#4a463d;margin:0 0 10px;line-height:1.45;">${esc(shortTxt)}</p>
         <div style="display:flex;align-items:center;gap:6px;">

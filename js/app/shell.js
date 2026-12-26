@@ -66,6 +66,47 @@ export function hydrateImages(root = document) {
 }
 
 /** Vẽ lại một vùng mà không làm mất con trỏ của người dùng bàn phím. */
+/* Mỗi vùng một bộ màu: 2 màu trầm (đậm, nhạt) + đúng 1 màu nổi. */
+export function setTheme(theme) {
+  if (!theme) return;
+  ["--c-deep", "--c-pop", "--c-soft"].forEach((k, i) => document.documentElement.style.setProperty(k, theme[i]));
+}
+
+/** Tô màu nổi cho vế cuối của câu tiêu đề. */
+export function popLast(text) {
+  const m = /^(.*(?:[,，、。.]))\s*(\S.*)$/u.exec(text.replace(/[.。]$/u, ""));
+  if (!m) return esc(text);
+  const end = /[.。]$/u.test(text) ? text.slice(-1) : "";
+  return `${esc(m[1])}${/[，、。]$/u.test(m[1]) ? "" : " "}<em class="pop">${esc(m[2] + end)}</em>`;
+}
+
+/* Khung ảnh lớn: giữ đúng tỉ lệ ảnh rồi lia chậm dọc/ngang phần bị khung che, không phóng to thêm. */
+const panoSizes = typeof ResizeObserver === "function"
+  ? new ResizeObserver((entries) => entries.forEach((e) => e.target.querySelectorAll("img[data-pano]").forEach(fitPano)))
+  : null;
+
+function fitPano(img) {
+  const frame = img.parentElement;
+  if (!frame || !img.naturalWidth) return;
+  const w = frame.clientWidth, h = frame.clientHeight;
+  if (!w || !h) return;
+  const ratio = img.naturalWidth / img.naturalHeight;
+  const sideways = ratio > w / h;
+  const hidden = Math.round(sideways ? h * ratio - w : w / ratio - h);
+  img.classList.toggle("pano-x", sideways);
+  img.classList.toggle("pano-y", !sideways);
+  img.style.setProperty("--pan", `${-hidden}px`);
+  img.style.setProperty("--pan-t", `${Math.min(70, Math.max(20, hidden / 14)).toFixed(0)}s`);
+}
+
+export function wirePanoramas(root = document) {
+  root.querySelectorAll("img[data-pano]").forEach((img) => {
+    if (img.complete && img.naturalWidth) fitPano(img);
+    img.addEventListener("load", () => fitPano(img));
+    if (img.parentElement) panoSizes?.observe(img.parentElement);
+  });
+}
+
 export function keepFocus(root, render) {
   const el = document.activeElement;
   let sel = "";

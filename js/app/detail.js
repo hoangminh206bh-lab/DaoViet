@@ -5,7 +5,7 @@ import {
   placeShort, regionById, regionName, thumb, tx,
 } from "./data.js";
 import { importToPlan, isReducedMotion, langStore, toggleIn, visitedStore } from "./store.js";
-import { creditsBlockHtml, favBtnHtml, icon, imgHtml, initShell, showLoadError, observeReveals, selectBtnHtml, t, wireCreditsBlock } from "./shell.js";
+import { creditsBlockHtml, favBtnHtml, icon, imgHtml, initShell, showLoadError, observeReveals, selectBtnHtml, setTheme, t, wireCreditsBlock, wirePanoramas } from "./shell.js";
 
 const params = new URLSearchParams(location.search);
 const placeId = params.get("id") || "deo-ma-pi-leng";
@@ -52,17 +52,19 @@ function renderPage() {
 
   const visited = visitedStore.get().includes(p.id);
 
+  setTheme(r.theme);
+  document.body.classList.add("is-themed");
   root.innerHTML = `
     <article>
       <section class="detail-hero on-dark" id="dt-hero" style="background:${esc(r.theme[0])};">
         <div class="detail-hero__bg" id="dt-hero-bg">
-          ${p.img ? `<img src="${esc(hero(p.id))}" alt="${esc(placeName(p, lang))}">` : ""}
+          ${p.img ? `<img data-pano src="${esc(hero(p.id))}" alt="${esc(placeName(p, lang))}">` : ""}
         </div>
         <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.78) 0%,rgba(0,0,0,.1) 50%,rgba(0,0,0,.46) 100%);"></div>
         ${!p.img ? `<div style="position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:rgba(255,255,255,.82);font-size:.9rem;">${esc(t("stage.noimg"))}</div>` : ""}
         <div class="wrap" style="position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:36px;">
-          <p id="dt-kicker" class="eyebrow" style="color:rgba(255,255,255,.86);">${esc((lang === "vi" && groupName(p.r, p.g)) || regionName(r, lang))}</p>
-          <h1 class="font-display balance" style="margin-top:8px;font-weight:300;font-size:clamp(2.4rem,8vw,6.4rem);line-height:1.1;letter-spacing:-.02em;">${esc(placeName(p, lang))}</h1>
+          <p id="dt-kicker" class="eyebrow">${esc((lang === "vi" && groupName(p.r, p.g)) || regionName(r, lang))}</p>
+          <h1 class="font-display balance pop" style="margin-top:8px;font-weight:300;font-size:clamp(2.4rem,8vw,6.4rem);line-height:1.1;letter-spacing:-.02em;">${esc(placeName(p, lang))}</h1>
           <p id="dt-sub" style="margin-top:10px;max-width:640px;font-size:1.05rem;color:rgba(255,255,255,.9);"></p>
         </div>
       </section>
@@ -86,8 +88,8 @@ function renderPage() {
         </div>
 
         <aside class="detail-aside" aria-label="${esc(t("detail.quick"))}">
-          <div>
-            <h2 class="eyebrow" style="border-bottom:1px solid var(--ink);padding-bottom:8px;">${esc(t("detail.quick"))}</h2>
+          <div class="deep-panel on-dark">
+            <h2 class="eyebrow pop">${esc(t("detail.quick"))}</h2>
             <dl id="dt-quick" style="margin-top:12px;display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:.88rem;">
               <dt class="text-mute">${esc(t("region"))}</dt>
               <dd><a href="./vung-dat.html?r=${encodeURIComponent(r.id)}">${esc(regionName(r, lang))}</a></dd>
@@ -140,6 +142,7 @@ function renderPage() {
       ${creditsBlockHtml()}
     </article>
   `;
+  wirePanoramas(root);
   wireCreditsBlock(root);
 
   // Wire buttons
@@ -166,7 +169,7 @@ function renderPage() {
       maxNativeZoom: 16,
       maxZoom: 17,
     }).addTo(miniMap);
-    window.L.circleMarker([p.lat, p.lng], { radius: 8, color: "#fff", weight: 2, fillColor: r.theme[1] || "#a8412a", fillOpacity: 0.95 })
+    window.L.circleMarker([p.lat, p.lng], { radius: 8, color: r.theme[0], weight: 3, fillColor: r.theme[1], fillOpacity: 0.95 })
       .addTo(miniMap)
       .bindPopup(`<strong>${esc(placeName(p, lang))}</strong>`);
   }
@@ -176,7 +179,7 @@ function renderPage() {
   if (heroBg && !isReducedMotion()) {
     window.addEventListener("scroll", () => {
       const y = Math.min(window.scrollY, 600);
-      heroBg.style.transform = `translate3d(0, ${(y * 0.16).toFixed(1)}px, 0) scale(${(1.02 + y * 0.0002).toFixed(3)})`;
+      heroBg.style.transform = `translate3d(0, ${(y * 0.16).toFixed(1)}px, 0)`;
     }, { passive: true });
   }
 
@@ -215,7 +218,7 @@ function renderPage() {
         <section style="margin-top:42px;">
           <h2 class="eyebrow" style="border-bottom:1px solid var(--ink);padding-bottom:8px;">${esc(t("detail.exp"))}</h2>
           <ol style="margin-top:18px;display:flex;flex-direction:column;gap:16px;">
-            ${full.experiences.map((e, i) => `<li class="reveal" style="display:grid;grid-template-columns:2.4rem 1fr;gap:12px;"><span class="font-display text-seal" style="font-size:1.9rem;line-height:1;">${i + 1}</span><span style="font-size:1.04rem;">${esc(tx(e, full, lang))}</span></li>`).join("")}
+            ${full.experiences.map((e, i) => `<li class="reveal" style="display:grid;grid-template-columns:2.4rem 1fr;gap:12px;"><span class="font-display num-pop num-pop--sm">${i + 1}</span><span style="font-size:1.04rem;">${esc(tx(e, full, lang))}</span></li>`).join("")}
           </ol>
         </section>` : ""}
 
@@ -234,7 +237,7 @@ function renderPage() {
         <section style="margin-top:42px;">
           <h2 class="eyebrow" style="border-bottom:1px solid var(--ink);padding-bottom:8px;">${esc(t("detail.facts"))}</h2>
           <ul style="margin-top:14px;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));">
-            ${full.facts.map((f) => `<li style="border-left:2px solid var(--line);padding-left:12px;font-size:.94rem;">${esc(tx(f, full, lang))}</li>`).join("")}
+            ${full.facts.map((f) => `<li class="fact-card">${esc(tx(f, full, lang))}</li>`).join("")}
           </ul>
         </section>` : ""}
 

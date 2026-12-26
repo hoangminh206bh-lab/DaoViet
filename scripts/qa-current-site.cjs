@@ -308,6 +308,33 @@ for (const viewport of [PHONE, DESKTOP]) for (const lang of ['vi', 'en', 'zh', '
   }, { viewport });
 }
 
+test('Mỗi vùng có bộ 2 màu trầm + 1 màu nổi, chữ đủ tương phản', async (page) => {
+  const regions = require('../data/regions.json');
+  const lum = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255)
+    .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0);
+  const ratio = (a, b) => (Math.max(lum(a), lum(b)) + 0.05) / (Math.min(lum(a), lum(b)) + 0.05);
+  for (const { id, theme: [deep, pop, soft] } of regions) {
+    assert.ok(ratio(deep, pop) >= 4.5, `${id}: màu nổi khó đọc trên nền đậm`);
+    assert.ok(ratio(deep, soft) >= 7, `${id}: chữ khó đọc trên nền nhạt`);
+  }
+  await open(page, 'vung-dat.html?r=ha-long', '.stage__title');
+  const want = regions.find((r) => r.id === 'ha-long').theme[1];
+  assert.equal(await page.evaluate(() => document.documentElement.style.getPropertyValue('--c-pop')), want);
+});
+
+test('Ảnh toàn cảnh giữ đúng tỉ lệ và chỉ lấp vừa khung, không phóng to thêm', async (page) => {
+  for (const [path, sel] of [['index.html', '.hero__slide.is-active img'], ['vung-dat.html?r=ha-long', '.stage__main-img'], ['dia-danh.html?id=vinh-ha-long', '#dt-hero-bg img']]) {
+    await open(page, path, sel);
+    await page.waitForSelector(`${sel}:is(.pano-x, .pano-y)`);
+    const m = await page.$eval(sel, (i) => {
+      const r = i.getBoundingClientRect(), f = i.parentElement;
+      return { ratio: r.width / r.height, natural: i.naturalWidth / i.naturalHeight, fit: Math.min(r.width / f.clientWidth, r.height / f.clientHeight) };
+    });
+    assert.ok(Math.abs(m.ratio - m.natural) < 0.02, `${path}: ảnh bị méo`);
+    assert.ok(m.fit > 0.99 && m.fit < 1.01, `${path}: ảnh bị phóng to hoặc hở khung`);
+  }
+});
+
 (async () => {
   const browser = await chromium.launch();
   let failed = 0;
