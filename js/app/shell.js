@@ -1,6 +1,7 @@
 // Dạo Việt — Shared Page Shell (Header, Footer, SelectionDock, Icons, Reveal, Lightbox)
 import { LANGS, PLACES, REGIONS, esc, ticketParts, tx, loadCredits, placeById, placeName, tFor } from "./data.js";
 import { basketStore, favStore, importToPlan, isReducedMotion, langStore, motionStore, planStore, plannedIds, takeLegacyQueue, toggleIn } from "./store.js";
+import { setupSearch } from "./search.js";
 
 const ICON_PATHS = {
   arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
@@ -301,6 +302,7 @@ export function wireCreditsBlock(root, extraIds = []) {
 export function initShell(opts = {}) {
   const { active = "", overlay = false, hideDock = false, onLangChange } = opts;
   setupDelegation();
+  setupSearch();
   syncMotionClass();
   const fromLegacy = takeLegacyQueue();
   if (fromLegacy.length) basketStore.set((prev) => [...new Set([...prev, ...fromLegacy])]);
@@ -382,6 +384,7 @@ export function initShell(opts = {}) {
           ${links.map((l) => `<a href="${l.href}" class="nav-link${active === l.id ? " is-active" : ""}">${esc(l.label)}${l.badge ? `<span class="nav-badge">${l.badge}</span>` : ""}</a>`).join("")}
         </nav>
         <div class="header-actions">
+          <button type="button" class="search-btn" data-dv-search aria-haspopup="dialog" aria-label="${esc(t("search"))}" title="${esc(t("search"))}">${icon("search", 21)}</button>
           <button type="button" id="dv-motion-btn" class="motion-toggle" aria-pressed="${reduced}" title="${esc(reduced ? t("motion.on") : t("motion.reduce"))}">${esc(t("motion.reduce"))}</button>
           <label class="sr-only" for="dv-lang-sel">${esc(t("nav.lang"))}</label>
           <select id="dv-lang-sel" class="lang-select">

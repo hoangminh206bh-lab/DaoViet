@@ -217,6 +217,15 @@ export function matchPlace(p, query, lang) {
   return q.split(" ").every((w) => h.all.includes(` ${w}`) || (w.length >= 4 && h.tight.includes(w))) ? 1 : 0;
 }
 
+/** Vùng có tên (hoặc tên gọi khác) khớp từ khóa. */
+export function matchRegion(r, query, lang) {
+  const q = words(query);
+  if (!q) return false;
+  const hay = words(`${r.name} ${regionName(r, lang)} ${regionName(r, "en")} ${REGION_ALIASES[r.id] || ""}`);
+  const tight = q.replaceAll(" ", "");
+  return ` ${hay}`.includes(` ${q}`) || (tight.length >= 4 && hay.replaceAll(" ", "").includes(tight));
+}
+
 const placeCache = new Map();
 export function loadPlace(id) {
   let p = placeCache.get(id);

@@ -134,6 +134,8 @@ export const DICT = {
   "explore.k": ["Khám phá", "Explore", "探索", "탐색", "探す"],
   "explore.title": ["Tìm một nơi để dừng chân", "Find a place to stop", "找一个驻足之处", "머물 곳을 찾아보세요", "立ち止まる場所を探す"],
   "explore.sub": ["{p} địa danh thuộc {r} vùng. Tìm theo tên, lọc theo vùng, sở thích hoặc mùa đẹp.", "{p} places in {r} regions. Search by name, or filter by region, interest or season.", "{r} 个地区共 {p} 个地点。可按名称搜索，按地区、兴趣或季节筛选。", "{r}개 지역의 {p}곳. 이름 검색, 지역·관심사·계절 필터.", "{r} 地域 {p} か所。名前検索、地域・興味・季節で絞り込み。"],
+  "search.all": ["Xem cả {n} kết quả", "See all {n} results", "查看全部 {n} 个结果", "결과 {n}개 모두 보기", "{n}件すべて見る"],
+  "search.none": ["Chưa thấy nơi nào khớp. Thử tên khác nhé.", "Nothing matches that. Try another name.", "没有找到，请换个名称试试。", "일치하는 곳이 없습니다. 다른 이름으로 찾아보세요.", "見つかりませんでした。別の名前でお試しください。"],
   "search.ph": ["Tên địa danh, vùng…", "Place or region", "地点或地区名称…", "장소·지역 이름…", "スポット名・地域名…"],
   "filters": ["Bộ lọc", "Filters", "筛选", "필터", "フィルター"],
   "view": ["Kiểu xem", "View", "视图", "보기", "表示"],

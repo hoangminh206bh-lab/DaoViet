@@ -335,6 +335,21 @@ test('Ảnh toàn cảnh giữ đúng tỉ lệ và chỉ lấp vừa khung, kh�
   }
 });
 
+test('Tìm nhanh từ trang địa danh: gõ không dấu, Enter mở đúng nơi, Esc và phím / hoạt động', async (page) => {
+  await open(page, 'dia-danh.html?id=thunglungtinhyeu', '[data-dv-search]');
+  await page.click('[data-dv-search]');
+  await page.fill('#dv-search input', 'sapa');
+  assert.match(await page.locator('#dv-search [role=option]').first().innerText(), /Sa Pa/);
+  await page.fill('#dv-search input', 'zzzz');
+  assert.equal(await page.locator('#dv-search [role=option]').count(), 0);
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('#dv-search[open]').count(), 0);
+  await page.keyboard.press('/');
+  await page.fill('#dv-search input', 'hon bay canh');
+  await page.keyboard.press('Enter');
+  await page.waitForURL(/dia-danh\.html\?id=hon-bay-canh/);
+}, { viewport: PHONE });
+
 (async () => {
   const browser = await chromium.launch();
   let failed = 0;
