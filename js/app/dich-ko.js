@@ -1809,8 +1809,6 @@ export default {
 "Chú ý cờ cảnh báo sóng khi biển động.": "",
 "Bãi biển Nha Trang cong dài nhìn từ trên cao, nước xanh ngọc, hàng cây và phố sát bên": "",
 "Bãi biển Nha Trang nhìn từ trên cao.": "",
-"Ảnh Biển Trần Phú": "",
-"Bãi biển Nha Trang lúc chiều muộn.": "",
 
 // ========== Đà Lạt = 달랏 ==========
 "Sương sớm, rừng thông và những buổi chiều se lạnh": "",
