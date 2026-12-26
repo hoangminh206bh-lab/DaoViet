@@ -1,5 +1,5 @@
 // Dạo Việt — Shared Page Shell (Header, Footer, SelectionDock, Icons, Reveal, Lightbox)
-import { LANGS, PLACES, REGIONS, esc, loadCredits, placeById, placeName, tFor } from "./data.js";
+import { LANGS, PLACES, REGIONS, esc, ticketParts, tx, loadCredits, placeById, placeName, tFor } from "./data.js";
 import { basketStore, favStore, importToPlan, isReducedMotion, langStore, motionStore, planStore, plannedIds, takeLegacyQueue, toggleIn } from "./store.js";
 
 const ICON_PATHS = {
@@ -531,4 +531,19 @@ export function initShell(opts = {}) {
   });
 
   return { renderHeader, renderFooter, renderDock };
+}
+
+/** Hai hàng vé và giờ mở cho mọi khung thông tin; thiếu cả hai thì gộp còn một hàng. */
+export function ticketHoursHtml(full, lang) {
+  const tk = full.ticket;
+  if (!tk && !full.hours) {
+    return `<dt class="text-mute">${esc(t("ticket.hours"))}</dt><dd>${esc(t("ticket.hours.na"))}</dd>`;
+  }
+  let ticket = esc(t("na"));
+  if (tk) {
+    const p = ticketParts(tk, full, lang);
+    ticket = `${tk.unverified ? `<span class="tag-unverified">${esc(t("unverified"))}</span> ` : ""}${p.amount ? `<strong>${esc(p.amount)}</strong> · ` : ""}${esc(p.text)}${p.basis ? `<span class="fact-basis">${esc(p.basis)}</span>` : ""}`;
+  }
+  return `<dt class="text-mute">${esc(t("ticket"))}</dt><dd>${ticket}</dd>
+    <dt class="text-mute">${esc(t("hours"))}</dt><dd>${esc(full.hours ? tx(full.hours, full, lang) : t("hours.na"))}</dd>`;
 }

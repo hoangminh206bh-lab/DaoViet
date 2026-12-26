@@ -26,7 +26,7 @@ const UI = {
     mapProse: "Chọn một chủ đề để làm nổi các điểm trên bản đồ, rồi tiếp tục câu chuyện. Các số chỉ thứ tự nội dung, không phải tuyến đường đề xuất.",
     themeGroupLabel: "Chọn góc khám phá",
     themeStart: "Bắt đầu khám phá",
-    mapFineprint: "Vị trí tham khảo từ catalog, chưa xác minh lối vào. Bản đồ không chỉ đường.",
+    mapFineprint: "Vị trí trên bản đồ là gần đúng, không dùng để chỉ đường.",
     mapSourceLink: "Nguồn địa hình",
     mapSvgLabel: "Vị trí tham khảo của 8 địa danh Vũng Tàu",
     viewDetail: "Xem chi tiết",
@@ -76,7 +76,7 @@ const UI = {
     mapProse: "Select a theme to highlight stops on the relief map, then follow the story. Numbers mark reading order, not a verified travel route.",
     themeGroupLabel: "Choose a perspective",
     themeStart: "Start reading",
-    mapFineprint: "Reference locations from the catalog, not verified entrances or turn-by-turn routes.",
+    mapFineprint: "Locations are approximate; do not use this map for directions.",
     mapSourceLink: "Terrain sources",
     mapSvgLabel: "Reference locations of eight Vung Tau landmarks",
     viewDetail: "View details",
@@ -126,7 +126,7 @@ const UI = {
     mapProse: "选择一个主题在地形图上高亮对应地点，再继续阅读。编号仅表示阅读顺序，并非推荐或核实路线。",
     themeGroupLabel: "选择探索视角",
     themeStart: "开始阅读",
-    mapFineprint: "位置引自景点资料库，并非已核实入口，地图不提供导航路线。",
+    mapFineprint: "地图位置为大致位置，请勿用于导航。",
     mapSourceLink: "地形图来源",
     mapSvgLabel: "头顿八处地标参考位置",
     viewDetail: "查看详情",
@@ -176,7 +176,7 @@ const UI = {
     mapProse: "주제를 선택해 지형도 위의 지점을 강조한 뒤 이야기를 이어가세요. 번호는 읽기 순서이며 검증된 이동 경로가 아닙니다.",
     themeGroupLabel: "탐방 시선 고르기",
     themeStart: "탐방 시작",
-    mapFineprint: "자료집 기준 참고 위치이며 출입구나 길 안내를 제공하지 않습니다.",
+    mapFineprint: "지도의 위치는 대략적이므로 길 안내용으로 쓰지 마세요.",
     mapSourceLink: "지형 출처",
     mapSvgLabel: "붕따우 8곳 참고 위치",
     viewDetail: "자세히 보기",
@@ -226,7 +226,7 @@ const UI = {
     mapProse: "テーマを選ぶと地形図上のスポットが際立ちます。番号は読み進める順序であり、検証済みの移動ルートではありません。",
     themeGroupLabel: "視点を選ぶ",
     themeStart: "読み始める",
-    mapFineprint: "資料に基づく参考位置であり、入口や経路案内を示すものではありません。",
+    mapFineprint: "地図上の位置はおおよそのもので、道案内には使えません。",
     mapSourceLink: "地形データの出典",
     mapSvgLabel: "ブンタウ8か所の参考位置",
     viewDetail: "詳細を見る",
@@ -289,7 +289,7 @@ const CHAPTERS = [
         title: "Ngọn đèn trên núi",
         place: "Hải đăng Vũng Tàu",
         prose: "Từ chân tháp nhìn lên, thân tháp trắng nổi bật trên nền trời. Rời tầm mắt khỏi ngọn đèn, sườn Núi Nhỏ mở ra những khoảng nhìn xuống thành phố biển.",
-        caption: "Hải đăng Vũng Tàu · Ảnh tư liệu 2012",
+        caption: "Hải đăng Vũng Tàu",
         alt: "Tháp trắng Hải đăng Vũng Tàu nhìn từ chân tháp; ảnh tư liệu năm 2012.",
       },
       en: {
@@ -298,7 +298,7 @@ const CHAPTERS = [
         title: "A beacon on the hill",
         place: "Vung Tau Lighthouse",
         prose: "Standing at the base, the white tower rises sharply against the sky. Looking away from the lantern, the slopes of Nho Mountain open onto views across the coastal city.",
-        caption: "Vung Tau Lighthouse · Archive photo 2012",
+        caption: "Vung Tau Lighthouse",
         alt: "White tower of Vung Tau Lighthouse seen from its base; archive photo from 2012.",
       },
       zh: {
@@ -307,7 +307,7 @@ const CHAPTERS = [
         title: "山巅灯塔",
         place: "头顿灯塔",
         prose: "从塔底仰望，白色塔身在天空映衬下格外醒目。移开目光，小山山坡向海滨城市铺展开层层视野。",
-        caption: "头顿灯塔 · 2012年资料照",
+        caption: "头顿灯塔",
         alt: "从塔底仰望头顿白色灯塔；2012年资料照片。",
       },
       ko: {
@@ -316,7 +316,7 @@ const CHAPTERS = [
         title: "산 위의 등불",
         place: "붕따우 등대",
         prose: "탑 아래에서 올려다보면 흰 탑신이 하늘 위로 선명히 솟아 있습니다. 시선을 돌리면 누이뇨 산비탈 너머로 해안 도시가 펼쳐집니다.",
-        caption: "붕따우 등대 · 2012년 자료 사진",
+        caption: "붕따우 등대",
         alt: "아래에서 올려다본 붕따우 흰 등대; 2012년 자료 사진.",
       },
       ja: {
@@ -325,7 +325,7 @@ const CHAPTERS = [
         title: "山の灯り",
         place: "ブンタウ灯台",
         prose: "塔の足元から見上げると、白い塔身が空にくっきりと浮かびます。視線を移せば、ヌイニョ山の斜面から海辺の街並みが開けます。",
-        caption: "ブンタウ灯台 · 2012年記録写真",
+        caption: "ブンタウ灯台",
         alt: "足元から見上げたブンタウ灯台の白い塔、2012年撮影。",
       },
     },
@@ -347,7 +347,7 @@ const CHAPTERS = [
         title: "Tượng Chúa Kitô Vua",
         place: "Đỉnh Núi Nhỏ · Vũng Tàu",
         prose: "Từ những bậc đá trên sườn núi, góc nhìn dần mở ra về phía biển. Đây cũng là nơi hành hương: hãy giữ yên tĩnh và xem nội quy trước khi lên tượng.",
-        caption: "Tượng Chúa Kitô Vua · Ảnh tư liệu 2013",
+        caption: "Tượng Chúa Kitô Vua",
         alt: "Tượng Chúa Kitô Vua giữa cây cỏ trên đồi.",
       },
       en: {
@@ -356,7 +356,7 @@ const CHAPTERS = [
         title: "Christ the King Statue",
         place: "Nho Mountain · Vung Tau",
         prose: "Stone steps climb the hillside as the view opens gradually toward the sea. This is also a pilgrimage site: keep quiet and check visitor guidelines before ascending.",
-        caption: "Christ the King Statue · Archive photo 2013",
+        caption: "Christ the King Statue",
         alt: "Christ the King Statue surrounded by greenery on the hill.",
       },
       zh: {
@@ -365,7 +365,7 @@ const CHAPTERS = [
         title: "耶稣君王像",
         place: "小山山顶 · 头顿",
         prose: "沿着山坡石阶向上，面朝大海的视野逐渐开阔。此处亦为朝圣地，请保持安静并在登顶前留意参观规定。",
-        caption: "耶稣君王像 · 2013年资料照",
+        caption: "耶稣君王像",
         alt: "小山草木间的耶稣君王像。",
       },
       ko: {
@@ -374,7 +374,7 @@ const CHAPTERS = [
         title: "그리스도 왕 상",
         place: "누이뇨 산 · 붕따우",
         prose: "산비탈의 돌계단을 오를수록 바다를 향한 시야가 넓어집니다. 순례지이기도 하니 조용히 머물고 오르기 전 관람 규정을 확인하세요.",
-        caption: "그리스도 왕 상 · 2013년 자료 사진",
+        caption: "그리스도 왕 상",
         alt: "언덕의 수풀 사이에 선 그리스도 왕 상.",
       },
       ja: {
@@ -383,7 +383,7 @@ const CHAPTERS = [
         title: "キリスト王像",
         place: "ヌイニョ山 · ブンタウ",
         prose: "斜面の石段を登るにつれて海への視界が開けます。巡礼の場でもあるため、静かに過ごし、上る前に見学の決まりを確認してください。",
-        caption: "キリスト王像 · 2013年記録写真",
+        caption: "キリスト王像",
         alt: "丘の緑の中に立つキリスト王像。",
       },
     },
@@ -405,7 +405,7 @@ const CHAPTERS = [
         title: "Mũi Nghinh Phong",
         place: "Mũi đá phía nam bán đảo",
         prose: "Tầm nhìn mở ra theo đường bờ: đất nhô về phía biển, sóng trắng đứt thành từng vệt trên dải đá. Đây là lúc nhìn đường nét của bờ, không chỉ nhìn ra chân trời.",
-        caption: "Mũi Nghinh Phong · Ảnh tư liệu 2026",
+        caption: "Mũi Nghinh Phong",
         alt: "Đường bờ đá và bãi cát dưới chân Mũi Nghinh Phong nhìn từ trên cao.",
       },
       en: {
@@ -414,7 +414,7 @@ const CHAPTERS = [
         title: "Nghinh Phong Cape",
         place: "Southern rocky headland",
         prose: "The view follows the coastline: rock juts into the water and white surf breaks in ribbons across the boulders. Look at the shape of the shore, not only the horizon.",
-        caption: "Nghinh Phong Cape · Archive photo 2026",
+        caption: "Nghinh Phong Cape",
         alt: "Rocky shoreline and sandy cove below Nghinh Phong Cape seen from above.",
       },
       zh: {
@@ -423,7 +423,7 @@ const CHAPTERS = [
         title: "迎风海角",
         place: "半岛南端岩角",
         prose: "视野沿海岸展开：陆地探向海面，白色浪花在礁石带间碎成条纹。在这里不仅望向地平线，更能读出岸线的轮廓。",
-        caption: "迎风海角 · 2026年资料照",
+        caption: "迎风海角",
         alt: "从高处俯瞰迎风海角脚下的礁石岸线与沙滩。",
       },
       ko: {
@@ -432,7 +432,7 @@ const CHAPTERS = [
         title: "응인퐁 곶",
         place: "반도 남단의 바위 곶",
         prose: "시야가 해안선을 따라 열립니다. 땅이 바다로 뻗고 흰 파도가 바위띠 위로 부서집니다. 수평선뿐 아니라 해안의 윤곽을 바라보는 순간입니다.",
-        caption: "응인퐁 곶 · 2026년 자료 사진",
+        caption: "응인퐁 곶",
         alt: "위에서 내려다본 응인퐁 곶 아래의 바위 해안과 모래사장.",
       },
       ja: {
@@ -441,7 +441,7 @@ const CHAPTERS = [
         title: "ギンフォン岬",
         place: "半島南端の岩岬",
         prose: "視界が海岸線に沿って開きます。陸が海へ突き出し、白波が岩場に筋を描きます。水平線だけでなく、岸の輪郭そのものを眺める場所です。",
-        caption: "ギンフォン岬 · 2026年記録写真",
+        caption: "ギンフォン岬",
         alt: "上空から見たギンフォン岬の岩場と砂浜。",
       },
     },
@@ -463,7 +463,7 @@ const CHAPTERS = [
         title: "Bãi Sau",
         place: "Bờ biển Thùy Vân",
         prose: "Ở phía biển mở, bãi cát và những mỏm đá gần Hòn Bà tạo nên hai nhịp rất khác nhau. Ảnh tư liệu ghi lại một góc bờ trước đợt chỉnh trang Thùy Vân; xem thông tin điểm đến trước khi ghé.",
-        caption: "Bãi Sau · Ảnh tư liệu 2023",
+        caption: "Bãi Sau",
         alt: "Bờ biển Bãi Sau gần Hòn Bà, Vũng Tàu.",
       },
       en: {
@@ -472,7 +472,7 @@ const CHAPTERS = [
         title: "Back Beach (Bãi Sau)",
         place: "Thuy Van shoreline",
         prose: "Facing the open eastern water, the sandy stretch and rocky outcrops near Hon Ba create two contrasting rhythms. This 2023 archive photo predates the Thuy Van waterfront renewal; check current conditions before visiting.",
-        caption: "Back Beach · Archive photo 2023",
+        caption: "Back Beach",
         alt: "Back Beach shoreline near Hon Ba in Vung Tau.",
       },
       zh: {
@@ -481,7 +481,7 @@ const CHAPTERS = [
         title: "后滩",
         place: "垂云海岸",
         prose: "面向东侧开阔海域，长滩细沙与婆岛附近的礁石形成两种截然不同的节奏。资料照摄于垂云海滨整修前，出行前请查看最新信息。",
-        caption: "后滩 · 2023年资料照",
+        caption: "后滩",
         alt: "头顿婆岛附近的后滩海岸。",
       },
       ko: {
@@ -490,7 +490,7 @@ const CHAPTERS = [
         title: "백 비치 (바이사우)",
         place: "투이번 해안",
         prose: "열린 동쪽 바다를 마주한 모래사장과 혼바 인근 바위 지대가 서로 다른 리듬을 만듭니다. 2023년 자료 사진은 투이번 해변 정비 이전의 모습입니다.",
-        caption: "백 비치 · 2023년 자료 사진",
+        caption: "백 비치",
         alt: "붕따우 혼바 인근 백 비치 해안.",
       },
       ja: {
@@ -499,7 +499,7 @@ const CHAPTERS = [
         title: "バックビーチ（バイサウ）",
         place: "トゥイヴァン海岸",
         prose: "東の開けた海に向かい、砂浜とホンバー付近の岩場が異なる表情を見せます。2023年の記録写真はトゥイヴァン通り整備前の様子です。",
-        caption: "バックビーチ · 2023年記録写真",
+        caption: "バックビーチ",
         alt: "ブンタウのホンバー付近のバックビーチ海岸。",
       },
     },
@@ -521,7 +521,7 @@ const CHAPTERS = [
         title: "Tháp và Quảng trường Tam Thắng",
         place: "Quảng trường ven Bãi Sau",
         prose: "Những trụ trắng của Tháp Tam Thắng đứng giữa không gian quảng trường. Nhìn từ phía phố rồi từ phía biển sẽ thấy dáng công trình thay đổi theo góc nhìn.",
-        caption: "Tháp và Quảng trường Tam Thắng · Ảnh tư liệu 2026",
+        caption: "Tháp và Quảng trường Tam Thắng",
         alt: "Tháp Tam Thắng nhìn từ phía quảng trường Vũng Tàu.",
       },
       en: {
@@ -530,7 +530,7 @@ const CHAPTERS = [
         title: "Tam Thang Tower & Square",
         place: "Waterfront plaza at Back Beach",
         prose: "The white columns of Tam Thang Tower anchor the open square. View it from the street side and then from the ocean side to see how its silhouette shifts.",
-        caption: "Tam Thang Tower & Square · Archive photo 2026",
+        caption: "Tam Thang Tower & Square",
         alt: "Tam Thang Tower viewed from the public square in Vung Tau.",
       },
       zh: {
@@ -539,7 +539,7 @@ const CHAPTERS = [
         title: "三胜塔与广场",
         place: "后滩海滨广场",
         prose: "三胜塔的白色立柱伫立于开阔广场中央。先从街道一侧看，再绕到海边回望，建筑轮廓会随视角变换。",
-        caption: "三胜塔与广场 · 2026年资料照",
+        caption: "三胜塔与广场",
         alt: "从头顿广场一侧拍摄的三胜塔。",
       },
       ko: {
@@ -548,7 +548,7 @@ const CHAPTERS = [
         title: "땀탕 탑과 광장",
         place: "백 비치 해변 광장",
         prose: "땀탕 탑의 흰 기둥들이 넓은 광장 한가운데 서 있습니다. 거리 쪽과 바다 쪽에서 번갈아 바라보면 건축의 윤곽이 다르게 보입니다.",
-        caption: "땀탕 탑과 광장 · 2026년 자료 사진",
+        caption: "땀탕 탑과 광장",
         alt: "붕따우 광장 쪽에서 바라본 땀탕 탑.",
       },
       ja: {
@@ -557,7 +557,7 @@ const CHAPTERS = [
         title: "タムタン塔と広場",
         place: "バックビーチ海辺広場",
         prose: "タムタン塔の白い柱が広々とした広場に立ちます。街側からと海側から見比べると、角度によって造形が変化して見えます。",
-        caption: "タムタン塔と広場 · 2026年記録写真",
+        caption: "タムタン塔と広場",
         alt: "ブンタウの広場から見たタムタン塔。",
       },
     },
@@ -579,7 +579,7 @@ const CHAPTERS = [
         title: "Đình thần Thắng Tam",
         place: "Không gian tín ngưỡng ven biển",
         prose: "Qua sân và những mái ngói, câu chuyện của cư dân làng biển hiện ra qua không gian tín ngưỡng. Đây là nơi thờ tự đang hoạt động; ghé với sự tôn trọng và giữ yên tĩnh.",
-        caption: "Đình thần Thắng Tam · Ảnh tư liệu 2016",
+        caption: "Đình thần Thắng Tam",
         alt: "Sân và ngôi Tiền Hiền của Đình Thắng Tam, mái ngói đỏ và tượng sư đá, ảnh chụp năm 2016.",
       },
       en: {
@@ -588,7 +588,7 @@ const CHAPTERS = [
         title: "Thang Tam Communal House",
         place: "Active coastal worship space",
         prose: "Across the courtyard and tiled roofs, the story of early coastal villagers lives on in local worship. This is an active shrine: visit quietly and respectfully.",
-        caption: "Thang Tam Communal House · Archive photo 2016",
+        caption: "Thang Tam Communal House",
         alt: "Courtyard and Tien Hien hall of Thang Tam Communal House with red tile roofs, photographed in 2016.",
       },
       zh: {
@@ -597,7 +597,7 @@ const CHAPTERS = [
         title: "胜三神亭",
         place: "海滨信仰空间",
         prose: "穿过庭院与红瓦飞檐，海滨渔村先民的故事在祭祀空间中延续。此地仍在进行日常祭祀活动，到访请保持安静与尊重。",
-        caption: "胜三神亭 · 2016年资料照",
+        caption: "胜三神亭",
         alt: "胜三神亭庭院、红瓦殿宇与石狮，2016年拍摄。",
       },
       ko: {
@@ -606,7 +606,7 @@ const CHAPTERS = [
         title: "탕땀 신사당",
         place: "해안 신앙 공간",
         prose: "마당과 기와지붕을 지나면 어촌 공동체의 이야기가 신앙 공간 속에 살아 있습니다. 지금도 제례가 이어지는 곳이니 경건하고 조용히 방문하세요.",
-        caption: "탕땀 신사당 · 2016년 자료 사진",
+        caption: "탕땀 신사당",
         alt: "붉은 기와지붕과 마당이 있는 탕땀 사당, 2016년 촬영.",
       },
       ja: {
@@ -615,7 +615,7 @@ const CHAPTERS = [
         title: "タンタム共同廟",
         place: "海辺の信仰空間",
         prose: "中庭と瓦屋根の奥に、漁村に暮らした人々の物語が信仰のかたちとして残ります。現在も祈りが捧げられる場なので、静かに敬意をもって訪れましょう。",
-        caption: "タンタム共同廟 · 2016年記録写真",
+        caption: "タンタム共同廟",
         alt: "赤い瓦屋根と中庭が見えるタンタム共同廟、2016年撮影。",
       },
     },
@@ -637,7 +637,7 @@ const CHAPTERS = [
         title: "Bãi Trước",
         place: "Vịnh Bãi Trước nhìn từ Núi Lớn",
         prose: "Nhìn từ Núi Lớn, bờ vịnh ôm sát những dãy phố và thuyền neo. Bức ảnh năm 2022 là một lát cắt của ký ức bờ biển, không phải thông báo hiện trạng công viên.",
-        caption: "Bãi Trước · Ảnh tư liệu 2022",
+        caption: "Bãi Trước",
         alt: "Vịnh Bãi Trước nhìn từ Núi Lớn, Vũng Tàu.",
       },
       en: {
@@ -646,7 +646,7 @@ const CHAPTERS = [
         title: "Front Beach (Bãi Trước)",
         place: "Sheltered bay below Lon Mountain",
         prose: "Seen from Lon Mountain, the curved bay hugs city blocks and moored boats. This 2022 archive photograph captures a moment of the shoreline rather than current park conditions.",
-        caption: "Front Beach · Archive photo 2022",
+        caption: "Front Beach",
         alt: "Front Beach bay seen from Lon Mountain in Vung Tau.",
       },
       zh: {
@@ -655,7 +655,7 @@ const CHAPTERS = [
         title: "前滩",
         place: "从大山俯瞰前滩湾",
         prose: "从大山俯瞰，海湾轻柔环抱着街区与停泊的渔船。这张2022年的照片是海岸记忆的切片，并不代表公园最新现况。",
-        caption: "前滩 · 2022年资料照",
+        caption: "前滩",
         alt: "从大山俯瞰头顿前滩海湾。",
       },
       ko: {
@@ -664,7 +664,7 @@ const CHAPTERS = [
         title: "프론트 비치 (바이쯔억)",
         place: "누이런 산에서 바라본 만",
         prose: "누이런 산에서 내려다보면 만이 거리와 정박한 배들을 감싸고 있습니다. 2022년 사진은 해안 기억의 한 단면이며 현재 공원 상태를 뜻하지 않습니다.",
-        caption: "프론트 비치 · 2022년 자료 사진",
+        caption: "프론트 비치",
         alt: "누이런 산에서 바라본 붕따우 프론트 비치 만.",
       },
       ja: {
@@ -673,7 +673,7 @@ const CHAPTERS = [
         title: "フロントビーチ（バイチュオック）",
         place: "ヌイロン山から望む湾",
         prose: "ヌイロン山から見下ろすと、湾が街並みと停泊する船をやさしく抱えています。2022年の記録写真は海辺の記憶の一断面であり、現在の公園状況を示すものではありません。",
-        caption: "フロントビーチ · 2022年記録写真",
+        caption: "フロントビーチ",
         alt: "ヌイロン山から望むブンタウのフロントビーチ湾。",
       },
     },
@@ -695,7 +695,7 @@ const CHAPTERS = [
         title: "Bạch Dinh",
         place: "Villa Blanche · Sườn Núi Lớn",
         prose: "Ở sườn Núi Lớn, nhịp khám phá chậm lại. Từ sân trước, có thể thấy hàng cửa vòm, lan can và các mặt của biệt thự trắng. Vịnh Bãi Trước nằm về phía dưới sườn đồi.",
-        caption: "Bạch Dinh · Ảnh tư liệu 2013",
+        caption: "Bạch Dinh",
         alt: "Mặt tiền Bạch Dinh ba tầng với cửa vòm và lan can, ảnh chụp năm 2013.",
       },
       en: {
@@ -704,7 +704,7 @@ const CHAPTERS = [
         title: "White Palace (Bạch Dinh)",
         place: "Villa Blanche · Lon Mountain slope",
         prose: "On the slope of Lon Mountain, the pace slows down. From the forecourt, take in the arched windows, balustrades and proportions of the white villa overlooking Front Beach below.",
-        caption: "White Palace (Bạch Dinh) · Archive photo 2013",
+        caption: "White Palace (Bạch Dinh)",
         alt: "Three-storey facade of White Palace with arched windows and balustrades, photographed in 2013.",
       },
       zh: {
@@ -713,7 +713,7 @@ const CHAPTERS = [
         title: "白宫（Villa Blanche）",
         place: "大山山坡历史别墅",
         prose: "在大山山坡上，脚步自然放慢。站在前院可以细看白色别墅的拱形窗、栏杆与立面，山坡下方即是前滩海湾。",
-        caption: "白宫 · 2013年资料照",
+        caption: "白宫",
         alt: "带拱窗与栏杆的三层白宫正面，2013年拍摄。",
       },
       ko: {
@@ -722,7 +722,7 @@ const CHAPTERS = [
         title: "백궁 (빌라 블랑슈)",
         place: "누이런 산비탈 별장",
         prose: "누이런 산비탈에 이르면 걸음이 느려집니다. 앞뜰에서 흰 별장의 아치 창과 난간을 바라보면 언덕 아래로 프론트 비치 만이 펼쳐집니다.",
-        caption: "백궁 · 2013년 자료 사진",
+        caption: "백궁",
         alt: "아치 창과 난간이 있는 백궁 3층 정면, 2013년 촬영.",
       },
       ja: {
@@ -731,7 +731,7 @@ const CHAPTERS = [
         title: "白宮（ヴィラ・ブランシュ）",
         place: "ヌイロン山腹の洋館",
         prose: "ヌイロン山の斜面では歩みがゆっくりになります。前庭から白い洋館のアーチ窓と手すりを眺めれば、丘の下にはフロントビーチの湾が広がります。",
-        caption: "白宮 · 2013年記録写真",
+        caption: "白宮",
         alt: "アーチ窓と手すりをもつ白宮の3階建て正面、2013年撮影。",
       },
     },
@@ -778,7 +778,7 @@ function render() {
   const u = UI[lang] || UI.vi;
   document.title = u.docTitle;
   const skip = document.querySelector(".skip-link");
-  if (skip) skip.textContent = t("skip");
+  if (skip) skip.textContent = t("nav.skip");
 
   const visibleIds = new Set(THEME_IDS[currentTheme]);
   const activeThemeCopy = u.themes[currentTheme];

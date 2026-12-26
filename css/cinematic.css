@@ -1577,3 +1577,7 @@ body.is-themed {
 @media print { .page-head { background: none; border: 0; } .page-head, .page-head * { color: #000 !important; } }
 .coastal-map-frame a:is(:hover, .is-active) .coastal-pin-num { fill: #fff; }
 .site-footer .text-seal { color: var(--c-pop); }
+
+/* Nhãn "chưa kiểm chứng" và căn cứ giá vé trong khung thông tin */
+.tag-unverified { display: inline-block; background: #fef3c7; color: #78350f; padding: 1px 7px; border-radius: 6px; font-size: .78rem; }
+.fact-basis { display: block; margin-top: 3px; font-size: .78rem; opacity: .72; }

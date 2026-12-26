@@ -1,12 +1,12 @@
 // Dạo Việt — Region Panorama Stage & Story Controller (Pure Vanilla ES Module)
 import {
-  PLACES, REGIONS, esc, fmtMoney, groupName, hero, loadCoreData, loadPlace, monthName,
+  PLACES, REGIONS, esc, groupName, hero, loadCoreData, loadPlace, monthName,
   placeById, placeName, placeShort, placesOfRegion, regionBest, regionById,
   regionEn, regionHero, regionIndex, regionName, regionTagline, shortIsOriginal,
   thumb, tx,
 } from "./data.js";
 import { isReducedMotion, journeyPos, langStore, toggleIn, visitedStore } from "./store.js";
-import { creditsBlockHtml, favBtnHtml, icon, imgHtml, initShell, showLoadError, observeReveals, selectBtnHtml, setTheme, t, wireCreditsBlock, wirePanoramas } from "./shell.js";
+import { creditsBlockHtml, favBtnHtml, icon, imgHtml, initShell, showLoadError, observeReveals, selectBtnHtml, setTheme, t, wireCreditsBlock, wirePanoramas, ticketHoursHtml } from "./shell.js";
 
 const OPTIONAL_TOURS = {
   "ha-giang": [{ href: "./ha-giang-3d.html", key: "region.open3d" }],
@@ -174,7 +174,7 @@ function renderPage() {
                 </div>
               </div>
               <div class="place-card__body">
-                <p class="eyebrow text-seal" style="font-size:.66rem;">${esc(groupName(p.r, p.g) || regionName(r, lang))}</p>
+                <p class="eyebrow text-seal" style="font-size:.66rem;">${esc(groupName(p.r, p.g, lang) || regionName(r, lang))}</p>
                 <a href="./dia-danh.html?id=${encodeURIComponent(p.id)}" class="place-card__title" style="margin-top:4px;">${esc(placeName(p, lang))}</a>
                 <p class="text-ink-2" style="margin-top:6px;font-size:.86rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${esc(placeShort(p, lang))}</p>
               </div>
@@ -223,7 +223,7 @@ function renderPage() {
     drawerEl.innerHTML = `
       <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);">
         <div style="min-width:0;">
-          <p class="eyebrow text-seal">${esc(place ? (groupName(place.r, place.g) || regionName(r, lang)) : t("macro." + r.macro))}</p>
+          <p class="eyebrow text-seal">${esc(place ? (groupName(place.r, place.g, lang) || regionName(r, lang)) : t("macro." + r.macro))}</p>
           <h2 class="font-display" style="font-size:1.5rem;line-height:1.2;">${esc(place ? placeName(place, lang) : regionName(r, lang))}</h2>
         </div>
         <button type="button" id="st-drawer-close" class="icon-btn" aria-label="${esc(t("close"))}">${icon("close", 20)}</button>
@@ -250,15 +250,13 @@ function renderPage() {
       loadPlace(place.id).then((full) => {
         const body = document.getElementById("st-drawer-body");
         if (!body) return;
-        const tk = full.ticket;
         body.innerHTML = `
           <p>${esc(tx(full.intro, full, lang))}</p>
           ${full.experiences?.[0] ? `<p style="margin-top:12px;border-left:2px solid var(--seal);padding-left:12px;color:var(--ink-2);">${esc(tx(full.experiences[0], full, lang))}</p>` : ""}
           <dl style="margin-top:14px;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:.86rem;">
             <dt class="text-mute">${esc(t("duration"))}</dt>
             <dd>${esc(full.durationMin ? `${full.durationMin} ${t("min")}${full.durationEst ? ` (${t("estimate")})` : ""}` : t("na"))}</dd>
-            <dt class="text-mute">${esc(t("ticket"))}</dt>
-            <dd>${esc(tk ? (tk.amount && !tk.unverified ? fmtMoney(tk.amount, lang) + " — " : "") + (tk.unverified ? t("unverified") + ": " : "") + tx(tk.text, full, lang) : t("na"))}</dd>
+      ${ticketHoursHtml(full, lang)}
           </dl>
           ${lang !== "vi" && shortIsOriginal(place, lang) && !full.trMap ? `<p class="text-mute" style="margin-top:10px;font-size:.76rem;">${esc(t("content.vi.only"))}</p>` : ""}
         `;
@@ -300,7 +298,7 @@ function renderPage() {
     noImgEl.style.display = noImg ? "block" : "none";
 
     kickerEl.textContent = place
-      ? `${String(places.indexOf(place) + 1).padStart(2, "0")} / ${String(places.length).padStart(2, "0")} · ${groupName(place.r, place.g) || regionName(r, lang)}`
+      ? `${String(places.indexOf(place) + 1).padStart(2, "0")} / ${String(places.length).padStart(2, "0")} · ${groupName(place.r, place.g, lang) || regionName(r, lang)}`
       : t("macro." + r.macro);
     titleEl.textContent = place ? placeName(place, lang) : regionName(r, lang);
     subEl.textContent = place ? clipText(placeShort(place, lang), 135) : regionTagline(r, lang);

@@ -1,4 +1,5 @@
 // Dạo Việt — Data loader, i18n & domain utilities (Pure Vanilla ES Module)
+import { GROUP_NAMES } from "./group-names.js";
 import { DICT } from "./dict.js";
 
 export const LANGS = [
@@ -59,12 +60,13 @@ export const thumb = (id) => asset(`t/${id}.webp`);
 export const hero = (id) => asset(`h/${id}.webp`);
 export const regionHero = (r) => (r && r.hero ? hero(r.hero) : null);
 
-export function groupName(rid, gid) {
+/** Tên nhóm theo ngôn ngữ; không có bản dịch thì trả về chuỗi rỗng để nơi gọi dùng tên vùng. */
+export function groupName(rid, gid, lang = "vi") {
   const r = rMap.get(rid);
-  const g = r?.groups?.find((x) => x.id === gid);
-  if (g) return g.name;
-  const lg = LEGACY_GROUPS[rid]?.find((x) => x.id === gid);
-  return lg?.name ?? "";
+  const name = r?.groups?.find((x) => x.id === gid)?.name
+    ?? LEGACY_GROUPS[rid]?.find((x) => x.id === gid)?.name ?? "";
+  if (lang === "vi" || !name) return name;
+  return GROUP_NAMES[name]?.[LANG_IDX[lang] - 1] ?? "";
 }
 
 const LANG_IDX = { vi: 0, en: 1, zh: 2, ko: 3, ja: 4 };
@@ -265,3 +267,20 @@ export const esc = (s) =>
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&#39;");
+
+const LEGAL_RE = /^(?!gồm|đã gồm|incl)(?=.*(?:Nghị quyết|NQ-HĐND|Resolution|Trung tâm|Center|Centre|Conservation|thông báo|BQL|Ban Quản lý|Hội trường|Department|\btheo |official|công bố|No\.|decision))/;
+
+/** Tách giá vé thành phần khách cần đọc và phần căn cứ (nghị quyết, nơi công bố) để in nhỏ. */
+export function ticketParts(tk, full, lang) {
+  let text = tx(tk.text, full, lang);
+  let basis = "";
+  text = text.replace(/\s*\(([^()]{12,})\)/g, (all, inner) => {
+    const [src, ...rest] = inner.split(/;\s+/);
+    if (basis || !LEGAL_RE.test(src) || /\d[.,]000/.test(src)) return all;
+    basis = src;
+    return rest.length ? ` (${rest.join("; ")})` : "";
+  }).trim();
+  const amount = tk.amount && !tk.unverified ? fmtMoney(tk.amount, lang) : "";
+  const shown = amount && text.replace(/\D+/g, " ").split(" ").join("").includes(String(tk.amount));
+  return { amount: shown ? "" : amount, text, basis: basis.charAt(0).toUpperCase() + basis.slice(1) };
+}

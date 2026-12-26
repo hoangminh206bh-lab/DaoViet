@@ -174,7 +174,6 @@ function renderHome() {
           <p class="eyebrow" style="color:rgba(255,255,255,.9);">${esc(t("home.journey.k"))}</p>
           <p class="font-display tabular" style="text-align:right;font-size:.9rem;color:rgba(255,255,255,.88);">
             <span id="j-num" style="font-size:1.6rem;">01</span> / ${String(journeyRegs.length).padStart(2, "0")}
-            <span id="j-lat" style="margin-left:12px;">${journeyRegs[0].center[0].toFixed(1)}°N</span>
           </p>
         </div>
         <ol class="journey__dots" aria-label="${esc(t("home.journey.k"))}">
@@ -326,7 +325,6 @@ function renderHome() {
   const layers = [...document.querySelectorAll("[data-j-layer]")];
   const dotBtns = [...document.querySelectorAll("[data-j-go]")];
   const jNum = document.getElementById("j-num");
-  const jLat = document.getElementById("j-lat");
   const jMacro = document.getElementById("j-macro");
   const jTitle = document.getElementById("j-title");
   const jTag = document.getElementById("j-tag");
@@ -383,7 +381,6 @@ function renderHome() {
         journeyEl.style.setProperty("--c-deep", r.theme[0]);
         journeyEl.style.setProperty("--c-pop", r.theme[1]);
         if (jNum) jNum.textContent = String(idx + 1).padStart(2, "0");
-        if (jLat) jLat.textContent = `${r.center[0].toFixed(1)}°N`;
         if (jMacro) jMacro.textContent = t("macro." + r.macro);
         if (jTitle) jTitle.textContent = regionName(r, lang);
         if (jTag) jTag.textContent = regionTagline(r, lang);

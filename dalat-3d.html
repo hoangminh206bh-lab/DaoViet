@@ -6,7 +6,7 @@
   <title>Đà Lạt — Dạo Việt</title>
   <meta http-equiv="refresh" content="0; url=./vung-dat.html?r=da-lat" />
   <link rel="icon" href="./images/brand/favicon.svg" type="image/svg+xml" />
-  <script>location.replace("./vung-dat.html?r=da-lat");</script>
+  <script>location.replace("./vung-dat.html?r=da-lat" + (new URLSearchParams(location.search).get("lang") ? "&lang=" + encodeURIComponent(new URLSearchParams(location.search).get("lang")) : ""));</script>
 </head>
 <body>
   <p><a href="./vung-dat.html?r=da-lat">Mở trang khám phá Đà Lạt — Dạo Việt</a></p>

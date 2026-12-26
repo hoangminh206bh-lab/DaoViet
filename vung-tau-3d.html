@@ -6,7 +6,7 @@
   <title>Vũng Tàu — Dạo Việt</title>
   <meta http-equiv="refresh" content="0; url=./vung-dat.html?r=vung-tau" />
   <link rel="icon" href="./images/brand/favicon.svg" type="image/svg+xml" />
-  <script>location.replace("./vung-dat.html?r=vung-tau");</script>
+  <script>location.replace("./vung-dat.html?r=vung-tau" + (new URLSearchParams(location.search).get("lang") ? "&lang=" + encodeURIComponent(new URLSearchParams(location.search).get("lang")) : ""));</script>
 </head>
 <body>
   <p><a href="./vung-dat.html?r=vung-tau">Mở trang khám phá Vũng Tàu — Dạo Việt</a></p>

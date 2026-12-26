@@ -65,7 +65,7 @@ const VI_UI = {
   plannerDesc: "Sắp xếp địa danh theo ngày, dự toán chi phí và mở chỉ đường Google Maps trên công cụ Chuyến đi của Dạo Việt.",
   openPlanner: "Mở công cụ Lập chuyến đi",
   plannerSteps: "Chọn các điểm đến bạn thích, bấm mở Chuyến đi để phân bổ theo ngày, ghi chú và in lịch trình.",
-  plannerNotice: "Ấn bản này tóm gọn 77 địa danh tiêu biểu của 4 vùng với ghi chú thực tế đầy đủ 5 ngôn ngữ. Bạn có thể mở trang Khám phá để duyệt đủ 244 địa danh thuộc 31 vùng.",
+  plannerNotice: "Trang này chọn {count} địa danh tiêu biểu của 4 vùng, có đủ 5 ngôn ngữ. Mở trang Khám phá để xem cả 244 địa danh thuộc 31 vùng.",
   coast: "Hành trình ven biển",
   coastDesc: "Đọc bán đảo Vũng Tàu qua ba góc nhìn: núi và mũi đá, hai bờ biển và ký ức phố biển.",
   coastOpen: "Mở Hành trình ven biển",
@@ -294,13 +294,12 @@ function renderHome(root, state, lang, u) {
     <section id="international-regions" class="wrap intl-section">
       <div class="intl-section__head">
         <div>
-          <p class="eyebrow text-seal">${esc(u.tagline)}</p>
           <h2>${esc(u.regions)}</h2>
         </div>
         <a class="btn btn-sm" href="${esc(exploreHref)}">${esc(u.browseAll)} ${icon("arrow", 14)}</a>
       </div>
       <div class="intl-grid intl-grid--regions">${regionCards}</div>
-      <p class="intl-notice">${esc(u.plannerNotice)}</p>
+      <p class="intl-notice">${esc(u.plannerNotice.replace("{count}", String(curatedCount)))}</p>
     </section>
     ${creditsBlockHtml([], lang, u)}
   `;
@@ -547,7 +546,7 @@ function renderUtility(root, state, lang, u) {
     </section>
     <section class="wrap intl-section" style="padding-top:12px;">
       ${steps ? `<p class="pretty text-ink-2" style="max-width:62ch;">${esc(steps)}</p>` : ""}
-      <p class="intl-notice">${esc(u.plannerNotice)}</p>
+      <p class="intl-notice">${esc(u.plannerNotice.replace("{count}", String(curatedCount)))}</p>
       <div class="intl-actions">
         <a class="btn btn-seal" href="${esc(ctaHref)}">${esc(ctaLabel)} ${icon("arrow", 15)}</a>
         <a class="btn" href="${esc(routeUrl({}, lang))}">${esc(u.regions)}</a>
@@ -564,7 +563,7 @@ async function render() {
   const u = getUi(lang);
   const state = getState();
   const skip = document.querySelector(".skip-link");
-  if (skip) skip.textContent = t("skip");
+  if (skip) skip.textContent = t("nav.skip");
 
   if (state.placeId) {
     await renderDetail(root, state, lang, u);

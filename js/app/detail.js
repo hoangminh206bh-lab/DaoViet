@@ -1,11 +1,11 @@
 // Dạo Việt — Place Detail Page Controller (Pure Vanilla ES Module)
 import {
-  PLACES, esc, fmtMoney, googleMapsUrl, groupName, hasCoords, hasTranslation,
+  PLACES, esc, googleMapsUrl, groupName, hasCoords, hasTranslation,
   haversineKm, hero, loadCoreData, loadPlace, mapsUrl, placeById, placeName,
   placeShort, regionById, regionName, thumb, tx,
 } from "./data.js";
 import { importToPlan, isReducedMotion, langStore, toggleIn, visitedStore } from "./store.js";
-import { creditsBlockHtml, favBtnHtml, icon, imgHtml, initShell, showLoadError, observeReveals, selectBtnHtml, setTheme, t, wireCreditsBlock, wirePanoramas } from "./shell.js";
+import { creditsBlockHtml, favBtnHtml, icon, imgHtml, initShell, showLoadError, observeReveals, selectBtnHtml, setTheme, t, wireCreditsBlock, wirePanoramas, ticketHoursHtml } from "./shell.js";
 
 const params = new URLSearchParams(location.search);
 const placeId = params.get("id") || "deo-ma-pi-leng";
@@ -63,7 +63,7 @@ function renderPage() {
         <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.78) 0%,rgba(0,0,0,.1) 50%,rgba(0,0,0,.46) 100%);"></div>
         ${!p.img ? `<div style="position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:rgba(255,255,255,.82);font-size:.9rem;">${esc(t("stage.noimg"))}</div>` : ""}
         <div class="wrap" style="position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:36px;">
-          <p id="dt-kicker" class="eyebrow">${esc((lang === "vi" && groupName(p.r, p.g)) || regionName(r, lang))}</p>
+          <p id="dt-kicker" class="eyebrow">${esc(groupName(p.r, p.g, lang) || regionName(r, lang))}</p>
           <h1 class="font-display balance pop" style="margin-top:8px;font-weight:300;font-size:clamp(2.4rem,8vw,6.4rem);line-height:1.1;letter-spacing:-.02em;">${esc(placeName(p, lang))}</h1>
           <p id="dt-sub" style="margin-top:10px;max-width:640px;font-size:1.05rem;color:rgba(255,255,255,.9);"></p>
         </div>
@@ -187,17 +187,12 @@ function renderPage() {
   loadPlace(p.id).then((full) => {
     if (full.kicker && lang === "vi") document.getElementById("dt-kicker").textContent = full.kicker;
     if (full.subtitle && lang === "vi") document.getElementById("dt-sub").textContent = full.subtitle;
-
-    const tk = full.ticket;
     document.getElementById("dt-quick").innerHTML = `
       <dt class="text-mute">${esc(t("region"))}</dt>
       <dd><a href="./vung-dat.html?r=${encodeURIComponent(r.id)}">${esc(regionName(r, lang))}</a></dd>
       <dt class="text-mute">${esc(t("duration"))}</dt>
       <dd>${esc(full.durationMin ? `${full.durationMin} ${t("min")}${full.durationEst ? ` (${t("estimate")})` : ""}` : full.durationText || t("na"))}</dd>
-      <dt class="text-mute">${esc(t("ticket"))}</dt>
-      <dd>${tk ? `${tk.amount && !tk.unverified ? `<strong>${esc(fmtMoney(tk.amount, lang))} </strong>` : ""}${tk.unverified ? `<span style="background:#fef3c7;color:#78350f;padding:1px 6px;border-radius:4px;font-size:.75rem;margin-right:4px;">${esc(t("unverified"))}</span>` : ""}${esc(tx(tk.text, full, lang))}` : esc(t("na"))}</dd>
-      <dt class="text-mute">${esc(t("hours"))}</dt>
-      <dd>${esc(full.hours ? tx(full.hours, full, lang) : t("hours.na"))}</dd>
+      ${ticketHoursHtml(full, lang)}
       <dt class="text-mute">${esc(t("coords"))}</dt>
       <dd>${hasCoords(p) ? `${p.lat.toFixed(4)}, ${p.lng.toFixed(4)}<span class="text-mute" style="display:block;font-size:.76rem;">${esc(t("coords.type." + (p.cs || "area_reference")))}</span>` : esc(t("coords.none"))}</dd>
     `;
@@ -212,7 +207,7 @@ function renderPage() {
       <p class="drop-cap font-display pretty reveal" style="font-size:clamp(1.25rem,2.3vw,1.55rem);line-height:1.58;">${esc(tx(full.intro, full, lang))}</p>
       ${lang === "en" && p.se && !full.trMap ? `<p style="margin-top:16px;border-left:2px solid var(--seal);padding-left:14px;color:var(--ink-2);">${esc(p.se)}</p>` : ""}
       ${full.special ? `<p class="reveal" style="margin-top:24px;border-left:2px solid var(--seal);padding-left:16px;font-size:1.08rem;font-style:italic;color:var(--ink-2);">${esc(tx(full.special, full, lang))}</p>` : ""}
-      ${full.pick ? `<div class="notice reveal" style="margin-top:20px;"><strong>${esc(t("detail.pick"))}:</strong> ${esc(tx(full.pick, full, lang))}</div>` : ""}
+      ${full.pick && full.pick !== full.special && full.pick !== full.intro ? `<div class="notice reveal" style="margin-top:20px;"><strong>${esc(t("detail.pick"))}:</strong> ${esc(tx(full.pick, full, lang))}</div>` : ""}
 
       ${full.experiences?.length ? `
         <section style="margin-top:42px;">

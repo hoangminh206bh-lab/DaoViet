@@ -1,12 +1,12 @@
 // Dạo Việt — Explore & Filter All Places + Editorial Quick Preview Drawer (Pure Vanilla ES Module)
 import {
-  INTERESTS, MACROS, PLACES, REGIONS, esc, fmtMoney, groupName, hero,
+  INTERESTS, MACROS, PLACES, REGIONS, esc, groupName, hero,
   loadCoreData, loadPlace, matchPlace, placeById, placeName, placeShort, regionById,
   regionIndex, regionName, thumb, tx,
 } from "./data.js";
 import { importToPlan, langStore, prefStore } from "./store.js";
 import { placeScore } from "./reco.js";
-import { favBtnHtml, hydrateImages, icon, imgHtml, initShell, keepFocus, observeReveals, showLoadError, selectBtnHtml, t } from "./shell.js";
+import { favBtnHtml, hydrateImages, icon, imgHtml, initShell, keepFocus, observeReveals, showLoadError, selectBtnHtml, t, ticketHoursHtml } from "./shell.js";
 
 const PAGE_SIZE = 30;
 const params = new URLSearchParams(location.search);
@@ -79,7 +79,7 @@ function openQuickView(id) {
   qvDrawer.innerHTML = `
     <div class="qv-drawer__head">
       <div style="min-width:0;">
-        <p class="eyebrow text-seal">${esc(regionName(r, lang))} · ${esc(groupName(p.r, p.g) || "")}</p>
+        <p class="eyebrow text-seal">${esc(regionName(r, lang))} · ${esc(groupName(p.r, p.g, lang) || "")}</p>
         <h2 class="font-display" style="font-size:1.65rem;line-height:1.15;margin-top:2px;">${esc(placeName(p, lang))}</h2>
       </div>
       <button type="button" id="qv-close" class="icon-btn" aria-label="${esc(t("close"))}">${icon("close", 22)}</button>
@@ -117,7 +117,6 @@ function openQuickView(id) {
     if (qvPlaceId !== p.id) return;
     const box = qvDrawer.querySelector("#qv-content");
     if (!box) return;
-    const tk = full.ticket;
     box.innerHTML = `
       <p style="font-size:.98rem;line-height:1.68;">${esc(tx(full.intro, full, lang))}</p>
       ${full.experiences?.length ? `
@@ -130,10 +129,7 @@ function openQuickView(id) {
       <dl style="margin-top:18px;padding-top:14px;border-top:1px solid var(--line);display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:.86rem;">
         <dt class="text-mute">${esc(t("duration"))}</dt>
         <dd>${esc(full.durationMin ? `${full.durationMin} ${t("min")}${full.durationEst ? ` (${t("estimate")})` : ""}` : t("na"))}</dd>
-        <dt class="text-mute">${esc(t("ticket"))}</dt>
-        <dd>${esc(tk ? (tk.amount && !tk.unverified ? fmtMoney(tk.amount, lang) + " — " : "") + (tk.unverified ? t("unverified") + ": " : "") + tx(tk.text, full, lang) : t("na"))}</dd>
-        <dt class="text-mute">${esc(t("hours"))}</dt>
-        <dd>${esc(full.hours ? tx(full.hours, full, lang) : t("hours.na"))}</dd>
+      ${ticketHoursHtml(full, lang)}
       </dl>
     `;
   }).catch(() => {});
