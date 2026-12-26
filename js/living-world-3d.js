@@ -70,6 +70,39 @@
     return gid;
   }
 
+  /* Mỗi tên nhóm nằm trong thẻ riêng để bộ dịch nhận ra đúng cụm từ. */
+  function setKicker(el, idx, labels) {
+    el.innerHTML = (idx + 1) + ' / ' + places.length + labels.map(function (l) { return ' · <span>' + esc(l) + '</span>'; }).join('');
+  }
+
+  /* Bản dịch của từng địa danh nằm ở data/places/<id>.json; nạp vào từ điển rồi dịch lại trang. */
+  var placeTextLoaded = {};
+  function loadPlaceText() {
+    var i18n = window.DV_I18N;
+    var strings = window.DV_I18N_STRINGS && window.DV_I18N_STRINGS.strings;
+    var lang = i18n && i18n.lang;
+    if (!strings || !strings[lang] || lang === 'vi' || placeTextLoaded[lang]) return;
+    placeTextLoaded[lang] = true;
+    Promise.all(places.map(function (p) {
+      return fetch('data/places/' + encodeURIComponent(p.id) + '.json')
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (!d) return;
+          Object.assign(strings[lang], (d.trMap && d.trMap[lang]) || {});
+          if (d.nm && d.nm[lang]) strings[lang][p.name] = d.nm[lang];
+          /* Đoạn mở đầu ở đây có thể cũ hơn kho chính: chưa có bản dịch thì dùng bản dịch của đoạn tương ứng. */
+          var tr = (d.trMap && d.trMap[lang]) || {};
+          var c = p.content || {};
+          if (c.introduction && !strings[lang][c.introduction] && tr[d.intro]) strings[lang][c.introduction] = tr[d.intro];
+          var why = tr[d.special] || tr[d.pick];
+          if (c.distinctiveness && !strings[lang][c.distinctiveness] && why) strings[lang][c.distinctiveness] = why;
+        })
+        .catch(function () {});
+    })).then(function () { if (i18n.lang === lang) i18n.apply(lang); });
+  }
+  document.addEventListener('dv:language', loadPlaceText);
+  document.addEventListener('DOMContentLoaded', loadPlaceText);
+
   function primaryMedia(p) {
     var m = (p && p.media && p.media[0]) || null;
     return m || { file: 'images/' + regionId + '/hero.webp', alt: p ? p.name : '' };
@@ -846,7 +879,7 @@
     var p = places[activeIdx];
     if (!p) return;
     var gLabel = (p.groupIds && p.groupIds.length) ? groupName(p.groupIds[0]) : '';
-    if (curKickerEl) curKickerEl.textContent = (activeIdx + 1) + ' / ' + places.length + (gLabel ? ' · ' + gLabel : '');
+    if (curKickerEl) setKicker(curKickerEl, activeIdx, gLabel ? [gLabel] : []);
     if (curNameEl) curNameEl.textContent = p.name;
     portals.forEach(function (pr) {
       pr.pin.classList.toggle('is-active', pr.idx === activeIdx);
@@ -923,9 +956,9 @@
     var p = places[idx];
     if (!p) return;
     var m = primaryMedia(p);
-    var gLabels = (p.groupIds || []).map(groupName).join(' · ');
+    var gLabels = (p.groupIds || []).map(groupName);
     if (portalImg) { portalImg.src = m.file; portalImg.alt = m.alt || p.name; }
-    if (portalEyebrow) portalEyebrow.textContent = (idx + 1) + ' / ' + places.length + (gLabels ? ' · ' + gLabels : '');
+    if (portalEyebrow) setKicker(portalEyebrow, idx, gLabels);
     if (portalTitle) portalTitle.textContent = p.name;
     if (portalIntro) portalIntro.textContent = (p.content && p.content.introduction) || p.recommendationReason || '';
     if (portalDistinct) portalDistinct.textContent = (p.content && p.content.distinctiveness) || '';
