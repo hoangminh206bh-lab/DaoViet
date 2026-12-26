@@ -42,16 +42,24 @@ export function selectBtnHtml(id, { light = false, label = false } = {}) {
   return `<button type="button" class="icon-btn${light ? " is-light" : ""}${label ? " is-label" : ""}" data-action="select" data-id="${esc(id)}" aria-pressed="${on}" aria-label="${esc(txt)}" title="${esc(txt)}">${icon(on ? "check" : "plus", 18)}${label ? `<span>${esc(on ? t("sel.on") : t("sel.short"))}</span>` : ""}</button>`;
 }
 
+/** Tranh nền cho nơi chưa có ảnh riêng: trời, nắng, núi và mặt nước theo màu của vùng. Không ghi chữ lên khung ảnh. */
+export function noPhotoArt() {
+  return `<svg class="dv-img__art" viewBox="0 0 320 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <circle class="dv-art__sun" cx="226" cy="72" r="22"/>
+    <path d="M0 122 L46 84 L78 108 L122 66 L170 112 L208 88 L252 118 L292 94 L320 112 V200 H0Z" fill="#fff" fill-opacity=".1"/>
+    <path d="M0 146 Q44 112 92 134 T184 130 T268 136 T320 126 V200 H0Z" fill="#fff" fill-opacity=".12"/>
+    <path d="M0 164 Q70 146 150 160 T320 154 V200 H0Z" fill="#000" fill-opacity=".2"/>
+    <g fill="none" stroke="#fff" stroke-linecap="round">
+      <path class="dv-art__water" d="M190 172 H262 M206 180 H246 M216 188 H236" stroke-opacity=".34" stroke-width="1.6"/>
+      <path d="M92 52 q6 -6 11 0 q5 -6 11 0 M122 40 q4 -4 8 0 q4 -4 8 0" stroke-opacity=".5" stroke-width="1.4"/>
+    </g>
+  </svg>`;
+}
+
 export function imgHtml(src, alt, { cls = "", tint = "#1c1a16", eager = false, contain = false, style = "" } = {}) {
   if (!src) {
     return `<div class="dv-img dv-img--placeholder ${cls}" style="background:${esc(tint)};${style}">
-      <svg class="dv-img__topo" viewBox="0 0 240 180" fill="none" aria-hidden="true">
-        <circle cx="120" cy="90" r="34" stroke="currentColor" stroke-opacity=".16"/>
-        <circle cx="120" cy="90" r="64" stroke="currentColor" stroke-opacity=".12"/>
-        <circle cx="120" cy="90" r="96" stroke="currentColor" stroke-opacity=".08"/>
-        <path d="M10 135 Q70 95 125 118 T230 85" stroke="currentColor" stroke-opacity=".18" stroke-width="1.2"/>
-      </svg>
-      <div class="dv-img__fallback"><span>${esc(t("img.missing"))}</span></div>
+      ${noPhotoArt()}
     </div>`;
   }
   return `<div class="dv-img${contain ? " is-contain" : ""} ${cls}" style="background:${esc(tint)};${style}">

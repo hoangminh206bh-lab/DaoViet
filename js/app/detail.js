@@ -5,7 +5,7 @@ import {
   placeShort, regionById, regionName, thumb, tx,
 } from "./data.js";
 import { importToPlan, isReducedMotion, langStore, toggleIn, visitedStore } from "./store.js";
-import { creditsBlockHtml, favBtnHtml, icon, imgHtml, initShell, showLoadError, observeReveals, selectBtnHtml, setTheme, t, wireCreditsBlock, wirePanoramas, ticketHoursHtml } from "./shell.js";
+import { creditsBlockHtml, favBtnHtml, icon, imgHtml, initShell, noPhotoArt, showLoadError, observeReveals, selectBtnHtml, setTheme, t, wireCreditsBlock, wirePanoramas, ticketHoursHtml } from "./shell.js";
 
 const params = new URLSearchParams(location.search);
 const placeId = params.get("id") || "deo-ma-pi-leng";
@@ -58,10 +58,9 @@ function renderPage() {
     <article>
       <section class="detail-hero on-dark" id="dt-hero" style="background:${esc(r.theme[0])};">
         <div class="detail-hero__bg" id="dt-hero-bg">
-          ${p.img ? `<img data-pano src="${esc(hero(p.id))}" alt="${esc(placeName(p, lang))}">` : ""}
+          ${p.img ? `<img data-pano src="${esc(hero(p.id))}" alt="${esc(placeName(p, lang))}">` : noPhotoArt()}
         </div>
         <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.78) 0%,rgba(0,0,0,.1) 50%,rgba(0,0,0,.46) 100%);"></div>
-        ${!p.img ? `<div style="position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:rgba(255,255,255,.82);font-size:.9rem;">${esc(t("stage.noimg"))}</div>` : ""}
         <div class="wrap" style="position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:36px;">
           <p id="dt-kicker" class="eyebrow">${esc(groupName(p.r, p.g, lang) || regionName(r, lang))}</p>
           <h1 class="font-display balance pop" style="margin-top:8px;font-weight:300;font-size:clamp(2.4rem,8vw,6.4rem);line-height:1.1;letter-spacing:-.02em;">${esc(placeName(p, lang))}</h1>
@@ -207,7 +206,7 @@ function renderPage() {
       <p class="drop-cap font-display pretty reveal" style="font-size:clamp(1.25rem,2.3vw,1.55rem);line-height:1.58;">${esc(tx(full.intro, full, lang))}</p>
       ${lang === "en" && p.se && !full.trMap ? `<p style="margin-top:16px;border-left:2px solid var(--seal);padding-left:14px;color:var(--ink-2);">${esc(p.se)}</p>` : ""}
       ${full.special ? `<p class="reveal" style="margin-top:24px;border-left:2px solid var(--seal);padding-left:16px;font-size:1.08rem;font-style:italic;color:var(--ink-2);">${esc(tx(full.special, full, lang))}</p>` : ""}
-      ${full.pick && full.pick !== full.special && full.pick !== full.intro ? `<div class="notice reveal" style="margin-top:20px;"><strong>${esc(t("detail.pick"))}:</strong> ${esc(tx(full.pick, full, lang))}</div>` : ""}
+      ${full.pick && full.pick !== full.special && full.pick !== full.intro ? `<div class="why-go reveal"><p class="why-go__label">${esc(t("detail.pick"))}</p><p class="pretty">${esc(tx(full.pick, full, lang))}</p></div>` : ""}
 
       ${full.experiences?.length ? `
         <section style="margin-top:42px;">

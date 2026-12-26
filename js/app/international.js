@@ -18,7 +18,7 @@ import {
   thumb,
   tx,
 } from "./data.js";
-import { favBtnHtml, icon, initShell, observeReveals, selectBtnHtml, setTheme, showLoadError, t } from "./shell.js";
+import { favBtnHtml, icon, initShell, noPhotoArt, observeReveals, selectBtnHtml, setTheme, showLoadError, t } from "./shell.js";
 import { favStore, langStore } from "./store.js";
 
 const CURATED_REGIONS = [
@@ -226,7 +226,7 @@ function placeCardHtml(p, lang, u) {
   const imgSrc = p.img ? thumb(p.id) : "";
   return `<article class="intl-card reveal">
     <a class="intl-card__media" href="${esc(href)}" aria-label="${esc(info.name)}">
-      ${imgSrc ? `<img src="${esc(imgSrc)}" width="${p.iw || 1200}" height="${p.ih || 800}" loading="lazy" decoding="async" alt="${esc(info.name)}">` : `<div class="dv-img__fallback" style="height:100%;display:grid;place-items:center;color:#fff;font-size:.84rem;">${esc(t("img.missing"))}</div>`}
+      ${imgSrc ? `<img src="${esc(imgSrc)}" width="${p.iw || 1200}" height="${p.ih || 800}" loading="lazy" decoding="async" alt="${esc(info.name)}">` : noPhotoArt()}
     </a>
     <div class="intl-card__body">
       <h3><a href="${esc(href)}">${esc(info.name)}</a></h3>
@@ -462,7 +462,7 @@ async function renderDetail(root, state, lang, u) {
       <figure class="intl-detail-figure">
         ${photoSrc ? `<button type="button" style="display:block;width:100%;" data-action="lightbox" data-src="${esc(photoSrc)}" data-cap="${esc(info.name)}" aria-label="${esc(`${u.photoZoom}: ${info.name}`)}">
           <img src="${esc(photoSrc)}" width="${full?.image?.w || p.iw || 1400}" height="${full?.image?.h || p.ih || 930}" fetchpriority="high" alt="${esc(info.name)}">
-        </button>` : `<div style="aspect-ratio:16/10;display:grid;place-items:center;background:#24211c;color:#fff;">${esc(t("img.missing"))}</div>`}
+        </button>` : `<div style="position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--c-deep,#2e3b36);">${noPhotoArt()}</div>`}
         <figcaption>
           <p>${esc(u.photoNote)}</p>
           ${creditHtml ? `<details style="margin-top:10px;"><summary style="cursor:pointer;font-weight:600;color:var(--ink);">${esc(u.sources)}</summary><ul style="margin-top:8px;display:flex;flex-direction:column;gap:6px;">${creditHtml}</ul></details>` : ""}

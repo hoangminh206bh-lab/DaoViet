@@ -357,17 +357,9 @@ main { animation: pageIn .55s var(--ease) both; }
 .dv-img img.is-loaded { opacity: 1; }
 .dv-img.is-contain img { object-fit: contain; }
 .dv-img--placeholder { color: rgba(244,239,230,.85); }
-.dv-img__topo { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.dv-img__fallback {
-  position: absolute; inset: 0; display: grid; place-items: center;
-  color: rgba(244,239,230,.88); font-size: .78rem; letter-spacing: .06em;
-  padding: 16px; text-align: center;
-}
-.dv-img__fallback span {
-  padding: 5px 12px; border-radius: 999px;
-  background: rgba(0,0,0,.28); backdrop-filter: blur(4px);
-  border: 1px solid rgba(255,255,255,.16);
-}
+.dv-img__art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; background: linear-gradient(to top, rgba(0,0,0,.18), rgba(255,255,255,.16)); }
+.detail-hero__bg .dv-art__water, .stage__bg .dv-art__water { display: none; }
+.dv-art__sun { fill: var(--c-pop, #e9a23b); fill-opacity: .9; }
 
 /* ---------- Scroll Reveal Choreography ---------- */
 .reveal {
@@ -1581,3 +1573,14 @@ body.is-themed {
 /* Nhãn "chưa kiểm chứng" và căn cứ giá vé trong khung thông tin */
 .tag-unverified { display: inline-block; background: #fef3c7; color: #78350f; padding: 1px 7px; border-radius: 6px; font-size: .78rem; }
 .fact-basis { display: block; margin-top: 3px; font-size: .78rem; opacity: .72; }
+
+/* Đoạn "Vì sao nên ghé": phần đọc chính của mỗi địa danh */
+.why-go {
+  margin-top: 26px; padding: 20px 24px 22px; border-radius: 12px;
+  border-left: 5px solid var(--c-pop);
+  background: color-mix(in srgb, var(--c-pop) 15%, transparent);
+  color: var(--ink); font-size: 1.1rem; line-height: 1.78;
+}
+.why-go__label { margin-bottom: 8px; font-size: .8rem; font-weight: 700; letter-spacing: .05em; color: var(--ink); }
+.why-go--sm { margin-top: 16px; padding: 14px 16px 16px; font-size: .96rem; line-height: 1.68; }
+@media (max-width: 640px) { .why-go { padding: 16px 16px 18px; font-size: 1.04rem; line-height: 1.72; } }

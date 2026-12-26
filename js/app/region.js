@@ -6,7 +6,7 @@ import {
   thumb, tx,
 } from "./data.js";
 import { isReducedMotion, journeyPos, langStore, toggleIn, visitedStore } from "./store.js";
-import { creditsBlockHtml, favBtnHtml, icon, imgHtml, initShell, showLoadError, observeReveals, selectBtnHtml, setTheme, t, wireCreditsBlock, wirePanoramas, ticketHoursHtml } from "./shell.js";
+import { creditsBlockHtml, favBtnHtml, icon, imgHtml, initShell, noPhotoArt, showLoadError, observeReveals, selectBtnHtml, setTheme, t, wireCreditsBlock, wirePanoramas, ticketHoursHtml } from "./shell.js";
 
 const OPTIONAL_TOURS = {
   "ha-giang": [{ href: "./ha-giang-3d.html", key: "region.open3d" }],
@@ -67,10 +67,6 @@ function renderPage() {
           <button type="button" id="st-fit" class="btn btn-light btn-sm" aria-pressed="${containMode}">${icon("expand", 15)} ${esc(t("stage.fit"))}</button>
         </div>
       </div>
-
-      <p id="st-noimg" style="display:none;position:absolute;left:50%;top:36%;transform:translateX(-50%);z-index:25;background:rgba(0,0,0,.6);padding:12px 18px;border-radius:8px;font-size:.88rem;max-width:90%;text-align:center;">
-        ${esc(t("stage.noimg"))}
-      </p>
 
       <aside id="st-drawer" class="stage__drawer" role="dialog" aria-label="${esc(t("stage.info"))}"></aside>
 
@@ -205,7 +201,6 @@ function renderPage() {
 
   // Stage controller functions
   const bgEl = document.getElementById("st-bg");
-  const noImgEl = document.getElementById("st-noimg");
   const kickerEl = document.getElementById("st-kicker");
   const titleEl = document.getElementById("st-title");
   const subEl = document.getElementById("st-sub");
@@ -271,14 +266,13 @@ function renderPage() {
 
   const updateStage = () => {
     const place = selectedPlaceId ? placeById(selectedPlaceId) : null;
-    const src = place && place.img ? hero(place.id) : regionHero(r);
+    const src = place ? (place.img ? hero(place.id) : null) : regionHero(r);
     const fallbackSrc = regionHero(r);
-    const noImg = Boolean(place && !place.img);
 
     stageEl.classList.toggle("is-contain", containMode);
     bgEl.classList.toggle("is-contain", containMode);
     bgEl.innerHTML = (containMode && src ? `<img class="stage__blur-back" src="${esc(src)}" alt="" aria-hidden="true">` : "") +
-      (src ? `<img class="stage__main-img"${containMode ? "" : " data-pano"} src="${esc(src)}" alt="${esc(place ? placeName(place, lang) : regionName(r, lang))}" loading="eager" decoding="async" style="${noImg ? "filter:blur(6px) brightness(.7);" : ""}">` : "");
+      (src ? `<img class="stage__main-img"${containMode ? "" : " data-pano"} src="${esc(src)}" alt="${esc(place ? placeName(place, lang) : regionName(r, lang))}" loading="eager" decoding="async">` : noPhotoArt());
     const mainImg = bgEl.querySelector(".stage__main-img");
     if (!containMode) wirePanoramas(bgEl);
     if (mainImg) {
@@ -295,7 +289,6 @@ function renderPage() {
         }
       }, { once: true });
     }
-    noImgEl.style.display = noImg ? "block" : "none";
 
     kickerEl.textContent = place
       ? `${String(places.indexOf(place) + 1).padStart(2, "0")} / ${String(places.length).padStart(2, "0")} · ${groupName(place.r, place.g, lang) || regionName(r, lang)}`

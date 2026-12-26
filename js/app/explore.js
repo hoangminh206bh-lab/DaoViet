@@ -119,6 +119,7 @@ function openQuickView(id) {
     if (!box) return;
     box.innerHTML = `
       <p style="font-size:.98rem;line-height:1.68;">${esc(tx(full.intro, full, lang))}</p>
+      ${full.pick ? `<div class="why-go why-go--sm"><p class="why-go__label">${esc(t("detail.pick"))}</p><p class="pretty">${esc(tx(full.pick, full, lang))}</p></div>` : ""}
       ${full.experiences?.length ? `
         <div style="margin-top:16px;">
           <p class="eyebrow text-seal" style="margin-bottom:8px;">${esc(t("detail.exp"))}</p>
