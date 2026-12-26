@@ -6,7 +6,7 @@ const write=(p,s)=>{const file=path.join(root,p);fs.mkdirSync(path.dirname(file)
 const ctx=vm.createContext({});ctx.window=ctx;
 for(const p of ['data/dalat.js','data/vung-tau.js','data/ha-giang.js','data/phan-thiet.js'])vm.runInContext(read(p),ctx);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const urls=['','dalat.html','dalat-3d.html','vung-tau.html','ha-giang.html','ha-giang-3d.html','phan-thiet.html','phan-thiet-3d.html','lap-ke-hoach.html','lienhe.html','international.html'];
+const urls=['','dalat.html','vung-tau.html','ha-giang.html','phan-thiet.html','lap-ke-hoach.html','lienhe.html','international.html'];
 let plannerPage=read('prototype-trip-planner/index.html');
 /* Prototype nằm trong thư mục con, bản phát hành nằm ở gốc: chuyển mọi đường dẫn
    tương đối "../" sang gốc. Dùng mẫu thay vì so khớp chuỗi có số phiên bản để

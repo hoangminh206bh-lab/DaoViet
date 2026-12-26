@@ -67,7 +67,7 @@ if (urlLang) {
   if (LANG_IDS.includes(l)) langStore.set(l);
 }
 
-// Đồng bộ khóa ngôn ngữ với các trang 3D tĩnh (js/i18n.js đọc 'dao-viet.language')
+// Đồng bộ khóa ngôn ngữ với trang tĩnh lienhe-thanhcong.html (js/i18n.js đọc 'dao-viet.language')
 const syncLegacyLang = (l) => {
   try {
     const mapped = l === "zh" ? "zh-Hans" : l;
@@ -167,7 +167,7 @@ export function importToPlan(ids) {
   return { added: fresh.length, skipped };
 }
 
-// Các trang 3D / trang chi tiết cũ lưu lựa chọn ở khóa riêng, dạng "dalat:ga".
+// Các trang 3D và trang chi tiết cũ (đã gỡ) từng lưu lựa chọn ở khóa riêng, dạng "dalat:ga".
 // Lấy ra một lần rồi xóa khóa cũ để điểm đã gỡ không quay lại.
 const LEGACY_QUEUE_KEY = "dao-viet.trip-queue.v1";
 export const legacyKeyToId = (key) => String(key || "").trim().split(":").pop();

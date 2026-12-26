@@ -1,5 +1,5 @@
 // Dạo Việt — Shared Page Shell (Header, Footer, SelectionDock, Icons, Reveal, Lightbox)
-import { LANGS, PLACES, REGIONS, esc, ticketParts, tx, loadCredits, placeById, placeName, tFor } from "./data.js";
+import { LANGS, PLACES, REGIONS, esc, ticketParts, tx, loadCredits, photoFocus, placeById, placeName, tFor } from "./data.js";
 import { basketStore, favStore, importToPlan, isReducedMotion, langStore, motionStore, planStore, plannedIds, takeLegacyQueue, toggleIn } from "./store.js";
 import { setupSearch } from "./search.js";
 
@@ -94,6 +94,16 @@ const panoSizes = typeof ResizeObserver === "function"
   ? new ResizeObserver((entries) => entries.forEach((e) => e.target.querySelectorAll("img[data-pano]").forEach(fitPano)))
   : null;
 
+/** Thời điểm mà chuyển động ease-in-out đi được p quãng đường, để ảnh bắt đầu lia đúng tại điểm nhấn. */
+function easeInOutTime(p) {
+  let lo = 0, hi = 1;
+  for (let i = 0; i < 20; i++) {
+    const s = (lo + hi) / 2;
+    if (3 * (1 - s) * s * s + s ** 3 < p) lo = s; else hi = s;
+  }
+  return 3 * (1 - lo) ** 2 * lo * .42 + 3 * (1 - lo) * lo * lo * .58 + lo ** 3;
+}
+
 function fitPano(img) {
   const frame = img.parentElement;
   if (!frame || !img.naturalWidth) return;
@@ -104,7 +114,10 @@ function fitPano(img) {
   const hidden = Math.round(sideways ? h * ratio - w : w / ratio - h);
   img.classList.toggle("pano-x", sideways);
   img.classList.toggle("pano-y", !sideways);
+  const at = sideways && hidden > 0 ? Math.min(1, Math.max(0, (photoFocus(img.getAttribute("src")) * h * ratio - w / 2) / hidden)) : .5;
   img.style.setProperty("--pan", `${-hidden}px`);
+  img.style.setProperty("--pan-p", at.toFixed(3));
+  img.style.setProperty("--pan-at", easeInOutTime(at).toFixed(3));
   img.style.setProperty("--pan-t", `${Math.min(70, Math.max(20, hidden / 14)).toFixed(0)}s`);
 }
 

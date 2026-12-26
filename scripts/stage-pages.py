@@ -29,7 +29,7 @@ PLANNER_ASSETS = {'prototype-trip-planner/' + name for name in (
 )}
 VENDOR_ASSETS = {
     'libs/EMAILJS-BROWSER-LICENSE.txt', 'libs/emailjs-browser-5.0.3.min.js',
-    'libs/three.min.js', 'libs/leaflet/LICENSE', 'libs/leaflet/leaflet.css',
+    'libs/leaflet/LICENSE', 'libs/leaflet/leaflet.css',
     'libs/leaflet/leaflet.js',
 } | {'libs/leaflet/images/' + name for name in (
     'layers-2x.png', 'layers.png', 'marker-icon-2x.png', 'marker-icon.png', 'marker-shadow.png',

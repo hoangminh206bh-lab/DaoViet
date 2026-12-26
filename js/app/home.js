@@ -1,7 +1,7 @@
 // Dạo Việt — Home Page Controller (Pure Vanilla ES Module)
 import {
   INTERESTS, MACROS, PLACES, REGIONS, esc, hero, loadCoreData,
-  monthName, placeName, regionBest, regionById, regionHero, regionName,
+  monthName, placeName, regionBest, regionById, regionHero, photoFocus, focusStyle, regionName,
   regionTagline, thumb,
 } from "./data.js";
 import { favStore, isReducedMotion, langStore, planStore, plannedIds, prefStore } from "./store.js";
@@ -203,7 +203,7 @@ function renderHome() {
       <div class="bento-grid">
         ${bentoRegs.map((r, i) => `
           <a href="./vung-dat.html?r=${encodeURIComponent(r.id)}" class="bento-card${i === 0 ? " bento-card--lead" : ""} reveal" style="--c-deep:${esc(r.theme[0])};--c-pop:${esc(r.theme[1])}">
-            <img src="${esc(regionHero(r))}" alt="${esc(regionName(r, lang))}" loading="lazy">
+            <img src="${esc(regionHero(r))}" alt="${esc(regionName(r, lang))}" loading="lazy" style="${focusStyle(regionHero(r))}">
             <div class="bento-card__scrim"></div>
             <span class="bento-card__num">0${i + 1}</span>
             <div class="bento-card__body">
@@ -238,7 +238,7 @@ function renderHome() {
         </div>
         <aside class="region-preview" aria-hidden="true">
           <div class="region-preview__frame" id="r-preview-frame">
-            <img id="r-preview-img" src="${esc(regionHero(REGIONS[0]))}" alt="">
+            <img id="r-preview-img" src="${esc(regionHero(REGIONS[0]))}" alt="" style="${focusStyle(regionHero(REGIONS[0]))}">
           </div>
           <p id="r-preview-cap" class="text-mute" style="margin-top:10px;font-size:.86rem;">
             ${esc(regionName(REGIONS[0], lang))} — ${esc(regionBest(REGIONS[0], lang))}
@@ -294,7 +294,7 @@ function renderHome() {
       const r = regionById(a.dataset.previewR);
       if (!r || !prevImg) return;
       const src = regionHero(r);
-      if (src) prevImg.src = src;
+      if (src) { prevImg.src = src; prevImg.style.objectPosition = `${photoFocus(src) * 100}% 50%`; }
       if (prevCap) prevCap.textContent = `${regionName(r, lang)} — ${regionBest(r, lang)}`;
     };
     a.addEventListener("mouseenter", showPreview);

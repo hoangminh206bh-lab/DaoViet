@@ -60,6 +60,16 @@ export const thumb = (id) => asset(`t/${id}.webp`);
 export const hero = (id) => asset(`h/${id}.webp`);
 export const regionHero = (r) => (r && r.hero ? hero(r.hero) : null);
 
+/* Vị trí ngang của điểm nhấn trong ảnh (0 = mép trái, 1 = mép phải), để khung hẹp trên điện thoại không cắt mất. */
+const PHOTO_FOCUS = {
+  "ho-hoan-kiem": .42, "vinh-ha-long": .36, "doi-che-moc-chau": .66, "cau-rong": .82, "dong-phong-nha": .26,
+  "ganh-da-dia": .36, "thac-dray-nur": .27, "hai-dang-ke-ga": .66, "landmark-81": .66, "bai-truoc": .58,
+  "con-phung": .34, "bai-sao": .42, "hon-bay-canh": .62, "cong-to-vo": .41, "lang-chai-cai-beo": .58,
+};
+export const photoFocus = (src) => PHOTO_FOCUS[/\/([a-z0-9-]+)\.webp$/.exec(src || "")?.[1]] ?? .5;
+/** Cùng điểm nhấn đó cho ảnh object-fit: cover không lia (thẻ vùng, ảnh nền nhỏ). */
+export const focusStyle = (src) => `object-position:${Math.round(photoFocus(src) * 100)}% 50%;`;
+
 /** Tên nhóm theo ngôn ngữ; không có bản dịch thì trả về chuỗi rỗng để nơi gọi dùng tên vùng. */
 export function groupName(rid, gid, lang = "vi") {
   const r = rMap.get(rid);

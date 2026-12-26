@@ -13,7 +13,7 @@ import {
   placeShort,
   placesOfRegion,
   regionById,
-  regionHero,
+  regionHero, focusStyle,
   regionName,
   thumb,
   tx,
@@ -327,7 +327,7 @@ function renderList(root, state, lang, u) {
         <p class="text-ink-2" style="margin-top:8px;">${esc(lead)}</p>
       </div>`
     : `<section class="intl-hero on-dark">
-        <img class="intl-hero__img" src="${esc(coverImg)}" alt="" fetchpriority="high">
+        <img class="intl-hero__img" src="${esc(coverImg)}" alt="" fetchpriority="high" style="${focusStyle(coverImg)}">
         <div class="intl-hero__scrim" aria-hidden="true"></div>
         <div class="wrap intl-hero__body">
           <p class="eyebrow" style="color:rgba(255,255,255,.78);">${esc(u.regions)}</p>

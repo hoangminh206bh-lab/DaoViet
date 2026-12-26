@@ -31,15 +31,14 @@ test('Điểm chọn ở trang 3D cũ được chuyển vào lịch trình', asy
   assert.equal(await page.evaluate(() => localStorage.getItem('dao-viet.trip-queue.v1')), null);
 });
 
-test('Nút thật trên trang Hà Giang 3D đưa được điểm vào lịch trình', async (page) => {
-  await open(page, 'ha-giang-3d.html');
-  await page.locator('[class*=marker],[class*=pin]').first().evaluate((m) => m.click());
-  const btn = page.locator('[data-dv-trip-add][data-trip-place-id]:not([data-trip-place-id=""])').first();
-  await btn.waitFor();
-  await btn.evaluate((b) => b.click());
-  await page.waitForFunction(() => (JSON.parse(localStorage.getItem('dao-viet.trip-queue.v1') || '{}').items || []).length === 1);
-  await open(page, 'chuyen-di.html', TRIP);
-  assert.equal((await planned(page)).length, 1);
+test('Trang 3D và bản đồ ảnh cũ chuyển về trang vùng, trang vùng không còn khối 3D', async (page) => {
+  for (const [old, region] of [['ha-giang-3d.html', 'ha-giang'], ['phan-thiet-3d.html', 'phan-thiet'], ['dalat-3d.html', 'da-lat'], ['vung-tau-3d.html', 'vung-tau'], ['prototype-vung-tau-photo-map/index.html', 'vung-tau']]) {
+    await page.goto(new URL(old + '?lang=en', BASE).href, { waitUntil: 'commit' });
+    await page.waitForURL((u) => u.pathname.endsWith('/vung-dat.html') && u.searchParams.get('r') === region && u.searchParams.get('lang') === 'en');
+    await page.locator('h1').first().waitFor();
+    assert.equal(await page.locator('a[href*="3d.html"]').count(), 0, `${region} vẫn còn liên kết 3D`);
+    assert.doesNotMatch(await page.locator('main').innerText(), /\b3D\b/, `${region} vẫn còn chữ 3D`);
+  }
 });
 
 test('Liên kết ?add= từ trang chi tiết cũ thêm đúng địa danh và dọn URL', async (page) => {

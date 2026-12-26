@@ -438,15 +438,15 @@ main { animation: pageIn .55s var(--ease) both; }
 /* Lia chậm qua phần ảnh bị khung che (js/app/shell.js: wirePanoramas), không phóng to */
 img[data-pano].pano-x { width: auto !important; height: 100% !important; max-width: none; }
 img[data-pano].pano-y { width: 100% !important; height: auto !important; }
-img[data-pano].pano-x { animation: panoX var(--pan-t, 40s) ease-in-out calc(var(--pan-t, 40s) * -.5) infinite alternate; }
+img[data-pano].pano-x { animation: panoX var(--pan-t, 40s) ease-in-out calc(var(--pan-t, 40s) * -1 * var(--pan-at, .5)) infinite alternate; }
 img[data-pano].pano-y { animation: panoY var(--pan-t, 40s) ease-in-out infinite alternate; }
 .hero__slide:not(.is-active) img[data-pano] { animation-play-state: paused; }
 @keyframes panoX { from { transform: translate3d(0,0,0); } to { transform: translate3d(var(--pan, 0), 0, 0); } }
 @keyframes panoY { from { transform: translate3d(0,0,0); } to { transform: translate3d(0, var(--pan, 0), 0); } }
-html.reduce-motion img[data-pano].pano-x { animation: none !important; transform: translateX(calc(var(--pan, 0px) * .5)); }
+html.reduce-motion img[data-pano].pano-x { animation: none !important; transform: translateX(calc(var(--pan, 0px) * var(--pan-p, .5))); }
 html.reduce-motion img[data-pano].pano-y { animation: none !important; transform: translateY(calc(var(--pan, 0px) * .4)); }
 @media (prefers-reduced-motion: reduce) {
-  img[data-pano].pano-x { animation: none !important; transform: translateX(calc(var(--pan, 0px) * .5)); }
+  img[data-pano].pano-x { animation: none !important; transform: translateX(calc(var(--pan, 0px) * var(--pan-p, .5))); }
   img[data-pano].pano-y { animation: none !important; transform: translateY(calc(var(--pan, 0px) * .4)); }
 }
 .hero__scrim {

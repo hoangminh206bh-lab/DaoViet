@@ -2,16 +2,11 @@
 import {
   PLACES, REGIONS, esc, groupName, hero, loadCoreData, loadPlace, monthName,
   placeById, placeName, placeShort, placesOfRegion, regionBest, regionById,
-  regionEn, regionHero, regionIndex, regionName, regionTagline, shortIsOriginal,
+  regionEn, regionHero, focusStyle, regionIndex, regionName, regionTagline, shortIsOriginal,
   thumb, tx,
 } from "./data.js";
 import { isReducedMotion, journeyPos, langStore, toggleIn, visitedStore } from "./store.js";
 import { creditsBlockHtml, favBtnHtml, icon, imgHtml, initShell, noPhotoArt, showLoadError, observeReveals, selectBtnHtml, setTheme, t, wireCreditsBlock, wirePanoramas, ticketHoursHtml } from "./shell.js";
-
-const OPTIONAL_TOURS = {
-  "ha-giang": [{ href: "./ha-giang-3d.html", key: "region.open3d" }],
-  "phan-thiet": [{ href: "./phan-thiet-3d.html", key: "region.open3d" }],
-};
 
 const clipText = (s, n) => (!s || s.length <= n ? s || "" : s.slice(0, n).replace(/\s+\S*$/, "") + "…");
 const preload = (src) => { if (!src) return; const i = new Image(); i.src = src; };
@@ -39,7 +34,6 @@ function renderPage() {
   const idx = regionIndex(r.id);
   const prevR = REGIONS[(idx - 1 + REGIONS.length) % REGIONS.length];
   const nextR = REGIONS[(idx + 1) % REGIONS.length];
-  const tours = OPTIONAL_TOURS[r.id] || [];
   const rEn = lang === "en" ? regionEn(r) : null;
   const rIntro = rEn?.intro || r.intro;
   const rWhy = rEn?.why || r.why;
@@ -132,20 +126,6 @@ function renderPage() {
           <div><dt class="eyebrow pop">${esc(t("food"))}</dt><dd style="margin-top:8px;font-size:.95rem;">${esc(rFood)}</dd></div>
           <div><dt class="eyebrow pop">${esc(t("tips"))}</dt><dd style="margin-top:8px;font-size:.95rem;"><ul style="list-style:disc;padding-left:18px;display:flex;flex-direction:column;gap:4px;">${rTips.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></dd></div>
         </dl>
-
-        ${tours.length ? `
-          <div style="margin-top:36px;padding-top:24px;border-top:1px solid rgba(0,0,0,.16);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;">
-            <div style="max-width:560px;">
-              <p class="eyebrow" style="opacity:.82;">${esc(t("region.opt3d"))}</p>
-              <p style="margin-top:4px;font-size:.9rem;opacity:.78;">${esc(t("region.opt3d.d"))}</p>
-            </div>
-            <div style="display:flex;flex-wrap:wrap;gap:10px;">
-              ${tours.map((item) => {
-                const lq = lang === "vi" ? "" : `?lang=${lang === "zh" ? "zh-Hans" : lang}`;
-                return `<a href="${esc(item.href + lq)}" class="btn">${esc(t(item.key))} ${icon("arrow", 16)}</a>`;
-              }).join("")}
-            </div>
-          </div>` : ""}
       </section>
 
       <!-- 3. ALL PLACES IN THIS REGION -->
@@ -185,7 +165,7 @@ function renderPage() {
           { x: nextR, k: "region.next", dir: "right" },
         ].map(({ x, k, dir }) => `
           <a href="./vung-dat.html?r=${encodeURIComponent(x.id)}" class="on-dark" style="position:relative;display:flex;align-items:flex-end;justify-content:space-between;min-height:240px;padding:28px 32px;color:#fff;text-decoration:none;overflow:hidden;background:${esc(x.theme[0])};--c-pop:${esc(x.theme[1])};${dir === "left" ? "flex-direction:row-reverse;" : ""}">
-            ${x.hero ? `<img src="${esc(regionHero(x))}" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75;">` : ""}
+            ${x.hero ? `<img src="${esc(regionHero(x))}" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;${focusStyle(regionHero(x))}opacity:.75;">` : ""}
             <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.72),rgba(0,0,0,.15));"></div>
             <div style="position:relative;z-index:2;">
               <p class="eyebrow pop">${esc(t(k))}</p>
