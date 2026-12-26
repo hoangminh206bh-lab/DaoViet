@@ -63,13 +63,13 @@ export const regionHero = (r) => (r && r.hero ? hero(r.hero) : null);
 
 /* Vị trí ngang của điểm nhấn trong ảnh (0 = mép trái, 1 = mép phải), để khung hẹp trên điện thoại không cắt mất. */
 const PHOTO_FOCUS = {
-  "ho-hoan-kiem": .47, "xuanhuong": .36, "doi-che-moc-chau": .66, "cau-rong": .82, "dong-phong-nha": .42, "chua-tran-quoc": .37, "lang-gom-thanh-ha": .6, "tam-coc-bich-dong": .58,
+  "ho-hoan-kiem": .47, "xuanhuong": .45, "doi-che-moc-chau": .66, "dong-phong-nha": .42, "chua-tran-quoc": .37, "lang-gom-thanh-ha": .6, "tam-coc-bich-dong": .58, "lamvien": .33, "ban-lac": .3, "hon-mun": .58, "chua-bai-dinh": .58, "toan-canh-phan-thiet": .46, "vuon-quoc-gia-cat-ba": .56, "thap-ba-ponagar": .62,
   "deo-hai-van": .17, "ho-thang-hen": .57, "bao-tang-tra-long-dinh": .69,
-  "ganh-da-dia": .36, "thac-dray-nur": .33, "nui-ba-den": .46, "ruong-bac-thang-mu-cang-chai": .6, "hai-dang-ke-ga": .66, "landmark-81": .66, "bai-truoc": .58,
+  "ganh-da-dia": .3, "thac-dray-nur": .33, "nui-ba-den": .46, "ruong-bac-thang-mu-cang-chai": .6, "hai-dang-ke-ga": .66, "landmark-81": .66, "bai-truoc": .58,
   "con-phung": .34, "bai-sao": .42, "hon-bay-canh": .62, "cong-to-vo": .41, "lang-chai-cai-beo": .58,
 };
 /** Ảnh đứng: điểm nhấn theo chiều dọc (0 = mép trên) để khung ngang không cắt mất phần chính. Không ghi thì giữ mức chung. */
-const PHOTO_FOCUS_Y = { "lang-gom-thanh-ha": .4 };
+const PHOTO_FOCUS_Y = { "lang-gom-thanh-ha": .4, "eo-gio": .46, "nui-sam": .45, "la-pan-tan": .42, "dao-ly-son": .5 };
 export const photoFocusY = (src) => PHOTO_FOCUS_Y[/\/([a-z0-9-]+)\.webp$/.exec(src || "")?.[1]] ?? null;
 export const photoFocus = (src) => PHOTO_FOCUS[/\/([a-z0-9-]+)\.webp$/.exec(src || "")?.[1]] ?? .5;
 /** Cùng điểm nhấn đó cho ảnh object-fit: cover không lia (thẻ vùng, ảnh nền nhỏ). */

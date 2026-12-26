@@ -279,7 +279,7 @@ test('Điện thoại: chữ mở đầu không dính mép màn hình', async (p
 }, { viewport: PHONE });
 
 test('Ghi công ảnh nằm cuối trang, không đè lên ảnh, đủ tác giả và giấy phép', async (page) => {
-  for (const [path, author] of [['index.html', 'Steffen Schmitz'], ['vung-dat.html?r=da-lat', 'Nguyên Đoàn'], ['dia-danh.html?id=xuanhuong', 'P. Hughes']]) {
+  for (const [path, author] of [['index.html', 'Steffen Schmitz'], ['vung-dat.html?r=da-lat', 'Nguyên Đoàn'], ['dia-danh.html?id=xuanhuong', 'Duy Nod']]) {
     await open(page, path, '#dv-photo-credits');
     await page.waitForLoadState('networkidle').catch(() => {});
     const root = await page.locator('#home-root, #region-root, #detail-root').first().innerText();
