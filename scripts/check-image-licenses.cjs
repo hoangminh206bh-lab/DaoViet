@@ -48,6 +48,7 @@ const LICENSE_FAMILIES = [
   { match: /^CC BY-SA/i, url: /creativecommons\.org\/licenses\/by-sa\// },
   { match: /^CC BY/i, url: /creativecommons\.org\/licenses\/by\// },
   { match: /^Pexels/i, url: /pexels\.com\/license/ },
+  { match: /^Unsplash/i, url: /unsplash\.com\/license/ },
   { match: /public domain|PD/i, url: /creativecommons\.org|commons\.wikimedia\.org/ }
 ];
 

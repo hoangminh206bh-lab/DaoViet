@@ -1,5 +1,5 @@
 // Dạo Việt — Shared Page Shell (Header, Footer, SelectionDock, Icons, Reveal, Lightbox)
-import { LANGS, PLACES, REGIONS, esc, ticketParts, tx, loadCredits, photoFocus, placeById, placeName, tFor } from "./data.js";
+import { LANGS, PLACES, REGIONS, esc, ticketParts, tx, loadCredits, loadTexts, photoFocus, placeById, placeName, tFor } from "./data.js";
 import { basketStore, favStore, importToPlan, isReducedMotion, langStore, motionStore, planStore, plannedIds, takeLegacyQueue, toggleIn } from "./store.js";
 import { setupSearch } from "./search.js";
 
@@ -128,7 +128,7 @@ export function wirePanDrag(frame) {
   frame.addEventListener("pointerdown", (e) => {
     const img = frame.querySelector("img[data-pano].pano-x");
     const hidden = img ? -parseFloat(img.style.getPropertyValue("--pan")) : 0;
-    if (e.button || !(hidden > 8) || e.target.closest("a, button")) return;
+    if (e.button || !(hidden > 8) || frame.classList.contains("is-contain") || e.target.closest("a, button")) return;
     drag = { img, hidden, x: e.clientX, at: -new DOMMatrix(getComputedStyle(img).transform).m41 / hidden, moving: false };
   });
   frame.addEventListener("pointermove", (e) => {
@@ -588,11 +588,11 @@ export function initShell(opts = {}) {
   favStore.subscribe(() => { renderHeader(); syncActionButtons(); });
   basketStore.subscribe(() => { renderHeader(); renderDock(); syncActionButtons(); });
   planStore.subscribe(() => { renderHeader(); });
-  langStore.subscribe(() => {
+  langStore.subscribe((lang) => {
     renderHeader();
     renderFooter();
     renderDock();
-    if (onLangChange) onLangChange();
+    if (onLangChange) loadTexts(lang).then(onLangChange);
   });
 
   return { renderHeader, renderFooter, renderDock };

@@ -33,7 +33,7 @@ jobs:
           done
           test -f .nojekyll || { echo "Missing .nojekyll"; exit 1; }
           for js in js/app/*.js; do
-            node --check "$js"
+            node --check --input-type=module < "$js"
           done
           echo "All pure vanilla HTML pages and ES modules verified."
 

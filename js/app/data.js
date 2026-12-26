@@ -37,6 +37,7 @@ export function loadCoreData() {
       fetch("./data/regions.json").then((r) => { if (!r.ok) throw new Error("regions.json " + r.status); return r.json(); }),
       fetch("./data/legacy-groups.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
       fetch("./data/regions-en.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
+      import("./store.js").then((m) => loadTexts(m.langStore.get())),
     ]).then(([places, regions, lg, regEn]) => {
       PLACES = places;
       REGIONS = regions;
@@ -63,7 +64,7 @@ export const regionHero = (r) => (r && r.hero ? hero(r.hero) : null);
 /* Vị trí ngang của điểm nhấn trong ảnh (0 = mép trái, 1 = mép phải), để khung hẹp trên điện thoại không cắt mất. */
 const PHOTO_FOCUS = {
   "ho-hoan-kiem": .42, "xuanhuong": .36, "vinh-ha-long": .36, "doi-che-moc-chau": .66, "cau-rong": .82, "dong-phong-nha": .26,
-  "ganh-da-dia": .36, "thac-dray-nur": .27, "hai-dang-ke-ga": .66, "landmark-81": .66, "bai-truoc": .58,
+  "ganh-da-dia": .36, "thac-dray-nur": .33, "nui-ba-den": .46, "ruong-bac-thang-mu-cang-chai": .6, "hai-dang-ke-ga": .66, "landmark-81": .66, "bai-truoc": .58,
   "con-phung": .34, "bai-sao": .42, "hon-bay-canh": .62, "cong-to-vo": .41, "lang-chai-cai-beo": .58,
 };
 export const photoFocus = (src) => PHOTO_FOCUS[/\/([a-z0-9-]+)\.webp$/.exec(src || "")?.[1]] ?? .5;
@@ -109,7 +110,7 @@ export function tripDate(start, di, lang) {
 }
 
 export function placeName(p, lang) {
-  return (lang !== "vi" && p?.nm && p.nm[nmKey(lang)]) || p?.n || "";
+  return (lang !== "vi" && (p?.nm?.[nmKey(lang)] || trText(p?.n, lang))) || p?.n || "";
 }
 
 export function regionName(r, lang) {
@@ -119,17 +120,27 @@ export function regionName(r, lang) {
   return (r.nm && r.nm[i]) || r.name;
 }
 
-export const regionTagline = (r, lang) => (!r ? "" : (lang === "vi" ? r.tagline : r.en || r.tagline));
+export const regionTagline = (r, lang) => (!r ? "" : (lang === "vi" ? r.tagline : trText(r.tagline, lang) || r.en || r.tagline));
 
 export const regionEn = (r) => (r && REGIONS_EN[r.id]) || null;
 
-/* Lời giới thiệu vùng bằng tiếng Trung, Hàn, Nhật: chỉ tải khi khách chọn thứ tiếng đó (scripts/dich.mjs ghi các tệp này). */
-const regionTr = {};
-export async function loadRegionText(lang) {
-  if (lang === "vi" || lang === "en" || regionTr[lang]) return;
-  regionTr[lang] = await fetch(`./data/regions-${nmKey(lang)}.json`).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+/* Bản dịch tiếng Trung, Hàn, Nhật nằm trong dich-zh.js, dich-ko.js, dich-ja.js; chỉ tải khi khách chọn thứ tiếng đó. */
+const texts = {};
+export async function loadTexts(lang) {
+  if (texts[lang] || !["zh", "ko", "ja"].includes(lang)) return;
+  texts[lang] = await import(`./dich-${lang}.js`).then((m) => m.default).catch(() => ({}));
 }
-export const regionText = (r, lang) => (lang === "en" ? regionEn(r) : regionTr[lang]?.[r?.id] || null);
+const trText = (s, lang) => texts[lang]?.[s] || "";
+
+export function regionText(r, lang) {
+  if (lang === "en") return regionEn(r);
+  if (!r || !trText(r.intro, lang)) return null;
+  const tr = (s) => trText(s, lang) || s;
+  return {
+    intro: tr(r.intro), best: tr(r.best), bestNote: tr(r.bestNote), transport: tr(r.transport), food: tr(r.food),
+    why: (r.why || []).map(tr), tips: (r.tips || []).map(tr),
+  };
+}
 
 export function regionBest(r, lang) {
   if (!r) return "";
@@ -164,19 +175,21 @@ function tidySnippet(s) {
 
 export function placeShort(p, lang) {
   if (!p) return "";
-  return lang === "vi" ? tidySnippet(p.s) : (p.se || tidySnippet(p.s));
+  const s = tidySnippet(p.s);
+  return lang === "vi" ? s : trText(s, lang) || p.se || s;
 }
 
 export const shortIsOriginal = (p, lang) => lang !== "vi" && !p?.se;
 
 export function tx(text, full, lang) {
   if (!text) return "";
-  if (lang === "vi" || !full?.trMap) return text;
-  return full.trMap[nmKey(lang)]?.[text] ?? text;
+  if (lang === "vi") return text;
+  return full?.trMap?.[nmKey(lang)]?.[text] ?? (trText(text, lang) || text);
 }
 
 export function hasTranslation(full, lang) {
   if (lang === "vi") return true;
+  if (full?.intro && trText(full.intro, lang)) return true;
   const map = full?.trMap?.[nmKey(lang)];
   if (!map) return false;
   return full.intro ? Boolean(map[full.intro]) : Object.keys(map).length > 0;

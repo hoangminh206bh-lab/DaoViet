@@ -2,7 +2,7 @@
 import {
   PLACES, REGIONS, esc, groupName, hero, loadCoreData, loadPlace, monthName,
   placeById, placeName, placeShort, placesOfRegion, regionBest, regionById,
-  loadRegionText, regionText, regionHero, focusStyle, regionIndex, regionName, regionTagline, shortIsOriginal,
+  regionText, regionHero, focusStyle, regionIndex, regionName, regionTagline, shortIsOriginal,
   thumb, tx,
 } from "./data.js";
 import { isReducedMotion, journeyPos, langStore, toggleIn, visitedStore } from "./store.js";
@@ -365,9 +365,7 @@ function renderPage() {
   observeReveals(root);
 }
 
-const showPage = () => loadRegionText(langStore.get()).then(renderPage);
-
 loadCoreData().then(() => {
-  initShell({ active: "region", overlay: true, hideDock: true, onLangChange: showPage });
-  return showPage();
+  initShell({ active: "region", overlay: true, hideDock: true, onLangChange: renderPage });
+  return renderPage();
 }).catch((err) => showLoadError("region-root", "region", err));

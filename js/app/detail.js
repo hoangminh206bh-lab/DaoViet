@@ -11,6 +11,7 @@ import { creditsBlockHtml, favBtnHtml, icon, imgHtml, initShell, noPhotoArt, sho
 const params = new URLSearchParams(location.search);
 const placeId = params.get("id") || "deo-ma-pi-leng";
 let miniMap = null;
+let wholePhoto = false;
 
 function figureHtml(c, tint, full, lang) {
   const cap = c.caption ? tx(c.caption, full, lang) : "";
@@ -57,13 +58,14 @@ function renderPage() {
   document.body.classList.add("is-themed");
   root.innerHTML = `
     <article>
-      <section class="detail-hero on-dark" id="dt-hero" style="background:${esc(r.theme[0])};">
+      <section class="detail-hero on-dark${wholePhoto && p.img ? " is-contain" : ""}" id="dt-hero" style="background:${esc(r.theme[0])};">
         <div class="detail-hero__bg" id="dt-hero-bg">
           ${p.img ? `<img data-pano src="${esc(hero(p.id))}" alt="${esc(placeName(p, lang))}">` : noPhotoArt()}
         </div>
-        <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.78) 0%,rgba(0,0,0,.1) 50%,rgba(0,0,0,.46) 100%);"></div>
-        ${p.img ? `<button type="button" class="btn btn-light btn-sm detail-hero__full" data-action="lightbox" data-src="${esc(hero(p.id))}" data-cap="${esc(placeName(p, lang))}">${icon("expand", 15)} ${esc(t("stage.fit"))}</button>` : ""}
-        <div class="wrap" style="position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:36px;">
+        <div class="detail-hero__scrim"></div>
+        ${p.img ? `<button type="button" class="btn btn-light btn-sm detail-hero__full" id="dt-fit" aria-pressed="${wholePhoto}">${icon("expand", 15)} ${esc(t("stage.fit"))}</button>
+        <img class="detail-hero__whole" src="${esc(hero(p.id))}" alt="" draggable="false">` : ""}
+        <div class="wrap detail-hero__text">
           <p id="dt-kicker" class="eyebrow">${esc(groupName(p.r, p.g, lang) || regionName(r, lang))}</p>
           <h1 class="font-display balance pop" style="margin-top:8px;font-weight:300;font-size:clamp(2.4rem,8vw,6.4rem);line-height:1.1;letter-spacing:-.02em;">${esc(placeName(p, lang))}</h1>
           <p id="dt-sub" style="margin-top:10px;max-width:640px;font-size:1.05rem;color:rgba(255,255,255,.9);"></p>
@@ -144,7 +146,13 @@ function renderPage() {
     </article>
   `;
   wirePanoramas(root);
-  wirePanDrag(document.getElementById("dt-hero"));
+  const heroEl = document.getElementById("dt-hero");
+  wirePanDrag(heroEl);
+  document.getElementById("dt-fit")?.addEventListener("click", (e) => {
+    wholePhoto = !wholePhoto;
+    e.currentTarget.setAttribute("aria-pressed", String(wholePhoto));
+    heroEl.classList.toggle("is-contain", wholePhoto);
+  });
   wireCreditsBlock(root);
 
   // Wire buttons
