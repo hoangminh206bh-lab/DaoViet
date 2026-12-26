@@ -1,23 +1,12 @@
 // Dạo Việt — Interactive Map Page (Pure Vanilla ES Module + Local Leaflet)
-// Uses label-free Esri World Terrain base tiles + Vietnamese sovereignty labels (Hoàng Sa, Trường Sa, Biển Đông)
+// Nền bản đồ và nhãn biển đảo Việt Nam nằm ở basemap.js
 import {
   INTERESTS, MACROS, PLACES, REGIONS, esc, hasCoords, loadCoreData, matchPlace,
   placeName, placeShort, regionById, regionName, thumb,
 } from "./data.js";
+import { VN_BOUNDS, addBaseMap } from "./basemap.js";
 import { langStore } from "./store.js";
 import { favBtnHtml, hydrateImages, imgHtml, initShell, keepFocus, selectBtnHtml, showLoadError, t } from "./shell.js";
-
-const TILE_URL = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Terrain_Base/MapServer/tile/{z}/{y}/{x}";
-const TILE_ATTR = "Tiles © Esri — USGS, NOAA";
-const VN_BOUNDS = [[7.0, 101.5], [24.2, 117.8]];
-
-const SOVEREIGNTY = {
-  vi: { hs: "Quần đảo Hoàng\u00a0Sa (Việt\u00a0Nam)", ts: "Quần đảo Trường\u00a0Sa (Việt\u00a0Nam)", sea: "Biển Đông" },
-  en: { hs: "Hoang Sa Archipelago (Vietnam)", ts: "Truong Sa Archipelago (Vietnam)", sea: "East Sea (Biển Đông)" },
-  zh: { hs: "Hoang Sa (Vietnam)", ts: "Truong Sa (Vietnam)", sea: "Biển Đông" },
-  ko: { hs: "호앙사 군도 (베트남)", ts: "쯔엉사 군도 (베트남)", sea: "Biển Đông (비엔동)" },
-  ja: { hs: "ホアンサ諸島（ベトナム）", ts: "チュオンサ諸島（ベトナム）", sea: "Biển Đông（ビエンドン）" },
-};
 
 const params = new URLSearchParams(location.search);
 const state = {
@@ -29,61 +18,14 @@ const state = {
 
 let map = null;
 let markersLayer = null;
-let labelsLayer = null;
+let regionLayer = null;
+let nameLayer = null;
+let shownList = [];
+/* Xem xa thì gom theo vùng, từ PINS_FROM mới bung ra từng địa danh; từ NAMES_FROM có thêm tên. */
+const PINS_FROM = 9;
+const NAMES_FROM = 9;
+const FEW = 12;
 const markerById = new Map();
-
-function addVietnamLabels(lang) {
-  if (!labelsLayer || !window.L) return;
-  labelsLayer.clearLayers();
-  const s = SOVEREIGNTY[lang] || SOVEREIGNTY.vi;
-
-  // Biển Đông + Quần đảo Hoàng Sa & Trường Sa (Việt Nam)
-  window.L.marker([13.4, 113.2], {
-    interactive: false,
-    icon: window.L.divIcon({ className: "", html: `<div class="map-sea-label">${esc(s.sea)}</div>`, iconSize: [140, 20], iconAnchor: [70, 10] }),
-  }).addTo(labelsLayer);
-
-  window.L.marker([16.5, 112.5], {
-    interactive: false,
-    icon: window.L.divIcon({ className: "", html: `<div class="map-sovereignty-label">★ ${esc(s.hs)}</div>`, iconSize: [106, 50], iconAnchor: [53, 25] }),
-  }).addTo(labelsLayer);
-
-  window.L.marker([9.6, 113.2], {
-    interactive: false,
-    icon: window.L.divIcon({ className: "", html: `<div class="map-sovereignty-label">★ ${esc(s.ts)}</div>`, iconSize: [106, 50], iconAnchor: [53, 25] }),
-  }).addTo(labelsLayer);
-
-  // Subtle Vietnamese labels for major regions
-  const majorIds = ["ha-noi", "ha-giang", "ha-long", "hue", "da-nang", "nha-trang", "da-lat", "tp-ho-chi-minh", "can-tho", "phu-quoc"];
-  majorIds.forEach((id) => {
-    const r = regionById(id);
-    if (!r) return;
-    window.L.marker([r.center[0] + 0.12, r.center[1]], {
-      interactive: false,
-      icon: window.L.divIcon({
-        className: "",
-        html: `<div class="map-region-label">${esc(regionName(r, lang))}</div>`,
-        iconSize: [90, 16],
-        iconAnchor: [45, 8],
-      }),
-    }).addTo(labelsLayer);
-  });
-  cullLabels();
-}
-
-// Ở mức thu phóng nhỏ, ẩn tên vùng nào đè lên nhãn đã đặt trước (nhãn biển đảo luôn giữ)
-function cullLabels() {
-  const placed = [];
-  labelsLayer.eachLayer((m) => {
-    const el = m.getElement()?.firstElementChild;
-    if (!el) return;
-    const b = el.getBoundingClientRect();
-    const hit = el.classList.contains("map-region-label") &&
-      placed.some((a) => b.left < a.right + 4 && b.right + 4 > a.left && b.top < a.bottom && b.bottom > a.top);
-    el.style.visibility = hit ? "hidden" : "";
-    if (!hit) placed.push(b);
-  });
-}
 
 function getFiltered() {
   const lang = langStore.get();
@@ -95,6 +37,101 @@ function getFiltered() {
     if (state.interest && !p.i.includes(state.interest)) return false;
     return matchPlace(p, state.q, lang) > 0;
   });
+}
+
+const hits = (b, list, gap = 2) => list.some((a) => b.x1 < a.x2 + gap && b.x2 + gap > a.x1 && b.y1 < a.y2 + gap && b.y2 + gap > a.y1);
+
+/** Vẽ một chấm cho mỗi vùng; vùng nào nằm sát nhau ở mức phóng này thì gộp chung. */
+function drawRegionBubbles(lang) {
+  const L = window.L;
+  const byRegion = new Map();
+  shownList.forEach((p) => { if (!byRegion.has(p.r)) byRegion.set(p.r, []); byRegion.get(p.r).push(p); });
+  const groups = [];
+  [...byRegion.entries()].sort((a, b) => b[1].length - a[1].length).forEach(([id, ps]) => {
+    const lat = ps.reduce((n, p) => n + p.lat, 0) / ps.length;
+    const lng = ps.reduce((n, p) => n + p.lng, 0) / ps.length;
+    const pt = map.latLngToLayerPoint([lat, lng]);
+    const near = groups.find((g) => Math.hypot(g.pt.x - pt.x, g.pt.y - pt.y) < 38);
+    if (near) { near.places.push(...ps); near.ids.push(id); } else groups.push({ pt, latlng: [lat, lng], places: [...ps], ids: [id] });
+  });
+  const dots = groups.map((g) => ({ x1: g.pt.x - 18, x2: g.pt.x + 18, y1: g.pt.y - 18, y2: g.pt.y + 18 }));
+  /* Nhãn Hoàng Sa, Trường Sa có chỗ trước, tên vùng phải né. */
+  const frame = map.getContainer().getBoundingClientRect();
+  const taken = [...map.getContainer().querySelectorAll(".map-sovereignty-label")].map((el) => {
+    const b = el.getBoundingClientRect();
+    const p = map.containerPointToLayerPoint([b.left - frame.left, b.top - frame.top]);
+    return { x1: p.x, x2: p.x + b.width, y1: p.y, y2: p.y + b.height };
+  });
+  const edgeX1 = map.containerPointToLayerPoint([4, 0]).x;
+  const edgeX2 = map.containerPointToLayerPoint([map.getSize().x - 4, 0]).x;
+  groups.forEach((g, i) => {
+    const names = g.ids.map((id) => regionName(regionById(id), lang));
+    const text = names.length > 1 ? `${names[0]} +${names.length - 1}` : names[0];
+    const w = Math.min(170, text.length * 7.2 + 6);
+    const { x, y } = g.pt;
+    const others = dots.filter((_, k) => k !== i);
+    const spot = [
+      ["left", { x1: x - 24 - w, x2: x - 24, y1: y - 10, y2: y + 10 }],
+      ["right", { x1: x + 24, x2: x + 24 + w, y1: y - 10, y2: y + 10 }],
+      ["below", { x1: x - w / 2, x2: x + w / 2, y1: y + 19, y2: y + 38 }],
+    ].find(([, box]) => box.x1 >= edgeX1 && box.x2 <= edgeX2 && !hits(box, others, 0) && !hits(box, taken));
+    if (spot) taken.push(spot[1]);
+    const full = `${names.join(", ")}: ${t("count.places", { n: g.places.length })}`;
+    L.marker(g.latlng, {
+      title: full, alt: full, riseOnHover: true,
+      icon: L.divIcon({
+        className: "map-bubble", iconSize: [36, 36], iconAnchor: [18, 18],
+        html: `<span class="map-bubble__n">${g.places.length}</span>${spot ? `<span class="map-bubble__name map-bubble__name--${spot[0]}">${esc(text)}</span>` : ""}`,
+      }),
+    }).on("click", () => {
+      const b = L.latLngBounds(g.places.map((p) => [p.lat, p.lng]));
+      const least = g.ids.length > 1 ? map.getZoom() + 1 : PINS_FROM;
+      const z = Math.min(12, Math.max(least, map.getBoundsZoom(b, false, L.point(30, 30))));
+      map.setView(b.getCenter(), z);
+    }).addTo(regionLayer);
+  });
+}
+
+/** Ghi tên cạnh ghim khi đã phóng gần, bỏ qua tên nào đè lên tên khác. */
+function drawPinNames(lang) {
+  const L = window.L;
+  const view = map.getBounds().pad(0.1);
+  const taken = [];
+  const seen = shownList.filter((p) => view.contains([p.lat, p.lng])).map((p) => ({ p, pt: map.latLngToLayerPoint([p.lat, p.lng]) }));
+  const pinBoxes = seen.map(({ pt }) => ({ x1: pt.x - 7, x2: pt.x + 7, y1: pt.y - 7, y2: pt.y + 7 }));
+  const left = map.containerPointToLayerPoint([2, 0]).x;
+  const right = map.containerPointToLayerPoint([map.getSize().x - 2, 0]).x;
+  seen.forEach(({ p, pt }, i) => {
+    const name = placeName(p, lang);
+    const w = Math.min(190, name.length * 7 + 16);
+    const others = pinBoxes.filter((_, k) => k !== i);
+    const sides = [{ x1: pt.x + 11, x2: pt.x + 11 + w }, { x1: pt.x - 11 - w, x2: pt.x - 11 }]
+      .map((b) => ({ ...b, y1: pt.y - 11, y2: pt.y + 11 }));
+    const box = sides.find((b) => b.x1 >= left && b.x2 <= right && !hits(b, taken) && !hits(b, others, 0));
+    if (!box) return;
+    taken.push(box);
+    const toLeft = box.x1 < pt.x;
+    L.marker([p.lat, p.lng], {
+      interactive: false, keyboard: false,
+      icon: L.divIcon({ className: `map-place-name${toLeft ? " map-place-name--left" : ""}`, html: `<span>${esc(name)}</span>`, iconSize: [w, 22], iconAnchor: [toLeft ? w + 11 : -11, 11] }),
+    }).addTo(nameLayer);
+  });
+}
+
+function syncLayers() {
+  if (!map || !markersLayer) return;
+  const lang = langStore.get();
+  const z = map.getZoom();
+  const pins = z >= PINS_FROM || shownList.length <= FEW || Boolean(state.region);
+  regionLayer.clearLayers();
+  nameLayer.clearLayers();
+  if (pins) {
+    if (!map.hasLayer(markersLayer)) markersLayer.addTo(map);
+    if (z >= NAMES_FROM || state.region || shownList.length <= FEW) drawPinNames(lang);
+  } else {
+    if (map.hasLayer(markersLayer)) markersLayer.remove();
+    drawRegionBubbles(lang);
+  }
 }
 
 function updateMarkersAndList() {
@@ -127,8 +164,8 @@ function updateMarkersAndList() {
       btn.addEventListener("click", () => {
         const m = markerById.get(btn.dataset.mpFocus);
         if (m && map) {
+          map.once("moveend", () => { syncLayers(); m.openPopup(); });
           map.setView(m.getLatLng(), Math.max(map.getZoom(), 12), { animate: true });
-          m.openPopup();
         }
       });
     });
@@ -137,17 +174,18 @@ function updateMarkersAndList() {
   if (!map || !window.L) return;
   if (markersLayer) markersLayer.clearLayers();
   markerById.clear();
+  shownList = list;
 
   const bounds = [];
   list.forEach((p) => {
     const r = regionById(p.r);
-    const [edge, color] = r?.theme || ["#0f3a30", "#ffc233"];
+    const [edge] = r?.theme || ["#0f3a30"];
     const m = window.L.circleMarker([p.lat, p.lng], {
-      radius: 7,
-      color: edge,
-      weight: 2,
-      fillColor: color,
-      fillOpacity: 0.92,
+      radius: 9,
+      color: "#fff",
+      weight: 2.5,
+      fillColor: "#d8432f",
+      fillOpacity: 1,
     });
     const shortTxt = placeShort(p, lang);
     const popupHtml = `
@@ -174,6 +212,7 @@ function updateMarkersAndList() {
       map.fitBounds(bounds, { padding: [36, 36], maxZoom: 12, animate: false });
     }
   }
+  syncLayers();
 }
 
 function renderPage() {
@@ -223,21 +262,16 @@ function renderPage() {
     map = window.L.map("mp-canvas", {
       zoomControl: true,
       minZoom: 5,
-      maxZoom: 15,
+      maxZoom: 17,
       maxBounds: VN_BOUNDS,
       maxBoundsViscosity: 0.75,
     }).setView([15.8, 108.5], 6);
 
-    window.L.tileLayer(TILE_URL, {
-      attribution: TILE_ATTR,
-      maxNativeZoom: 9,
-      maxZoom: 15,
-    }).addTo(map);
-
-    labelsLayer = window.L.layerGroup().addTo(map);
-    markersLayer = window.L.layerGroup().addTo(map);
-    addVietnamLabels(lang);
-    map.on("zoomend", () => requestAnimationFrame(() => { if (map) cullLabels(); }));
+    addBaseMap(map, lang, { regionsFrom: 99 });
+    markersLayer = window.L.layerGroup();
+    regionLayer = window.L.layerGroup().addTo(map);
+    nameLayer = window.L.layerGroup().addTo(map);
+    map.on("moveend", syncLayers);
   }
 
   root.querySelector("#mp-q").addEventListener("input", (e) => { state.q = e.target.value; updateMarkersAndList(); });

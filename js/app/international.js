@@ -167,6 +167,8 @@ function getState() {
 function intlEntry(place, lang) {
   const intlPlaces = window.DV_INTERNATIONAL?.places || {};
   const tr = intlPlaces[place.id]?.[dvKey(lang)];
+  // Tiếng Anh lấy tên và mô tả ngắn từ kho chính để mọi trang nói cùng một câu.
+  if (lang === "en" && place.se) return { name: placeName(place, lang), desc: placeShort(place, lang), tip: tr?.[2] || "" };
   const name = (Array.isArray(tr) && tr[0]) || placeName(place, lang);
   const desc = (Array.isArray(tr) && tr[1]) || placeShort(place, lang);
   const tip = (Array.isArray(tr) && tr[2]) || "";

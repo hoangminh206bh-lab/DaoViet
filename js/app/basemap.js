@@ -1,0 +1,89 @@
+// Dạo Việt — Nền bản đồ dùng chung cho trang Bản đồ, trang địa danh và lịch trình.
+// Nhìn xa: nền địa hình không chữ + tên vùng và nhãn biển đảo của Việt Nam do trang tự đặt.
+// Nhìn gần (từ mức 10): nền đường phố có tên đường, hồ, phường bằng tiếng Việt.
+import { REGIONS, esc, regionById, regionName } from "./data.js";
+
+const ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services";
+const STREET_FROM = 10;
+/* Nền đường phố chỉ phủ đất liền và các đảo gần bờ có trong trang. */
+const STREET_BOUNDS = [[8.2, 102], [23.7, 109.8]];
+
+export const VN_BOUNDS = [[7.0, 101.5], [24.2, 117.8]];
+
+const SOVEREIGNTY = {
+  vi: { hs: "Quần đảo Hoàng\u00a0Sa (Việt\u00a0Nam)", ts: "Quần đảo Trường\u00a0Sa (Việt\u00a0Nam)", sea: "Biển Đông" },
+  en: { hs: "Hoang Sa Archipelago (Vietnam)", ts: "Truong Sa Archipelago (Vietnam)", sea: "East Sea (Biển Đông)" },
+  zh: { hs: "Hoang Sa (Vietnam)", ts: "Truong Sa (Vietnam)", sea: "Biển Đông" },
+  ko: { hs: "호앙사 군도 (베트남)", ts: "쯔엉사 군도 (베트남)", sea: "Biển Đông (비엔동)" },
+  ja: { hs: "ホアンサ諸島（ベトナム）", ts: "チュオンサ諸島（ベトナム）", sea: "Biển Đông（ビエンドン）" },
+};
+
+/* Vùng quen tên đặt nhãn trước; vùng còn lại chỉ hiện khi còn chỗ trống. */
+const FIRST = ["ha-noi", "da-nang", "tp-ho-chi-minh", "da-lat", "hue", "nha-trang", "ha-giang", "ha-long", "can-tho", "phu-quoc"];
+
+function label(L, layer, latlng, cls, html, size) {
+  L.marker(latlng, {
+    interactive: false, keyboard: false,
+    icon: L.divIcon({ className: "", html: `<div class="${cls}">${html}</div>`, iconSize: size, iconAnchor: [size[0] / 2, size[1] / 2] }),
+  }).addTo(layer);
+}
+
+/* Ẩn tên vùng nào đè lên nhãn đã đặt trước; nhãn biển đảo luôn giữ. */
+function cull(layer, showRegions) {
+  const placed = [];
+  layer.eachLayer((m) => {
+    const el = m.getElement()?.firstElementChild;
+    if (!el) return;
+    const b = el.getBoundingClientRect();
+    const hit = el.classList.contains("map-region-label") && (!showRegions ||
+      placed.some((a) => b.left < a.right + 6 && b.right + 6 > a.left && b.top < a.bottom + 2 && b.bottom + 2 > a.top));
+    el.style.visibility = hit ? "hidden" : "";
+    if (!hit) placed.push(b);
+  });
+}
+
+/** regionsFrom: từ mức phóng nào thì hiện tên vùng (trang Bản đồ tự ghi tên vùng ở mức xa hơn). */
+export function addBaseMap(map, lang, { regionsFrom = 0 } = {}) {
+  const L = window.L;
+  map.attributionControl?.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noreferrer">Leaflet</a>');
+  L.tileLayer(`${ESRI}/World_Terrain_Base/MapServer/tile/{z}/{y}/{x}`, {
+    attribution: "Tiles © Esri", maxNativeZoom: 9, maxZoom: 17,
+  }).addTo(map);
+  L.tileLayer(`${ESRI}/World_Street_Map/MapServer/tile/{z}/{y}/{x}`, {
+    attribution: "HERE, Garmin, © OpenStreetMap", minZoom: STREET_FROM, maxNativeZoom: 17, maxZoom: 17,
+    bounds: STREET_BOUNDS, className: "map-street",
+  }).addTo(map);
+
+  const s = SOVEREIGNTY[lang] || SOVEREIGNTY.vi;
+  const labels = L.layerGroup();
+  label(L, labels, [16.5, 112.5], "map-sovereignty-label", `★ ${esc(s.hs)}`, [106, 50]);
+  label(L, labels, [9.6, 113.2], "map-sovereignty-label", `★ ${esc(s.ts)}`, [106, 50]);
+  label(L, labels, [13.4, 112.9], "map-sea-label", esc(s.sea).replace(/ ?(?=[(（])/, "<br>"), [140, 36]);
+  const rest = REGIONS.map((r) => r.id).filter((id) => !FIRST.includes(id));
+  [...FIRST, ...rest].map(regionById).filter((r) => r?.center).forEach((r) => {
+    label(L, labels, [r.center[0], r.center[1]], "map-region-label", esc(regionName(r, lang)), [90, 16]);
+  });
+
+  /* Nền đường phố đã có sẵn tên nên tới mức đó thì cất nhãn vùng đi. */
+  const sync = () => {
+    if (map.getZoom() < STREET_FROM) {
+      if (!map.hasLayer(labels)) labels.addTo(map);
+      requestAnimationFrame(() => { if (map.hasLayer(labels)) cull(labels, map.getZoom() >= regionsFrom); });
+    } else if (map.hasLayer(labels)) labels.remove();
+  };
+  map.on("zoomend", sync);
+  map.whenReady(sync);
+}
+
+/** Ghim có tên, đặt đúng chỗ của địa danh. */
+export function namedPin(latlng, name, [edge, color]) {
+  const L = window.L;
+  return L.marker(latlng, {
+    title: name,
+    icon: L.divIcon({
+      className: "",
+      html: `<svg class="map-pin" viewBox="0 0 32 42" width="32" height="42" aria-hidden="true"><path d="M16 41C16 41 30 25.6 30 15.6A14 14 0 0 0 2 15.6C2 25.6 16 41 16 41Z" fill="${esc(color)}" stroke="${esc(edge)}" stroke-width="2.5"/><circle cx="16" cy="15.5" r="5" fill="${esc(edge)}"/></svg>`,
+      iconSize: [32, 42], iconAnchor: [16, 41],
+    }),
+  }).bindTooltip(esc(name), { permanent: true, direction: "top", offset: [0, -42], className: "map-pin-name" });
+}

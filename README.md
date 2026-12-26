@@ -10,7 +10,7 @@ Website khám phá du lịch Việt Nam kết hợp trải nghiệm thị giác 
 - **31 vùng đất**, **244 địa danh** trải dài Bắc – Trung – Nam.
 - **31 / 31 vùng đất (100%)** có ảnh bìa cảnh quan thật đã xác minh.
 - **236 / 244 địa danh (96.7%)** có ảnh WebP cục bộ tối ưu dung lượng (261 dòng ghi công tác giả, giấy phép CC/PD và link nguồn gốc Wikimedia Commons, Flickr trong [`data/credits.json`](data/credits.json)); 8 điểm chưa có ảnh mở đúng địa danh hiển thị tranh nền theo màu vùng, không đánh tráo ảnh.
-- **215 địa danh có tọa độ xác minh** trên bản đồ tương tác Leaflet (nền Esri không chữ ngoại lai, hiển thị rõ nhãn chủ quyền **Quần đảo Hoàng Sa (Việt Nam)**, **Quần đảo Trường Sa (Việt Nam)** và **Biển Đông**).
+- **215 địa danh có tọa độ xác minh** trên bản đồ tương tác Leaflet (nền Esri: xem xa là bản đồ địa hình, phóng gần là bản đồ đường phố; hiển thị rõ nhãn chủ quyền **Quần đảo Hoàng Sa (Việt Nam)**, **Quần đảo Trường Sa (Việt Nam)** và **Biển Đông**).
 - **5 ngôn ngữ giao diện đồng bộ:** Tiếng Việt (`vi`), English (`en`), 简体中文 (`zh-Hans`), 한국어 (`ko`), 日本語 (`ja`).
 
 ## Danh sách các trang HTML độc lập
@@ -21,7 +21,7 @@ Website khám phá du lịch Việt Nam kết hợp trải nghiệm thị giác 
 | `kham-pha.html` | Tìm kiếm không dấu & lọc 244 địa danh theo miền, vùng, sở thích, kèm ngăn **Xem nhanh (Quick Preview Drawer)** |
 | `vung-dat.html` | Không gian **Panorama Stage** toàn màn hình từng vùng (điều hướng nút / bàn phím / vuốt), cẩm nang mùa đẹp, ẩm thực và danh mục địa danh |
 | `dia-danh.html` | Trang chi tiết địa danh, Lightbox ảnh phóng lớn, thông tin thực tế, bản đồ nhỏ và điểm lân cận |
-| `ban-do.html` | Bản đồ du lịch Việt Nam tương tác (Leaflet cục bộ + Esri Terrain + nhãn Hoàng Sa / Trường Sa / Biển Đông) |
+| `ban-do.html` | Bản đồ du lịch Việt Nam tương tác (Leaflet cục bộ + Esri Terrain / Street Map + nhãn Hoàng Sa / Trường Sa / Biển Đông) |
 | `chuyen-di.html` | Công cụ lập kế hoạch chuyến đi: **bản đồ lộ trình nối theo ngày & ước tính km**, **lịch trình mẫu 1 chạm**, **chia sẻ lịch trình qua Link (`?plan=...`)**, lưu nhiều chuyến đi, ghi chú, dự toán và in PDF |
 | `yeu-thich.html` | Danh sách địa danh yêu thích và các điểm đã ghé thăm |
 | `nhat-ky.html` | Nhật ký du lịch cá nhân lưu cục bộ |

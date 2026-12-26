@@ -912,19 +912,51 @@ html.reduce-motion .journey__sticky { position: relative; height: auto; }
   white-space: nowrap;
   pointer-events: none;
   text-shadow: 0 1px 2px rgba(255,255,255,.7);
+  text-align: center;
 }
 .map-region-label {
   width: max-content;
   position: relative;
   left: 50%;
   transform: translateX(-50%);
-  color: rgba(28, 26, 22, .72);
-  font-size: 10.5px;
+  color: #1f1c17;
+  font-size: 12.5px;
   font-weight: 600;
   white-space: nowrap;
   pointer-events: none;
-  text-shadow: 0 0 3px #fff, 0 0 3px #fff;
+  text-shadow: 0 0 2px #fff, 0 0 3px #fff, 0 0 5px #fff;
 }
+.map-street { filter: saturate(.6) brightness(1.06); }
+.map-bubble { display: grid; place-items: center; cursor: pointer; }
+.map-bubble__n {
+  display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%;
+  background: #17382f; color: #ffd23f; border: 2.5px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,.35);
+  font: 700 14px/1 var(--font-sans);
+}
+.map-bubble:hover .map-bubble__n, .map-bubble:focus-visible .map-bubble__n { background: #ffd23f; color: #17382f; }
+.map-bubble__name {
+  position: absolute; white-space: nowrap;
+  font: 700 13px/1.3 var(--font-sans); color: #17241f;
+  text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 4px #fff, 0 0 6px #fff;
+}
+.map-bubble__name--below { top: 37px; left: 50%; transform: translateX(-50%); }
+.map-bubble__name--right { left: 41px; top: 50%; transform: translateY(-50%); }
+.map-bubble__name--left { right: 41px; top: 50%; transform: translateY(-50%); }
+.map-place-name { pointer-events: none; }
+.map-place-name--left { text-align: right; }
+.map-place-name span {
+  display: inline-block; max-width: 190px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  padding: 2px 7px; border-radius: 6px; background: rgba(255,255,255,.94); color: #17241f;
+  font: 600 12.5px/1.4 var(--font-sans); box-shadow: 0 1px 4px rgba(0,0,0,.28);
+}
+.map-pin { display: block; filter: drop-shadow(0 3px 4px rgba(0,0,0,.35)); }
+.leaflet-tooltip.map-pin-name {
+  padding: 5px 11px; border: 0; border-radius: 999px;
+  background: var(--c-deep, #17382f); color: #fff;
+  font-size: 13px; font-weight: 600; box-shadow: 0 3px 10px rgba(0,0,0,.25);
+}
+.leaflet-tooltip-top.map-pin-name::before { border-top-color: var(--c-deep, #17382f); }
+.leaflet-control-attribution { font-size: 10px !important; }
 
 /* ---------- Trip Planner Route Pins & Templates ---------- */
 .planner-day {

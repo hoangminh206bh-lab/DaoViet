@@ -5,6 +5,7 @@ import {
   placeShort, regionById, regionName, thumb, tx,
 } from "./data.js";
 import { importToPlan, isReducedMotion, langStore, toggleIn, visitedStore } from "./store.js";
+import { addBaseMap, namedPin } from "./basemap.js";
 import { creditsBlockHtml, favBtnHtml, icon, imgHtml, initShell, noPhotoArt, showLoadError, observeReveals, selectBtnHtml, setTheme, t, wireCreditsBlock, wirePanoramas, ticketHoursHtml } from "./shell.js";
 
 const params = new URLSearchParams(location.search);
@@ -159,18 +160,18 @@ function renderPage() {
     b.textContent = on ? t("visited.yes") : t("visited.mark");
   });
 
-  // Mini Leaflet map (keyless Esri World Light Gray Base)
+  // Bản đồ nhỏ: ghim có tên + các điểm gần đó
   if (hasCoords(p) && window.L) {
     const mapEl = document.getElementById("dt-minimap");
-    miniMap = window.L.map(mapEl, { zoomControl: true, scrollWheelZoom: false }).setView([p.lat, p.lng], p.cs === "area_reference" ? 11 : 13);
-    window.L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
-      attribution: "Tiles © Esri",
-      maxNativeZoom: 16,
-      maxZoom: 17,
-    }).addTo(miniMap);
-    window.L.circleMarker([p.lat, p.lng], { radius: 8, color: r.theme[0], weight: 3, fillColor: r.theme[1], fillOpacity: 0.95 })
-      .addTo(miniMap)
-      .bindPopup(`<strong>${esc(placeName(p, lang))}</strong>`);
+    miniMap = window.L.map(mapEl, { zoomControl: true, scrollWheelZoom: false, minZoom: 5, maxZoom: 17 })
+      .setView([p.lat, p.lng], p.cs === "area_reference" ? 12 : 14);
+    addBaseMap(miniMap, lang);
+    nearby.forEach(({ x }) => {
+      window.L.circleMarker([x.lat, x.lng], { radius: 6, color: r.theme[0], weight: 2, fillColor: "#fff", fillOpacity: 1 })
+        .bindPopup(`<a href="./dia-danh.html?id=${encodeURIComponent(x.id)}">${esc(placeName(x, lang))}</a>`)
+        .addTo(miniMap);
+    });
+    namedPin([p.lat, p.lng], placeName(p, lang), r.theme).addTo(miniMap);
   }
 
   // Hero subtle parallax

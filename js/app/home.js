@@ -149,7 +149,7 @@ function renderHome() {
     <!-- THIS MONTH -->
     <section class="wrap month-sec" id="dv-month" aria-labelledby="month-h">
       <p class="eyebrow text-seal reveal">${esc(t("home.month.k"))}</p>
-      <h2 id="month-h" class="font-display balance reveal" style="margin-top:10px;font-weight:300;font-size:clamp(2rem,4.6vw,3.8rem);line-height:1.05;">${esc(t("home.month.title", { m: monthName(month, lang) }))}</h2>
+      <h2 id="month-h" class="font-display balance reveal" style="margin-top:10px;font-weight:300;font-size:clamp(2rem,4.6vw,3.8rem);line-height:1.05;">${esc(t("home.month.title", { m: monthName(month, lang, true) }))}</h2>
       <div class="month-grid">
         ${monthPicks(month).map((r) => `
           <a href="./vung-dat.html?r=${encodeURIComponent(r.id)}" class="month-card reveal" style="--c-deep:${esc(r.theme[0])};--c-pop:${esc(r.theme[1])}">
@@ -404,12 +404,18 @@ function renderHome() {
   observeReveals(root);
 }
 
+const cap = (s) => (s ? s[0].toUpperCase() + s.slice(1) : "");
+
 function renderCompass() {
   const host = document.getElementById("compass-body");
   if (!host) return;
   const lang = langStore.get();
   const prefs = prefStore.get();
   const regs = topRegions(prefs, 3);
+  // Lý do giống hệt nhau ở cả ba gợi ý thì không nhắc lại, chỉ giữ phần riêng của từng vùng.
+  const reasonText = (x) => t(x.k, x.v);
+  const shared = regs.length ? regs[0].reasons.map(reasonText).filter((s) => regs.every((g) => g.reasons.some((x) => reasonText(x) === s))) : [];
+  const whyLine = (reasons) => cap(reasons.map(reasonText).filter((s) => !shared.includes(s)).join(" · "));
   const places = topPlaces(prefs, regs.map((x) => x.r.id), 6);
   const shownInts = showMoreInterests ? INTERESTS : INTERESTS.slice(0, 8);
 
@@ -457,9 +463,8 @@ function renderCompass() {
               <span class="font-display num-pop">${i + 1}</span>
               <span>
                 <span class="font-display compass__reg-name" style="display:block;font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.1;">${esc(regionName(r, lang))}</span>
-                <span class="text-ink-2" style="display:block;margin-top:4px;font-size:.88rem;">
-                  ${esc(reasons.length ? reasons.map((x) => t(x.k, x.v)).join(" · ") : regionTagline(r, lang))}
-                </span>
+                <span class="text-ink-2" style="display:block;margin-top:4px;font-size:.95rem;">${esc(regionTagline(r, lang))}</span>
+                ${whyLine(reasons) ? `<span class="text-mute" style="display:block;margin-top:4px;font-size:.82rem;">${esc(whyLine(reasons))}</span>` : ""}
               </span>
               ${imgHtml(regionHero(r), "", { cls: "compass__reg-thumb", tint: r.theme[0] })}
             </a>

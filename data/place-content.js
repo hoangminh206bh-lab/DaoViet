@@ -1,18 +1,18 @@
 window.DV_PLACE_CONTENT = {
  "ga": {
   "en": {
-   "Ga Đà Lạt được người Pháp xây từ 1932 đến 1938, là nhà ga đầu mối của tuyến đường sắt Tháp Chàm – Đà Lạt. Mặt tiền ba chóp nhọn được cách điệu theo núi Langbiang hoặc nhà rông Tây Nguyên.": "Đà Lạt station was built by the French between 1932 and 1938 as the terminus of the Tháp Chàm–Đà Lạt railway. Its triple-spire façade is said to echo Mount Langbiang or a Tây Nguyên communal house.",
+   "Ga Đà Lạt được người Pháp xây từ 1932 đến 1938, là nhà ga đầu mối của tuyến đường sắt Tháp Chàm – Đà Lạt. Mặt tiền ba chóp nhọn được cách điệu theo núi Langbiang hoặc nhà rông Tây Nguyên.": "Da Lat station was built by the French between 1932 and 1938 as the terminus of the Thap Cham–Da Lat railway. Its triple-spire façade is said to echo Mount Langbiang or a Central Highlands communal house.",
    "Di tích lịch sử – văn hóa quốc gia": "National historic and cultural monument",
-   "Đứng ở sân trước để nhìn mặt tiền và ba chóp mái. Nếu đi tàu lên Trại Mát, hỏi quầy về chuyến và giá trong ngày.": "Stand in the forecourt to take in the façade and its three spires. If you take the train up to Trại Mát, ask at the counter about that day's departures and fares.",
-   "Nếu muốn vào khu vực bên trong nhà ga, hỏi quầy về giờ tham quan. Nếu đi tàu Đà Lạt – Trại Mát, kiểm tra lịch chạy và giá vé trong ngày.": "To go inside the station building, ask at the counter about visiting hours. For the Đà Lạt–Trại Mát train, check that day's timetable and ticket price.",
+   "Đứng ở sân trước để nhìn mặt tiền và ba chóp mái. Nếu đi tàu lên Trại Mát, hỏi quầy về chuyến và giá trong ngày.": "Stand in the forecourt to take in the façade and its three spires. If you take the train up to Trai Mat, ask at the counter about that day's departures and fares.",
+   "Nếu muốn vào khu vực bên trong nhà ga, hỏi quầy về giờ tham quan. Nếu đi tàu Đà Lạt – Trại Mát, kiểm tra lịch chạy và giá vé trong ngày.": "To go inside the station building, ask at the counter about visiting hours. For the Da Lat–Trai Mat train, check that day's timetable and ticket price.",
    "Mặt tiền và ba chóp mái": "The façade and its three spires",
-   "Công trình dài khoảng 66,5 m, rộng 11,4 m và cao 11 m. Theo Wikipedia tiếng Việt, hai kiến trúc sư người Pháp Moncet và Reveron thiết kế, thầu thi công là Võ Đình Dung. Phía trước có mặt đồng hồ lớn.": "The building is about 66.5 m long, 11.4 m wide and 11 m high. According to Vietnamese Wikipedia, the French architects Moncet and Reveron designed it and Võ Đình Dung was the contractor. A large clock face sits above the entrance.",
+   "Công trình dài khoảng 66,5 m, rộng 11,4 m và cao 11 m. Theo Wikipedia tiếng Việt, hai kiến trúc sư người Pháp Moncet và Reveron thiết kế, thầu thi công là Võ Đình Dung. Phía trước có mặt đồng hồ lớn.": "The building is about 66.5 m long, 11.4 m wide and 11 m high. According to Vietnamese Wikipedia, the French architects Moncet and Reveron designed it and Vo Dinh Dung was the contractor. A large clock face sits above the entrance.",
    "Tuyến dài 84 km và đoạn còn lại": "The 84 km line and what remains of it",
-   "Tuyến Tháp Chàm – Đà Lạt dài 84 km, có đoạn đường ray răng cưa leo đèo. Nhà ga ngừng hoạt động năm 1972 khi tuyến bị cắt đứt; sau giải phóng, tàu chạy lại từ ngày 19/5/1975. Hiện nay tàu chỉ chạy đoạn Đà Lạt – Trại Mát, đi qua chùa Linh Phước.": "The Tháp Chàm–Đà Lạt line ran 84 km and included a rack section for climbing the pass. The station closed in 1972 when the line was cut; services resumed on 19 May 1975. Today trains only cover the Đà Lạt–Trại Mát stretch, passing Linh Phước pagoda.",
-   "Mặt tiền nhà ga Đà Lạt.": "The façade of Đà Lạt station.",
-   "Mặt tiền Nhà ga Đà Lạt với ba mái nhọn": "Façade of Đà Lạt station with its three pointed roofs",
-   "Đầu máy diesel tại Ga Đà Lạt.": "A diesel locomotive at Đà Lạt station.",
-   "Đầu máy xe lửa D4H-528 tại Ga Đà Lạt": "D4H-528 diesel locomotive at Đà Lạt station"
+   "Tuyến Tháp Chàm – Đà Lạt dài 84 km, có đoạn đường ray răng cưa leo đèo. Nhà ga ngừng hoạt động năm 1972 khi tuyến bị cắt đứt; sau giải phóng, tàu chạy lại từ ngày 19/5/1975. Hiện nay tàu chỉ chạy đoạn Đà Lạt – Trại Mát, đi qua chùa Linh Phước.": "The Thap Cham–Da Lat line ran 84 km and included a rack section for climbing the pass. The station closed in 1972 when the line was cut; services resumed on 19 May 1975. Today trains only cover the Da Lat–Trai Mat stretch, passing Linh Phuoc pagoda.",
+   "Mặt tiền nhà ga Đà Lạt.": "The façade of Da Lat station.",
+   "Mặt tiền Nhà ga Đà Lạt với ba mái nhọn": "Façade of Da Lat station with its three pointed roofs",
+   "Đầu máy diesel tại Ga Đà Lạt.": "A diesel locomotive at Da Lat station.",
+   "Đầu máy xe lửa D4H-528 tại Ga Đà Lạt": "D4H-528 diesel locomotive at Da Lat station"
   },
   "ja": {
    "Ga Đà Lạt được người Pháp xây từ 1932 đến 1938, là nhà ga đầu mối của tuyến đường sắt Tháp Chàm – Đà Lạt. Mặt tiền ba chóp nhọn được cách điệu theo núi Langbiang hoặc nhà rông Tây Nguyên.": "ダラット駅は1932年から1938年にかけてフランス人が建設した、タップチャム–ダラット鉄道の終着駅です。三つの尖塔を持つ正面は、ランギアン山や中部高原の集会所（ニャーロン）をかたどったとされています。",
@@ -59,20 +59,20 @@ window.DV_PLACE_CONTENT = {
  },
  "truclam": {
   "en": {
-   "Thiền viện Trúc Lâm nằm trên núi Phụng Hoàng, phía trên hồ Tuyền Lâm, cách trung tâm Đà Lạt khoảng 5 km. Đây là thiền viện thuộc thiền phái Trúc Lâm Yên Tử và vẫn là nơi tu tập đang hoạt động.": "Trúc Lâm monastery sits on Phụng Hoàng mountain above Tuyền Lâm lake, about 5 km from central Đà Lạt. It belongs to the Trúc Lâm Yên Tử Zen school and is still a working place of practice.",
+   "Thiền viện Trúc Lâm nằm trên núi Phụng Hoàng, phía trên hồ Tuyền Lâm, cách trung tâm Đà Lạt khoảng 5 km. Đây là thiền viện thuộc thiền phái Trúc Lâm Yên Tử và vẫn là nơi tu tập đang hoạt động.": "Truc Lam monastery sits on Phung Hoang mountain above Tuyen Lam lake, about 5 km from central Da Lat. It belongs to the Truc Lam Yen Tu Zen school and is still a working place of practice.",
    "Xây dựng năm 1993, hoàn thành năm 1994": "Begun in 1993, completed in 1994",
    "Chính điện có diện tích khoảng 192 m²": "The main hall covers about 192 m²",
-   "Từ hồ Tuyền Lâm có khoảng 140 bậc đá lên thiền viện": "About 140 stone steps lead up from Tuyền Lâm lake",
-   "Ăn mặc kín đáo, giữ yên lặng và đi theo lối khách. Đường bậc đá khá dốc, nên nghỉ ở các điểm dừng hoặc sân ngoài để nhìn về hồ Tuyền Lâm. Khu nội viện là nơi tu học của chư Tăng, Ni.": "Dress modestly, keep quiet and stay on the visitor paths. The stone stairway is steep, so rest at the landings or in the outer courtyard and look back over Tuyền Lâm lake. The inner quarters are where the monks and nuns study and practise.",
+   "Từ hồ Tuyền Lâm có khoảng 140 bậc đá lên thiền viện": "About 140 stone steps lead up from Tuyen Lam lake",
+   "Ăn mặc kín đáo, giữ yên lặng và đi theo lối khách. Đường bậc đá khá dốc, nên nghỉ ở các điểm dừng hoặc sân ngoài để nhìn về hồ Tuyền Lâm. Khu nội viện là nơi tu học của chư Tăng, Ni.": "Dress modestly, keep quiet and stay on the visitor paths. The stone stairway is steep, so rest at the landings or in the outer courtyard and look back over Tuyen Lam lake. The inner quarters are where the monks and nuns study and practise.",
    "Giờ đón khách và lịch sinh hoạt có thể thay đổi; hỏi tại thiền viện trước khi đến. Giữ yên lặng và chỉ vào những khu vực được mở cho khách.": "Visiting hours and the daily schedule can change; ask at the monastery before you set out. Keep quiet and only enter areas open to visitors.",
    "Con đường lên chính điện": "The climb to the main hall",
-   "Từ hồ Tuyền Lâm, lối dốc qua ba cổng tam quan dẫn lên chính điện. Trong chính điện, tượng Phật Thích Ca cao khoảng 2 m cầm cành hoa sen, theo điển tích Niêm hoa vi tiếu.": "From Tuyền Lâm lake a sloping path passes through three triple gates up to the main hall. Inside stands a Shakyamuni Buddha about 2 m tall holding a lotus, after the story of the flower sermon.",
+   "Từ hồ Tuyền Lâm, lối dốc qua ba cổng tam quan dẫn lên chính điện. Trong chính điện, tượng Phật Thích Ca cao khoảng 2 m cầm cành hoa sen, theo điển tích Niêm hoa vi tiếu.": "From Tuyen Lam lake a sloping path passes through three triple gates up to the main hall. Inside stands a Shakyamuni Buddha about 2 m tall holding a lotus, after the story of the flower sermon.",
    "Các khu trong thiền viện": "The monastery grounds",
-   "Thiền viện chia thành nhiều khu: ngoại viện, tịnh thất của Hòa thượng, khu của Hòa thượng viện trưởng và các khu nội viện. Công trình gắn với tên tuổi Thiền sư Thích Thanh Từ.": "The monastery is divided into several zones: the outer courtyard, the abbot's quiet hut, the quarters of the founding abbot and the inner areas. The complex is closely tied to the Zen master Thích Thanh Từ.",
+   "Thiền viện chia thành nhiều khu: ngoại viện, tịnh thất của Hòa thượng, khu của Hòa thượng viện trưởng và các khu nội viện. Công trình gắn với tên tuổi Thiền sư Thích Thanh Từ.": "The monastery is divided into several zones: the outer courtyard, the abbot's quiet hut, the quarters of the founding abbot and the inner areas. The complex is closely tied to the Zen master Thich Thanh Tu.",
    "Phong cảnh nhìn về hồ và triền núi phía trước thiền viện.": "The lake and the hillside that face the monastery.",
-   "Hồ nước, bờ kè và rừng núi phía trước Thiền viện Trúc Lâm": "Lake, embankment and forested hills in front of Trúc Lâm monastery",
-   "Lầu chuông của Thiền viện Trúc Lâm.": "The bell tower of Trúc Lâm monastery.",
-   "Lầu chuông trong khuôn viên Thiền viện Trúc Lâm": "Bell tower in the grounds of Trúc Lâm monastery"
+   "Hồ nước, bờ kè và rừng núi phía trước Thiền viện Trúc Lâm": "Lake, embankment and forested hills in front of Truc Lam monastery",
+   "Lầu chuông của Thiền viện Trúc Lâm.": "The bell tower of Truc Lam monastery.",
+   "Lầu chuông trong khuôn viên Thiền viện Trúc Lâm": "Bell tower in the grounds of Truc Lam monastery"
   },
   "ja": {
    "Thiền viện Trúc Lâm nằm trên núi Phụng Hoàng, phía trên hồ Tuyền Lâm, cách trung tâm Đà Lạt khoảng 5 km. Đây là thiền viện thuộc thiền phái Trúc Lâm Yên Tử và vẫn là nơi tu tập đang hoạt động.": "チュックラム禅院はトゥエンラム湖の上のフンホアン山にあり、ダラット中心部から約5kmです。イエンタン・チュックラム禅派に属し、現在も修行の場として機能しています。",
@@ -125,19 +125,19 @@ window.DV_PLACE_CONTENT = {
  },
  "xuanhuong": {
   "en": {
-   "Hồ Xuân Hương nằm giữa trung tâm Đà Lạt; dáng lưỡi liềm và đường bờ tạo nên một quãng dạo ngay trong thành phố.": "Xuân Hương lake sits in the middle of Đà Lạt; its crescent shape and shoreline make a walk that is part of the city itself.",
+   "Hồ Xuân Hương nằm giữa trung tâm Đà Lạt; dáng lưỡi liềm và đường bờ tạo nên một quãng dạo ngay trong thành phố.": "Xuan Huong lake sits in the middle of Da Lat; its crescent shape and shoreline make a walk that is part of the city itself.",
    "Hồ nhân tạo, chu vi khoảng 5 km": "Artificial lake, about 5 km around",
    "Danh thắng cấp quốc gia từ năm 1988": "National landscape site since 1988",
-   "Đi bộ một đoạn bờ rồi quay lại Quảng trường Lâm Viên ở cạnh hồ. Nếu thuê xe ngựa hay thuyền, hỏi giá trước khi đi.": "Walk a stretch of the shore and come back to Lâm Viên square beside the lake. If you hire a carriage or a boat, agree the price first.",
+   "Đi bộ một đoạn bờ rồi quay lại Quảng trường Lâm Viên ở cạnh hồ. Nếu thuê xe ngựa hay thuyền, hỏi giá trước khi đi.": "Walk a stretch of the shore and come back to Lam Vien square beside the lake. If you hire a carriage or a boat, agree the price first.",
    "Lối đi bộ ven hồ không thu vé. Xe ngựa, thuyền đạp và dịch vụ khác do từng đơn vị vận hành niêm yết giá.": "The lakeside walk is free. Carriages, pedal boats and other services are run by separate operators and post their own prices.",
    "Mặt nước và đường bờ": "The water and the shoreline",
-   "Hồ có dáng lưỡi liềm giữa trung tâm thành phố. Đường ven bờ nối nhiều điểm dạo; có thể đi một đoạn thay vì trọn vòng. Xe ngựa và thuyền đạp là dịch vụ riêng.": "The lake curves like a crescent through the city centre. Its shoreline links several walking spots, so you can do a stretch instead of the full loop. Carriages and pedal boats are separate services.",
+   "Hồ có dáng lưỡi liềm giữa trung tâm thành phố. Đường ven bờ nối nhiều điểm dạo; có thể đi một đoạn thay vì trọn vòng. Xe ngựa và thuyền đạp là dịch vụ riêng.": "The lake curves like a crescent through the city center. Its shoreline links several walking spots, so you can do a stretch instead of the full loop. Carriages and pedal boats are separate services.",
    "Từ con suối đến cái tên hiện nay": "From stream to present name",
-   "Năm 1919, theo sáng kiến của công sứ Cunhac, kỹ sư Labbé ngăn suối và tạo nên hồ mà người Pháp gọi là Grand Lac (Hồ Lớn). Năm 1921–1922 đập được nâng lên, năm 1923 có thêm một đập phía dưới. Một trận bão lớn đầu những năm 1930 làm vỡ hai đập. Đập đá xây năm 1934–1935 gắn với tên Cầu Ông Đạo. Sau đó hồ được đặt tên Xuân Hương.": "In 1919, on the initiative of the resident Cunhac, the engineer Labbé dammed the stream and made a lake the French called Grand Lac. The dam was raised in 1921–1922 and a second one added downstream in 1923. A severe storm in the early 1930s broke both. The stone dam built in 1934–1935 became known as Cầu Ông Đạo, and the lake was later named Xuân Hương.",
+   "Năm 1919, theo sáng kiến của công sứ Cunhac, kỹ sư Labbé ngăn suối và tạo nên hồ mà người Pháp gọi là Grand Lac (Hồ Lớn). Năm 1921–1922 đập được nâng lên, năm 1923 có thêm một đập phía dưới. Một trận bão lớn đầu những năm 1930 làm vỡ hai đập. Đập đá xây năm 1934–1935 gắn với tên Cầu Ông Đạo. Sau đó hồ được đặt tên Xuân Hương.": "In 1919, on the initiative of the resident Cunhac, the engineer Labbé dammed the stream and made a lake the French called Grand Lac. The dam was raised in 1921–1922 and a second one added downstream in 1923. A severe storm in the early 1930s broke both. The stone dam built in 1934–1935 became known as Cau Ong Dao, and the lake was later named Xuan Huong.",
    "Góc nhìn toàn cảnh hồ và đường ven bờ.": "The lake and its shoreline from above.",
-   "Hồ Xuân Hương và khu vực ven hồ nhìn từ trên cao": "Xuân Hương lake and its shores seen from above",
+   "Hồ Xuân Hương và khu vực ven hồ nhìn từ trên cao": "Xuan Huong lake and its shores seen from above",
    "Một góc nhìn rộng ra hồ và khu phố ven hồ.": "A wider view over the lake and the streets beside it.",
-   "Hồ Xuân Hương và dãy nhà, đường phố ven bờ": "Xuân Hương lake with the buildings and streets along its shore"
+   "Hồ Xuân Hương và dãy nhà, đường phố ven bờ": "Xuan Huong lake with the buildings and streets along its shore"
   },
   "ja": {
    "Hồ Xuân Hương nằm giữa trung tâm Đà Lạt; dáng lưỡi liềm và đường bờ tạo nên một quãng dạo ngay trong thành phố.": "スアンフオン湖はダラット中心部にあり、三日月形の湖と湖畔の道が街なかの散歩道になっています。",
@@ -187,7 +187,7 @@ window.DV_PLACE_CONTENT = {
  },
  "lamvien": {
   "en": {
-   "Quảng trường Lâm Viên nằm bên Hồ Xuân Hương, nổi bật với hai công trình kính hình dã quỳ và atisô. Khoảng sân ngoài trời là điểm dừng thuận tiện khi đi dọc hồ.": "Lâm Viên square stands beside Xuân Hương lake, known for two glass buildings shaped like a wild sunflower and an artichoke bud. The open plaza is a convenient stop while walking the lake.",
+   "Quảng trường Lâm Viên nằm bên Hồ Xuân Hương, nổi bật với hai công trình kính hình dã quỳ và atisô. Khoảng sân ngoài trời là điểm dừng thuận tiện khi đi dọc hồ.": "Lam Vien square stands beside Xuan Huong lake, known for two glass buildings shaped like a wild sunflower and an artichoke bud. The open plaza is a convenient stop while walking the lake.",
    "Diện tích khoảng 72.405 m²": "About 72,405 m²",
    "Hoàn thành giai đoạn 2015–2016": "Built in phases, completed 2015–2016",
    "Mái dã quỳ cao khoảng 18 m, búp atisô cao khoảng 15 m": "The sunflower roof is about 18 m high, the artichoke bud about 15 m",
@@ -196,11 +196,11 @@ window.DV_PLACE_CONTENT = {
    "Hai công trình kính": "The two glass buildings",
    "Mái dã quỳ có sàn khoảng 1.200 m², từng phục vụ biểu diễn, triển lãm và họp; lối vào bên trong có thể bị hạn chế ngoài sự kiện. Búp atisô có quán cà phê bên trong.": "The sunflower roof has about 1,200 m² of floor and has hosted performances, exhibitions and meetings; entry may be restricted outside events. The artichoke bud houses a café.",
    "Từ thao trường đến quảng trường": "From parade ground to plaza",
-   "Quảng trường khởi công năm 2009 theo thiết kế của kiến trúc sư Trần Văn Dũng. Nơi đây thường diễn ra Festival Hoa và các sự kiện lớn của thành phố.": "Construction began in 2009 to a design by the architect Trần Văn Dũng. The square regularly hosts the Flower Festival and other major city events.",
-   "Quảng trường Lâm Viên bên hồ Xuân Hương.": "Lâm Viên square beside Xuân Hương lake.",
-   "Quảng trường Lâm Viên nhìn từ trên cao cạnh hồ Xuân Hương": "Lâm Viên square from above, beside Xuân Hương lake",
+   "Quảng trường khởi công năm 2009 theo thiết kế của kiến trúc sư Trần Văn Dũng. Nơi đây thường diễn ra Festival Hoa và các sự kiện lớn của thành phố.": "Construction began in 2009 to a design by the architect Tran Van Dung. The square regularly hosts the Flower Festival and other major city events.",
+   "Quảng trường Lâm Viên bên hồ Xuân Hương.": "Lam Vien square beside Xuan Huong lake.",
+   "Quảng trường Lâm Viên nhìn từ trên cao cạnh hồ Xuân Hương": "Lam Vien square from above, beside Xuan Huong lake",
    "Ảnh chụp từ trên cao, thấy quảng trường và hồ bên cạnh.": "An aerial view showing the square and the lake beside it.",
-   "Toàn cảnh từ trên cao Quảng trường Lâm Viên và hồ Xuân Hương": "Aerial view of Lâm Viên square and Xuân Hương lake"
+   "Toàn cảnh từ trên cao Quảng trường Lâm Viên và hồ Xuân Hương": "Aerial view of Lam Vien square and Xuan Huong lake"
   },
   "ja": {
    "Quảng trường Lâm Viên nằm bên Hồ Xuân Hương, nổi bật với hai công trình kính hình dã quỳ và atisô. Khoảng sân ngoài trời là điểm dừng thuận tiện khi đi dọc hồ.": "ラムビエン広場はスアンフオン湖のほとりにあり、野生のヒマワリとアーティチョークのつぼみをかたどった二つのガラス建築で知られています。広い屋外広場は湖畔散歩の途中に立ち寄りやすい場所です。",
@@ -253,17 +253,17 @@ window.DV_PLACE_CONTENT = {
  },
  "langbiang": {
   "en": {
-   "Langbiang là khu du lịch cách trung tâm Đà Lạt khoảng 12 km về phía bắc, gắn với truyền thuyết K’Lang và H’Biang. Nhiều người lên đồi Radar để nhìn xuống thung lũng và săn mây.": "Langbiang is a mountain area about 12 km north of central Đà Lạt, tied to the legend of K'Lang and H'Biang. Many visitors climb Radar hill to look down on the valley and chase the clouds.",
+   "Langbiang là khu du lịch cách trung tâm Đà Lạt khoảng 12 km về phía bắc, gắn với truyền thuyết K’Lang và H’Biang. Nhiều người lên đồi Radar để nhìn xuống thung lũng và săn mây.": "Langbiang is a mountain area about 12 km north of central Da Lat, tied to the legend of K'Lang and H'Biang. Many visitors climb Radar hill to look down on the valley and chase the clouds.",
    "Đồi Radar là một trong các điểm ngắm chính của khu": "Radar hill is one of the main viewpoints",
    "Khu này lạnh và có sương vào buổi sáng, nên mang áo ấm và kiểm tra thời tiết trước. Hỏi giờ chạy jeep trong ngày trước khi đi.": "Mornings here are cold and misty, so bring a warm layer and check the forecast. Ask about that day's jeep times before you set off.",
    "Giờ hoạt động và lịch xe jeep có thể thay đổi; hỏi tại quầy trước khi đi. Các bài lữ hành đăng tháng 02–05/2026 ghi vé vào cổng người lớn 50.000 đồng và xe jeep lên đỉnh khoảng 100.000–150.000 đồng/người; đây là mức tại thời điểm đăng, chưa được đơn vị quản lý xác nhận hiện hành. Cồng chiêng, dù lượn và dịch vụ khác tính riêng; hỏi giá trước khi tham gia.": "Opening hours and jeep schedules can change; ask at the ticket desk first. Travel articles published between February and May 2026 list an adult entrance fee of VND 50,000 and a jeep to the summit at about VND 100,000–150,000 per person; those were the figures at publication and have not been confirmed as current by the operator. Gong performances, paragliding and other activities are charged separately — ask the price before joining.",
    "Các cách lên đỉnh": "Ways up to the summit",
-   "Xe jeep đưa khách lên đỉnh Radar. Đi xe máy từ trung tâm mất khoảng 25–30 phút. Từ đỉnh có thể ngắm hồ Suối Vàng, rừng thông và biển mây vào buổi sáng. Ngoài ngắm cảnh, khu này có các hoạt động như giao lưu cồng chiêng và dù lượn, mỗi hoạt động có giá riêng.": "Jeeps carry visitors up to Radar summit. A motorbike from the centre takes about 25–30 minutes. From the top you can see Suối Vàng lake, pine forest and, in the morning, a sea of cloud. Beyond the view, the area offers gong performances and paragliding, each priced separately.",
+   "Xe jeep đưa khách lên đỉnh Radar. Đi xe máy từ trung tâm mất khoảng 25–30 phút. Từ đỉnh có thể ngắm hồ Suối Vàng, rừng thông và biển mây vào buổi sáng. Ngoài ngắm cảnh, khu này có các hoạt động như giao lưu cồng chiêng và dù lượn, mỗi hoạt động có giá riêng.": "Jeeps carry visitors up to Radar summit. A motorbike from the center takes about 25–30 minutes. From the top you can see Suoi Vang lake, pine forest and, in the morning, a sea of cloud. Beyond the view, the area offers gong performances and paragliding, each priced separately.",
    "Một truyền thuyết nhiều phiên bản": "One legend, many versions",
-   "Tên Langbiang gắn với câu chuyện tình của K’Lang và H’Biang, một truyện kể dân gian của đồng bào Tây Nguyên. Chi tiết được kể khác nhau tùy bản, nên đây là truyền thuyết chứ không phải lịch sử.": "The name Langbiang comes from the love story of K'Lang and H'Biang, a folk tale of the Tây Nguyên peoples. Details differ between versions, so it is a legend rather than recorded history.",
+   "Tên Langbiang gắn với câu chuyện tình của K’Lang và H’Biang, một truyện kể dân gian của đồng bào Tây Nguyên. Chi tiết được kể khác nhau tùy bản, nên đây là truyền thuyết chứ không phải lịch sử.": "The name Langbiang comes from the love story of K'Lang and H'Biang, a folk tale of the Central Highlands peoples. Details differ between versions, so it is a legend rather than recorded history.",
    "Biển tên Langbiang tại khu vực núi.": "The Langbiang sign in the mountains.",
    "Dòng chữ Langbiang trên đỉnh đồi cỏ": "The word Langbiang on a grassy hilltop",
-   "Núi Langbiang trên cao nguyên Đà Lạt.": "Langbiang mountain on the Đà Lạt plateau.",
+   "Núi Langbiang trên cao nguyên Đà Lạt.": "Langbiang mountain on the Da Lat plateau.",
    "Núi Langbiang nhìn từ xa giữa màu xanh cao nguyên": "Langbiang mountain seen from afar amid green highlands"
   },
   "ja": {
@@ -311,18 +311,18 @@ window.DV_PLACE_CONTENT = {
  },
  "caudat": {
   "en": {
-   "Đồi chè Cầu Đất thuộc phường Xuân Trường – Đà Lạt, cách trung tâm Đà Lạt khoảng 20 km về phía đông nam. Những hàng chè chạy theo triền cao nguyên tạo nên cảnh quan nông nghiệp rộng mở.": "Cầu Đất tea hills lie in Xuân Trường ward, about 20 km south-east of central Đà Lạt. Rows of tea follow the plateau slopes and make a wide-open farmed landscape.",
-   "Sở trà Cầu Đất thành lập năm 1927": "Cầu Đất tea estate founded in 1927",
+   "Đồi chè Cầu Đất thuộc phường Xuân Trường – Đà Lạt, cách trung tâm Đà Lạt khoảng 20 km về phía đông nam. Những hàng chè chạy theo triền cao nguyên tạo nên cảnh quan nông nghiệp rộng mở.": "Cau Dat tea hills lie in Xuan Truong ward, about 20 km south-east of central Da Lat. Rows of tea follow the plateau slopes and make a wide-open farmed landscape.",
+   "Sở trà Cầu Đất thành lập năm 1927": "Cau Dat tea estate founded in 1927",
    "Diện tích trồng chè khoảng 230 ha": "About 230 ha planted with tea",
-   "Cầu Đất là vùng canh tác; đi theo lối dành cho khách và không vào khu sản xuất nếu chưa được phép. Hỏi cơ sở mình định ghé về lối vào, chỗ gửi xe và hoạt động đang tổ chức.": "Cầu Đất is working farmland: keep to the visitor paths and stay out of production areas unless you are invited. Ask the place you plan to visit about its entrance, parking and what is running that day.",
+   "Cầu Đất là vùng canh tác; đi theo lối dành cho khách và không vào khu sản xuất nếu chưa được phép. Hỏi cơ sở mình định ghé về lối vào, chỗ gửi xe và hoạt động đang tổ chức.": "Cau Dat is working farmland: keep to the visitor paths and stay out of production areas unless you are invited. Ask the place you plan to visit about its entrance, parking and what is running that day.",
    "Những luống chè trên cao": "Tea rows up high",
    "Đồi ở độ cao khoảng 1.600 m. Vào buổi sáng, tùy thời tiết, mây có thể phủ thung lũng; đi theo lối dành cho khách và không bước vào luống chè.": "The hills sit at about 1,600 m. In the morning, weather permitting, cloud can fill the valley; stay on the visitor path and do not step into the tea rows.",
    "Từ sở trà thuộc địa đến nông trường": "From colonial estate to state farm",
-   "Đầu những năm 1930, trà đen Cầu Đất được xuất khẩu sang Đức, Pháp và Hà Lan. Từ 1960 đến 1975, sở trà do các thương gia người Hoa quản lý; sau năm 1975, nông trường được giao cho Công ty Chè Lâm Đồng.": "In the early 1930s Cầu Đất black tea was exported to Germany, France and the Netherlands. From 1960 to 1975 the estate was run by Chinese merchants; after 1975 the farm passed to the Lâm Đồng Tea Company.",
-   "Một góc đồi chè Cầu Đất.": "A corner of the Cầu Đất tea hills.",
-   "Đồi chè Cầu Đất dưới bầu trời xanh và mây trắng": "Cầu Đất tea hills under blue sky and white cloud",
-   "Đồi chè Cầu Đất nhìn qua những luống chè và con đường quanh sườn đồi.": "Cầu Đất tea hills seen across the rows and the road around the slope.",
-   "Các luống chè xanh uốn theo triền đồi ở Cầu Đất, Đà Lạt": "Green tea rows curving along the hillside at Cầu Đất, Đà Lạt"
+   "Đầu những năm 1930, trà đen Cầu Đất được xuất khẩu sang Đức, Pháp và Hà Lan. Từ 1960 đến 1975, sở trà do các thương gia người Hoa quản lý; sau năm 1975, nông trường được giao cho Công ty Chè Lâm Đồng.": "In the early 1930s Cau Dat black tea was exported to Germany, France and the Netherlands. From 1960 to 1975 the estate was run by Chinese merchants; after 1975 the farm passed to the Lam Dong Tea Company.",
+   "Một góc đồi chè Cầu Đất.": "A corner of the Cau Dat tea hills.",
+   "Đồi chè Cầu Đất dưới bầu trời xanh và mây trắng": "Cau Dat tea hills under blue sky and white cloud",
+   "Đồi chè Cầu Đất nhìn qua những luống chè và con đường quanh sườn đồi.": "Cau Dat tea hills seen across the rows and the road around the slope.",
+   "Các luống chè xanh uốn theo triền đồi ở Cầu Đất, Đà Lạt": "Green tea rows curving along the hillside at Cau Dat, Da Lat"
   },
   "ja": {
    "Đồi chè Cầu Đất thuộc phường Xuân Trường – Đà Lạt, cách trung tâm Đà Lạt khoảng 20 km về phía đông nam. Những hàng chè chạy theo triền cao nguyên tạo nên cảnh quan nông nghiệp rộng mở.": "カウダットの茶園はスアンチュオン坊にあり、ダラット中心部から南東へ約20kmです。高原の斜面に沿って茶の列が続き、広々とした農地の風景をつくっています。",
@@ -369,17 +369,17 @@ window.DV_PLACE_CONTENT = {
  },
  "dinh": {
   "en": {
-   "Dinh III, còn gọi là Dinh Bảo Đại, là dinh thự nằm trong khuôn viên rừng thông ở Đà Lạt. Các phòng trưng bày giúp hình dung đời sống hoàng gia trên cao nguyên.": "Dinh III, also called Bảo Đại Palace, is a residence set in pine forest in Đà Lạt. Its display rooms give a sense of royal life on the plateau.",
-   "Số 1 Triệu Việt Vương, cách trung tâm khoảng 2 km": "1 Triệu Việt Vương street, about 2 km from the centre",
+   "Dinh III, còn gọi là Dinh Bảo Đại, là dinh thự nằm trong khuôn viên rừng thông ở Đà Lạt. Các phòng trưng bày giúp hình dung đời sống hoàng gia trên cao nguyên.": "Dinh III, also called Bao Dai Palace, is a residence set in pine forest in Da Lat. Its display rooms give a sense of royal life on the plateau.",
+   "Số 1 Triệu Việt Vương, cách trung tâm khoảng 2 km": "1 Trieu Viet Vuong street, about 2 km from the center",
    "Không gian tham quan gồm bên trong dinh và khuôn viên rừng thông": "Visits cover both the interior and the pine-forest grounds",
    "Dành đủ thời gian cho cả trong dinh và khuôn viên. Nếu chụp ảnh với đồ hóa trang, hỏi giá trước khi chọn bộ.": "Allow time for both the house and the grounds. If you want photos in period costume, ask the price before choosing an outfit.",
    "Mức tham khảo ghi ngày 13/04/2025: vé vào cổng 40.000 đồng/người lớn, 20.000 đồng/trẻ cao 1–1,2 m và miễn vé cho trẻ dưới 1 m; thuê đồ 20.000 đồng/bộ, gửi xe 5.000 đồng, giờ tham quan 7:30–17:30. Đây là thông tin của năm 2025, chưa xác nhận hiện hành; hỏi tại quầy về giá và giờ trong ngày. Vé, gửi xe và thuê đồ là các khoản riêng.": "Reference figures dated 13 April 2025: adult admission VND 40,000; children 1–1.2 m tall VND 20,000; free under 1 m. Costume hire VND 20,000 per set, parking VND 5,000, visiting hours 7:30–17:30. These are 2025 figures and are not confirmed as current; ask at the desk about today's prices and hours. Admission, parking and costume hire are charged separately.",
    "Kiến trúc Pháp giữa rừng thông": "French architecture among the pines",
    "Nhiều phòng lưu giữ cách bài trí của dinh thự; khuôn viên rừng thông tạo thêm quãng đi bộ ngoài trời. Thuê trang phục hoặc dùng các dịch vụ cưỡi ngựa, xe ngựa là khoản riêng; hỏi giá trước khi chọn.": "Many rooms keep the residence's original arrangement, and the pine grounds add an outdoor walk. Costume hire and horse or carriage rides are separate charges; ask the price before you choose.",
-   "Không gian phòng tiếp tân bên trong Dinh Bảo Đại III.": "The reception room inside Bảo Đại Palace III.",
-   "Phòng tiếp tân với ghế bành màu cam tại Dinh Bảo Đại III": "Reception room with orange armchairs at Bảo Đại Palace III",
-   "Dinh Bảo Đại III.": "Bảo Đại Palace III.",
-   "Dinh Bảo Đại III giữa hàng cây xanh": "Bảo Đại Palace III among the trees"
+   "Không gian phòng tiếp tân bên trong Dinh Bảo Đại III.": "The reception room inside Bao Dai Palace III.",
+   "Phòng tiếp tân với ghế bành màu cam tại Dinh Bảo Đại III": "Reception room with orange armchairs at Bao Dai Palace III",
+   "Dinh Bảo Đại III.": "Bao Dai Palace III.",
+   "Dinh Bảo Đại III giữa hàng cây xanh": "Bao Dai Palace III among the trees"
   },
   "ja": {
    "Dinh III, còn gọi là Dinh Bảo Đại, là dinh thự nằm trong khuôn viên rừng thông ở Đà Lạt. Các phòng trưng bày giúp hình dung đời sống hoàng gia trên cao nguyên.": "ディンIII（バオダイ離宮）はダラットの松林の中にある離宮です。公開された部屋では、高原での王族の暮らしをうかがえます。",
@@ -489,18 +489,18 @@ window.DV_PLACE_CONTENT = {
  },
  "thunglungtinhyeu": {
   "en": {
-   "Thung lũng Tình Yêu là khu du lịch có hồ Đa Thiện, rừng thông, vườn hoa và xe điện nối các phân khu. Đây là điểm phù hợp cho nửa ngày hoặc cả buổi, nhất là khi đi cùng gia đình.": "Valley of Love is a park around Đa Thiện lake, with pine forest, flower gardens and a shuttle tram linking its sections. It suits half a day or a full outing, especially with family.",
+   "Thung lũng Tình Yêu là khu du lịch có hồ Đa Thiện, rừng thông, vườn hoa và xe điện nối các phân khu. Đây là điểm phù hợp cho nửa ngày hoặc cả buổi, nhất là khi đi cùng gia đình.": "Valley of Love is a park around Da Thien lake, with pine forest, flower gardens and a shuttle tram linking its sections. It suits half a day or a full outing, especially with family.",
    "Dự trù khoảng 3–4 giờ cho phần tham quan chính": "Allow about 3–4 hours for the main visit",
    "Đi xe điện đến khu xa trước; dành thời gian quay lại cổng thay vì đợi sát giờ mới tìm chuyến. Kiểm tra lịch xe tại khu khi đến.": "Take the tram to the far sections first, and leave time to get back to the gate instead of hunting for a ride at the last minute. Check the tram timetable on arrival.",
    "Mức vé tham khảo tháng 03/2026: 250.000 đồng/người lớn, 150.000 đồng/trẻ em; trẻ dưới 1 m được miễn. Mức này chưa xác nhận hiện hành. Cầu kính, buffet và trò chơi có thể tính riêng; hỏi giá và giờ mở cửa tại cổng.": "Reference ticket prices from March 2026: VND 250,000 for adults and VND 150,000 for children, free under 1 m. These are not confirmed as current. The glass bridge, buffet and rides may be charged separately; ask about prices and opening hours at the gate.",
-   "Hồ Đa Thiện và các khu xa": "Đa Thiện lake and the far sections",
-   "Trọng tâm là hồ Đa Thiện, nơi có thuyền pedalo. Một số khu xa đi bằng xe điện, sau đó đi bộ thêm từ trạm vào. Nên hỏi từ trạm có dốc hay bậc thang không, nhất là khi đi cùng người lớn tuổi hoặc người đau gối.": "The centrepiece is Đa Thiện lake, where pedal boats run. Some far sections are reached by tram and then a short walk from the stop. Ask whether the path from the stop has slopes or steps, especially with older companions or anyone with knee trouble.",
+   "Hồ Đa Thiện và các khu xa": "Da Thien lake and the far sections",
+   "Trọng tâm là hồ Đa Thiện, nơi có thuyền pedalo. Một số khu xa đi bằng xe điện, sau đó đi bộ thêm từ trạm vào. Nên hỏi từ trạm có dốc hay bậc thang không, nhất là khi đi cùng người lớn tuổi hoặc người đau gối.": "The centrepiece is Da Thien lake, where pedal boats run. Some far sections are reached by tram and then a short walk from the stop. Ask whether the path from the stop has slopes or steps, especially with older companions or anyone with knee trouble.",
    "Dịch vụ tính riêng": "Services charged separately",
-   "Cầu kính Ngàn Thông, buffet và một số trò chơi có gói riêng, không nằm trong vé tham quan. Người không muốn trải nghiệm độ cao vẫn có thể tham quan đầy đủ các khu chính.": "The Ngàn Thông glass bridge, the buffet and some rides have their own packages and are not included in admission. Visitors who would rather avoid heights can still see all the main areas.",
+   "Cầu kính Ngàn Thông, buffet và một số trò chơi có gói riêng, không nằm trong vé tham quan. Người không muốn trải nghiệm độ cao vẫn có thể tham quan đầy đủ các khu chính.": "The Ngan Thong glass bridge, the buffet and some rides have their own packages and are not included in admission. Visitors who would rather avoid heights can still see all the main areas.",
    "Ảnh tư liệu năm 2009.": "Archive photo, 2009.",
-   "Hồ Đa Thiện và rừng thông nhìn từ trên cao": "Đa Thiện lake and its pine forest from above",
-   "Hồ Đa Thiện giữa thung lũng và những triền thông.": "Đa Thiện lake between the valley and the pine slopes.",
-   "Toàn cảnh hồ Đa Thiện và rừng thông tại Thung lũng Tình Yêu": "Đa Thiện lake and the pine forest at Valley of Love"
+   "Hồ Đa Thiện và rừng thông nhìn từ trên cao": "Da Thien lake and its pine forest from above",
+   "Hồ Đa Thiện giữa thung lũng và những triền thông.": "Da Thien lake between the valley and the pine slopes.",
+   "Toàn cảnh hồ Đa Thiện và rừng thông tại Thung lũng Tình Yêu": "Da Thien lake and the pine forest at Valley of Love"
   },
   "ja": {
    "Thung lũng Tình Yêu là khu du lịch có hồ Đa Thiện, rừng thông, vườn hoa và xe điện nối các phân khu. Đây là điểm phù hợp cho nửa ngày hoặc cả buổi, nhất là khi đi cùng gia đình.": "愛の谷はダティエン湖を中心に、松林や花の庭、各区を結ぶ電気カートのある観光地です。半日から一日かけて回るのに向き、家族連れにも適しています。",
@@ -547,15 +547,15 @@ window.DV_PLACE_CONTENT = {
  },
  "tuyenlam": {
   "en": {
-   "Hồ Tuyền Lâm nằm dưới Thiền viện Trúc Lâm trên núi Phụng Hoàng, mặt nước khoảng 350 ha. Từ năm 2017, khu du lịch quanh hồ được công nhận là khu du lịch quốc gia.": "Tuyền Lâm lake lies below Trúc Lâm monastery on Phụng Hoàng mountain, with about 350 ha of water. Since 2017 the area around it has been recognised as a national tourism site.",
+   "Hồ Tuyền Lâm nằm dưới Thiền viện Trúc Lâm trên núi Phụng Hoàng, mặt nước khoảng 350 ha. Từ năm 2017, khu du lịch quanh hồ được công nhận là khu du lịch quốc gia.": "Tuyen Lam lake lies below Truc Lam monastery on Phung Hoang mountain, with about 350 ha of water. Since 2017 the area around it has been recognised as a national tourism site.",
    "Mặt nước hồ khoảng 350 ha": "About 350 ha of water",
    "Khu du lịch quốc gia quanh hồ rộng khoảng 2.900 ha, được công nhận năm 2017": "The national tourism area around the lake covers about 2,900 ha and was recognised in 2017",
    "Chọn một điểm dừng được phép tiếp cận để ngắm hồ; tuyến thuyền, thời lượng và giá tùy đơn vị vận hành. Hỏi giá trước khi lên thuyền.": "Choose a spot where access is allowed to look over the lake; boat routes, duration and price depend on the operator. Ask the price before boarding.",
    "Dịch vụ tại chỗ": "Services on site",
    "Tuyến thuyền, điểm đón khách, thời lượng và giá do từng đơn vị vận hành quyết định; hỏi tại điểm mình chọn trước khi lên thuyền.": "Boat routes, pick-up points, duration and price are set by each operator; ask at the one you choose before boarding.",
-   "Hồ Tuyền Lâm.": "Tuyền Lâm lake.",
-   "Hồ Tuyền Lâm và núi rừng phía xa": "Tuyền Lâm lake with wooded hills beyond",
-   "Ảnh tư liệu năm 2011, Hồ Tuyền Lâm.": "Archive photo, 2011: Tuyền Lâm lake.",
+   "Hồ Tuyền Lâm.": "Tuyen Lam lake.",
+   "Hồ Tuyền Lâm và núi rừng phía xa": "Tuyen Lam lake with wooded hills beyond",
+   "Ảnh tư liệu năm 2011, Hồ Tuyền Lâm.": "Archive photo, 2011: Tuyen Lam lake.",
    "Mặt hồ Tuyền Lâm phản chiếu rừng thông và đồi núi xa": "The lake mirroring pine forest and distant hills"
   },
   "ja": {
@@ -597,15 +597,15 @@ window.DV_PLACE_CONTENT = {
  },
  "vuonhoa": {
   "en": {
-   "Vườn hoa thành phố ở số 2 Trần Nhân Tông, phường Lâm Viên – Đà Lạt, do Công ty Cổ phần Dịch vụ Đô thị Đà Lạt quản lý. Đây là nơi trưng bày hoa và cây cảnh của thành phố.": "The city flower garden is at 2 Trần Nhân Tông in Lâm Viên ward, Đà Lạt, run by the Đà Lạt Urban Services joint-stock company. It is where the city displays its flowers and ornamental plants.",
-   "Đi một vòng ngắn nếu chỉ muốn ngắm hoa. Có thể ghép với một buổi đi dạo trong trung tâm thành phố.": "A short loop is enough if you only want to see the flowers, and it pairs easily with a walk through the city centre.",
+   "Vườn hoa thành phố ở số 2 Trần Nhân Tông, phường Lâm Viên – Đà Lạt, do Công ty Cổ phần Dịch vụ Đô thị Đà Lạt quản lý. Đây là nơi trưng bày hoa và cây cảnh của thành phố.": "The city flower garden is at 2 Tran Nhan Tong in Lam Vien ward, Da Lat, run by the Da Lat Urban Services joint-stock company. It is where the city displays its flowers and ornamental plants.",
+   "Đi một vòng ngắn nếu chỉ muốn ngắm hoa. Có thể ghép với một buổi đi dạo trong trung tâm thành phố.": "A short loop is enough if you only want to see the flowers, and it pairs easily with a walk through the city center.",
    "Biểu giá có hiệu lực từ 10/04/2023: người lớn 100.000 đồng, trẻ dưới 1,2 m 50.000 đồng, đã gồm thuế GTGT. Giá này chưa xác nhận hiện hành; hỏi tại quầy về vé và giờ mở cửa trong ngày.": "The price schedule effective 10 April 2023: VND 100,000 for adults and VND 50,000 for children under 1.2 m, VAT included. This is not confirmed as current; ask at the counter about tickets and today's opening hours.",
    "Luống hoa và lối đi": "Flower beds and paths",
    "Vườn có các luống hoa và lối đi bố trí sẵn. Đi theo lối là cách xem hết các khu mà không bước vào luống hoa.": "The garden has laid-out beds and paths. Following the paths lets you see every section without stepping into the beds.",
    "Vườn hoa thành phố.": "The city flower garden.",
-   "Các luống hoa tại Vườn hoa thành phố Đà Lạt": "Flower beds at the Đà Lạt city flower garden",
-   "Ảnh tư liệu năm 2009, Vườn hoa thành phố Đà Lạt.": "Archive photo, 2009: the Đà Lạt city flower garden.",
-   "Cầu cổng cong bắc qua khóm hoa vàng trong Vườn hoa thành phố Đà Lạt": "The arched gateway bridge over yellow flowers at the Đà Lạt city flower garden"
+   "Các luống hoa tại Vườn hoa thành phố Đà Lạt": "Flower beds at the Da Lat city flower garden",
+   "Ảnh tư liệu năm 2009, Vườn hoa thành phố Đà Lạt.": "Archive photo, 2009: the Da Lat city flower garden.",
+   "Cầu cổng cong bắc qua khóm hoa vàng trong Vườn hoa thành phố Đà Lạt": "The arched gateway bridge over yellow flowers at the Da Lat city flower garden"
   },
   "ja": {
    "Vườn hoa thành phố ở số 2 Trần Nhân Tông, phường Lâm Viên – Đà Lạt, do Công ty Cổ phần Dịch vụ Đô thị Đà Lạt quản lý. Đây là nơi trưng bày hoa và cây cảnh của thành phố.": "市の花園はダラット市ラムビエン街区チャンニャントン通り2番にあり、ダラット都市サービス株式会社が管理しています。市の花と観賞植物を展示する場所です。",
@@ -643,19 +643,19 @@ window.DV_PLACE_CONTENT = {
  },
  "nhathotho": {
   "en": {
-   "Nhà thờ Chính tòa Đà Lạt, dân địa phương gọi là nhà thờ Con Gà, là nhà thờ chính tòa của Giáo phận Đà Lạt. Tháp chuông là dấu hiệu dễ nhận trong khu trung tâm; cột thu lôi trên đỉnh tháp đúc hình con gà.": "Đà Lạt Cathedral, known locally as the Chicken Church, is the cathedral of the Đà Lạt diocese. Its bell tower is an easy landmark in the centre, and the lightning rod on top is cast in the shape of a chicken.",
+   "Nhà thờ Chính tòa Đà Lạt, dân địa phương gọi là nhà thờ Con Gà, là nhà thờ chính tòa của Giáo phận Đà Lạt. Tháp chuông là dấu hiệu dễ nhận trong khu trung tâm; cột thu lôi trên đỉnh tháp đúc hình con gà.": "Da Lat Cathedral, known locally as the Chicken Church, is the cathedral of the Da Lat diocese. Its bell tower is an easy landmark in the center, and the lightning rod on top is cast in the shape of a chicken.",
    "Tháp chuông cao 47 m, nhà thờ dài 65 m": "The bell tower is 47 m tall and the church is 65 m long",
    "Cửa chính hướng về núi Lang Biang": "The main door faces Lang Biang mountain",
    "Đứng ở sân trước để nhìn mặt đứng và tháp chuông. Nếu nhà thờ đang mở và không có nghi lễ, có thể vào trong; giữ yên lặng và không chắn lối người đi lễ.": "Stand in the forecourt to see the facade and bell tower. If the church is open and no service is running you may go in; keep quiet and do not block the way for worshippers.",
    "Đây là nơi thờ tự đang hoạt động. Giờ tham quan và lịch lễ theo thông báo của Giáo phận; trong dịp lễ, ưu tiên người dự lễ. Xem thông báo của Giáo phận hoặc hỏi tại nhà thờ trước khi đến.": "This is an active place of worship. Visiting hours and service times follow the diocese's announcements, and worshippers have priority during services. Check the diocese's notices or ask at the church before you go.",
    "Mặt đứng và cửa kính màu": "The facade and stained glass",
-   "Giáo phận mô tả công trình có bố cục đối xứng theo lối cổ điển. Phần áp mái có 70 tấm kính màu do Pháp chế tạo, thể hiện các cảnh Tin Mừng và chân dung các thánh. Trên tường có các phù điêu do nhà điêu khắc Xuân Thi thực hiện.": "The diocese describes the building as symmetrically composed in a classical manner. The clerestory holds 70 stained-glass panels made in France showing Gospel scenes and portraits of saints, and the walls carry reliefs by the sculptor Xuân Thi.",
+   "Giáo phận mô tả công trình có bố cục đối xứng theo lối cổ điển. Phần áp mái có 70 tấm kính màu do Pháp chế tạo, thể hiện các cảnh Tin Mừng và chân dung các thánh. Trên tường có các phù điêu do nhà điêu khắc Xuân Thi thực hiện.": "The diocese describes the building as symmetrically composed in a classical manner. The clerestory holds 70 stained-glass panels made in France showing Gospel scenes and portraits of saints, and the walls carry reliefs by the sculptor Xuan Thi.",
    "Tên gọi và lịch sử": "The name and its history",
    "Công trình khởi công năm 1931 với tước hiệu Thánh Nicola Bari, sau đổi thành tước hiệu Đức Maria Mẹ Thiên Chúa. Cột thu lôi trên đỉnh tháp đúc theo hình con gà, và đó là lý do nhà thờ có tên Con Gà.": "Construction began in 1931 under the title of Saint Nicholas of Bari and was later changed to Mary, Mother of God. The lightning rod atop the tower is cast as a chicken, which is why the church is called the Chicken Church.",
    "Nhà thờ Chính tòa.": "The cathedral.",
-   "Tháp chuông Nhà thờ Chính tòa Đà Lạt": "The bell tower of Đà Lạt Cathedral",
-   "Ảnh tư liệu năm 2006, Nhà thờ Chính tòa Đà Lạt.": "Archive photo, 2006: Đà Lạt Cathedral.",
-   "Tháp chuông màu đỏ gạch của Nhà thờ Chính tòa Đà Lạt dưới bầu trời xanh": "The brick-red bell tower of Đà Lạt Cathedral against a blue sky"
+   "Tháp chuông Nhà thờ Chính tòa Đà Lạt": "The bell tower of Da Lat Cathedral",
+   "Ảnh tư liệu năm 2006, Nhà thờ Chính tòa Đà Lạt.": "Archive photo, 2006: Da Lat Cathedral.",
+   "Tháp chuông màu đỏ gạch của Nhà thờ Chính tòa Đà Lạt dưới bầu trời xanh": "The brick-red bell tower of Da Lat Cathedral against a blue sky"
   },
   "ja": {
    "Nhà thờ Chính tòa Đà Lạt, dân địa phương gọi là nhà thờ Con Gà, là nhà thờ chính tòa của Giáo phận Đà Lạt. Tháp chuông là dấu hiệu dễ nhận trong khu trung tâm; cột thu lôi trên đỉnh tháp đúc hình con gà.": "ダラット大聖堂は地元で「鶏の教会」と呼ばれ、ダラット教区の司教座聖堂です。鐘塔は中心部の目印になり、塔の頂上の避雷針は鶏の形に鋳られています。",
@@ -705,20 +705,20 @@ window.DV_PLACE_CONTENT = {
  },
  "linhphuoc": {
   "en": {
-   "Chùa Linh Phước ở Trại Mát, cách trung tâm Đà Lạt khoảng 8 km về phía đông. Rồng khảm, cột và tháp được ghép từ mảnh sành, sứ và chai; nhiều người gọi chùa là Chùa Ve Chai theo cách gọi dân gian.": "Linh Phước pagoda stands in Trại Mát, about 8 km east of central Đà Lạt. Its mosaic dragon, columns and tower are pieced together from broken crockery, porcelain and bottles, which is why locals also call it the Scrap Pagoda.",
-   "Địa chỉ 120 Tự Phước, Trại Mát": "120 Tự Phước, Trại Mát",
+   "Chùa Linh Phước ở Trại Mát, cách trung tâm Đà Lạt khoảng 8 km về phía đông. Rồng khảm, cột và tháp được ghép từ mảnh sành, sứ và chai; nhiều người gọi chùa là Chùa Ve Chai theo cách gọi dân gian.": "Linh Phuoc pagoda stands in Trai Mat, about 8 km east of central Da Lat. Its mosaic dragon, columns and tower are pieced together from broken crockery, porcelain and bottles, which is why locals also call it the Scrap Pagoda.",
+   "Địa chỉ 120 Tự Phước, Trại Mát": "120 Tu Phuoc, Trai Mat",
    "Rồng khảm dài khoảng 49 m, dùng khoảng 12.000 chai bia": "The mosaic dragon is about 49 m long and uses some 12,000 beer bottles",
    "Chuông đồng nặng khoảng 8.500 kg, đúc năm 1999": "A bronze bell weighing about 8,500 kg, cast in 1999",
    "Xem chính điện trước rồi mới đi quanh vườn. Đi giày ở nơi có biển hướng dẫn và không dùng đèn flash gần người đang lễ. Tháp chuông có cầu thang hẹp và dốc, có thể bị hạn chế khi có nghi lễ.": "See the main hall first, then walk the gardens. Wear shoes where signs ask for it, and avoid flash near anyone praying. The bell tower has a narrow, steep stair and may be closed during services.",
-   "Theo VNAT (10/2026), không thu vé vào cổng; đây là thông tin tại thời điểm bài đăng. Giờ tham quan chưa được chùa xác nhận; hỏi trước khi đi, nhất là khi muốn lên tháp chuông. Có thể đến Trại Mát bằng tàu Đà Lạt – Trại Mát rồi đi tiếp bằng taxi hoặc xe công nghệ.": "According to VNAT (October 2026) there is no admission fee; that is information as of the time of posting. The pagoda has not confirmed visiting hours, so ask before you go, especially if you want to climb the bell tower. You can reach Trại Mát on the Đà Lạt–Trại Mát train and continue by taxi or ride-hailing app.",
+   "Theo VNAT (10/2026), không thu vé vào cổng; đây là thông tin tại thời điểm bài đăng. Giờ tham quan chưa được chùa xác nhận; hỏi trước khi đi, nhất là khi muốn lên tháp chuông. Có thể đến Trại Mát bằng tàu Đà Lạt – Trại Mát rồi đi tiếp bằng taxi hoặc xe công nghệ.": "According to VNAT (October 2026) there is no admission fee; that is information as of the time of posting. The pagoda has not confirmed visiting hours, so ask before you go, especially if you want to climb the bell tower. You can reach Trai Mat on the Da Lat–Trai Mat train and continue by taxi or ride-hailing app.",
    "Khảm sành trong chính điện và vườn": "Mosaic work in the main hall and gardens",
-   "Rồng khảm chạy qua khu vườn Long Hoa, đầu rồng cao khoảng 7 m. Trong chính điện có cột rồng khảm và phù điêu về cuộc đời Đức Thích Ca. Phía sau chính điện là tượng 18 vị La Hán và tranh Thập mục ngưu. Tượng Quan Âm bằng hoa bất tử cao khoảng 15 m trở lên.": "The mosaic dragon runs through the Long Hoa garden, its head about 7 m high. Inside the main hall are mosaic dragon columns and reliefs on the life of the Buddha Shakyamuni. Behind the hall stand the 18 arhat statues and a depiction of the Ten Ox-Herding Pictures. The Quan Âm statue made of immortal flowers is around 15 m or more tall.",
+   "Rồng khảm chạy qua khu vườn Long Hoa, đầu rồng cao khoảng 7 m. Trong chính điện có cột rồng khảm và phù điêu về cuộc đời Đức Thích Ca. Phía sau chính điện là tượng 18 vị La Hán và tranh Thập mục ngưu. Tượng Quan Âm bằng hoa bất tử cao khoảng 15 m trở lên.": "The mosaic dragon runs through the Long Hoa garden, its head about 7 m high. Inside the main hall are mosaic dragon columns and reliefs on the life of the Buddha Shakyamuni. Behind the hall stand the 18 arhat statues and a depiction of the Ten Ox-Herding Pictures. The Quan Am statue made of immortal flowers is around 15 m or more tall.",
    "Từ ngôi chùa làng đến công trình khảm sành": "From village pagoda to mosaic landmark",
-   "Chùa được xây từ 1949 đến 1952 bằng công đức của người dân. Từ năm 1990, Thượng tọa Thích Tâm Vị khởi xướng đợt xây dựng lớn, định hình diện mạo hiện nay. Kỹ thuật khảm sành sứ gắn với truyền thống Huế.": "The pagoda was built between 1949 and 1952 with donations from local people. From 1990, the Venerable Thích Tâm Vị led a major building programme that shaped its present appearance. The mosaic technique is linked to the Huế tradition.",
-   "Chùa Linh Phước.": "Linh Phước pagoda.",
-   "Kiến trúc khảm sành tại chùa Linh Phước": "Mosaic architecture at Linh Phước pagoda",
-   "Ảnh tư liệu năm 2011, Chùa Linh Phước.": "Archive photo, 2011: Linh Phước pagoda.",
-   "Chùa Linh Phước với mái tháp và đắp khảm sành nhiều màu": "Linh Phước pagoda with its tower roof and multi-coloured mosaic"
+   "Chùa được xây từ 1949 đến 1952 bằng công đức của người dân. Từ năm 1990, Thượng tọa Thích Tâm Vị khởi xướng đợt xây dựng lớn, định hình diện mạo hiện nay. Kỹ thuật khảm sành sứ gắn với truyền thống Huế.": "The pagoda was built between 1949 and 1952 with donations from local people. From 1990, the Venerable Thich Tam Vi led a major building programme that shaped its present appearance. The mosaic technique is linked to the Hue tradition.",
+   "Chùa Linh Phước.": "Linh Phuoc pagoda.",
+   "Kiến trúc khảm sành tại chùa Linh Phước": "Mosaic architecture at Linh Phuoc pagoda",
+   "Ảnh tư liệu năm 2011, Chùa Linh Phước.": "Archive photo, 2011: Linh Phuoc pagoda.",
+   "Chùa Linh Phước với mái tháp và đắp khảm sành nhiều màu": "Linh Phuoc pagoda with its tower roof and multi-colored mosaic"
   },
   "ja": {
    "Chùa Linh Phước ở Trại Mát, cách trung tâm Đà Lạt khoảng 8 km về phía đông. Rồng khảm, cột và tháp được ghép từ mảnh sành, sứ và chai; nhiều người gọi chùa là Chùa Ve Chai theo cách gọi dân gian.": "リンフック寺はダラット中心部から東へ約8kmのチャイマットにあります。モザイクの龍、柱、塔は陶片や磁器、瓶のかけらをはめ込んで作られ、地元では「陶片寺」とも呼ばれます。",
@@ -771,7 +771,7 @@ window.DV_PLACE_CONTENT = {
  },
  "domainemarie": {
   "en": {
-   "Domaine de Marie, còn gọi là Nhà thờ Mai Anh hay Lãnh địa Đức Bà, nằm trên đồi Mai Anh ở số 1 Ngô Quyền. Mặt tiền tường hồng, cửa sổ tròn và mái ngói dốc là nét dễ nhận. Đây cũng là nơi có tu viện Nữ Tử Bác Ái Vinh Sơn.": "Domaine de Marie, also called the Mai Anh church or the Lady's Domain, stands on Mai Anh hill at 1 Ngô Quyền. It is easily recognised by its pink walls, round windows and steep tiled roof, and it is also home to a convent of the Daughters of Charity of Saint Vincent de Paul.",
+   "Domaine de Marie, còn gọi là Nhà thờ Mai Anh hay Lãnh địa Đức Bà, nằm trên đồi Mai Anh ở số 1 Ngô Quyền. Mặt tiền tường hồng, cửa sổ tròn và mái ngói dốc là nét dễ nhận. Đây cũng là nơi có tu viện Nữ Tử Bác Ái Vinh Sơn.": "Domaine de Marie, also called the Mai Anh church or the Lady's Domain, stands on Mai Anh hill at 1 Ngo Quyen. It is easily recognised by its pink walls, round windows and steep tiled roof, and it is also home to a convent of the Daughters of Charity of Saint Vincent de Paul.",
    "Buổi sáng thường có ánh sáng dịu để ngắm mặt tiền. Giữ yên lặng, không đứng chắn lối và tránh chụp ảnh tạo dáng trong thánh đường.": "Mornings usually give softer light for the facade. Keep quiet, do not block the way, and avoid posed photos inside the chapel.",
    "Khảo sát ngày 05/10/2026 ghi giờ tham quan 07:00–17:00, giờ tiếp khách 08:00–11:00 và 14:00–16:00; lịch Thánh lễ ngày thường và thứ Bảy lúc 17:00, Chủ Nhật lúc 05:45, 08:00 và 16:30. Lịch lễ khác giờ tham quan và có thể đổi; xác nhận với giáo xứ, nhất là dịp lễ.": "A survey on 5 October 2026 recorded visiting hours of 07:00–17:00, reception hours of 08:00–11:00 and 14:00–16:00, and Mass at 17:00 on weekdays and Saturdays and at 05:45, 08:00 and 16:30 on Sundays. Service times differ from visiting hours and can change; confirm with the parish, especially on feast days.",
    "Mặt tiền và hai nhánh cầu thang": "The facade and the twin stairs",
@@ -779,7 +779,7 @@ window.DV_PLACE_CONTENT = {
    "Một khuôn viên nhiều khu": "One compound, several parts",
    "Khuôn viên gồm thánh đường, các dãy nhà tu viện và khu vườn. Không phải không gian nào cũng mở cho khách, nên khách chỉ vào những khu được cho phép.": "The compound holds the chapel, convent buildings and gardens. Not every space is open to visitors, so keep to the areas you are allowed into.",
    "Mặt đứng nhà thờ Domaine de Marie.": "The facade of Domaine de Marie.",
-   "Mặt trước Nhà thờ Domaine de Marie tại Đà Lạt": "The front of Domaine de Marie in Đà Lạt",
+   "Mặt trước Nhà thờ Domaine de Marie tại Đà Lạt": "The front of Domaine de Marie in Da Lat",
    "Ảnh tư liệu năm 2012, mặt đứng nhà thờ Domaine de Marie.": "Archive photo, 2012: the facade of Domaine de Marie.",
    "Mặt đứng nhà thờ màu hồng Domaine de Marie với cửa vòm và cầu thang": "The pink facade of Domaine de Marie with arched windows and stairs"
   },
@@ -825,15 +825,15 @@ window.DV_PLACE_CONTENT = {
  },
  "chodem": {
   "en": {
-   "Chợ đêm Đà Lạt họp gần Chợ Đà Lạt, dọc đường Nguyễn Thị Minh Khai. Khu này đông nhất khoảng 19 đến 21 giờ 30.": "The Đà Lạt night market sets up near Đà Lạt market along Nguyễn Thị Minh Khai street. It is busiest between about 19:00 and 21:30.",
+   "Chợ đêm Đà Lạt họp gần Chợ Đà Lạt, dọc đường Nguyễn Thị Minh Khai. Khu này đông nhất khoảng 19 đến 21 giờ 30.": "The Da Lat night market sets up near Da Lat market along Nguyen Thi Minh Khai street. It is busiest between about 19:00 and 21:30.",
    "Đi một vòng xem các quầy rồi mới chọn món; hỏi giá trước khi gọi. Nếu đi nhóm đông hoặc có người lớn tuổi, thống nhất điểm hẹn trước khi tách ra.": "Walk once around the stalls before choosing; ask the price before ordering. In a large group, or with older companions, agree a meeting point before splitting up.",
    "Giờ bán và giá món tùy từng quầy; hỏi giá trước khi mua. Phí gửi xe máy được ghi khoảng 10.000 đồng/lượt trong bài tháng 07/2026; mức này có thể thay đổi, hỏi lại tại điểm gửi xe.": "Stall hours and prices vary; ask before you buy. A July 2026 article recorded motorcycle parking at about VND 10,000 a time; that can change, so ask again at the parking spot.",
    "Quầy hàng và món ăn": "Stalls and food",
    "Đồ ăn vặt và đồ uống nóng nằm rải rác quanh chợ. Nên đi một vòng xem trước rồi mới chọn, và hỏi giá trước khi gọi món.": "Snacks and hot drinks are scattered around the market. Take a look around first, then choose, and ask the price before ordering.",
-   "Chợ Đà Lạt về đêm.": "Đà Lạt market at night.",
-   "Không gian Chợ Đà Lạt buổi tối": "Đà Lạt market in the evening",
-   "Ảnh tư liệu năm 2010, chợ đêm Đà Lạt.": "Archive photo, 2010: the Đà Lạt night market.",
-   "Đông người đi chợ đêm Đà Lạt dưới ánh đèn": "Crowds at the Đà Lạt night market under the lights"
+   "Chợ Đà Lạt về đêm.": "Da Lat market at night.",
+   "Không gian Chợ Đà Lạt buổi tối": "Da Lat market in the evening",
+   "Ảnh tư liệu năm 2010, chợ đêm Đà Lạt.": "Archive photo, 2010: the Da Lat night market.",
+   "Đông người đi chợ đêm Đà Lạt dưới ánh đèn": "Crowds at the Da Lat night market under the lights"
   },
   "ja": {
    "Chợ đêm Đà Lạt họp gần Chợ Đà Lạt, dọc đường Nguyễn Thị Minh Khai. Khu này đông nhất khoảng 19 đến 21 giờ 30.": "ダラットの夜市はダラット市場の近く、グエンティミンカイ通り沿いに立ちます。19時から21時30分ごろが最も混み合います。",
@@ -871,17 +871,17 @@ window.DV_PLACE_CONTENT = {
  },
  "bai-sau": {
   "en": {
-   "Bãi Sau nằm dọc đường Thùy Vân, cạnh công viên ven biển. Có thể đi bộ dọc bờ rồi nối chuyến với quảng trường Tam Thắng.": "Bãi Sau runs along Thùy Vân street beside the seafront park. You can walk the shore and carry on to Tam Thắng square.",
-   "Bãi cát Bãi Sau có người chơi thả diều và mũi đất xa": "The sand at Bãi Sau with kite flyers and a headland in the distance",
-   "Bờ biển Bãi Sau gần Hòn Bà, Vũng Tàu.": "The Bãi Sau shoreline near Hòn Bà, Vũng Tàu.",
-   "Dự án chỉnh trang đường Thùy Vân khánh thành ngày 19/12/2025. Công viên ven biển kéo dài khoảng 3,2 km dọc Bãi Sau.": "The Thùy Vân road upgrade was inaugurated on 19 December 2025, with a seafront park running about 3.2 km along Bãi Sau.",
+   "Bãi Sau nằm dọc đường Thùy Vân, cạnh công viên ven biển. Có thể đi bộ dọc bờ rồi nối chuyến với quảng trường Tam Thắng.": "Back Beach runs along Thuy Van street beside the seafront park. You can walk the shore and carry on to Tam Thang square.",
+   "Bãi cát Bãi Sau có người chơi thả diều và mũi đất xa": "The sand at Back Beach with kite flyers and a headland in the distance",
+   "Bờ biển Bãi Sau gần Hòn Bà, Vũng Tàu.": "The Back Beach shoreline near Hon Ba, Vung Tau.",
+   "Dự án chỉnh trang đường Thùy Vân khánh thành ngày 19/12/2025. Công viên ven biển kéo dài khoảng 3,2 km dọc Bãi Sau.": "The Thuy Van road upgrade was inaugurated on 19 December 2025, with a seafront park running about 3.2 km along Back Beach.",
    "Ghé buổi sớm nếu muốn ngắm bình minh trên mặt biển trước khi đông khách.": "Come early if you want sunrise over the water before the crowds.",
    "Mang nước và đồ chống nắng.": "Bring water and sun protection.",
    "Trước khi xuống nước, xem cờ cảnh báo tại lối xuống và làm theo hướng dẫn cứu hộ. Một số đoạn từng có ao xoáy và dòng chảy xa bờ; tránh nơi có cảnh báo hoặc khi thời tiết bất lợi.": "Before swimming, check the warning flags at the access point and follow the lifeguards' instructions. Some stretches have had rip currents and offshore flows; avoid flagged areas or rough weather.",
-   "Đi bộ về phía quảng trường Tam Thắng để nhìn lại dải bờ từ phía thành phố.": "Walk towards Tam Thắng square to look back at the shoreline from the city side.",
-   "Đi dọc công viên ven biển từ đầu tuyến Thùy Vân, rồi dừng ở đoạn bãi cát để nghe sóng.": "Follow the seafront park from the start of Thùy Vân, then stop on a sandy stretch to listen to the waves.",
-   "Ảnh tư liệu Bãi Sau gần Hòn Bà, tháng 4/2023, trước đợt chỉnh trang đường Thùy Vân.": "Archive photo of Bãi Sau near Hòn Bà, April 2023, before the Thùy Vân road upgrade.",
-   "Ảnh tư liệu Bãi Sau, chụp năm 2013.": "Archive photo of Bãi Sau, taken in 2013."
+   "Đi bộ về phía quảng trường Tam Thắng để nhìn lại dải bờ từ phía thành phố.": "Walk towards Tam Thang square to look back at the shoreline from the city side.",
+   "Đi dọc công viên ven biển từ đầu tuyến Thùy Vân, rồi dừng ở đoạn bãi cát để nghe sóng.": "Follow the seafront park from the start of Thuy Van, then stop on a sandy stretch to listen to the waves.",
+   "Ảnh tư liệu Bãi Sau gần Hòn Bà, tháng 4/2023, trước đợt chỉnh trang đường Thùy Vân.": "Archive photo of Back Beach near Hon Ba, April 2023, before the Thuy Van road upgrade.",
+   "Ảnh tư liệu Bãi Sau, chụp năm 2013.": "Archive photo of Back Beach, taken in 2013."
   },
   "ja": {
    "Bãi Sau nằm dọc đường Thùy Vân, cạnh công viên ven biển. Có thể đi bộ dọc bờ rồi nối chuyến với quảng trường Tam Thắng.": "バイサウ海岸はトゥイヴァン通り沿い、海沿い公園の隣にあります。岸を歩いてそのままタムタン広場へ続けられます。",
@@ -925,17 +925,17 @@ window.DV_PLACE_CONTENT = {
  },
  "bai-truoc": {
   "en": {
-   "Bãi Trước nằm trong một vịnh nhỏ giữa Núi Lớn và Núi Nhỏ, sát khu phố. Thuyền neo trong vịnh và đường Quang Trung chạy dọc bờ, nên đi dạo ở đây dễ hơn là tìm một bãi tắm.": "Bãi Trước sits in a small bay between Núi Lớn (Big Mountain) and Núi Nhỏ (Small Mountain), right against the city. Boats anchor in the bay and Quang Trung street follows the shore, so this is easier for a stroll than for finding a swimming beach.",
-   "Bãi Trước phù hợp để dạo hơn là tắm; nếu muốn xuống nước, hãy chọn khu vực có cứu hộ và làm theo hướng dẫn tại chỗ.": "Bãi Trước suits walking more than swimming; if you do want to go in, choose a lifeguarded area and follow the local guidance.",
-   "Bãi biển Bãi Trước với dãy nhà cao tầng và sườn đồi xanh": "Bãi Trước with its row of high-rises and green hillside",
-   "Công viên Bãi Trước đang được chỉnh trang. Kế hoạch công bố tháng 11/2026 dự kiến đưa công viên vào phục vụ từ 1/1/2027; chưa có xác nhận đã mở lại.": "The Bãi Trước park is being refurbished. A plan published in November 2026 expected it to reopen on 1 January 2027, but reopening has not been confirmed.",
-   "Công viên Bãi Trước đang được chỉnh trang; chọn lối đi đang mở và tránh khu vực có rào chắn.": "The Bãi Trước park is under refurbishment; use the paths that are open and avoid fenced-off areas.",
-   "Nối với Bạch Dinh nếu đi theo hướng đường Trần Phú.": "Continue to Bạch Dinh if you head along Trần Phú street.",
+   "Bãi Trước nằm trong một vịnh nhỏ giữa Núi Lớn và Núi Nhỏ, sát khu phố. Thuyền neo trong vịnh và đường Quang Trung chạy dọc bờ, nên đi dạo ở đây dễ hơn là tìm một bãi tắm.": "Front Beach sits in a small bay between Big Mountain (Big Mountain) and Small Mountain (Small Mountain), right against the city. Boats anchor in the bay and Quang Trung street follows the shore, so this is easier for a stroll than for finding a swimming beach.",
+   "Bãi Trước phù hợp để dạo hơn là tắm; nếu muốn xuống nước, hãy chọn khu vực có cứu hộ và làm theo hướng dẫn tại chỗ.": "Front Beach suits walking more than swimming; if you do want to go in, choose a lifeguarded area and follow the local guidance.",
+   "Bãi biển Bãi Trước với dãy nhà cao tầng và sườn đồi xanh": "Front Beach with its row of high-rises and green hillside",
+   "Công viên Bãi Trước đang được chỉnh trang. Kế hoạch công bố tháng 11/2026 dự kiến đưa công viên vào phục vụ từ 1/1/2027; chưa có xác nhận đã mở lại.": "The Front Beach park is being refurbished. A plan published in November 2026 expected it to reopen on 1 January 2027, but reopening has not been confirmed.",
+   "Công viên Bãi Trước đang được chỉnh trang; chọn lối đi đang mở và tránh khu vực có rào chắn.": "The Front Beach park is under refurbishment; use the paths that are open and avoid fenced-off areas.",
+   "Nối với Bạch Dinh nếu đi theo hướng đường Trần Phú.": "Continue to Bach Dinh if you head along Tran Phu street.",
    "Tìm một chỗ thoáng cuối buổi chiều để ngắm mặt trời lặn trên vịnh.": "Find an open spot in the late afternoon to watch the sun set over the bay.",
-   "Vịnh Bãi Trước nhìn từ Núi Lớn, Vũng Tàu.": "Bãi Trước bay seen from Núi Lớn, Vũng Tàu.",
+   "Vịnh Bãi Trước nhìn từ Núi Lớn, Vũng Tàu.": "Front Beach bay seen from Big Mountain, Vung Tau.",
    "Đi dọc đường Quang Trung để nhìn thuyền trong vịnh.": "Walk along Quang Trung street to see the boats in the bay.",
-   "Ảnh tư liệu Bãi Trước; ngày chụp chưa xác nhận, không mô tả hiện trạng sau chỉnh trang.": "Archive photo of Bãi Trước; the date is unconfirmed and it does not show the conditions after refurbishment.",
-   "Ảnh tư liệu nhìn Bãi Trước từ Núi Lớn, tháng 5/2022.": "Archive photo looking at Bãi Trước from Núi Lớn, May 2022."
+   "Ảnh tư liệu Bãi Trước; ngày chụp chưa xác nhận, không mô tả hiện trạng sau chỉnh trang.": "Archive photo of Front Beach; the date is unconfirmed and it does not show the conditions after refurbishment.",
+   "Ảnh tư liệu nhìn Bãi Trước từ Núi Lớn, tháng 5/2022.": "Archive photo looking at Front Beach from Big Mountain, May 2022."
   },
   "ja": {
    "Bãi Trước nằm trong một vịnh nhỏ giữa Núi Lớn và Núi Nhỏ, sát khu phố. Thuyền neo trong vịnh và đường Quang Trung chạy dọc bờ, nên đi dạo ở đây dễ hơn là tìm một bãi tắm.": "フロントビーチはヌイロン山（大山）とヌイニョー山（小山）の間の小さな湾にあり、市街に接しています。湾内には船が停まり、クアンチュン通りが岸に沿って走るので、海水浴場を探すより散歩に向いています。",
@@ -980,10 +980,10 @@ window.DV_PLACE_CONTENT = {
  "thap-quang-truong-tam-thang": {
   "en": {
    "Ghé lúc chiều muộn khi nắng dịu để ngắm quảng trường và biển.": "Come in the late afternoon when the sun softens, to see the square and the sea.",
-   "Nhìn tháp từ đường Thùy Vân và từ lối đi ven biển để so sánh hai góc nhìn.": "Look at the tower from Thùy Vân street and from the seafront path to compare the two views.",
-   "Tháp Tam Thắng nhìn từ phía quảng trường Vũng Tàu.": "Tam Thắng tower seen from the Vũng Tàu square.",
-   "Tháp Tam Thắng nhìn từ quảng trường, ảnh năm 2026.": "Tam Thắng tower seen from the square, 2026.",
-   "Tháp Tam Thắng đứng cạnh quảng trường bên Bãi Sau. Dáng các trụ hướng ra biển tạo điểm nhận diện trên tuyến dạo Thùy Vân.": "Tam Thắng tower stands beside the square by Bãi Sau. Its columns leaning seaward make it the landmark of the Thùy Vân promenade.",
+   "Nhìn tháp từ đường Thùy Vân và từ lối đi ven biển để so sánh hai góc nhìn.": "Look at the tower from Thuy Van street and from the seafront path to compare the two views.",
+   "Tháp Tam Thắng nhìn từ phía quảng trường Vũng Tàu.": "Tam Thang tower seen from the Vung Tau square.",
+   "Tháp Tam Thắng nhìn từ quảng trường, ảnh năm 2026.": "Tam Thang tower seen from the square, 2026.",
+   "Tháp Tam Thắng đứng cạnh quảng trường bên Bãi Sau. Dáng các trụ hướng ra biển tạo điểm nhận diện trên tuyến dạo Thùy Vân.": "Tam Thang tower stands beside the square by Back Beach. Its columns leaning seaward make it the landmark of the Thuy Van promenade.",
    "Tháp có 143 trụ với độ cao tăng dần, gợi hình ba mũi thuyền hướng ra biển.": "The tower has 143 columns of increasing height, suggesting three boat prows pointing out to sea.",
    "Đi theo lối mở cho khách và tôn trọng khu vực có rào chắn hoặc sự kiện.": "Keep to the paths open to visitors and respect fenced-off areas or events."
   },
@@ -1017,25 +1017,25 @@ window.DV_PLACE_CONTENT = {
  },
  "bach-dinh": {
   "en": {
-   "30.000 đồng/người/lượt, áp dụng từ 01/10/2026 (Nghị quyết 29/2026/NQ-HĐND, Điều 2.2).": "VND 30,000 per person per visit, effective 1 October 2026 (Resolution 29/2026/NQ-HĐND, Article 2.2).",
-   "Bạch Dinh giữa tán cây trong khuôn viên, ảnh tư liệu.": "Bạch Dinh among the trees of its grounds, archive photo.",
+   "30.000 đồng/người/lượt, áp dụng từ 01/10/2026 (Nghị quyết 29/2026/NQ-HĐND, Điều 2.2).": "VND 30,000 per person per visit, effective 1 October 2026 (Resolution 29/2026/NQ-HDND, Article 2.2).",
+   "Bạch Dinh giữa tán cây trong khuôn viên, ảnh tư liệu.": "Bach Dinh among the trees of its grounds, archive photo.",
    "Bạch Dinh khởi công năm 1898 và hoàn thành năm 1902; tên Villa Blanche theo tên vợ Toàn quyền Paul Doumer.": "Construction began in 1898 and finished in 1902; the name Villa Blanche comes from the wife of Governor-General Paul Doumer.",
-   "Bạch Dinh là dinh thự kiểu Pháp trên sườn Núi Lớn, còn gọi là Villa Blanche. Tường trắng, mái ngói và hàng cửa vòm giúp người xem hình dung một khúc lịch sử của thành phố biển.": "Bạch Dinh is a French-style mansion on the slope of Núi Lớn (Big Mountain), also known as Villa Blanche. White walls, tiled roofs and a row of arched windows give a sense of one chapter in this seaside city's history.",
-   "Bạch Dinh được Bộ Văn hóa – Thông tin công nhận là di tích lịch sử – văn hóa quốc gia ngày 4/8/1992.": "Bạch Dinh was recognised as a national historical and cultural monument by the Ministry of Culture and Information on 4 August 1992.",
+   "Bạch Dinh là dinh thự kiểu Pháp trên sườn Núi Lớn, còn gọi là Villa Blanche. Tường trắng, mái ngói và hàng cửa vòm giúp người xem hình dung một khúc lịch sử của thành phố biển.": "Bach Dinh is a French-style mansion on the slope of Big Mountain (Big Mountain), also known as Villa Blanche. White walls, tiled roofs and a row of arched windows give a sense of one chapter in this seaside city's history.",
+   "Bạch Dinh được Bộ Văn hóa – Thông tin công nhận là di tích lịch sử – văn hóa quốc gia ngày 4/8/1992.": "Bach Dinh was recognised as a national historical and cultural monument by the Ministry of Culture and Information on 4 August 1992.",
    "Có đường xe lên tới tiền sảnh và lối đi bộ 146 bậc tam cấp.": "A vehicle road reaches the forecourt, and there is a footpath of 146 steps.",
    "Donatourist ghi phí gửi xe khoảng 10.000 đồng/xe máy và 30.000–50.000 đồng/ô tô trong bài tháng 02/2026. Đây là khoản riêng ngoài vé tham quan và chưa xác nhận hiện hành; hỏi giá tại điểm gửi xe.": "Donatourist recorded parking at about VND 10,000 per motorcycle and VND 30,000–50,000 per car in a February 2026 article. Parking is charged separately from admission and is not confirmed as current; ask at the parking point.",
    "Giờ tham quan chưa thống nhất giữa các nguồn. Donatourist ghi 7:00–17:00 trong bài tháng 02/2026; trang Bảo tàng – Thư viện cũ ghi 8:00–17:00 từ thứ Ba đến Chủ nhật. Xác nhận với đơn vị quản lý trước khi đi.": "Sources do not agree on visiting hours. Donatourist gave 7:00–17:00 in a February 2026 article, while an older museum and library page gave 8:00–17:00 from Tuesday to Sunday. Confirm with the managing body before you go.",
    "Kiểm tra giờ mở cửa và quy định chụp ảnh tại di tích trước khi đi.": "Check opening hours and photography rules at the monument before you go.",
-   "Kết hợp với đoạn dạo Bãi Trước trong cùng buổi.": "Combine it with a walk at Bãi Trước in the same outing.",
+   "Kết hợp với đoạn dạo Bãi Trước trong cùng buổi.": "Combine it with a walk at Front Beach in the same outing.",
    "Lối lên có dốc và bậc, nên mang giày bám tốt, nhất là sau mưa.": "The approach has slopes and steps, so wear shoes with good grip, especially after rain.",
    "Miễn phí cho trẻ em; học sinh, sinh viên; người khuyết tật đặc biệt nặng; người thuộc hộ nghèo, hộ cận nghèo. Giảm 50% cho một số nhóm, gồm người có công, người cao tuổi và người khuyết tật. Hỏi quầy vé về giấy tờ cần mang theo.": "Free for children, school and university students, people with especially severe disabilities, and members of poor or near-poor households. Some groups get 50% off, including people with meritorious service, older people and people with disabilities. Ask at the ticket desk which documents to bring.",
-   "Mặt tiền Bạch Dinh ba tầng với cửa vòm và lan can, ảnh chụp năm 2013.": "The three-storey facade of Bạch Dinh with arched windows and balustrade, photographed in 2013.",
-   "Từ năm 1991, một phần Bạch Dinh được dùng làm bảo tàng.": "From 1991 part of Bạch Dinh has been used as a museum.",
-   "Vua Thành Thái từng bị chính quyền thuộc địa giam lỏng tại Bạch Dinh đầu thế kỷ 20.": "Emperor Thành Thái was once held under house arrest at Bạch Dinh by the colonial authorities in the early 20th century.",
+   "Mặt tiền Bạch Dinh ba tầng với cửa vòm và lan can, ảnh chụp năm 2013.": "The three-storey facade of Bach Dinh with arched windows and balustrade, photographed in 2013.",
+   "Từ năm 1991, một phần Bạch Dinh được dùng làm bảo tàng.": "From 1991 part of Bach Dinh has been used as a museum.",
+   "Vua Thành Thái từng bị chính quyền thuộc địa giam lỏng tại Bạch Dinh đầu thế kỷ 20.": "Emperor Thanh Thai was once held under house arrest at Bach Dinh by the colonial authorities in the early 20th century.",
    "Vào khu trưng bày mở cho khách để xem hiện vật và cách bố trí không gian bên trong.": "Go into the display area open to visitors to see the objects and how the interior is arranged.",
    "Xem mặt tiền và hàng cửa vòm từ sân trước, rồi đi vòng quanh để so sánh các mặt.": "See the facade and arcade from the forecourt, then walk around to compare the different sides.",
    "Ảnh chụp năm 2013.": "Photographed in 2013.",
-   "Ảnh tư liệu nhìn Bạch Dinh qua tán cây; ngày chụp chưa xác nhận.": "Archive photo of Bạch Dinh through the canopy; the date is unconfirmed."
+   "Ảnh tư liệu nhìn Bạch Dinh qua tán cây; ngày chụp chưa xác nhận.": "Archive photo of Bach Dinh through the canopy; the date is unconfirmed."
   },
   "ja": {
    "30.000 đồng/người/lượt, áp dụng từ 01/10/2026 (Nghị quyết 29/2026/NQ-HĐND, Điều 2.2).": "1人1回30,000ドン、2026年10月1日から適用（決議29/2026/NQ-HĐND 第2.2条）。",
@@ -1103,12 +1103,12 @@ window.DV_PLACE_CONTENT = {
  },
  "hai-dang-vung-tau": {
   "en": {
-   "Hải đăng Vũng Tàu đứng trên đỉnh Núi Nhỏ, nhìn xuống phố biển. Ngọn đèn dẫn đường cho tàu thuyền và là dấu mốc dễ nhận trên tuyến lên núi.": "The Vũng Tàu lighthouse stands on the summit of Núi Nhỏ (Small Mountain), looking down over the seaside town. Its lamp guides shipping and is an easy landmark on the way up.",
-   "Hải đăng Vũng Tàu, thân tháp trắng và đèn trên đỉnh, ảnh tư liệu năm 2010.": "The Vũng Tàu lighthouse, white tower and lamp on top, archive photo from 2010.",
+   "Hải đăng Vũng Tàu đứng trên đỉnh Núi Nhỏ, nhìn xuống phố biển. Ngọn đèn dẫn đường cho tàu thuyền và là dấu mốc dễ nhận trên tuyến lên núi.": "The Vung Tau lighthouse stands on the summit of Small Mountain (Small Mountain), looking down over the seaside town. Its lamp guides shipping and is an easy landmark on the way up.",
+   "Hải đăng Vũng Tàu, thân tháp trắng và đèn trên đỉnh, ảnh tư liệu năm 2010.": "The Vung Tau lighthouse, white tower and lamp on top, archive photo from 2010.",
    "Không mặc định được vào tháp đèn; kiểm tra giờ tham quan trước khi đến.": "Entry to the lantern tower is not guaranteed; check visiting hours before you come.",
-   "Người Pháp xây hải đăng năm 1862 trên Núi Nhỏ. Tháp được xây lại và dời lên vị trí hiện nay vào đầu thế kỷ 20.": "The French built a lighthouse here in 1862 on Núi Nhỏ. The tower was rebuilt and moved to its present position in the early 20th century.",
+   "Người Pháp xây hải đăng năm 1862 trên Núi Nhỏ. Tháp được xây lại và dời lên vị trí hiện nay vào đầu thế kỷ 20.": "The French built a lighthouse here in 1862 on Small Mountain. The tower was rebuilt and moved to its present position in the early 20th century.",
    "Quan sát tháp từ khu vực mở cho khách; giờ leo tháp đèn theo quy định riêng.": "View the tower from the areas open to visitors; climbing the lantern follows separate rules.",
-   "Tháp trắng Hải đăng Vũng Tàu nhìn từ chân tháp; ảnh tư liệu năm 2012.": "The white Vũng Tàu lighthouse seen from its base; archive photo from 2012.",
+   "Tháp trắng Hải đăng Vũng Tàu nhìn từ chân tháp; ảnh tư liệu năm 2012.": "The white Vung Tau lighthouse seen from its base; archive photo from 2012.",
    "vungtau.travel ghi có thu phí gửi xe trong bài tháng 05/2026 nhưng không nêu mức; hỏi giá trước khi gửi. Cuối tuần có thể đông khách.": "vungtau.travel noted a parking fee in a May 2026 article but gave no amount; ask the price before parking. Weekends can be busy.",
    "vungtau.travel ghi khuôn viên mở 7:00–22:00 và giờ leo tháp đèn 7:30–17:00 trong bài tháng 05/2026. Đây là khung giờ theo một nguồn du lịch, chưa được đơn vị quản lý xác nhận; hỏi trước chuyến đi.": "vungtau.travel gave grounds hours of 7:00–22:00 and lantern climbing of 7:30–17:00 in a May 2026 article. These times come from one travel source and are not confirmed by the managing body; ask before your trip.",
    "Đi bộ hoặc đi xe lên, dừng ở các khúc cua để nhìn xuống phố biển.": "Walk or drive up, stopping at the bends to look down on the town.",
@@ -1166,12 +1166,12 @@ window.DV_PLACE_CONTENT = {
  "mui-nghinh-phong": {
   "en": {
    "Không vượt rào, không xuống bãi vắng và không xuống nước ở nơi không có chỉ dẫn.": "Do not cross barriers, go down to empty beaches or enter the water where there is no guidance.",
-   "Mũi Nghinh Phong là một mũi đá nhô ra biển gần Tượng Chúa Kitô Vua. Đứng ở lối được phép, bạn thấy đường bờ, sóng và sườn núi ở hai phía.": "Mũi Nghinh Phong is a rocky headland reaching into the sea near the Christ the King statue. From the permitted path you see the shoreline, the waves and the mountainside on both sides.",
-   "Mũi Nghinh Phong nhìn từ khu vực Tượng Chúa Kitô Vua, ảnh tư liệu năm 2010.": "Mũi Nghinh Phong seen from the Christ the King statue area, archive photo from 2010.",
+   "Mũi Nghinh Phong là một mũi đá nhô ra biển gần Tượng Chúa Kitô Vua. Đứng ở lối được phép, bạn thấy đường bờ, sóng và sườn núi ở hai phía.": "Mui Nghinh Phong is a rocky headland reaching into the sea near the Christ the King statue. From the permitted path you see the shoreline, the waves and the mountainside on both sides.",
+   "Mũi Nghinh Phong nhìn từ khu vực Tượng Chúa Kitô Vua, ảnh tư liệu năm 2010.": "Mui Nghinh Phong seen from the Christ the King statue area, archive photo from 2010.",
    "Ngắm đường bờ từ lối đi được phép và giữ khoảng cách với mép đá.": "Watch the shoreline from the permitted path and keep away from the rock edge.",
    "Nếu đi cùng chuyến lên Tượng Chúa, dành riêng một khoảng thời gian cho mũi đất vì phần leo bậc đã tốn sức.": "If you combine it with the climb to the statue, set aside separate time for the headland, since the steps already take effort.",
    "Tránh các lối đá ướt; dừng lại nếu gió mạnh hoặc trời mưa.": "Avoid wet rock paths; stop if the wind picks up or it rains.",
-   "Đường bờ đá và bãi cát dưới chân Mũi Nghinh Phong nhìn từ trên cao.": "The rocky shore and sand below Mũi Nghinh Phong seen from above.",
+   "Đường bờ đá và bãi cát dưới chân Mũi Nghinh Phong nhìn từ trên cao.": "The rocky shore and sand below Mui Nghinh Phong seen from above.",
    "Ảnh chụp ngày 2/5/2026, nhìn từ trên cao.": "Photographed on 2 May 2026, seen from above.",
    "Ảnh tư liệu chụp năm 2010; góc nhìn từ Tượng Chúa.": "Archive photo taken in 2010; the view from the statue."
   },
@@ -1212,17 +1212,17 @@ window.DV_PLACE_CONTENT = {
  "tuong-chua-kito-vua": {
   "en": {
    "Chọn giày bám tốt, mang nước và mặc trang phục kín đáo khi vào khu thờ tự.": "Wear shoes with good grip, carry water, and dress modestly when entering the place of worship.",
-   "Các bài du lịch năm 2026 ghi giờ tham quan 7:00–17:00, có nghỉ trưa; lịch cụ thể giữa các nguồn khác nhau. Trung tâm Hành hương chưa xác nhận khung giờ này, nên liên hệ trước khi đến.": "2026 travel articles give visiting hours of 7:00–17:00 with a midday break, but the sources differ on the details. The pilgrimage centre has not confirmed these hours, so get in touch before you go.",
-   "Gần 900 bậc đá từ chân núi lên khu tượng, theo Trung tâm Hành hương. Bên trong tượng có 133 bậc xoắn ốc hẹp, đi một chiều.": "According to the pilgrimage centre, almost 900 stone steps lead from the foot of the mountain to the statue. Inside the statue is a narrow one-way spiral stair of 133 steps.",
+   "Các bài du lịch năm 2026 ghi giờ tham quan 7:00–17:00, có nghỉ trưa; lịch cụ thể giữa các nguồn khác nhau. Trung tâm Hành hương chưa xác nhận khung giờ này, nên liên hệ trước khi đến.": "2026 travel articles give visiting hours of 7:00–17:00 with a midday break, but the sources differ on the details. The pilgrimage center has not confirmed these hours, so get in touch before you go.",
+   "Gần 900 bậc đá từ chân núi lên khu tượng, theo Trung tâm Hành hương. Bên trong tượng có 133 bậc xoắn ốc hẹp, đi một chiều.": "According to the pilgrimage center, almost 900 stone steps lead from the foot of the mountain to the statue. Inside the statue is a narrow one-way spiral stair of 133 steps.",
    "Khoảng 1–2 giờ để leo bộ và tham quan.": "About 1–2 hours to climb and look around.",
-   "Liên kết chỉ đường do Trung tâm Hành hương Chúa Kitô Vua đặt trên trang của Trung tâm.": "The directions link is placed by the Christ the King Pilgrimage Centre on its own site.",
-   "Nếu có Thánh lễ hoặc hoạt động hành hương, nên kiểm tra lịch của Trung tâm trước khi đi.": "If a Mass or pilgrimage event is scheduled, check the centre's calendar before you go.",
-   "Nếu vào bên trong tượng, làm theo hướng dẫn của Trung tâm; không cần leo tiếp nếu thấy không thoải mái.": "If you go inside the statue, follow the centre's instructions and stop climbing if you feel uneasy.",
+   "Liên kết chỉ đường do Trung tâm Hành hương Chúa Kitô Vua đặt trên trang của Trung tâm.": "The directions link is placed by the Christ the King Pilgrimage Center on its own site.",
+   "Nếu có Thánh lễ hoặc hoạt động hành hương, nên kiểm tra lịch của Trung tâm trước khi đi.": "If a Mass or pilgrimage event is scheduled, check the center's calendar before you go.",
+   "Nếu vào bên trong tượng, làm theo hướng dẫn của Trung tâm; không cần leo tiếp nếu thấy không thoải mái.": "If you go inside the statue, follow the center's instructions and stop climbing if you feel uneasy.",
    "Tượng Chúa Kitô Vua giữa cây cỏ trên đồi": "The Christ the King statue among the hillside vegetation",
-   "Tượng Chúa Kitô Vua từ trên cao, phía sau là sườn núi và phố Vũng Tàu.": "The Christ the King statue from above, with the mountainside and the town of Vũng Tàu behind.",
-   "Tượng Chúa Kitô Vua đứng trên Núi Nhỏ, hướng ra biển. Lối lên qua nhiều bậc đá; chỉ vào bên trong tượng khi Trung tâm Hành hương cho phép.": "The Christ the King statue stands on Núi Nhỏ (Small Mountain) facing the sea. The way up is a long flight of stone steps, and you may go inside the statue only when the pilgrimage centre allows it.",
+   "Tượng Chúa Kitô Vua từ trên cao, phía sau là sườn núi và phố Vũng Tàu.": "The Christ the King statue from above, with the mountainside and the town of Vung Tau behind.",
+   "Tượng Chúa Kitô Vua đứng trên Núi Nhỏ, hướng ra biển. Lối lên qua nhiều bậc đá; chỉ vào bên trong tượng khi Trung tâm Hành hương cho phép.": "The Christ the King statue stands on Small Mountain (Small Mountain) facing the sea. The way up is a long flight of stone steps, and you may go inside the statue only when the pilgrimage center allows it.",
    "Tượng cao 32 m, sải tay 18,4 m.": "The statue is 32 m tall with an arm span of 18.4 m.",
-   "Ăn mặc lịch sự, kín đáo khi vào Trung tâm; làm theo hướng dẫn tại chỗ nếu muốn vào bên trong tượng.": "Dress neatly and modestly at the centre, and follow on-site guidance if you want to go inside the statue.",
+   "Ăn mặc lịch sự, kín đáo khi vào Trung tâm; làm theo hướng dẫn tại chỗ nếu muốn vào bên trong tượng.": "Dress neatly and modestly at the center, and follow on-site guidance if you want to go inside the statue.",
    "Đi chậm và nghỉ ở các điểm dọc lối lên, nơi có thể nhìn xuống phố.": "Go slowly and rest at the points along the way up where you can look down on the town.",
    "Đường đá trơn khi mưa; VUTAGO khuyên hạn chế đi vào mùa mưa.": "The stone path is slippery in the rain; VUTAGO advises against going in the rainy season.",
    "Ảnh tư liệu Tượng Chúa Kitô Vua, chụp năm 2013.": "Archive photo of the Christ the King statue, taken in 2013.",
@@ -1285,18 +1285,18 @@ window.DV_PLACE_CONTENT = {
  },
  "dinh-than-thang-tam": {
   "en": {
-   "Cổng vào Đình Thắng Tam, ảnh tư liệu ngày 18 tháng 5 năm 2014.": "The entrance gate of Thắng Tam communal house, archive photo from 18 May 2014.",
+   "Cổng vào Đình Thắng Tam, ảnh tư liệu ngày 18 tháng 5 năm 2014.": "The entrance gate of Thang Tam communal house, archive photo from 18 May 2014.",
    "Ghé vào dịp lễ hội để thấy sinh hoạt tín ngưỡng, nhưng giữ khoảng cách với người đang cúng lễ.": "Visit during a festival to see religious life, but keep your distance from people who are making offerings.",
    "Giờ đón khách chưa được xác nhận; hỏi Ban quản lý trước khi đến, nhất là khi muốn ghé vào ngày lễ.": "Visiting hours are not confirmed; ask the management board before you go, especially on festival days.",
-   "Lễ Nghinh Ông theo lịch âm, khoảng 16–18 tháng 8 hằng năm. Ngày cụ thể từng năm nên hỏi Ban quản lý.": "The Nghinh Ông festival follows the lunar calendar, around 16–18 August each year. Ask the management board for each year's exact dates.",
+   "Lễ Nghinh Ông theo lịch âm, khoảng 16–18 tháng 8 hằng năm. Ngày cụ thể từng năm nên hỏi Ban quản lý.": "The Nghinh Ong festival follows the lunar calendar, around 16–18 August each year. Ask the management board for each year's exact dates.",
    "Lịch lễ tính theo âm lịch; kiểm tra với Ban quản lý trước khi đến dự.": "Festival dates follow the lunar calendar; check with the management board before attending.",
    "Quan sát mái ngói, sân đình và các khu mở cho khách; đọc biển giới thiệu nếu có.": "Look at the tiled roof, the courtyard and the areas open to visitors, and read the information boards if there are any.",
-   "Sân và ngôi Tiền Hiền của Đình Thắng Tam, mái ngói đỏ và tượng sư đá, ảnh chụp năm 2016.": "The courtyard and Tiền Hiền hall of Thắng Tam communal house, with red tiled roof and stone lion, photographed in 2016.",
+   "Sân và ngôi Tiền Hiền của Đình Thắng Tam, mái ngói đỏ và tượng sư đá, ảnh chụp năm 2016.": "The courtyard and Tien Hien hall of Thang Tam communal house, with red tiled roof and stone lion, photographed in 2016.",
    "Ăn mặc lịch sự, giữ yên lặng và hỏi trước khi chụp ảnh trong khu thờ tự.": "Dress neatly, keep quiet, and ask before taking photos in the place of worship.",
    "Ăn mặc lịch sự, nói khẽ và hỏi trước khi chụp ảnh tại khu thờ tự.": "Dress neatly, speak softly, and ask before taking photos at the place of worship.",
-   "Đình thần Thắng Tam nằm cùng các không gian thờ tự khác của làng biển, gồm Lăng Ông Nam Hải và Miếu Bà Ngũ Hành. Người đến xem nên phân biệt ba không gian này, thay vì chỉ ghé qua cổng đình.": "Thắng Tam communal house sits with other places of worship of the fishing village, including Lăng Ông Nam Hải (the whale tomb) and Miếu Bà Ngũ Hành. Visitors should tell the three apart rather than just passing the gate.",
-   "Đình thần Thắng Tam được công nhận là di tích lịch sử – văn hóa quốc gia ngày 25/3/1991 theo Quyết định 457 của Bộ Văn hóa – Thông tin.": "Thắng Tam communal house was recognised as a national historical and cultural monument on 25 March 1991 under Decision 457 of the Ministry of Culture and Information.",
-   "Đình được khởi dựng năm 1820; Lăng Ông Nam Hải tạo lập năm 1824 và Miếu Bà Ngũ Hành năm 1832.": "The communal house was founded in 1820, the Lăng Ông Nam Hải in 1824 and Miếu Bà Ngũ Hành in 1832.",
+   "Đình thần Thắng Tam nằm cùng các không gian thờ tự khác của làng biển, gồm Lăng Ông Nam Hải và Miếu Bà Ngũ Hành. Người đến xem nên phân biệt ba không gian này, thay vì chỉ ghé qua cổng đình.": "Thang Tam communal house sits with other places of worship of the fishing village, including Lang Ong Nam Hai (the whale tomb) and Mieu Ba Ngu Hanh. Visitors should tell the three apart rather than just passing the gate.",
+   "Đình thần Thắng Tam được công nhận là di tích lịch sử – văn hóa quốc gia ngày 25/3/1991 theo Quyết định 457 của Bộ Văn hóa – Thông tin.": "Thang Tam communal house was recognised as a national historical and cultural monument on 25 March 1991 under Decision 457 of the Ministry of Culture and Information.",
+   "Đình được khởi dựng năm 1820; Lăng Ông Nam Hải tạo lập năm 1824 và Miếu Bà Ngũ Hành năm 1832.": "The communal house was founded in 1820, the Lang Ong Nam Hai in 1824 and Mieu Ba Ngu Hanh in 1832.",
    "Ảnh chụp năm 2016.": "Photographed in 2016.",
    "Ảnh tư liệu năm 2014; đây là cổng vào đình.": "Archive photo from 2014; this is the entrance gate to the communal house."
   },
@@ -1646,7 +1646,7 @@ window.DV_PLACE_CONTENT = {
   "Thân thông, mặt hồ và lối dạo": "Pine trunks, the lake and the paths",
   "Điểm đáng chú ý là sự tương phản giữa thân thông, mặt hồ và những lối dạo. Khác với hồ Xuân Hương trong đô thị, nơi này thích hợp cho một chặng ngắm thiên nhiên ở vùng rìa.": "What stands out is the contrast between pine trunks, the lake surface and the walking paths. Unlike Xuan Huong Lake in town, this suits a stretch of nature-watching on the edge of the city.",
   "Gợi ý tham quan": "Visiting tips",
-  "Dành thời gian đi bộ trong phạm vi đón khách. Không mặc định đường đến cây thông cô đơn, đồi cỏ hồng hay bờ hồ tự phát là một phần của khu tham quan. Do nằm ngoài trung tâm, nên dự trù thời gian di chuyển và xem lại điều kiện đường sá, giờ nhận khách, giá vé trước chuyến đi.": "Spend time walking within the area open to visitors. Do not assume that the road to the lonely pine, the pink-grass hill or a casual lake shore is part of the site. Because it is outside the centre, allow for travel time and check road conditions, opening hours and ticket prices before the trip.",
+  "Dành thời gian đi bộ trong phạm vi đón khách. Không mặc định đường đến cây thông cô đơn, đồi cỏ hồng hay bờ hồ tự phát là một phần của khu tham quan. Do nằm ngoài trung tâm, nên dự trù thời gian di chuyển và xem lại điều kiện đường sá, giờ nhận khách, giá vé trước chuyến đi.": "Spend time walking within the area open to visitors. Do not assume that the road to the lonely pine, the pink-grass hill or a casual lake shore is part of the site. Because it is outside the center, allow for travel time and check road conditions, opening hours and ticket prices before the trip.",
   "Hồ nước, hàng thông và các lối dạo ở Thung lũng Vàng.": "Lake water, rows of pines and walking paths at Golden Valley.",
   "Thung lũng Vàng, ảnh tư liệu đăng năm 2013.": "Golden Valley, archive photograph posted in 2013.",
   "Mặt hồ lặng và hàng thông ven bờ tạo khoảng dạo yên tĩnh, khác nhịp phố quanh hồ Xuân Hương.": "A still lake and pines along the shore make a quiet walk, unlike the streets around Xuan Huong Lake.",
@@ -1914,9 +1914,9 @@ window.DV_PLACE_CONTENT = {
     "en": {
      "Hồ Than Thở": "Ho Than Tho Lake",
      "HỒ VÀ RỪNG THÔNG PHÍA ĐÔNG": "LAKE AND PINE FOREST EAST OF TOWN",
-     "Mặt nước và rừng thông cách trung tâm khoảng 6 km": "Water and pines about six kilometres from the centre",
-     "Hồ Than Thở nằm phía đông Đà Lạt, nơi mặt nước và rừng thông tạo một khoảng dừng tách khỏi trung tâm phố núi.": "Ho Than Tho lies east of Da Lat, where the water and the pine forest make a stop apart from the hill-town centre.",
-     "Khu vực trục Hồ Xuân Hương, cách trung tâm khoảng 6 km theo cổng du lịch": "On the Ho Xuan Huong axis, about six kilometres from the centre according to the tourism portal",
+     "Mặt nước và rừng thông cách trung tâm khoảng 6 km": "Water and pines about six kilometers from the center",
+     "Hồ Than Thở nằm phía đông Đà Lạt, nơi mặt nước và rừng thông tạo một khoảng dừng tách khỏi trung tâm phố núi.": "Ho Than Tho lies east of Da Lat, where the water and the pine forest make a stop apart from the hill-town center.",
+     "Khu vực trục Hồ Xuân Hương, cách trung tâm khoảng 6 km theo cổng du lịch": "On the Ho Xuan Huong axis, about six kilometers from the center according to the tourism portal",
      "Giờ mở cửa và giá vé chưa thống nhất giữa các trang — kiểm tra trước khi đi": "Opening hours and ticket prices differ between pages — check before you go",
      "Mặt nước và rừng thông": "Water and pine forest",
      "Hồ Than Thở phù hợp với một chặng ngắm mặt nước và tìm hiểu các câu chuyện gắn với tên hồ. Dành thời gian đi bộ ở khu vực được phép và nhìn cảnh thông ven hồ, thay vì chỉ dừng lại chụp ảnh từ bờ.": "Ho Than Tho suits a stretch of watching the water and reading the stories attached to its name. Spend time walking where visitors are allowed and look at the pines along the shore, rather than only stopping to photograph from the bank.",
@@ -1989,18 +1989,18 @@ window.DV_PLACE_CONTENT = {
      "Chùa Linh Sơn": "Linh Son Pagoda",
      "CHÙA TRÊN ĐỒI GẦN TRUNG TÂM": "HILLSIDE PAGODA NEAR THE CENTRE",
      "Không gian tín ngưỡng giữa khuôn viên cây xanh": "A place of worship inside a leafy compound",
-     "Trên một ngọn đồi gần trung tâm, chùa Linh Sơn dành một khoảng lặng cho người muốn tìm hiểu kiến trúc và đời sống tín ngưỡng của Đà Lạt.": "On a hill near the centre, Linh Son Pagoda offers a quiet stretch for anyone wanting to read the architecture and religious life of Da Lat.",
+     "Trên một ngọn đồi gần trung tâm, chùa Linh Sơn dành một khoảng lặng cho người muốn tìm hiểu kiến trúc và đời sống tín ngưỡng của Đà Lạt.": "On a hill near the center, Linh Son Pagoda offers a quiet stretch for anyone wanting to read the architecture and religious life of Da Lat.",
      "Số 120 Nguyễn Văn Trỗi, Đà Lạt (theo nguồn bản đồ)": "120 Nguyen Van Troi, Da Lat (per map sources)",
      "Giờ mở cửa và giá vé chưa xác nhận — hỏi tại chỗ": "Opening hours and ticket prices unconfirmed — ask on site",
      "Ngôi chùa lâu đời của Đà Lạt": "One of Da Lat’s older pagodas",
-     "Chùa Linh Sơn được cổng du lịch địa phương giới thiệu là một trong những ngôi chùa lâu đời của Đà Lạt. Ngôi chùa nằm giữa khuôn viên cây xanh, cách trung tâm một quãng ngắn, nên có thể ghép vào một buổi đi bộ thay vì một chặng riêng.": "Linh Son is described by the local tourism portal as one of the older pagodas in Da Lat. It sits inside a leafy compound a short way from the centre, so it can be folded into a walk rather than treated as a separate trip.",
+     "Chùa Linh Sơn được cổng du lịch địa phương giới thiệu là một trong những ngôi chùa lâu đời của Đà Lạt. Ngôi chùa nằm giữa khuôn viên cây xanh, cách trung tâm một quãng ngắn, nên có thể ghép vào một buổi đi bộ thay vì một chặng riêng.": "Linh Son is described by the local tourism portal as one of the older pagodas in Da Lat. It sits inside a leafy compound a short way from the center, so it can be folded into a walk rather than treated as a separate trip.",
      "Kiến trúc và không gian lễ": "Architecture and worship spaces",
      "Có thể quan sát kiến trúc và đi dạo ở phạm vi được đón khách, giữ yên lặng khi có người đang lễ. Không mặc định mọi khu vực đều cho phép chụp ảnh hay tự do đi vào; hãy xem biển chỉ dẫn hoặc hỏi người trông coi.": "You can look at the architecture and walk within the area open to visitors, keeping quiet where people are worshipping. Do not assume every area allows photography or free entry; read the signs or ask the caretaker.",
      "Gợi ý tham quan": "Visiting tips",
      "Chọn trang phục phù hợp với nơi thờ tự và kiểm tra thông tin tham quan trước khi đi. Tránh suy luận giờ mở cửa từ ảnh tư liệu năm 2014; nếu đến ngoài giờ lễ, nên hỏi trực tiếp tại chỗ.": "Dress appropriately for a place of worship and check visiting information before you go. Avoid inferring opening hours from an archive photograph of 2014; if you arrive outside service times, ask on site.",
      "Bậc thang đá có lan can chạm hình rồng dẫn lên chùa Linh Sơn, phía sau là mái ngói đỏ và tháp chuông.": "Stone steps with dragon-carved balustrades leading up to Linh Son Pagoda, with a red-tiled roof and bell tower behind.",
      "Lối lên chùa Linh Sơn, ảnh tư liệu tháng 6/2014.": "The way up to Linh Son Pagoda, archive photograph from June 2014.",
-     "Một khoảng lặng ngay gần trung tâm để đọc kiến trúc và nhịp sinh hoạt tín ngưỡng, bổ sung cho các điểm cảnh quan.": "A quiet stretch close to the centre for reading architecture and the rhythm of worship, alongside the scenic stops.",
+     "Một khoảng lặng ngay gần trung tâm để đọc kiến trúc và nhịp sinh hoạt tín ngưỡng, bổ sung cho các điểm cảnh quan.": "A quiet stretch close to the center for reading architecture and the rhythm of worship, alongside the scenic stops.",
      "Giữ yên lặng ở khu lễ và hỏi trước khi chụp ảnh; chọn trang phục lịch sự.": "Keep quiet in the worship areas and ask before photographing; dress respectfully."
     },
     "ja": {
@@ -2266,7 +2266,7 @@ window.DV_PLACE_CONTENT = {
   const add = {
   "en": {
       "xuanhuong": {
-        "Mặt hồ hình lưỡi liềm và đường bờ ngay trung tâm tạo một quãng dạo giữa nhịp phố.": "The crescent-shaped lake and its shoreline path sit right in the centre, making a short walk amid the city's rhythm."
+        "Mặt hồ hình lưỡi liềm và đường bờ ngay trung tâm tạo một quãng dạo giữa nhịp phố.": "The crescent-shaped lake and its shoreline path sit right in the center, making a short walk amid the city's rhythm."
       },
       "lamvien": {
         "Hai công trình kính hình dã quỳ và atisô tạo hình khối dễ ngắm, dễ chụp cạnh hồ.": "Two glass pavilions shaped like a wild sunflower and an artichoke give easy forms to admire and photograph beside the lake."
@@ -2290,10 +2290,10 @@ window.DV_PLACE_CONTENT = {
         "Hồ Đa Thiện, rừng thông và vườn hoa tạo nhiều cảnh để đi dạo hoặc chụp ảnh.": "Da Thien lake, pine woods and flower gardens give plenty of scenes for a walk or a photo."
       },
       "truclam": {
-        "Thiền viện trên núi Phụng Hoàng gắn với Thiền phái Trúc Lâm và nhịp tham quan tĩnh lặng.": "The monastery on Phụng Hoàng mountain belongs to the Trúc Lâm Zen school and invites a quiet visit."
+        "Thiền viện trên núi Phụng Hoàng gắn với Thiền phái Trúc Lâm và nhịp tham quan tĩnh lặng.": "The monastery on Phung Hoang mountain belongs to the Truc Lam Zen school and invites a quiet visit."
       },
       "tuyenlam": {
-        "Mặt hồ rộng dưới núi Phụng Hoàng gợi một điểm dừng ngắm cảnh giữa không gian ngoài trời.": "The broad lake below Phụng Hoàng mountain makes a scenic stop in the open air."
+        "Mặt hồ rộng dưới núi Phụng Hoàng gợi một điểm dừng ngắm cảnh giữa không gian ngoài trời.": "The broad lake below Phung Hoang mountain makes a scenic stop in the open air."
       },
       "vuonhoa": {
         "Các khu trưng bày hoa và cây cảnh cho thấy một lát cắt đời sống làm vườn của Đà Lạt.": "The flower and bonsai displays show a slice of Da Lat's gardening life."
@@ -2302,7 +2302,7 @@ window.DV_PLACE_CONTENT = {
         "Tháp chuông và cột thu lôi hình con gà tạo dấu mốc kiến trúc gắn với lịch sử giáo phận.": "The bell tower and the rooster-shaped lightning rod make an architectural landmark tied to the diocese's history."
       },
       "linhphuoc": {
-        "Rồng, cột và tháp ghép từ sành sứ tạo nhiều chi tiết thủ công để quan sát ở Trại Mát.": "Dragons, pillars and towers pieced together from broken ceramics give plenty of handwork to study at Trại Mát."
+        "Rồng, cột và tháp ghép từ sành sứ tạo nhiều chi tiết thủ công để quan sát ở Trại Mát.": "Dragons, pillars and towers pieced together from broken ceramics give plenty of handwork to study at Trai Mat."
       },
       "domainemarie": {
         "Mặt tiền tường hồng, cửa sổ tròn và mái dốc là những chi tiết kiến trúc dễ quan sát.": "The pink walls, round windows and steep roof make details that are easy to take in."
@@ -2311,37 +2311,37 @@ window.DV_PLACE_CONTENT = {
         "Khu chợ gần Chợ Đà Lạt gắn với nhịp sinh hoạt tối và đời sống ẩm thực trong phố.": "The market area near Da Lat market ties into the evening rhythm and the city's food life."
       },
       "bai-sau": {
-        "Bờ biển dọc Thùy Vân tạo góc nhìn hướng biển; ảnh và thông tin tiện ích là tư liệu, nên kiểm tra trước chuyến đi.": "The shoreline along Thùy Vân opens a view toward the sea; photos and practical details are reference material, so check them before you go."
+        "Bờ biển dọc Thùy Vân tạo góc nhìn hướng biển; ảnh và thông tin tiện ích là tư liệu, nên kiểm tra trước chuyến đi.": "The shoreline along Thuy Van opens a view toward the sea; photos and practical details are reference material, so check them before you go."
       },
       "thap-quang-truong-tam-thang": {
         "Các trụ cao dần hướng ra biển tạo đường nét có thể quan sát từ xa rồi lại gần.": "The pillars rising toward the sea form a line you can read from afar, then up close."
       },
       "bach-dinh": {
-        "Mái ngói, tường trắng và cửa vòm cùng vị trí trên sườn Núi Lớn kể một phần lịch sử kiến trúc thành phố.": "Tiled roof, white walls and arched windows, together with the spot on the Núi Lớn slope, tell part of the city's architectural history."
+        "Mái ngói, tường trắng và cửa vòm cùng vị trí trên sườn Núi Lớn kể một phần lịch sử kiến trúc thành phố.": "Tiled roof, white walls and arched windows, together with the spot on the Big Mountain slope, tell part of the city's architectural history."
       },
       "bai-truoc": {
         "Bờ vịnh sát khu phố, hợp để ngắm thuyền và hoàng hôn; nếu muốn yên tĩnh, hãy chọn giờ vắng.": "The bay shore sits close to the city blocks and suits boat-watching and sunsets; for quiet, pick an off-peak hour."
       },
       "hai-dang-vung-tau": {
-        "Ngọn tháp trắng trên Núi Nhỏ gắn với lịch sử hàng hải, còn đường lên mở ra góc nhìn xuống phố biển.": "The white tower on Núi Nhỏ ties to maritime history, and the climb opens a view down over the seaside city."
+        "Ngọn tháp trắng trên Núi Nhỏ gắn với lịch sử hàng hải, còn đường lên mở ra góc nhìn xuống phố biển.": "The white tower on Small Mountain ties to maritime history, and the climb opens a view down over the seaside city."
       },
       "mui-nghinh-phong": {
         "Mũi đá nhô ra giữa biển và sườn núi cho góc nhìn hai phía; chỉ đứng ở lối được phép.": "The rocky cape pushing out between sea and hillside gives views both ways; stay on the permitted path only."
       },
       "tuong-chua-kito-vua": {
-        "Tượng trên Núi Nhỏ kết hợp dấu mốc kiến trúc tôn giáo với hành trình bậc đá; khu vực bên trong có thể không mở.": "The statue on Núi Nhỏ pairs a religious landmark with a climb of stone steps; the interior may not be open."
+        "Tượng trên Núi Nhỏ kết hợp dấu mốc kiến trúc tôn giáo với hành trình bậc đá; khu vực bên trong có thể không mở.": "The statue on Small Mountain pairs a religious landmark with a climb of stone steps; the interior may not be open."
       },
       "dinh-than-thang-tam": {
-        "Đình, Lăng Ông Nam Hải và Miếu Bà Ngũ Hành cho thấy tín ngưỡng làng biển; đây là không gian thờ tự.": "The communal house, Lăng Ông Nam Hải and Miếu Bà Ngũ Hành show fishing-village beliefs; these are places of worship."
+        "Đình, Lăng Ông Nam Hải và Miếu Bà Ngũ Hành cho thấy tín ngưỡng làng biển; đây là không gian thờ tự.": "The communal house, Lang Ong Nam Hai and Mieu Ba Ngu Hanh show fishing-village beliefs; these are places of worship."
       },
       "nha-lon-long-son": {
         "Quần thể cho thấy cách một cộng đồng lập làng và giữ nếp sinh hoạt tín ngưỡng, khác với tuyến dạo bán đảo.": "The complex shows how a community settled and kept its devotional routine, unlike the peninsula walk."
       },
       "ho-may-park": {
-        "Cáp treo lên Núi Lớn cho góc nhìn thành phố từ trên cao, khác hẳn một buổi dạo dọc Bãi Trước.": "The cable car up Núi Lớn gives a city view from above, quite unlike a walk along Bãi Trước."
+        "Cáp treo lên Núi Lớn cho góc nhìn thành phố từ trên cao, khác hẳn một buổi dạo dọc Bãi Trước.": "The cable car up Big Mountain gives a city view from above, quite unlike a walk along Front Beach."
       },
       "thich-ca-phat-dai": {
-        "Các lớp công trình theo sườn Núi Lớn cho thấy Vũng Tàu ngoài bãi biển, ở một nhịp đi chậm hơn.": "The terraced buildings along the Núi Lớn slope show a Vung Tau beyond the beach, at a slower pace."
+        "Các lớp công trình theo sườn Núi Lớn cho thấy Vũng Tàu ngoài bãi biển, ở một nhịp đi chậm hơn.": "The terraced buildings along the Big Mountain slope show a Vung Tau beyond the beach, at a slower pace."
       },
       "bao-tang-ba-ria-vung-tau": {
         "Một chặng trong nhà để hiểu lớp khảo cổ, văn hóa và lịch sử của vùng biển, khác với các điểm ngắm cảnh ngoài trời.": "An indoor stop for the archaeology, culture and history of the coastal region, unlike the open-air viewpoints."
@@ -2639,19 +2639,19 @@ window.DV_PLACE_CONTENT = {
   const add = {
     "en": {
       "ca-phe-tung": {
-        "Cà phê Tùng": "Tùng Coffee",
-        "Cà phê phin và nhạc xưa trong khu Hòa Bình": "Phin coffee and old music in the Hòa Bình area",
-        "Cà phê Tùng ở 6 Khu Hòa Bình, phường Xuân Hương – Đà Lạt. Quán nằm trong khu phố quanh chợ trung tâm, phục vụ cà phê phin; đây là chỗ ngồi lại giữa một vòng dạo quanh khu Hòa Bình.": "Tùng Coffee sits at 6 Khu Hòa Bình, Xuân Hương ward, Da Lat. The café is part of the streets around the central market and serves phin coffee; it is somewhere to sit down in the middle of a walk around the Hòa Bình area.",
+        "Cà phê Tùng": "Cafe Tung",
+        "Cà phê phin và nhạc xưa trong khu Hòa Bình": "Phin coffee and old music in the Hoa Binh area",
+        "Cà phê Tùng ở 6 Khu Hòa Bình, phường Xuân Hương – Đà Lạt. Quán nằm trong khu phố quanh chợ trung tâm, phục vụ cà phê phin; đây là chỗ ngồi lại giữa một vòng dạo quanh khu Hòa Bình.": "Cafe Tung sits at 6 Hoa Binh Square, Xuan Huong ward, Da Lat. The café is part of the streets around the central market and serves phin coffee; it is somewhere to sit down in the middle of a walk around the Hoa Binh area.",
         "Không gian quán": "The café's space",
-        "Quán nằm trong khu Hòa Bình, gần chợ trung tâm Đà Lạt. Dãy ghế da và ô cửa kính in chữ Tùng là chi tiết nhìn thấy trong ảnh tư liệu năm 2011; nội thất hiện nay có thể đã thay đổi.": "The café is in the Hòa Bình area, close to Da Lat's central market. The row of leather seats and the glass window lettered Tùng appear in a 2011 documentary photo; the interior today may have changed.",
+        "Quán nằm trong khu Hòa Bình, gần chợ trung tâm Đà Lạt. Dãy ghế da và ô cửa kính in chữ Tùng là chi tiết nhìn thấy trong ảnh tư liệu năm 2011; nội thất hiện nay có thể đã thay đổi.": "The café is in the Hoa Binh area, close to Da Lat's central market. The row of leather seats and the glass window lettered Tung appear in a 2011 documentary photo; the interior today may have changed.",
         "Thông tin thực tế": "Practical notes",
-        "Hồ sơ này không ghi giờ mở cửa, giá đồ uống hay năm mở quán vì các nguồn chưa thống nhất; hỏi trực tiếp tại quán. Khu Hòa Bình đông người vào buổi tối, nên đi bộ hoặc theo chỉ dẫn gửi xe tại chỗ.": "This profile leaves out opening hours, drink prices and the year the café opened because the sources do not agree; ask at the café. The Hòa Bình area gets busy in the evening, so walk or follow the parking directions on site.",
+        "Hồ sơ này không ghi giờ mở cửa, giá đồ uống hay năm mở quán vì các nguồn chưa thống nhất; hỏi trực tiếp tại quán. Khu Hòa Bình đông người vào buổi tối, nên đi bộ hoặc theo chỉ dẫn gửi xe tại chỗ.": "This profile leaves out opening hours, drink prices and the year the café opened because the sources do not agree; ask at the café. The Hoa Binh area gets busy in the evening, so walk or follow the parking directions on site.",
         "Nguồn tham khảo": "Sources",
-        "Dãy ghế da và ô cửa kính in chữ Tùng nhìn ra khu Hòa Bình.": "Rows of leather seats and a glass window lettered Tùng looking out to the Hòa Bình area.",
-        "Ảnh tư liệu năm 2011, Cà phê Tùng.": "Documentary photo from 2011, Tùng Coffee.",
+        "Dãy ghế da và ô cửa kính in chữ Tùng nhìn ra khu Hòa Bình.": "Rows of leather seats and a glass window lettered Tung looking out to the Hoa Binh area.",
+        "Ảnh tư liệu năm 2011, Cà phê Tùng.": "Documentary photo from 2011, Cafe Tung.",
         "Một điểm dừng nhỏ cho người thích cà phê phin và nhạc xưa, khác với việc ăn vặt và đi dọc các sạp ở chợ đêm.": "A small stop for people who like phin coffee and old music, a different pace from snacking and walking the stalls of the night market.",
-        "Có thể ghé nghỉ chân giữa một vòng đi bộ quanh trung tâm; đây là trải nghiệm ngồi lại, không phải điểm tham quan có vé.": "Worth a pause in the middle of a walk around the centre; this is a place to sit rather than a ticketed sight.",
-        "Số 6 Khu Hòa Bình, phường Xuân Hương – Đà Lạt (theo nguồn bản đồ)": "6 Khu Hòa Bình, Xuân Hương ward, Da Lat (per map sources)",
+        "Có thể ghé nghỉ chân giữa một vòng đi bộ quanh trung tâm; đây là trải nghiệm ngồi lại, không phải điểm tham quan có vé.": "Worth a pause in the middle of a walk around the center; this is a place to sit rather than a ticketed sight.",
+        "Số 6 Khu Hòa Bình, phường Xuân Hương – Đà Lạt (theo nguồn bản đồ)": "6 Hoa Binh Square, Xuan Huong ward, Da Lat (per map sources)",
         "Giờ mở cửa và giá đồ uống: hỏi trực tiếp tại quán": "Opening hours and drink prices: ask at the café",
         "Ảnh tư liệu năm 2011 của Diane Selwyn, CC BY-SA 3.0; bản web thu nhỏ và chuyển WebP, không cắt.": "2011 documentary photo by Diane Selwyn, CC BY-SA 3.0; the web version is downsized and converted to WebP, not cropped."
       }
@@ -2732,9 +2732,9 @@ window.DV_PLACE_CONTENT = {
   const add = {
     "en": {
       "bai-truoc": {
-        "Buổi sớm nhìn ghe về: có hôm ghe nhỏ cập bờ Bãi Trước và ngư dân gỡ cá khỏi lưới trước khi đưa ra chợ. Đây là hoạt động tự phát của ngư dân, không có giờ cố định cho khách.": "Early morning boats: on some days small boats come ashore at Bãi Trước and fishers pick fish off the nets before taking them to market. This is the fishers' own work, with no fixed time for visitors.",
+        "Buổi sớm nhìn ghe về: có hôm ghe nhỏ cập bờ Bãi Trước và ngư dân gỡ cá khỏi lưới trước khi đưa ra chợ. Đây là hoạt động tự phát của ngư dân, không có giờ cố định cho khách.": "Early morning boats: on some days small boats come ashore at Front Beach and fishers pick fish off the nets before taking them to market. This is the fishers' own work, with no fixed time for visitors.",
         "Quan sát cảnh ghe về từ lối dạo công cộng; không bước vào chỗ kéo lưới hoặc bốc cá.": "Watch the boats come in from the public promenade; do not walk into the net-hauling or fish-sorting area.",
-        "Phóng sự SGGP ngày 13/11/2026 ghi cảnh ghe nhỏ ở Bãi Trước ra khơi khoảng 4–5 giờ và về bờ khoảng 6 giờ trong mùa cá trích trái vụ; lịch thay đổi theo ngày và theo mùa.": "An SGGP report on 13 November 2026 described small boats leaving Bãi Trước around 4–5 a.m. and returning around 6 a.m. during the out-of-season herring run; the timing varies by day and by season."
+        "Phóng sự SGGP ngày 13/11/2026 ghi cảnh ghe nhỏ ở Bãi Trước ra khơi khoảng 4–5 giờ và về bờ khoảng 6 giờ trong mùa cá trích trái vụ; lịch thay đổi theo ngày và theo mùa.": "An SGGP report on 13 November 2026 described small boats leaving Front Beach around 4–5 a.m. and returning around 6 a.m. during the out-of-season herring run; the timing varies by day and by season."
       }
     },
     "zh-Hans": {
@@ -2776,35 +2776,35 @@ window.DV_PLACE_CONTENT = {
   var add = {
    "en": {
     "cho-xom-luoi": {
-     "Chợ Xóm Lưới": "Xóm Lưới Market",
-     "Ở góc Nguyễn Công Trứ và Phan Bội Châu gần Bãi Trước, Chợ Xóm Lưới là nơi mua hải sản tươi ngay trong phố. Có thể chọn hải sản tại quầy rồi hỏi sạp có nhận hấp, nướng hoặc đóng gói mang đi không.": "At the corner of Nguyễn Công Trứ and Phan Bội Châu streets near Bãi Trước, Chợ Xóm Lưới is where the city buys fresh seafood. You can pick seafood at a stall and then ask whether that stall steams, grills or packs it to take away.",
-     "Chợ bán và chế biến hải sản trong nội đô, khác xóm nuôi bè Long Sơn và khác chợ đêm hải sản dọc Bãi Sau. Trải nghiệm ở đây là đi chợ, chọn hàng theo ngày rồi ăn ngay trong phố.": "This is a city market that sells and cooks seafood, unlike the raft-farming village on Long Sơn or the seafood night stalls along Bãi Sau. The experience is shopping, choosing whatever came in that day and eating right in town.",
+     "Chợ Xóm Lưới": "Xom Luoi Market",
+     "Ở góc Nguyễn Công Trứ và Phan Bội Châu gần Bãi Trước, Chợ Xóm Lưới là nơi mua hải sản tươi ngay trong phố. Có thể chọn hải sản tại quầy rồi hỏi sạp có nhận hấp, nướng hoặc đóng gói mang đi không.": "At the corner of Nguyen Cong Tru and Phan Boi Chau streets near Front Beach, Cho Xom Luoi is where the city buys fresh seafood. You can pick seafood at a stall and then ask whether that stall steams, grills or packs it to take away.",
+     "Chợ bán và chế biến hải sản trong nội đô, khác xóm nuôi bè Long Sơn và khác chợ đêm hải sản dọc Bãi Sau. Trải nghiệm ở đây là đi chợ, chọn hàng theo ngày rồi ăn ngay trong phố.": "This is a city market that sells and cooks seafood, unlike the raft-farming village on Long Son or the seafood night stalls along Back Beach. The experience is shopping, choosing whatever came in that day and eating right in town.",
      "Đi một vòng các quầy hải sản để xem loại hàng theo ngày trước khi chọn mua.": "Walk once around the seafood stalls to see what came in that day before choosing.",
      "Hỏi trước sạp có nhận hấp, nướng hoặc đóng gói mang đi, và chỗ ngồi ăn nếu có.": "Ask beforehand whether the stall steams, grills or packs for travel, and whether there is a place to sit and eat.",
-     "Đi bộ ra khu Bãi Trước gần đó sau khi mua để nối chuyến dạo phố.": "After buying, walk out to nearby Bãi Trước to carry on with a city stroll.",
+     "Đi bộ ra khu Bãi Trước gần đó sau khi mua để nối chuyến dạo phố.": "After buying, walk out to nearby Front Beach to carry on with a city stroll.",
      "Hỏi giá theo cân và phí chế biến, đóng gói trước khi chốt; mỗi sạp có cách tính riêng.": "Ask for the price per kilo and any cooking or packing fee before agreeing; each stall calculates differently.",
      "Giờ và mặt hàng khác nhau theo từng sạp, nên đừng mặc định cả chợ mở cùng một khung giờ.": "Hours and stock differ from stall to stall, so do not assume the whole market keeps one schedule.",
      "Không có giá hay giờ chung được ghi ở đây: kiểm tra trực tiếp tại quầy.": "No shared price or opening hours are listed here: check directly at the counter.",
-     "Chợ nằm ở khu giao Nguyễn Công Trứ và Phan Bội Châu, phường Vũng Tàu, TP. Hồ Chí Minh.": "The market sits at the junction of Nguyễn Công Trứ and Phan Bội Châu, Vũng Tàu ward, Ho Chi Minh City.",
+     "Chợ nằm ở khu giao Nguyễn Công Trứ và Phan Bội Châu, phường Vũng Tàu, TP. Hồ Chí Minh.": "The market sits at the junction of Nguyen Cong Tru and Phan Boi Chau, Vung Tau ward, Ho Chi Minh City.",
      "Nhiều sạp nhận hấp, nướng hoặc đóng gói hải sản mua tại chợ, nhưng mỗi sạp có cách làm và phí riêng.": "Many stalls steam, grill or pack seafood bought at the market, but each does it its own way and at its own price.",
      "Không niêm yết giá hay giờ chung: hỏi trực tiếp tại quầy trước khi mua.": "No shared price or hours are posted: ask at the stall before buying.",
-     "Khu giao đường Nguyễn Công Trứ và Phan Bội Châu, phường Vũng Tàu, TP. Hồ Chí Minh": "Junction of Nguyễn Công Trứ and Phan Bội Châu streets, Vũng Tàu ward, Ho Chi Minh City",
-     "Một bữa hải sản ngay trong phố, khác các điểm ngắm cảnh và khác xóm bè Long Sơn.": "A seafood meal right in town, unlike the viewpoint stops and unlike the raft village on Long Sơn."
+     "Khu giao đường Nguyễn Công Trứ và Phan Bội Châu, phường Vũng Tàu, TP. Hồ Chí Minh": "Junction of Nguyen Cong Tru and Phan Boi Chau streets, Vung Tau ward, Ho Chi Minh City",
+     "Một bữa hải sản ngay trong phố, khác các điểm ngắm cảnh và khác xóm bè Long Sơn.": "A seafood meal right in town, unlike the viewpoint stops and unlike the raft village on Long Son."
     },
     "aqua-adventure": {
-     "Aqua Adventure là công viên nước ven biển trong khu Blanca City, trên đường 3 Tháng 2. Hồ tạo sóng, sông lười và các cụm đường trượt tạo lựa chọn cho người muốn thư giãn hoặc thử cảm giác mạnh.": "Aqua Adventure is a seaside water park inside the Blanca City development on 3 Tháng 2 Road. A wave pool, a lazy river and clusters of slides offer choices for people who want to relax or chase a thrill.",
-     "Đây là công viên nước có vé, khác Hồ Mây trên Núi Lớn và khác việc tắm biển tự do. Cả khu gồm nhiều cụm trò, nên cách đi là chọn khu theo độ tuổi và sức của nhóm thay vì thử hết trong một lượt.": "This is a ticketed water park, unlike Hồ Mây on Núi Lớn and unlike swimming freely at the beach. The site holds many ride clusters, so the way to visit is to pick areas that suit your group's ages and energy rather than trying everything in one go.",
+     "Aqua Adventure là công viên nước ven biển trong khu Blanca City, trên đường 3 Tháng 2. Hồ tạo sóng, sông lười và các cụm đường trượt tạo lựa chọn cho người muốn thư giãn hoặc thử cảm giác mạnh.": "Aqua Adventure is a seaside water park inside the Blanca City development on 3 Thang 2 Road. A wave pool, a lazy river and clusters of slides offer choices for people who want to relax or chase a thrill.",
+     "Đây là công viên nước có vé, khác Hồ Mây trên Núi Lớn và khác việc tắm biển tự do. Cả khu gồm nhiều cụm trò, nên cách đi là chọn khu theo độ tuổi và sức của nhóm thay vì thử hết trong một lượt.": "This is a ticketed water park, unlike Ho May on Big Mountain and unlike swimming freely at the beach. The site holds many ride clusters, so the way to visit is to pick areas that suit your group's ages and energy rather than trying everything in one go.",
      "Đi một vòng để xem các cụm trò và mức nước trước khi chọn chỗ chơi lâu.": "Do one loop to see the ride clusters and water depths before settling on where to stay longer.",
      "Dành một chặng cho sông lười hoặc hồ tạo sóng nếu đi cùng trẻ nhỏ và người lớn tuổi.": "Set aside a stretch for the lazy river or the wave pool if you are with small children or older companions.",
      "Ra phía bờ biển cạnh khu công viên vào cuối buổi để đổi không khí.": "Walk out to the beach beside the park late in the day for a change of scene.",
      "Kiểm lịch vận hành và điều kiện từng trò trước khi mua vé; lịch có thể đổi theo mùa.": "Check operating dates and each ride's conditions before buying tickets; schedules change with the season.",
      "Đọc giới hạn chiều cao, quy định đồ bơi và nơi gửi đồ ngay tại cổng.": "Read the height limits, swimwear rules and locker arrangements right at the gate.",
      "Không ghi giá vé cố định ở đây: bảng giá thay đổi theo ngày thường, cuối tuần và combo.": "No fixed ticket price is listed here: rates change between weekdays, weekends and combos.",
-     "Công viên nước nằm trong khu đô thị Blanca City, đường 3 Tháng 2, phường Phước Thắng, TP. Hồ Chí Minh.": "The water park is inside the Blanca City development on 3 Tháng 2 Road, Phước Thắng ward, Ho Chi Minh City.",
+     "Công viên nước nằm trong khu đô thị Blanca City, đường 3 Tháng 2, phường Phước Thắng, TP. Hồ Chí Minh.": "The water park is inside the Blanca City development on 3 Thang 2 Road, Phuoc Thang ward, Ho Chi Minh City.",
      "Sun Group công bố khai trương công viên ngày 12/02/2026.": "Sun Group announced the park's opening on 12/02/2026.",
      "Lịch vận hành chính thức được công bố từ ngày 19/10/2026; giờ và giá vẫn phải kiểm tra lại trước khi đi.": "Official operating schedules have been published since 19/10/2026; hours and prices still need checking before you go.",
      "Không ghi giờ mở cửa hay giá vé cố định ở đây: bảng giá thay đổi theo ngày và theo combo.": "No fixed opening hours or ticket price are listed here: rates vary by day and by combo.",
-     "Khu đô thị Blanca City, đường 3 Tháng 2, phường Phước Thắng, TP. Hồ Chí Minh": "Blanca City, 3 Tháng 2 Road, Phước Thắng ward, Ho Chi Minh City",
+     "Khu đô thị Blanca City, đường 3 Tháng 2, phường Phước Thắng, TP. Hồ Chí Minh": "Blanca City, 3 Thang 2 Road, Phuoc Thang ward, Ho Chi Minh City",
      "Một buổi chơi nước có vé, dành cho nhóm muốn vận động thay vì chỉ ngồi ngắm biển.": "A ticketed water session for groups who want to move rather than just sit and look at the sea."
     }
    },
@@ -2930,19 +2930,19 @@ window.DV_PLACE_CONTENT = {
     "bao-tang-tra-long-dinh": {
      "Bảo tàng Trà Long Đỉnh": "Long Dinh Tea Museum",
      "BẢO TÀNG NGHỀ TRÀ": "TEA TRADE MUSEUM",
-     "Hiện vật, vườn trà và bàn thưởng trà ở Cầu Đất": "Objects, a tea garden and a tasting table in Cầu Đất",
-     "Ở thôn Phát Chi, xã Trạm Hành, Bảo tàng Trà Long Đỉnh trưng bày dụng cụ, máy móc và tư liệu về nghề trà, kèm vườn trà mẫu và khu thưởng trà. Tùy gói, khách có thể nghe thuyết minh quy trình làm trà và tham gia nghi lễ trà.": "In Phát Chi village, Trạm Hành commune, the Long Dinh Tea Museum displays tools, machinery and records of the tea trade, with a sample tea garden and a tasting area. Depending on the package, visitors can hear how tea is made and join a tea ceremony.",
+     "Hiện vật, vườn trà và bàn thưởng trà ở Cầu Đất": "Objects, a tea garden and a tasting table in Cau Dat",
+     "Ở thôn Phát Chi, xã Trạm Hành, Bảo tàng Trà Long Đỉnh trưng bày dụng cụ, máy móc và tư liệu về nghề trà, kèm vườn trà mẫu và khu thưởng trà. Tùy gói, khách có thể nghe thuyết minh quy trình làm trà và tham gia nghi lễ trà.": "In Phat Chi village, Tram Hanh commune, the Long Dinh Tea Museum displays tools, machinery and records of the tea trade, with a sample tea garden and a tasting area. Depending on the package, visitors can hear how tea is made and join a tea ceremony.",
      "Một điểm dừng để hiểu nghề trà qua hiện vật và bàn thưởng trà, khác những đồi chè chỉ để ngắm cảnh.": "A stop for understanding the tea trade through objects and a tasting table, unlike tea hills that are only for views.",
      "Xem khu trưng bày trước rồi mới ngồi vào bàn thưởng trà để hiểu cách lá trà trở thành thức uống; hỏi rõ nội dung từng gói khi đặt.": "See the exhibition first, then sit at the tasting table to follow how a leaf becomes a drink; ask what each package includes when booking.",
-     "Thôn Phát Chi, xã Trạm Hành, thành phố Đà Lạt — cách trung tâm khoảng 20 km theo hướng Cầu Đất": "Phát Chi village, Trạm Hành commune, Đà Lạt — about 20 km from the centre towards Cầu Đất",
+     "Thôn Phát Chi, xã Trạm Hành, thành phố Đà Lạt — cách trung tâm khoảng 20 km theo hướng Cầu Đất": "Phat Chi village, Tram Hanh commune, Da Lat — about 20 km from the center towards Cau Dat",
      "Khu trưng bày hơn 3.500 m² trong khuôn viên hơn 3,4 ha, có vườn trà mẫu và cây trà cổ hơn 100 năm": "An exhibition area of more than 3,500 m² in a site of more than 3.4 ha, with a sample tea garden and a tea tree over 100 years old",
      "Có gói tham quan cơ bản và gói trải nghiệm cao hơn; giờ mở cửa và giá thay đổi — kiểm tra trước khi đi": "There is a basic visit package and a higher-priced experience package; hours and prices change — check before you go",
      "Hiện vật và câu chuyện nghề trà": "Objects and the story of the tea trade",
-     "Khu trưng bày tập hợp khoảng 200 hiện vật: dụng cụ hái và chế biến trà thời kỳ đầu của vùng Cầu Đất, máy móc cũ, bản đồ, tranh ảnh và mô hình. Cách kể chuyện theo tiến trình lịch sử giúp thấy nghề trà ở đây gắn với vùng đồi chè gần 100 năm tuổi.": "The exhibition brings together about 200 objects: early Cầu Đất tea-picking and processing tools, old machinery, maps, photographs and models. The story follows the historical sequence, so the tea trade here reads as part of a tea-growing area almost a century old.",
+     "Khu trưng bày tập hợp khoảng 200 hiện vật: dụng cụ hái và chế biến trà thời kỳ đầu của vùng Cầu Đất, máy móc cũ, bản đồ, tranh ảnh và mô hình. Cách kể chuyện theo tiến trình lịch sử giúp thấy nghề trà ở đây gắn với vùng đồi chè gần 100 năm tuổi.": "The exhibition brings together about 200 objects: early Cau Dat tea-picking and processing tools, old machinery, maps, photographs and models. The story follows the historical sequence, so the tea trade here reads as part of a tea-growing area almost a century old.",
      "Vườn trà, thưởng trà và nhà hàng trà": "Tea garden, tasting and the tea restaurant",
      "Ngoài khu trưng bày còn có vườn trà mẫu và khu thưởng trà; phần nghi lễ trà và thuyết minh quy trình thường nằm trong gói trải nghiệm. Nhà hàng trong khuôn viên phục vụ các món chế biến từ trà. Không mặc định vé cơ bản đã gồm phần trải nghiệm cao hơn.": "Beyond the exhibition there is a sample tea garden and a tasting area; the tea ceremony and the guided walk-through of processing usually come with the experience package. A restaurant on site serves dishes made with tea. Do not assume the basic ticket includes the higher-tier experience.",
      "Gợi ý tham quan": "Visiting tips",
-     "Cung đường tới đây đi qua Trại Mát và Cầu Đất, nên ghép cùng một điểm trên trục này thay vì chạy khứ hồi từ trung tâm. Dành ít nhất nửa buổi, xem khu trưng bày trước rồi mới ngồi vào bàn thưởng trà.": "The road here passes Trại Mát and Cầu Đất, so pair it with another stop on that axis instead of driving back and forth from the centre. Allow at least half a day, and see the exhibition before sitting down to taste.",
+     "Cung đường tới đây đi qua Trại Mát và Cầu Đất, nên ghép cùng một điểm trên trục này thay vì chạy khứ hồi từ trung tâm. Dành ít nhất nửa buổi, xem khu trưng bày trước rồi mới ngồi vào bàn thưởng trà.": "The road here passes Trai Mat and Cau Dat, so pair it with another stop on that axis instead of driving back and forth from the center. Allow at least half a day, and see the exhibition before sitting down to taste.",
      "Nguồn tham khảo": "Sources",
      "Ảnh Bảo tàng Trà Long Đỉnh trên trang chính thức của đơn vị vận hành": "Photos of the Long Dinh Tea Museum on the operator's official site"
     }
@@ -3028,25 +3028,25 @@ window.DV_PLACE_CONTENT = {
   if (!pack) return;
   var add = {
    "en": {
-    "deo-ma-pi-leng": { "Cung đường đèo đá vôi hùng vĩ nối Đồng Văn và Mèo Vạc, nổi tiếng với tầm nhìn thẳng xuống hẻm vực.": "A majestic limestone mountain pass connecting Đồng Văn and Mèo Vạc, famed for direct views straight down into the gorge." },
-    "song-nho-que": { "Dải sông xanh ngọc luồn giữa hai vách đá dựng đứng sâu thẳm ngay dưới chân đèo Mã Pí Lèng.": "A turquoise river threading between two deep vertical cliffs right at the foot of the Mã Pí Lèng pass." },
+    "deo-ma-pi-leng": { "Cung đường đèo đá vôi hùng vĩ nối Đồng Văn và Mèo Vạc, nổi tiếng với tầm nhìn thẳng xuống hẻm vực.": "A majestic limestone mountain pass connecting Dong Van and Meo Vac, famed for direct views straight down into the gorge." },
+    "song-nho-que": { "Dải sông xanh ngọc luồn giữa hai vách đá dựng đứng sâu thẳm ngay dưới chân đèo Mã Pí Lèng.": "A turquoise river threading between two deep vertical cliffs right at the foot of the Ma Pi Leng pass." },
     "cot-co-lung-cu": { "Biểu tượng gần điểm cực Bắc Việt Nam trên đỉnh núi Rồng, mở ra tầm nhìn rộng xuống hai hồ nước và bản làng dưới thung lũng.": "A symbol near Vietnam's northernmost point atop Dragon Mountain, opening up wide views over two lakes and valley villages." },
     "pho-co-dong-van": { "Cụm nhà trình tường mái ngói âm dương lâu đời nép giữa thung lũng đá, thích hợp để đi bộ chậm buổi sáng hoặc tối.": "A cluster of ancient rammed-earth houses with yin-yang tiled roofs nestled in a stone valley, ideal for a slow morning or evening stroll." },
-    "dinh-vua-meo": { "Công trình kiến trúc đá và gỗ sa mộc quý hiếm nằm trong thung lũng Sà Phìn, gắn với lịch sử vùng Đồng Văn.": "A rare stone and precious Cunninghamia wood architectural masterpiece located in the Sà Phìn valley, tied to Đồng Văn's history." },
-    "hoang-su-phi": { "Những sườn núi xếp tầng ruộng lúa trải dài qua mây mù vùng Tây Hà Giang, rực rỡ nhất mùa nước đổ và mùa lúa chín.": "Tiered mountain slopes of rice terraces stretching through the misty clouds of western Hà Giang, most vibrant during flooding and harvest seasons." },
-    "doc-tham-ma": { "Con dốc chữ chi nhiều khúc cua uốn giữa hẻm núi đá vôi trên Quốc lộ 4C nối Yên Minh và Phố Cáo.": "A zigzag slope with multiple hairpin bends winding through limestone gorges on National Route 4C connecting Yên Minh and Phố Cáo." },
-    "doc-bac-sum": { "Cửa ngõ mở màn cao nguyên đá với dải núi cao, thung lũng sương mù và tầm nhìn rộng về Quản Bạ.": "The gateway opening the stone plateau with towering mountain ranges, misty valleys and wide views toward Quản Bạ." },
-    "nui-doi-quan-ba": { "Hai ngọn đồi đá vôi tròn đều nhô lên giữa cánh đồng Tam Sơn xanh mướt — biểu tượng mở màn Quản Bạ.": "Two symmetrically rounded limestone hills rising amid lush green Tam Sơn fields — the iconic opening landmark of Quản Bạ." },
-    "bai-da-mat-trang": { "Cánh đồng đá tai mèo xám nhấp nhô như bề mặt hành tinh khác giữa vùng lõi Công viên địa chất.": "An undulating field of dark grey cat-ear limestone rocks resembling an otherworldly planetary surface in the core of the Geopark." },
+    "dinh-vua-meo": { "Công trình kiến trúc đá và gỗ sa mộc quý hiếm nằm trong thung lũng Sà Phìn, gắn với lịch sử vùng Đồng Văn.": "A rare stone and precious Cunninghamia wood architectural masterpiece located in the Sa Phin valley, tied to Dong Van's history." },
+    "hoang-su-phi": { "Những sườn núi xếp tầng ruộng lúa trải dài qua mây mù vùng Tây Hà Giang, rực rỡ nhất mùa nước đổ và mùa lúa chín.": "Tiered mountain slopes of rice terraces stretching through the misty clouds of western Ha Giang, most vibrant during flooding and harvest seasons." },
+    "doc-tham-ma": { "Con dốc chữ chi nhiều khúc cua uốn giữa hẻm núi đá vôi trên Quốc lộ 4C nối Yên Minh và Phố Cáo.": "A zigzag slope with multiple hairpin bends winding through limestone gorges on National Route 4C connecting Yen Minh and Pho Cao." },
+    "doc-bac-sum": { "Cửa ngõ mở màn cao nguyên đá với dải núi cao, thung lũng sương mù và tầm nhìn rộng về Quản Bạ.": "The gateway opening the stone plateau with towering mountain ranges, misty valleys and wide views toward Quan Ba." },
+    "nui-doi-quan-ba": { "Hai ngọn đồi đá vôi tròn đều nhô lên giữa cánh đồng Tam Sơn xanh mướt — biểu tượng mở màn Quản Bạ.": "Two symmetrically rounded limestone hills rising amid lush green Tam Son fields — the iconic opening landmark of Quan Ba." },
+    "bai-da-mat-trang": { "Cánh đồng đá tai mèo xám nhấp nhô như bề mặt hành tinh khác giữa vùng lõi Công viên địa chất.": "An undulating field of dark gray cat-ear limestone rocks resembling an otherworldly planetary surface in the core of the Geopark." },
     "thung-lung-du-gia": { "Thung lũng lúa xanh – vàng bình yên ôm quanh bởi núi đá và mây sớm, lý tưởng để đi chậm và ở lại một đêm.": "A peaceful green-and-gold rice valley cradled by rocky mountains and morning clouds, ideal for slowing down and staying a night." },
-    "giang-chu-phin": { "Thung lũng cao nguyên vắng vẻ gần Mèo Vạc với cung đường đất mảnh lượn qua nương ngô và sườn núi đá.": "A quiet highland valley near Mèo Vạc with narrow dirt paths winding through cornfields and rocky mountain slopes." },
+    "giang-chu-phin": { "Thung lũng cao nguyên vắng vẻ gần Mèo Vạc với cung đường đất mảnh lượn qua nương ngô và sườn núi đá.": "A quiet highland valley near Meo Vac with narrow dirt paths winding through cornfields and rocky mountain slopes." },
     "cho-phien-meo-vac": { "Phiên chợ vùng cao rực rỡ sắc thổ cẩm, nơi cư dân các dân tộc vùng cực Bắc tụ họp mỗi cuối tuần.": "A vibrant highland market bursting with brocade colors, where ethnic minority communities from Vietnam's northernmost region gather every weekend." },
     "cho-tinh-khau-vai": { "Phiên chợ giao duyên độc đáo gắn với truyền thuyết tình yêu vùng cao, họp rộn ràng vào dịp 27/3 âm lịch.": "A unique romance-seeking market tied to highland love legends, bustling with life on the 27th day of the 3rd lunar month." },
     "cot-moc-km0-ha-giang": { "Điểm khởi đầu mang tính biểu tượng của hành trình khám phá cao nguyên đá ngay trung tâm thành phố.": "The iconic starting point for exploring the stone plateau right in the heart of the city." },
-    "cau-treo-ban-nhung": { "Cây cầu treo mộc mạc bắc qua dòng suối đá trắng xóa giữa thung lũng xanh rì và ruộng lúa Hoàng Su Phì.": "A rustic suspension bridge spanning a rushing white-water stone stream amid lush valleys and Hoàng Su Phì rice terraces." },
-    "ruong-bac-thang-yen-minh": { "Những dải ruộng bậc thang uốn lượn mềm mại giữa núi rừng Yên Minh, xanh mát mùa nước và óng ả mùa thu.": "Gently curving strips of rice terraces amid the forests of Yên Minh, lush green during the watering season and golden in autumn." },
-    "thung-lung-pa-vi": { "Thung lũng bằng phẳng dưới chân đèo Mã Pí Lèng với đồng cỏ xanh, nếp nhà trình tường người Mông và bầu không khí tĩnh lặng.": "A flat valley at the foot of the Mã Pí Lèng pass featuring green meadows, traditional H'Mông rammed-earth homes, and a tranquil atmosphere." },
-    "cao-nguyen-sa-phin": { "Thung lũng đá vôi bao quanh bởi những đỉnh chóp nhọn cân đối và hàng sa mộc trầm mặc cạnh Dinh thự họ Vương.": "A limestone valley surrounded by symmetrical sharp peaks and quiet Cunninghamia trees beside the Vương Family Mansion." }
+    "cau-treo-ban-nhung": { "Cây cầu treo mộc mạc bắc qua dòng suối đá trắng xóa giữa thung lũng xanh rì và ruộng lúa Hoàng Su Phì.": "A rustic suspension bridge spanning a rushing white-water stone stream amid lush valleys and Hoang Su Phi rice terraces." },
+    "ruong-bac-thang-yen-minh": { "Những dải ruộng bậc thang uốn lượn mềm mại giữa núi rừng Yên Minh, xanh mát mùa nước và óng ả mùa thu.": "Gently curving strips of rice terraces amid the forests of Yen Minh, lush green during the watering season and golden in autumn." },
+    "thung-lung-pa-vi": { "Thung lũng bằng phẳng dưới chân đèo Mã Pí Lèng với đồng cỏ xanh, nếp nhà trình tường người Mông và bầu không khí tĩnh lặng.": "A flat valley at the foot of the Ma Pi Leng pass featuring green meadows, traditional H'Mong rammed-earth homes, and a tranquil atmosphere." },
+    "cao-nguyen-sa-phin": { "Thung lũng đá vôi bao quanh bởi những đỉnh chóp nhọn cân đối và hàng sa mộc trầm mặc cạnh Dinh thự họ Vương.": "A limestone valley surrounded by symmetrical sharp peaks and quiet Cunninghamia trees beside the Vuong Family Mansion." }
    },
    "zh-Hans": {
     "deo-ma-pi-leng": { "Cung đường đèo đá vôi hùng vĩ nối Đồng Văn và Mèo Vạc, nổi tiếng với tầm nhìn thẳng xuống hẻm vực.": "连接同文与梅山的雄伟石灰岩山口，以直视峡谷的壮丽视野闻名。" },
@@ -3127,25 +3127,25 @@ window.DV_PLACE_CONTENT = {
   if (!pack) return;
   var add = {
    "en": {
-    "mui-ne": { "Dải bờ biển đầy nắng và gió ổn định của Phan Thiết, nổi tiếng với diều lướt ván và những buổi sáng bình yên.": "A sunny coastal strip with steady winds in Phan Thiết, famous for kiteboarding and peaceful mornings." },
-    "bau-trang": { "Hồ nước ngọt yên ả nằm giữa những triền cát trắng mênh mông — khung cảnh tương phản hiếm gặp trên cung đường biển Phan Thiết.": "A serene freshwater lake nestled among vast white sand dunes — a rare contrasting landscape along Phan Thiết's coastal route." },
-    "doi-cat-bay": { "Triền cát vàng đỏ sát Mũi Né, nơi gió biển liên tục tạo nên những đường vân cát mới mỗi ngày.": "Red and yellow sand slopes near Mũi Né, where sea breezes continually carve new sand ripples every day." },
+    "mui-ne": { "Dải bờ biển đầy nắng và gió ổn định của Phan Thiết, nổi tiếng với diều lướt ván và những buổi sáng bình yên.": "A sunny coastal strip with steady winds in Phan Thiet, famous for kiteboarding and peaceful mornings." },
+    "bau-trang": { "Hồ nước ngọt yên ả nằm giữa những triền cát trắng mênh mông — khung cảnh tương phản hiếm gặp trên cung đường biển Phan Thiết.": "A serene freshwater lake nestled among vast white sand dunes — a rare contrasting landscape along Phan Thiet's coastal route." },
+    "doi-cat-bay": { "Triền cát vàng đỏ sát Mũi Né, nơi gió biển liên tục tạo nên những đường vân cát mới mỗi ngày.": "Red and yellow sand slopes near Mui Ne, where sea breezes continually carve new sand ripples every day." },
     "suoi-tien-mui-ne": { "Con suối cạn chảy giữa những vách cát đỏ và đá trắng kỳ lạ, tạo thành lối đi bộ mát chân hiếm có.": "A shallow stream flowing between strange red sand and white stone cliffs, forming a rare cooling barefoot walking path." },
-    "lang-chai-mui-ne": { "Nhịp sống miền biển thật nhất ở Phan Thiết với hàng trăm thuyền đánh cá neo đậu trên vịnh sáng sớm.": "The most authentic coastal life in Phan Thiết with hundreds of fishing boats anchored in the bay at early dawn." },
-    "thap-po-sah-inu": { "Cụm tháp gạch Chăm cổ trên đồi Bà Nài nhìn xuống vịnh Phan Thiết, nổi bật với tỷ lệ kiến trúc thanh thoát.": "An ancient Cham brick tower cluster on Bà Nài hill overlooking Phan Thiết bay, notable for its elegant architectural proportions." },
-    "bai-da-ong-dia": { "Bờ biển thoai thoải xen những ghềnh đá tròn tự nhiên nhô ra sóng nước giữa trung tâm Phan Thiết và Mũi Né.": "A gently sloping coast interspersed with natural rounded rocky outcrops jutting into the waves between central Phan Thiết and Mũi Né." },
+    "lang-chai-mui-ne": { "Nhịp sống miền biển thật nhất ở Phan Thiết với hàng trăm thuyền đánh cá neo đậu trên vịnh sáng sớm.": "The most authentic coastal life in Phan Thiet with hundreds of fishing boats anchored in the bay at early dawn." },
+    "thap-po-sah-inu": { "Cụm tháp gạch Chăm cổ trên đồi Bà Nài nhìn xuống vịnh Phan Thiết, nổi bật với tỷ lệ kiến trúc thanh thoát.": "An ancient Cham brick tower cluster on Ba Nai hill overlooking Phan Thiet bay, notable for its elegant architectural proportions." },
+    "bai-da-ong-dia": { "Bờ biển thoai thoải xen những ghềnh đá tròn tự nhiên nhô ra sóng nước giữa trung tâm Phan Thiết và Mũi Né.": "A gently sloping coast interspersed with natural rounded rocky outcrops jutting into the waves between central Phan Thiet and Mui Ne." },
     "bai-bien-co-thach": { "Bờ đá tự nhiên nhiều màu sắc và hình thù bên làn nước trong, nổi tiếng với cảnh rêu xanh và hoàng hôn rực rỡ.": "A colorful and uniquely shaped natural rocky shore beside clear waters, famous for green moss scenery and vibrant sunsets." },
     "thac-ta-pua": { "Dòng thác trắng xóa đổ xuống giữa vách đá phủ rừng xanh mát ở vùng núi phía tây, tương phản hẳn với biển nắng.": "A foaming white waterfall cascading down lush green forest-covered cliffs in the western mountains, contrasting sharply with the sunny sea." },
-    "toan-canh-phan-thiet": { "Góc nhìn bao quát đường cong vịnh Phan Thiết, cửa cảng cá và bãi biển công cộng Đồi Dương rợp bóng dương.": "A panoramic view of Phan Thiết bay's curved coastline, the fishing port entrance, and the casuarina-shaded Đồi Dương public beach." },
+    "toan-canh-phan-thiet": { "Góc nhìn bao quát đường cong vịnh Phan Thiết, cửa cảng cá và bãi biển công cộng Đồi Dương rợp bóng dương.": "A panoramic view of Phan Thiet bay's curved coastline, the fishing port entrance, and the casuarina-shaded Doi Duong public beach." },
     "canh-dong-dien-gio-tuy-phong": { "Những trụ turbine gió trắng cao vút xoay chậm trên sườn đồi khô nắng — nét đặc trưng của miền gió lớn ven biển.": "Soaring white wind turbine towers slowly spinning on sun-baked hillside slopes — a characteristic feature of the windy coastal region." },
     "hai-dang-ke-ga": { "Ngọn hải đăng đá cổ đứng sừng sững trên hòn đảo đá hoa cương nhỏ giữa sóng biển, đặc biệt đẹp lúc bình minh.": "An ancient stone lighthouse standing proudly on a small granite island amidst the waves, especially stunning at dawn." },
-    "dinh-van-thuy-tu": { "Ngôi dinh cổ thờ cá Ông lưu giữ bộ xương cá voi khổng lồ — linh hồn tín ngưỡng miền biển Phan Thiết.": "An ancient temple dedicated to the Whale God housing a giant whale skeleton — the spiritual soul of Phan Thiết's coastal culture." },
-    "truong-duc-thanh": { "Ngôi trường gỗ cổ rợp bóng cây bên sông Cà Ty — dấu ấn lịch sử nơi thầy giáo Nguyễn Tất Thành từng dạy học năm 1910.": "An ancient tree-shaded wooden school beside the Cà Ty river — a historical landmark where teacher Nguyễn Tất Thành taught in 1910." },
-    "nui-ta-cu": { "Quần thể chùa cổ thanh tịnh ẩn giữa rừng cây trên triền núi Tà Cú, nổi tiếng với bộ tượng Di Đà Tam Tôn và tượng Phật nằm.": "A serene ancient temple complex hidden among forest trees on Tà Cú mountain slope, famous for the Amitabha triad statues and the reclining Buddha." },
+    "dinh-van-thuy-tu": { "Ngôi dinh cổ thờ cá Ông lưu giữ bộ xương cá voi khổng lồ — linh hồn tín ngưỡng miền biển Phan Thiết.": "An ancient temple dedicated to the Whale God housing a giant whale skeleton — the spiritual soul of Phan Thiet's coastal culture." },
+    "truong-duc-thanh": { "Ngôi trường gỗ cổ rợp bóng cây bên sông Cà Ty — dấu ấn lịch sử nơi thầy giáo Nguyễn Tất Thành từng dạy học năm 1910.": "An ancient tree-shaded wooden school beside the Ca Ty river — a historical landmark where teacher Nguyen Tat Thanh taught in 1910." },
+    "nui-ta-cu": { "Quần thể chùa cổ thanh tịnh ẩn giữa rừng cây trên triền núi Tà Cú, nổi tiếng với bộ tượng Di Đà Tam Tôn và tượng Phật nằm.": "A serene ancient temple complex hidden among forest trees on Ta Cu mountain slope, famous for the Amitabha triad statues and the reclining Buddha." },
     "ga-phan-thiet": { "Nhà ga đường sắt sáng thoáng, sạch sẽ — cửa ngõ thuận tiện đón chuyến tàu từ TP.HCM tới phố biển.": "A bright, airy, and clean railway station — a convenient gateway welcoming trains from Ho Chi Minh City to the coastal town." },
     "nha-tho-phan-thiet": { "Công trình tôn giáo mang nét kiến trúc hiện đại sáng thoáng với sân rộng và sắc xanh dương đặc trưng giữa phố biển.": "A religious building featuring bright modern architecture with a wide courtyard and characteristic blue accents amid the coastal town." },
     "dao-phu-quy": { "Hòn đảo nhỏ giữa biển khơi nổi bật với nước biển xanh ngọc, vách đá núi lửa và không khí làng chài mộc mạc.": "A small island amidst the open sea, striking with turquoise waters, volcanic cliffs, and a rustic fishing village atmosphere." },
-    "bai-ca-duoc": { "Góc nhìn từ đồi đá Linh Thứu mở ra dải biển xanh trong vắng vẻ và bãi cát trải dài dưới chân vách đá.": "The view from Linh Thứu rocky hill opening up a secluded clear blue sea and sandy beaches stretching beneath cliff bases." }
+    "bai-ca-duoc": { "Góc nhìn từ đồi đá Linh Thứu mở ra dải biển xanh trong vắng vẻ và bãi cát trải dài dưới chân vách đá.": "The view from Linh Thuu rocky hill opening up a secluded clear blue sea and sandy beaches stretching beneath cliff bases." }
    },
    "zh-Hans": {
     "mui-ne": { "Dải bờ biển đầy nắng và gió ổn định của Phan Thiết, nổi tiếng với diều lướt ván và những buổi sáng bình yên.": "Phan Thiết 阳光充足、海风稳定的海岸带，以风筝冲浪和平静的早晨而闻名。" },

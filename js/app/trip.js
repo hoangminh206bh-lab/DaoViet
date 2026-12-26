@@ -7,11 +7,11 @@ import {
   basketStore, favStore, importToPlan, langStore, legacyKeyToId, newDay, newId, planStore,
   plannedIds, prefStore, savedTripsStore, sortedByRegion, takeLegacyQueue,
 } from "./store.js";
+import { addBaseMap } from "./basemap.js";
 import { PLACES_PER_DAY, buildItinerary } from "./reco.js";
 import { hydrateImages, icon, imgHtml, initShell, keepFocus, showLoadError, t } from "./shell.js";
 
 const DAY_COLORS = ["#a8412a", "#2f4a3a", "#1d4ed8", "#b45309", "#7c3aed", "#0f766e", "#be123c"];
-const TILE_URL = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}";
 
 const TEMPLATES = [
   {
@@ -116,11 +116,7 @@ function renderRouteMap(plan, lang) {
   if (!allPts.length) return;
 
   routeMap = window.L.map(el, { zoomControl: true, scrollWheelZoom: false }).setView([15.8, 108.2], 6);
-  window.L.tileLayer(TILE_URL, {
-    attribution: "Tiles © Esri",
-    maxNativeZoom: 16,
-    maxZoom: 16,
-  }).addTo(routeMap);
+  addBaseMap(routeMap, lang);
 
   const bounds = [];
   plan.days.forEach((d, di) => {

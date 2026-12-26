@@ -83,10 +83,10 @@ export function tFor(lang, key, vars) {
   return s;
 }
 
-export function monthName(m, lang) {
+export function monthName(m, lang, full = false) {
   const loc = { vi: "vi-VN", en: "en-US", zh: "zh-CN", ko: "ko-KR", ja: "ja-JP" }[lang] || "vi-VN";
   if (lang === "vi") return `Tháng ${m}`;
-  return new Intl.DateTimeFormat(loc, { month: "short" }).format(new Date(2026, m - 1, 1));
+  return new Intl.DateTimeFormat(loc, { month: full ? "long" : "short" }).format(new Date(2026, m - 1, 1));
 }
 
 // Ngày thứ di (0-based) tính từ ngày khởi hành "YYYY-MM-DD"; trả "" nếu chưa chọn ngày

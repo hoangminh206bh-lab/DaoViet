@@ -202,8 +202,8 @@
           }
         },
         "coordinates": {
-          "latitude": 23.136758,
-          "longitude": 105.530373,
+          "latitude": 23.2496,
+          "longitude": 105.4187,
           "pointType": "area_reference",
           "sourceIds": [
             "wiki_vi_nho_que"
