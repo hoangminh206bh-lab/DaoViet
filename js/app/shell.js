@@ -1,5 +1,5 @@
 // Dạo Việt — Shared Page Shell (Header, Footer, SelectionDock, Icons, Reveal, Lightbox)
-import { LANGS, PLACES, REGIONS, esc, ticketParts, tx, loadCredits, loadTexts, photoFocus, placeById, placeName, tFor } from "./data.js";
+import { LANGS, PLACES, REGIONS, esc, ticketParts, tx, loadCredits, loadTexts, photoFocus, photoFocusY, placeById, placeName, tFor } from "./data.js";
 import { basketStore, favStore, importToPlan, isReducedMotion, langStore, motionStore, planStore, plannedIds, takeLegacyQueue, toggleIn } from "./store.js";
 import { setupSearch } from "./search.js";
 
@@ -114,10 +114,13 @@ function fitPano(img) {
   const hidden = Math.round(sideways ? h * ratio - w : w / ratio - h);
   img.classList.toggle("pano-x", sideways);
   img.classList.toggle("pano-y", !sideways);
-  const at = sideways && hidden > 0 ? Math.min(1, Math.max(0, (photoFocus(img.getAttribute("src")) * h * ratio - w / 2) / hidden)) : .5;
+  const src = img.getAttribute("src");
+  const fy = photoFocusY(src);
+  const want = sideways ? photoFocus(src) * h * ratio - w / 2 : fy === null ? hidden * .4 : fy * w / ratio - h / 2;
+  const at = hidden > 0 ? Math.min(1, Math.max(0, want / hidden)) : .5;
   img.style.setProperty("--pan", `${-hidden}px`);
   img.style.setProperty("--pan-p", at.toFixed(3));
-  img.style.setProperty("--pan-at", easeInOutTime(at).toFixed(3));
+  img.style.setProperty("--pan-at", (sideways || fy !== null ? easeInOutTime(at) : 0).toFixed(3));
   img.style.setProperty("--pan-t", `${Math.min(45, Math.max(16, hidden / 22)).toFixed(0)}s`);
 }
 
