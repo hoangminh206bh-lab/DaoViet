@@ -34,7 +34,7 @@ const VI_UI = {
   regions: "Bốn vùng chọn lọc",
   title: "Việt Nam, theo nhịp riêng của bạn",
   tagline: "Ấn bản cẩm nang chọn lọc · 5 ngôn ngữ",
-  intro: "Khám phá {count} địa danh được biên tập song ngữ tại Đà Lạt, Vũng Tàu, Hà Giang và Phan Thiết — hoặc mở toàn bộ 244 địa danh thuộc 31 vùng đất.",
+  intro: "Khám phá {count} địa danh tiêu biểu ở Đà Lạt, Vũng Tàu, Hà Giang và Phan Thiết — hoặc mở toàn bộ 244 địa danh thuộc 31 vùng đất.",
   explore: "Khám phá vùng đất",
   browseAll: "Xem tất cả 31 vùng đất",
   all: "Tất cả điểm đến",
