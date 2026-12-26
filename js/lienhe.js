@@ -97,7 +97,7 @@
       offline: 'Thiết bị đang mất kết nối mạng. Nội dung vẫn được giữ. Hãy kết nối lại rồi thử gửi.',
       rate: 'Bạn vừa gửi hoặc thử gửi quá nhanh. Vui lòng chờ vài giây rồi thử lại; nội dung vẫn được giữ.',
       blocked: 'Không thể gửi từ trình duyệt này. Hãy mở trang bằng trình duyệt thông thường; nội dung vẫn được giữ.',
-      c4xx: 'Không thể gửi phản hồi. Nội dung vẫn được giữ để bạn thử lại. Nếu lỗi tiếp diễn, hãy báo cho Dạo Việt.',
+      c4xx: 'Hộp thư đang gặp trục trặc nên chưa gửi được. Nội dung bạn viết vẫn còn đây; hãy sao chép rồi gửi qua GitHub, hoặc thử lại sau.',
       c5xx: 'Tạm thời không thể gửi phản hồi. Nội dung vẫn được giữ. Vui lòng thử lại sau.',
       unknown: 'Chưa thể xác nhận phản hồi đã được gửi. Nội dung vẫn được giữ. Hãy chờ một lúc trước khi thử lại để tránh gửi trùng.',
       invalid: 'Vui lòng kiểm tra lại họ tên, email, loại liên hệ và nội dung.',
@@ -114,7 +114,7 @@
       offline: 'You appear to be offline. Your message is kept safely — reconnect and try sending again.',
       rate: 'You sent a message too recently. Please wait a few seconds and try again; your message is preserved.',
       blocked: 'Could not send from this browser context. Please open the page in a standard browser.',
-      c4xx: 'Could not send your message. Your text is preserved so you can try again.',
+      c4xx: 'The mailbox has a problem, so your message was not sent. Your text is still here: copy it and post it on GitHub, or try again later.',
       c5xx: 'The mail service is temporarily unavailable. Your text is preserved — please try again later.',
       unknown: 'Could not confirm delivery. Your text is preserved — please wait a moment before retrying.',
       invalid: 'Please check your name, email, topic, and message.',
@@ -126,10 +126,61 @@
       success: 'Message sent! Thank you for helping improve Dạo Việt.',
       copied: 'Copied ✓',
       copyBtn: 'Copy message to retry',
-    }
+    },
+    zh: {
+      offline: '您似乎已断网。内容已保留，请重新连接后再试。',
+      rate: '发送过于频繁，请稍等几秒再试；内容已保留。',
+      blocked: '无法从此浏览器发送，请用普通浏览器打开本页；内容已保留。',
+      c4xx: '邮箱出现问题，尚未发送。您写的内容仍在此处：可复制后通过 GitHub 提交，或稍后再试。',
+      c5xx: '暂时无法发送，内容已保留，请稍后再试。',
+      unknown: '无法确认是否已发送。内容已保留，请稍等再试，以免重复发送。',
+      invalid: '请检查姓名、邮箱、主题和内容。',
+      spam: '无法提交此请求，请稍后再试。',
+      noService: '暂时无法发送。请先复制内容，再刷新页面重试。',
+      sendingBtn: '发送中…',
+      sendingStatus: '正在发送您的留言…',
+      sendBtn: '发送留言',
+      success: '发送成功！感谢您帮助 Dạo Việt 变得更好。',
+      copied: '已复制 ✓',
+      copyBtn: '复制内容以便重试',
+    },
+    ko: {
+      offline: '인터넷 연결이 끊긴 것 같습니다. 내용은 그대로 있으니 다시 연결한 뒤 보내 주세요.',
+      rate: '너무 빨리 다시 보냈습니다. 몇 초 뒤 다시 시도해 주세요. 내용은 그대로 있습니다.',
+      blocked: '이 브라우저에서는 보낼 수 없습니다. 일반 브라우저로 열어 주세요. 내용은 그대로 있습니다.',
+      c4xx: '메일함에 문제가 있어 보내지 못했습니다. 작성한 내용은 그대로 있으니 복사해 GitHub에 올리거나 나중에 다시 시도해 주세요.',
+      c5xx: '지금은 보낼 수 없습니다. 내용은 그대로 있으니 나중에 다시 시도해 주세요.',
+      unknown: '전송 여부를 확인할 수 없습니다. 중복 전송을 피하려면 잠시 뒤 다시 시도해 주세요.',
+      invalid: '이름, 이메일, 주제, 내용을 확인해 주세요.',
+      spam: '요청을 보낼 수 없습니다. 나중에 다시 시도해 주세요.',
+      noService: '지금은 보낼 수 없습니다. 내용을 복사한 뒤 새로 고쳐 다시 시도해 주세요.',
+      sendingBtn: '보내는 중…',
+      sendingStatus: '의견을 보내는 중입니다…',
+      sendBtn: '의견 보내기',
+      success: '전송되었습니다! Dạo Việt을 더 좋게 만드는 데 도움을 주셔서 감사합니다.',
+      copied: '복사됨 ✓',
+      copyBtn: '내용 복사하여 다시 시도',
+    },
+    ja: {
+      offline: 'オフラインのようです。内容は残っていますので、再接続してから送信してください。',
+      rate: '送信の間隔が短すぎます。数秒待ってからもう一度お試しください。内容は残っています。',
+      blocked: 'このブラウザからは送信できません。通常のブラウザで開いてください。内容は残っています。',
+      c4xx: 'メールボックスに問題があり、送信できませんでした。内容は残っています。コピーして GitHub に投稿するか、後でもう一度お試しください。',
+      c5xx: '現在送信できません。内容は残っていますので、後でもう一度お試しください。',
+      unknown: '送信できたか確認できません。重複を避けるため、少し待ってからお試しください。',
+      invalid: 'お名前、メール、件名、内容をご確認ください。',
+      spam: '送信できません。後でもう一度お試しください。',
+      noService: '現在送信できません。内容をコピーしてからページを再読み込みし、もう一度お試しください。',
+      sendingBtn: '送信中…',
+      sendingStatus: 'ご意見を送信しています…',
+      sendBtn: '送信する',
+      success: '送信しました！Dạo Việt の改善にご協力いただきありがとうございます。',
+      copied: 'コピーしました ✓',
+      copyBtn: '内容をコピーして再試行',
+    },
   };
   const m = (key) => {
-    const lang = (document.documentElement.lang || 'vi').toLowerCase().startsWith('vi') ? 'vi' : 'en';
+    const lang = (document.documentElement.lang || 'vi').toLowerCase().split('-')[0];
     return (MSG[lang] || MSG.en)[key];
   };
 
@@ -218,15 +269,17 @@
       if (fb) fb.style.display = 'none';
       setStatus(m('success'), 'success');
     } catch (error) {
-      const detail = error && (error.text || error.message) ? ' (' + String(error.text || error.message).slice(0, 100) + ')' : '';
-      setStatus(errorMessage(error) + detail, 'error');
+// Chi tiết kỹ thuật chỉ dành cho người sửa web, không in ra trang.
+      console.warn('[Dạo Việt] EmailJS:', error && (error.text || error.message || error));
+      setStatus(errorMessage(error), 'error');
       const fb = document.getElementById('contact-fallback');
       if (fb) {
         fb.style.display = 'flex';
         const copyBtn = document.getElementById('contact-copy');
         if (copyBtn) {
           copyBtn.onclick = () => {
-            const text = '[' + titleField.value + '] ' + nameField.value + ' (' + emailField.value + ')\n\n' + messageField.value;
+            // Không kèm tên và email: nội dung này có thể được dán ở nơi công khai.
+            const text = '[' + titleField.value + ']\n\n' + messageField.value;
             navigator.clipboard?.writeText(text).then(() => {
               const oldCopy = copyBtn.textContent;
               copyBtn.textContent = m('copied');

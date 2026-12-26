@@ -414,6 +414,7 @@ export const DICT = {
   "ct.msg": ["Nội dung","Message","留言内容","내용","メッセージ"],
   "ct.msg.ph": ["Viết nội dung bạn muốn gửi. Nếu báo lỗi hoặc phản ánh hình ảnh, hãy ghi tên trang, vị trí liên quan và lý do.","Write your message here. If reporting a bug or photo issue, please include the page name, location, and details.","请写下您想反馈的内容。如报告问题或图片版权，请注明页面名称与具体位置。","전달하실 내용을 적어주세요. 오류 제보나 사진 문의 시 페이지 이름과 위치를 함께 적어주시면 도움이 됩니다.","メッセージをご記入ください。不具合や写真のご連絡の場合は、ページ名と該当箇所をご記載ください。"],
   "ct.send": ["Gửi phản hồi","Send message","发送反馈","메시지 보내기","送信する"],
+  "ct.github": ["Gửi công khai qua GitHub","Post publicly on GitHub","在 GitHub 上公开提交","GitHub에 공개로 올리기","GitHub に公開で投稿"],
   "ct.copy": ["Sao chép nội dung để gửi lại","Copy message to retry","复制内容以便重试","내용 복사하여 다시 시도","内容をコピーして再試行"],
   "ct.note": ["Nếu thư không gửi được, trang sẽ báo ngay và bạn có thể sao chép nội dung để gửi lại.", "If your message can't be sent, you'll be told right away and can copy the text to try again.", "如果发送失败，页面会立即提示，你可以复制内容后重新发送。", "전송되지 않으면 바로 알려 드리며, 내용을 복사해 다시 보낼 수 있습니다.", "送信できなかった場合はすぐにお知らせし、内容をコピーして再送できます。"],
   "plan.undo": ["Hoàn tác","Undo","撤销","실행 취소","元に戻す"],
