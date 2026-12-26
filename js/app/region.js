@@ -2,13 +2,15 @@
 import {
   PLACES, REGIONS, esc, groupName, hero, loadCoreData, loadPlace, monthName,
   placeById, placeName, placeShort, placesOfRegion, regionBest, regionById,
-  regionEn, regionHero, focusStyle, regionIndex, regionName, regionTagline, shortIsOriginal,
+  loadRegionText, regionText, regionHero, focusStyle, regionIndex, regionName, regionTagline, shortIsOriginal,
   thumb, tx,
 } from "./data.js";
 import { isReducedMotion, journeyPos, langStore, toggleIn, visitedStore } from "./store.js";
 import { creditsBlockHtml, favBtnHtml, icon, imgHtml, initShell, noPhotoArt, showLoadError, observeReveals, selectBtnHtml, setTheme, t, wireCreditsBlock, wirePanoramas, ticketHoursHtml } from "./shell.js";
 
 const clipText = (s, n) => (!s || s.length <= n ? s || "" : s.slice(0, n).replace(/\s+\S*$/, "") + "…");
+/** Lấy trọn những câu đầu, để thẻ không bị cắt giữa câu. */
+const leadText = (s) => /^.{20,150}[.!?。](?=\s|$)/u.exec(s || "")?.[0] || s || "";
 const preload = (src) => { if (!src) return; const i = new Image(); i.src = src; };
 
 const params = new URLSearchParams(location.search);
@@ -34,7 +36,7 @@ function renderPage() {
   const idx = regionIndex(r.id);
   const prevR = REGIONS[(idx - 1 + REGIONS.length) % REGIONS.length];
   const nextR = REGIONS[(idx + 1) % REGIONS.length];
-  const rEn = lang === "en" ? regionEn(r) : null;
+  const rEn = regionText(r, lang);
   const rIntro = rEn?.intro || r.intro;
   const rWhy = rEn?.why || r.why;
   const rBest = regionBest(r, lang);
@@ -43,7 +45,8 @@ function renderPage() {
   const rFood = rEn?.food || r.food;
   const rTips = rEn?.tips || r.tips;
   const withImg = PLACES.filter((p) => p.r === r.id && p.img);
-  const storyImg = withImg.find((p) => p.id !== r.hero) || withImg[0];
+  const highlights = (r.highlights || []).map((id) => placeById(id)).filter(Boolean);
+  const storyImg = withImg.find((p) => p.id !== r.hero && !r.highlights?.includes(p.id)) || withImg.find((p) => p.id !== r.hero) || withImg[0];
   const showViOnly = lang !== "vi" && !rEn;
 
   const root = document.getElementById("region-root");
@@ -99,6 +102,19 @@ function renderPage() {
           </div>
           ${storyImg ? `<div class="mask-reveal" style="border-radius:14px;overflow:hidden;aspect-ratio:4/3;">${imgHtml(hero(storyImg.id), placeName(storyImg, lang), { tint: r.theme[1], style: "width:100%;height:100%;" })}</div>` : ""}
         </div>
+
+        ${highlights.length ? `
+        <div style="margin-top:clamp(48px,7vw,84px);">
+          <h2 class="font-display" style="font-weight:300;font-size:clamp(1.9rem,4vw,3.1rem);">${esc(t("region.highlights"))}</h2>
+          <div class="highlight-grid">
+            ${highlights.map((p) => `
+              <a href="./dia-danh.html?id=${encodeURIComponent(p.id)}" class="month-card reveal">
+                <span class="month-card__media">${imgHtml(p.img ? thumb(p.id) : null, placeName(p, lang), { tint: r.theme[0], style: "width:100%;height:100%;" })}</span>
+                <span class="month-card__text"><span class="month-card__name font-display">${esc(placeName(p, lang))}</span>
+                <span class="month-card__note highlight-note">${esc(leadText(placeShort(p, lang)))}</span></span>
+              </a>`).join("")}
+          </div>
+        </div>` : ""}
 
         <div style="margin-top:52px;padding-top:36px;border-top:1px solid currentColor;opacity:.92;display:grid;gap:36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));">
           <div>
@@ -349,7 +365,9 @@ function renderPage() {
   observeReveals(root);
 }
 
+const showPage = () => loadRegionText(langStore.get()).then(renderPage);
+
 loadCoreData().then(() => {
-  initShell({ active: "region", overlay: true, hideDock: true, onLangChange: renderPage });
-  renderPage();
+  initShell({ active: "region", overlay: true, hideDock: true, onLangChange: showPage });
+  return showPage();
 }).catch((err) => showLoadError("region-root", "region", err));

@@ -886,9 +886,14 @@ html.reduce-motion .journey__sticky { position: relative; height: auto; }
 }
 .detail-hero__bg { position: absolute; inset: 0; overflow: hidden; will-change: transform; }
 .detail-hero__bg img { width: 100%; height: 100%; object-fit: cover; }
+.detail-hero__full { position: absolute; top: calc(var(--header-h) + 14px); right: clamp(16px, 3vw, 36px); z-index: 3; }
+/* Kéo ngang để tự xem hết ảnh; vuốt dọc vẫn cuộn trang */
+.pan-drag { touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.pan-drag:has(.pano-x) { cursor: grab; }
+.pan-drag.is-dragging { cursor: grabbing; }
 .detail-bar {
   position: sticky; top: var(--header-h); z-index: 35;
-  background: color-mix(in srgb, var(--paper) 95%, transparent); backdrop-filter: blur(10px);
+  background: var(--paper);
   border-bottom: 1px solid var(--line);
 }
 .detail-bar__inner { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-block: 6px; }
@@ -1488,7 +1493,7 @@ main:has(.photo-credits) ~ .site-footer { margin-top: 0; }
   /* Thanh dính trang chi tiết: gói trong một hàng, nút phụ chỉ còn biểu tượng */
   .detail-bar__inner { flex-wrap: nowrap; }
   .detail-bar__region { min-width: 0; padding-left: 0; }
-  .detail-bar__region span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .detail-bar__region span { line-height: 1.2; }
   .detail-bar__journey, .detail-bar__actions .icon-btn span { display: none; }
   .detail-bar__actions { flex-shrink: 0; gap: 2px; }
   .detail-bar__actions .icon-btn { padding: 0 8px; }
@@ -1549,6 +1554,8 @@ html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after 
 .hero-resume span span { font-size: .84rem; color: rgba(255,255,255,.86); }
 .month-sec { padding-block: clamp(64px, 9vw, 110px); }
 .month-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 32px; }
+.highlight-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 20px; margin-top: 24px; }
+.month-card__note.highlight-note { display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.55; }
 .month-card { display: block; text-decoration: none; color: inherit; }
 .month-card__media { display: block; aspect-ratio: 4/3; border-radius: 12px; overflow: hidden; }
 .month-card__name { display: block; margin-top: 12px; font-size: 1.5rem; line-height: 1.15; }

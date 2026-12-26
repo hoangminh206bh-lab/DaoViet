@@ -118,6 +118,7 @@ export const DICT = {
   "stage.info": ["Thông tin", "Info", "信息", "정보", "情報"],
   "stage.fit": ["Toàn ảnh", "Full frame", "完整画面", "전체 보기", "全体表示"],
   "region.story": ["Câu chuyện vùng đất", "About this region", "地区故事", "지역 이야기", "地域の物語"],
+  "region.highlights": ["Điểm nhấn", "Highlights", "必看亮点", "대표 명소", "見どころ"],
   "region.why": ["Vì sao nên đi", "Why go", "为什么去", "가야 하는 이유", "訪れる理由"],
   "region.days": ["Số ngày gợi ý", "How long to stay", "建议天数", "추천 일수", "おすすめ日数"],
   "region.places": ["Các địa danh", "Places", "地点", "장소", "スポット"],

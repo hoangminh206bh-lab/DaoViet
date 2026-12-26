@@ -62,7 +62,7 @@ export const regionHero = (r) => (r && r.hero ? hero(r.hero) : null);
 
 /* Vị trí ngang của điểm nhấn trong ảnh (0 = mép trái, 1 = mép phải), để khung hẹp trên điện thoại không cắt mất. */
 const PHOTO_FOCUS = {
-  "ho-hoan-kiem": .42, "vinh-ha-long": .36, "doi-che-moc-chau": .66, "cau-rong": .82, "dong-phong-nha": .26,
+  "ho-hoan-kiem": .42, "xuanhuong": .36, "vinh-ha-long": .36, "doi-che-moc-chau": .66, "cau-rong": .82, "dong-phong-nha": .26,
   "ganh-da-dia": .36, "thac-dray-nur": .27, "hai-dang-ke-ga": .66, "landmark-81": .66, "bai-truoc": .58,
   "con-phung": .34, "bai-sao": .42, "hon-bay-canh": .62, "cong-to-vo": .41, "lang-chai-cai-beo": .58,
 };
@@ -122,6 +122,14 @@ export function regionName(r, lang) {
 export const regionTagline = (r, lang) => (!r ? "" : (lang === "vi" ? r.tagline : r.en || r.tagline));
 
 export const regionEn = (r) => (r && REGIONS_EN[r.id]) || null;
+
+/* Lời giới thiệu vùng bằng tiếng Trung, Hàn, Nhật: chỉ tải khi khách chọn thứ tiếng đó (scripts/dich.mjs ghi các tệp này). */
+const regionTr = {};
+export async function loadRegionText(lang) {
+  if (lang === "vi" || lang === "en" || regionTr[lang]) return;
+  regionTr[lang] = await fetch(`./data/regions-${nmKey(lang)}.json`).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+}
+export const regionText = (r, lang) => (lang === "en" ? regionEn(r) : regionTr[lang]?.[r?.id] || null);
 
 export function regionBest(r, lang) {
   if (!r) return "";

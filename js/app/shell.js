@@ -118,7 +118,46 @@ function fitPano(img) {
   img.style.setProperty("--pan", `${-hidden}px`);
   img.style.setProperty("--pan-p", at.toFixed(3));
   img.style.setProperty("--pan-at", easeInOutTime(at).toFixed(3));
-  img.style.setProperty("--pan-t", `${Math.min(70, Math.max(20, hidden / 14)).toFixed(0)}s`);
+  img.style.setProperty("--pan-t", `${Math.min(45, Math.max(16, hidden / 22)).toFixed(0)}s`);
+}
+
+/** Kéo ngang ảnh bằng ngón tay hoặc chuột để xem tới hai đầu; thả ra một lát thì ảnh tự lia tiếp từ chỗ đó. */
+export function wirePanDrag(frame) {
+  let drag = null, resume = 0;
+  frame.classList.add("pan-drag");
+  frame.addEventListener("pointerdown", (e) => {
+    const img = frame.querySelector("img[data-pano].pano-x");
+    const hidden = img ? -parseFloat(img.style.getPropertyValue("--pan")) : 0;
+    if (e.button || !(hidden > 8) || e.target.closest("a, button")) return;
+    drag = { img, hidden, x: e.clientX, at: -new DOMMatrix(getComputedStyle(img).transform).m41 / hidden, moving: false };
+  });
+  frame.addEventListener("pointermove", (e) => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x;
+    if (!drag.moving) {
+      if (Math.abs(dx) < 6) return;
+      drag.moving = true;
+      clearTimeout(resume);
+      frame.setPointerCapture(e.pointerId);
+      frame.classList.add("is-dragging");
+    }
+    const at = Math.min(1, Math.max(0, drag.at - dx / drag.hidden));
+    const anim = drag.img.getAnimations?.()[0];
+    if (!anim) { drag.img.style.setProperty("--pan-p", at.toFixed(4)); return; }
+    const { delay, duration } = anim.effect.getComputedTiming();
+    anim.pause();
+    anim.currentTime = duration * (2 + easeInOutTime(at)) + delay;
+  });
+  const end = () => {
+    if (drag?.moving) {
+      const { img } = drag;
+      resume = setTimeout(() => img.getAnimations?.()[0]?.play(), 1500);
+    }
+    drag = null;
+    frame.classList.remove("is-dragging");
+  };
+  frame.addEventListener("pointerup", end);
+  frame.addEventListener("pointercancel", end);
 }
 
 export function wirePanoramas(root = document) {
@@ -205,6 +244,8 @@ export function openLightbox(src, caption = "") {
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && lbEl.classList.contains("is-open")) closeLightbox(); });
   }
   lbEl.querySelector(".lightbox__img").src = src;
+  lbEl.querySelector(".lightbox__img").alt = caption;
+  lbEl.querySelector(".lightbox__close").setAttribute("aria-label", t("close"));
   lbEl.querySelector(".lightbox__cap").textContent = caption;
   lbEl.classList.add("is-open");
   document.body.style.overflow = "hidden";
@@ -439,7 +480,7 @@ export function initShell(opts = {}) {
   };
 
   const renderFooter = () => {
-    const pCount = PLACES.length || 244;
+    const pCount = PLACES.length || 245;
     const rCount = REGIONS.length || 31;
     footerEl.innerHTML = `
       <div class="wrap-wide site-footer__grid">

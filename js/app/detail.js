@@ -6,7 +6,7 @@ import {
 } from "./data.js";
 import { importToPlan, isReducedMotion, langStore, toggleIn, visitedStore } from "./store.js";
 import { addBaseMap, namedPin } from "./basemap.js";
-import { creditsBlockHtml, favBtnHtml, icon, imgHtml, initShell, noPhotoArt, showLoadError, observeReveals, selectBtnHtml, setTheme, t, wireCreditsBlock, wirePanoramas, ticketHoursHtml } from "./shell.js";
+import { creditsBlockHtml, favBtnHtml, icon, imgHtml, initShell, noPhotoArt, showLoadError, observeReveals, selectBtnHtml, setTheme, t, wireCreditsBlock, wirePanDrag, wirePanoramas, ticketHoursHtml } from "./shell.js";
 
 const params = new URLSearchParams(location.search);
 const placeId = params.get("id") || "deo-ma-pi-leng";
@@ -62,6 +62,7 @@ function renderPage() {
           ${p.img ? `<img data-pano src="${esc(hero(p.id))}" alt="${esc(placeName(p, lang))}">` : noPhotoArt()}
         </div>
         <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.78) 0%,rgba(0,0,0,.1) 50%,rgba(0,0,0,.46) 100%);"></div>
+        ${p.img ? `<button type="button" class="btn btn-light btn-sm detail-hero__full" data-action="lightbox" data-src="${esc(hero(p.id))}" data-cap="${esc(placeName(p, lang))}">${icon("expand", 15)} ${esc(t("stage.fit"))}</button>` : ""}
         <div class="wrap" style="position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:36px;">
           <p id="dt-kicker" class="eyebrow">${esc(groupName(p.r, p.g, lang) || regionName(r, lang))}</p>
           <h1 class="font-display balance pop" style="margin-top:8px;font-weight:300;font-size:clamp(2.4rem,8vw,6.4rem);line-height:1.1;letter-spacing:-.02em;">${esc(placeName(p, lang))}</h1>
@@ -116,7 +117,7 @@ function renderPage() {
                   <li style="border-bottom:1px solid var(--line);">
                     <a href="./dia-danh.html?id=${encodeURIComponent(x.id)}" style="display:flex;align-items:center;gap:10px;padding:8px 0;text-decoration:none;">
                       ${imgHtml(x.img ? thumb(x.id) : null, "", { tint: r.theme[1], style: "width:54px;height:42px;border-radius:4px;flex-shrink:0;" })}
-                      <span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(placeName(x, lang))}</span>
+                      <span style="flex:1;min-width:0;line-height:1.35;">${esc(placeName(x, lang))}</span>
                       <span class="text-mute" style="font-size:.78rem;flex-shrink:0;">≈${d < 10 ? d.toFixed(1) : Math.round(d)} km</span>
                     </a>
                   </li>`).join("")}
@@ -135,7 +136,7 @@ function renderPage() {
             ${icon(dir, 22)}
             <span style="min-width:0;">
               <span class="eyebrow text-mute" style="display:block;">${esc(t(kk))} · ${esc(regionName(r, lang))}</span>
-              <span class="font-display" style="display:block;font-size:1.55rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(placeName(x, lang))}</span>
+              <span class="font-display" style="display:block;font-size:clamp(1.25rem,2.4vw,1.55rem);line-height:1.25;">${esc(placeName(x, lang))}</span>
             </span>
           </a>`).join("")}
       </nav></div>
@@ -143,6 +144,7 @@ function renderPage() {
     </article>
   `;
   wirePanoramas(root);
+  wirePanDrag(document.getElementById("dt-hero"));
   wireCreditsBlock(root);
 
   // Wire buttons
