@@ -16,3 +16,10 @@ Các nơi dưới đây đã được tìm trên Wikimedia Commons, Pexels, Unsp
 - `nui-ta-cu` (Chùa Núi Tà Cú, Phan Thiết): Đã thử `"Ta Cu Mountain"`, `"Núi Tà Cú"`, `Category:Ham Thuan Nam District` (không có ảnh chụp từ 2020 trở lại đây).
 - `dong-nguom-ngao` (Động Ngườm Ngao, Cao Bằng): Đã thử `"Nguom Ngao Cave"`, `"Động Ngườm Ngao"`, `Category:Cao Bang Province` (không có ảnh chụp từ 2020 trở lại đây).
 - `pac-bo` (Khu di tích Pác Bó, Cao Bằng): Đã thử `"Pac Bo"`, `"Pác Bó"`, `"suối Lênin"`, `Category:Ha Quang District`, `Category:Pác Bó` (không có ảnh chụp từ 2020 trở lại đây).
+- `thac-dai-yem` (Thác Dải Yếm, Mộc Châu): Đã thử `"Dai Yem Waterfall"`, `"Thác Dải Yếm"`, `Category:Moc Chau` (không có ảnh chụp từ 2020 trở lại đây).
+- `deo-thung-khe` (Đèo Thung Khe, Mai Châu): Đã thử `"Thung Khe Pass"`, `"Đèo Thung Khe"`, `"đèo Đá Trắng"` trên Commons và Pexels (không có ảnh chụp từ 2020 trở lại đây).
+- `rung-dua-bay-mau` (Rừng dừa Bảy Mẫu, Hội An): Đã thử `"Bay Mau Coconut Forest"`, `"Rừng dừa Bảy Mẫu"`, `"Cẩm Thanh"`, `"basket boat" "Hoi An"` trên Commons và Pexels (không có ảnh toàn cảnh từ trên cao từ 2020+ ghi rõ đúng nơi).
+- `ky-co` (Kỳ Co, Quy Nhơn): Đã thử `"Ky Co Beach"`, `"Kỳ Co"`, `Category:Quy Nhon`, `Category:Kỳ Co` trên Commons và Pexels (không có ảnh từ 2020+ ghi rõ đúng bãi Kỳ Co).
+- `ghenh-rang-tien-sa` (Ghềnh Ráng Tiên Sa, Quy Nhơn): Đã thử `"Ghenh Rang Tien Sa"`, `"Ghềnh Ráng"`, `"Bãi Đá Trứng"` trên Commons và Pexels (ảnh trên Commons đều từ 2012–2015).
+- `hon-chong` (Hòn Chồng, Nha Trang): Đã thử `"Hon Chong"`, `"Hòn Chồng"` trên Commons và Pexels (không có ảnh từ 2020+ ghi rõ đúng Hòn Chồng).
+- `buon-don` (Buôn Đôn, Buôn Ma Thuột): Đã thử `"Buon Don"`, `"Buôn Đôn"`, `Category:Srepok River` trên Commons và Pexels (không có ảnh từ 2020 trở lại đây).

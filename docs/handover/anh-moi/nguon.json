@@ -163,5 +163,49 @@
     "noiGhiTrenTrang": "Cat Cat village, Sa Pa, Vietnam",
     "chacDungNoi": true,
     "ghiChu": "Toàn cảnh guồng nước, nhà bản và sườn núi mù sương Bản Cát Cát"
+  },
+  {
+    "id": "chua-thien-mu",
+    "file": "chua-thien-mu.jpg",
+    "trang": "https://commons.wikimedia.org/wiki/File:Prelude_Rivier_Thien_Mu_Pagode_Hue_(17987).jpg",
+    "tacGia": "Andre Hospers",
+    "giayPhep": "CC BY 4.0",
+    "ngayChup": "2025-03-04",
+    "noiGhiTrenTrang": "Thien Mu Pagoda, Perfume River, Hue",
+    "chacDungNoi": true,
+    "ghiChu": "Toàn cảnh tháp Phước Duyên Chùa Thiên Mụ nhìn từ phía sông Hương"
+  },
+  {
+    "id": "chua-thien-mu",
+    "file": "chua-thien-mu-2.jpg",
+    "trang": "https://commons.wikimedia.org/wiki/File:Entrance_chua_thien_mu.jpg",
+    "tacGia": "Gaodanielbo",
+    "giayPhep": "CC BY 4.0",
+    "ngayChup": "2024-09-11",
+    "noiGhiTrenTrang": "Chùa Thiên Mụ, Huế",
+    "chacDungNoi": true,
+    "ghiChu": "Ảnh dự phòng: bậc thang, tứ trụ và tháp Phước Duyên Chùa Thiên Mụ"
+  },
+  {
+    "id": "hang-son-doong",
+    "file": "hang-son-doong.jpg",
+    "trang": "https://commons.wikimedia.org/wiki/File:A_Beam_Through_the_Darkness_-_Son_Doong_Cave.jpg",
+    "tacGia": "Trantuanviet",
+    "giayPhep": "CC BY-SA 4.0",
+    "ngayChup": "2022-01-16",
+    "noiGhiTrenTrang": "1st Doline in Son Doong Cave, Vietnam",
+    "chacDungNoi": true,
+    "ghiChu": "Hố sụt thứ nhất Hang Sơn Đoòng với luồng ánh sáng rọi xuống lòng hang"
+  },
+  {
+    "id": "mui-dien",
+    "file": "mui-dien.jpg",
+    "trang": "https://www.pexels.com/photo/scenic-coastal-view-of-mui-dien-vietnam-34329746/",
+    "tacGia": "Houwng Nguyen",
+    "giayPhep": "Pexels License",
+    "ngayChup": null,
+    "noiGhiTrenTrang": "Mui Dien, Phú Yên, Vietnam",
+    "chacDungNoi": true,
+    "ghiChu": "Toàn cảnh mũi đất Mũi Điện và Bãi Môn nhìn từ trên cao; trang không ghi ngày chụp EXIF, ngày đăng trên Pexels: 2025-10-16"
   }
 ]
