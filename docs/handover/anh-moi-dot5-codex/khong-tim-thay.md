@@ -1,5 +1,6 @@
 # Đợt cuối · Các nơi chưa có ảnh thay thế
 - `thac-dai-yem` — [Bản Commons](https://commons.wikimedia.org/wiki/File:Thacdaiyem.jpg) của ePi.Longo chỉ có 640 × 427 px, [trang Flickr gốc](https://www.flickr.com/photos/longo/3094202249/) trả 404. Hai ảnh còn lại trong danh mục chỉ rộng 607 và 657 px. [Ảnh của Thai_Truong](https://www.flickr.com/photos/108071657@N08/14204889420/) ghi đúng tên thác nhưng bản xem trước chỉ rộng 1024 px, chưa xác minh được bản từ 1200 px. Ảnh Pexels ghi Mộc Châu chưa đủ căn cứ phân biệt với thác Chiềng Khoa.
+- `chua-go-ken` — [Cổng chùa Gò Kén](https://commons.wikimedia.org/wiki/File:Cổng_chùa_Gò_Kén_Tây_Ninh,_2022.png) có bản gốc 663 × 432 px. [Tượng Quan Âm cùng bộ](https://commons.wikimedia.org/wiki/File:Tượng_Bồ_tát_Quán_Thế_Âm,_chùa_Thiền_Lâm,_2022.jpg) rộng 828 px. Ảnh lớn ở Tây Ninh tìm được trên Pexels và Unsplash chủ yếu là Núi Bà Đen hoặc Tòa Thánh Cao Đài, chưa có ảnh đúng chùa từ 1200 px.
 
 ---
 
