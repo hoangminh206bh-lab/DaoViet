@@ -6,7 +6,7 @@ Bạn dừng đúng chỗ. Không thử lại YouTube nữa. Phần A đổi cá
 
 **Không làm nữa:** xem video, `thac-bac-sa-pa` và `thung-lung-vang` (Minh tự chụp).
 
-**Việc mới:** tìm **ảnh** cho 27 nơi còn lại trong bảng A1, A2, A3 của `TimAnh-Dot5-20261227.md`. Tiêu chuẩn ảnh trong phiếu giữ nguyên. Làm `san-chim-vam-ho` (chưa có ảnh) và `hon-bay-canh` (ảnh bìa vùng) trước.
+**Việc mới:** danh sách đã rút gọn. Chỉ tìm **ảnh** cho 13 nơi trong bảng "Codex" của `TimAnh-Rut-Gon.md`, theo thứ tự trong bảng. Bỏ các bảng A1, A2, A3 của phiếu đợt 5. Tiêu chuẩn ảnh trong phiếu đó giữ nguyên.
 
 ### Bước 1: xem trang nào mở được
 
@@ -33,4 +33,4 @@ Wikimedia cần `User-Agent` có địa chỉ web: `DaoVietPhotoFinder/1.0 (http
 
 ### Bước 3: nộp
 
-Lưu ảnh và `nguon-1.json`, `nguon-2.json`, `nguon-3.json` như phiếu, bỏ trường `moc`, thêm `ngayChup`. Nơi không có ảnh thì ghi một dòng vào `khong-tim-thay.md`: đã thử gì, vì sao không được. Cập nhật `bao-cao.md`, đẩy lên `anh-moi-dot5-codex`, báo Minh "xong".
+Lưu ảnh và một tệp `nguon-1.json` như phiếu, bỏ trường `moc`, thêm `ngayChup`. Nơi không có ảnh thì ghi một dòng vào `khong-tim-thay.md`: đã thử gì, vì sao không được. Cập nhật `bao-cao.md`, đẩy lên `anh-moi-dot5-codex`, báo Minh "xong".
