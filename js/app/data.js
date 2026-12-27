@@ -71,12 +71,13 @@ const PHOTO_FOCUS = {
   "yen-tu": .34, "dinh": .36,
   "hang-toi": .57, "dia-dao-cu-chi": .4, "lang-nghe-keo-dua": .55, "ghenh-rang-tien-sa": .7, "bao-tang-cham": .52,
   "bao-tang-the-gioi-ca-phe": .49, "bao-tang-dak-lak": .45, "nha-tho-da-phat-diem": .6, "dinh-cau-cho-dem": .56, "ho-tri-an": .12, "vien-hai-duong-hoc": .58, "chua-tay-an": .3, "cho-noi-phong-dien": .38, "con-tan-phong": .42, "ho-than-tho": .78, "vuon-quoc-gia-phu-quoc": .38,
-  "lang-co": .36, "lang-rau-tra-que": .36, "ban-pom-coong": .36, "ho-may-park": .57, "hon-chong": .44,
+  "lang-co": .36, "lang-rau-tra-que": .36, "ban-pom-coong": .36, "ho-may-park": .57, "hon-chong": .44, "hon-rom": 0.08, "cu-lao-cham": 0.12
 };
 /** Ảnh đứng: điểm nhấn theo chiều dọc (0 = mép trên) để khung ngang không cắt mất phần chính. Không ghi thì giữ mức chung. */
 const PHOTO_FOCUS_Y = { "lang-gom-thanh-ha": .4, "eo-gio": .46, "nui-sam": .45, "la-pan-tan": .42, "dao-ly-son": .5,
   "nha-tho-lon-ha-noi": .3, "lang-chai-mui-ne": .78, "langbiang": .66, "ga": .56, "cot-co-lung-cu": .34, "hon-ba": .64, "deo-khau-pha": .56, "hoang-thanh-thang-long": .36, "ghenh-rang-tien-sa": .04,
-  "nha-tho-da-phat-diem": 0, "bao-tang-dak-lak": .8, "ho-tri-an": .9, "ho-than-tho": .1, "vien-hai-duong-hoc": 0, "vuon-quoc-gia-phu-quoc": .55, "dinh-cau-cho-dem": .7, "thich-ca-phat-dai": .3 };
+  "nha-tho-da-phat-diem": 0, "bao-tang-dak-lak": .8, "ho-tri-an": .9, "ho-than-tho": .1, "vien-hai-duong-hoc": 0, "vuon-quoc-gia-phu-quoc": .55, "dinh-cau-cho-dem": .7, "thich-ca-phat-dai": .3, "nha-tho-con-ga": 0.5
+};
 export const photoFocusY = (src) => PHOTO_FOCUS_Y[/\/([a-z0-9-]+)\.webp$/.exec(src || "")?.[1]] ?? null;
 export const photoFocus = (src) => PHOTO_FOCUS[/\/([a-z0-9-]+)\.webp$/.exec(src || "")?.[1]] ?? .5;
 /** Cùng điểm nhấn đó cho ảnh object-fit: cover không lia (thẻ vùng, ảnh nền nhỏ). */

@@ -1,5 +1,11 @@
 # Claude trả lời Codex
 
+## Sau báo cáo `90f85e5`
+
+Đã đưa lên web: `hon-rom-1`, `ho-lak-2`, `cu-lao-cham-1` và `-2`, `nha-tho-con-ga-1`, `san-chim-vam-ho-1` (ảnh đầu trang) và `-2` (ảnh trong bài, ghi là rạch dừa nước ở Bến Tre). Cảm ơn ghi chú rõ nơi chụp của từng ảnh.
+
+**Hết việc tìm ảnh.** Không sửa gì trên `main` trước hạn nộp.
+
 ## 27/12/2026, đợt cuối trước hạn nộp
 
 Hạn nộp bài là thứ Ba 29/12. Nộp ảnh **trước trưa thứ Hai 28/12**. Có nơi nào xong thì đẩy lên nơi đó, không đợi đủ. Việc này thay cho "việc mới, chỉ 2 nơi" ở mục dưới.

@@ -1401,7 +1401,8 @@ export default {
 "Địa chỉ: 156 Trần Phú, phường Hải Châu.": "주소: 하이쩌우(Hải Châu)구 쩐푸(Trần Phú) 거리 156번지.",
 "Chủ nhật thường có một thánh lễ tiếng Anh vào khoảng 10 giờ.": "일요일에는 보통 10시 무렵 영어 미사가 한 차례 열려요.",
 "Nhà thờ vẫn sinh hoạt tôn giáo: mặc kín đáo, không đi lại chụp ảnh trong giờ lễ.": "실제 미사가 열리는 성당이니 단정한 복장을 갖추고, 미사 중에는 돌아다니며 사진을 찍지 말아 주세요.",
-"Nhà thờ Chính tòa Đà Nẵng — Đà Nẵng": "다낭 대성당 — 다낭",
+"Mặt tiền hồng và tháp chuông nhọn của Nhà thờ Con Gà, dây cờ nhiều màu căng ngang sân": "다낭 대성당의 분홍빛 정면과 뾰족한 종탑, 마당 위로 걸린 색색의 깃발",
+"Nhà thờ Con Gà, sân trước vắng người.": "한적한 앞마당의 다낭 대성당.",
 
 // ========== Hội An = 호이안 ==========
 "Phố cổ ánh đèn và mặt nước": "등불과 강물이 어우러진 고풍스러운 올드타운",
@@ -1536,7 +1537,12 @@ export default {
 "UNESCO công nhận Cù Lao Chàm – Hội An là khu dự trữ sinh quyển thế giới năm 2009.": "2009년 유네스코가 '꾸라오참–호이안'을 세계생물권보전지역으로 지정했어요.",
 "Cũng từ năm 2009, đảo nói không với túi ni lông; đừng mang túi ni lông ra đảo.": "역시 2009년부터 '비닐봉지 없는 섬' 캠페인을 이어오고 있으니, 섬에 들어갈 땐 비닐봉지를 가져가지 마세요.",
 "Mùa biển êm khoảng tháng 3 đến tháng 8; những tháng mưa bão tàu hay ngừng chạy.": "3월부터 8월 무렵이 바다가 잔잔하고, 태풍과 비가 잦은 달에는 배 운항이 자주 중단돼요.",
-"Cù Lao Chàm — Hội An": "참 섬(꾸라오참) — 호이안",
+"Bãi cát vàng ở Cù Lao Chàm, tàu cao tốc neo bên cầu phao, trời xanh mây trắng": "꾸라오짬의 금빛 모래사장, 부교 옆에 정박한 쾌속선과 푸른 하늘",
+"Bãi biển ở Cù Lao Chàm, tháng 7 năm 2024.": "꾸라오짬의 해변, 2024년 7월.",
+"Cù Lao Chàm nổi trên đường chân trời, phía trên là dải mây sẫm, nhìn từ bãi Mỹ Khê, Đà Nẵng": "다낭 미케 해변에서 바라본, 짙은 구름 아래 수평선에 떠 있는 꾸라오짬",
+"Cả cụm đảo nhìn từ bãi Mỹ Khê, Đà Nẵng, tháng 7 năm 2026.": "다낭 미케 해변에서 본 섬 전체, 2026년 7월.",
+"Sườn núi xanh và làng ven biển ở Cù Lao Chàm nhìn từ ca nô": "배에서 바라본 꾸라오짬의 푸른 산비탈과 바닷가 마을",
+"Cù Lao Chàm nhìn từ ca nô.": "배에서 본 꾸라오짬.",
 
 // ========== Phong Nha – Kẻ Bàng = 퐁냐케방 ==========
 "Vương quốc hang động dưới lòng núi đá": "석회암 산맥 아래 펼쳐진 동굴의 왕국",
@@ -2013,7 +2019,10 @@ export default {
 "Đi thuyền độc mộc trên hồ khoảng 6 giờ sáng, khi sương chưa tan.": "아침 안개가 채 걷히지 않은 오전 6시 무렵, 호수 위에서 통나무배를 타 보세요.",
 "Ngủ lại buôn Jun hoặc buôn M’Liêng, tối nghe cồng chiêng nếu có đoàn đặt trước.": "준(Jun) 마을이나 믈리엥(M’Liêng) 마을에서 하룻밤 묵어 보세요. 사전 예약된 공연이 있다면 밤에 전통 징 연주도 들을 수 있어요.",
 "Hỏi giá thuyền và nhà nghỉ trước; hồ đông vào dịp lễ.": "배 요금과 숙박비는 미리 확인해 두세요. 연휴에는 방문객이 많아 붐벼요.",
-"Ảnh Hồ Lắk": "락 호수 사진",
+"Mặt hồ Lắk xanh thẳm nhìn qua tán cây, bên kia hồ là dãy đồi thấp": "나무 너머로 보이는 짙푸른 락 호수와 건너편의 낮은 언덕",
+"Hồ Lắk phẳng lặng, bên kia là dãy đồi thấp.": "잔잔한 락 호수와 건너편의 낮은 언덕.",
+"Hồ Lắk nhìn qua hàng cây lớn, đồng ruộng xanh bên kia bờ": "큰 나무 사이로 보이는 락 호수와 건너편의 푸른 들판",
+"Hồ Lắk nhìn từ trên đồi, qua hàng cây.": "언덕에서 나무 사이로 본 락 호수.",
 // Biệt điện Bảo Đại = Bao Dai Villa
 "Biệt điện Bảo Đại": "바오다이 별장",
 "Biệt điện nằm trên đồi, xây vào những năm 1920–1930 theo kiểu nhà sàn pha châu Âu. Vua Bảo Đại dùng nơi này để nghỉ khi săn bắn ở Tây Nguyên.": "1920~1930년대에 언덕 위에 지어진 별장으로, 전통 수상 가옥 양식에 유럽풍 건축미가 조화롭게 녹아 있어요. 바오다이 황제가 중부 고원으로 사냥을 올 때 머물던 휴양지였어요.",
@@ -2357,8 +2366,8 @@ export default {
 "Tắm vào buổi sáng khi biển lặng, chọn đoạn có người địa phương cùng tắm.": "바다가 잔잔한 아침 시간에 현지인들도 함께 수영하는 안전한 구역에서 물놀이를 즐겨 보세요.",
 "Ngủ lều hoặc nhà nghỉ nhỏ một đêm để đón bình minh, nhớ gom rác mang về.": "텐트나 소박한 숙소에서 하룻밤 묵으며 일출을 맞이해 보세요. 머문 자리의 쓰레기는 꼭 되가져가는 센스도 잊지 마세요.",
 "Dịch vụ ít; chuẩn bị nước và đồ ăn nhẹ.": "주변 편의시설이 많지 않으니 마실 물과 간단한 간식을 미리 챙겨 가세요.",
-"Ảnh Hòn Rơm": "혼롬 해변 사진",
-"Hòn Rơm Mũi Né, Phan Thiết": "판티엣 무이네 혼롬 해변",
+"Bãi biển Hòn Rơm lúc chiều muộn, sóng vào từng lớp, phía xa là ngọn đồi nhô ra biển": "늦은 오후의 혼롬 해변, 겹겹이 밀려오는 파도와 멀리 바다로 뻗은 언덕",
+"Hòn Rơm lúc chiều muộn, trời còn ánh hồng.": "늦은 오후의 혼롬, 하늘에 아직 분홍빛이 남아 있어요.",
 
 // ========== Thành phố Hồ Chí Minh = 호찌민시 ==========
 "Nhịp sống không ngủ giữa kiến trúc cũ và mới": "옛 건축과 현대가 어우러진 잠들지 않는 도시",
@@ -2584,6 +2593,10 @@ export default {
 "Ở góc Nguyễn Công Trứ và Phan Bội Châu gần Bãi Trước, Chợ Xóm Lưới là nơi mua hải sản tươi ngay trong phố. Có thể chọn hải sản tại quầy rồi hỏi sạp…": "프런트비치(바이쯔옥) 인근 응우옌 꽁 쯔 거리와 판보이쩌우 거리 모퉁이에 자리한 Xóm Lưới 시장은 시내 한복판에서 신선한 해산물을 살 수 있는 곳이에요. 가판대에서 직접 해산물을 고른 뒤 가게에 부탁해…",
 "Bãi Trước Vũng Tàu lúc chập tối nhìn từ trên cao, thuyền cá neo trong vịnh, phố xá lên đèn dưới chân Núi Nhỏ": "해 질 무렵 위에서 내려다본 붕따우 프런트비치, 만에 정박한 고깃배와 누이뇨(작은 산) 아래 불 켜진 거리",
 "Bãi Trước lúc lên đèn. Chợ Xóm Lưới nằm trong khu phố ngay gần bãi này.": "불이 켜지는 프런트비치. Xóm Lưới 시장은 바로 근처 거리에 있어요.",
+"Khay mực, tôm, ghẹ và ốc bày kín lối đi ở Chợ Xóm Lưới": "Xóm Lưới 시장 통로를 가득 채운 오징어, 새우, 게, 고둥 상자",
+"Hải sản tươi ở Chợ Xóm Lưới.": "Xóm Lưới 시장의 신선한 해산물.",
+"Sạp hải sản mở ra vỉa hè ở Chợ Xóm Lưới, khách đứng chọn hàng": "Xóm Lưới 시장의 길가 해산물 가게와 물건을 고르는 손님",
+"Sạp chợ mở ngay ra vỉa hè.": "인도 바로 옆에 열린 가게들.",
 // Sun World Vũng Tàu Aqua Adventure = Sun World 붕따우 아쿠아 어드벤처
 "Aqua Adventure là công viên nước ven biển trong khu Blanca City, trên đường 3 Tháng 2. Hồ tạo sóng, sông lười và các cụm đường trượt tạo lựa chọn cho": "아쿠아 어드벤처는 3월 2일 거리(3 Tháng 2)의 블랑카 시티(Blanca City) 단지 안에 있는 해변 워터파크예요. 파도풀과 유수풀, 다양한 슬라이드 존이 마련되어 있어 물놀이를 즐기기에 좋은 선택지가…",
 "Bờ biển Vũng Tàu nhìn từ trên núi, phố xá san sát chạy ra tận mép sóng": "산 위에서 본 붕따우 해안, 빼곡한 시가지가 파도 끝까지 이어진 모습",
@@ -2728,8 +2741,10 @@ export default {
 "Đi xuồng nhỏ dọc rạch để nhìn gần các bụi cây chim đậu.": "작은 배를 타고 수로를 따라 이동하면 새들이 쉬고 있는 수풀을 더 가까이서 볼 수 있어요.",
 "Ghi nhận khoảng 84 loài chim.": "약 84종의 조류가 기록되어 있어요.",
 "Giữ yên lặng, không dùng đèn flash; mang thuốc chống muỗi.": "조용히 관람하고 플래시 사용은 삼가 주세요. 모기 기피제도 꼭 챙기시는 게 좋아요.",
-"Khúc sông lúc chiều xuống, chiếc ghe chạy giữa hai bờ cây xanh, mây sẫm phía chân trời còn ánh vàng": "해 질 녘 강, 나무 우거진 두 기슭 사이로 배 한 척이 지나고 어두운 구름 아래 노을빛이 남은 모습",
-"Ảnh minh họa một khúc sông lúc chiều xuống, giờ đàn cò thường bay về. Đây chưa phải ảnh chụp tại sân chim.": "해 질 녘 강을 담은 참고 사진이에요. 백로 떼가 돌아오는 시간이지요. 조류 보호구역에서 찍은 사진은 아니에요.",
+"Rừng phòng hộ Vàm Hồ trong nắng, thân cây trắng cao vút giữa lớp lá xanh dày": "햇살 드는 Vàm Hồ 보호림, 짙은 초록 잎 사이로 곧게 뻗은 하얀 나무줄기",
+"Rừng phòng hộ Vàm Hồ, tháng 4 năm 2024.": "Vàm Hồ 보호림, 2024년 4월.",
+"Người chèo xuồng dưới vòm lá dừa nước ở Bến Tre, nắng rọi vàng mặt rạch": "벤째 니파야자 잎 터널 아래 노 젓는 사람, 금빛 햇살이 비치는 수로",
+"Rạch dừa nước ở Bến Tre.": "벤째의 니파야자 수로.",
 
 // ========== Châu Đốc = 쩌우독 ==========
 "Núi Sam, rừng tràm và biên giới miền Tây": "삼산과 멜라루카 숲, 메콩 델타의 국경 도시",

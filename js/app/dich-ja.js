@@ -1401,7 +1401,8 @@ export default {
 "Địa chỉ: 156 Trần Phú, phường Hải Châu.": "住所：156 Trần Phú, Hải Châu区",
 "Chủ nhật thường có một thánh lễ tiếng Anh vào khoảng 10 giờ.": "日曜日の10時ごろには、英語でのミサが行われるのが一般的です。",
 "Nhà thờ vẫn sinh hoạt tôn giáo: mặc kín đáo, không đi lại chụp ảnh trong giờ lễ.": "現役の教会ですので、露出を控えた服装を心がけ、ミサ中の立ち歩きや写真撮影はお控えください。",
-"Nhà thờ Chính tòa Đà Nẵng — Đà Nẵng": "ダナン大聖堂 — ダナン",
+"Mặt tiền hồng và tháp chuông nhọn của Nhà thờ Con Gà, dây cờ nhiều màu căng ngang sân": "ダナン大聖堂のピンクの正面と尖った鐘楼、庭に渡された色とりどりの旗",
+"Nhà thờ Con Gà, sân trước vắng người.": "人けのない前庭とダナン大聖堂。",
 
 // ========== Hội An = ホイアン ==========
 "Phố cổ ánh đèn và mặt nước": "ランタンの光と水辺が彩る古都",
@@ -1536,7 +1537,12 @@ export default {
 "UNESCO công nhận Cù Lao Chàm – Hội An là khu dự trữ sinh quyển thế giới năm 2009.": "チャム島〜ホイアン地域は2009年にユネスコ生物圏保存地域に指定されました。",
 "Cũng từ năm 2009, đảo nói không với túi ni lông; đừng mang túi ni lông ra đảo.": "同じく2009年から島全体で「レジ袋ゼロ」に取り組んでいます。ビニール袋は島へ持ち込まないようにしましょう。",
 "Mùa biển êm khoảng tháng 3 đến tháng 8; những tháng mưa bão tàu hay ngừng chạy.": "海が穏やかなのは3月〜8月ごろです。雨季や台風の時期は船が運休することが多くなります。",
-"Cù Lao Chàm — Hội An": "チャム島（クーラオチャム） — ホイアン",
+"Bãi cát vàng ở Cù Lao Chàm, tàu cao tốc neo bên cầu phao, trời xanh mây trắng": "クーラオチャムの金色の砂浜、浮き桟橋のそばに停まる高速船と青空",
+"Bãi biển ở Cù Lao Chàm, tháng 7 năm 2024.": "クーラオチャムのビーチ、2024年7月。",
+"Cù Lao Chàm nổi trên đường chân trời, phía trên là dải mây sẫm, nhìn từ bãi Mỹ Khê, Đà Nẵng": "ダナンのミーケービーチから望む、暗い雲の下で水平線に浮かぶクーラオチャム",
+"Cả cụm đảo nhìn từ bãi Mỹ Khê, Đà Nẵng, tháng 7 năm 2026.": "ダナンのミーケービーチから見た島々の全景、2026年7月。",
+"Sườn núi xanh và làng ven biển ở Cù Lao Chàm nhìn từ ca nô": "船から見たクーラオチャムの緑の斜面と海辺の村",
+"Cù Lao Chàm nhìn từ ca nô.": "船から見たクーラオチャム。",
 
 // ========== Phong Nha – Kẻ Bàng = フォンニャ＝ケバン ==========
 "Vương quốc hang động dưới lòng núi đá": "石灰岩の山々に眠る「洞窟の王国」",
@@ -2013,7 +2019,10 @@ export default {
 "Đi thuyền độc mộc trên hồ khoảng 6 giờ sáng, khi sương chưa tan.": "霧がまだ晴れない朝6時ごろ、丸木舟で湖へ漕ぎ出すのがいちばん幻想的です。",
 "Ngủ lại buôn Jun hoặc buôn M’Liêng, tối nghe cồng chiêng nếu có đoàn đặt trước.": "ジュン村やムリエン村に泊まり、予約が入った夜には伝統のゴング演奏に耳を傾けてみてください。",
 "Hỏi giá thuyền và nhà nghỉ trước; hồ đông vào dịp lễ.": "ボート代や宿泊費は事前に確認しておきましょう。祝日は湖畔が混み合います。",
-"Ảnh Hồ Lắk": "ラック湖の写真",
+"Mặt hồ Lắk xanh thẳm nhìn qua tán cây, bên kia hồ là dãy đồi thấp": "木々の向こうに広がる深い青のラック湖、対岸には低い丘",
+"Hồ Lắk phẳng lặng, bên kia là dãy đồi thấp.": "静かなラック湖と、対岸の低い丘。",
+"Hồ Lắk nhìn qua hàng cây lớn, đồng ruộng xanh bên kia bờ": "大きな木々の間から見えるラック湖と、対岸の緑の田畑",
+"Hồ Lắk nhìn từ trên đồi, qua hàng cây.": "丘の上から木々越しに見たラック湖。",
 // Biệt điện Bảo Đại = Bao Dai Villa
 "Biệt điện Bảo Đại": "バオダイ別邸",
 "Biệt điện nằm trên đồi, xây vào những năm 1920–1930 theo kiểu nhà sàn pha châu Âu. Vua Bảo Đại dùng nơi này để nghỉ khi săn bắn ở Tây Nguyên.": "1920〜1930年代に丘の上に建てられた、高床式建築とヨーロッパ様式が融合した別邸です。バオダイ帝が中部高原で狩猟をする際の滞在先として使われていました。",
@@ -2357,8 +2366,8 @@ export default {
 "Tắm vào buổi sáng khi biển lặng, chọn đoạn có người địa phương cùng tắm.": "海水浴をするなら海が穏やかな午前中に、地元の人たちも泳いでいるエリアを選ぶと安心です。",
 "Ngủ lều hoặc nhà nghỉ nhỏ một đêm để đón bình minh, nhớ gom rác mang về.": "テント泊や素朴な宿に一泊して朝日を迎えるのも素敵です。ゴミは忘れずに持ち帰りましょうね。",
 "Dịch vụ ít; chuẩn bị nước và đồ ăn nhẹ.": "周囲にお店や設備が少ないので、飲み物や軽食はあらかじめ用意しておきましょう。",
-"Ảnh Hòn Rơm": "ホンロムビーチの風景",
-"Hòn Rơm Mũi Né, Phan Thiết": "ファンティエット・ムイネーのホンロムビーチ",
+"Bãi biển Hòn Rơm lúc chiều muộn, sóng vào từng lớp, phía xa là ngọn đồi nhô ra biển": "夕方近くのホンロムビーチ、幾重にも寄せる波と、遠くで海に突き出す丘",
+"Hòn Rơm lúc chiều muộn, trời còn ánh hồng.": "夕方近くのホンロム、空にはまだ桃色が残ります。",
 
 // ========== Thành phố Hồ Chí Minh = ホーチミン市 ==========
 "Nhịp sống không ngủ giữa kiến trúc cũ và mới": "古い建築と新しいビルが交差する、眠らない街",
@@ -2584,6 +2593,10 @@ export default {
 "Ở góc Nguyễn Công Trứ và Phan Bội Châu gần Bãi Trước, Chợ Xóm Lưới là nơi mua hải sản tươi ngay trong phố. Có thể chọn hải sản tại quầy rồi hỏi sạp…": "フロントビーチ近くのグエン・コン・チュー通りとファン・ボイ・チャウ通りの角にあるXóm Lưới 市場は、街なかで新鮮な魚介を買える人気スポットです。店頭で好みの海産物を選び、近くの屋台に頼んで…",
 "Bãi Trước Vũng Tàu lúc chập tối nhìn từ trên cao, thuyền cá neo trong vịnh, phố xá lên đèn dưới chân Núi Nhỏ": "夕暮れのブンタウ・フロントビーチを上から望む、湾に停泊する漁船と小山のふもとに灯る街明かり",
 "Bãi Trước lúc lên đèn. Chợ Xóm Lưới nằm trong khu phố ngay gần bãi này.": "明かりが灯るころのフロントビーチ。Xóm Lưới 市場はすぐ近くの街なかにあります。",
+"Khay mực, tôm, ghẹ và ốc bày kín lối đi ở Chợ Xóm Lưới": "Xóm Lưới市場の通路いっぱいに並ぶイカ、エビ、カニ、貝のかご",
+"Hải sản tươi ở Chợ Xóm Lưới.": "Xóm Lưới市場の新鮮な海の幸。",
+"Sạp hải sản mở ra vỉa hè ở Chợ Xóm Lưới, khách đứng chọn hàng": "Xóm Lưới市場の歩道に面した海鮮の店と、品を選ぶ客",
+"Sạp chợ mở ngay ra vỉa hè.": "歩道に面して開く店先。",
 // Sun World Vũng Tàu Aqua Adventure = Sun World ブンタウ・アクア・アドベンチャー
 "Aqua Adventure là công viên nước ven biển trong khu Blanca City, trên đường 3 Tháng 2. Hồ tạo sóng, sông lười và các cụm đường trượt tạo lựa chọn cho": "アクア・アドベンチャーは3月2日通りのブランカ・シティ内にある海辺のウォーターパークです。波のプールや流れるプール、多彩なスライダーが揃い、家族連れやグループにもぴったりの遊び場に…",
 "Bờ biển Vũng Tàu nhìn từ trên núi, phố xá san sát chạy ra tận mép sóng": "山の上から見たブンタウの海岸、街並みが波打ち際まで続く",
@@ -2728,8 +2741,10 @@ export default {
 "Đi xuồng nhỏ dọc rạch để nhìn gần các bụi cây chim đậu.": "水路沿いを小舟で進むと、鳥たちが羽を休める茂みを間近に観察できますよ。",
 "Ghi nhận khoảng 84 loài chim.": "これまでに約84種の鳥類が確認されています。",
 "Giữ yên lặng, không dùng đèn flash; mang thuốc chống muỗi.": "静かに観察し、カメラのフラッシュは使わないようにしましょう。虫よけスプレーもお忘れなく。",
-"Khúc sông lúc chiều xuống, chiếc ghe chạy giữa hai bờ cây xanh, mây sẫm phía chân trời còn ánh vàng": "夕暮れの川、木々の茂る両岸の間を船が進み、暗い雲の下に金色の光が残る",
-"Ảnh minh họa một khúc sông lúc chiều xuống, giờ đàn cò thường bay về. Đây chưa phải ảnh chụp tại sân chim.": "夕暮れの川のイメージ写真です。サギの群れが帰ってくる時間帯ですが、保護区で撮影したものではありません。",
+"Rừng phòng hộ Vàm Hồ trong nắng, thân cây trắng cao vút giữa lớp lá xanh dày": "日差しを受けるVàm Hồの保護林、濃い緑の葉の間にまっすぐ伸びる白い幹",
+"Rừng phòng hộ Vàm Hồ, tháng 4 năm 2024.": "Vàm Hồの保護林、2024年4月。",
+"Người chèo xuồng dưới vòm lá dừa nước ở Bến Tre, nắng rọi vàng mặt rạch": "ベンチェのニッパヤシのアーチの下で舟をこぐ人、日差しで金色に光る水路",
+"Rạch dừa nước ở Bến Tre.": "ベンチェのニッパヤシの水路。",
 
 // ========== Châu Đốc = チャウドック ==========
 "Núi Sam, rừng tràm và biên giới miền Tây": "サム山とメラルーカ林、メコンデルタ国境の町",

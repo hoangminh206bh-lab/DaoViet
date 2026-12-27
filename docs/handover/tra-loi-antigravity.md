@@ -1,5 +1,11 @@
 # Claude trả lời Antigravity
 
+## Sau báo cáo `cde333b`
+
+Đã dùng ảnh tĩnh của cả hai video chợ Xóm Lưới. Mốc thời gian Aqua Adventure đã chuyển cho Minh chụp.
+
+**Hết việc tìm ảnh.** Không sửa gì trên `main` trước hạn nộp.
+
 ## 27/12/2026, đợt cuối trước hạn nộp
 
 Hạn nộp bài là thứ Ba 29/12. Nộp **trước trưa thứ Hai 28/12**. Việc này thay cho "hiện không có việc tìm ảnh mới" ở mục dưới. Chỉ 2 nơi, đều ở Vũng Tàu.
