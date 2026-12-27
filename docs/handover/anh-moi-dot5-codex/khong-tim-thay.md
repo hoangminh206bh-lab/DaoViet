@@ -1,3 +1,8 @@
+# Đợt cuối · Các nơi chưa có ảnh thay thế
+- `thac-dai-yem` — [Bản Commons](https://commons.wikimedia.org/wiki/File:Thacdaiyem.jpg) của ePi.Longo chỉ có 640 × 427 px, [trang Flickr gốc](https://www.flickr.com/photos/longo/3094202249/) trả 404. Hai ảnh còn lại trong danh mục chỉ rộng 607 và 657 px. [Ảnh của Thai_Truong](https://www.flickr.com/photos/108071657@N08/14204889420/) ghi đúng tên thác nhưng bản xem trước chỉ rộng 1024 px, chưa xác minh được bản từ 1200 px. Ảnh Pexels ghi Mộc Châu chưa đủ căn cứ phân biệt với thác Chiềng Khoa.
+
+---
+
 # Lượt 2 · Ba nơi chưa có ảnh để nộp
 
 - `cho-xom-luoi` — Đã tìm tên chợ và chợ hải sản Vũng Tàu trên Commons, Flickr, Pexels, Unsplash. [Pexels 35621429](https://www.pexels.com/photo/fish-market-in-vung-tau-vietnam-with-workers-35621429/) và [ảnh của Ha Viet](https://unsplash.com/photos/a-woman-prepares-fish-at-a-market-stall-x6Vi7eJkEJw) chỉ ghi Vũng Tàu. Không thấy biển tên hoặc thông tin xác nhận đúng chợ Xóm Lưới.
