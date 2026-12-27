@@ -942,6 +942,8 @@ export default {
 "Cuối tuần thường đông; kiểm tra quy định cắm trại.": "주말에는 붐비는 편이며, 방문 전 캠핑 이용 규정을 미리 확인해 두세요.",
 "Mặt hồ Bản Áng phẳng lặng soi mây trời, hai bên là rừng thông": "양옆 소나무 숲 사이로 하늘과 구름을 고스란히 비추는 잔잔한 반앙 호수",
 "Hồ và rừng thông Bản Áng, Mộc Châu, một chiều tháng 9.": "9월 어느 오후의 목쩌우 반앙 호수와 소나무 숲.",
+"Chòi nhỏ có cầu gỗ giữa mặt nước ở rừng thông Bản Áng, hai bên bờ là nhà gỗ dưới tán thông": "반앙 소나무 숲의 물 위에 나무다리로 이어진 작은 정자, 양쪽 물가 소나무 아래로 통나무집들",
+"Chòi nhỏ trên mặt nước, nắng lọt qua tán thông.": "물 위의 작은 정자, 솔가지 사이로 스며드는 햇살.",
 // Cầu kính Bạch Long = Bach Long Glass Bridge
 "Cầu kính Bạch Long": "박롱 유리다리",
 "Cầu đi bộ đáy kính dài khoảng 632 m, bắc qua thung lũng gần Mộc Châu và được khai trương năm 2022. Từ giữa cầu nhìn xuống rừng và thung lũng.": "목쩌우 인근 계곡을 가로지르는 길이 약 632m의 유리 바닥 보행교로, 2022년에 개장했어요. 다리 한가운데에서 숲과 계곡을 발아래로 내려다볼 수 있어요.",
@@ -1743,7 +1745,10 @@ export default {
 "Đi bộ lên đồi cỏ và mỏm đá Gành Ông nhìn ra biển, đẹp nhất trước 8 giờ sáng hoặc cuối chiều.": "풀언덕과 간옹(Gành Ông) 바위 벼랑에 올라 바다를 내려다보세요. 오전 8시 이전이나 늦은 오후가 가장 아름다워요.",
 "Xuống bãi nhỏ dưới chân đồi ngồi hóng mát, thấy sóng lớn thì đừng tắm.": "언덕 아래 작은 해변으로 내려가 시원한 바람을 쐬어보세요. 다만 파도가 거셀 땐 물에 들어가지 마세요.",
 "Hạ tầng đơn giản, mang theo nước và đồ ăn nhẹ.": "편의시설이 소박한 편이니 마실 물과 간단한 간식을 챙겨 가세요.",
-"Bãi Xép — Phú Yên": "바이셉 비치 — 푸옌",
+"Bờ cát dài và biển xanh nhìn từ đồi xương rồng ở Bãi Xép, xa xa là một đảo đá nhọn": "바이셉의 선인장 언덕에서 바라본 긴 모래사장과 푸른 바다, 멀리 뾰족한 바위섬 하나",
+"Đứng trên đồi xương rồng, nghe sóng vỗ dài dưới chân.": "선인장 언덕에 서면 발아래로 길게 밀려오는 파도 소리가 들려요.",
+"Bãi cát cong bên biển nhìn từ ghềnh đá đầy dứa dại và xương rồng ở Bãi Xép": "판다누스와 선인장이 우거진 바위 곶에서 바라본 바이셉의 둥근 모래사장",
+"Ghềnh đá đen, dứa dại, và bãi tắm ngay bên dưới.": "검은 바위와 야생 판다누스, 바로 아래가 해수욕장이에요.",
 // Tháp Nhạn = Nhan Tower
 "Tháp Nhạn": "냔 탑(Tháp Nhạn)",
 "Tháp Chăm đứng trên núi Nhạn nhìn xuống sông Đà Rằng và thành phố Tuy Hòa, xây khoảng thế kỷ XI–XII. Có bậc thang dẫn từ chân núi lên đỉnh.": "11~12세기 무렵 지어진 참파 탑으로, 냔산(Núi Nhạn) 정상에서 다랑강(Sông Đà Rằng)과 뚜이호아 시내를 굽어보고 있어요. 산기슭에서 정상까지 계단이 이어져 있어요.",
@@ -3082,7 +3087,10 @@ export default {
 "Thủy điện Trị An khởi công năm 1984, bắt đầu phát điện từ năm 1987.": "찌안 수력발전소는 1984년에 착공해 1987년부터 발전을 시작했어요.",
 "Không tắm ở chỗ lạ: đáy hồ có hố sâu và gốc cây chìm.": "호수 바닥에 깊은 웅덩이와 잠긴 나무 그루터기가 있으니 낯선 곳에서는 절대 수영하지 마세요.",
 "Thuyền nhỏ phải có áo phao; mặt hồ nổi sóng nhanh khi giông.": "작은 배를 탈 때는 반드시 구명조끼를 착용하세요. 소나기가 오면 호수 물결이 순식간에 거칠어져요.",
-"Hồ Trị An — Đồng Nai": "찌안 호수 — 동나이",
+"Hồ Trị An nhìn từ trên cao, những mũi đất và đảo nhỏ nằm giữa mặt nước": "하늘에서 내려다본 찌안 호수, 물 위로 흩어진 곶과 작은 섬들",
+"Nhìn từ trên cao mới thấy hồ rộng và nhiều đảo tới đâu.": "높은 곳에서 봐야 호수가 얼마나 넓고 섬이 얼마나 많은지 알 수 있어요.",
+"Mặt hồ Trị An rộng dưới trời nhiều mây, phía xa là con đập thủy điện": "구름 많은 하늘 아래 드넓은 찌안 호수, 멀리 보이는 수력발전 댐",
+"Hồ Trị An một ngày nhiều mây, gió lùa gợn nước.": "구름 많은 날의 찌안 호수, 바람이 물결을 일으켜요.",
 
 // ========== Mù Cang Chải = 무캉차이 ==========
 "Ruộng bậc thang uốn quanh sườn núi": "산허리를 휘감아 도는 계단식 논",

@@ -942,6 +942,8 @@ export default {
 "Cuối tuần thường đông; kiểm tra quy định cắm trại.": "周末通常人比较多，搭帐篷前记得先确认营地规定。",
 "Mặt hồ Bản Áng phẳng lặng soi mây trời, hai bên là rừng thông": "平静如镜的昂村湖倒映着蓝天白云，两岸松林环抱",
 "Hồ và rừng thông Bản Áng, Mộc Châu, một chiều tháng 9.": "9月某个午后的木州昂村湖与松林。",
+"Chòi nhỏ có cầu gỗ giữa mặt nước ở rừng thông Bản Áng, hai bên bờ là nhà gỗ dưới tán thông": "昂村松林中，水面上立着一座带木桥的小亭，两岸松树下是木屋",
+"Chòi nhỏ trên mặt nước, nắng lọt qua tán thông.": "水上小亭，阳光从松枝间洒落。",
 // Cầu kính Bạch Long = Bach Long Glass Bridge
 "Cầu kính Bạch Long": "白龙玻璃桥",
 "Cầu đi bộ đáy kính dài khoảng 632 m, bắc qua thung lũng gần Mộc Châu và được khai trương năm 2022. Từ giữa cầu nhìn xuống rừng và thung lũng.": "这座全长约632米的玻璃栈道步行桥横跨木州附近的山谷，于2022年正式开放，站在桥中央可俯瞰脚下的山林与峡谷。",
@@ -1743,7 +1745,10 @@ export default {
 "Đi bộ lên đồi cỏ và mỏm đá Gành Ông nhìn ra biển, đẹp nhất trước 8 giờ sáng hoặc cuối chiều.": "走上草坡和翁崖海角远眺大海，早上8点前或傍晚时分景色最迷人。",
 "Xuống bãi nhỏ dưới chân đồi ngồi hóng mát, thấy sóng lớn thì đừng tắm.": "下到山坡下的小沙滩吹风纳凉，如果看到浪大就别勉强下海了。",
 "Hạ tầng đơn giản, mang theo nước và đồ ăn nhẹ.": "周边配套比较简单，记得自备饮用水和小零食。",
-"Bãi Xép — Phú Yên": "谢普海滩 — 富安",
+"Bờ cát dài và biển xanh nhìn từ đồi xương rồng ở Bãi Xép, xa xa là một đảo đá nhọn": "从谢普海滩的仙人掌山坡望去，长长的沙滩与碧蓝大海，远处是一座尖峭的石岛",
+"Đứng trên đồi xương rồng, nghe sóng vỗ dài dưới chân.": "站在仙人掌山坡上，听长长的海浪在脚下拍岸。",
+"Bãi cát cong bên biển nhìn từ ghềnh đá đầy dứa dại và xương rồng ở Bãi Xép": "从长满露兜树和仙人掌的礁石岬角望去，谢普海滩沿海弯成弧形",
+"Ghềnh đá đen, dứa dại, và bãi tắm ngay bên dưới.": "黑色礁石、野生露兜树，下方就是海水浴场。",
 // Tháp Nhạn = Nhan Tower
 "Tháp Nhạn": "燕塔",
 "Tháp Chăm đứng trên núi Nhạn nhìn xuống sông Đà Rằng và thành phố Tuy Hòa, xây khoảng thế kỷ XI–XII. Có bậc thang dẫn từ chân núi lên đỉnh.": "矗立在燕山之巅的占婆古塔，大约建于11至12世纪，俯瞰着达朗河与绥和市区。从山脚有石阶一路通往塔顶。",
@@ -3082,7 +3087,10 @@ export default {
 "Thủy điện Trị An khởi công năm 1984, bắt đầu phát điện từ năm 1987.": "治安水电站于1984年动工兴建，1987年开始正式发电。",
 "Không tắm ở chỗ lạ: đáy hồ có hố sâu và gốc cây chìm.": "切勿在不熟悉的水域下水游泳，湖底暗藏深坑和淹没的树桩。",
 "Thuyền nhỏ phải có áo phao; mặt hồ nổi sóng nhanh khi giông.": "乘坐小船务必配备救生衣；遇雷雨天气湖面起浪很快，注意及时靠岸。",
-"Hồ Trị An — Đồng Nai": "治安湖 — 同奈",
+"Hồ Trị An nhìn từ trên cao, những mũi đất và đảo nhỏ nằm giữa mặt nước": "高空俯瞰治安湖，岬角与小岛散落在水面之间",
+"Nhìn từ trên cao mới thấy hồ rộng và nhiều đảo tới đâu.": "从高处望去，才知道湖有多宽、岛有多多。",
+"Mặt hồ Trị An rộng dưới trời nhiều mây, phía xa là con đập thủy điện": "多云天空下宽阔的治安湖水面，远处是水电站大坝",
+"Hồ Trị An một ngày nhiều mây, gió lùa gợn nước.": "多云的一天，风吹过治安湖，泛起层层细波。",
 
 // ========== Mù Cang Chải = 木江界 ==========
 "Ruộng bậc thang uốn quanh sườn núi": "盘绕群山的绝美梯田画卷",

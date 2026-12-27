@@ -942,6 +942,8 @@ export default {
 "Cuối tuần thường đông; kiểm tra quy định cắm trại.": "週末は混み合うことが多いため、キャンプのルールも事前に確認しておきましょう。",
 "Mặt hồ Bản Áng phẳng lặng soi mây trời, hai bên là rừng thông": "空と雲を映す穏やかなバンアン湖と両岸に広がる松林",
 "Hồ và rừng thông Bản Áng, Mộc Châu, một chiều tháng 9.": "9月の午後、モクチャウのバンアン湖と松林。",
+"Chòi nhỏ có cầu gỗ giữa mặt nước ở rừng thông Bản Áng, hai bên bờ là nhà gỗ dưới tán thông": "バンアン松林の水面に木の橋でつながる小さな東屋、両岸の松の下にはログハウス",
+"Chòi nhỏ trên mặt nước, nắng lọt qua tán thông.": "水の上の小さな東屋、松の枝からこぼれる日ざし。",
 // Cầu kính Bạch Long = Bach Long Glass Bridge
 "Cầu kính Bạch Long": "バックロン・ガラス橋",
 "Cầu đi bộ đáy kính dài khoảng 632 m, bắc qua thung lũng gần Mộc Châu và được khai trương năm 2022. Từ giữa cầu nhìn xuống rừng và thung lũng.": "2022年に開業したモクチャウ近郊の谷に架かる全長約632 mのガラス張り歩道橋です。橋の中央からは眼下に森と深い渓谷を見下ろせます。",
@@ -1743,7 +1745,10 @@ export default {
 "Đi bộ lên đồi cỏ và mỏm đá Gành Ông nhìn ra biển, đẹp nhất trước 8 giờ sáng hoặc cuối chiều.": "草原の丘とガンオン岬の岩場まで歩いて海を眺めてみてください。朝8時前か夕方遅くの光が一番きれいです。",
 "Xuống bãi nhỏ dưới chân đồi ngồi hóng mát, thấy sóng lớn thì đừng tắm.": "丘の下の小さな砂浜で海風に当たってくつろぐのもおすすめですが、波が高いときは海に入らないようにしましょう。",
 "Hạ tầng đơn giản, mang theo nước và đồ ăn nhẹ.": "設備が素朴な場所なので、飲み物や軽食を持って出かけると安心です。",
-"Bãi Xép — Phú Yên": "バイセップビーチ — フーイエン",
+"Bờ cát dài và biển xanh nhìn từ đồi xương rồng ở Bãi Xép, xa xa là một đảo đá nhọn": "バイセップのサボテンの丘から望む長い砂浜と青い海、遠くにとがった岩の島",
+"Đứng trên đồi xương rồng, nghe sóng vỗ dài dưới chân.": "サボテンの丘に立つと、足もとに長く寄せる波の音が聞こえます。",
+"Bãi cát cong bên biển nhìn từ ghềnh đá đầy dứa dại và xương rồng ở Bãi Xép": "アダンとサボテンの茂る岩場から見た、弧を描くバイセップの砂浜",
+"Ghềnh đá đen, dứa dại, và bãi tắm ngay bên dưới.": "黒い岩場に野生のアダン、すぐ下は泳げる浜辺です。",
 // Tháp Nhạn = Nhan Tower
 "Tháp Nhạn": "ニャン塔",
 "Tháp Chăm đứng trên núi Nhạn nhìn xuống sông Đà Rằng và thành phố Tuy Hòa, xây khoảng thế kỷ XI–XII. Có bậc thang dẫn từ chân núi lên đỉnh.": "11〜12世紀ごろに築かれたチャム塔で、ニャン山の頂からダラン川とトゥイホア市街を見下ろしています。ふもとから頂上まで階段で登れます。",
@@ -3082,7 +3087,10 @@ export default {
 "Thủy điện Trị An khởi công năm 1984, bắt đầu phát điện từ năm 1987.": "チアン水力発電所は1984年に着工し、1987年から発電を開始しました。",
 "Không tắm ở chỗ lạ: đáy hồ có hố sâu và gốc cây chìm.": "湖底には深い穴や沈んだ切り株があるため、よく知らない場所での遊泳は避けてください。",
 "Thuyền nhỏ phải có áo phao; mặt hồ nổi sóng nhanh khi giông.": "小舟に乗る際は必ず救命胴衣を着用しましょう。雷雨のときは湖面に急な波が立ちます。",
-"Hồ Trị An — Đồng Nai": "チアン湖 — ドンナイ",
+"Hồ Trị An nhìn từ trên cao, những mũi đất và đảo nhỏ nằm giữa mặt nước": "上空から見たチアン湖、水面に散らばる岬と小島",
+"Nhìn từ trên cao mới thấy hồ rộng và nhiều đảo tới đâu.": "高いところから見ると、湖の広さと島の多さがよくわかります。",
+"Mặt hồ Trị An rộng dưới trời nhiều mây, phía xa là con đập thủy điện": "雲の多い空の下に広がるチアン湖、遠くに水力発電のダム",
+"Hồ Trị An một ngày nhiều mây, gió lùa gợn nước.": "雲の多い日のチアン湖、風が水面にさざ波を立てます。",
 
 // ========== Mù Cang Chải = ムーカンチャイ ==========
 "Ruộng bậc thang uốn quanh sườn núi": "山肌を幾重にも描く絶景の棚田",
