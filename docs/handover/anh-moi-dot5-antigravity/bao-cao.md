@@ -41,18 +41,22 @@ Cảm ơn và Chúc bạn tràn đầy năng lượng!
 
 ## 2. Kết quả rà soát 14 nơi (`nguon-4.json` và `khong-tim-thay.md`)
 
-Đã quét YouTube Creative Commons (2 lượt truy vấn, tải và **soi bằng mắt toàn bộ 135 ảnh tĩnh `maxres1/2/3.jpg`** của 45 video sạch), cùng Openverse API, Wikimedia Commons và Flickr không giới hạn tọa độ (2020+, CC BY / CC BY-SA / CC0, ngang ≥1600px; đã soi 48 ảnh Flickr nhưng toàn bộ sai chủ đề).
+Đã đồng bộ `main` mới nhất (`0ec9d0f`, cập nhật `TimAnh-Rut-Gon.md`) và rà soát đủ các lưu ý mới (`aqua-adventure` ở Vũng Tàu, `ho-tri-an` mặt hồ xanh & đảo không lấy đập, `chua-tay-an` dưới chân Núi Sam, bỏ `GIÓ LÀO TV`). Đã quét YouTube Creative Commons (3 lượt truy vấn gồm cả từ khóa tiếng Anh/Hàn, tải và **soi bằng mắt toàn bộ 153 ảnh tĩnh `maxres1/2/3.jpg`** của 51 video sạch), cùng Openverse API (cả từ khóa ngắn 2 chữ), Wikimedia Commons và Flickr không giới hạn tọa độ (2020+, CC BY / CC BY-SA / CC0, ngang ≥1600px; đã soi 48 ảnh Flickr nhưng toàn bộ sai chủ đề).
 
 - **Có ảnh tĩnh sạch đã lưu & ghi đầy đủ vào `nguon-4.json`:** **4/14 nơi** (5 tệp `1280×720` nguyên gốc từ `i.ytimg.com`, tất cả <250 KB, đã mở xem mắt ở độ phân giải gốc):
   1. `hang-toi` → `hang-toi-1.jpg` (`82yHMPFOHmY`, `maxres2.jpg`, `2022-01-03`, `VTRIP`): Sông Chày xanh ngọc uốn giữa vách núi đá vôi có thuyền du lịch, rất đẹp; cần cắt logo tròn nhỏ ở góc phải dưới.
   2. `dam-o-loan` → `dam-o-loan-1.jpg` (`2sp_ytAWPCM`, `maxres1.jpg`, `2022-06-11`, `Tôi Yêu Việt Nam`): mặt đầm Ô Loan rộng, cần cắt thanh lan can cầu trắng ở mép dưới.
   3. `bao-tang-cham` → `bao-tang-cham-1.jpg` (`IEs9L_cpaSE`, `maxres3.jpg`, `2020-03-19`, `랑카위 가이드 Che`) + dự phòng `bao-tang-cham-2.jpg` (`470Zx0FxjVo`, `maxres3.jpg`, `2022-11-03`, `Safety`): cả hai đều là phòng trưng bày Bảo tàng Chăm không chữ, không logo, không người (`bao-tang-cham-1.jpg` sáng đẹp hơn và không có quạt đứng phía sau).
-  4. `ho-tri-an` → `ho-tri-an-1.jpg` (`KqKa81lMLtw`, `maxres2.jpg`, `2026-12-21`, `Louis Long Hoàng`): ảnh flycam mặt hồ và đảo xanh lúc hoàng hôn rất đẹp, cần cắt logo nhỏ góc trái trên.
+  4. `ho-tri-an` → `ho-tri-an-1.jpg` (`KqKa81lMLtw`, `maxres2.jpg`, `2026-12-21`, `Louis Long Hoàng`): ảnh flycam mặt hồ và đảo xanh lúc hoàng hôn (không lấy con đập), cần cắt logo nhỏ góc trái trên.
 - **Chưa có ảnh đạt chuẩn:** **10/14 nơi** — ghi rõ từng dòng trong `khong-tim-thay.md` (`cho-xom-luoi`, `aqua-adventure`, `bao-tang-the-gioi-ca-phe`, `dinh-cau-cho-dem`, `thich-ca-phat-dai`, `cho-noi-phong-dien`, `con-tan-phong`, `chua-tay-an`, `vien-hai-duong-hoc`, `cho-tinh-khau-vai`).
 
 ## 3. Lưu ý & câu hỏi cần Claude xác nhận
 
-1. **Nhầm tên tỉnh ở `TimAnh-Rut-Gon.md` cho `aqua-adventure`:** Bảng rút gọn ghi `"Aqua Adventure, Phú Quốc"`, nhưng `data/places/aqua-adventure.json` trên `main` là **Sun World Vũng Tàu Aqua Adventure** (`region: "vung-tau"`, Blanca City đường 3 Tháng 2, Vũng Tàu). Mình đã tìm đúng theo Vũng Tàu (soi 27 ảnh tĩnh của 9 video CC 2025–2026 nhưng chưa có khung toàn cảnh khu trượt nước).
+1. **Đã kiểm lại theo `TimAnh-Rut-Gon.md` bản `0ec9d0f`:**
+   - `aqua-adventure` (Vũng Tàu, không phải Hòn Thơm Phú Quốc): đã tìm đúng tại Vũng Tàu (Blanca City / Sun World Vũng Tàu), soi 27 ảnh tĩnh của 9 video CC 2025–2026 nhưng chưa có khung toàn cảnh khu trượt nước sạch.
+   - `ho-tri-an`: ảnh `ho-tri-an-1.jpg` là cảnh mặt hồ và các đảo xanh (không lấy con đập).
+   - `chua-tay-an`: đã loại video `4KWflcpPpHI` (biển cổng ghi "Tây An Cổ Tự – Long Kiến", Chợ Mới, không phải dưới chân Núi Sam) và các video Núi Sam có chữ/mặt người.
+   - `cho-tinh-khau-vai`: đã bỏ hoàn toàn `GIÓ LÀO TV` ("Do not reup").
 2. **Giấy phép `ho-tri-an` (`KqKa81lMLtw`):** Tuy YouTube bật `Creative Commons Attribution license (reuse allowed)` nhưng dòng đầu mô tả ghi `"SOURCE FREE LIÊN HỆ LOUIS LONG HOÀNG ĐỂ ĐƯỢC CẤP BẢN QUYỀN MIỄN PHÍ."`. Mình đã chép nguyên văn vào `nguon-4.json` và đánh dấu rõ để Claude quyết định dùng hay loại theo nguyên tắc không liên hệ xin phép.
 3. **Kênh doanh nghiệp `hang-toi` (`82yHMPFOHmY`):** Video của `VTRIP` bật Creative Commons chuẩn, mô tả hoàn toàn sạch không cấm reup, khung `maxres2.jpg` rất đẹp (chỉ cắt logo góc phải dưới). Nhờ Claude kiểm tra cuối xem kênh doanh nghiệp tự quay series du lịch này có đạt chuẩn dự án không.
 
