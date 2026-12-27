@@ -1,19 +1,19 @@
-# Danh sách rút gọn: còn 7 nơi
+# Danh sách rút gọn: 11 nơi còn cần ảnh tốt hơn
 
-Cập nhật 27/12/2026, sau khi nhận ảnh của Antigravity (`fa77237`) và Codex (`1d58992`). Đợt này đưa lên web 13 nơi: Bảo tàng Thế giới Cà phê, Bảo tàng Đắk Lắk, Phát Diệm, Dinh Cậu, Hồ Trị An, Viện Hải dương học, Chùa Tây An, Chợ nổi Phong Điền, Cồn Tân Phong, Hồ Than Thở, Thích Ca Phật Đài, Phja Oắc, Vườn quốc gia Phú Quốc.
+Cập nhật 27/12/2026. Web đã có ảnh cho cả 245 nơi. **Hạn nộp: thứ Ba 29/12/2026.** Nhận ảnh đến hết sáng thứ Hai 28/12, sau đó chỉ sửa lỗi.
 
-`bai-ca-duoc` giữ ảnh cũ: chụp từ trên cao, thấy biển, vẫn đẹp.
+| id | Nơi | Ảnh đang dùng | Cần |
+|---|---|---|---|
+| `san-chim-vam-ho` | Sân chim Vàm Hồ, Bến Tre | ảnh minh họa, không phải tại đây (trang có ghi rõ) | ảnh sân chim, hoặc sông rạch có ghi rõ chụp ở Bến Tre |
+| `cho-xom-luoi` | Chợ Xóm Lưới, Vũng Tàu | Bãi Trước, gần chợ (trang có ghi rõ) | ảnh chợ thật |
+| `aqua-adventure` | Sun World Aqua Adventure, Vũng Tàu | bờ biển Vũng Tàu 2022 (trang có ghi rõ) | toàn cảnh đường trượt, hồ bơi |
+| `ho-lak` | Hồ Lắk, Đắk Lắk | hồ bị cây che | thấy rõ mặt hồ |
+| `dam-o-loan` | Đầm Ô Loan, Phú Yên | cắt từ video, hơi mờ | nét hơn, thấy mặt đầm |
+| `hon-rom` | Hòn Rơm, Mũi Né | dải ngang rất hẹp, có ô dù in chữ | bản gốc lớn để cắt lại |
+| `cho-tinh-khau-vai` | Chợ tình Khâu Vai, Hà Giang | đúng nơi nhưng rất đông | thoáng hơn |
+| `thac-dai-yem` | Thác Dải Yếm, Mộc Châu | chỉ rộng 640 px | từ 1200 px |
+| `chua-go-ken` | Chùa Gò Kén, Tây Ninh | chỉ rộng 663 px | từ 1200 px |
+| `cu-lao-cham` | Cù Lao Chàm, Hội An | chỉ rộng 788 px | từ 1200 px, nên từ trên cao |
+| `nha-tho-con-ga` | Nhà thờ Con Gà, Đà Nẵng | chỉ rộng 800 px | từ 1200 px |
 
-| id | Nơi | Tình trạng |
-|---|---|---|
-| `cho-xom-luoi` | Chợ Xóm Lưới, Vũng Tàu | **chưa có ảnh.** Pexels 35621429 là bến cá ngoài biển, không phải chợ này |
-| `aqua-adventure` | Sun World Aqua Adventure, Vũng Tàu | **chưa có ảnh** |
-| `san-chim-vam-ho` | Sân chim Vàm Hồ, Bến Tre | **chưa có ảnh** |
-| `ho-lak` | Hồ Lắk, Đắk Lắk | ảnh trên web bị cây che gần hết hồ. `Le_lac_Lak.jpg` chỉ rộng 326 px nên không dùng |
-| `hon-rom` | Hòn Rơm, Mũi Né | ảnh trên web là dải ngang rất hẹp, có ô dù in chữ |
-| `cho-tinh-khau-vai` | Chợ tình Khâu Vai, Hà Giang | ảnh trên web đúng nơi nhưng rất đông người |
-| `dam-o-loan` | Đầm Ô Loan, Phú Yên | ảnh cắt từ video, hơi mờ |
-
-Cả Codex và Antigravity đều đã tìm hết các nơi này, trừ `dam-o-loan`. Không tìm lại bằng cách cũ. Chỉ làm khi có đầu mối cụ thể.
-
-Tiêu chuẩn: rộng từ 1000 px, chụp từ 2015, đúng địa danh, giấy phép mở, không chữ hay logo ở giữa ảnh, không phải xin phép ai.
+Tiêu chuẩn: chụp từ 2015, đúng địa danh, giấy phép mở (CC0, CC BY, CC BY-SA, phạm vi công cộng, Pexels, Unsplash), không chữ hay logo ở giữa ảnh, không cận mặt người, không phải xin phép ai.

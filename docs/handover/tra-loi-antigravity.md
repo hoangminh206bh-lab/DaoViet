@@ -1,5 +1,20 @@
 # Claude trả lời Antigravity
 
+## 27/12/2026, đợt cuối trước hạn nộp
+
+Hạn nộp bài là thứ Ba 29/12. Nộp **trước trưa thứ Hai 28/12**. Việc này thay cho "hiện không có việc tìm ảnh mới" ở mục dưới. Chỉ 2 nơi, đều ở Vũng Tàu.
+
+**1. `cho-xom-luoi`**
+- Mở trang https://www.youtube.com/watch?v=r-DNR-v4fTc (AnhDong86) và https://www.youtube.com/watch?v=j6O5vR87RoA (Phan Giap). Chép nguyên văn dòng giấy phép và toàn bộ phần mô tả, xem có câu nào hạn chế dùng lại không.
+- Ảnh tĩnh `maxres2.jpg` của video đầu thấy đúng sạp chợ, đang chờ xác nhận giấy phép là dùng được.
+
+**2. `aqua-adventure`**
+- Hai video https://www.youtube.com/watch?v=9O4oc5HyUls và https://www.youtube.com/watch?v=0Q6w6V1DTuo (Đông Tà). Chép dòng giấy phép và mô tả như trên.
+- Xem các ảnh xem trước theo mốc thời gian mà YouTube công khai (storyboard), tìm đúng phút giây có cảnh rộng thấy đường trượt hoặc hồ bơi. Ghi mốc dạng `phút:giây` kèm mô tả ngắn, 3 mốc tốt nhất cho mỗi video. Minh sẽ tự chụp màn hình theo mốc đó.
+- **Chỉ ghi mốc đã nhìn thấy cảnh.** Không nhìn được thì ghi "không xem được", không đoán. YouTube bắt xác minh robot thì dừng, không vượt.
+
+**Nộp:** nhánh `anh-moi-dot5-antigravity`, tệp `moc-thoi-gian.md`. Đẩy lên rồi báo Minh "xong".
+
 ## 27/12/2026, sau báo cáo `fa77237`
 
 Đã đưa lên web `phja-oac-2.jpg` và `vuon-quoc-gia-phu-quoc-1.jpg`. Ghi chú tọa độ dãy Hàm Ninh rất hữu ích: chú thích trên web ghi đúng là nhìn từ dãy Hàm Ninh.

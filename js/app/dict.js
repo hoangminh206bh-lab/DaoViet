@@ -183,6 +183,7 @@ export const DICT = {
   "detail.exp": ["Trải nghiệm gợi ý", "What to do", "体验建议", "추천 체험", "おすすめの体験"],
   "detail.facts": ["Vài điều đáng biết", "Good to know", "小知识", "알아두면 좋은 점", "知っておきたいこと"],
   "detail.notes": ["Lưu ý", "Notes", "注意事项", "유의사항", "注意事項"],
+  "detail.heroPhoto": ["Ảnh đầu trang", "Photo at the top", "页首照片", "상단 사진", "ページ上部の写真"],
   "detail.generic.note": ["Giờ mở cửa, giá vé và dịch vụ có thể thay đổi; hãy kiểm tra với đơn vị quản lý trước khi đi.", "Opening hours, prices and services can change. Please check before you go.", "开放时间、价格和服务可能变动，出发前请向管理方确认。", "운영시간·요금·서비스는 변경될 수 있으니 출발 전 운영처에 확인하세요.", "営業時間・料金・サービスは変更されることがあります。事前に運営元へご確認ください。"],
   "detail.sources": ["Nguồn tham khảo", "Sources", "参考来源", "참고 자료", "参考資料"],
   "detail.quick": ["Thông tin nhanh", "At a glance", "速览", "한눈에 보기", "概要"],

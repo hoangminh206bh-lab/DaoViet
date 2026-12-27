@@ -250,6 +250,7 @@ function renderPage() {
         <h2 class="eyebrow" style="border-bottom:1px solid var(--ink);padding-bottom:8px;">${esc(t("detail.notes"))}</h2>
         <ul style="margin-top:14px;list-style:disc;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:.95rem;">
           ${(full.notes || []).map((n) => `<li>${esc(tx(n, full, lang))}</li>`).join("")}
+          ${full.image?.nearby ? `<li>${esc(t("detail.heroPhoto"))}: ${esc(tx(full.image.caption, full, lang))}</li>` : ""}
           <li>${esc(t("detail.generic.note"))}</li>
         </ul>
       </section>

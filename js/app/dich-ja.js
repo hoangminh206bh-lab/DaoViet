@@ -2582,8 +2582,12 @@ export default {
 "Hòn Bà nhìn từ trên cao.": "上空から望むホンバ島。",
 // Chợ Xóm Lưới = Xóm Lưới 市場
 "Ở góc Nguyễn Công Trứ và Phan Bội Châu gần Bãi Trước, Chợ Xóm Lưới là nơi mua hải sản tươi ngay trong phố. Có thể chọn hải sản tại quầy rồi hỏi sạp…": "フロントビーチ近くのグエン・コン・チュー通りとファン・ボイ・チャウ通りの角にあるXóm Lưới 市場は、街なかで新鮮な魚介を買える人気スポットです。店頭で好みの海産物を選び、近くの屋台に頼んで…",
+"Bãi Trước Vũng Tàu lúc chập tối nhìn từ trên cao, thuyền cá neo trong vịnh, phố xá lên đèn dưới chân Núi Nhỏ": "夕暮れのブンタウ・フロントビーチを上から望む、湾に停泊する漁船と小山のふもとに灯る街明かり",
+"Bãi Trước lúc lên đèn. Chợ Xóm Lưới nằm trong khu phố ngay gần bãi này.": "明かりが灯るころのフロントビーチ。Xóm Lưới 市場はすぐ近くの街なかにあります。",
 // Sun World Vũng Tàu Aqua Adventure = Sun World ブンタウ・アクア・アドベンチャー
 "Aqua Adventure là công viên nước ven biển trong khu Blanca City, trên đường 3 Tháng 2. Hồ tạo sóng, sông lười và các cụm đường trượt tạo lựa chọn cho": "アクア・アドベンチャーは3月2日通りのブランカ・シティ内にある海辺のウォーターパークです。波のプールや流れるプール、多彩なスライダーが揃い、家族連れやグループにもぴったりの遊び場に…",
+"Bờ biển Vũng Tàu nhìn từ trên núi, phố xá san sát chạy ra tận mép sóng": "山の上から見たブンタウの海岸、街並みが波打ち際まで続く",
+"Bờ biển Vũng Tàu năm 2022, trước khi công viên nước mở cửa. Công viên cũng nằm dọc dải biển này.": "ウォーターパーク開業前、2022年のブンタウの海岸。パークもこの海岸沿いにあります。",
 
 // ========== Cần Thơ = カントー ==========
 "Chợ nổi, vườn trái cây và đời sống sông nước": "水上マーケットと果樹園、豊かな水辺の暮らし",
@@ -2724,6 +2728,8 @@ export default {
 "Đi xuồng nhỏ dọc rạch để nhìn gần các bụi cây chim đậu.": "水路沿いを小舟で進むと、鳥たちが羽を休める茂みを間近に観察できますよ。",
 "Ghi nhận khoảng 84 loài chim.": "これまでに約84種の鳥類が確認されています。",
 "Giữ yên lặng, không dùng đèn flash; mang thuốc chống muỗi.": "静かに観察し、カメラのフラッシュは使わないようにしましょう。虫よけスプレーもお忘れなく。",
+"Khúc sông lúc chiều xuống, chiếc ghe chạy giữa hai bờ cây xanh, mây sẫm phía chân trời còn ánh vàng": "夕暮れの川、木々の茂る両岸の間を船が進み、暗い雲の下に金色の光が残る",
+"Ảnh minh họa một khúc sông lúc chiều xuống, giờ đàn cò thường bay về. Đây chưa phải ảnh chụp tại sân chim.": "夕暮れの川のイメージ写真です。サギの群れが帰ってくる時間帯ですが、保護区で撮影したものではありません。",
 
 // ========== Châu Đốc = チャウドック ==========
 "Núi Sam, rừng tràm và biên giới miền Tây": "サム山とメラルーカ林、メコンデルタ国境の町",

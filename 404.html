@@ -2,6 +2,10 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
+  <script>
+    // GitHub Pages trả trang này cho mọi đường dẫn sai, kể cả đường dẫn nhiều cấp, nên phải đặt gốc rõ ràng
+    document.write('<base href="' + (location.pathname.indexOf("/DaoViet/") === 0 ? "/DaoViet/" : "/") + '">');
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Không tìm thấy trang — Dạo Việt</title>
   <link rel="icon" href="./images/brand/favicon.svg" type="image/svg+xml" />
@@ -20,5 +24,26 @@
     <p>Liên kết có thể đã đổi hoặc gõ nhầm. Bạn thử tìm lại từ trang chủ nhé.</p>
     <a href="./index.html">Về trang chủ Dạo Việt</a>
   </main>
+  <script>
+    (function () {
+      var T = {
+        en: ["Page not found", "We can't find this page", "The link may have changed or been mistyped. Try starting again from the home page.", "Back to Dạo Việt"],
+        zh: ["找不到页面", "找不到这个页面", "链接可能已更改或输入有误。请从首页重新查找。", "返回 Dạo Việt 首页"],
+        ko: ["페이지를 찾을 수 없음", "이 페이지를 찾을 수 없어요", "링크가 바뀌었거나 잘못 입력되었을 수 있어요. 홈에서 다시 찾아보세요.", "Dạo Việt 홈으로"],
+        ja: ["ページが見つかりません", "このページは見つかりません", "リンクが変わったか、入力に誤りがあるかもしれません。ホームからもう一度お探しください。", "Dạo Việt のホームへ"]
+      };
+      var l = new URLSearchParams(location.search).get("lang");
+      try { l = l || JSON.parse(localStorage.getItem("daoviet.v2.lang")); } catch (e) { /* bỏ qua */ }
+      l = String(l || navigator.language || "vi").toLowerCase().slice(0, 2);
+      if (l === "vi") return;
+      if (!T[l]) l = "en";
+      var t = T[l];
+      document.documentElement.lang = l === "zh" ? "zh-Hans" : l;
+      document.title = t[0] + " — Dạo Việt";
+      document.querySelector("h1").textContent = t[1];
+      document.querySelectorAll("p")[1].textContent = t[2];
+      document.querySelector("a").textContent = t[3];
+    })();
+  </script>
 </body>
 </html>

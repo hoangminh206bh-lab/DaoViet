@@ -2582,8 +2582,12 @@ export default {
 "Hòn Bà nhìn từ trên cao.": "위에서 내려다본 혼바 섬.",
 // Chợ Xóm Lưới = Xóm Lưới 시장
 "Ở góc Nguyễn Công Trứ và Phan Bội Châu gần Bãi Trước, Chợ Xóm Lưới là nơi mua hải sản tươi ngay trong phố. Có thể chọn hải sản tại quầy rồi hỏi sạp…": "프런트비치(바이쯔옥) 인근 응우옌 꽁 쯔 거리와 판보이쩌우 거리 모퉁이에 자리한 Xóm Lưới 시장은 시내 한복판에서 신선한 해산물을 살 수 있는 곳이에요. 가판대에서 직접 해산물을 고른 뒤 가게에 부탁해…",
+"Bãi Trước Vũng Tàu lúc chập tối nhìn từ trên cao, thuyền cá neo trong vịnh, phố xá lên đèn dưới chân Núi Nhỏ": "해 질 무렵 위에서 내려다본 붕따우 프런트비치, 만에 정박한 고깃배와 누이뇨(작은 산) 아래 불 켜진 거리",
+"Bãi Trước lúc lên đèn. Chợ Xóm Lưới nằm trong khu phố ngay gần bãi này.": "불이 켜지는 프런트비치. Xóm Lưới 시장은 바로 근처 거리에 있어요.",
 // Sun World Vũng Tàu Aqua Adventure = Sun World 붕따우 아쿠아 어드벤처
 "Aqua Adventure là công viên nước ven biển trong khu Blanca City, trên đường 3 Tháng 2. Hồ tạo sóng, sông lười và các cụm đường trượt tạo lựa chọn cho": "아쿠아 어드벤처는 3월 2일 거리(3 Tháng 2)의 블랑카 시티(Blanca City) 단지 안에 있는 해변 워터파크예요. 파도풀과 유수풀, 다양한 슬라이드 존이 마련되어 있어 물놀이를 즐기기에 좋은 선택지가…",
+"Bờ biển Vũng Tàu nhìn từ trên núi, phố xá san sát chạy ra tận mép sóng": "산 위에서 본 붕따우 해안, 빼곡한 시가지가 파도 끝까지 이어진 모습",
+"Bờ biển Vũng Tàu năm 2022, trước khi công viên nước mở cửa. Công viên cũng nằm dọc dải biển này.": "워터파크가 문을 열기 전, 2022년의 붕따우 해안. 워터파크도 이 해안을 따라 자리해 있어요.",
 
 // ========== Cần Thơ = 껀터 ==========
 "Chợ nổi, vườn trái cây và đời sống sông nước": "수상시장과 과수원, 그리고 정겨운 강변의 일상",
@@ -2724,6 +2728,8 @@ export default {
 "Đi xuồng nhỏ dọc rạch để nhìn gần các bụi cây chim đậu.": "작은 배를 타고 수로를 따라 이동하면 새들이 쉬고 있는 수풀을 더 가까이서 볼 수 있어요.",
 "Ghi nhận khoảng 84 loài chim.": "약 84종의 조류가 기록되어 있어요.",
 "Giữ yên lặng, không dùng đèn flash; mang thuốc chống muỗi.": "조용히 관람하고 플래시 사용은 삼가 주세요. 모기 기피제도 꼭 챙기시는 게 좋아요.",
+"Khúc sông lúc chiều xuống, chiếc ghe chạy giữa hai bờ cây xanh, mây sẫm phía chân trời còn ánh vàng": "해 질 녘 강, 나무 우거진 두 기슭 사이로 배 한 척이 지나고 어두운 구름 아래 노을빛이 남은 모습",
+"Ảnh minh họa một khúc sông lúc chiều xuống, giờ đàn cò thường bay về. Đây chưa phải ảnh chụp tại sân chim.": "해 질 녘 강을 담은 참고 사진이에요. 백로 떼가 돌아오는 시간이지요. 조류 보호구역에서 찍은 사진은 아니에요.",
 
 // ========== Châu Đốc = 쩌우독 ==========
 "Núi Sam, rừng tràm và biên giới miền Tây": "삼산과 멜라루카 숲, 메콩 델타의 국경 도시",

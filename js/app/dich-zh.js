@@ -2582,8 +2582,12 @@ export default {
 "Hòn Bà nhìn từ trên cao.": "高空俯瞰婆岛。",
 // Chợ Xóm Lưới = Xóm Lưới 市场
 "Ở góc Nguyễn Công Trứ và Phan Bội Châu gần Bãi Trước, Chợ Xóm Lưới là nơi mua hải sản tươi ngay trong phố. Có thể chọn hải sản tại quầy rồi hỏi sạp…": "Xóm Lưới 市场就在前滩附近 Nguyễn Công Trứ 与 Phan Bội Châu 街口，是在市区买鲜活海产的宝藏去处。在摊位挑好海鲜后，还可以问问旁边的铺子…",
+"Bãi Trước Vũng Tàu lúc chập tối nhìn từ trên cao, thuyền cá neo trong vịnh, phố xá lên đèn dưới chân Núi Nhỏ": "暮色中俯瞰头顿前滩，渔船停泊在海湾里，小山脚下的街区亮起灯火",
+"Bãi Trước lúc lên đèn. Chợ Xóm Lưới nằm trong khu phố ngay gần bãi này.": "华灯初上的前滩。Xóm Lưới 市场就在附近的街区里。",
 // Sun World Vũng Tàu Aqua Adventure = Sun World Vũng Tàu Aqua Adventure
 "Aqua Adventure là công viên nước ven biển trong khu Blanca City, trên đường 3 Tháng 2. Hồ tạo sóng, sông lười và các cụm đường trượt tạo lựa chọn cho": "Aqua Adventure 是位于2月3日路 Blanca City 内的海滨水上乐园，造浪池、漂流河与多组滑道为游客带来丰富选择…",
+"Bờ biển Vũng Tàu nhìn từ trên núi, phố xá san sát chạy ra tận mép sóng": "从山上俯瞰头顿海岸，密集的街区一直延伸到浪边",
+"Bờ biển Vũng Tàu năm 2022, trước khi công viên nước mở cửa. Công viên cũng nằm dọc dải biển này.": "2022年的头顿海岸，那时水上乐园尚未开业。乐园也坐落在这条海岸线上。",
 
 // ========== Cần Thơ = 芹苴 ==========
 "Chợ nổi, vườn trái cây và đời sống sông nước": "水上市场、果园飘香与地道水乡慢生活",
@@ -2724,6 +2728,8 @@ export default {
 "Đi xuồng nhỏ dọc rạch để nhìn gần các bụi cây chim đậu.": "乘小木船沿着幽静河道缓行，近距离观察林梢栖息的鸟群。",
 "Ghi nhận khoảng 84 loài chim.": "园区内已记录到约84种鸟类。",
 "Giữ yên lặng, không dùng đèn flash; mang thuốc chống muỗi.": "观鸟时保持安静、切勿开启闪光灯，并记得随身携带防蚊液。",
+"Khúc sông lúc chiều xuống, chiếc ghe chạy giữa hai bờ cây xanh, mây sẫm phía chân trời còn ánh vàng": "黄昏的河面，一条船在两岸绿树间驶过，乌云下的天边还留着一抹金光",
+"Ảnh minh họa một khúc sông lúc chiều xuống, giờ đàn cò thường bay về. Đây chưa phải ảnh chụp tại sân chim.": "示意图：黄昏时分的河面，正是白鹭归巢的时刻。照片并非在鸟类保护区拍摄。",
 
 // ========== Châu Đốc = 朱笃 ==========
 "Núi Sam, rừng tràm và biên giới miền Tây": "杉山、白千层林与西部边境风情",
