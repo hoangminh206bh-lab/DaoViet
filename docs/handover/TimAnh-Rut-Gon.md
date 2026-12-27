@@ -9,19 +9,19 @@ Tiêu chuẩn ảnh giữ nguyên như mục "Ảnh thế nào thì dùng đư�
 | id | Nơi | Ảnh đang dùng hỏng ở đâu | Cảnh cần |
 |---|---|---|---|
 | `cho-xom-luoi` | Chợ Xóm Lưới, Vũng Tàu | chưa có ảnh | dãy sạp hoặc lối đi trong chợ |
-| `aqua-adventure` | Aqua Adventure, Phú Quốc | chưa có ảnh | toàn cảnh khu trượt nước |
+| `aqua-adventure` | Sun World Aqua Adventure, **Vũng Tàu** | chưa có ảnh | toàn cảnh công viên nước. **Ở Vũng Tàu, không phải Hòn Thơm, Phú Quốc** |
 | `bao-tang-the-gioi-ca-phe` | Bảo tàng Thế giới Cà phê | chưa có ảnh | tòa nhà mái cong nhìn từ ngoài |
 | `hang-toi` | Sông Chày, Hang Tối | **sai nơi**: đang là ảnh hang Sơn Đoòng | sông Chày xanh, cửa hang, đu dây |
 | `dam-o-loan` | Đầm Ô Loan | chụp bia đá, dây điện vắt ngang | mặt đầm nhìn từ trên cao |
 | `bao-tang-cham` | Bảo tàng Điêu khắc Chăm | ảnh đen trắng thời Pháp | tòa nhà vàng hoặc phòng trưng bày |
-| `ho-tri-an` | Hồ Trị An | chụp qua cửa máy bay, mờ | mặt hồ và đảo |
+| `ho-tri-an` | Hồ Trị An | chụp qua cửa máy bay, mờ | mặt hồ xanh và đảo, không lấy con đập |
 | `dinh-cau-cho-dem` | Dinh Cậu | chỉ thấy bàn thờ | mỏm đá và biển |
 | `thich-ca-phat-dai` | Thích Ca Phật Đài | cổng có băng rôn năm 2014 | tượng Phật trắng trên sườn núi |
 | `cho-noi-phong-dien` | Chợ nổi Phong Điền | cận cảnh thúng chanh | ghe thuyền trên sông |
 | `con-tan-phong` | Cồn Tân Phong | sân một căn nhà | cồn, kênh rạch, vườn cây |
-| `chua-tay-an` | Chùa Tây An | cận cảnh dãy tượng | mặt trước chùa, mái vòm |
+| `chua-tay-an` | Chùa Tây An, Châu Đốc | cận cảnh dãy tượng | mặt trước chùa, mái vòm. **Phải là chùa dưới chân Núi Sam** |
 | `vien-hai-duong-hoc` | Viện Hải dương học | mặt tiền văn phòng | khu nhìn ra biển hoặc bể cá lớn |
-| `cho-tinh-khau-vai` | Chợ tình Khâu Vai | đông, thấy rõ mặt người | thung lũng, mái nhà, khu chợ nhìn rộng |
+| `cho-tinh-khau-vai` | Chợ tình Khâu Vai | đông, thấy rõ mặt người | thung lũng, mái nhà, khu chợ nhìn rộng. **Không dùng video của GIÓ LÀO TV: mô tả ghi "Do not reup"** |
 
 ## Codex: 13 nơi
 
@@ -35,8 +35,8 @@ Tiêu chuẩn ảnh giữ nguyên như mục "Ảnh thế nào thì dùng đư�
 | `vuon-quoc-gia-yok-don` | Vườn quốc gia Yok Đôn | sông đục, năm 2006 | rừng khộp, sông Sêrêpốk |
 | `vuon-quoc-gia-phu-quoc` | Vườn quốc gia Phú Quốc | đường đất sạt | rừng và núi từ trên cao |
 | `ghenh-rang-tien-sa` | Ghềnh Ráng, Tiên Sa | tối | vách đá và biển |
-| `bao-tang-dak-lak` | Bảo tàng Đắk Lắk | cổng và mặt đường | tòa nhà mái dài kiểu Ê Đê |
-| `hon-rom` | Hòn Rơm | ảnh quá dẹt, vướng lều bạt | bãi biển và đồi |
+| `bao-tang-dak-lak` | Bảo tàng Đắk Lắk | cổng và mặt đường | tòa nhà hình nhà dài. **Đừng nhầm với Bảo tàng Thế giới Cà phê** |
+| `hon-rom` | Hòn Rơm | ảnh quá dẹt, vướng lều bạt | bãi biển và đồi. **Đúng Hòn Rơm, không lấy Gành Mũi Né** |
 | `ho-than-tho` | Hồ Than Thở | tối, có logo | mặt hồ và rừng thông |
-| `phja-oac` | Phja Oắc | chỉ thấy cành cây trong sương | núi, mây, rừng rêu nhìn rộng |
+| `phja-oac` | Phja Oắc | chỉ thấy cành cây trong sương | núi, mây, rừng rêu nhìn rộng. **Không lấy ruộng Quang Thành** |
 | `bai-ca-duoc` | Bãi Cà Dược | bụi rậm và mái bạt | bãi biển |

@@ -536,10 +536,10 @@ export default {
 "Đi bộ từ Lao Chải sang Tả Van, chừng nửa ngày, đường dễ; thuê một chị người địa phương dẫn thì được đi lối giữa ruộng.": "라오차이에서 따반까지 반나절 정도 걸어보세요. 길이 완만하고, 현지 아주머니 가이드를 동행하면 논 한가운데로 이어지는 숨은 오솔길도 걸어볼 수 있어요.",
 "Tìm những tảng đá cổ có hình khắc nằm rải trong thung lũng, rồi ngồi nghỉ ở cầu mây bắc qua suối.": "계곡 곳곳에 흩어져 있는 고대 암각화 바위들을 찾아보고, 개울 위에 놓인 구름다리(꺼우마이)에 앉아 잠시 쉬어가세요.",
 "Đường đất trơn sau mưa; nên mang giày có đế bám.": "비가 온 뒤에는 흙길이 아주 미끄러우니 밑창 접지력이 좋은 신발을 꼭 신으세요.",
+"Ruộng bậc thang xanh uốn lượn ở bản Tả Van trong thung lũng Mường Hoa, xa xa là mấy mái nhà trên triền núi": "므엉호아 계곡 따반 마을의 굽이치는 초록빛 계단식 논, 멀리 산비탈에 보이는 지붕 몇 채",
+"Tả Van tháng Bảy, lúa xanh kín cả triền đồi.": "7월의 따반, 온 비탈이 초록빛 벼로 가득해요.",
 "Ruộng bậc thang Sa Pa vàng dần nhìn từ trên cao, mấy nếp nhà nằm lẫn giữa các khóm cây": "하늘에서 내려다본 노랗게 물들어 가는 사파의 계단식 논, 나무 사이로 보이는 집 몇 채",
 "Ruộng bậc thang Sa Pa cuối tháng Tám, lúa bắt đầu ngả vàng.": "8월 하순의 사파 계단식 논, 벼가 막 노랗게 익기 시작해요.",
-"Khách đi bộ trên con đường dốc xuống bản Tả Van, phía trước là sườn núi thung lũng Mường Hoa": "따반 마을로 내려가는 비탈길을 걷는 여행자들, 앞쪽은 므엉호아 계곡의 산비탈",
-"Đường đi bộ xuống bản Tả Van.": "따반 마을로 내려가는 길.",
 // Bản Cát Cát = Cat Cat Village
 "Bản Cát Cát": "깟깟 마을",
 "Bản của người H’Mông nằm sát thị trấn, đường đá dẫn xuống thung lũng, có thác nhỏ và guồng nước. Nhà gỗ, xưởng dệt vải lanh và nhuộm chàm nằm hai bên": "사파 시내 바로 아래에 자리한 흐몽족 마을로, 돌계단 길이 계곡 아래 작은 폭포와 물레방아까지 이어져요. 길 양옆으로 목조 가옥과 삼베 직조·쪽빛 염색 공방이 늘어서…",

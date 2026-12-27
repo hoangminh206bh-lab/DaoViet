@@ -536,10 +536,10 @@ export default {
 "Đi bộ từ Lao Chải sang Tả Van, chừng nửa ngày, đường dễ; thuê một chị người địa phương dẫn thì được đi lối giữa ruộng.": "ラオチャイ村からタヴァン村へのトレッキングは半日ほどで歩きやすいコースです。地元の女性ガイドに案内をお願いすると、棚田のど真ん中を抜ける絶景ルートを連れて行ってくれます。",
 "Tìm những tảng đá cổ có hình khắc nằm rải trong thung lũng, rồi ngồi nghỉ ở cầu mây bắc qua suối.": "渓谷に点在する謎の模様が刻まれた古代の巨石群を探したり、川に架かる吊り橋（カウマイ）でひと休みしたりするのも楽しいですよ。",
 "Đường đất trơn sau mưa; nên mang giày có đế bám.": "雨上がりの土道はとても滑りやすいので、靴底のグリップがしっかりした靴を履いていきましょう。",
+"Ruộng bậc thang xanh uốn lượn ở bản Tả Van trong thung lũng Mường Hoa, xa xa là mấy mái nhà trên triền núi": "ムオンホア渓谷のタヴァン村に広がる緑の棚田の曲線、遠くの山の斜面に家の屋根がいくつか見える",
+"Tả Van tháng Bảy, lúa xanh kín cả triền đồi.": "七月のタヴァン、斜面いっぱいに稲の緑が広がります。",
 "Ruộng bậc thang Sa Pa vàng dần nhìn từ trên cao, mấy nếp nhà nằm lẫn giữa các khóm cây": "上空から見た黄色く色づきはじめたサパの棚田、木立の間に家が点々と見える",
 "Ruộng bậc thang Sa Pa cuối tháng Tám, lúa bắt đầu ngả vàng.": "八月下旬のサパの棚田、稲が色づきはじめるころ。",
-"Khách đi bộ trên con đường dốc xuống bản Tả Van, phía trước là sườn núi thung lũng Mường Hoa": "タヴァン村へ下る坂道を歩く旅行者、前方にはムオンホア渓谷の山の斜面",
-"Đường đi bộ xuống bản Tả Van.": "タヴァン村へ下る道。",
 // Bản Cát Cát = Cat Cat Village
 "Bản Cát Cát": "カットカット村",
 "Bản của người H’Mông nằm sát thị trấn, đường đá dẫn xuống thung lũng, có thác nhỏ và guồng nước. Nhà gỗ, xưởng dệt vải lanh và nhuộm chàm nằm hai bên": "サパの町のすぐそばにあるモン族の村です。谷底へ続く石段の先には可憐な滝と水車があり、木造の家々や麻織り・藍染めの工房が道の両脇に並んでいます。",
