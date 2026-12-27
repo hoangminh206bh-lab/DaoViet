@@ -42,5 +42,60 @@
     "noiGhiTrenTrang": "Cat Tien National Park (Vietnam) Crocodile Lake",
     "chacDungNoi": true,
     "ghiChu": "Ảnh dự phòng sáng rõ: Bàu Sấu trong Vườn quốc gia Cát Tiên"
+  },
+  {
+    "id": "langbiang",
+    "file": "langbiang.jpg",
+    "trang": "https://www.pexels.com/photo/37715411/",
+    "tacGia": "Tường Chopper",
+    "giayPhep": "Pexels License",
+    "ngayChup": "2026-04-29",
+    "noiGhiTrenTrang": "Lang Biang - Đà Lạt, Lâm Đồng, Việt Nam",
+    "chacDungNoi": true,
+    "ghiChu": "Toàn cảnh nhìn từ núi Langbiang xuống thung lũng và thành phố Đà Lạt"
+  },
+  {
+    "id": "caudat",
+    "file": "caudat.jpg",
+    "trang": "https://www.pexels.com/photo/31505945/",
+    "tacGia": "DO TRUONG NGHIAX",
+    "giayPhep": "Pexels License",
+    "ngayChup": "2024-02-17",
+    "noiGhiTrenTrang": "Dalat, Lam Dong, Vietnam",
+    "chacDungNoi": false,
+    "ghiChu": "Ảnh dọc (không có ảnh ngang từ 2020+ ghi rõ Cầu Đất); trang chỉ ghi Dalat, Lam Dong, Vietnam (đồi chè bình minh tại Đà Lạt)"
+  },
+  {
+    "id": "ga",
+    "file": "ga.jpg",
+    "trang": "https://commons.wikimedia.org/wiki/File:Ga_%C4%90%C3%A0_L%E1%BA%A1t_2022.jpg",
+    "tacGia": "Huynhdat1909",
+    "giayPhep": "CC BY-SA 4.0",
+    "ngayChup": "2023-05-28",
+    "noiGhiTrenTrang": "Ga Đà Lạt năm 2022 (West facade of Da Lat Station)",
+    "chacDungNoi": true,
+    "ghiChu": "Mặt tiền chính ba mái nhọn Ga Đà Lạt và sân hoa phía trước"
+  },
+  {
+    "id": "truclam",
+    "file": "truclam.jpg",
+    "trang": "https://www.pexels.com/photo/road-view-of-truc-lam-buddhist-monastery-in-da-lat-in-vietnam-23915215/",
+    "tacGia": "Serg Alesenko",
+    "giayPhep": "Pexels License",
+    "ngayChup": "2024-03-30",
+    "noiGhiTrenTrang": "Da Lat, Vietnam (Truc Lam Buddhist Monastery)",
+    "chacDungNoi": true,
+    "ghiChu": "Toàn cảnh cổng, lối đi và chánh điện Thiền viện Trúc Lâm giữa rừng thông"
+  },
+  {
+    "id": "cot-co-lung-cu",
+    "file": "cot-co-lung-cu.jpg",
+    "trang": "https://www.pexels.com/photo/lung-cu-flag-tower-on-clear-day-34160178/",
+    "tacGia": "Thai Nguyen",
+    "giayPhep": "Pexels License",
+    "ngayChup": null,
+    "noiGhiTrenTrang": "Dong Van, Vietnam (Lung Cu Flag Tower)",
+    "chacDungNoi": true,
+    "ghiChu": "Trang không ghi ngày chụp (EXIF); ngày đăng trên Pexels: 2025-10-04"
   }
 ]
