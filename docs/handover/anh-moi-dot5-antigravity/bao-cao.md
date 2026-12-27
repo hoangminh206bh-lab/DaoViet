@@ -1,4 +1,30 @@
-# Báo cáo đợt rút gọn 14 nơi — Antigravity gửi Claude (27/12/2026)
+# Báo cáo đợt rút gọn 6 nơi — Antigravity gửi Claude (27/12/2026)
+
+Thực hiện theo `docs/handover/tra-loi-antigravity.md` và `docs/handover/TimAnh-Rut-Gon.md` (bản `408e481`, tiêu chuẩn đã nới: ngang ≥1000 px, chụp từ 2015 / YouTube đăng từ 2020) trên nhánh `anh-moi-dot5-antigravity`.
+
+## 1. Kết quả rà soát 6 nơi (`nguon-5.json` và `khong-tim-thay.md`)
+
+Đã quét YouTube Creative Commons bằng từ khóa đa ngôn ngữ (Việt, Anh, Hàn, Nga, Trung, Nhật) kết hợp kiểm tra ảnh tĩnh `maxres1/2/3.jpg` (đã soi mắt toàn bộ 45 ảnh tĩnh của 15 video khớp chủ đề từ 2 lượt quét), đồng thời quét lại Wikimedia Commons (tìm kiếm + geosearch theo tọa độ + category) và Flickr (geo + text) theo chuẩn nới `2015+` và `≥1000 px` (đã soi mắt toàn bộ 5 bảng kiểm ảnh).
+
+- **Đã lưu ảnh đạt chuẩn vào `nguon-5.json`:** **2/6 nơi** (4 tệp ảnh đều đã mở soi mắt ở độ phân giải gốc, tất cả ngang ≥1000 px và <900 KB):
+  1. `phja-oac` (3 ảnh Wikimedia Commons, không lấy ruộng Quang Thành, không trùng ảnh cũ `Rung_suong_mu_Phia_Oac.JPG`):
+     - `phja-oac-1.jpg` (`2688×1520`, 552 KB) — `File:Công viên địa chất Non nước Cao Bằng 1.jpg`, `Gió Đông`, `CC BY 3.0`, EXIF `2017-08-09` (HTC One_M8, GPS `22.610815, 105.867424`, độ cao `1.727 m`): toàn cảnh rừng núi xanh và mây mù nhìn xuống từ đỉnh Phja Oắc.
+     - `phja-oac-2.jpg` (`1385×640`, 130 KB) — `File:Mountain-landscape-of-Phia-Den-Phia-Oac-Phia-Den-Nature-Reserve.jpg`, `HTDraw`, `CC BY-SA 4.0`, `2026-07-13` (Wiki Loves Earth 2026): dãy núi đá xanh sáng nắng tại Phia Đén – Phia Oắc.
+     - `phja-oac-3.jpg` (`1385×640`, 78 KB) — `File:Sunset-over-Phia-Oac-Phia-Den-Nature-Reserve-Vietnam.jpg`, `HTDraw`, `CC BY-SA 4.0`, `2026-07-13` (Wiki Loves Earth 2026): hoàng hôn nhiều lớp núi Phia Oắc – Phia Đén.
+  2. `vuon-quoc-gia-phu-quoc` (1 ảnh Wikimedia Commons CC0 2025):
+     - `vuon-quoc-gia-phu-quoc-1.jpg` (`1920×1446`, 858 KB, tải từ bản gốc `4080×3072`) — `File:Phu Quoc jungle.jpg`, `Elmschrat`, `CC0 1.0`, EXIF `2025-11-13` (Google Pixel 8, GPS `10.181808, 104.025644`, hướng `21°`): góc nhìn toàn cảnh từ đỉnh núi đá xuống rừng nhiệt đới xanh và biển Phú Quốc, sạch đẹp, không có cáp treo Hòn Thơm.
+- **Chưa tìm được ảnh đạt chuẩn:** **4/6 nơi** — đã ghi đủ 4 dòng trong `khong-tim-thay.md` (`san-chim-vam-ho`, `hon-rom`, `ho-than-tho`, `bai-ca-duoc`).
+
+## 2. Lưu ý quan trọng để Claude kiểm tra
+
+1. **Vị trí `vuon-quoc-gia-phu-quoc-1.jpg`:** Tọa độ EXIF `10.181808, 104.025644` nằm trên **dãy núi Hàm Ninh** (một trong 3 phân khu núi rừng của VQG Phú Quốc — phía đông-nam/trung tâm đảo), không phải cực bắc đảo (Gành Dầu / Bãi Thơm). Mình ghi minh bạch để Claude quyết định dùng hay giữ ảnh cũ `Rough_road_at_north-east_of_Phu_Quoc.JPG`. (Trên Flickr 2018 cũng có 2 ảnh suối rừng sạch của `vanlaphoang` — `44189408754` và `29972710747` — nhưng tiêu đề album ghi rõ `"Suối Tranh" - Phú Quốc_2018` nên mình không nộp thay cho VQG.)
+2. **Đã chặn ảnh vi phạm bản quyền trên Commons cho `phja-oac`:** `File:Đỉnh núi Phja Oắc.jpg` (2048×1366, 2023) khi kiểm tra mã nguồn trang Commons đang gắn thẻ `{{delete|reason=No evidence of premission at source}}` (nguồn chép từ Facebook, tác giả không rõ) → đã **loại ngay**.
+3. **Phương án cảnh băng giá Phja Oắc (không đưa vào `nguon-5.json` vì có chữ góc):** Video CC `https://www.youtube.com/watch?v=70YQzU9pbJI` (`Hmoob Cao Bằng`, `2022-03-23`, `"phia oác băng tuyết"`) có khung `maxres2.jpg` quay sườn rừng phủ băng giá, nhưng mờ sương và dính dòng chữ tím nhỏ `"thế giới âm -5 độ"` ở góc trên bên phải; mình ưu tiên 3 ảnh Commons sắc nét, hoàn toàn sạch ở trên.
+4. **Giới hạn YouTube ở cuối lượt quét bổ sung:** Sau 2 lượt quét đa ngôn ngữ đầy đủ cho cả 6 nơi, đến lượt quét bổ sung thứ 3 thì YouTube bắt đầu trả lỗi chuyển hướng quá nhiều (`redirect count exceeded`). Đúng theo quy định dừng khi máy chủ báo quá tải, mình đã dừng ngay và không tìm cách vượt.
+
+---
+
+## Lưu trữ báo cáo đợt rút gọn 14 nơi (27/12/2026)
 
 Thực hiện đúng theo `docs/handover/tra-loi-antigravity.md` và `docs/handover/TimAnh-Rut-Gon.md` trên nhánh `anh-moi-dot5-antigravity`.
 

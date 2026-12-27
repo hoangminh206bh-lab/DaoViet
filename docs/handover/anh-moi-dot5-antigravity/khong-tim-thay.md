@@ -1,4 +1,17 @@
-# Không tìm thấy ảnh — Đợt rút gọn 14 nơi (10/14 nơi chưa có ảnh tĩnh đạt chuẩn)
+# Không tìm thấy ảnh — Đợt rút gọn 6 nơi (4/6 nơi chưa có ảnh đạt chuẩn)
+
+Ngày cập nhật: 2026-12-27 (theo `docs/handover/tra-loi-antigravity.md` và `docs/handover/TimAnh-Rut-Gon.md` bản `408e481`, tiêu chuẩn đã nới: ≥1000 px, chụp từ 2015 / YouTube đăng từ 2020).
+Đã nộp ảnh đạt chuẩn vào `nguon-5.json` cho **2/6 nơi**: `phja-oac` (3 ảnh Wikimedia Commons) và `vuon-quoc-gia-phu-quoc` (1 ảnh Wikimedia Commons CC0 2025, kèm lưu ý tọa độ dãy Hàm Ninh).
+4 nơi còn lại chưa tìm được ảnh tĩnh YouTube CC (`maxres1/2/3.jpg`) sạch hoặc ảnh Commons/Flickr (2015+, ≥1000 px) đạt chuẩn:
+
+- `san-chim-vam-ho` (Sân chim Vàm Hồ, Bến Tre): không có video YouTube CC 2020+ sạch (ngoài `vN5DQundDiE` có `© Bản quyền thuộc về Hiệp Râu` và `m0X5ywrKiaM` đã cấm); Commons (tìm kiếm + geosearch + category) và Flickr (geo + text 2015+) không có ảnh đúng nơi.
+- `hon-rom` (Hòn Rơm, Mũi Né): các ảnh tĩnh YouTube CC 2020+ đều dính logo/chữ lớn, là đường phố/resort Hàm Tiến hoặc thuyền thúng Gành Mũi Né (`h67ghkd6ixQ`, `eFD8cjbqmQM`, `FxDzYSeF4UM`); Commons/Flickr 2015+ chỉ có Đồi Cát Đỏ, Bãi Đá Ông Địa hoặc công trình resort, không có ảnh bãi biển và đồi Hòn Rơm.
+- `ho-than-tho` (Hồ Than Thở, Đà Lạt): Commons `Category:Than Tho Lake` chỉ còn ảnh cũ trước 2015 (ảnh 2013 của `Bem photography` và `Sương_trên_mặt_hồ_Than_Thở.jpg` EXIF 2013-07-10); YouTube CC 2020+ chỉ ra video nhạc; Flickr 2015+ chỉ ra nhà kính Đà Lạt trong sương hoặc nhầm miền Tây/Hồ Xuân Hương.
+- `bai-ca-duoc` (Bãi Cà Dược, Tuy Phong): không tìm thấy video YouTube CC 2020+ đúng địa danh; Commons (tìm kiếm + geosearch + category) chỉ có ảnh cũ đang dùng trên web; Flickr 2015+ toàn bộ là ảnh quảng cáo in hộp giấy không liên quan.
+
+---
+
+## Lưu trữ đợt rút gọn 14 nơi (10/14 nơi chưa có ảnh tĩnh đạt chuẩn)
 
 Ngày cập nhật: 2026-12-27 (theo `docs/handover/TimAnh-Rut-Gon.md` và `docs/handover/tra-loi-antigravity.md`).
 Đã tìm 4/14 nơi có ảnh tĩnh `maxres*.jpg` đạt chuẩn và lưu vào `nguon-4.json`: `hang-toi`, `dam-o-loan`, `bao-tang-cham`, `ho-tri-an`.
