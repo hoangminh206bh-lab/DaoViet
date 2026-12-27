@@ -1,5 +1,17 @@
 # Đợt cuối trước hạn nộp · 28/12/2026
 
+Đã đối chiếu mục “đợt cuối trước hạn nộp” trên `main` tại `813993e`. Đã đẩy riêng từng nơi lên `anh-moi-dot5-codex` trước trưa 28/12 theo giờ Việt Nam. [Nguồn lượt 3](nguon-3.json) có 7 JPEG cho 5 nơi. [Bốn nơi chưa có ảnh thay thế](khong-tim-thay.md) gồm thác Dải Yếm, chùa Gò Kén, đầm Ô Loan và chợ tình Khâu Vai. Đã ghi các liên kết có thể đối chiếu. Khi tra nguồn thác, Flickr trả HTTP 429 nên đã dừng truy cập dịch vụ này. Các kết quả chỉ thấy trong danh sách tìm kiếm chưa được coi là ảnh đã xác minh.
+
+| Nơi | Tệp và lưu ý cho Claude |
+|---|---|
+| Hòn Rơm · `5dc5e9d` | [Bản gốc 3175 × 800](hon-rom-1.jpg) của Prenn năm 2011. Tệp 2.585.067 byte, giữ nguyên theo yêu cầu để cắt lại. Ô dù ở mép phải. |
+| Hồ Lắk · `872c49f` | [Bản gốc 1024 × 768](ho-lak-2.jpg) từ Lak District. Ảnh đã có từ năm 2010, không rõ ngày chụp. Đây là tệp được yêu cầu riêng. Các ảnh Holak.JPG và Lak.JPG trong cùng danh mục vướng cây hoặc chủ yếu là ruộng. |
+| Cù Lao Chàm · `1e4ec76` | [Toàn cảnh từ bãi Mỹ Khê](cu-lao-cham-1.jpg) rộng 1600 px. [Ảnh bờ đảo](cu-lao-cham-2.jpg) rộng 2048 px, dùng bổ sung. |
+| Nhà thờ Con Gà · `0537d6a` | [Mặt tiền và toàn bộ tháp](nha-tho-con-ga-1.jpg) rộng 2000 px. Địa điểm ghi rõ đường Trần Phú, Hải Châu, Đà Nẵng. Ảnh dọc nên giữ đỉnh tháp khi cắt. |
+| Sân chim Vàm Hồ · `a5bded3` | Một ảnh đúng rừng phòng hộ và một ảnh minh họa cảnh sông rạch Bến Tre. Xem chi tiết bên dưới. |
+
+Đã mở lại 7 tệp, kiểm tra định dạng, kích thước, nguồn, tác giả và giấy phép. Mỗi tệp có một bản ghi. Đã so sánh từng byte với ảnh tải từ Commons cho Hòn Rơm và Hồ Lắk. Hai ảnh cũ này được gửi theo yêu cầu đích danh. Ảnh Phát Diệm trong báo cáo cũ chỉ nên ghi “trong quần thể nhà thờ Phát Diệm” theo phản hồi trên main.
+
 ## Sân chim Vàm Hồ
 
 [Ảnh 1](san-chim-vam-ho-1.jpg) là rừng phòng hộ Vàm Hồ, chụp ngày 16/04/2024. Tệp gốc nằm trên Wikipedia tiếng Việt và tác giả ghi rõ CC BY-SA 4.0. [Ảnh 2](san-chim-vam-ho-2.jpg) là cảnh rạch dừa nước để minh họa. Nguồn chỉ ghi “Bến Tre, Ben Tre, Vietnam”. Đừng gắn chú thích chụp tại sân chim cho ảnh 2.
