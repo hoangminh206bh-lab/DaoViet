@@ -1371,8 +1371,10 @@ export default {
 "Không gian trưng bày sắp xếp khoa học theo từng địa điểm phát hiện chính như Mỹ Sơn, Trà Kiệu, Đồng Dương, Tháp Mẫm, Quảng Ngãi và Quảng Trị. Bảo tàng hiện bảo quản nhiều Bảo vật quốc gia có giá trị nghệ thuật đặc biệt như Đài thờ Mỹ Sơn E1 (thế kỷ VII–VIII), Đài thờ Đồng Dương (cuối thế kỷ IX), Tượng Bồ tát Tara bằng đồng và tượng thần Ganesha, Shiva, Gajasimha.": "館内はミーソン、チャキエウ、ドンズオン、タップマム、クアンガイ、クアンチといった主な出土地域ごとに分かりやすく展示されています。ミーソンE1祭壇（7〜8世紀）やドンズオン祭壇（9世紀末）、青銅製のターラー菩薩像をはじめ、ガネーシャやシヴァ神、ガジャシンハ像など、芸術的価値の高い国宝を間近で見ることができます。",
 "Điểm khởi đầu lý tưởng trước khi thăm Mỹ Sơn và các tháp Chăm": "ミーソンやチャム塔巡りの前に訪れたい出発点",
 "Các phòng trưng bày thoáng, có bảng chú thích song ngữ Việt – Anh rõ ràng và hệ thống mã QR/thuyết minh tự động giúp người mới tìm hiểu văn hóa Chăm dễ dàng theo dõi. Chỉ cần dành khoảng 1–1,5 giờ tại đây vào buổi trưa nắng hoặc ngày mưa, lúc tới Thánh địa Mỹ Sơn hay Tháp Bà Ponagar bạn sẽ nhận ra ngay các vị thần và hoa văn trên tháp.": "開放感のある展示室にはベトナム語・英語の分かりやすい解説パネルがあり、QRコードや音声ガイドも充実しているので、チャム文化に初めて触れる方でも気軽に楽しめます。暑いお昼や雨の日に1〜1.5時間ほど立ち寄っておけば、あとでミーソン聖域やポーナガル塔を訪れたとき、彫刻の神様や文様がすっと目に入ってきますよ。",
-"Ảnh Bảo tàng Điêu khắc Chăm": "ダナン・チャム彫刻博物館の写真",
-"Ecole Francaise dExtreme Orient Section des Antiquites Chames en Tourane.": "フランス極東学院 トゥーラン（ダナン）チャンパ古美術部門",
+"Tượng linh thú bằng đá trong phòng trưng bày của Bảo tàng Điêu khắc Chăm": "チャム彫刻博物館の展示室にある石の霊獣像",
+"Đứng gần mới thấy hết từng nét chạm trên đá.": "近くに立つと、石に刻まれた線の一本一本が見えてきます。",
+"Sân trước và tòa nhà Bảo tàng Chăm thời Pháp, ảnh đen trắng": "フランス統治時代のチャム博物館の前庭と建物、白黒写真",
+"Bảo tàng thời Pháp, khi Đà Nẵng còn gọi là Tourane.": "ダナンがまだトゥーラン（Tourane）と呼ばれていたころの博物館。",
 // Đèo Hải Vân = Hai Van Pass
 "Đèo Hải Vân": "ハイヴァン峠",
 "Đèo dài khoảng 20 km vắt ngang dãy Bạch Mã, nối Đà Nẵng với Huế. Từ đỉnh nhìn xuống vịnh Lăng Cô và bán đảo Sơn Trà; trên đỉnh còn cổng cổ Hải Vân…": "バックマー山脈を横切り、ダナンとフエを結ぶ全長約20kmの峠道です。頂上からはランコー湾とソンチャ半島を見渡せ、古い城門・ハイヴァン関も残って…",
@@ -1610,8 +1612,8 @@ export default {
 "Đi theo nhóm, dành khoảng 4 tiếng cho cả đu dây, bơi, tắm bùn rồi chèo kayak ra.": "グループで行って、ジップライン・スイミング・泥浴・カヤックまでたっぷり4時間ほどかけて満喫するのがおすすめです。",
 "Mặc đồ bơi, để điện thoại và đồ quý trong tủ khóa trước khi xuống nước.": "水着を着用し、水に入る前にスマートフォンや貴重品はロッカーに預けておきましょう。",
 "Cần biết bơi hoặc mặc áo phao; trẻ nhỏ không phù hợp với một số hoạt động.": "泳げること、またはライフジャケットの着用が必要です。小さなお子さんには不向きなアクティビティもあります。",
-"Ảnh Sông Chày – Hang Tối": "チャイ川＆ハントイ（ダークケーブ）の写真",
-"A Beam Through the Darkness - Son Doong Cave": "暗闇に差し込む一条の光 — ソンドン洞窟",
+"Thuyền du lịch chạy trên sông Chày xanh ngọc, hai bên là vách núi đá vôi phủ kín cây rừng": "翡翠色のチャイ川を進む遊覧船、両岸は森に覆われた石灰岩の崖",
+"Sông Chày xanh ngọc, thuyền đi giữa hai vách núi.": "翡翠色のチャイ川、船はふたつの崖のあいだを進みます。",
 // Suối Nước Moọc = Mooc Spring
 "Suối Nước Moọc": "スオイ・ヌオック・モック（モック渓流）",
 "Suối chảy ra từ hang đá, nước trong xanh, có cầu gỗ và bè trúc ven rừng. Đường đi bộ ngắn qua rừng, có bóng râm dày.": "岩の洞穴から湧き出す透き通った青い渓流で、森沿いに木橋や竹いかだが設けられています。深い木陰に包まれた短い森の散策路も心地よいスポットです。",
@@ -1674,8 +1676,8 @@ export default {
 "Đi từ mộ Hàn Mặc Tử xuống bãi Trứng, nơi đá tròn xếp kín bờ, mang giày bám vì đá trơn.": "ハン・マック・トゥーの墓から、丸い石がぎっしり並ぶ卵岩の浜（バイチュン）へ下りてみてください。石が滑りやすいので、グリップ力のある靴で行くと安心です。",
 "Ghé xem nghệ nhân viết thơ bằng bút lửa trên gỗ ở gần khu mộ.": "お墓の近くでは、焼きペンを使って木板に詩を書き上げる職人の技も覗いてみてくださいね。",
 "Đá ướt trơn; không tới sát mép nước khi có sóng lớn.": "濡れた岩は滑りやすいので、波が高いときは水際に近づきすぎないようご注意ください。",
-"Ảnh Ghềnh Ráng Tiên Sa": "ゲンラン・ティエンサーの写真",
-"View of Quy Nhon": "クイニョンの眺め",
+"Bãi biển Quy Nhơn uốn cong nhìn từ trên cao, cuối bãi là ngọn đồi mang dòng chữ Ghềnh Ráng - Tiên Sa": "上から見たクイニョンの弧を描く浜、その先に「Ghềnh Ráng - Tiên Sa」の文字がある丘",
+"Đang tắm biển, ngước lên là thấy đồi Ghềnh Ráng.": "海で泳ぎながら見上げると、そこがゲンランの丘。",
 // Tháp Đôi = Twin Cham Towers (Thap Doi)
 "Tháp Đôi": "タップドイ（双子塔）",
 "Cụm tháp Chăm gạch nung nằm giữa phố Quy Nhơn, hai tháp (cao khoảng 20 m và 18 m) với mái nhiều tầng. Tháp xây vào khoảng cuối thế kỷ XII – đầu thế…": "クイニョンの街なかに佇むレンガ造りのチャム塔群で、多層屋根を持つ2基の塔（高さ約20mと18m）が並んでいます。12世紀末から…",
@@ -1767,7 +1769,8 @@ export default {
 "Dừng trên đèo Quán Cau nhìn xuống trọn mặt đầm trước khi chạy vào.": "湖畔へ下りる前に、クアンカウ峠でひと休みしてオーロアン潟の全景を見渡すのがおすすめです。",
 "Ăn sò huyết, hàu, ghẹ đầm ở quán ven bờ lúc hoàng hôn; hỏi giá theo ký trước.": "夕暮れどきに湖畔の食堂で赤貝や牡蠣、ワタリガニを味わいましょう。注文前にキロあたりの値段を確認しておくと安心です。",
 "Chiều muộn đẹp nhất; hỏi giá thuyền trước.": "夕方遅くの景色が一番きれいです。ボートに乗る場合は事前に料金を確認しましょう。",
-"Đầm Ô Loan — Phú Yên": "オーロアン潟 — フーイエン",
+"Mặt đầm Ô Loan gợn sóng dưới trời xanh nhiều mây trắng, xa xa là dải đồi thấp": "白い雲の浮かぶ青空の下、さざ波の立つオーロアン潟、遠くに低い丘",
+"Đầm Ô Loan một ngày nhiều gió, nước gợn tới chân đồi.": "風の強い日のオーロアン潟、さざ波が丘のふもとまで続きます。",
 
 // ========== Nha Trang = ニャチャン ==========
 "Vịnh biển, tháp Chăm và nắng dài": "美しい湾、チャム塔、そして降り注ぐ太陽",
@@ -2040,7 +2043,8 @@ export default {
 "Vườn ký thỏa thuận ngừng cưỡi voi với tổ chức Animals Asia ngày 13/7/2018, nơi đầu tiên ở Việt Nam làm vậy.": "2018年7月13日に動物保護団体アニマルズ・アジアと象乗り廃止の協定を結び、ベトナムで最初の取り組みとなりました。",
 "Đặt trước với vườn để có hướng dẫn viên, không tự vào rừng.": "ガイド同行のため事前に公園へ予約し、無断で森へ入らないようにしてください。",
 "Mùa khô rất nóng và ít bóng cây; mang nhiều nước.": "乾季は大変暑く木陰も少ないため、飲み水を多めに持参してくださいね。",
-"Vườn quốc gia Yok Đôn — Buôn Ma Thuột": "ヨックドン国立公園 — バンメトート",
+"Con đường đất chạy giữa rừng khộp Yok Đôn mùa khô, phía trên là trời xanh mây trắng": "乾季のヨックドン、フタバガキの林を抜ける土の道、頭上には青空と白い雲",
+"Rừng khộp tháng Hai, lá rụng gần hết, nắng xuống tận mặt đường.": "二月の林、葉はほとんど落ちて、日ざしが道まで届きます。",
 
 // ========== Phan Thiết = ファンティエット ==========
 "Phố biển, nước mắm và những ngôi tháp cổ": "潮風薫る港町、名物ヌクマムと古のチャム塔",
@@ -2455,8 +2459,10 @@ export default {
 "Khu di tích lịch sử Địa đạo Củ Chi (Di tích quốc gia đặc biệt từ năm 2015) hiện mở cửa đón khách tại hai điểm chính: Bến Đình (gần trung tâm TP.HCM hơn, khoảng 50 km, phổ biến với các tour nửa ngày) và Bến Dược (cách khoảng 70 km, rộng rãi hơn, ít đông hơn và nằm cạnh Đền Tưởng niệm Liệt sĩ Bến Dược cùng khu tái hiện vùng giải phóng). Cả hai điểm đều có hướng dẫn viên tại chỗ thuyết minh theo nhóm.": "2015年に国家特別遺跡に指定されたクチトンネル歴史遺跡地区では、現在2つのエリアが公開されています。ホーチミン市中心部から約50kmと近く半日ツアーで人気の「ベンディン」と、約70km離れた「ベンズオック」です。ベンズオックはより広々として混雑が少なく、ベンズオック戦没者慰霊堂や解放区再現エリアも隣接しています。どちらのエリアでも現地ガイドによるグループ案内を受けられます。",
 "Trải nghiệm xuống hầm và lưu ý sức khỏe": "トンネル潜入体験と体調面のポイント",
 "Các đoạn hầm dành cho du khách đã được nới rộng và có đèn chiếu sáng nhưng vẫn hẹp, thấp và khá nóng ẩm. Người sợ không gian kín, có vấn đề hô hấp, tim mạch hoặc đau khớp gối không bắt buộc phải xuống hầm mà vẫn có thể xem trọn các khu trưng bày trên mặt đất. Quãng đi và về từ trung tâm thành phố mất khoảng 3–4 giờ cả di chuyển lẫn tham quan; nên đi buổi sáng sớm để tránh nắng trưa.": "見学用のトンネル区間は広げられ照明も設置されていますが、それでも狭く低く、かなり蒸し暑くなっています。閉所が苦手な方や、呼吸器・心臓に不安のある方、膝が痛い方は無理に地下へ降りなくても、地上の展示エリアだけで見どころを十分に楽しめます。市内中心部からの往復と見学をあわせて3〜4時間ほどかかるため、日中の厳しい暑さを避けて早朝に出発するのがおすすめです。",
-"Ảnh Địa đạo Củ Chi": "クチトンネルの写真",
-"Cu Chi Tunnels Vietnam war": "クチトンネル（ベトナム戦争）",
+"Lối hầm hẹp trong lòng địa đạo Củ Chi, ánh đèn vàng hắt lên vách đất": "クチトンネル内部の狭い通路、土の壁を照らす琥珀色の明かり",
+"Cúi người đi trong lòng địa đạo, chỉ có ánh đèn vàng dẫn lối.": "身をかがめて進む地下道、道しるべは琥珀色の明かりだけ。",
+"Miệng hầm có rào gỗ giữa rừng cây ở Củ Chi": "クチの森の中、木の柵で囲まれたトンネルの入り口",
+"Miệng hầm nằm lặng giữa rừng.": "森の中にひっそりとたたずむトンネルの入り口。",
 // Rừng ngập mặn Cần Giờ = Can Gio Mangrove Forest
 "Rừng ngập mặn Cần Giờ": "カンザー・マングローブ林",
 "Khu dự trữ sinh quyển thế giới với rừng đước, sú vẹt trải rộng ở cửa sông Sài Gòn – Đồng Nai. Có thể đi xuồng len lỏi rạch nhỏ, đi bộ trên cầu gỗ và…": "サイゴン川とドンナイ川の河口にマングローブの森が広がるユネスコ生物圏保護区です。小舟で細い水路を抜けたり、木の遊歩道を歩いたり…",
@@ -2677,8 +2683,10 @@ export default {
 "Xem từ lúc nạo dừa, sên kẹo tới lúc cắt gói, thử tự tay gói vài viên.": "ココナッツを削るところから煮詰め、カットして包むまでを見学して、ぜひ自分の手でも何粒か包む体験をしてみてください。",
 "Mua thêm muỗng, tô, móc khóa làm từ gáo dừa, nhẹ và bền, hợp làm quà.": "ココナッツの殻で作られたスプーンやお椀、キーホルダーも軽くて丈夫なので、お土産にぴったりです。",
 "Kẹo ngon nhất khi vừa làm; bảo quản nơi khô ráo.": "できたてが一番のおいしさです。持ち帰ったら湿気の少ない場所で保管してくださいね。",
-"Ảnh Làng nghề kẹo dừa Bến Tre": "ベンチェ・ココナッツキャンディ工房の村の写真",
-"Ben Tre Cocoa-coconut candy (1)": "ベンチェのココア・ココナッツキャンディ（1）",
+"Thuyền xanh chạy trên con rạch ở Bến Tre, hai bờ dừa nước và cây xanh um tùm": "ベンチェの水路を行く青い船、両岸にはニッパヤシと緑が茂る",
+"Rạch dừa ở Bến Tre, quê của kẹo dừa.": "ベンチェのヤシの水路、ここはココナッツキャンディのふるさと。",
+"Mấy viên kẹo dừa vị ca cao của Bến Tre, gói trong giấy trong": "透明な包み紙に入ったベンチェのカカオ味ココナッツキャンディ",
+"Kẹo dừa vị ca cao, mua về làm quà.": "カカオ味のココナッツキャンディ、おみやげにどうぞ。",
 // Bảo tàng Bến Tre = Ben Tre Museum
 "Bảo tàng Bến Tre": "ベンチェ博物館",
 "Bảo tàng giới thiệu lịch sử và văn hóa của xứ dừa, trong đó có phần về phong trào Đồng Khởi năm 1960. Khuôn viên có nhà cổ và hiện vật nông nghiệp.": "ココナッツの里ベンチェの歴史と文化を紹介する博物館で、1960年のドンコイ運動に関する展示も見どころです。敷地内には古民家や農具などの展示もあります。",

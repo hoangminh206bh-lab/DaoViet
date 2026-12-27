@@ -1,42 +1,50 @@
-# Danh sách rút gọn: 27 nơi cần ảnh
+# Danh sách rút gọn: còn 20 nơi cần ảnh
 
-Thay cho danh sách 80 nơi trong `TimAnh-Dot5-20261227.md`. Claude đã xem lại từng ảnh cũ: 57 ảnh cũ vẫn đẹp và đúng nơi nên giữ, không tìm nữa. Chỉ còn 27 nơi dưới đây.
+Cập nhật 27/12/2026, sau khi nhận ảnh của Antigravity (`761dbb7`) và Codex (`45459d0`). Đã đưa lên web 7 nơi: Hang Tối, Củ Chi, kẹo dừa Bến Tre, Yok Đôn, Bảo tàng Chăm, Ghềnh Ráng, Đầm Ô Loan.
 
-Tiêu chuẩn ảnh giữ nguyên như mục "Ảnh thế nào thì dùng được" của phiếu đợt 5. Trang nào hỏi xác minh người thật hoặc báo gửi quá nhiều thì dừng, không tìm cách vượt.
+## Tiêu chuẩn đã nới
 
-## Antigravity: 14 nơi
+- Rộng từ **1000 px** là được. Trước đây đòi 1600 px.
+- Chụp từ **2015**. Không rõ ngày chụp thì tính theo ngày đăng, từ 2020.
+- Ảnh rộng thấy được nơi đó là đủ, không bắt buộc từ trên cao.
+- Giữ nguyên: đúng địa danh, giấy phép mở (CC0, CC BY, CC BY-SA, Public Domain, Pexels, Unsplash), không chữ hay logo ở giữa ảnh, không cận mặt người, không ảnh AI, không phải xin phép ai.
+- Trang nào hỏi xác minh người thật hoặc báo gửi quá nhiều thì dừng, không tìm cách vượt.
 
-| id | Nơi | Ảnh đang dùng hỏng ở đâu | Cảnh cần |
-|---|---|---|---|
-| `cho-xom-luoi` | Chợ Xóm Lưới, Vũng Tàu | chưa có ảnh | dãy sạp hoặc lối đi trong chợ |
-| `aqua-adventure` | Sun World Aqua Adventure, **Vũng Tàu** | chưa có ảnh | toàn cảnh công viên nước. **Ở Vũng Tàu, không phải Hòn Thơm, Phú Quốc** |
-| `bao-tang-the-gioi-ca-phe` | Bảo tàng Thế giới Cà phê | chưa có ảnh | tòa nhà mái cong nhìn từ ngoài |
-| `hang-toi` | Sông Chày, Hang Tối | **sai nơi**: đang là ảnh hang Sơn Đoòng | sông Chày xanh, cửa hang, đu dây |
-| `dam-o-loan` | Đầm Ô Loan | chụp bia đá, dây điện vắt ngang | mặt đầm nhìn từ trên cao |
-| `bao-tang-cham` | Bảo tàng Điêu khắc Chăm | ảnh đen trắng thời Pháp | tòa nhà vàng hoặc phòng trưng bày |
-| `ho-tri-an` | Hồ Trị An | chụp qua cửa máy bay, mờ | mặt hồ xanh và đảo, không lấy con đập |
-| `dinh-cau-cho-dem` | Dinh Cậu | chỉ thấy bàn thờ | mỏm đá và biển |
-| `thich-ca-phat-dai` | Thích Ca Phật Đài | cổng có băng rôn năm 2014 | tượng Phật trắng trên sườn núi |
-| `cho-noi-phong-dien` | Chợ nổi Phong Điền | cận cảnh thúng chanh | ghe thuyền trên sông |
-| `con-tan-phong` | Cồn Tân Phong | sân một căn nhà | cồn, kênh rạch, vườn cây |
-| `chua-tay-an` | Chùa Tây An, Châu Đốc | cận cảnh dãy tượng | mặt trước chùa, mái vòm. **Phải là chùa dưới chân Núi Sam** |
-| `vien-hai-duong-hoc` | Viện Hải dương học | mặt tiền văn phòng | khu nhìn ra biển hoặc bể cá lớn |
-| `cho-tinh-khau-vai` | Chợ tình Khâu Vai | đông, thấy rõ mặt người | thung lũng, mái nhà, khu chợ nhìn rộng. **Không dùng video của GIÓ LÀO TV: mô tả ghi "Do not reup"** |
+## Codex: 14 nơi
 
-## Codex: 13 nơi
+**Tải ngay 4 ảnh Codex đã thấy** (tiêu chuẩn mới cho phép), lấy bản lớn nhất trang cho tải:
 
-| id | Nơi | Ảnh đang dùng hỏng ở đâu | Cảnh cần |
-|---|---|---|---|
-| `san-chim-vam-ho` | Sân chim Vàm Hồ | chưa có ảnh | rừng ven sông có chim |
-| `nha-tho-da-phat-diem` | Nhà thờ đá Phát Diệm | ảnh đen trắng khoảng 1920 | Phương Đình và ao trước nhà thờ |
-| `dia-dao-cu-chi` | Địa đạo Củ Chi | cận cảnh vỏ đạn | lối đi trong rừng, miệng hầm |
-| `lang-nghe-keo-dua` | Làng nghề kẹo dừa Bến Tre | cận cảnh kẹo | lò kẹo, hoặc rạch dừa ở Bến Tre |
-| `ho-lak` | Hồ Lắk | cây che gần hết hồ | mặt hồ, núi, thuyền độc mộc |
-| `vuon-quoc-gia-yok-don` | Vườn quốc gia Yok Đôn | sông đục, năm 2006 | rừng khộp, sông Sêrêpốk |
-| `vuon-quoc-gia-phu-quoc` | Vườn quốc gia Phú Quốc | đường đất sạt | rừng và núi từ trên cao |
-| `ghenh-rang-tien-sa` | Ghềnh Ráng, Tiên Sa | tối | vách đá và biển |
-| `bao-tang-dak-lak` | Bảo tàng Đắk Lắk | cổng và mặt đường | tòa nhà hình nhà dài. **Đừng nhầm với Bảo tàng Thế giới Cà phê** |
-| `hon-rom` | Hòn Rơm | ảnh quá dẹt, vướng lều bạt | bãi biển và đồi. **Đúng Hòn Rơm, không lấy Gành Mũi Né** |
-| `ho-than-tho` | Hồ Than Thở | tối, có logo | mặt hồ và rừng thông |
-| `phja-oac` | Phja Oắc | chỉ thấy cành cây trong sương | núi, mây, rừng rêu nhìn rộng. **Không lấy ruộng Quang Thành** |
-| `bai-ca-duoc` | Bãi Cà Dược | bụi rậm và mái bạt | bãi biển |
+| id | Ảnh |
+|---|---|
+| `nha-tho-da-phat-diem` | https://www.flickr.com/photos/risastla/55319399800/ (CC BY-SA 4.0) |
+| `ho-lak` | https://commons.wikimedia.org/wiki/File:Le_lac_Lak.jpg |
+| `bao-tang-dak-lak` | https://unsplash.com/photos/a-large-white-building-sitting-on-top-of-a-lush-green-field-2Re3EYuISOc |
+| `bao-tang-the-gioi-ca-phe` | ảnh Bảo tàng Thế giới Cà phê trên Pexels mà Codex nhắc trong báo cáo. Đúng tòa nhà của bảo tàng ở Buôn Ma Thuột thì lấy, kèm link trang |
+
+**Rồi tìm 10 nơi** bằng Pexels, Unsplash, Flickr, Commons. Antigravity không vào được Pexels và Unsplash nên các nơi này chưa ai tìm ở đó:
+
+| id | Nơi | Cảnh cần, lưu ý |
+|---|---|---|
+| `cho-xom-luoi` | Chợ Xóm Lưới, Vũng Tàu | **chưa có ảnh.** Dãy sạp hoặc lối đi trong chợ |
+| `aqua-adventure` | Sun World Aqua Adventure, Vũng Tàu | **chưa có ảnh.** Toàn cảnh công viên nước. Không phải Hòn Thơm, Phú Quốc |
+| `ho-tri-an` | Hồ Trị An, Đồng Nai | mặt hồ và đảo, không lấy con đập |
+| `dinh-cau-cho-dem` | Dinh Cậu, Phú Quốc | mỏm đá và biển |
+| `thich-ca-phat-dai` | Thích Ca Phật Đài, Vũng Tàu | tượng Phật trắng trên sườn Núi Lớn |
+| `cho-noi-phong-dien` | Chợ nổi Phong Điền, Cần Thơ | ghe thuyền trên sông, không lấy Cái Răng |
+| `con-tan-phong` | Cồn Tân Phong, sông Tiền | cồn, kênh rạch, vườn cây |
+| `chua-tay-an` | Chùa Tây An, Châu Đốc | mặt chùa mái vòm. Phải là chùa dưới chân Núi Sam |
+| `vien-hai-duong-hoc` | Viện Hải dương học, Nha Trang | tòa nhà nhìn rộng hoặc khu hồ cá |
+| `cho-tinh-khau-vai` | Chợ tình Khâu Vai, Hà Giang | thung lũng, mái nhà, khu chợ nhìn rộng |
+
+## Antigravity: 6 nơi
+
+Tìm bằng ảnh tĩnh của video YouTube Creative Commons, đúng cách vừa ra ảnh sông Chày. Codex không vào được YouTube nên các nơi này chưa ai tìm ở đó theo cách này:
+
+| id | Nơi | Cảnh cần, lưu ý |
+|---|---|---|
+| `san-chim-vam-ho` | Sân chim Vàm Hồ, Bến Tre | **chưa có ảnh.** Rừng ven sông có chim. Không dùng `vN5DQundDiE`, `m0X5ywrKiaM` |
+| `vuon-quoc-gia-phu-quoc` | Vườn quốc gia Phú Quốc | rừng, núi, suối ở phía bắc đảo. Không lấy cáp treo Hòn Thơm |
+| `hon-rom` | Hòn Rơm, Mũi Né | bãi biển và đồi, không lấy Gành Mũi Né |
+| `ho-than-tho` | Hồ Than Thở, Đà Lạt | mặt hồ và rừng thông |
+| `phja-oac` | Phja Oắc, Cao Bằng | núi, mây, rừng rêu, băng giá. Không lấy ruộng Quang Thành |
+| `bai-ca-duoc` | Bãi Cà Dược, Tuy Phong | bãi biển, không lấy biển Cổ Thạch |

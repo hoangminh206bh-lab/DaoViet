@@ -1371,8 +1371,10 @@ export default {
 "Không gian trưng bày sắp xếp khoa học theo từng địa điểm phát hiện chính như Mỹ Sơn, Trà Kiệu, Đồng Dương, Tháp Mẫm, Quảng Ngãi và Quảng Trị. Bảo tàng hiện bảo quản nhiều Bảo vật quốc gia có giá trị nghệ thuật đặc biệt như Đài thờ Mỹ Sơn E1 (thế kỷ VII–VIII), Đài thờ Đồng Dương (cuối thế kỷ IX), Tượng Bồ tát Tara bằng đồng và tượng thần Ganesha, Shiva, Gajasimha.": "展厅按照美山、茶峤、同阳、塔曼、广义和广治等主要出土地点精心排布。馆内珍藏了多件艺术价值极高的国宝级文物，如7至8世纪的美山E1祭坛、9世纪末的同阳祭坛、铜铸度母菩萨像，以及象头神、湿婆神和象头狮神雕像。",
 "Điểm khởi đầu lý tưởng trước khi thăm Mỹ Sơn và các tháp Chăm": "探访美山圣地与占婆古塔前的理想第一站",
 "Các phòng trưng bày thoáng, có bảng chú thích song ngữ Việt – Anh rõ ràng và hệ thống mã QR/thuyết minh tự động giúp người mới tìm hiểu văn hóa Chăm dễ dàng theo dõi. Chỉ cần dành khoảng 1–1,5 giờ tại đây vào buổi trưa nắng hoặc ngày mưa, lúc tới Thánh địa Mỹ Sơn hay Tháp Bà Ponagar bạn sẽ nhận ra ngay các vị thần và hoa văn trên tháp.": "展厅宽敞通透，配有清晰的越英双语解说牌及二维码语音导览，哪怕是初次接触占婆文化也能轻松看懂。趁着正午避暑或雨天在这里花上1到1.5小时，等你再走进美山圣地或婆那加占婆塔时，塔上的诸神与纹样一眼就能认出来。",
-"Ảnh Bảo tàng Điêu khắc Chăm": "占婆雕刻博物馆照片",
-"Ecole Francaise dExtreme Orient Section des Antiquites Chames en Tourane.": "法国远东学院岘港占婆古物陈列馆",
+"Tượng linh thú bằng đá trong phòng trưng bày của Bảo tàng Điêu khắc Chăm": "占婆雕刻博物馆展厅里的石雕神兽",
+"Đứng gần mới thấy hết từng nét chạm trên đá.": "走近了，才看得清石头上的每一道刻痕。",
+"Sân trước và tòa nhà Bảo tàng Chăm thời Pháp, ảnh đen trắng": "法属时期占婆博物馆的前院与建筑，黑白照片",
+"Bảo tàng thời Pháp, khi Đà Nẵng còn gọi là Tourane.": "法属时期的博物馆，那时岘港还叫“土伦”（Tourane）。",
 // Đèo Hải Vân = Hai Van Pass
 "Đèo Hải Vân": "海云岭",
 "Đèo dài khoảng 20 km vắt ngang dãy Bạch Mã, nối Đà Nẵng với Huế. Từ đỉnh nhìn xuống vịnh Lăng Cô và bán đảo Sơn Trà; trên đỉnh còn cổng cổ Hải Vân…": "这条长约20公里的盘山公路横跨白马山脉，连接岘港与顺化。站在岭顶可以俯瞰陵姑湾和山茶半岛，山顶还保留着古老的海云…",
@@ -1610,8 +1612,8 @@ export default {
 "Đi theo nhóm, dành khoảng 4 tiếng cho cả đu dây, bơi, tắm bùn rồi chèo kayak ra.": "约上三五好友一起玩，留出约4小时，把滑索、游泳、泥浆浴和划皮划艇出洞一次玩个痛快。",
 "Mặc đồ bơi, để điện thoại và đồ quý trong tủ khóa trước khi xuống nước.": "下水前换好泳衣，把手机和贵重物品妥善存进寄存柜。",
 "Cần biết bơi hoặc mặc áo phao; trẻ nhỏ không phù hợp với một số hoạt động.": "需会游泳或全程穿戴救生衣；部分项目不适合年幼儿童参加。",
-"Ảnh Sông Chày – Hang Tối": "查河－黑洞实景图",
-"A Beam Through the Darkness - Son Doong Cave": "穿过黑暗的一束光 — 韩松洞",
+"Thuyền du lịch chạy trên sông Chày xanh ngọc, hai bên là vách núi đá vôi phủ kín cây rừng": "游船行驶在碧玉般的查河上，两岸石灰岩山壁覆满林木",
+"Sông Chày xanh ngọc, thuyền đi giữa hai vách núi.": "碧绿的查河，小船从两座山壁之间驶过。",
 // Suối Nước Moọc = Mooc Spring
 "Suối Nước Moọc": "莫克泉",
 "Suối chảy ra từ hang đá, nước trong xanh, có cầu gỗ và bè trúc ven rừng. Đường đi bộ ngắn qua rừng, có bóng râm dày.": "清澈碧绿的泉水自岩洞奔涌而出，林间架着古朴木桥与河畔竹筏。穿行林中的步道不长，全程浓荫蔽日。",
@@ -1674,8 +1676,8 @@ export default {
 "Đi từ mộ Hàn Mặc Tử xuống bãi Trứng, nơi đá tròn xếp kín bờ, mang giày bám vì đá trơn.": "从韩默子墓一路走到蛋石滩，满岸都是浑圆的巨石；石头湿滑，记得穿防滑的鞋。",
 "Ghé xem nghệ nhân viết thơ bằng bút lửa trên gỗ ở gần khu mộ.": "顺道看看墓园附近手工艺人用烙铁笔在木板上题诗作画。",
 "Đá ướt trơn; không tới sát mép nước khi có sóng lớn.": "礁石沾水很滑，浪大时千万别靠近水边。",
-"Ảnh Ghềnh Ráng Tiên Sa": "仙沙石滩实景图",
-"View of Quy Nhon": "归仁海滨风光",
+"Bãi biển Quy Nhơn uốn cong nhìn từ trên cao, cuối bãi là ngọn đồi mang dòng chữ Ghềnh Ráng - Tiên Sa": "俯瞰归仁弯弯的海滩，尽头是写着“Ghềnh Ráng - Tiên Sa”字样的山丘",
+"Đang tắm biển, ngước lên là thấy đồi Ghềnh Ráng.": "在海里游着，一抬头就是仙沙石滩的山丘。",
 // Tháp Đôi = Twin Cham Towers (Thap Doi)
 "Tháp Đôi": "双占婆塔（Tháp Đôi）",
 "Cụm tháp Chăm gạch nung nằm giữa phố Quy Nhơn, hai tháp (cao khoảng 20 m và 18 m) với mái nhiều tầng. Tháp xây vào khoảng cuối thế kỷ XII – đầu thế…": "隐匿在归仁市区里的红砖占婆塔群，两座古塔（高约20米与18米）拥有层叠飞檐，建于12世纪末至13世纪初…",
@@ -1767,7 +1769,8 @@ export default {
 "Dừng trên đèo Quán Cau nhìn xuống trọn mặt đầm trước khi chạy vào.": "进潭区前不妨在关考岭稍作停留，居高临下俯瞰整片乌鸾潭全景。",
 "Ăn sò huyết, hàu, ghẹ đầm ở quán ven bờ lúc hoàng hôn; hỏi giá theo ký trước.": "趁着落日在湖边小馆大啖血蚶、生蚝和梭子蟹，点单前记得先问清楚按斤怎么算价。",
 "Chiều muộn đẹp nhất; hỏi giá thuyền trước.": "傍晚光线最美；若想坐船游湖请提前问清价格。",
-"Đầm Ô Loan — Phú Yên": "乌鸾潭 — 富安",
+"Mặt đầm Ô Loan gợn sóng dưới trời xanh nhiều mây trắng, xa xa là dải đồi thấp": "蓝天白云下泛着波纹的乌鸾潭水面，远处是低矮的山丘",
+"Đầm Ô Loan một ngày nhiều gió, nước gợn tới chân đồi.": "刮风的日子，乌鸾潭的波纹一直漾到山脚。",
 
 // ========== Nha Trang = 芽庄 ==========
 "Vịnh biển, tháp Chăm và nắng dài": "蔚蓝海湾、千年占婆塔与绵长阳光",
@@ -2040,7 +2043,8 @@ export default {
 "Vườn ký thỏa thuận ngừng cưỡi voi với tổ chức Animals Asia ngày 13/7/2018, nơi đầu tiên ở Việt Nam làm vậy.": "公园于2018年7月13日与亚洲动物基金（Animals Asia）签署停止骑象协议，成为全越南首个推行此举的自然保护区。",
 "Đặt trước với vườn để có hướng dẫn viên, không tự vào rừng.": "请提前向园方预约向导带队，切勿擅自进入林区。",
 "Mùa khô rất nóng và ít bóng cây; mang nhiều nước.": "旱季炎热干燥且树荫稀少，记得多带些饮用水。",
-"Vườn quốc gia Yok Đôn — Buôn Ma Thuột": "约敦国家公园 — 邦美蜀",
+"Con đường đất chạy giữa rừng khộp Yok Đôn mùa khô, phía trên là trời xanh mây trắng": "旱季约敦龙脑香林间的一条土路，头顶是蓝天白云",
+"Rừng khộp tháng Hai, lá rụng gần hết, nắng xuống tận mặt đường.": "二月的龙脑香林，叶子几乎落尽，阳光直洒到路面。",
 
 // ========== Phan Thiết = 潘切 ==========
 "Phố biển, nước mắm và những ngôi tháp cổ": "海滨小城、鱼露香气与千年古塔",
@@ -2455,8 +2459,10 @@ export default {
 "Khu di tích lịch sử Địa đạo Củ Chi (Di tích quốc gia đặc biệt từ năm 2015) hiện mở cửa đón khách tại hai điểm chính: Bến Đình (gần trung tâm TP.HCM hơn, khoảng 50 km, phổ biến với các tour nửa ngày) và Bến Dược (cách khoảng 70 km, rộng rãi hơn, ít đông hơn và nằm cạnh Đền Tưởng niệm Liệt sĩ Bến Dược cùng khu tái hiện vùng giải phóng). Cả hai điểm đều có hướng dẫn viên tại chỗ thuyết minh theo nhóm.": "古芝地道历史遗迹区（2015年起列为国家级特别遗迹）目前开放两大片区：滨亭距市中心约50公里，交通更近，是半日游的热门之选；滨药距市中心约70公里，场地更开阔清静，紧邻滨药烈士纪念庙和解放区实景复原区。两个片区都配有现场讲解员随团导览。",
 "Trải nghiệm xuống hầm và lưu ý sức khỏe": "下洞体验与健康贴士",
 "Các đoạn hầm dành cho du khách đã được nới rộng và có đèn chiếu sáng nhưng vẫn hẹp, thấp và khá nóng ẩm. Người sợ không gian kín, có vấn đề hô hấp, tim mạch hoặc đau khớp gối không bắt buộc phải xuống hầm mà vẫn có thể xem trọn các khu trưng bày trên mặt đất. Quãng đi và về từ trung tâm thành phố mất khoảng 3–4 giờ cả di chuyển lẫn tham quan; nên đi buổi sáng sớm để tránh nắng trưa.": "虽然供游客体验的地道段已经加宽并装了照明，但依然低矮狭窄、闷热潮湿。有幽闭恐惧、呼吸道或心血管问题以及膝盖不适的游客不必勉强下洞，地面上的丰富展区同样精彩。从市区往返加上游览全程大约3–4小时，最好一早出发，避开正午酷晒。",
-"Ảnh Địa đạo Củ Chi": "古芝地道实景",
-"Cu Chi Tunnels Vietnam war": "越战时期的古芝地道",
+"Lối hầm hẹp trong lòng địa đạo Củ Chi, ánh đèn vàng hắt lên vách đất": "古芝地道内的狭窄通道，暖黄灯光映在土壁上",
+"Cúi người đi trong lòng địa đạo, chỉ có ánh đèn vàng dẫn lối.": "弯腰走在地道里，只有暖黄的灯光引路。",
+"Miệng hầm có rào gỗ giữa rừng cây ở Củ Chi": "古芝树林中用木栏围起的地道口",
+"Miệng hầm nằm lặng giữa rừng.": "地道口静静地藏在林间。",
 // Rừng ngập mặn Cần Giờ = Can Gio Mangrove Forest
 "Rừng ngập mặn Cần Giờ": "芹蒢红树林",
 "Khu dự trữ sinh quyển thế giới với rừng đước, sú vẹt trải rộng ở cửa sông Sài Gòn – Đồng Nai. Có thể đi xuồng len lỏi rạch nhỏ, đi bộ trên cầu gỗ và…": "坐落于西贡河与同奈河入海口的世界生物圈保护区，红树林葱郁绵延。可以乘小船穿行幽静水道、漫步木栈道，还能…",
@@ -2677,8 +2683,10 @@ export default {
 "Xem từ lúc nạo dừa, sên kẹo tới lúc cắt gói, thử tự tay gói vài viên.": "从刨椰丝、熬糖浆到切块包装一路看下来，还可以亲自上手体验包几颗椰子糖。",
 "Mua thêm muỗng, tô, móc khóa làm từ gáo dừa, nhẹ và bền, hợp làm quà.": "顺手挑些椰壳做的勺子、小碗或钥匙扣，轻巧耐用，送人很有地方特色。",
 "Kẹo ngon nhất khi vừa làm; bảo quản nơi khô ráo.": "刚出炉的椰子糖风味最佳，带回家记得放在阴凉干燥处保存。",
-"Ảnh Làng nghề kẹo dừa Bến Tre": "槟椥椰子糖手工艺村实景",
-"Ben Tre Cocoa-coconut candy (1)": "槟椥可可椰子糖（1）",
+"Thuyền xanh chạy trên con rạch ở Bến Tre, hai bờ dừa nước và cây xanh um tùm": "槟椥河汊上驶过的蓝色小船，两岸水椰与绿树茂密",
+"Rạch dừa ở Bến Tre, quê của kẹo dừa.": "槟椥的椰林河汊，这里是椰子糖的故乡。",
+"Mấy viên kẹo dừa vị ca cao của Bến Tre, gói trong giấy trong": "几颗用透明纸包着的槟椥可可味椰子糖",
+"Kẹo dừa vị ca cao, mua về làm quà.": "可可味椰子糖，适合带回家当伴手礼。",
 // Bảo tàng Bến Tre = Ben Tre Museum
 "Bảo tàng Bến Tre": "槟椥博物馆",
 "Bảo tàng giới thiệu lịch sử và văn hóa của xứ dừa, trong đó có phần về phong trào Đồng Khởi năm 1960. Khuôn viên có nhà cổ và hiện vật nông nghiệp.": "生动展现椰乡历史与风土文化的博物馆，重点记录了1960年同起运动的峥嵘岁月。院落里还保留着法式老楼和丰富的传统农耕实物。",

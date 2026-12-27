@@ -1371,8 +1371,10 @@ export default {
 "Không gian trưng bày sắp xếp khoa học theo từng địa điểm phát hiện chính như Mỹ Sơn, Trà Kiệu, Đồng Dương, Tháp Mẫm, Quảng Ngãi và Quảng Trị. Bảo tàng hiện bảo quản nhiều Bảo vật quốc gia có giá trị nghệ thuật đặc biệt như Đài thờ Mỹ Sơn E1 (thế kỷ VII–VIII), Đài thờ Đồng Dương (cuối thế kỷ IX), Tượng Bồ tát Tara bằng đồng và tượng thần Ganesha, Shiva, Gajasimha.": "전시 공간은 미선, 짜끼에우, 동즈엉, 탑맘, 꽝응아이, 꽝찌 등 주요 발굴지별로 알기 쉽게 구성돼 있어요. 미선 E1 제단(7~8세기), 동즈엉 제단(9세기 말), 청동 타라 보살상, 그리고 가네샤·시바·가자심하 신상 등 예술적 가치가 뛰어난 국보들이 이곳에 보존돼 있어요.",
 "Điểm khởi đầu lý tưởng trước khi thăm Mỹ Sơn và các tháp Chăm": "미선 유적지와 참파 탑 여행 전 들르기 좋은 출발점",
 "Các phòng trưng bày thoáng, có bảng chú thích song ngữ Việt – Anh rõ ràng và hệ thống mã QR/thuyết minh tự động giúp người mới tìm hiểu văn hóa Chăm dễ dàng theo dõi. Chỉ cần dành khoảng 1–1,5 giờ tại đây vào buổi trưa nắng hoặc ngày mưa, lúc tới Thánh địa Mỹ Sơn hay Tháp Bà Ponagar bạn sẽ nhận ra ngay các vị thần và hoa văn trên tháp.": "전시실이 쾌적하고 베트남어–영어 안내판과 QR코드·오디오 가이드가 잘 갖춰져 있어 참파 문화가 처음인 분도 부담 없이 즐길 수 있어요. 햇볕이 따가운 한낮이나 비 오는 날 1~1.5시간 정도만 둘러봐도, 나중에 미선 유적지나 포나가르 사원에 갔을 때 탑 위 신상과 문양이 단번에 눈에 들어올 거예요.",
-"Ảnh Bảo tàng Điêu khắc Chăm": "참 조각 박물관 사진",
-"Ecole Francaise dExtreme Orient Section des Antiquites Chames en Tourane.": "프랑스 극동학원 다낭(투란) 참파 고대 유물 전시관.",
+"Tượng linh thú bằng đá trong phòng trưng bày của Bảo tàng Điêu khắc Chăm": "참 조각 박물관 전시실의 돌로 된 신수 조각상",
+"Đứng gần mới thấy hết từng nét chạm trên đá.": "가까이 서야 돌에 새긴 결 하나하나가 보여요.",
+"Sân trước và tòa nhà Bảo tàng Chăm thời Pháp, ảnh đen trắng": "프랑스 식민지 시기 참 박물관의 앞뜰과 건물, 흑백 사진",
+"Bảo tàng thời Pháp, khi Đà Nẵng còn gọi là Tourane.": "다낭이 아직 투란(Tourane)이라 불리던 프랑스 식민지 시기의 박물관.",
 // Đèo Hải Vân = Hai Van Pass
 "Đèo Hải Vân": "하이반 고개",
 "Đèo dài khoảng 20 km vắt ngang dãy Bạch Mã, nối Đà Nẵng với Huế. Từ đỉnh nhìn xuống vịnh Lăng Cô và bán đảo Sơn Trà; trên đỉnh còn cổng cổ Hải Vân…": "박마 산맥을 가로질러 다낭과 후에를 잇는 약 20km 길이의 고갯길이에요. 정상에서는 랑꼬 만과 선짜 반도가 내려다보이고, 오래된 성문 하이반…",
@@ -1610,8 +1612,8 @@ export default {
 "Đi theo nhóm, dành khoảng 4 tiếng cho cả đu dây, bơi, tắm bùn rồi chèo kayak ra.": "일행과 함께 4시간 정도 여유를 두고 짚라인, 수영, 머드 배스, 그리고 카약까지 알차게 즐겨 보세요.",
 "Mặc đồ bơi, để điện thoại và đồ quý trong tủ khóa trước khi xuống nước.": "수영복을 착용하고, 물에 들어가기 전 휴대폰과 귀중품은 반드시 사물함에 보관하세요.",
 "Cần biết bơi hoặc mặc áo phao; trẻ nhỏ không phù hợp với một số hoạt động.": "수영을 할 줄 알거나 구명조끼를 착용해야 하며, 어린아이에게는 적합하지 않은 체험도 있어요.",
-"Ảnh Sông Chày – Hang Tối": "짜이 강 – 어둠의 동굴 사진",
-"A Beam Through the Darkness - Son Doong Cave": "어둠을 가르는 한 줄기 빛 — 선둥 동굴",
+"Thuyền du lịch chạy trên sông Chày xanh ngọc, hai bên là vách núi đá vôi phủ kín cây rừng": "옥빛 짜이 강을 지나는 유람선, 양옆은 숲으로 뒤덮인 석회암 절벽",
+"Sông Chày xanh ngọc, thuyền đi giữa hai vách núi.": "옥빛 짜이 강, 배는 두 절벽 사이로 지나가요.",
 // Suối Nước Moọc = Mooc Spring
 "Suối Nước Moọc": "느억목 계곡",
 "Suối chảy ra từ hang đá, nước trong xanh, có cầu gỗ và bè trúc ven rừng. Đường đi bộ ngắn qua rừng, có bóng râm dày.": "바위 동굴에서 솟아나는 맑고 푸른 계곡으로, 숲가를 따라 나무다리와 대나무 쉼터가 놓여 있어요. 짙은 나무 그늘 아래 짧은 숲길 산책도 즐길 수 있답니다.",
@@ -1674,8 +1676,8 @@ export default {
 "Đi từ mộ Hàn Mặc Tử xuống bãi Trứng, nơi đá tròn xếp kín bờ, mang giày bám vì đá trơn.": "한막뜨 시인의 묘에서 둥근 돌이 가득 깔린 바이쯩(알 해변)으로 내려가 보세요. 돌이 미끄러우니 접지력 좋은 신발을 신는 게 좋아요.",
 "Ghé xem nghệ nhân viết thơ bằng bút lửa trên gỗ ở gần khu mộ.": "묘지 근처에서 장인이 나무판에 인두로 시를 새기는 모습도 구경해 보세요.",
 "Đá ướt trơn; không tới sát mép nước khi có sóng lớn.": "젖은 바위는 매우 미끄러우니 파도가 높을 때는 물가 가까이 가지 마세요.",
-"Ảnh Ghềnh Ráng Tiên Sa": "겐랑 티엔사 사진",
-"View of Quy Nhon": "꾸이년 전경",
+"Bãi biển Quy Nhơn uốn cong nhìn từ trên cao, cuối bãi là ngọn đồi mang dòng chữ Ghềnh Ráng - Tiên Sa": "위에서 내려다본 꾸이년의 둥근 해변, 끝에는 ‘Ghềnh Ráng - Tiên Sa’ 글자가 새겨진 언덕",
+"Đang tắm biển, ngước lên là thấy đồi Ghềnh Ráng.": "바다에서 헤엄치다 고개를 들면 겐랑 언덕이 보여요.",
 // Tháp Đôi = Twin Cham Towers (Thap Doi)
 "Tháp Đôi": "탑도이 (쌍둥이 참파 탑)",
 "Cụm tháp Chăm gạch nung nằm giữa phố Quy Nhơn, hai tháp (cao khoảng 20 m và 18 m) với mái nhiều tầng. Tháp xây vào khoảng cuối thế kỷ XII – đầu thế…": "꾸이년 시내 한가운데 자리한 구운 벽돌 참파 탑군으로, 다층 지붕을 얹은 두 기의 탑(높이 약 20m, 18m)이 나란히 서 있어요. 12세기 말에서 13세기 초…",
@@ -1767,7 +1769,8 @@ export default {
 "Dừng trên đèo Quán Cau nhìn xuống trọn mặt đầm trước khi chạy vào.": "석호로 내려가기 전에 꾸안꺼우(Quán Cau) 고개에 잠시 멈춰 드넓은 호수 전경을 한눈에 담아보세요.",
 "Ăn sò huyết, hàu, ghẹ đầm ở quán ven bờ lúc hoàng hôn; hỏi giá theo ký trước.": "노을 질 무렵 물가 식당에서 피조개, 굴, 꽃게를 맛보세요. 주문 전에 킬로그램당 가격을 먼저 물어보는 게 좋아요.",
 "Chiều muộn đẹp nhất; hỏi giá thuyền trước.": "늦은 오후가 가장 아름답고, 배를 탈 때는 가격을 먼저 확인하세요.",
-"Đầm Ô Loan — Phú Yên": "오로안 석호 — 푸옌",
+"Mặt đầm Ô Loan gợn sóng dưới trời xanh nhiều mây trắng, xa xa là dải đồi thấp": "흰 구름 가득한 파란 하늘 아래 물결 이는 오로안 석호, 멀리 낮은 언덕",
+"Đầm Ô Loan một ngày nhiều gió, nước gợn tới chân đồi.": "바람 부는 날의 오로안 석호, 물결이 언덕 아래까지 번져요.",
 
 // ========== Nha Trang = 나트랑 ==========
 "Vịnh biển, tháp Chăm và nắng dài": "아름다운 만과 참파 탑, 그리고 긴 햇살의 도시",
@@ -2040,7 +2043,8 @@ export default {
 "Vườn ký thỏa thuận ngừng cưỡi voi với tổ chức Animals Asia ngày 13/7/2018, nơi đầu tiên ở Việt Nam làm vậy.": "2018년 7월 13일, 국제 동물보호단체 애니멀스 아시아(Animals Asia)와 베트남 최초로 코끼리 탑승 중단 협약을 체결한 곳이에요.",
 "Đặt trước với vườn để có hướng dẫn viên, không tự vào rừng.": "안전을 위해 국립공원에 사전 예약해 가이드와 동행하세요. 혼자 숲속에 들어가시면 안 돼요.",
 "Mùa khô rất nóng và ít bóng cây; mang nhiều nước.": "건기에는 매우 덥고 그늘이 적으니 마실 물을 넉넉히 챙겨 가세요.",
-"Vườn quốc gia Yok Đôn — Buôn Ma Thuột": "욕돈 국립공원 — 부온마투옷",
+"Con đường đất chạy giữa rừng khộp Yok Đôn mùa khô, phía trên là trời xanh mây trắng": "건기의 욕돈 이우시과 숲 사이로 난 흙길, 위로는 파란 하늘과 흰 구름",
+"Rừng khộp tháng Hai, lá rụng gần hết, nắng xuống tận mặt đường.": "2월의 숲, 잎이 거의 다 져서 햇살이 길바닥까지 내려와요.",
 
 // ========== Phan Thiết = 판티엣 ==========
 "Phố biển, nước mắm và những ngôi tháp cổ": "바다 마을, 느억맘 향기, 그리고 천 년 고탑이 어우러진 곳",
@@ -2455,8 +2459,10 @@ export default {
 "Khu di tích lịch sử Địa đạo Củ Chi (Di tích quốc gia đặc biệt từ năm 2015) hiện mở cửa đón khách tại hai điểm chính: Bến Đình (gần trung tâm TP.HCM hơn, khoảng 50 km, phổ biến với các tour nửa ngày) và Bến Dược (cách khoảng 70 km, rộng rãi hơn, ít đông hơn và nằm cạnh Đền Tưởng niệm Liệt sĩ Bến Dược cùng khu tái hiện vùng giải phóng). Cả hai điểm đều có hướng dẫn viên tại chỗ thuyết minh theo nhóm.": "2015년 국가특별유적으로 지정된 구찌 터널 역사 유적지는 현재 두 구역에서 방문객을 맞고 있어요. 벤딘(Bến Đình)은 호찌민시 도심에서 약 50km로 가까워 반일 투어로 인기가 많고, 벤즈억(Bến Dược)은 약 70km 떨어져 있지만 더 넓고 한적하며 벤즈억 순국선열 추모사당과 해방구 재현 구역이 바로 옆에 있어요. 두 곳 모두 현장 가이드가 그룹 해설을 진행해 줘요.",
 "Trải nghiệm xuống hầm và lưu ý sức khỏe": "터널 체험과 건강 유의사항",
 "Các đoạn hầm dành cho du khách đã được nới rộng và có đèn chiếu sáng nhưng vẫn hẹp, thấp và khá nóng ẩm. Người sợ không gian kín, có vấn đề hô hấp, tim mạch hoặc đau khớp gối không bắt buộc phải xuống hầm mà vẫn có thể xem trọn các khu trưng bày trên mặt đất. Quãng đi và về từ trung tâm thành phố mất khoảng 3–4 giờ cả di chuyển lẫn tham quan; nên đi buổi sáng sớm để tránh nắng trưa.": "여행객용 구간은 폭을 넓히고 조명도 설치했지만 여전히 좁고 낮으며 덥고 습해요. 폐소공포증이나 호흡기·심혈관 질환, 무릎 관절 통증이 있다면 굳이 내려가지 않아도 지상의 전시 구역만 충분히 관람할 수 있어요. 시내 왕복 이동과 관람을 합쳐 약 3~4시간 걸리니 한낮 더위를 피해 이른 아침에 출발해 보세요.",
-"Ảnh Địa đạo Củ Chi": "구찌 터널 사진",
-"Cu Chi Tunnels Vietnam war": "베트남 전쟁 당시의 구찌 터널",
+"Lối hầm hẹp trong lòng địa đạo Củ Chi, ánh đèn vàng hắt lên vách đất": "구찌 터널 안의 좁은 통로, 흙벽에 번지는 노란 불빛",
+"Cúi người đi trong lòng địa đạo, chỉ có ánh đèn vàng dẫn lối.": "몸을 숙여 걷는 터널 속, 노란 불빛만이 길을 알려 줘요.",
+"Miệng hầm có rào gỗ giữa rừng cây ở Củ Chi": "구찌 숲속, 나무 울타리를 두른 터널 입구",
+"Miệng hầm nằm lặng giữa rừng.": "숲 한가운데 고요히 자리한 터널 입구.",
 // Rừng ngập mặn Cần Giờ = Can Gio Mangrove Forest
 "Rừng ngập mặn Cần Giờ": "껀저 맹그로브 숲",
 "Khu dự trữ sinh quyển thế giới với rừng đước, sú vẹt trải rộng ở cửa sông Sài Gòn – Đồng Nai. Có thể đi xuồng len lỏi rạch nhỏ, đi bộ trên cầu gỗ và…": "사이공강과 동나이강 하구에 맹그로브 숲이 드넓게 펼쳐진 유네스코 세계생물권보전지역이에요. 작은 배를 타고 수로를 누비거나 나무 데크 길을 걷고…",
@@ -2677,8 +2683,10 @@ export default {
 "Xem từ lúc nạo dừa, sên kẹo tới lúc cắt gói, thử tự tay gói vài viên.": "코코넛을 가는 순간부터 졸이고 자르고 포장하는 전 과정을 구경하고, 직접 몇 알 포장해 보는 체험도 즐겨 보세요.",
 "Mua thêm muỗng, tô, móc khóa làm từ gáo dừa, nhẹ và bền, hợp làm quà.": "코코넛 껍질로 만든 숟가락, 그릇, 열쇠고리도 함께 구경해 보세요. 가볍고 튼튼해 선물용으로 아주 좋아요.",
 "Kẹo ngon nhất khi vừa làm; bảo quản nơi khô ráo.": "갓 만들었을 때 가장 맛있고, 서늘하고 건조한 곳에 보관해 주세요.",
-"Ảnh Làng nghề kẹo dừa Bến Tre": "벤째 코코넛 캔디 마을 사진",
-"Ben Tre Cocoa-coconut candy (1)": "벤째 코코아 코코넛 캔디 (1)",
+"Thuyền xanh chạy trên con rạch ở Bến Tre, hai bờ dừa nước và cây xanh um tùm": "벤째의 수로를 지나는 파란 배, 양쪽 기슭에 우거진 니파야자와 나무들",
+"Rạch dừa ở Bến Tre, quê của kẹo dừa.": "벤째의 야자수 수로, 코코넛 캔디의 고향이에요.",
+"Mấy viên kẹo dừa vị ca cao của Bến Tre, gói trong giấy trong": "투명한 포장지에 싸인 벤째의 카카오 맛 코코넛 캔디 몇 개",
+"Kẹo dừa vị ca cao, mua về làm quà.": "카카오 맛 코코넛 캔디, 선물로 사 가기 좋아요.",
 // Bảo tàng Bến Tre = Ben Tre Museum
 "Bảo tàng Bến Tre": "벤째 박물관",
 "Bảo tàng giới thiệu lịch sử và văn hóa của xứ dừa, trong đó có phần về phong trào Đồng Khởi năm 1960. Khuôn viên có nhà cổ và hiện vật nông nghiệp.": "코코넛 고장의 역사와 문화를 소개하는 박물관으로, 1960년 동커이(Đồng Khởi) 운동에 관한 전시도 깊이 있게 다루고 있어요. 야외 정원에는 고택과 전통 농기구들이 전시되어 있어요.",
