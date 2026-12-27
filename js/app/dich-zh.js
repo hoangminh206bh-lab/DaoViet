@@ -1447,7 +1447,10 @@ export default {
 "Đi trước 8 giờ sáng hoặc sau 4 giờ chiều để bớt nắng và bớt nhạc loa.": "",
 "Hỏi giá trọn gói từ đầu, gồm cả phần quay thúng và câu cua, rồi tiền tip tùy bạn.": "",
 "Mặc đồ gọn; mùa nóng nên đi buổi sáng.": "",
-"Rừng dừa Bảy Mẫu — Hội An": "",
+"Thuyền thúng chở khách đội nón lá trôi giữa mặt nước rộng, hai bên là rừng dừa nước Bảy Mẫu": "",
+"Thong thả trên thuyền thúng ở rừng dừa Bảy Mẫu.": "",
+"Người chèo thúng ngồi nghỉ dưới tán dừa nước rủ sát mặt sông": "",
+"Thúng tre nép dưới tán dừa nước.": "",
 // Làng gốm Thanh Hà = Thanh Ha Pottery Village
 "Làng gốm Thanh Hà": "",
 "Làng làm gốm đất nung có lịch sử hơn 500 năm, cách phố cổ khoảng 3 km. Khách có thể ngồi bàn xoay tự nặn sản phẩm, và có công viên nhỏ trưng bày mô…": "",
