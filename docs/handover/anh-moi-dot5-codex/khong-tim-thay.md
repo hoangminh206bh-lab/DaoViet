@@ -1,0 +1,12 @@
+# Những nơi chưa có ảnh đạt yêu cầu
+
+- `san-chim-vam-ho` — Đã thử tên ngoại ngữ trên Commons, bài về Ba Tri và Bến Tre, Flickr, Pexels và Unsplash. Chưa thấy cảnh rừng ven sông có chim được xác nhận ở Vàm Hồ.
+- `nha-tho-da-phat-diem` — Tìm bằng tiếng Pháp trên Commons và xem ảnh trong các bài ngoại ngữ chỉ thấy ảnh cũ hoặc thiếu ngày chụp. [Ảnh của risastla](https://www.flickr.com/photos/risastla/55319399800/) chỉ rộng 1529 px. [Video gắn thẻ Phat Diem](https://www.pexels.com/video/brvt-vi-t-nam-25903786/) ghi BRVT, hình nhà thờ hai tháp khác Phương Đình.
+- `ho-lak` — [Le lac Lak](https://commons.wikimedia.org/wiki/File:Le_lac_Lak.jpg) chụp ngày 24/10/2019. Ảnh hồ trên Pexels ghi Krông Pắc, ảnh Unsplash ghi Jūrmala. Chưa thấy ảnh ngang đủ mới xác nhận là hồ Lắk.
+- `vuon-quoc-gia-phu-quoc` — Đã rà bài về đảo và vườn quốc gia, Flickr, Unsplash và Pexels. [Ảnh bờ biển có rừng](https://www.pexels.com/photo/view-of-a-seashore-24416306/) chỉ xác nhận đảo Phú Quốc. Các cảnh cáp treo Hòn Thơm và làng chài không đáp ứng yêu cầu.
+- `ghenh-rang-tien-sa` — [Ảnh của Thể Phạm](https://www.pexels.com/photo/people-at-the-queen-s-beach-in-vietnam-8943739/) chụp ngày 08/05/2019. Ảnh mới hơn trên Pexels ghi chung Quy Nhơn, chưa xác định được đúng ghềnh đá Tiên Sa.
+- `bao-tang-dak-lak` — [Zero Vo trên Unsplash](https://unsplash.com/photos/a-large-white-building-sitting-on-top-of-a-lush-green-field-2Re3EYuISOc) có ảnh ngang 4717 × 3717 đúng địa chỉ bảo tàng ở đường Y Ngông, đăng 20/01/2025 nhưng thiếu ngày chụp. [Ảnh của Vy Vo](https://unsplash.com/photos/modern-building-with-palm-trees-and-green-grass-cU9GEvtxixA) là ảnh dọc. Pexels trả về cả Bảo tàng Thế giới Cà phê, khác địa điểm.
+- `hon-rom` — Đã xem các bài về Mũi Né, Phan Thiết, ảnh tác giả và tìm Hòn Rơm trên Flickr, Pexels. Chưa có cảnh biển và đồi xác định được là Hòn Rơm. Ảnh đồi cát Mũi Né thiếu căn cứ định vị.
+- `ho-than-tho` — [Sương trên mặt hồ Than Thở](https://commons.wikimedia.org/wiki/File:Sương_trên_mặt_hồ_Than_Thở.jpg) trên trang đóng góp của NKSTTSSHNVN đăng năm 2022 nhưng chụp ngày 10/07/2013. Pexels còn trả về Hồ Tây ở Hà Nội.
+- `phja-oac` — Tìm Phia Oac, Phja Oac, Phia Den trên Flickr và Pexels, rà bài về Cao Bằng và ảnh của Benjism89. Chưa xác nhận được ảnh toàn cảnh núi hoặc rừng rêu. Không dùng lại ruộng Quang Thành.
+- `bai-ca-duoc` — Tìm tên ngoại ngữ, rà tư liệu Bình Thuận, Tuy Phong, Linh Thứu và ảnh tác giả trên Commons, Flickr, Pexels. Chưa có ảnh xác nhận đúng bãi Cà Dược. Không dùng ảnh biển Cổ Thạch thay thế.
