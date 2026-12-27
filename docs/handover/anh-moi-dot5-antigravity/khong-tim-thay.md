@@ -1,0 +1,33 @@
+# Không tìm thấy ảnh hoặc video sạch — Phần B Đợt 5 (27/49 nơi)
+
+Các địa danh dưới đây đã được quét qua: YouTube Creative Commons (2 lượt từ khóa mới không dấu/huyện cũ/du lịch/khám phá + đọc hết mô tả), Mapillary CC BY-SA 4.0 theo tọa độ (2020+, ngang ≥1600px), và trang đóng góp của 146 tác giả Commons + 28 tác giả Flickr trong `data/credits.json`. (Pexels video và Unsplash bị chặn cổng xác minh người thật trên VM nên chưa quét được.)
+
+| Nhóm | id | Nơi | Vùng | Ghi chú nguồn đã thử & lý do loại |
+|---|---|---|---|---|
+| B1 | `san-chim-vam-ho` | Sân chim Vàm Hồ | Bến Tre | Tìm thấy video `vN5DQundDiE` (Hiệp Râu, 2021-08-17, 20:51, CC BY) nhưng cuối mô tả ghi `© Bản quyền thuộc về Hiệp Râu` nên loại theo mục 7; không có ảnh Mapillary/Commons/Flickr tác giả đạt chuẩn. |
+| B1 | `bach-dinh` | Bạch Dinh | Vũng Tàu | Trên Commons tác giả `Chuhai07` có file `Góc_chụp_từ_trên_cao_Bạch_Dinh_02052026.jpg` (CC0, 2026-05-02), nhưng khi phóng to biển đá ở cổng phát hiện ghi "Tượng Chúa Tao Phùng" (tác giả đặt nhầm tên file) nên loại; Mapillary 30 ảnh quanh tọa độ đều là dashcam trên đường. |
+| B1 | `dinh-than-thang-tam` | Đình thần Thắng Tam | Vũng Tàu | Mapillary có 30 ảnh nhưng soi mắt đều là dashcam dính đầu xe/đường phố; YouTube CC (từ khóa mới) không có video 2020+ sạch đúng nơi; 146 tác giả Commons + 28 tác giả Flickr không có ảnh mới khớp. |
+| B1 | `thich-ca-phat-dai` | Thích Ca Phật Đài | Vũng Tàu | Mapillary không có ảnh 2020+ ngang ≥1600px gần tọa độ; YouTube CC (từ khóa mới) không có video 2020+ sạch đúng nơi; 146 tác giả Commons + 28 tác giả Flickr không có ảnh mới khớp. |
+| B1 | `nha-tu-con-dao` | Hệ thống nhà tù Côn Đảo | Côn Đảo | Video `LYfmZmK5NNQ` là TVC 3D mapping tại bảo tàng (không phải khu trại thật) nên loại; 5 ảnh Mapillary quanh tọa độ là ban công sân nhà gần đó. |
+| B1 | `bai-dam-trau` | Bãi Đầm Trầu | Côn Đảo | Mapillary không có ảnh 2020+ ngang ≥1600px gần tọa độ; YouTube CC (từ khóa mới) không có video 2020+ sạch đúng nơi; 146 tác giả Commons + 28 tác giả Flickr không có ảnh mới khớp. |
+| B1 | `mieu-ba-phi-yen` | Miếu bà Phi Yến | Côn Đảo | Mapillary không có ảnh 2020+ ngang ≥1600px gần tọa độ; YouTube CC (từ khóa mới) không có video 2020+ sạch đúng nơi; 146 tác giả Commons + 28 tác giả Flickr không có ảnh mới khớp. |
+| B1 | `van-mieu-tran-bien` | Văn miếu Trấn Biên | Đồng Nai | Mapillary không có ảnh 2020+ ngang ≥1600px gần tọa độ; YouTube CC (từ khóa mới) không có video 2020+ sạch đúng nơi; 146 tác giả Commons + 28 tác giả Flickr không có ảnh mới khớp. |
+| B1 | `khu-du-lich-buu-long` | Khu du lịch Bửu Long | Đồng Nai | Mapillary không có ảnh 2020+ ngang ≥1600px gần tọa độ; YouTube CC (từ khóa mới) không có video 2020+ sạch đúng nơi; 146 tác giả Commons + 28 tác giả Flickr không có ảnh mới khớp. |
+| B2 | `bao-tang-lam-dong` | Bảo tàng Lâm Đồng | Đà Lạt | Các video khớp từ khóa `Nam Phương Hoàng Hậu` là phim tư liệu 1934–1963 hoặc video kể chuyện lịch sử, không phải cảnh bảo tàng hiện nay; 30 ảnh Mapillary là dashcam đường phố. |
+| B2 | `cap-treo-da-lat` | Đồi Robin và Cáp treo Đà Lạt | Đà Lạt | 30 ảnh Mapillary là dashcam đèo Prenn; ảnh Flickr của `risastla` là cáp treo Na Uy. |
+| B2 | `ho-than-tho` | Hồ Than Thở | Đà Lạt | Trên Commons tác giả `NKSTTSSHNVN` có file `Sương_trên_mặt_hồ_Than_Thở.jpg` tải lên 2022, nhưng EXIF `DateTimeOriginal` là `2013-07-10` nên loại theo điều kiện 2020+. |
+| B2 | `canh-dong-dien-gio-tuy-phong` | Cánh đồng điện gió Tuy Phong | Phan Thiết | 29 ảnh Mapillary là dashcam trên quốc lộ không thấy cánh đồng tua-bin; không có video CC 2020+ đúng Tuy Phong (không lấy Bàu Trắng/Bắc Bình). |
+| B2 | `dinh-van-thuy-tu` | Dinh Vạn Thủy Tú | Phan Thiết | Video `URijnhE3mNA` (1:42:34) thuộc kênh `KARA GENZ Music / Nhạc Hot Trend & Lofi Chill` (nghi slideshow/nhạc nền lặp) nên loại; 30 ảnh Mapillary là dashcam đường phố. |
+| B2 | `truong-duc-thanh` | Trường Dục Thanh | Phan Thiết | Mapillary có 30 ảnh nhưng soi mắt đều là dashcam dính đầu xe/đường phố; YouTube CC (từ khóa mới) không có video 2020+ sạch đúng nơi; 146 tác giả Commons + 28 tác giả Flickr không có ảnh mới khớp. |
+| B2 | `bai-ca-duoc` | Bãi Cà Dược (Linh Thứu) | Phan Thiết | Mapillary không có ảnh 2020+ ngang ≥1600px gần tọa độ; YouTube CC (từ khóa mới) không có video 2020+ sạch đúng nơi; 146 tác giả Commons + 28 tác giả Flickr không có ảnh mới khớp. |
+| B2 | `doi-hong-mui-ne` | Đồi Hồng (đồi cát đỏ) | Mũi Né | 2 video tiếng Anh trùng tên là Red Sand Dunes ở Riyadh (Ả Rập Xê Út) nên loại; 30 ảnh Mapillary là dashcam quốc lộ. |
+| B2 | `vuon-quoc-gia-yok-don` | Vườn quốc gia Yok Đôn | Buôn Ma Thuột | Mapillary không có ảnh 2020+ ngang ≥1600px gần tọa độ; YouTube CC (từ khóa mới) không có video 2020+ sạch đúng nơi; 146 tác giả Commons + 28 tác giả Flickr không có ảnh mới khớp. |
+| B3 | `nha-co-binh-thuy` | Nhà cổ Bình Thủy | Cần Thơ | Video `8sqza2r7gD0` thuộc kênh `THIEN DANG AI-MUSIC` (rủi ro nhạc/ảnh AI) nên loại. |
+| B3 | `lang-cham-chau-phong` | Làng Chăm Châu Phong | Châu Đốc | Mapillary không có ảnh 2020+ ngang ≥1600px gần tọa độ; YouTube CC (từ khóa mới) không có video 2020+ sạch đúng nơi; 146 tác giả Commons + 28 tác giả Flickr không có ảnh mới khớp. |
+| B3 | `lang-chai-ham-ninh` | Làng chài Hàm Ninh | Phú Quốc | Video `6PQ3Do7ZOiE` là quảng cáo đất nền bất động sản; 2 ảnh Mapillary là tượng gấu trong rừng. |
+| B3 | `cho-noi-phong-dien` | Chợ nổi Phong Điền | Cần Thơ | Mapillary không có ảnh 2020+ ngang ≥1600px gần tọa độ; YouTube CC (từ khóa mới) không có video 2020+ sạch đúng nơi; 146 tác giả Commons + 28 tác giả Flickr không có ảnh mới khớp. |
+| B3 | `lang-thoai-ngoc-hau` | Lăng Thoại Ngọc Hầu | Châu Đốc | Video `xYP3w_I5GzI` là clip múa lân đông người; 12 ảnh Mapillary là khách sạn/đường phố ban đêm. |
+| B3 | `cot-moc-km0-ha-giang` | Cột mốc Km0 Hà Giang | Hà Giang | Mapillary không có ảnh 2020+ ngang ≥1600px gần tọa độ; YouTube CC (từ khóa mới) không có video 2020+ sạch đúng nơi; 146 tác giả Commons + 28 tác giả Flickr không có ảnh mới khớp. |
+| B3 | `suoi-nuoc-mooc` | Suối Nước Moọc | Phong Nha – Kẻ Bàng | Mapillary không có ảnh 2020+ ngang ≥1600px gần tọa độ; YouTube CC (từ khóa mới) không có video 2020+ sạch đúng nơi; 146 tác giả Commons + 28 tác giả Flickr không có ảnh mới khớp. |
+| B3 | `ghenh-rang-tien-sa` | Ghềnh Ráng Tiên Sa | Quy Nhơn | Mapillary có 17 ảnh nhưng soi mắt đều là dashcam dính đầu xe/đường phố; YouTube CC (từ khóa mới) không có video 2020+ sạch đúng nơi; 146 tác giả Commons + 28 tác giả Flickr không có ảnh mới khớp. |
+| B3 | `chua-long-son` | Chùa Long Sơn | Nha Trang | Đã loại video `Trending Places` (Canva) theo yêu cầu; 2 ảnh Mapillary là ngõ hẹp/sân có người đi bộ không thấy tượng Phật trắng trên đồi Trại Thủy. |
