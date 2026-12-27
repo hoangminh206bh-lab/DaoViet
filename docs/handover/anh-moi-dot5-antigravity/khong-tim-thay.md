@@ -1,3 +1,25 @@
+# Không tìm thấy ảnh — Đợt rút gọn 14 nơi (10/14 nơi chưa có ảnh tĩnh đạt chuẩn)
+
+Ngày cập nhật: 2026-12-27 (theo `docs/handover/TimAnh-Rut-Gon.md` và `docs/handover/tra-loi-antigravity.md`).
+Đã tìm 4/14 nơi có ảnh tĩnh `maxres*.jpg` đạt chuẩn và lưu vào `nguon-4.json`: `hang-toi`, `dam-o-loan`, `bao-tang-cham`, `ho-tri-an`.
+10 nơi còn lại chưa tìm được ảnh tĩnh `maxres1/2/3.jpg` sạch hoặc ảnh mở 2020+ từ Commons/Openverse/Flickr:
+
+| id | Nơi | Lý do chưa có ảnh đạt chuẩn |
+|---|---|---|
+| `cho-xom-luoi` | Chợ Xóm Lưới, Vũng Tàu | Đã soi 12 ảnh tĩnh `maxres1/2/3.jpg` của 4 video CC (`j6O5vR87RoA`, `r-DNR-v4fTc`, `eqd9yDYuG4Y`, `4E9JuT_JX3U`): toàn bộ là cận cảnh khay hải sản, mặt người ăn phở/đi chợ hoặc dính chữ/nút subscribe; Commons/Openverse/Flickr 2020+ không có ảnh đúng nơi. |
+| `aqua-adventure` | Sun World Vũng Tàu Aqua Adventure | Đã soi 27 ảnh tĩnh `maxres1/2/3.jpg` của 9 video CC (2025–2026: `9O4oc5HyUls`, `0Q6w6V1DTuo`, `IDpx8lp8qgQ`, `1-oemONg2kE`, `xvO7bYkxE8w`, `iGX9cEAO_OM`, `yqgv8TgqvGA`, `x-rowzh1xpY`, `-TFbqP3j_M0`): toàn bộ là cảnh người nói trước camera, mô hình sa bàn, lễ khởi công hoặc slide quảng cáo; không có khung toàn cảnh khu trượt nước; Commons/Openverse/Flickr 2020+ không có ảnh. |
+| `bao-tang-the-gioi-ca-phe` | Bảo tàng Thế giới Cà phê | Đã soi 9 ảnh tĩnh của 3 video CC (`d02klUmVjU0`, `hvjQlGdNJ2k`, `qlh-JyIwI4g`): toàn bộ là cận cảnh ly cà phê/món ăn, công trình khác hoặc có chữ/logo lớn; Openverse/Commons/Flickr 2020+ không có ảnh tòa nhà mái cong đúng nơi. |
+| `dinh-cau-cho-dem` | Dinh Cậu | Đã soi 6 ảnh tĩnh của 2 video CC (`zszsF3DCUYE`, `W8YDuZaDRsI`): `zszsF3DCUYE` (`maxres3.jpg`) quay công viên Bạch Đằng & thùng nước mắm cửa sông Dương Đông chứ không thấy mỏm đá miếu Dinh Cậu, còn `maxres1.jpg` chỉ thấy đê chắn sóng xa; `W8YDuZaDRsI` là hàng rong/đám đông; Flickr/Commons/Openverse 2020+ không có ảnh đúng mỏm đá Dinh Cậu. |
+| `thich-ca-phat-dai` | Thích Ca Phật Đài | Không tìm thấy video YouTube CC 2020+ nào có ảnh tĩnh `maxres1/2/3.jpg` đúng địa danh; Commons/Openverse/Flickr 2020+ không có ảnh đạt chuẩn. |
+| `cho-noi-phong-dien` | Chợ nổi Phong Điền | Không tìm thấy video YouTube CC 2020+ nào có ảnh tĩnh `maxres1/2/3.jpg` đúng địa danh; Commons/Openverse/Flickr 2020+ không có ảnh đạt chuẩn. |
+| `con-tan-phong` | Cồn Tân Phong | Đã soi 3 ảnh tĩnh của video CC `NT_GQLoUl3E`: `maxres1` là hiệu ứng intro, `maxres2` là nhà thờ Cái Bè dính logo kênh lớn, `maxres3` là người nấu kẹo trong nhà; Commons/Openverse/Flickr 2020+ không có ảnh toàn cảnh cồn/kênh rạch. |
+| `chua-tay-an` | Chùa Tây An | Đã soi 15 ảnh tĩnh của 5 video CC (`s7lfC5bryjI`, `6glAe6PRPiY`, `4KWflcpPpHI`, `41udo5vewC8`, `Kvjj2NGp4ew`): `s7lfC5bryjI` quay mặt người, `4KWflcpPpHI` trên biển cổng ghi "Tây An Cổ Tự – Long Kiến" (Chợ Mới, sai nơi, không phải dưới chân Núi Sam), các clip còn lại là ảnh ghép có chữ; Commons/Openverse/Flickr 2020+ chỉ có ảnh đêm dính chữ ký (đã loại từ đợt 4). |
+| `vien-hai-duong-hoc` | Viện Hải dương học | Đã soi 3 ảnh tĩnh của video CC `03J_gmOdrs8`: cả 3 đều có mặt trẻ em hoặc chữ góc trái trên (`Đi cùng Ánh`) và thiếu góc rộng toàn cảnh tòa nhà/biển/bể cá lớn; Commons/Openverse/Flickr 2020+ không có ảnh đạt chuẩn. |
+| `cho-tinh-khau-vai` | Chợ tình Khâu Vai | Đã soi 18 ảnh tĩnh của 6 video CC (`GoJUl6XicAs`, `mHj2A3KfXpw`, `6P2TzQf4cnA`, `rHLRDqybSN4`, `fPMVwuEySxM`, `ormRg8OqidQ`): toàn bộ là cận mặt người, đám đông lễ hội, sạp hàng, hoặc dính chữ/số điện thoại/logo; Commons/Openverse/Flickr 2020+ không có ảnh rộng thung lũng. |
+
+---
+
+## Lưu trữ danh sách đợt 5 trước khi rút gọn (49 nơi)
 # Không tìm thấy ảnh hoặc video sạch — Phần B Đợt 5 (27/49 nơi)
 
 Các địa danh dưới đây đã được quét qua: YouTube Creative Commons (2 lượt từ khóa mới không dấu/huyện cũ/du lịch/khám phá + đọc hết mô tả), Mapillary CC BY-SA 4.0 theo tọa độ (2020+, ngang ≥1600px), và trang đóng góp của 146 tác giả Commons + 28 tác giả Flickr trong `data/credits.json`. (Pexels video và Unsplash bị chặn cổng xác minh người thật trên VM nên chưa quét được.)
