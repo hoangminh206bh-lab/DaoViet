@@ -139,8 +139,8 @@ export default {
 "Điểm giá trị nhất về mặt khoa học là Khu khảo cổ học 18 Hoàng Diệu với hàng loạt hố khai quật để lộ các tầng kiến trúc, nền móng gạch, giếng cổ và hàng triệu mảnh gốm sứ nối tiếp nhau từ thời tiền Thăng Long (thế kỷ VII) đến thời Nguyễn. Ngay trong khu thành cổ còn có Nhà và Hầm D67 kiên cố, minh chứng cho vai trò chỉ huy lịch sử của địa điểm này trong thế kỷ XX.": "",
 "Gợi ý thời lượng và lộ trình tham quan": "",
 "Nên dành ít nhất 2 giờ để đi đủ cả trục thành cổ 19C Hoàng Diệu lẫn khu khảo cổ 18 Hoàng Diệu. Vì khuôn viên rộng và nhiều đoạn ngoài trời nắng, đi vào buổi sáng từ 08:00–10:30 là dễ chịu nhất; bạn có thể kết hợp thăm Văn Miếu – Quốc Tử Giám hoặc Lăng Chủ tịch Hồ Chí Minh nằm trong bán kính chưa đầy 2 km.": "",
-"Ảnh Hoàng thành Thăng Long": "",
-"Central Sector of the Imperial Citadel of Thang Long - Hanoi": "",
+"Đoan Môn của Hoàng thành Thăng Long với ba vòm cửa và lầu vàng mái cong phía trên": "",
+"Đoan Môn, lối vào Hoàng thành Thăng Long.": "",
 // Nhà thờ Lớn Hà Nội = St. Joseph's Cathedral, Hanoi
 "Nhà thờ Lớn Hà Nội": "",
 "Nhà thờ kiểu Gothic với mặt tiền sẫm màu và hai tháp chuông, xây cuối thế kỷ XIX. Phố nhỏ xung quanh là nơi tụ tập của những quán cà phê và kem.": "",
@@ -148,8 +148,8 @@ export default {
 "Ngồi quán cà phê ở lầu đối diện nhìn xuống sân nhà thờ": "",
 "Ghé các hàng nhỏ ở phố Nhà Chung": "",
 "Cửa nhà thờ thường chỉ mở ngoài giờ lễ; kiểm tra trước nếu muốn vào bên trong.": "",
-"Ảnh Nhà thờ Lớn Hà Nội": "",
-"St. Joseph's Cathedral - Hanoi, Vietnam": "",
+"Hai tháp chuông xám của Nhà thờ Lớn Hà Nội, phía trước là tượng Đức Mẹ giữa hoa lan hồng": "",
+"Nhà thờ Lớn Hà Nội nhìn từ quảng trường.": "",
 // Cầu Long Biên = Long Bien Bridge
 "Cầu Long Biên": "",
 "Cây cầu thép bắc qua sông Hồng do người Pháp xây, hoàn thành năm 1902. Khung thép hoen gỉ, đường tàu chạy giữa và lối đi hẹp cho xe máy hai bên.": "",
@@ -285,8 +285,8 @@ export default {
 "Chuẩn bị giày bám tốt và nước uống vì đoạn leo bậc khá dài.": "",
 "Giữ thái độ trang nghiêm tại khu vực cột cờ và tôn trọng quy định tại điểm di tích biên giới.": "",
 "Có nhiều bậc đá liên tiếp; người gặp khó khăn khi đi bộ có thể hỏi dịch vụ xe điện lên một phần dốc.": "",
-"Toàn cảnh núi Rồng với Cột cờ Lũng Cú và con đường bậc thang uốn lượn lên đỉnh.": "",
-"Toàn cảnh núi Rồng và Cột cờ Lũng Cú nhìn từ phía chân núi.": "",
+"Cột cờ Lũng Cú trên đỉnh Núi Rồng, lá cờ đỏ sao vàng bay giữa trời xanh": "",
+"Cột cờ Lũng Cú trên đỉnh Núi Rồng.": "",
 // Phố cổ Đồng Văn = 同文老街
 "Phố cổ Đồng Văn nhỏ gọn nhưng giữ lại nét kiến trúc đặc trưng của cao nguyên đá: tường đất trình màu vàng nâu, mái ngói âm dương phủ rêu và khung cửa": "",
 "Phố cổ Đồng Văn nhỏ gọn nhưng giữ lại nét kiến trúc đặc trưng của cao nguyên đá: tường đất trình màu vàng nâu, mái ngói âm dương phủ rêu và khung cửa gỗ sẫm màu. Buổi sáng sớm ở đây yên tĩnh, chỉ có khói bếp và tiếng người dọn hàng.": "",
@@ -300,8 +300,8 @@ export default {
 "Phố cổ Đồng Văn hình thành từ đầu thế kỷ XX với những nếp nhà trình tường lợp ngói âm dương đặc trưng của vùng cao nguyên đá.": "",
 "Buổi tối ở vùng núi có thể xuống lạnh nhanh, nên chuẩn bị thêm áo ấm.": "",
 "Xin phép trước khi chụp ảnh cận mặt người dân hoặc không gian sinh hoạt bên trong nhà riêng.": "",
-"Dãy nhà cổ mái ngói âm dương và tường vàng tại Phố cổ Đồng Văn dưới nền núi xanh.": "",
-"Nếp nhà mái ngói âm dương và khoảng sân lát đá ở Đồng Văn.": "",
+"Nhìn qua cổng đá treo đèn lồng đỏ vào phố cổ Đồng Văn, sau lưng phố là núi đá phủ mây": "",
+"Cổng chợ phố cổ Đồng Văn.": "",
 // Dinh thự họ Vương (Sà Phìn) = 王氏宅邸（萨芬）
 "Nằm lọt giữa thung lũng Sà Phìn xanh bóng cây sa mộc, dinh thự họ Vương là một trong những công trình kiến trúc đặc sắc nhất cao nguyên đá. Thiết kế…": "",
 "Nằm lọt giữa thung lũng Sà Phìn xanh bóng cây sa mộc, dinh thự họ Vương là một trong những công trình kiến trúc đặc sắc nhất cao nguyên đá. Nhà xây đầu thế kỷ XX, khép kín với nhiều sân trong, tường đá dày và gỗ chạm khắc tinh xảo.": "",
@@ -546,7 +546,8 @@ export default {
 "Đi vòng một chiều từ cổng bản xuống thác Tiên Sa rồi theo lối khác lên lại, khoảng hai tiếng, đỡ phải leo ngược đường cũ.": "",
 "Thử tự vẽ một họa tiết bằng sáp ong rồi nhúng chàm, mang mảnh khăn nhỏ về làm quà.": "",
 "Thu vé vào bản; đường xuống dốc, lên khá mệt.": "",
-"Bản Cát Cát — Sa Pa": "",
+"Lối cầu gỗ đi qua ruộng rau và guồng nước ở bản Cát Cát, sương phủ sườn núi phía sau": "",
+"Bản Cát Cát một ngày nhiều sương.": "",
 // Đèo Ô Quy Hồ = O Quy Ho Pass
 "Đèo Ô Quy Hồ": "",
 "Một trong \"tứ đại đỉnh đèo\" của miền Bắc, dài khoảng 50 km nối Lào Cai với Lai Châu, đi qua các triền núi Hoàng Liên Sơn. Đỉnh đèo thường nhiều mây.": "",
@@ -672,8 +673,10 @@ export default {
 "Lý do Hoa Lư được chọn làm kinh đô trong giai đoạn đầu xây dựng quốc gia độc lập nằm ở địa hình quân sự đặc biệt: các thung lũng phẳng lọt thỏm giữa vòng cung núi đá vôi dựng đứng. Người xưa chỉ cần đắp thêm các đoạn tường gạch đất nối liền khe núi và lợi dụng sông Hoàng Long, sông Sào Khê làm hào phòng thủ tự nhiên, chia khu vực thành Thành Ngoại, Thành Nội và Thành Nam.": "",
 "Đền Vua Đinh, Đền Vua Lê và dấu tích khảo cổ thế kỷ X": "",
 "Các cung điện thế kỷ X nay không còn trên mặt đất, nhưng trên chính nền cung điện xưa hiện còn hai ngôi đền uy nghiêm thờ Vua Đinh Tiên Hoàng và Vua Lê Đại Hành được dựng lại quy mô vào thế kỷ XVII theo kiến trúc 'nội công ngoại quốc'. Đền Vua Đinh nổi tiếng với hai chiếc Long Sàng bằng đá xanh chạm khắc tinh xảo (Bảo vật quốc gia), còn gần Đền Vua Lê có hố khảo cổ trưng bày nền gạch in chữ 'Đại Việt Quốc quân thành chuyên' thế kỷ X.": "",
-"Ảnh Cố đô Hoa Lư": "",
-"Ancient capital of Hoa Lu, 10th century (1) (38445751276)": "",
+"Cổng đá cổ vào đền Vua Đinh ở Hoa Lư, cờ hội hai bên và núi đá phủ cây phía sau": "",
+"Cổng đền Vua Đinh Tiên Hoàng.": "",
+"Lối gạch đỏ ướt mưa dẫn vào đền Vua Lê Đại Hành giữa vườn cây và cờ hội": "",
+"Lối vào đền Vua Lê Đại Hành.": "",
 // Nhà thờ đá Phát Diệm = Phat Diem Stone Cathedral
 "Nhà thờ đá Phát Diệm": "",
 "Quần thể nhà thờ dựng cuối thế kỷ XIX do linh mục Trần Lục chỉ đạo, mang kiến trúc Á – Âu pha trộn: mái cong kiểu đình chùa nhưng bố cục nhà thờ Công": "",
@@ -718,7 +721,8 @@ export default {
 "Đi vào khoảng cuối tháng 4 đến tháng 5 nếu muốn gặp mùa bướm.": "",
 "Mùa mưa có vắt; mang tất dài và giày kín.": "",
 "Tuyến đi sâu trong rừng cần có người dẫn đường.": "",
-"Vườn quốc gia Cúc Phương — Ninh Bình": "",
+"Ngước nhìn tán rừng Cúc Phương xanh mướt, nắng lọt qua từng kẽ lá": "",
+"Tán rừng Cúc Phương mùa hè.": "",
 
 // ========== Vịnh Hạ Long = 下龙湾 ==========
 "Hàng nghìn đảo đá giữa mặt nước xanh lục": "",
@@ -910,8 +914,10 @@ export default {
 "Đến trước 8 giờ sáng khi sương chưa tan, nắng xiên làm từng luống chè nổi rõ.": "",
 "Uống ấm trà mới sao ở quán cạnh đồi, thử thêm sữa chua và bánh sữa của vùng.": "",
 "Một số đồi nằm trong đất canh tác tư nhân, hãy đi theo lối cho khách.": "",
-"Ảnh Đồi chè Mộc Châu": "",
-"Moc-chau-tea-doi-2094890 960 720": "",
+"Đồi chè Mộc Châu nhìn từ trên cao, những luống chè xanh uốn quanh con đường nhỏ và vài mái nhà": "",
+"Đồi chè Mộc Châu nhìn từ trên cao.": "",
+"Cây khô đứng giữa đồi chè Mộc Châu lúc trời hửng hồng, sau lưng là núi đá": "",
+"Đồi chè Mộc Châu lúc trời hửng hồng.": "",
 // Thác Dải Yếm = Dai Yem Waterfall
 "Thác Dải Yếm": "",
 "Thác cao khoảng 80 m, đổ xuống như một dải lụa trắng giữa rừng. Đường vào có bậc thang xi măng, cầu nhỏ và nhiều điểm dừng chụp ảnh.": "",
@@ -1118,8 +1124,10 @@ export default {
 "Điểm nhận diện nổi bật nhất ở mặt tiền chùa là tháp Phước Duyên hình bát giác cao 21 m gồm bảy tầng, xây dựng năm 1844 dưới thời vua Thiệu Trị. Hai bên phía sau tháp là hai nhà lục giác lưu giữ hai cổ vật quý: quả chuông Đại Hồng Chung đúc năm 1710 nặng hơn 2 tấn và tấm bia đá đặt trên lưng rùa do chúa Nguyễn Phúc Chu soạn văn khắc năm 1715.": "",
 "Không gian tu hành thanh tĩnh phía sau chính điện": "",
 "Đi qua cổng Tam Quan vào Điện Đại Hùng và khu vườn phía sau, nhịp ồn ào của khách tham quan dịu hẳn xuống dưới tán thông và cây cảnh lâu năm. Khuôn viên sau chùa còn lưu giữ chiếc xe ô tô Austin của Hòa thượng Thích Quảng Đức gắn với sự kiện Phật giáo năm 1963. Vì chùa là cơ sở tu hành đang hoạt động, du khách nên giữ giọng nhỏ nhẹ và tôn trọng không gian của chư tăng.": "",
-"Ảnh Chùa Thiên Mụ": "",
-"Hue Vietnam Thien-Mu-Temple-and-Pagoda-01": "",
+"Tháp Phước Duyên của chùa Thiên Mụ vươn trên hàng cây bên sông Hương, dưới bến là thuyền rồng": "",
+"Chùa Thiên Mụ nhìn từ sông Hương.": "",
+"Bậc đá rộng và bốn trụ biểu dẫn lên tháp Phước Duyên giữa tán phượng xanh": "",
+"Lối bậc đá lên chùa Thiên Mụ.": "",
 // Lăng Khải Định = Tomb of Khai Dinh
 "Lăng Khải Định": "",
 "Lăng nằm trên sườn núi Châu Chữ, xây từ 1920 đến 1931, pha trộn kiến trúc Việt với Âu, Ấn. Bên trong, nội thất khảm sành sứ và thủy tinh phủ kín từ…": "",
@@ -1193,7 +1201,10 @@ export default {
 "Đạp xe từ trung tâm Huế ra, đi sáng sớm hoặc sau 4 giờ chiều cho mát.": "",
 "Ghé nhà trưng bày nông cụ cạnh cầu, có khi được mấy o trong làng chỉ cách giã gạo.": "",
 "Cách trung tâm khoảng 8 km; đường nhỏ.": "",
-"Cầu ngói Thanh Toàn — Huế": "",
+"Đầu cầu ngói Thanh Toàn chạm rồng dưới bóng cây, vài người ngồi nghỉ bên gánh hàng": "",
+"Bóng mát bên cầu ngói Thanh Toàn.": "",
+"Người mặc áo dài trắng đứng trước cầu ngói Thanh Toàn, sân gạch lốm đốm nắng": "",
+"Nắng trên sân gạch trước cầu ngói.": "",
 // Lăng Minh Mạng = Tomb of Minh Mang
 "Lăng Minh Mạng": "",
 "Lăng bố cục đối xứng, đi dọc theo trục từ cổng vào qua hồ Trừng Minh, nằm giữa rừng thông và đồi cỏ.": "",
@@ -1226,6 +1237,8 @@ export default {
 "Năm 2009, Lăng Cô gia nhập câu lạc bộ Những vịnh đẹp nhất thế giới.": "",
 "Biển êm nhất khoảng tháng 4 đến tháng 8; cuối năm mưa nhiều, sóng lớn.": "",
 "Vịnh Lăng Cô — Huế": "",
+"Cầu Lăng Cô, xóm nhà ven cửa đầm và dải cát vàng nhìn từ trên cao, núi mờ phía sau": "",
+"Lăng Cô một ngày trời dịu.": "",
 // Vườn quốc gia Bạch Mã = Bach Ma National Park
 "Vườn quốc gia Bạch Mã": "",
 "Đỉnh Bạch Mã cao khoảng 1.450 m, người Pháp chọn làm nơi nghỉ mát từ năm 1932 và từng dựng ở đây 139 biệt thự.": "",
@@ -1237,7 +1250,10 @@ export default {
 "Vườn quốc gia lập năm 1991 và được mở rộng năm 2008.": "",
 "Đây là nơi mưa rất nhiều; mang áo mưa và giày bám cả khi dưới Huế đang nắng.": "",
 "Hỏi vườn trước về xe lên đỉnh, vì không phải lúc nào xe riêng cũng được lên.": "",
-"Vườn quốc gia Bạch Mã — Huế": "",
+"Biệt thự Pháp cũ tường vàng, chân đá rêu nằm giữa cây rừng Bạch Mã": "",
+"Biệt thự Pháp cũ trong rừng Bạch Mã.": "",
+"Thác nước đổ trắng qua vách đá cao trong rừng Bạch Mã": "",
+"Thác nước trong rừng Bạch Mã.": "",
 
 // ========== Đà Nẵng = 岘港 ==========
 "Thành phố biển giữa núi và sông Hàn": "",
@@ -1563,8 +1579,8 @@ export default {
 "Muốn đi thật thì đăng ký tour có giấy phép trước nhiều tháng, và tập đi bộ đường dài từ sớm.": "",
 "Chưa đủ sức hoặc chưa đủ tiền thì chọn Hang Én, cũng ngủ lều trong hang mà nhẹ hơn nhiều.": "",
 "Không thể tự vào; cần thể lực tốt và chi phí cao.": "",
-"Ảnh Hang Sơn Đoòng": "",
-"Son Doong Cave DB (1)": "",
+"Luồng sáng rọi qua hố sụt xuống lòng hang Sơn Đoòng, một người đứng nhỏ xíu trên tảng đá": "",
+"Luồng sáng rọi vào hang Sơn Đoòng.": "",
 // Sông Chày – Hang Tối = Chay River & Dark Cave
 "Sông Chày – Hang Tối": "",
 "Tuyến vui chơi với đu dây vượt sông Chày, bơi vào hang tối, trượt zipline và tắm bùn khoáng. Nằm trong rừng ven sông.": "",
@@ -1698,8 +1714,10 @@ export default {
 "Tới chân núi khoảng 4 giờ rưỡi, leo bộ chừng 30 phút lên hải đăng để kịp bình minh.": "",
 "Xuống Bãi Môn tắm sau khi xem mặt trời mọc, nước ngọt từ suối chảy ra ngay bãi cát.": "",
 "Đường cuối dốc và đá; đi sớm cần đèn pin.": "",
-"Ảnh Mũi Điện": "",
-"Mui Dai Lanh PhuYen": "",
+"Mũi núi xanh vươn ra biển ở Mũi Điện, phía dưới là bãi cát vàng và sóng trắng": "",
+"Bãi cát dưới chân Mũi Điện.": "",
+"Vách đá và đồi cây Mũi Điện nhìn từ trên cao, trước mặt là biển rộng": "",
+"Biển nhìn từ Mũi Điện.": "",
 // Bãi Xép = Bai Xep Beach
 "Bãi Xép": "",
 "Bãi nhỏ ven biển An Chấn (Tuy An), nổi tiếng nhờ cảnh phim Tôi thấy hoa vàng trên cỏ xanh. Bờ cát cong, vài mái nhà lá và đồi cỏ xanh phía sau.": "",
@@ -1780,7 +1798,10 @@ export default {
 "Đi bộ lên con dốc lát đá, ngước nhìn tháp chuông và đồng hồ bốn mặt.": "",
 "Vào trong ngoài giờ lễ để xem kính màu, mặc kín đáo và tắt chuông điện thoại.": "",
 "Mặc kín đáo; tránh giờ lễ.": "",
-"Nhà thờ Núi Nha Trang — Nha Trang": "",
+"Dãy vòm đá bên hông Nhà thờ Núi Nha Trang, cuối lối đi là phố nhà và núi phía xa": "",
+"Lối đi bên hông Nhà thờ Núi.": "",
+"Tháp đồng hồ đá của Nhà thờ Núi Nha Trang nhìn từ dưới lên": "",
+"Tháp đồng hồ Nhà thờ Núi.": "",
 // Hòn Chồng = Hon Chong Rocks
 "Hòn Chồng": "",
 "Mũi đá granite với những tảng đá lớn chồng lên nhau, kề bên là Hòn Vợ. Đứng trên đá là thấy vịnh Nha Trang ngay trước mặt.": "",
@@ -1845,17 +1866,23 @@ export default {
 "Quảng trường Lâm Viên và hồ Xuân Hương từ trên cao.": "",
 // Núi Langbiang = 朗比安山
 "Langbiang là khu du lịch cách trung tâm Đà Lạt khoảng 12 km về phía bắc, gắn với truyền thuyết K’Lang và H’Biang. Nhiều người lên đồi Radar để nhìn…": "",
+"Từ Langbiang nhìn xuống đồng nhà kính và phố nhà Đà Lạt, một chú ngựa gặm cỏ phía trước": "",
+"Nhìn từ Langbiang về phía Đà Lạt.": "",
 // Đồi chè Cầu Đất = 求地茶山
 "Đồi chè Cầu Đất thuộc phường Xuân Trường – Đà Lạt, cách trung tâm Đà Lạt khoảng 20 km về phía đông nam. Những hàng chè chạy theo triền cao nguyên tạo": "",
 // Ga Đà Lạt = 大叻火车站
 "Ga Đà Lạt được người Pháp xây từ 1932 đến 1938, là nhà ga đầu mối của tuyến đường sắt Tháp Chàm – Đà Lạt. Mặt tiền ba chóp nhọn được cách điệu theo…": "",
 "50.000 đồng/người/lượt, áp dụng từ 01/10/2024 (thông báo của Chi nhánh Khai thác Đường sắt Sài Gòn – Tổng công ty Đường sắt Việt Nam; miễn phí cho trẻ dưới 6 tuổi/dưới 1,32 m, người khuyết tật đặc biệt nặng và người từ 80 tuổi trở lên). Vé tàu chạy tuyến Đà Lạt – Trại Mát tính riêng.": "",
+"Mặt tiền vàng ba mái nhọn của Ga Đà Lạt sau vườn cây, trên cao mây kéo dày": "",
+"Ga Đà Lạt nhìn từ khu vườn phía trước.": "",
 // Dinh Bảo Đại (Dinh III) = 保大行宫（三号宫殿）
 "Dinh III, còn gọi là Dinh Bảo Đại, là dinh thự nằm trong khuôn viên rừng thông ở Đà Lạt. Các phòng trưng bày giúp hình dung đời sống hoàng gia trên…": "",
 // Thung lũng Tình Yêu = 爱情谷
 "Thung lũng Tình Yêu là khu du lịch có hồ Đa Thiện, rừng thông, vườn hoa và xe điện nối các phân khu.": "",
 // Thiền viện Trúc Lâm = 竹林禅院
 "Thiền viện Trúc Lâm nằm trên núi Phụng Hoàng, phía trên hồ Tuyền Lâm, cách trung tâm Đà Lạt khoảng 5 km. Đây là thiền viện thuộc thiền phái Trúc Lâm…": "",
+"Cổng và lối đá dẫn vào khu nhà mái cong ở Thiền viện Trúc Lâm, xung quanh là thông": "",
+"Một góc Thiền viện Trúc Lâm giữa rừng thông.": "",
 // Hồ Tuyền Lâm = 宣林湖
 "Hồ Tuyền Lâm nằm dưới Thiền viện Trúc Lâm trên núi Phụng Hoàng, mặt nước khoảng 350 ha. Từ năm 2017, khu du lịch quanh hồ được công nhận là khu du…": "",
 "Mở cửa tự do cả ngày (nên đi ban ngày khi có nắng)": "",
@@ -2007,8 +2034,8 @@ export default {
 "Lễ Katê hằng năm có nghi thức rước y trang nữ thần Pô Sah Inư từ chân đồi lên tháp.": "",
 "Ăn mặc lịch sự, giữ không gian yên tĩnh khi tham quan khu di tích tín ngưỡng của đồng bào Chăm.": "",
 "Xác minh giờ mở cửa và giá vé tham quan tại cổng trước khi lên đồi.": "",
-"Ngọn tháp gạch đỏ Chăm cổ Pô Sah Inư vươn lên giữa hàng cây xanh dưới nền trời Phan Thiết.": "",
-"Kiến trúc gạch đỏ cổ tại cụm tháp Pô Sah Inư.": "",
+"Hai tháp Chăm gạch đỏ Pô Sah Inư dưới trời xanh, phía trước là chậu hoa giấy": "",
+"Tháp Chăm Pô Sah Inư trên đồi Bà Nài.": "",
 // Bãi đá Ông Địa = 地公石滩
 "Bãi đá Ông Địa nằm dọc trục đường ven biển Nguyễn Thông, nơi những mỏm đá tròn vươn ra đón sóng bên bờ cát vàng. Vào cuối chiều, người dân địa phương": "",
 "Bãi đá Ông Địa nằm dọc trục đường ven biển Nguyễn Thông, nơi những mỏm đá tròn vươn ra đón sóng bên bờ cát vàng. Vào cuối chiều, người dân địa phương và du khách thường ra đây hóng gió và ngắm đường bờ biển kéo dài về phía Mũi Né.": "",
@@ -2034,8 +2061,10 @@ export default {
 "Mặt đá phủ rêu rất trơn trượt, nên bước chậm và hạn chế đi chân trần.": "",
 "Giữ gìn vẻ tự nhiên, không nhặt đá màu mang về.": "",
 "Chú ý sóng lớn bất ngờ trên các tảng đá ven mép nước.": "",
-"Hoàng hôn cam rực buông xuống trên ghềnh đá ven biển Cổ Thạch.": "",
-"Ánh hoàng hôn trên bờ đá biển Cổ Thạch.": "",
+"Bãi đá phủ rêu xanh ở Cổ Thạch lúc rạng sáng, giữa bãi là khối đá đứng một mình": "",
+"Bãi rêu Cổ Thạch lúc rạng sáng.": "",
+"Những luống đá phủ rêu xanh ở Cổ Thạch chạy dài ra phía biển": "",
+"Rêu xanh trên bãi đá Cổ Thạch.": "",
 // Thác Tà Pứa = 塔普阿瀑布
 "Ít ai ngờ ngay trong vùng nắng gió vẫn có một dải thác rừng xanh ngắt tuôn xuống hồ đá mát lạnh. Cung đường đèo Tà Pứa dẫn vào thác mở ra cảm giác…": "",
 "Ít ai ngờ ngay trong vùng nắng gió vẫn có một dải thác rừng xanh ngắt tuôn xuống hồ đá mát lạnh. Cung đường đèo Tà Pứa dẫn vào thác rất hợp cho một ngày bạn muốn đổi biển lấy rừng.": "",
@@ -2165,6 +2194,8 @@ export default {
 "Theo dõi chặt chẽ dự báo thời tiết biển; tàu có thể hoãn khi gió mùa đông bắc mạnh.": "",
 "Chuẩn bị thuốc say sóng và đặt trước chỗ nghỉ mùa cao điểm.": "",
 "Luôn mặc áo phao khi đi ca nô qua các hòn nhỏ và giữ gìn rạn san hô.": "",
+"Từ con đường ven biển Phú Quý nhìn ra hòn đảo xanh nằm giữa biển biếc": "",
+"Đường ven biển trên đảo Phú Quý.": "",
 "Đường bờ biển xanh ngọc và làng chài nhìn từ trên cao tại đảo Phú Quý.": "",
 "Tầm nhìn ra vịnh biển xanh trong từ chùa Linh Sơn, Phú Quý.": "",
 // Bãi Cà Dược (Linh Thứu) = 嘉若海滩（灵鹫）
@@ -2203,8 +2234,8 @@ export default {
 "Mũi Né là khu vực ven biển nổi tiếng về hoạt động lướt ván diều và lướt ván buồm nhờ điều kiện gió biển thuận lợi.": "",
 "Mang mũ, kính râm và kem chống nắng vì nắng vùng biển Phan Thiết khá gắt ngay từ giữa buổi sáng.": "",
 "Hỏi kỹ giá thuê dụng cụ hoặc lớp hướng dẫn thể thao biển trước khi tham gia.": "",
-"Cánh diều lướt ván màu vàng nổi bật trên bãi biển Mũi Né dưới trời xanh.": "",
-"Hoạt động thể thao gió đặc trưng dọc bờ biển Mũi Né.": "",
+"Bờ biển Mũi Né cong dài dưới trời nhiều mây trắng, sóng vỗ vào bậc kè bên hàng dừa": "",
+"Bờ biển Mũi Né buổi sáng tháng bảy.": "",
 // Bàu Trắng = 白沙丘（白湖）
 "Cách trung tâm Mũi Né một quãng chạy xe dọc cung đường ven biển, Bàu Trắng gây ấn tượng ngay lập tức khi những đồi cát trắng ngà mở ra cạnh mặt hồ…": "",
 "Cách trung tâm Mũi Né một quãng chạy xe dọc cung đường ven biển, Bàu Trắng gây ấn tượng ngay lập tức khi những đồi cát trắng ngà mở ra cạnh mặt hồ nước xanh phẳng lặng. Nơi đây đẹp nhất vào bình minh khi bóng cát còn dài và không khí còn mát.": "",
@@ -2233,8 +2264,8 @@ export default {
 "Cát trưa rất nóng, không phù hợp để đi chân trần.": "",
 "Giữ tư trang gọn nhẹ khi trượt cát và thống nhất trước phí gửi xe, thuê ván.": "",
 "Mang nước uống và tránh ở giữa đồi cát vào khung giờ nắng gắt nhất (11:00–14:30).": "",
-"Người cầm tấm ván trượt bước trên sống cát vàng mịn đầy vân gió ở Đồi cát bay Mũi Né.": "",
-"Những đường vân gió trên triền cát vàng Mũi Né.": "",
+"Đồi cát Mũi Né trải rộng với những gợn sóng cát trong nắng chiều, phía xa là hàng cây và biển": "",
+"Sóng cát trên đồi Mũi Né trong nắng chiều.": "",
 "Hai người chạy xe địa hình trên đồi cát, phía xa là hàng cây và mặt nước": "",
 "Chạy xe địa hình trên đồi cát Mũi Né.": "",
 // Suối Tiên Mũi Né = 仙女溪
@@ -2248,6 +2279,8 @@ export default {
 "Không leo trèo lên các vách cát yếu để bảo vệ cảnh quan và tránh trượt ngã.": "",
 "Mang theo khăn nhỏ và túi đựng dép; xác minh giá vé hoặc phí gửi xe tại cổng vào.": "",
 "Tránh xuống suối khi có mưa lớn do nước khe có thể chảy xiết hơn bình thường.": "",
+"Vách cát trắng và đỏ bị nước bào thành từng khe nhọn ở Suối Tiên": "",
+"Vách cát hai màu ở Suối Tiên.": "",
 "Dòng suối cạn uốn quanh vách cát đỏ và đá trắng tại Suối Tiên Mũi Né.": "",
 "Vách cát đỏ và trắng dọc con suối cạn ở Mũi Né.": "",
 // Làng chài Mũi Né = 美奈渔村
@@ -2261,8 +2294,8 @@ export default {
 "Làng chài Mũi Né là nơi neo đậu và trung chuyển hải sản truyền thống của ngư dân khu vực vịnh Mũi Né.": "",
 "Mang dép dễ vệ sinh nếu đi xuống gần mép nước buổi sáng.": "",
 "Chụp ảnh tôn trọng đời sống lao động của ngư dân, không chặn lối kéo thuyền hoặc rổ cá.": "",
-"Hàng chục chiếc thuyền cá neo đậu trên mặt biển lấp lánh ánh nắng tại vịnh Mũi Né.": "",
-"Tàu thuyền đánh cá neo đậu trên vịnh Mũi Né.": "",
+"Vịnh Mũi Né nhìn từ trên cao, thuyền và thúng neo dày mặt nước, dưới bờ là chợ cá": "",
+"Làng chài Mũi Né nhìn từ trên đường.": "",
 // Đồi Hồng (đồi cát đỏ) = Mui Ne Red Dunes (Doi Hong)
 "Đồi Hồng (đồi cát đỏ)": "",
 "Đồi cát đỏ cam nằm gần Hòn Rơm, nhỏ và gần quốc lộ hơn đồi cát bay. Cát đổi màu rõ theo giờ: cam đậm chiều muộn, hồng nhạt buổi sớm.": "",
@@ -2344,8 +2377,8 @@ export default {
 "Ăn thử một món ở khu ẩm thực giữa chợ: bún riêu, bánh cuốn hay chè; giá có niêm yết sẵn.": "",
 "Mua quà nên hỏi giá hai ba sạp trước, trả giá vui vẻ và đếm lại tiền thối.": "",
 "Giá thường có thể thương lượng; giữ cẩn thận đồ đạc.": "",
-"Ảnh Chợ Bến Thành": "",
-"Ben Thanh, Ciudad Ho Chi Minh, Vietnam, 2013-08-14, DD 01": "",
+"Tháp đồng hồ và dãy mái ngói đỏ của chợ Bến Thành nhìn từ bên kia đường": "",
+"Chợ Bến Thành nhìn từ quảng trường phía trước.": "",
 // Phố đi bộ Nguyễn Huệ = Nguyen Hue Walking Street
 "Phố đi bộ Nguyễn Huệ": "",
 "Đại lộ rộng chạy từ Ủy ban Nhân dân thành phố đến bờ sông Sài Gòn, dành cho người đi bộ, có đài phun nước và các chung cư cũ chuyển thành quán cà phê.": "",
@@ -2434,7 +2467,10 @@ export default {
 "Khu vực sân ngoài trời trưng bày nhiều khí tài quân sự cỡ lớn cùng không gian tái hiện chế độ lao tù Côn Đảo. Bên trong tòa nhà chính gồm nhiều chuyên đề thường xuyên có sức nặng tư liệu lớn: 'Những sự thật lịch sử', 'Hậu quả chất độc da cam trong chiến tranh ở Việt Nam', 'Thế giới ủng hộ Việt Nam kháng chiến' và phòng ảnh 'Hồi niệm' gồm 275 bức ảnh của 134 phóng viên thuộc 11 quốc tịch đã hy sinh khi tác nghiệp.": "",
 "Chuẩn bị tâm lý và thời gian tham quan phù hợp": "",
 "Nhiều bức ảnh tư liệu và hiện vật trong bảo tàng phản ánh trực diện sự tàn khốc của chiến tranh, dễ gây xúc động mạnh. Du khách nên đi chậm, dành khoảng 1,5–2 giờ, cân nhắc kỹ trước khi đưa trẻ nhỏ vào một số phòng ảnh và giữ không khí trật tự, tôn trọng tại tất cả các tầng trưng bày.": "",
-"Bảo tàng Chứng tích Chiến tranh — Thành phố Hồ Chí Minh": "",
+"Trực thăng và xe tăng trưng bày ngoài sân Bảo tàng Chứng tích Chiến tranh, dưới tán cây": "",
+"Sân trưng bày ngoài trời của bảo tàng.": "",
+"Tòa nhà Bảo tàng Chứng tích Chiến tranh với tên bảo tàng trên tường xám": "",
+"Tòa nhà chính của bảo tàng.": "",
 
 // ========== Vũng Tàu = 头顿 ==========
 "Gió biển, núi nhỏ và hoàng hôn gần Sài Gòn": "",
@@ -2476,7 +2512,10 @@ export default {
 "Ở vùng nước lợ Long Sơn, bà con dựng nhà bè nuôi hàu, sò, cá, nhiều bè nấu luôn hải sản cho khách.": "",
 "Ảnh tư liệu chụp ngày 18/08/2013, chỉ mô tả bè nuôi cá — không phải nhà hàng và không đại diện hiện trạng năm 2026.": "",
 // Hòn Bà = 翁婆岛
-"Ảnh chụp ngày 29/08/2012 từ khu vực tượng Chúa; không dùng vị trí máy ảnh làm pin và không cho biết điều kiện thủy triều hiện nay.": "",
+"Đảo Hòn Bà nhỏ giữa biển Vũng Tàu, ngôi miếu mái đỏ nằm giữa cây xanh trên đỉnh": "",
+"Hòn Bà và ngôi miếu trên đảo.": "",
+"Hòn Bà ngoài khơi nhìn từ trên cao, phía dưới là đường ven biển và bãi đá": "",
+"Hòn Bà nhìn từ trên cao.": "",
 // Chợ Xóm Lưới = Xóm Lưới 市场
 "Ở góc Nguyễn Công Trứ và Phan Bội Châu gần Bãi Trước, Chợ Xóm Lưới là nơi mua hải sản tươi ngay trong phố. Có thể chọn hải sản tại quầy rồi hỏi sạp…": "",
 // Sun World Vũng Tàu Aqua Adventure = Sun World Vũng Tàu Aqua Adventure
@@ -2513,8 +2552,8 @@ export default {
 "Lên cầu đi bộ khoảng 18 giờ, vừa kịp trời tắt nắng và đèn bật sáng.": "",
 "Ăn tối ở chợ đêm hoặc trên du thuyền có đờn ca tài tử, hỏi giờ tàu chạy trước.": "",
 "Chợ đêm bán đồ ăn vặt, đồ lưu niệm; kiểm tra giá trước khi mua.": "",
-"Ảnh Bến Ninh Kiều": "",
-"Ninh Kieu Quay": "",
+"Cầu đi bộ Ninh Kiều sáng đèn uốn cong trên sông đêm, nhìn từ trên cao": "",
+"Cầu đi bộ Ninh Kiều lên đèn.": "",
 // Nhà cổ Bình Thủy = Binh Thuy Ancient House
 "Nhà cổ Bình Thủy": "",
 "Ngôi nhà gỗ xây năm 1870, kiến trúc kết hợp Á – Âu, nội thất gỗ, gốm, và đồ cổ của một gia đình điền chủ. Sân vườn và cổng sắt đặt cạnh sông Bình…": "",
@@ -2845,8 +2884,8 @@ export default {
 "Đi bộ tuyến Ông Đụng khoảng một tiếng xuyên rừng ra biển, đường dễ.": "",
 "Đăng ký xem rùa đẻ qua vườn quốc gia, đặt sớm vì mỗi đêm chỉ nhận số khách giới hạn.": "",
 "Các hoạt động liên quan rùa biển cần đăng ký và tuân thủ quy định bảo tồn.": "",
-"Ảnh Vườn quốc gia Côn Đảo": "",
-"Côn Đảo National Park": "",
+"Từ Mũi Cá Mập nhìn ra vịnh biển xanh và dãy núi Côn Đảo trong nắng sớm": "",
+"Buổi sáng ở Mũi Cá Mập, Côn Đảo.": "",
 // Miếu bà Phi Yến = Lady Phi Yen Shrine
 "Miếu bà Phi Yến": "",
 "Miếu thờ bà Phi Yến, vợ chúa Nguyễn Ánh, theo truyền thuyết đã mất tại Côn Đảo. Miếu nằm gần hồ An Hải và khu rừng nhỏ.": "",
@@ -2898,8 +2937,10 @@ export default {
 "Có mặt trước 11 giờ rưỡi, lên khu dành cho khách trên lầu để xem lễ giờ Ngọ lúc 12 giờ.": "",
 "Nhìn kỹ Thiên Nhãn, con mắt trên quả cầu xanh ở chính điện, và những cột rồng nhiều màu.": "",
 "Mặc kín, bỏ giày khi vào; giữ yên lặng trong lễ.": "",
-"Ảnh Tòa Thánh Cao Đài Tây Ninh": "",
-"Cao Dai Holy See, Tay Ninh": "",
+"Tòa Thánh Tây Ninh với hai tháp vàng cao và dãy mái dài, trước mặt là sân rộng": "",
+"Tòa Thánh Tây Ninh nhìn từ sân trước.": "",
+"Mặt trước Tòa Thánh Tây Ninh với hai tháp mái đỏ, bên cạnh là cây bồ đề lớn": "",
+"Mặt trước Tòa Thánh, năm 2026.": "",
 // Hồ Dầu Tiếng = Dau Tieng Lake
 "Hồ Dầu Tiếng": "",
 "Hồ nhân tạo lớn nhất Việt Nam theo diện tích, được tạo từ đập sông Sài Gòn. Mặt hồ rộng như biển, có các đảo nhỏ và nhiều chim nước.": "",
@@ -2946,8 +2987,10 @@ export default {
 "Đi bộ khoảng 5 km xuyên rừng vào Bàu Sấu, có người dẫn, mang nước và vớ chống vắt.": "",
 "Đăng ký xe xem thú đêm và chuyến nghe vượn hú lúc rạng sáng tại văn phòng vườn.": "",
 "Nên ở qua đêm; mang thuốc chống muỗi và giày kín.": "",
-"Ảnh Vườn quốc gia Cát Tiên": "",
-"Cat Tien National Park, Vietnam": "",
+"Hai người chèo thuyền nhỏ qua Bàu Sấu, quanh hồ là cỏ nước xanh và rừng Cát Tiên": "",
+"Chèo thuyền qua Bàu Sấu.": "",
+"Mặt trời xuống sau rừng Cát Tiên, ánh vàng loang trên mặt nước Bàu Sấu": "",
+"Hoàng hôn ở Bàu Sấu.": "",
 // Văn miếu Trấn Biên = Tran Bien Temple of Literature
 "Văn miếu Trấn Biên": "",
 "Văn miếu đầu tiên ở Nam Bộ, dựng năm 1715 và được phục dựng, nằm giữa công viên cây xanh ở Biên Hòa. Có nhà bia, hồ nước và bảo tàng nhỏ.": "",
@@ -3033,7 +3076,8 @@ export default {
 "Đường đèo chạy ở độ cao khoảng 1.200–1.500 m.": "",
 "Sương có thể dày đặc cả buổi sáng; bật đèn, đi chậm và không dừng ở khúc cua.": "",
 "Đổ đầy xăng trước khi lên đèo.": "",
-"Đèo Khau Phạ — Mù Cang Chải": "",
+"Đèo Khau Phạ nhìn từ trên cao, con đường ôm quanh đỉnh núi xanh, mây trắng vắt ngang sườn": "",
+"Đèo Khau Phạ nhìn từ trên cao.": "",
 // La Pán Tẩn = La Pan Tan
 "La Pán Tẩn": "",
 "La Pán Tẩn là nơi có đồi Mâm Xôi, thửa ruộng bậc thang tròn xếp tầng xuất hiện trên hầu hết ảnh chụp Mù Cang Chải.": "",
