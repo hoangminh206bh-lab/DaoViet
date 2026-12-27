@@ -893,6 +893,8 @@ export default {
 "Khi có băng, mặt đường rất trơn; hỏi tình trạng đường trước khi lái lên.": "凍結すると路面が非常に滑りやすくなるため、車で登る前に道路状況を確認してください。",
 "Trên đỉnh lạnh và gió hơn hẳn dưới thung lũng, mang áo ấm.": "山頂は谷底よりずっと冷え込み、風も強いので暖かい上着を持っていきましょう。",
 "Núi Phja Oắc – Phja Đén — Cao Bằng": "フィアオアック〜フィアデン山 — カオバン",
+"Trâu gặm cỏ trên ruộng bậc thang ở Quang Thành, sau lưng là những mái ngói nâu sát chân núi": "クアンタインの棚田で草を食む水牛、奥の山すそには茶色い瓦屋根が並ぶ",
+"Quang Thành, một trong các xã nằm quanh Phia Oắc.": "フィアオアック山を囲む村のひとつ、クアンタイン。",
 
 // ========== Mộc Châu = モクチャウ ==========
 "Cao nguyên chè, hoa và gió lạnh": "茶畑と花々、涼風が吹き抜ける高原",
@@ -977,7 +979,10 @@ export default {
 "Thuê xe đạp đi vòng Pom Coọng, Bản Văn, Bản Nhót, đường bằng và ít xe.": "自転車を借りてポムコーン村からバン村、ニョット村へと巡るのがおすすめです。平坦で車も少なく走りやすいですよ。",
 "Ngồi hiên nhà xem các cô dệt thổ cẩm, mua chiếc khăn ngay từ người dệt.": "家の縁側に腰掛けて織物の手仕事を眺めながら、織り手さんから直接ストールなどを選ぶのも楽しい体験です。",
 "Dịch vụ ít hơn Bản Lác; nên đặt homestay trước.": "ラック村に比べると施設やお店は少なめなので、ホームステイは事前に予約しておくと安心です。",
-"Bản Pom Coong — Mai Châu": "ポムコーン村 — マイチャウ",
+"Ruộng bậc thang xanh non ở Mai Châu nằm dưới sườn núi phủ mây": "雲をまとった山の斜面の下に広がる、マイチャウの若緑の棚田",
+"Ruộng bậc thang Mai Châu một ngày nhiều mây.": "雲の多い日のマイチャウの棚田。",
+"Cánh đồng bản Lác với hai chòi lá, phía sau là rặng tre và núi dưới trời xanh nhiều mây": "茅葺きの小屋が2棟建つラック村の田園、背後には竹林と山、雲の浮かぶ青空",
+"Cánh đồng bản Lác, gần Pom Coong.": "ポムコーン村に近い、ラック村の田園。",
 // Đèo Thung Khe = Thung Khe Pass
 "Đèo Thung Khe": "トゥンケー峠",
 "Đèo trên QL6 giữa Mai Châu và Mộc Châu, đỉnh đèo là điểm dừng chân nhìn xuống thung lũng Mai Châu. Vào sáng sớm, mây thường lấp đầy thung lũng.": "マイチャウとモクチャウを結ぶ国道6号線上の峠で、頂上付近からはマイチャウ渓谷を一望できます。早朝には谷いっぱいに雲海が広がることもよくあります。",
@@ -1236,7 +1241,10 @@ export default {
 "Lên đèo Hải Vân nhìn lại để thấy trọn dải cát nằm giữa đầm và biển.": "ハイヴァン峠へ上がって振り返ると、海と潟のあいだに横たわる白い砂嘴の全景が一望できます。",
 "Năm 2009, Lăng Cô gia nhập câu lạc bộ Những vịnh đẹp nhất thế giới.": "2009年に「世界で最も美しい湾クラブ」に加盟しました。",
 "Biển êm nhất khoảng tháng 4 đến tháng 8; cuối năm mưa nhiều, sóng lớn.": "海が最も穏やかなのは4〜8月ごろです。年末にかけては雨が多く、波も高くなります。",
-"Vịnh Lăng Cô — Huế": "ランコー湾 — フエ",
+"Vịnh Lăng Cô nhìn từ đèo Hải Vân: dải cát dài cong theo mép biển xanh, xa xa là xóm nhà và đầm nước": "ハイヴァン峠から見下ろすランコー湾。青い海に沿って長い砂浜が弧を描き、遠くに集落と潟湖が見える",
+"Từ đèo Hải Vân nhìn xuống, cả vịnh nằm gọn trong một vòng cát.": "ハイヴァン峠から見下ろすと、湾がまるごと砂浜の弧に抱かれています。",
+"Doi cát và xóm nhà Lăng Cô bên mặt nước phẳng dưới trời nhiều mây": "雲の多い空の下、静かな水辺に寄り添うランコーの砂州と集落",
+"Xóm nhà nằm bên doi cát, nước lặng như gương.": "砂州のそばの集落、鏡のように静かな水面。",
 "Cầu Lăng Cô, xóm nhà ven cửa đầm và dải cát vàng nhìn từ trên cao, núi mờ phía sau": "上空から望むランコー橋、潟湖の入り江に並ぶ家々と黄金色の砂州、かすむ山並み",
 "Lăng Cô một ngày trời dịu.": "穏やかな空の日のランコー。",
 // Vườn quốc gia Bạch Mã = Bach Ma National Park
@@ -1468,7 +1476,8 @@ export default {
 "Đạp xe ra trước 7 giờ sáng để xem bà con tưới rau và hái rau đem bán.": "朝7時前に自転車で出かけると、農家さんが野菜に水をやったり出荷用に収穫したりする生き生きとした光景に出会えます。",
 "Học nấu một bữa nhỏ trong làng: hái rau, cuốn tam hữu, rồi ngồi ăn ngay cạnh vườn.": "村の小さな料理教室に参加して、自分で摘んだハーブで名物の「タムフー巻き」を作り、畑のすぐそばで味わってみましょう。",
 "Luống rau trơn sau mưa.": "雨上がりは畑のあぜ道が滑りやすくなるのでお気をつけください。",
-"Làng rau Trà Quế — Hội An": "チャークエ野菜村 — ホイアン",
+"Mặt nước rộng bên cánh đồng xanh ở Trà Quế, xa xa là dãy mái nhà dưới trời trong": "チャークエの緑の田園に広がる水面、遠くには澄んだ空の下に家並みが続く",
+"Đồng xanh và mặt nước ở Trà Quế, tháng 3/2025.": "チャークエの緑の田園と水辺、2025年3月。",
 // Biển An Bàng = An Bang Beach
 "Biển An Bàng": "アンバンビーチ",
 "Bãi biển cách phố cổ khoảng 4–5 km, cát vàng và nhiều quán ăn kiểu mộc. Sáng sớm khá yên; chiều có nhiều người ra tắm.": "旧市街から約4〜5kmの場所にある、黄金色の砂浜と素朴でおしゃれな海辺のレストランが並ぶビーチです。早朝は静かで、夕方になると海水浴客で賑わいます。",
@@ -1647,6 +1656,8 @@ export default {
 "Kiểm tra thời tiết biển, tàu có thể ngưng chạy khi sóng lớn.": "波が高い日は船が運休になることがあるため、事前に海の天気を確認しておきましょう。",
 "Ảnh Kỳ Co": "キーコーの写真",
 "Ky Co beach, Quy Nhon city, Binh Dinh province, Vietnam": "ベトナム・ビンディン省クイニョン市のキーコー・ビーチ",
+"Thuyền cá đậu trên vịnh Nhơn Lý, sau lưng là triền núi và những cột điện gió": "ニョンリーの湾に停泊する漁船、背後には山の斜面と風力発電の風車",
+"Thuyền cá ở Nhơn Lý, vùng biển có bãi Kỳ Co.": "キーコービーチのある海辺、ニョンリーの漁船。",
 // Ghềnh Ráng Tiên Sa = Ghenh Rang Tien Sa
 "Ghềnh Ráng Tiên Sa": "ゲンラン・ティエンサー",
 "Ghềnh đá nhô ra biển ở phía nam thành phố, có bãi Tiên Sa và mộ nhà thơ Hàn Mặc Tử nằm trên sườn đồi nhìn ra biển. Đá tảng lớn nằm rải trên bãi, sóng": "市街地南部の海に突き出た岩礁エリアで、ティエンサー・ビーチや海を見渡す丘の中腹に詩人ハン・マック・トゥーの墓があります。浜辺には大きな岩が点在し、波が…",
@@ -1812,8 +1823,8 @@ export default {
 "Ra trước 5 giờ rưỡi để đón bình minh; đá ướt trơn, tránh đứng sát mép sóng.": "朝日を迎えるなら5時半前には到着しておきたいところです。濡れた岩は滑りやすいので、波打ち際ぎりぎりには立たないよう注意してくださいね。",
 "Nghe đàn đá, đàn t’rưng ở nhà rường trên đồi nếu trong ngày có biểu diễn.": "丘の上の伝統家屋で演奏が行われている日は、石琴（ダンダー）や竹琴（ダントゥルン）の音色もぜひ聴いてみてください。",
 "Đá có thể trơn khi ẩm; chiều đông khách.": "湿っていると岩が滑りやすくなります。夕方は観光客で混み合います。",
-"Ảnh Hòn Chồng": "ホンチョン岬の写真",
-"2001-06-03 Hon-Chong Nha-Trang": "ニャチャン・ホンチョン岬（2001-06-03）",
+"Mũi đá Hòn Chồng với những tảng đá lớn chồng lên nhau, nhô ra vịnh Nha Trang, phía sau là dãy núi": "大きな岩が積み重なりニャチャン湾へ突き出すホンチョン岬、背後には山並み",
+"Hòn Chồng nhô ra vịnh Nha Trang.": "ニャチャン湾に突き出すホンチョン岬。",
 // Chùa Long Sơn = Long Son Pagoda
 "Chùa Long Sơn": "ロンソン寺",
 "Ngôi chùa trên chân đồi Trại Thủy, nổi bật với tượng Phật trắng ngồi trên đỉnh đồi cao khoảng 24 m. Lên đến tượng phải đi qua khoảng 150 bậc.": "チャイトゥイの丘の麓に建つお寺で、丘の頂に座す高さ約24mの白い大仏像がシンボルです。像のもとへは約150段の階段を登って向かいます。",
@@ -2506,6 +2517,8 @@ export default {
 "Miễn phí tham quan công viên và bờ biển": "公園および海岸の散策は無料",
 // Hải đăng Vũng Tàu = ブンタウ灯台
 "Hải đăng Vũng Tàu đứng trên đỉnh Núi Nhỏ, nhìn xuống phố biển. Ngọn đèn dẫn đường cho tàu thuyền và là dấu mốc dễ nhận trên tuyến lên núi.": "ブンタウ灯台はヌイニョー山（小山）の山頂に立ち、海辺の町を見下ろしています。灯りは船の道しるべとなり、山道を上る途中の目印にもなります。",
+"Thành phố Vũng Tàu và bờ biển nhìn từ Núi Nhỏ dưới trời nhiều mây": "雲の多い空の下、ヌイニョー（小山）から望むブンタウの街と海岸",
+"Phố biển Vũng Tàu nhìn từ Núi Nhỏ, tháng 1/2023.": "ヌイニョー（小山）から望む海辺の街ブンタウ、2023年1月。",
 // Mũi Nghinh Phong = ニンフォン岬
 "Mũi Nghinh Phong là một mũi đá nhô ra biển gần Tượng Chúa Kitô Vua. Đứng ở lối được phép, bạn thấy đường bờ, sóng và sườn núi ở hai phía.": "ギンフォン岬はキリスト王像の近くで海に突き出した岩の岬です。許可された道に立てば、両側に海岸線、波、山腹が見えます。",
 "Mở cửa tự do cả ngày (nên đi sáng sớm hoặc chiều mát)": "終日自由に出入り可能（早朝か涼しい夕方がおすすめです）",
@@ -2519,6 +2532,8 @@ export default {
 "Ảnh tư liệu chụp năm 2013 từ phía ngoài; không dùng toạ độ máy ảnh làm toạ độ cổng.": "2013年に外側から撮影された資料写真です。カメラの撮影位置を入口の座標として使用しないでください。",
 // Hồ Mây Park = ホーメイ・パーク
 "Hồ Mây nằm trên đỉnh Núi Lớn, đi lên bằng cáp treo từ đường Trần Phú.": "ホーメイ・パークはヌイロン（大山）の山頂にあり、チャンフー通りからケーブルカーで上ります。",
+"Cáp treo Hồ Mây chạy qua sườn Núi Lớn xanh rì dưới trời nhiều mây mỏng": "薄雲の広がる空の下、緑深いヌイロン（大山）の斜面を渡るホーメイのケーブルカー",
+"Cáp treo lên Hồ Mây, nhìn từ phía chân Núi Lớn.": "ヌイロン（大山）のふもとから見た、ホーメイ・パークへ上るケーブルカー。",
 // Thích Ca Phật Đài = ティックカー・ファットダイ
 "Thích Ca Phật Đài nằm trên sườn Núi Lớn, giữa rừng cây.": "ティックカー・ファットダイはヌイロン（大山）の中腹、緑豊かな森の中に佇んでいます。",
 // Bảo tàng Bà Rịa – Vũng Tàu = バリア＝ブンタウ博物館
@@ -2727,7 +2742,10 @@ export default {
 "Chui qua các hang có lối đánh dấu, mang đèn pin và giày bám.": "目印のついたルートに沿って洞窟を巡りましょう。懐中電灯と滑りにくい靴を持っていくと安心です。",
 "Ghé hồ Tà Pạ và cánh đồng thốt nốt Tri Tôn trên đường về, đẹp nhất lúc chiều.": "帰り道にはタパ湖とチートンのパルミラヤシ畑にもぜひ立ち寄ってみてください。午後のやわらかな光に包まれる時間帯が最高です。",
 "Cách Châu Đốc khoảng 50 km; đường vào có đoạn nhỏ.": "チャウドック中心部から約50kmです。途中に道幅の狭い区間がありますのでお気をつけください。",
-"Đồi Tức Dụp — Châu Đốc": "トゥックズップ丘 — チャウドック",
+"Núi Cô Tô nổi lên giữa cánh đồng phẳng ở Tri Tôn dưới trời nhiều mây": "雲の多い空の下、チートンの平らな田園にそびえるコートー山",
+"Núi Cô Tô giữa đồng; đồi Tức Dụp nằm bên sườn tây của núi.": "田園に立つコートー山。トゥックズップ丘はその西斜面にあります。",
+"Hàng thốt nốt bên ruộng vừa gặt, phía sau là sườn núi Cô Tô": "刈り入れを終えた田のそばに立つパルミラヤシ、奥にはコートー山の斜面",
+"Thốt nốt và ruộng dưới chân núi Cô Tô.": "コートー山のふもとのパルミラヤシと田んぼ。",
 // Núi Sam = Sam Mountain
 "Núi Sam": "サム山",
 "Núi Sam cao 284 m, đứng một mình giữa đồng bằng Châu Đốc.": "標高284mのサム山は、チャウドックの広大な平野にぽつんとそびえる独立峰です。",
@@ -2798,8 +2816,10 @@ export default {
 "Xem phim tư liệu và nhà trưng bày trước rồi mới ra khu trại giam phục dựng.": "まずは資料映像と展示館で背景を知ってから、復元された収容所エリアへ回ると理解が深まります。",
 "Đi buổi sáng cho đỡ nắng, mặc lịch sự, không tạo dáng chụp ảnh với các mô hình.": "日差しのやわらかな午前中がおすすめです。きちんとした服装で訪れ、再現模型の前でポーズをとって撮影するのは控えましょう。",
 "Mặc trang phục lịch sự và giữ thái độ trang nghiêm.": "礼儀正しい服装を心がけ、静粛な気持ちで見学しましょう。",
-"Ảnh Nhà tù Phú Quốc": "フーコック刑務所の写真",
-"Phu Quoc Prison Jailbreak": "フーコック刑務所の脱獄再現展示",
+"Lối đi đất đỏ hun hút giữa hai hàng rào kẽm gai cuộn dày ở Nhà tù Phú Quốc": "フーコック刑務所、幾重にも巻かれた有刺鉄線の間を奥へと続く赤土の道",
+"Lối đi giữa hai lớp kẽm gai.": "有刺鉄線にはさまれた道。",
+"Chòi canh đứng cạnh hàng rào trại giam Phú Quốc dưới trời nhiều mây": "雲の多い空の下、フーコック刑務所の柵のそばに立つ監視塔",
+"Chòi canh bên hàng rào trại.": "収容所の柵のそばに立つ監視塔。",
 // Vườn quốc gia Phú Quốc = Phu Quoc National Park
 "Vườn quốc gia Phú Quốc": "フーコック国立公園",
 "Rừng nhiệt đới bao phủ phần lớn phía bắc đảo, là khu dự trữ sinh quyển. Có những con đường rừng và suối nhỏ cho đi bộ.": "島の北部の大半を覆う熱帯雨林で、生物圏保護区にも指定されています。森の中にはハイキングを楽しめるトレイルや小さな沢が点在しています。",

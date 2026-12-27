@@ -893,6 +893,8 @@ export default {
 "Khi có băng, mặt đường rất trơn; hỏi tình trạng đường trước khi lái lên.": "얼음이 얼면 노면이 매우 미끄러우니 차를 몰고 올라가기 전에 도로 상황을 꼭 확인하세요.",
 "Trên đỉnh lạnh và gió hơn hẳn dưới thung lũng, mang áo ấm.": "정상은 계곡 아래보다 훨씬 춥고 바람이 세니 따뜻한 겉옷을 챙기세요.",
 "Núi Phja Oắc – Phja Đén — Cao Bằng": "피아오악 – 피아덴 산 — 까오방",
+"Trâu gặm cỏ trên ruộng bậc thang ở Quang Thành, sau lưng là những mái ngói nâu sát chân núi": "꽝타인의 계단식 논에서 풀을 뜯는 물소, 뒤편 산자락에는 갈색 기와지붕들",
+"Quang Thành, một trong các xã nằm quanh Phia Oắc.": "피아오악산을 둘러싼 마을 중 하나인 꽝타인.",
 
 // ========== Mộc Châu = 목쩌우 ==========
 "Cao nguyên chè, hoa và gió lạnh": "차밭과 꽃, 그리고 서늘한 바람이 부는 고원",
@@ -977,7 +979,10 @@ export default {
 "Thuê xe đạp đi vòng Pom Coọng, Bản Văn, Bản Nhót, đường bằng và ít xe.": "자전거를 빌려 뽐꽁, 반반, 반녓 마을을 한 바퀴 돌아보세요. 길이 평탄하고 차도 적어 달리기 편해요.",
 "Ngồi hiên nhà xem các cô dệt thổ cẩm, mua chiếc khăn ngay từ người dệt.": "집 처마 아래 앉아 아주머니들이 전통 직물을 짜는 모습을 구경하고, 직접 짠 스카프도 하나 골라 보세요.",
 "Dịch vụ ít hơn Bản Lác; nên đặt homestay trước.": "반락 마을보다 편의시설이 적은 편이니 홈스테이는 미리 예약해 두세요.",
-"Bản Pom Coong — Mai Châu": "반뽐꽁 마을 — 마이쩌우",
+"Ruộng bậc thang xanh non ở Mai Châu nằm dưới sườn núi phủ mây": "구름에 덮인 산비탈 아래 펼쳐진 마이쩌우의 연둣빛 계단식 논",
+"Ruộng bậc thang Mai Châu một ngày nhiều mây.": "구름 많은 날의 마이쩌우 계단식 논.",
+"Cánh đồng bản Lác với hai chòi lá, phía sau là rặng tre và núi dưới trời xanh nhiều mây": "초막 두 채가 있는 반락 마을 들판, 뒤로는 대숲과 산, 위로는 구름 뜬 파란 하늘",
+"Cánh đồng bản Lác, gần Pom Coong.": "뽐꽁 마을에서 가까운 반락 들판.",
 // Đèo Thung Khe = Thung Khe Pass
 "Đèo Thung Khe": "퉁케 고개",
 "Đèo trên QL6 giữa Mai Châu và Mộc Châu, đỉnh đèo là điểm dừng chân nhìn xuống thung lũng Mai Châu. Vào sáng sớm, mây thường lấp đầy thung lũng.": "마이쩌우와 목쩌우 사이 6번 국도에 자리한 고개로, 정상 휴게소에서 마이쩌우 계곡을 한눈에 내려다볼 수 있어요. 이른 아침이면 계곡 가득 운해가 깔리는 날이 많아요.",
@@ -1236,7 +1241,10 @@ export default {
 "Lên đèo Hải Vân nhìn lại để thấy trọn dải cát nằm giữa đầm và biển.": "하이반 고개에 올라 뒤돌아보면 석호와 바다 사이에 놓인 모래톱 전경이 한눈에 들어와요.",
 "Năm 2009, Lăng Cô gia nhập câu lạc bộ Những vịnh đẹp nhất thế giới.": "2009년에 '세계에서 가장 아름다운 만 클럽'에 이름을 올렸어요.",
 "Biển êm nhất khoảng tháng 4 đến tháng 8; cuối năm mưa nhiều, sóng lớn.": "4월부터 8월 무렵 바다가 가장 잔잔해요. 연말에는 비가 잦고 파도가 거센 편이에요.",
-"Vịnh Lăng Cô — Huế": "랑꼬 만 — 후에",
+"Vịnh Lăng Cô nhìn từ đèo Hải Vân: dải cát dài cong theo mép biển xanh, xa xa là xóm nhà và đầm nước": "하이반 고개에서 내려다본 랑꼬 만: 푸른 바다를 따라 길게 휘어진 모래사장, 멀리 보이는 마을과 석호",
+"Từ đèo Hải Vân nhìn xuống, cả vịnh nằm gọn trong một vòng cát.": "하이반 고개에서 내려다보면 만 전체가 둥근 모래사장 안에 폭 안겨 있어요.",
+"Doi cát và xóm nhà Lăng Cô bên mặt nước phẳng dưới trời nhiều mây": "구름 많은 하늘 아래 잔잔한 물가에 자리한 랑꼬의 모래톱과 마을",
+"Xóm nhà nằm bên doi cát, nước lặng như gương.": "모래톱 옆에 앉은 마을, 거울처럼 잔잔한 물.",
 "Cầu Lăng Cô, xóm nhà ven cửa đầm và dải cát vàng nhìn từ trên cao, núi mờ phía sau": "하늘에서 내려다본 랑꼬 다리, 석호 어귀의 마을과 황금빛 모래톱, 아스라이 펼쳐진 산맥",
 "Lăng Cô một ngày trời dịu.": "잔잔하고 부드러운 날의 랑꼬.",
 // Vườn quốc gia Bạch Mã = Bach Ma National Park
@@ -1468,7 +1476,8 @@ export default {
 "Đạp xe ra trước 7 giờ sáng để xem bà con tưới rau và hái rau đem bán.": "아침 7시 전에 자전거를 타고 나가면 주민들이 채소에 물을 주고 수확해 내다 파는 생생한 아침 풍경을 볼 수 있어요.",
 "Học nấu một bữa nhỏ trong làng: hái rau, cuốn tam hữu, rồi ngồi ăn ngay cạnh vườn.": "마을에서 작은 쿠킹 클래스를 들어보세요. 직접 채소를 따서 땀흐우(Tam hữu) 쌈을 말고 텃밭 바로 옆에서 식사하는 재미가 쏠쏠해요.",
 "Luống rau trơn sau mưa.": "비가 온 뒤에는 밭두렁이 미끄러우니 조심하세요.",
-"Làng rau Trà Quế — Hội An": "짜꾸에 채소 마을 — 호이안",
+"Mặt nước rộng bên cánh đồng xanh ở Trà Quế, xa xa là dãy mái nhà dưới trời trong": "짜꾸에의 초록 들판 옆 넓은 물가, 멀리 맑은 하늘 아래 늘어선 지붕들",
+"Đồng xanh và mặt nước ở Trà Quế, tháng 3/2025.": "짜꾸에의 초록 들판과 물가, 2025년 3월.",
 // Biển An Bàng = An Bang Beach
 "Biển An Bàng": "안방 비치",
 "Bãi biển cách phố cổ khoảng 4–5 km, cát vàng và nhiều quán ăn kiểu mộc. Sáng sớm khá yên; chiều có nhiều người ra tắm.": "올드타운에서 약 4~5km 떨어진 해변으로, 황금빛 모래사장과 소박하고 감성적인 식당들이 늘어서 있어요. 이른 아침엔 한적하고 오후가 되면 물놀이하는 사람들로 활기가 돌아요.",
@@ -1647,6 +1656,8 @@ export default {
 "Kiểm tra thời tiết biển, tàu có thể ngưng chạy khi sóng lớn.": "파도가 높으면 배가 뜨지 않을 수 있으니 미리 해상 날씨를 확인해 주세요.",
 "Ảnh Kỳ Co": "끼꼬 해변 사진",
 "Ky Co beach, Quy Nhon city, Binh Dinh province, Vietnam": "베트남 빈딘성 꾸이년 끼꼬 해변",
+"Thuyền cá đậu trên vịnh Nhơn Lý, sau lưng là triền núi và những cột điện gió": "년리 앞바다에 정박한 고깃배들, 뒤로는 산비탈과 풍력발전기",
+"Thuyền cá ở Nhơn Lý, vùng biển có bãi Kỳ Co.": "끼꼬 해변이 있는 바닷가, 년리의 고깃배들.",
 // Ghềnh Ráng Tiên Sa = Ghenh Rang Tien Sa
 "Ghềnh Ráng Tiên Sa": "겐랑 티엔사",
 "Ghềnh đá nhô ra biển ở phía nam thành phố, có bãi Tiên Sa và mộ nhà thơ Hàn Mặc Tử nằm trên sườn đồi nhìn ra biển. Đá tảng lớn nằm rải trên bãi, sóng": "도시 남쪽 바다로 뻗은 바위 절벽으로, 티엔사 해변과 바다가 내려다보이는 언덕 위 한막뜨 시인의 묘가 있어요. 해변 곳곳에 커다란 바위가 흩어져 있고 파도가…",
@@ -1812,8 +1823,8 @@ export default {
 "Ra trước 5 giờ rưỡi để đón bình minh; đá ướt trơn, tránh đứng sát mép sóng.": "일출을 보려면 새벽 5시 반 전에 도착해 보세요. 젖은 바위는 미끄러우니 파도 치는 가장자리에 너무 가까이 서지 마세요.",
 "Nghe đàn đá, đàn t’rưng ở nhà rường trên đồi nếu trong ngày có biểu diễn.": "그날 공연이 있다면 언덕 위 전통 목조 가옥에서 돌 실로폰(단다)과 대나무 실로폰(단뜨릉) 연주도 감상해 보세요.",
 "Đá có thể trơn khi ẩm; chiều đông khách.": "바위가 젖어 있으면 미끄러울 수 있고, 오후에는 방문객이 많아요.",
-"Ảnh Hòn Chồng": "혼총 바위 사진",
-"2001-06-03 Hon-Chong Nha-Trang": "나트랑 혼총 바위 (2001-06-03)",
+"Mũi đá Hòn Chồng với những tảng đá lớn chồng lên nhau, nhô ra vịnh Nha Trang, phía sau là dãy núi": "큰 바위들이 포개진 채 나트랑 만으로 뻗어 나간 혼총 바위, 뒤로는 산줄기",
+"Hòn Chồng nhô ra vịnh Nha Trang.": "나트랑 만으로 뻗어 나간 혼총 바위.",
 // Chùa Long Sơn = Long Son Pagoda
 "Chùa Long Sơn": "롱선사",
 "Ngôi chùa trên chân đồi Trại Thủy, nổi bật với tượng Phật trắng ngồi trên đỉnh đồi cao khoảng 24 m. Lên đến tượng phải đi qua khoảng 150 bậc.": "짜이투이 언덕 자락에 자리한 사찰로, 언덕 꼭대기에 앉아 있는 높이 약 24m의 거대한 백불상이 상징이에요. 불상까지 오르려면 약 150개의 계단을 지나야 해요.",
@@ -2506,6 +2517,8 @@ export default {
 "Miễn phí tham quan công viên và bờ biển": "공원과 해변 모두 무료로 즐길 수 있어요",
 // Hải đăng Vũng Tàu = 붕따우 등대
 "Hải đăng Vũng Tàu đứng trên đỉnh Núi Nhỏ, nhìn xuống phố biển. Ngọn đèn dẫn đường cho tàu thuyền và là dấu mốc dễ nhận trên tuyến lên núi.": "붕따우 등대는 누이뇨 산(작은 산) 정상에 서서 해안 마을을 내려다봅니다. 등불은 배들의 길잡이이고, 산길을 오르는 이정표이기도 합니다.",
+"Thành phố Vũng Tàu và bờ biển nhìn từ Núi Nhỏ dưới trời nhiều mây": "구름 많은 하늘 아래 작은산에서 바라본 붕따우 시내와 해안",
+"Phố biển Vũng Tàu nhìn từ Núi Nhỏ, tháng 1/2023.": "작은산에서 바라본 바닷가 도시 붕따우, 2023년 1월.",
 // Mũi Nghinh Phong = 응인퐁 곶
 "Mũi Nghinh Phong là một mũi đá nhô ra biển gần Tượng Chúa Kitô Vua. Đứng ở lối được phép, bạn thấy đường bờ, sóng và sườn núi ở hai phía.": "응인퐁 곶은 그리스도 왕상 근처 바다로 뻗은 바위 곶입니다. 허용된 길에 서면 양쪽으로 해안선과 파도, 산비탈이 보입니다.",
 "Mở cửa tự do cả ngày (nên đi sáng sớm hoặc chiều mát)": "하루 종일 자유롭게 개방해요 (이른 아침이나 선선한 오후에 가 보세요)",
@@ -2519,6 +2532,8 @@ export default {
 "Ảnh tư liệu chụp năm 2013 từ phía ngoài; không dùng toạ độ máy ảnh làm toạ độ cổng.": "2013년 외부에서 촬영된 자료 사진이에요. 카메라 촬영 좌표를 정문 위치로 사용하지 마세요.",
 // Hồ Mây Park = 호마이 파크
 "Hồ Mây nằm trên đỉnh Núi Lớn, đi lên bằng cáp treo từ đường Trần Phú.": "호마이 파크는 큰산 정상에 있으며, 쩐푸 거리에서 케이블카를 타고 올라갈 수 있어요.",
+"Cáp treo Hồ Mây chạy qua sườn Núi Lớn xanh rì dưới trời nhiều mây mỏng": "옅은 구름이 깔린 하늘 아래 초록빛 큰산 비탈을 지나는 호마이 케이블카",
+"Cáp treo lên Hồ Mây, nhìn từ phía chân Núi Lớn.": "큰산 아래쪽에서 올려다본 호마이 파크행 케이블카.",
 // Thích Ca Phật Đài = 틱까팟다이
 "Thích Ca Phật Đài nằm trên sườn Núi Lớn, giữa rừng cây.": "틱까팟다이는 큰산 자락 울창한 숲속에 고요히 자리해 있어요.",
 // Bảo tàng Bà Rịa – Vũng Tàu = 바리아–붕따우 박물관
@@ -2727,7 +2742,10 @@ export default {
 "Chui qua các hang có lối đánh dấu, mang đèn pin và giày bám.": "표시가 되어 있는 동굴 탐방로를 따라 이동하고, 손전등과 미끄럽지 않은 신발을 챙겨 가세요.",
 "Ghé hồ Tà Pạ và cánh đồng thốt nốt Tri Tôn trên đường về, đẹp nhất lúc chiều.": "돌아오는 길에 따빠 호수와 찌똔 사탕야자 들판도 함께 들러 보세요. 늦은 오후 빛이 내려앉을 때가 가장 예뻐요.",
 "Cách Châu Đốc khoảng 50 km; đường vào có đoạn nhỏ.": "쩌우독 시내에서 약 50km 떨어져 있고, 진입로에 좁은 구간이 있어요.",
-"Đồi Tức Dụp — Châu Đốc": "뜩줍 언덕 — 쩌우독",
+"Núi Cô Tô nổi lên giữa cánh đồng phẳng ở Tri Tôn dưới trời nhiều mây": "구름 많은 하늘 아래 찌똔의 너른 들판 위로 솟은 꼬또산",
+"Núi Cô Tô giữa đồng; đồi Tức Dụp nằm bên sườn tây của núi.": "들판 한가운데의 꼬또산, 뜩줍 언덕은 이 산의 서쪽 자락에 있어요.",
+"Hàng thốt nốt bên ruộng vừa gặt, phía sau là sườn núi Cô Tô": "추수를 마친 논 옆에 선 사탕야자, 뒤로는 꼬또산 비탈",
+"Thốt nốt và ruộng dưới chân núi Cô Tô.": "꼬또산 자락의 사탕야자와 논.",
 // Núi Sam = Sam Mountain
 "Núi Sam": "삼산",
 "Núi Sam cao 284 m, đứng một mình giữa đồng bằng Châu Đốc.": "해발 284m의 삼산은 쩌우독 평야 한가운데 홀로 우뚝 솟아 있어요.",
@@ -2798,8 +2816,10 @@ export default {
 "Xem phim tư liệu và nhà trưng bày trước rồi mới ra khu trại giam phục dựng.": "먼저 다큐멘터리 영상과 전시관을 둘러본 뒤에 복원된 수용소 구역으로 나가 보세요.",
 "Đi buổi sáng cho đỡ nắng, mặc lịch sự, không tạo dáng chụp ảnh với các mô hình.": "해가 덜 뜨거운 오전에 방문하시고, 단정한 복장으로 관람하며 재현 모형 앞에서 포즈를 취해 사진 찍는 일은 삼가 주세요.",
 "Mặc trang phục lịch sự và giữ thái độ trang nghiêm.": "단정한 옷차림을 갖추고 경건한 태도로 관람해 주세요.",
-"Ảnh Nhà tù Phú Quốc": "푸꾸옥 감옥 사진",
-"Phu Quoc Prison Jailbreak": "푸꾸옥 감옥 탈옥 재현 전시",
+"Lối đi đất đỏ hun hút giữa hai hàng rào kẽm gai cuộn dày ở Nhà tù Phú Quốc": "푸꾸옥 감옥의 빽빽한 철조망 사이로 길게 이어진 붉은 흙길",
+"Lối đi giữa hai lớp kẽm gai.": "두 겹 철조망 사이의 길.",
+"Chòi canh đứng cạnh hàng rào trại giam Phú Quốc dưới trời nhiều mây": "구름 많은 하늘 아래 푸꾸옥 감옥 울타리 옆에 선 망루",
+"Chòi canh bên hàng rào trại.": "수용소 울타리 옆 망루.",
 // Vườn quốc gia Phú Quốc = Phu Quoc National Park
 "Vườn quốc gia Phú Quốc": "푸꾸옥 국립공원",
 "Rừng nhiệt đới bao phủ phần lớn phía bắc đảo, là khu dự trữ sinh quyển. Có những con đường rừng và suối nhỏ cho đi bộ.": "섬 북부 대부분을 뒤덮은 열대우림이자 유네스코 생물권보전지역이에요. 숲길과 작은 계곡을 따라 가볍게 트레킹을 즐길 수 있어요.",

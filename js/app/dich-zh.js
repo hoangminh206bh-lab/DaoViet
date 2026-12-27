@@ -893,6 +893,8 @@ export default {
 "Khi có băng, mặt đường rất trơn; hỏi tình trạng đường trước khi lái lên.": "结冰时山路极其湿滑，自驾上山前务必先确认路况。",
 "Trên đỉnh lạnh và gió hơn hẳn dưới thung lũng, mang áo ấm.": "山顶气温比谷底低得多且风大，记得备好厚衣物。",
 "Núi Phja Oắc – Phja Đén — Cao Bằng": "菲亚瓦克—菲亚登峰 — 高平",
+"Trâu gặm cỏ trên ruộng bậc thang ở Quang Thành, sau lưng là những mái ngói nâu sát chân núi": "水牛在光成（Quang Thành）的梯田上吃草，身后山脚下是一片棕色瓦顶",
+"Quang Thành, một trong các xã nằm quanh Phia Oắc.": "光成（Quang Thành），环绕菲亚瓦克峰的乡社之一。",
 
 // ========== Mộc Châu = 木州 ==========
 "Cao nguyên chè, hoa và gió lạnh": "茶香、花海与清冽山风的高原",
@@ -977,7 +979,10 @@ export default {
 "Thuê xe đạp đi vòng Pom Coọng, Bản Văn, Bản Nhót, đường bằng và ít xe.": "租辆自行车串游蓬空村、文村和诺村，路平车少，骑起来毫不费力。",
 "Ngồi hiên nhà xem các cô dệt thổ cẩm, mua chiếc khăn ngay từ người dệt.": "坐在高脚屋廊下看阿姨们织锦，顺手直接向织布人挑一条围巾带回家。",
 "Dịch vụ ít hơn Bản Lác; nên đặt homestay trước.": "配套设施比拉克村少些，建议提前订好民宿。",
-"Bản Pom Coong — Mai Châu": "蓬空村 — 梅州",
+"Ruộng bậc thang xanh non ở Mai Châu nằm dưới sườn núi phủ mây": "迈州嫩绿的梯田，上方山坡云雾笼罩",
+"Ruộng bậc thang Mai Châu một ngày nhiều mây.": "多云日子里的迈州梯田。",
+"Cánh đồng bản Lác với hai chòi lá, phía sau là rặng tre và núi dưới trời xanh nhiều mây": "拉克村的田野与两间茅草棚，后面是竹林和群山，蓝天上白云朵朵",
+"Cánh đồng bản Lác, gần Pom Coong.": "拉克村的田野，离蓬空村不远。",
 // Đèo Thung Khe = Thung Khe Pass
 "Đèo Thung Khe": "通溪山口（Đèo Thung Khe）",
 "Đèo trên QL6 giữa Mai Châu và Mộc Châu, đỉnh đèo là điểm dừng chân nhìn xuống thung lũng Mai Châu. Vào sáng sớm, mây thường lấp đầy thung lũng.": "位于梅州与木州之间的6号国道（QL6）上，山口顶端是俯瞰梅州山谷的绝佳停靠点，清晨常常云海漫谷。",
@@ -1236,7 +1241,10 @@ export default {
 "Lên đèo Hải Vân nhìn lại để thấy trọn dải cát nằm giữa đầm và biển.": "登上海云岭回望，将夹在泻湖与大海之间的细长沙洲一览无余。",
 "Năm 2009, Lăng Cô gia nhập câu lạc bộ Những vịnh đẹp nhất thế giới.": "2009年，陵姑湾入选“世界最美海湾俱乐部”。",
 "Biển êm nhất khoảng tháng 4 đến tháng 8; cuối năm mưa nhiều, sóng lớn.": "每年4月至8月海面最为平静；年底雨水偏多，海浪也较大。",
-"Vịnh Lăng Cô — Huế": "陵姑湾 — 顺化",
+"Vịnh Lăng Cô nhìn từ đèo Hải Vân: dải cát dài cong theo mép biển xanh, xa xa là xóm nhà và đầm nước": "从海云岭俯瞰陵姑湾：长长的沙滩沿着碧海弯成弧线，远处是村舍与潟湖",
+"Từ đèo Hải Vân nhìn xuống, cả vịnh nằm gọn trong một vòng cát.": "从海云岭往下望，整个海湾被一弯沙滩轻轻环抱。",
+"Doi cát và xóm nhà Lăng Cô bên mặt nước phẳng dưới trời nhiều mây": "多云天空下，陵姑的沙洲与村舍依偎在平静的水边",
+"Xóm nhà nằm bên doi cát, nước lặng như gương.": "村舍挨着沙洲，水面平静如镜。",
 "Cầu Lăng Cô, xóm nhà ven cửa đầm và dải cát vàng nhìn từ trên cao, núi mờ phía sau": "高空俯瞰陵姑大桥、潟湖口的渔村屋舍与金色沙滩，远处群山朦胧",
 "Lăng Cô một ngày trời dịu.": "微风轻云下的陵姑湾。",
 // Vườn quốc gia Bạch Mã = Bach Ma National Park
@@ -1468,7 +1476,8 @@ export default {
 "Đạp xe ra trước 7 giờ sáng để xem bà con tưới rau và hái rau đem bán.": "早上7点前骑车过来，正好赶上看村民浇菜和采摘新鲜蔬菜去赶集。",
 "Học nấu một bữa nhỏ trong làng: hái rau, cuốn tam hữu, rồi ngồi ăn ngay cạnh vườn.": "在村里学做一顿家常越菜：亲手摘菜、卷上特色“三友卷”，就在菜园边享用。",
 "Luống rau trơn sau mưa.": "雨后菜地田埂容易打滑。",
-"Làng rau Trà Quế — Hội An": "茶桂蔬菜村 — 会安",
+"Mặt nước rộng bên cánh đồng xanh ở Trà Quế, xa xa là dãy mái nhà dưới trời trong": "茶桂绿色田野旁的开阔水面，远处晴空下是一排屋顶",
+"Đồng xanh và mặt nước ở Trà Quế, tháng 3/2025.": "茶桂的绿野与水面，2025年3月。",
 // Biển An Bàng = An Bang Beach
 "Biển An Bàng": "安邦海滩",
 "Bãi biển cách phố cổ khoảng 4–5 km, cát vàng và nhiều quán ăn kiểu mộc. Sáng sớm khá yên; chiều có nhiều người ra tắm.": "距离古镇约4–5公里的海滩，金黄沙滩边林立着不少原生态木质小馆。清晨格外安静，午后则陆续热闹起来。",
@@ -1647,6 +1656,8 @@ export default {
 "Kiểm tra thời tiết biển, tàu có thể ngưng chạy khi sóng lớn.": "出发前留意海况天气，风浪大时船只可能会停航。",
 "Ảnh Kỳ Co": "奇科海滩实景图",
 "Ky Co beach, Quy Nhon city, Binh Dinh province, Vietnam": "越南平定省归仁市奇科海滩",
+"Thuyền cá đậu trên vịnh Nhơn Lý, sau lưng là triền núi và những cột điện gió": "渔船停泊在仁理湾，身后是山坡与风力发电机",
+"Thuyền cá ở Nhơn Lý, vùng biển có bãi Kỳ Co.": "仁理的渔船，奇哥海滩（Kỳ Co）就在这片海岸。",
 // Ghềnh Ráng Tiên Sa = Ghenh Rang Tien Sa
 "Ghềnh Ráng Tiên Sa": "仙沙石滩（Ghềnh Ráng Tiên Sa）",
 "Ghềnh đá nhô ra biển ở phía nam thành phố, có bãi Tiên Sa và mộ nhà thơ Hàn Mặc Tử nằm trên sườn đồi nhìn ra biển. Đá tảng lớn nằm rải trên bãi, sóng": "位于市区南侧伸向大海的礁石岬角，坐拥仙沙海滩，越南著名诗人韩默子之墓也面海而建在山坡上。海滩上散落着巨石，海浪…",
@@ -1812,8 +1823,8 @@ export default {
 "Ra trước 5 giờ rưỡi để đón bình minh; đá ướt trơn, tránh đứng sát mép sóng.": "5点半前赶到正好迎日出；沾水的岩石很滑，别站在浪花拍打的边缘。",
 "Nghe đàn đá, đàn t’rưng ở nhà rường trên đồi nếu trong ngày có biểu diễn.": "要是当天有演出，可以在山坡上的传统木屋里听一场石琴和竹琴演奏。",
 "Đá có thể trơn khi ẩm; chiều đông khách.": "岩石潮湿时较滑，下午游客较多。",
-"Ảnh Hòn Chồng": "钟屿石岬角实景图",
-"2001-06-03 Hon-Chong Nha-Trang": "2001-06-03 芽庄钟屿石岬角",
+"Mũi đá Hòn Chồng với những tảng đá lớn chồng lên nhau, nhô ra vịnh Nha Trang, phía sau là dãy núi": "钟屿石岬角的巨石层层相叠，伸入芽庄湾，背后是连绵的山峦",
+"Hòn Chồng nhô ra vịnh Nha Trang.": "钟屿石伸入芽庄湾。",
 // Chùa Long Sơn = Long Son Pagoda
 "Chùa Long Sơn": "龙山寺（Chùa Long Sơn）",
 "Ngôi chùa trên chân đồi Trại Thủy, nổi bật với tượng Phật trắng ngồi trên đỉnh đồi cao khoảng 24 m. Lên đến tượng phải đi qua khoảng 150 bậc.": "坐落在寨水山脚下的古寺，山顶那尊高约24米的白色坐佛格外醒目。想要登顶瞻仰大佛，需要爬上大约150级台阶。",
@@ -2506,6 +2517,8 @@ export default {
 "Miễn phí tham quan công viên và bờ biển": "免费游览海滨公园与海岸线",
 // Hải đăng Vũng Tàu = 头顿灯塔
 "Hải đăng Vũng Tàu đứng trên đỉnh Núi Nhỏ, nhìn xuống phố biển. Ngọn đèn dẫn đường cho tàu thuyền và là dấu mốc dễ nhận trên tuyến lên núi.": "头顿灯塔立在小山山顶，俯瞰海滨城镇。灯光为船只引路，也是上山途中好认的地标。",
+"Thành phố Vũng Tàu và bờ biển nhìn từ Núi Nhỏ dưới trời nhiều mây": "多云天空下，从小山眺望头顿市区与海岸线",
+"Phố biển Vũng Tàu nhìn từ Núi Nhỏ, tháng 1/2023.": "从小山眺望海滨城市头顿，2023年1月。",
 // Mũi Nghinh Phong = 迎风角
 "Mũi Nghinh Phong là một mũi đá nhô ra biển gần Tượng Chúa Kitô Vua. Đứng ở lối được phép, bạn thấy đường bờ, sóng và sườn núi ở hai phía.": "迎风角是基督君王像附近伸入海中的岩石岬角。站在允许通行的路上，两侧的海岸线、浪与山坡尽收眼底。",
 "Mở cửa tự do cả ngày (nên đi sáng sớm hoặc chiều mát)": "全天免费开放（建议清晨或傍晚凉爽时前往）",
@@ -2519,6 +2532,8 @@ export default {
 "Ảnh tư liệu chụp năm 2013 từ phía ngoài; không dùng toạ độ máy ảnh làm toạ độ cổng.": "2013年于外围拍摄的资料照片；请勿将拍摄坐标当作入口定位。",
 // Hồ Mây Park = 湖云乐园
 "Hồ Mây nằm trên đỉnh Núi Lớn, đi lên bằng cáp treo từ đường Trần Phú.": "湖云乐园坐落在大山山顶，可从陈富路（Trần Phú）乘缆车直达。",
+"Cáp treo Hồ Mây chạy qua sườn Núi Lớn xanh rì dưới trời nhiều mây mỏng": "湖云缆车从郁郁葱葱的大山山坡上掠过，天空飘着薄云",
+"Cáp treo lên Hồ Mây, nhìn từ phía chân Núi Lớn.": "从大山脚下仰望通往湖云乐园的缆车。",
 // Thích Ca Phật Đài = 释迦佛台
 "Thích Ca Phật Đài nằm trên sườn Núi Lớn, giữa rừng cây.": "释迦佛台位于大山山坡上，掩映在葱郁树林之中。",
 // Bảo tàng Bà Rịa – Vũng Tàu = 巴地–头顿博物馆
@@ -2727,7 +2742,10 @@ export default {
 "Chui qua các hang có lối đánh dấu, mang đèn pin và giày bám.": "沿着有标记的洞道穿行，记得带上手电筒并穿防滑鞋。",
 "Ghé hồ Tà Pạ và cánh đồng thốt nốt Tri Tôn trên đường về, đẹp nhất lúc chiều.": "返程顺路逛逛塔帕湖和知宗糖棕田，傍晚时分的光影最迷人。",
 "Cách Châu Đốc khoảng 50 km; đường vào có đoạn nhỏ.": "距离朱笃约50公里；进山途中部分路段较窄。",
-"Đồi Tức Dụp — Châu Đốc": "即德山 — 朱笃",
+"Núi Cô Tô nổi lên giữa cánh đồng phẳng ở Tri Tôn dưới trời nhiều mây": "多云天空下，姑苏山（Núi Cô Tô）从知宗的平坦田野中拔起",
+"Núi Cô Tô giữa đồng; đồi Tức Dụp nằm bên sườn tây của núi.": "田野中的姑苏山（Núi Cô Tô）；即德山就在它的西坡。",
+"Hàng thốt nốt bên ruộng vừa gặt, phía sau là sườn núi Cô Tô": "刚收割的稻田旁立着糖棕树，后面是姑苏山的山坡",
+"Thốt nốt và ruộng dưới chân núi Cô Tô.": "姑苏山脚下的糖棕与稻田。",
 // Núi Sam = Sam Mountain
 "Núi Sam": "杉山",
 "Núi Sam cao 284 m, đứng một mình giữa đồng bằng Châu Đốc.": "海拔284米的杉山，独自矗立在开阔的朱笃平原之上。",
@@ -2798,8 +2816,10 @@ export default {
 "Xem phim tư liệu và nhà trưng bày trước rồi mới ra khu trại giam phục dựng.": "建议先看纪录片和室内展馆，了解背景后再去参观复原牢房区。",
 "Đi buổi sáng cho đỡ nắng, mặc lịch sự, không tạo dáng chụp ảnh với các mô hình.": "上午来没那么晒，注意着装得体，也请不要与复原雕塑摆拍合影。",
 "Mặc trang phục lịch sự và giữ thái độ trang nghiêm.": "请穿着端庄得体，并保持庄严肃穆的态度。",
-"Ảnh Nhà tù Phú Quốc": "富国岛监狱照片",
-"Phu Quoc Prison Jailbreak": "富国岛监狱越狱地道展区",
+"Lối đi đất đỏ hun hút giữa hai hàng rào kẽm gai cuộn dày ở Nhà tù Phú Quốc": "富国岛监狱里，一条红土小路在两道密实的铁丝网之间伸向远处",
+"Lối đi giữa hai lớp kẽm gai.": "两道铁丝网之间的小路。",
+"Chòi canh đứng cạnh hàng rào trại giam Phú Quốc dưới trời nhiều mây": "多云天空下，瞭望塔立在富国岛监狱的围栏旁",
+"Chòi canh bên hàng rào trại.": "营区围栏旁的瞭望塔。",
 // Vườn quốc gia Phú Quốc = Phu Quoc National Park
 "Vườn quốc gia Phú Quốc": "富国岛国家公园",
 "Rừng nhiệt đới bao phủ phần lớn phía bắc đảo, là khu dự trữ sinh quyển. Có những con đường rừng và suối nhỏ cho đi bộ.": "这片热带雨林覆盖了富国岛北部的大部分区域，是珍贵的生物圈保护区，林间分布着适合轻徒步的小径与溪流。",
