@@ -104,6 +104,7 @@ export const DICT = {
   "home.compass.places": ["Gợi ý điểm dừng", "Places to stop", "推荐停留点", "추천 장소", "おすすめスポット"],
   "home.compass.all": ["Xem tất cả gợi ý", "See all suggestions", "查看全部推荐", "추천 모두 보기", "すべて見る"],
   "home.index.k": ["Mục lục", "Index", "目录", "색인", "目次"],
+  "home.index.go": ["Vào {r}", "Explore {r}", "探索{r}", "{r} 둘러보기", "{r}を見る"],
   "home.index.title": ["{n} vùng đất", "{n} regions", "{n} 个地区", "{n}개 지역", "{n} の地域"],
   "tools.k": ["Công cụ cho chuyến đi", "Tools for your trip", "行程工具", "여행 도구", "旅のツール"],
   "tools.map": ["Bản đồ", "Map", "地图", "지도", "地図"],

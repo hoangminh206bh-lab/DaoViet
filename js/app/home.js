@@ -1,7 +1,7 @@
 // Dạo Việt — Home Page Controller (Pure Vanilla ES Module)
 import {
   INTERESTS, MACROS, PLACES, REGIONS, esc, hero, loadCoreData,
-  monthName, placeName, regionBest, regionById, regionHero, photoFocus, focusStyle, regionName,
+  monthName, placeById, placeName, regionBest, regionById, regionHero, photoFocus, focusStyle, regionName,
   regionTagline, thumb,
 } from "./data.js";
 import { favStore, isReducedMotion, langStore, planStore, plannedIds, prefStore } from "./store.js";
@@ -24,6 +24,22 @@ function clipFor(motion, p) {
   if (motion === "slide") return `inset(0 0 0 ${(e * 100).toFixed(2)}%)`;
   if (motion === "zoom") return `circle(${(p * 82).toFixed(2)}% at 50% 58%)`;
   return `inset(0 ${(e * 100).toFixed(2)}% 0 0)`;
+}
+
+/** Phần mở ra dưới tên vùng trong mục lục trên điện thoại; ảnh nhỏ hiện trước, ảnh nét tải sau. */
+function regionOpenHtml(r, lang) {
+  const p = placeById(r.hero);
+  const ratio = Math.max(4 / 3, p?.iw && p?.ih ? p.iw / p.ih : 1.5);
+  return `
+    <a href="./vung-dat.html?r=${encodeURIComponent(r.id)}" class="region-open__card">
+      <span class="region-open__media" style="aspect-ratio:${ratio.toFixed(3)};background-image:url(${esc(thumb(r.hero))});background-position:${Math.round(photoFocus(regionHero(r)) * 100)}% 50%;">
+        <img src="${esc(regionHero(r))}" alt="${esc(regionName(r, lang))}" loading="lazy" decoding="async" style="${focusStyle(regionHero(r))}">
+      </span>
+      <span class="region-open__text">
+        <span>${esc(regionTagline(r, lang))}</span>
+        <strong>${esc(t("home.index.go", { r: regionName(r, lang) }))} ${icon("arrow", 16)}</strong>
+      </span>
+    </a>`;
 }
 
 /** 4 vùng đang vào mùa: mỗi miền một nơi trước, ưu tiên vùng có mùa đẹp ngắn (dễ lỡ nhất). */
@@ -226,7 +242,13 @@ function renderHome() {
               <p class="eyebrow text-mute" style="border-bottom:1px solid var(--ink);padding-bottom:8px;">${esc(t(m.key))}</p>
               <ul>
                 ${REGIONS.filter((r) => r.macro === m.id).map((r) => `
-                  <li>
+                  <li class="region-item" style="--c-deep:${esc(r.theme[0])};--c-pop:${esc(r.theme[1])}">
+                    <button type="button" class="region-row region-row--tap" data-open-r="${esc(r.id)}" aria-expanded="false" aria-controls="r-open-${esc(r.id)}">
+                      <span class="region-row__name">${esc(regionName(r, lang))}</span>
+                      <span class="tabular text-mute" style="font-size:.78rem;flex-shrink:0;">${esc(t("count.places", { n: counts[r.id] }))}</span>
+                      ${icon("down", 18)}
+                    </button>
+                    <div class="region-open" id="r-open-${esc(r.id)}"><div class="region-open__clip"></div></div>
                     <a href="./vung-dat.html?r=${encodeURIComponent(r.id)}" class="region-row" data-preview-r="${esc(r.id)}" style="--c-deep:${esc(r.theme[0])};--c-pop:${esc(r.theme[1])}">
                       <span class="region-row__name">${esc(regionName(r, lang))}</span>
                       <span class="region-row__tag">${esc(regionTagline(r, lang))}</span>
@@ -300,6 +322,36 @@ function renderHome() {
     a.addEventListener("mouseenter", showPreview);
     a.addEventListener("focus", showPreview);
   });
+
+  // Mục lục trên điện thoại: chạm tên vùng thì ảnh mở ra ngay bên dưới, mỗi lần một vùng
+  const openBtns = [...document.querySelectorAll("[data-open-r]")];
+  const setOpenRegion = (btn) => openBtns.forEach((b) => {
+    const on = b === btn;
+    if (on) {
+      const clip = b.nextElementSibling.firstElementChild;
+      if (!clip.firstChild) clip.innerHTML = regionOpenHtml(regionById(b.dataset.openR), lang);
+    }
+    b.setAttribute("aria-expanded", String(on));
+    b.parentElement.classList.toggle("is-open", on);
+  });
+  openBtns.forEach((btn) => btn.addEventListener("click", () => {
+    const opening = btn.getAttribute("aria-expanded") !== "true";
+    const top = btn.getBoundingClientRect().top;
+    setOpenRegion(opening ? btn : null);
+    if (!opening) return;
+    // Vùng phía trên khép lại thì trang ngắn đi: giữ hàng vừa chạm đứng yên dưới ngón tay
+    let held = true;
+    const release = () => { held = false; };
+    ["touchmove", "wheel"].forEach((ev) => window.addEventListener(ev, release, { once: true, passive: true }));
+    const start = performance.now();
+    const hold = (now) => {
+      if (!held || !btn.isConnected) return;
+      window.scrollBy({ top: btn.getBoundingClientRect().top - top, behavior: "instant" });
+      if (now - start < 700) requestAnimationFrame(hold);
+    };
+    requestAnimationFrame(hold);
+  }));
+  setOpenRegion(openBtns[0]);
 
   // Wire Personalization Compass
   renderCompass();
