@@ -207,5 +207,82 @@
     "noiGhiTrenTrang": "Mui Dien, Phú Yên, Vietnam",
     "chacDungNoi": true,
     "ghiChu": "Toàn cảnh mũi đất Mũi Điện và Bãi Môn nhìn từ trên cao; trang không ghi ngày chụp EXIF, ngày đăng trên Pexels: 2025-10-16"
+  },
+  {
+    "id": "cho-ben-thanh",
+    "file": "cho-ben-thanh.jpg",
+    "trang": "https://commons.wikimedia.org/wiki/File:Ben_Thanh_Market,_2023_(01).jpg",
+    "tacGia": "Bahnfrend",
+    "giayPhep": "CC BY-SA 4.0",
+    "ngayChup": "2023-11-02",
+    "noiGhiTrenTrang": "Ben Thanh Market, Ho Chi Minh City",
+    "chacDungNoi": true,
+    "ghiChu": "Toàn cảnh mặt tiền cửa Nam Chợ Bến Thành và quảng trường sau chỉnh trang"
+  },
+  {
+    "id": "ben-ninh-kieu",
+    "file": "ben-ninh-kieu.jpg",
+    "trang": "https://www.pexels.com/photo/vibrant-night-view-of-c-n-th-bridge-vietnam-29800767/",
+    "tacGia": "Văn Long Bùi",
+    "giayPhep": "Pexels License",
+    "ngayChup": "2023-01-05",
+    "noiGhiTrenTrang": "Cần Thơ, Cần Thơ, Việt Nam",
+    "chacDungNoi": true,
+    "ghiChu": "Góc nhìn từ trên cao cầu đi bộ Bến Ninh Kiều (cầu Tình Yêu) lên đèn buổi tối"
+  },
+  {
+    "id": "toa-thanh-cao-dai",
+    "file": "toa-thanh-cao-dai.jpg",
+    "trang": "https://commons.wikimedia.org/wiki/File:Caodaist_Holy_See_-_T%C3%A2y-Ninh_Province.jpg",
+    "tacGia": "Rami Neudorfer",
+    "giayPhep": "CC BY-SA 4.0",
+    "ngayChup": "2020-02-20",
+    "noiGhiTrenTrang": "The Cao-dai Holy See - Main Temple in Tây-Ninh Province",
+    "chacDungNoi": true,
+    "ghiChu": "Toàn cảnh Tòa Thánh Cao Đài Tây Ninh hai tháp và sân trước thoáng rộng"
+  },
+  {
+    "id": "toa-thanh-cao-dai",
+    "file": "toa-thanh-cao-dai-2.jpg",
+    "trang": "https://www.pexels.com/photo/tay-ninh-cao-dai-temple-architectural-marvel-38192525/",
+    "tacGia": "Khanh Nguyen",
+    "giayPhep": "Pexels License",
+    "ngayChup": "2026-06-19",
+    "noiGhiTrenTrang": "Tây Ninh, Vietnam (Cao Dai Temple)",
+    "chacDungNoi": true,
+    "ghiChu": "Ảnh dự phòng chụp 2026 chính diện hai tháp Tòa Thánh Cao Đài Tây Ninh"
+  },
+  {
+    "id": "deo-khau-pha",
+    "file": "deo-khau-pha.jpg",
+    "trang": "https://www.pexels.com/photo/aerial-view-of-khau-pha-pass-in-mu-cang-chai-vietnam-33257202/",
+    "tacGia": "Tom De Decker",
+    "giayPhep": "Pexels License",
+    "ngayChup": "2025-06-28",
+    "noiGhiTrenTrang": "Khau Pha Pass, Mu Cang Chai, Vietnam",
+    "chacDungNoi": true,
+    "ghiChu": "Ảnh flycam (DJI FC3582) nhìn từ trên cao xuống cung đường đèo Khau Phạ và mây núi"
+  },
+  {
+    "id": "lang-co",
+    "file": "lang-co.jpg",
+    "trang": "https://www.pexels.com/photo/lang-co-beach-vietnam-15394107/",
+    "tacGia": "Vincent Nguyen",
+    "giayPhep": "Pexels License",
+    "ngayChup": null,
+    "noiGhiTrenTrang": "Hue, Thua Thien Hue, Vietnam (Lang Co Beach)",
+    "chacDungNoi": true,
+    "ghiChu": "Góc nhìn từ trên cao vịnh Lăng Cô, dải cát và cầu qua cửa đầm Lập An; trang không ghi ngày chụp EXIF, ngày đăng trên Pexels: 2023-02-01"
+  },
+  {
+    "id": "bao-tang-chung-tich-chien-tranh",
+    "file": "bao-tang-chung-tich-chien-tranh.jpg",
+    "trang": "https://commons.wikimedia.org/wiki/File:May_bay_CH47_(2).jpg",
+    "tacGia": "Chinhthangbtctct2020",
+    "giayPhep": "CC BY-SA 4.0",
+    "ngayChup": "2020-10-16",
+    "noiGhiTrenTrang": "Bảo tàng Chứng tích Chiến tranh (War Remnants Museum)",
+    "chacDungNoi": true,
+    "ghiChu": "Toàn cảnh sân trưng bày ngoài trời (trực thăng CH-47, xe tăng) và tòa nhà Bảo tàng"
   }
 ]

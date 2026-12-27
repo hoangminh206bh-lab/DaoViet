@@ -23,3 +23,14 @@ Các nơi dưới đây đã được tìm trên Wikimedia Commons, Pexels, Unsp
 - `ghenh-rang-tien-sa` (Ghềnh Ráng Tiên Sa, Quy Nhơn): Đã thử `"Ghenh Rang Tien Sa"`, `"Ghềnh Ráng"`, `"Bãi Đá Trứng"` trên Commons và Pexels (ảnh trên Commons đều từ 2012–2015).
 - `hon-chong` (Hòn Chồng, Nha Trang): Đã thử `"Hon Chong"`, `"Hòn Chồng"` trên Commons và Pexels (không có ảnh từ 2020+ ghi rõ đúng Hòn Chồng).
 - `buon-don` (Buôn Đôn, Buôn Ma Thuột): Đã thử `"Buon Don"`, `"Buôn Đôn"`, `Category:Srepok River` trên Commons và Pexels (không có ảnh từ 2020 trở lại đây).
+- `ho-lak` (Hồ Lắk, Buôn Ma Thuột): Đã thử `"Lak Lake"`, `"Hồ Lắk"`, `Category:Lak Lake` trên Commons và Pexels (không có ảnh chụp từ 2020 trở lại đây).
+- `nha-co-binh-thuy` (Nhà cổ Bình Thủy, Cần Thơ): Đã thử `"Binh Thuy Ancient House"`, `"Nhà cổ Bình Thủy"`, `Category:Bình Thủy House` (không có ảnh từ 2020 trở lại đây).
+- `ba-chua-xu-nui-sam` (Miếu Bà Chúa Xứ núi Sam, Châu Đốc): Đã thử `"Ba Chua Xu Temple"`, `"Miếu Bà Chúa Xứ"`, `"Núi Sam"` trên Commons và Pexels (không có ảnh từ 2020 trở lại đây).
+- `dinh-cau-cho-dem` (Dinh Cậu và chợ đêm Dương Đông, Phú Quốc): Đã thử `"Dinh Cau"`, `"Dinh Cậu"`, `Category:Dinh Cau` trên Commons và Pexels (không có ảnh từ 2020+ chụp rõ Dinh Cậu).
+- `nha-tu-con-dao` (Hệ thống nhà tù Côn Đảo): Đã thử `"Con Dao Prison"`, `"Nhà tù Côn Đảo"`, `Category:Côn Đảo Prison` (Commons không có ảnh từ 2020+; ảnh Pexels 33099950 có viền trắng khung phim nên loại theo tiêu chí).
+- `nghia-trang-hang-duong` (Nghĩa trang Hàng Dương, Côn Đảo): Đã thử `"Hang Duong Cemetery"`, `"Nghĩa trang Hàng Dương"`, `Category:Hàng Dương Cemetery`, `Category:Grave of Võ Thị Sáu` (không có ảnh từ 2020 trở lại đây).
+- `bai-dam-trau` (Bãi Đầm Trầu, Côn Đảo): Đã thử `"Dam Trau Beach"`, `"Bãi Đầm Trầu"`, `Category:Côn Đảo` trên Commons và Pexels (không có ảnh từ 2020+ ghi rõ đúng Bãi Đầm Trầu).
+- `khu-du-lich-buu-long` (Khu du lịch Bửu Long, Đồng Nai): Đã thử `"Buu Long Park"`, `"Khu du lịch Bửu Long"`, `Category:Buu Long Mountain` (chú ý không lấy ảnh Chùa Bửu Long ở TP. Thủ Đức trên Pexels vì khác địa điểm).
+- `yen-tu` (Yên Tử, Quảng Ninh): Đã thử `"Yen Tu Mountain"`, `"Yên Tử"`, `Category:Mount Yen Tu`, `Category:Truc Lam Monastery of Yen Tu` trên Commons và Pexels (không có ảnh từ 2020+ ghi rõ Yên Tử).
+- `nui-chua-chan` (Núi Chứa Chan, Đồng Nai): Đã thử `"Chua Chan Mountain"`, `"Núi Chứa Chan"`, `Category:Xuan Loc District` (không có ảnh từ 2020 trở lại đây).
+- `ho-tri-an` (Hồ Trị An, Đồng Nai): Đã thử `"Tri An Lake"`, `"Hồ Trị An"` trên Commons và Pexels (không có ảnh từ 2020 trở lại đây).
