@@ -832,6 +832,10 @@ export default {
 "Tháng 7/2025, quần thể Yên Tử – Vĩnh Nghiêm – Côn Sơn, Kiếp Bạc được UNESCO ghi danh Di sản Thế giới.": "2025年7月，安子—永严—昆山、劫泊遗迹群被联合国教科文组织列入世界遗产名录。",
 "Hội xuân mở từ mùng 10 tháng Giêng âm lịch và kéo dài đến hết tháng 3, rất đông vào cuối tuần.": "春季庙会自农历正月10日启幕，一直持续至农历三月底，周末香客云集。",
 "Đỉnh núi nhiều gió và sương, bậc đá trơn; mang áo khoác và giày bám tốt.": "山顶风大雾浓，石阶湿滑，记得带件外套并穿防滑性能好的鞋。",
+"Chùa Đồng trên đỉnh Yên Tử giữa biển mây trắng, khách ngồi trên đá ngắm xuống thung lũng": "安子山顶的铜寺浮在白色云海之上，游人坐在岩石上俯瞰山谷",
+"Lên tới chùa Đồng, mây nằm dưới chân.": "登上铜寺，云就在脚下。",
+"Tượng Phật hoàng Trần Nhân Tông trên sườn núi Yên Tử nhìn từ phía sau, xa xa là núi xanh và mây": "从背后望去的安子山佛皇陈仁宗像，远处青山连绵、云雾缭绕",
+"Từ gần đỉnh nhìn lại, tượng Phật hoàng ngồi giữa núi.": "从近山顶处回望，佛皇像端坐群山之间。",
 
 // ========== Cao Bằng = 高平 ==========
 "Biên giới, thác nước và những hang đá": "边陲山水、飞瀑与溶洞秘境",
@@ -1898,6 +1902,8 @@ export default {
 "Thung lũng Tình Yêu là khu du lịch có hồ Đa Thiện, rừng thông, vườn hoa và xe điện nối các phân khu.": "爱情谷是一处集多善湖、松林与缤纷花海于一体的景区，园内有观光接驳电瓶车串联各个区域。",
 // Thiền viện Trúc Lâm = 竹林禅院
 "Thiền viện Trúc Lâm nằm trên núi Phụng Hoàng, phía trên hồ Tuyền Lâm, cách trung tâm Đà Lạt khoảng 5 km. Đây là thiền viện thuộc thiền phái Trúc Lâm…": "竹林禅院坐落在宣林湖上方的凤凰山上，距大叻市中心约5公里。这是一座隶属竹林禅派的…",
+"Chánh điện mái cong của Thiền viện Trúc Lâm, trước sân là lư hương đồng, hoa giấy tím và cúc vàng": "竹林禅院飞檐翘角的大殿，庭前是铜香炉、紫色三角梅与黄菊",
+"Sân chánh điện mùa hoa, phía sau là rừng thông.": "花季的大殿庭院，身后便是松林。",
 "Cổng và lối đá dẫn vào khu nhà mái cong ở Thiền viện Trúc Lâm, xung quanh là thông": "松林环抱中，石阶与山门通向竹林禅院飞檐翘角的殿堂",
 "Một góc Thiền viện Trúc Lâm giữa rừng thông.": "松林深处的竹林禅院一隅。",
 // Hồ Tuyền Lâm = 宣林湖

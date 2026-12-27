@@ -832,6 +832,10 @@ export default {
 "Tháng 7/2025, quần thể Yên Tử – Vĩnh Nghiêm – Côn Sơn, Kiếp Bạc được UNESCO ghi danh Di sản Thế giới.": "2025年7月、イエンツー＝ヴィンギエム＝コンソン・キエップバック遺跡・景勝群がユネスコ世界遺産に登録されました。",
 "Hội xuân mở từ mùng 10 tháng Giêng âm lịch và kéo dài đến hết tháng 3, rất đông vào cuối tuần.": "春祭りは旧暦1月10日に開幕して旧暦3月末まで続き、週末は特に多くの参拝客でにぎわいます。",
 "Đỉnh núi nhiều gió và sương, bậc đá trơn; mang áo khoác và giày bám tốt.": "山頂は風と霧が強く石段も滑りやすいので、羽織れる上着とグリップのよい靴を用意してくださいね。",
+"Chùa Đồng trên đỉnh Yên Tử giữa biển mây trắng, khách ngồi trên đá ngắm xuống thung lũng": "白い雲海に浮かぶイエンツー山頂の銅の寺、岩に腰かけて谷を眺める人々",
+"Lên tới chùa Đồng, mây nằm dưới chân.": "銅の寺まで登ると、雲は足もとにあります。",
+"Tượng Phật hoàng Trần Nhân Tông trên sườn núi Yên Tử nhìn từ phía sau, xa xa là núi xanh và mây": "後ろから見たイエンツー山腹の仏皇チャン・ニャン・トン像、遠くに緑の山並みと雲",
+"Từ gần đỉnh nhìn lại, tượng Phật hoàng ngồi giữa núi.": "頂上近くから振り返ると、仏皇像が山々の中に座っています。",
 
 // ========== Cao Bằng = カオバン ==========
 "Biên giới, thác nước và những hang đá": "国境の町、雄大な滝、そして石灰岩の洞窟",
@@ -1898,6 +1902,8 @@ export default {
 "Thung lũng Tình Yêu là khu du lịch có hồ Đa Thiện, rừng thông, vườn hoa và xe điện nối các phân khu.": "「愛の谷」は、ダーティエン湖や松林、色とりどりの花園が広がる観光パークで、各エリアを電気カートで巡れます。",
 // Thiền viện Trúc Lâm = チュックラム禅院
 "Thiền viện Trúc Lâm nằm trên núi Phụng Hoàng, phía trên hồ Tuyền Lâm, cách trung tâm Đà Lạt khoảng 5 km. Đây là thiền viện thuộc thiền phái Trúc Lâm…": "ダラット中心部から約5km、トゥエンラム湖を見下ろすフンホアン山に建つチュックラム禅院。竹林禅宗に属する禅寺で…",
+"Chánh điện mái cong của Thiền viện Trúc Lâm, trước sân là lư hương đồng, hoa giấy tím và cúc vàng": "反り屋根のチュックラム禅院の本殿、前庭には銅の香炉と紫のブーゲンビリア、黄色い菊",
+"Sân chánh điện mùa hoa, phía sau là rừng thông.": "花の季節の本殿前庭、後ろには松林。",
 "Cổng và lối đá dẫn vào khu nhà mái cong ở Thiền viện Trúc Lâm, xung quanh là thông": "松林に囲まれ、反り屋根の伽藍へと続くチュックラム禅院の山門と石畳",
 "Một góc Thiền viện Trúc Lâm giữa rừng thông.": "松林の中のチュックラム禅院の一角。",
 // Hồ Tuyền Lâm = トゥエンラム湖

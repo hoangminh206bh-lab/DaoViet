@@ -68,6 +68,7 @@ const PHOTO_FOCUS = {
   "deo-hai-van": .17, "ho-thang-hen": .57, "bao-tang-tra-long-dinh": .69,
   "ganh-da-dia": .3, "thac-dray-nur": .33, "nui-ba-den": .46, "ruong-bac-thang-mu-cang-chai": .6, "hai-dang-ke-ga": .66, "landmark-81": .66, "bai-truoc": .58,
   "con-phung": .34, "bai-sao": .42, "hon-bay-canh": .62, "cong-to-vo": .41, "lang-chai-cai-beo": .58,
+  "yen-tu": .34, "dinh": .36,
   "lang-co": .36, "lang-rau-tra-que": .36, "ban-pom-coong": .36, "ho-may-park": .57, "hon-chong": .44,
 };
 /** Ảnh đứng: điểm nhấn theo chiều dọc (0 = mép trên) để khung ngang không cắt mất phần chính. Không ghi thì giữ mức chung. */

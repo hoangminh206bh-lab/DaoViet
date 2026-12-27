@@ -832,6 +832,10 @@ export default {
 "Tháng 7/2025, quần thể Yên Tử – Vĩnh Nghiêm – Côn Sơn, Kiếp Bạc được UNESCO ghi danh Di sản Thế giới.": "2025년 7월(7/2025), 옌뜨 – 빈응이엠 – 꼰선·끼엡박 유적 및 명승지 단지가 유네스코 세계유산으로 등재되었어요.",
 "Hội xuân mở từ mùng 10 tháng Giêng âm lịch và kéo dài đến hết tháng 3, rất đông vào cuối tuần.": "봄 축제는 음력 1월 10일부터 음력 3월 말까지 열리며, 특히 주말에는 매우 혼잡해요.",
 "Đỉnh núi nhiều gió và sương, bậc đá trơn; mang áo khoác và giày bám tốt.": "정상에는 바람과 안개가 많고 돌계단이 미끄러우니 겉옷과 접지력이 좋은 신발을 꼭 챙기세요.",
+"Chùa Đồng trên đỉnh Yên Tử giữa biển mây trắng, khách ngồi trên đá ngắm xuống thung lũng": "하얀 운해 위로 솟은 옌뜨산 정상의 동 사원, 바위에 앉아 골짜기를 내려다보는 사람들",
+"Lên tới chùa Đồng, mây nằm dưới chân.": "동 사원에 오르면 구름이 발아래 깔려 있어요.",
+"Tượng Phật hoàng Trần Nhân Tông trên sườn núi Yên Tử nhìn từ phía sau, xa xa là núi xanh và mây": "뒤편에서 바라본 옌뜨산 자락의 쩐년똥 불황상, 멀리 푸른 산과 구름",
+"Từ gần đỉnh nhìn lại, tượng Phật hoàng ngồi giữa núi.": "정상 가까이에서 돌아보면 불황상이 산 한가운데 앉아 있어요.",
 
 // ========== Cao Bằng = 까오방 ==========
 "Biên giới, thác nước và những hang đá": "국경선과 폭포, 그리고 석회암 동굴들",
@@ -1898,6 +1902,8 @@ export default {
 "Thung lũng Tình Yêu là khu du lịch có hồ Đa Thiện, rừng thông, vườn hoa và xe điện nối các phân khu.": "사랑의 계곡은 다티엔 호수와 소나무 숲, 화사한 꽃 정원이 어우러진 테마 공원으로, 구역마다 전동 카트를 타고 편하게 둘러볼 수 있어요.",
 // Thiền viện Trúc Lâm = 죽림선원
 "Thiền viện Trúc Lâm nằm trên núi Phụng Hoàng, phía trên hồ Tuyền Lâm, cách trung tâm Đà Lạt khoảng 5 km. Đây là thiền viện thuộc thiền phái Trúc Lâm…": "죽림선원은 달랏 중심에서 약 5km 떨어진 뚜옌럼 호수 위 봉황산 자락에 자리하고 있어요. 베트남 불교 죽림선종에 속한 선원으로…",
+"Chánh điện mái cong của Thiền viện Trúc Lâm, trước sân là lư hương đồng, hoa giấy tím và cúc vàng": "처마가 휘어진 쭉럼 선원 대웅전, 마당에는 청동 향로와 자줏빛 부겐빌레아, 노란 국화",
+"Sân chánh điện mùa hoa, phía sau là rừng thông.": "꽃철의 대웅전 마당, 뒤로는 소나무 숲.",
 "Cổng và lối đá dẫn vào khu nhà mái cong ở Thiền viện Trúc Lâm, xung quanh là thông": "소나무 숲에 둘러싸인 쭉럼 선원의 기와 전각으로 이어지는 문과 돌길",
 "Một góc Thiền viện Trúc Lâm giữa rừng thông.": "소나무 숲속 쭉럼 선원의 한 풍경.",
 // Hồ Tuyền Lâm = 뚜옌럼 호수
