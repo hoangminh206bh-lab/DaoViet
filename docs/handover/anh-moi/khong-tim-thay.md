@@ -34,3 +34,23 @@ Các nơi dưới đây đã được tìm trên Wikimedia Commons, Pexels, Unsp
 - `yen-tu` (Yên Tử, Quảng Ninh): Đã thử `"Yen Tu Mountain"`, `"Yên Tử"`, `Category:Mount Yen Tu`, `Category:Truc Lam Monastery of Yen Tu` trên Commons và Pexels (không có ảnh từ 2020+ ghi rõ Yên Tử).
 - `nui-chua-chan` (Núi Chứa Chan, Đồng Nai): Đã thử `"Chua Chan Mountain"`, `"Núi Chứa Chan"`, `Category:Xuan Loc District` (không có ảnh từ 2020 trở lại đây).
 - `ho-tri-an` (Hồ Trị An, Đồng Nai): Đã thử `"Tri An Lake"`, `"Hồ Trị An"` trên Commons và Pexels (không có ảnh từ 2020 trở lại đây).
+
+## Đợt 3
+- `vuonhoa` (Vườn hoa thành phố Đà Lạt): Đã thử `"Da Lat Flower Garden"`, `"Vườn hoa thành phố Đà Lạt"` trên Commons và Pexels (không có ảnh toàn cảnh luống hoa từ 2020+ ghi rõ đúng nơi).
+- `bao-tang-lam-dong` (Bảo tàng Lâm Đồng, Đà Lạt): Đã thử `"Lam Dong Museum"`, `"Bảo tàng Lâm Đồng"`, `Category:Lam Dong Museum` (không có ảnh từ 2020+).
+- `cap-treo-da-lat` (Đồi Robin và Cáp treo Đà Lạt): Đã thử `"Da Lat Cable Car"`, `"Cáp treo Đà Lạt"`, `Category:Da Lat Cable Car` (không có ảnh từ 2020+).
+- `thac-prenn` (Thác Prenn, Đà Lạt): Đã thử `"Prenn Falls"`, `"Thác Prenn"`, `Category:Prenn Waterfall` (không có ảnh từ 2020+).
+- `thung-lung-vang` (Thung lũng Vàng, Đà Lạt): Đã thử `"Golden Valley" "Da Lat"`, `"Thung lũng Vàng"`, `Category:Golden Valley, Da Lat` (không có ảnh từ 2020+).
+- `ho-than-tho` (Hồ Than Thở, Đà Lạt): Đã thử `"Ho Than Tho"`, `"Hồ Than Thở"`, `Category:Than Tho Lake` (không có ảnh từ 2020+).
+- `chua-linh-son` (Chùa Linh Sơn, Đà Lạt): Đã thử `"Linh Son Pagoda" "Da Lat"`, `"Chùa Linh Sơn"` trên Commons và Pexels (không có ảnh từ 2020+).
+- `ca-phe-tung` (Cà phê Tùng, Đà Lạt): Đã thử `"Cafe Tung"`, `"Cà phê Tùng"`, `Category:Café Tùng` (không có ảnh từ 2020+).
+- `bach-dinh` (Bạch Dinh, Vũng Tàu): Đã thử `"White Palace" "Vung Tau"`, `"Bạch Dinh"`, `Category:Bạch Dinh` trên Commons và Pexels (không có ảnh từ 2020+).
+- `dinh-than-thang-tam` (Đình thần Thắng Tam, Vũng Tàu): Đã thử `"Thang Tam Communal House"`, `"Đình thần Thắng Tam"`, `Category:Communal House of Thắng Tam` (không có ảnh từ 2020+).
+- `nha-lon-long-son` (Nhà Lớn Long Sơn, Vũng Tàu): Đã thử `"Long Son Great House"`, `"Nhà Lớn Long Sơn"` trên Commons và Pexels (không có ảnh từ 2020+).
+- `ho-may-park` (Hồ Mây Park, Vũng Tàu): Đã thử `"Ho May Park"`, `"Hồ Mây"` trên Commons và Pexels (không có ảnh từ 2020+).
+- `thich-ca-phat-dai` (Thích Ca Phật Đài, Vũng Tàu): Đã thử `"Thich Ca Phat Dai"`, `"Thích Ca Phật Đài"`, `Category:Pagodas in Ba Ria-Vung Tau` (không có ảnh từ 2020+).
+- `xom-chai-long-son` (Xóm chài Long Sơn, Vũng Tàu): Đã thử `"Long Son fishing hamlet"`, `"Xóm chài Long Sơn"` trên Commons và Pexels (không có ảnh từ 2020+).
+- `cho-tinh-khau-vai` (Chợ tình Khâu Vai, Hà Giang): Đã thử `"Khau Vai Love Market"`, `"Chợ tình Khâu Vai"` trên Commons và Pexels (không có ảnh từ 2020+).
+- `cot-moc-km0-ha-giang` (Cột mốc Km0 Hà Giang): Đã thử `"Ha Giang Km0"`, `"Cột mốc Km0"` trên Commons và Pexels (ảnh `Ha Giang City Square.jpg` năm 2025 chỉ thấy tượng đài quảng trường, không thấy cột mốc Km0).
+- `ruong-bac-thang-yen-minh` (Ruộng bậc thang Yên Minh, Hà Giang): Đã thử `"Yen Minh"`, `"Yên Minh"`, `Category:Đồi thông Yên Minh` trên Commons và Pexels (không có ảnh từ 2020+ ghi rõ đúng Yên Minh).
+- `cao-nguyen-sa-phin` (Cao nguyên Sà Phìn, Hà Giang): Đã thử `"Sa Phin"`, `"Sà Phìn"`, `"Vuong Palace"`, `Category:Dinh thự họ Vương` (không có ảnh từ 2020+ không dính logo/dấu ấn ghi rõ đúng Sà Phìn).

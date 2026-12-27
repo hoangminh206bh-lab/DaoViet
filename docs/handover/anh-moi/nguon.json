@@ -284,5 +284,38 @@
     "noiGhiTrenTrang": "Bảo tàng Chứng tích Chiến tranh (War Remnants Museum)",
     "chacDungNoi": true,
     "ghiChu": "Toàn cảnh sân trưng bày ngoài trời (trực thăng CH-47, xe tăng) và tòa nhà Bảo tàng"
+  },
+  {
+    "id": "hon-ba",
+    "file": "hon-ba.jpg",
+    "trang": "https://commons.wikimedia.org/wiki/File:Mi%E1%BA%BFu_H%C3%B2n_B%C3%A0_050202026.jpg",
+    "tacGia": "Chuhai07",
+    "giayPhep": "CC0",
+    "ngayChup": "2026-05-02",
+    "noiGhiTrenTrang": "Miếu Hòn Bà, Vũng Tàu",
+    "chacDungNoi": true,
+    "ghiChu": "Toàn cảnh Hòn Bà và bờ biển Vũng Tàu nhìn từ trên cao"
+  },
+  {
+    "id": "hon-ba",
+    "file": "hon-ba-2.jpg",
+    "trang": "https://www.pexels.com/photo/scenic-view-of-hon-ba-islet-in-vietnam-33343544/",
+    "tacGia": "Mai In May",
+    "giayPhep": "Pexels License",
+    "ngayChup": "2025-01-29",
+    "noiGhiTrenTrang": "Vung Tau, Vietnam (Hon Ba Islet)",
+    "chacDungNoi": true,
+    "ghiChu": "Ảnh dự phòng chụp rõ đảo nhỏ Hòn Bà và ngôi miếu giữa biển Vũng Tàu"
+  },
+  {
+    "id": "pho-co-dong-van",
+    "file": "pho-co-dong-van.jpg",
+    "trang": "https://www.pexels.com/photo/dong-van-old-town-market-entrance-view-31621608/",
+    "tacGia": "Nguyen Khuong",
+    "giayPhep": "Pexels License",
+    "ngayChup": "2025-04-06",
+    "noiGhiTrenTrang": "Dong Van, Vietnam (Dong Van Old Town Market)",
+    "chacDungNoi": true,
+    "ghiChu": "Toàn cảnh cổng Chợ Phố cổ Đồng Văn, dãy nhà cổ và núi đá vôi phía sau"
   }
 ]
