@@ -97,5 +97,71 @@
     "noiGhiTrenTrang": "Dong Van, Vietnam (Lung Cu Flag Tower)",
     "chacDungNoi": true,
     "ghiChu": "Trang không ghi ngày chụp (EXIF); ngày đăng trên Pexels: 2025-10-04"
+  },
+  {
+    "id": "mui-ne",
+    "file": "mui-ne.jpg",
+    "trang": "https://commons.wikimedia.org/wiki/File:M%C5%A9i_N%C3%A9_th7n2023,_Khu_ND_(bi%E1%BB%83n_Phan_Thi%E1%BA%BFt_M%C5%A9i_N%C3%A9,_b%C3%A3i_bi%E1%BB%83n_b%E1%BA%A7u_tr%E1%BB%9Di_xanh)_(2).jpg",
+    "tacGia": "Phương Huy",
+    "giayPhep": "CC0",
+    "ngayChup": "2023-07-24",
+    "noiGhiTrenTrang": "Mũi Né beaches (biển Phan Thiết Mũi Né)",
+    "chacDungNoi": true,
+    "ghiChu": "Toàn cảnh bờ biển cong Mũi Né, hàng dừa và trời xanh"
+  },
+  {
+    "id": "suoi-tien-mui-ne",
+    "file": "suoi-tien-mui-ne.jpg",
+    "trang": "https://commons.wikimedia.org/wiki/File:Fairy_Stream.jpg",
+    "tacGia": "Sabourock",
+    "giayPhep": "CC BY-SA 4.0",
+    "ngayChup": "2020-02-08",
+    "noiGhiTrenTrang": "Fairy Stream (Mui Ne)",
+    "chacDungNoi": true,
+    "ghiChu": "Vách cát đỏ và trắng đặc trưng dọc Suối Tiên Mũi Né"
+  },
+  {
+    "id": "thap-po-sah-inu",
+    "file": "thap-po-sah-inu.jpg",
+    "trang": "https://commons.wikimedia.org/wiki/File:Thap_Po_Sah_Inu_temples_complex,_Phu_Hai,_Vietnam_01.jpg",
+    "tacGia": "Ms Sarah Welch",
+    "giayPhep": "CC0",
+    "ngayChup": "2023-04-06",
+    "noiGhiTrenTrang": "Thap Po Sah Inu temples complex, Phu Hai, Vietnam",
+    "chacDungNoi": true,
+    "ghiChu": "Toàn cảnh cụm tháp Chăm Pô Sah Inư trên đồi dưới nền trời xanh"
+  },
+  {
+    "id": "hoang-thanh-thang-long",
+    "file": "hoang-thanh-thang-long.jpg",
+    "trang": "https://commons.wikimedia.org/wiki/File:Hanoi_-_Hanoi10301.jpg",
+    "tacGia": "lumoplank",
+    "giayPhep": "CC0",
+    "ngayChup": "2026-12-01",
+    "noiGhiTrenTrang": "Đoan Môn, Imperial Citadel of Thăng Long, Hanoi",
+    "chacDungNoi": true,
+    "ghiChu": "Toàn cảnh mặt tiền Đoan Môn và khuôn viên Hoàng thành Thăng Long"
+  },
+  {
+    "id": "nha-tho-lon-ha-noi",
+    "file": "nha-tho-lon-ha-noi.jpg",
+    "trang": "https://www.pexels.com/photo/st-joseph-s-cathedral-in-hanoi-vietnam-33464750/",
+    "tacGia": "Kirandeep Singh Walia",
+    "giayPhep": "Pexels License",
+    "ngayChup": "2024-02-25",
+    "noiGhiTrenTrang": "Hanoi, Vietnam (St. Joseph's Cathedral)",
+    "chacDungNoi": true,
+    "ghiChu": "Ảnh dọc (không có ảnh ngang chụp thật từ 2020+ trên Commons/Pexels); thấy trọn hai tháp chuông và mặt tiền Nhà thờ Lớn Hà Nội"
+  },
+  {
+    "id": "ban-cat-cat",
+    "file": "ban-cat-cat.jpg",
+    "trang": "https://commons.wikimedia.org/wiki/File:Water_wheel_in_Cat_Cat_village,_Sa_Pa,_Vietnam,_20240126_1144_3561.jpg",
+    "tacGia": "Jakub Hałun",
+    "giayPhep": "CC BY 4.0",
+    "ngayChup": "2024-01-26",
+    "noiGhiTrenTrang": "Cat Cat village, Sa Pa, Vietnam",
+    "chacDungNoi": true,
+    "ghiChu": "Toàn cảnh guồng nước, nhà bản và sườn núi mù sương Bản Cát Cát"
   }
 ]

@@ -12,3 +12,7 @@ Các nơi dưới đây đã được tìm trên Wikimedia Commons, Pexels, Unsp
 - `thunglungtinhyeu` (Thung lũng Tình Yêu, Đà Lạt): Đã thử `"Valley of Love" "Da Lat"`, `"Thung lũng Tình Yêu"`, `Category:Valley of Love` (không có ảnh từ 2020 trở lại đây).
 - `linhphuoc` (Chùa Linh Phước, Đà Lạt): Đã thử `"Linh Phuoc Pagoda"`, `"Chùa Linh Phước"`, `Category:Linh Phuoc Pagoda` (các ảnh 2022 trên Commons đều là góc chụp cận/ngước lên hành lang khảm sành sứ, không có ảnh toàn cảnh sân chùa và tháp chuông).
 - `hai-dang-vung-tau` (Hải đăng Vũng Tàu): Đã thử `"Vung Tau lighthouse"`, `"Hải đăng Vũng Tàu"`, `Category:Vung Tau lighthouse`, Pexels/Unsplash (Commons không có ảnh từ 2020+; Pexels không có ảnh đúng nơi).
+- `bau-trang` (Bàu Trắng, Mũi Né): Đã thử `"Bàu Trắng"`, `"Bau Trang"`, `"White Sand Dunes" "Mui Ne"`, `Category:Bàu Trắng` (2 ảnh năm 2022 trên Commons đều dính chữ ký tác giả ở mép dưới và chụp cánh đồng điện gió thay vì đồi cát trắng ôm hồ).
+- `nui-ta-cu` (Chùa Núi Tà Cú, Phan Thiết): Đã thử `"Ta Cu Mountain"`, `"Núi Tà Cú"`, `Category:Ham Thuan Nam District` (không có ảnh chụp từ 2020 trở lại đây).
+- `dong-nguom-ngao` (Động Ngườm Ngao, Cao Bằng): Đã thử `"Nguom Ngao Cave"`, `"Động Ngườm Ngao"`, `Category:Cao Bang Province` (không có ảnh chụp từ 2020 trở lại đây).
+- `pac-bo` (Khu di tích Pác Bó, Cao Bằng): Đã thử `"Pac Bo"`, `"Pác Bó"`, `"suối Lênin"`, `Category:Ha Quang District`, `Category:Pác Bó` (không có ảnh chụp từ 2020 trở lại đây).
