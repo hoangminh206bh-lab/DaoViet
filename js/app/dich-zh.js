@@ -536,8 +536,10 @@ export default {
 "Đi bộ từ Lao Chải sang Tả Van, chừng nửa ngày, đường dễ; thuê một chị người địa phương dẫn thì được đi lối giữa ruộng.": "从老寨（Lao Chải）徒步走到左万（Tả Van），大约半天路程，难度很友好；请一位当地阿姐带路，还能走穿行在田埂间的秘境小道。",
 "Tìm những tảng đá cổ có hình khắc nằm rải trong thung lũng, rồi ngồi nghỉ ở cầu mây bắc qua suối.": "顺路寻访散落在山谷里的神秘古岩刻石群，走累了就在跨溪的藤桥边坐下来歇歇脚。",
 "Đường đất trơn sau mưa; nên mang giày có đế bám.": "雨后土路非常泥泞打滑，记得穿防滑抓地力好的徒步鞋。",
-"Ảnh Thung lũng Mường Hoa": "芒花谷照片",
-"Ta Van Muong Ha vallei": "左万村芒花谷风光",
+"Ruộng bậc thang Sa Pa vàng dần nhìn từ trên cao, mấy nếp nhà nằm lẫn giữa các khóm cây": "俯瞰渐渐转黄的沙坝梯田，几户人家隐在树丛之间",
+"Ruộng bậc thang Sa Pa cuối tháng Tám, lúa bắt đầu ngả vàng.": "八月下旬的沙坝梯田，稻子刚开始泛黄。",
+"Khách đi bộ trên con đường dốc xuống bản Tả Van, phía trước là sườn núi thung lũng Mường Hoa": "游客沿坡道步行前往左万村，前方是芒花谷的山坡",
+"Đường đi bộ xuống bản Tả Van.": "步行前往左万村的路。",
 // Bản Cát Cát = Cat Cat Village
 "Bản Cát Cát": "猫猫村（吉吉村）",
 "Bản của người H’Mông nằm sát thị trấn, đường đá dẫn xuống thung lũng, có thác nhỏ và guồng nước. Nhà gỗ, xưởng dệt vải lanh và nhuộm chàm nằm hai bên": "紧挨着沙坝镇的赫蒙族村落，石板路一路蜿蜒通向谷底，点缀着清秀的小瀑布与木制水车。木屋、麻布织坊和靛蓝染坊错落分布在路旁…",
