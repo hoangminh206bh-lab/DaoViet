@@ -1,3 +1,15 @@
+# Đợt cuối trước hạn nộp · 28/12/2026
+
+## Sân chim Vàm Hồ
+
+[Ảnh 1](san-chim-vam-ho-1.jpg) là rừng phòng hộ Vàm Hồ, chụp ngày 16/04/2024. Tệp gốc nằm trên Wikipedia tiếng Việt và tác giả ghi rõ CC BY-SA 4.0. [Ảnh 2](san-chim-vam-ho-2.jpg) là cảnh rạch dừa nước để minh họa. Nguồn chỉ ghi “Bến Tre, Ben Tre, Vietnam”. Đừng gắn chú thích chụp tại sân chim cho ảnh 2.
+
+[Ảnh Pexels 1386424](https://www.pexels.com/photo/boat-on-lake-surrounded-by-green-trees-and-plants-1386424/) không hiển thị mục địa điểm khi mở thông tin ảnh. Trường `location` là `null`, không có tọa độ. “Mekong Delta” xuất hiện trong phần “More like this”. Không có dòng địa điểm nào để trích và chưa có căn cứ xác định ảnh chụp tại Vàm Hồ.
+
+Đã xem ảnh cùng chuyến Bến Tre 14/07/2024 của nakashi lưu từ lượt trước. Ảnh thuyền khác có khách nhìn thẳng vào máy. Danh mục Ba Tri trên Commons có ảnh hồ Kênh Lấp, khác Vàm Hồ. Không dùng lại ảnh rạch của làng kẹo dừa.
+
+---
+
 # Tìm ảnh đợt 5 · Lượt 2 · 27/12/2026
 
 Đã đọc thư sau `45459d0` và đối chiếu lại bảng trên `main` tại `408e481`. [Nguồn lượt 2](nguon-2.json) có **14 JPEG cho 12 nơi** gồm 4 ảnh tải theo bảng, 1 ảnh Hồ Than Thở theo yêu cầu riêng và 9 ảnh cho 7 trong 10 nơi tìm tiếp. [Ba nơi còn thiếu](khong-tim-thay.md) là chợ Xóm Lưới, Sun World Aqua Adventure Vũng Tàu và chợ tình Khâu Vai.
