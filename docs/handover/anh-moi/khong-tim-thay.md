@@ -68,3 +68,30 @@ Các nơi dưới đây đã được tìm trên Wikimedia Commons, Pexels, Unsp
 - `dam-o-loan` (Đầm Ô Loan, Phú Yên): Đã thử `"O Loan" Phu Yen`, `"Đầm Ô Loan"`, `Category:O Loan lagoon` trên Commons và Pexels (không có ảnh từ 2020+).
 - `chua-long-son` (Chùa Long Sơn, Nha Trang): Đã thử `"Long Son Pagoda"`, `"Long Son" Nha Trang`, `Category:Long Son Pagoda` trên Commons và Pexels (không có ảnh toàn cảnh từ 2020+ xác minh đúng Chùa Long Sơn Nha Trang).
 - `vien-hai-duong-hoc` (Viện Hải dương học, Nha Trang): Đã thử `"Institute of Oceanography" Nha Trang`, `"Viện Hải dương học"`, `Category:Museums in Nha Trang` trên Commons và Pexels (không có ảnh toàn cảnh từ 2020+).
+- `bao-tang-dak-lak` (Bảo tàng Đắk Lắk, Tây Nguyên): Đã thử `"Dak Lak Museum"`, `"Bảo tàng Đắk Lắk"`, `Category:Museums in Dak Lak` trên Commons và Pexels (không có ảnh toàn cảnh từ 2020+).
+- `doi-hong-mui-ne` (Đồi Hồng Mũi Né, Phan Thiết): Đã thử `"Mui Ne" "Red Sand"`, `"Mui Ne" dunes`, `Category:Mui Ne sand dunes` trên Commons và Pexels (không dùng trùng lại ảnh `RB 20231118 Mui Ne Vietnam 126.jpg` đã chọn cho `doi-cat-bay`; các ảnh đồi cát khác từ 2020+ trên Pexels có xe Jeep chạy là khu vực Bàu Trắng).
+- `hon-rom` (Bãi biển Hòn Rơm, Phan Thiết): Đã thử `"Hon Rom" Mui Ne`, `"Hòn Rơm"`, `Category:Mũi Né beaches` trên Commons và Pexels (không có ảnh ngang từ 2020+ ghi rõ đúng Hòn Rơm).
+- `rung-ngap-man-can-gio` (Rừng ngập mặn Cần Giờ, TP. HCM): Đã thử `"Can Gio" Vietnam`, `"Cần Giờ"`, `Category:Cần Giờ Biosphere Reserve` trên Commons và Pexels (không có ảnh toàn cảnh rừng ngập mặn từ 2020+).
+- `vuon-co-bang-lang` (Vườn cò Bằng Lăng, Cần Thơ): Đã thử `"Bang Lang Stork"`, `"Vườn cò Bằng Lăng"` trên Commons và Pexels (không có ảnh từ 2020+).
+- `thien-vien-truc-lam-phuong-nam` (Thiền viện Trúc Lâm Phương Nam, Cần Thơ): Đã thử `"Truc Lam Phuong Nam"`, `Category:Trúc Lâm Phương Nam Monastery` trên Commons và Pexels (không có ảnh từ 2020+).
+- `con-tan-phong` (Cồn Tân Phong, Mỹ Tho / Tiền Giang): Đã thử `"Tan Phong Islet"`, `"Cồn Tân Phong"`, `Category:Cai Lay District` trên Commons và Pexels (không có ảnh từ 2020+).
+- `lang-cham-chau-phong` (Làng Chăm Châu Phong, An Giang): Đã thử `"Chau Phong"`, `"Jamiul Azhar Mosque"`, `Category:Jamiul Azhar Mosque` trên Commons và Pexels (không có ảnh từ 2020+).
+- `chua-tay-an` (Chùa Tây An, An Giang): Đã thử `"Tay An Pagoda"`, `Category:Tay An Pagoda` trên Commons và Pexels (ảnh chụp năm 2023 trên Commons bị dính chữ ký/logo góc ảnh nên loại).
+- `doi-tuc-dup` (Đồi Tức Dụp, An Giang): Đã thử `"Tuc Dup"`, `"Đồi Tức Dụp"`, `Category:Tri Ton District` trên Commons và Pexels (không có ảnh từ 2020+).
+- `lang-chai-ham-ninh` (Làng chài Hàm Ninh, Phú Quốc): Đã thử `"Ham Ninh" Phu Quoc`, `"Làng chài Hàm Ninh"` trên Commons và Pexels (ảnh Pexels `35979708` chỉ ghi Phú Quốc và nền có cụm nhà cao tầng giống An Thới, không xác minh đúng cầu cảng Hàm Ninh nên loại).
+- `nha-tu-phu-quoc` (Nhà tù Phú Quốc, Phú Quốc): Đã thử `"Phu Quoc" prison`, `Category:Phu Quoc Prison` trên Commons và Pexels (ảnh trên Commons năm 2024 là ảnh tư liệu lịch sử cũ, không phải ảnh chụp thực tế từ 2020+).
+- `vuon-quoc-gia-phu-quoc` (Vườn quốc gia Phú Quốc, Phú Quốc): Đã thử `"Phu Quoc" "National Park"`, `Category:Phu Quoc National Park` trên Commons và Pexels (không có ảnh từ 2020+).
+- `mieu-ba-phi-yen` (Miếu Bà Phi Yến, Côn Đảo): Đã thử `"Phi Yen Temple"`, `"Miếu Bà Phi Yến"`, `Category:Côn Đảo` trên Commons và Pexels (không có ảnh từ 2020+).
+- `van-mieu-tran-bien` (Văn Miếu Trấn Biên, Đồng Nai): Đã thử `"Tran Bien"`, `"Văn Miếu Trấn Biên"`, `Category:Temple of Literature, Trấn Biên` trên Commons và Pexels (không có ảnh từ 2020+).
+- `chua-dai-giac-cu-lao-pho` (Chùa Đại Giác Cù lao Phố, Đồng Nai): Đã thử `"Dai Giac Pagoda"`, `"Chùa Đại Giác"`, `Category:Pagodas in Dong Nai` trên Commons và Pexels (không có ảnh từ 2020+).
+- `nha-tu-hoa-lo` (Di tích Nhà tù Hỏa Lò, Hà Nội): Đã thử `"Hoa Lo" Hanoi`, `Category:Hanoi Hilton` trên Commons và Pexels (ảnh 2020 trên Commons chỉ chụp cận cảnh song sắt, bảng chữ hoặc phù điêu; ảnh Pexels `36776777` chỉ là biển tên phố, không có ảnh toàn cảnh di tích từ 2020+).
+- `phja-oac` (Vườn quốc gia Phja Oắc - Phja Đén, Cao Bằng): Đã thử `"Phja Oac"`, `"Phja Oắc"` trên Commons và Pexels (không có ảnh từ 2020+).
+- `hang-en` (Hang Én, Phong Nha): Đã thử `"Hang En" Vietnam`, `Category:En Cave` trên Commons và Pexels (không có ảnh từ 2020+ đạt giấy phép mở).
+- `hon-kho` (Đảo Hòn Khô, Quy Nhơn): Đã thử `"Hon Kho" Quy Nhon`, `"Hòn Khô"`, `Category:Quy Nhon` trên Commons và Pexels (không có ảnh từ 2020+).
+- `vuon-quoc-gia-yok-don` (Vườn quốc gia Yok Đôn, Tây Nguyên): Đã thử `"Yok Don" Vietnam`, `Category:Yok Don National Park` trên Commons và Pexels (không có ảnh từ 2020+).
+- `cho-noi-phong-dien` (Chợ nổi Phong Điền, Cần Thơ): Đã thử `"Phong Dien" floating market`, `"Phong Dien" "Can Tho"` trên Commons và Pexels (không có ảnh từ 2020+).
+- `lang-thoai-ngoc-hau` (Lăng Thoại Ngọc Hầu, An Giang): Đã thử `"Thoai Ngoc Hau"`, `"Lăng Thoại Ngọc Hầu"`, `Category:Mount Sam` trên Commons và Pexels (không có ảnh từ 2020+).
+- `cho-xom-luoi` (Chợ hải sản Xóm Lưới, Vũng Tàu): Đã thử `"Xom Luoi"`, `"Vung Tau" market` trên Commons và Pexels (không có ảnh toàn cảnh chợ từ 2020+ ghi rõ đúng Xóm Lưới).
+- `aqua-adventure` (Aqua Adventure, Phú Quốc): Đã thử `"Aqua Adventure"`, `"Hon Thom"` trên Commons và Pexels (không có ảnh giấy phép mở từ 2020+ ghi rõ đúng công viên nước).
+- `bao-tang-the-gioi-ca-phe` (Bảo tàng Thế giới Cà phê, Tây Nguyên): Đã thử `"Coffee Museum" Vietnam`, `"World Coffee Museum"`, `"Buon Ma Thuot" coffee` trên Commons và Pexels (không có ảnh toàn cảnh kiến trúc bảo tàng từ 2020+).
+- `san-chim-vam-ho` (Sân chim Vàm Hồ, Bến Tre): Đã thử `"Vam Ho"`, `"Sân chim Vàm Hồ"` trên Commons và Pexels (không có ảnh từ 2020+).

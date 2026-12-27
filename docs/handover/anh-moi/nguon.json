@@ -416,5 +416,38 @@
     "noiGhiTrenTrang": "Nha Trang Cathedral (Cathedral of Christ the King)",
     "chacDungNoi": true,
     "ghiChu": "Góc rộng Nhà thờ Núi Nha Trang nhìn xuống toàn cảnh phố biển và dãy núi phía xa"
+  },
+  {
+    "id": "vuon-quoc-gia-con-dao",
+    "file": "vuon-quoc-gia-con-dao.jpg",
+    "trang": "https://commons.wikimedia.org/wiki/File:Mui_Ca_Map_nhin_ra_Hon_Ba_(morning).jpg",
+    "tacGia": "Terminalwlyonline",
+    "giayPhep": "CC BY 4.0",
+    "ngayChup": "2024-03-11",
+    "noiGhiTrenTrang": "Mui Ca Map nhin ra Hon Ba, Côn Đảo",
+    "chacDungNoi": true,
+    "ghiChu": "Toàn cảnh Mũi Cá Mập nhìn ra đảo Hòn Bà và núi rừng thuộc quần đảo, Vườn quốc gia Côn Đảo"
+  },
+  {
+    "id": "vuon-quoc-gia-cuc-phuong",
+    "file": "vuon-quoc-gia-cuc-phuong.jpg",
+    "trang": "https://www.pexels.com/photo/lush-green-canopy-of-cuc-phuong-forest-38060736/",
+    "tacGia": "Tiến Đạt Lê",
+    "giayPhep": "Pexels License",
+    "ngayChup": "2026-06-08",
+    "noiGhiTrenTrang": "Cuc Phuong, Ninh Binh, Vietnam",
+    "chacDungNoi": true,
+    "ghiChu": "Góc ngước rộng tán rừng nguyên sinh Vườn quốc gia Cúc Phương đón nắng"
+  },
+  {
+    "id": "vuon-quoc-gia-bach-ma",
+    "file": "vuon-quoc-gia-bach-ma.jpg",
+    "trang": "https://commons.wikimedia.org/wiki/File:Bach_Ma_Natinal_Park_Franse_villa.jpg",
+    "tacGia": "Andre Hospers",
+    "giayPhep": "CC BY 4.0",
+    "ngayChup": "2025-03-03",
+    "noiGhiTrenTrang": "Bach Ma National Park, Vietnam",
+    "chacDungNoi": true,
+    "ghiChu": "Toàn cảnh biệt thự Pháp cổ giữa rừng núi Vườn quốc gia Bạch Mã"
   }
 ]
