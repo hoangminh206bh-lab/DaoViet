@@ -1,4 +1,14 @@
-# Những nơi chưa có ảnh đạt yêu cầu
+# Lượt 2 · Ba nơi chưa có ảnh để nộp
+
+- `cho-xom-luoi` — Đã tìm tên chợ và chợ hải sản Vũng Tàu trên Commons, Flickr, Pexels, Unsplash. [Pexels 35621429](https://www.pexels.com/photo/fish-market-in-vung-tau-vietnam-with-workers-35621429/) và [ảnh của Ha Viet](https://unsplash.com/photos/a-woman-prepares-fish-at-a-market-stall-x6Vi7eJkEJw) chỉ ghi Vũng Tàu. Không thấy biển tên hoặc thông tin xác nhận đúng chợ Xóm Lưới.
+- `aqua-adventure` — Đã tìm Aqua Adventure, Sun World Vung Tau, Sunworld Vung Tau và công viên nước Vũng Tàu trên bốn kho. Ảnh trùng tên trên Commons là đường trò chơi ở Batam. Không xác nhận được toàn cảnh công viên ở Vũng Tàu, đã loại kết quả Hòn Thơm.
+- `cho-tinh-khau-vai` — Đã tìm Khâu Vai, Khau Vai, KhauVai và tên chợ trên bốn kho. [Ảnh chợ ở Hà Giang](https://www.pexels.com/photo/person-sitting-on-table-on-street-market-in-bazaar-19126488/) thiếu căn cứ định vị tại Khâu Vai. [Ảnh đúng chợ trên Commons](https://commons.wikimedia.org/wiki/File:Chợ_tình_Khau_Vai.jpg) là ảnh cũ trên web có nhiều người trong khung.
+
+---
+
+## Lịch sử lượt 1 theo tiêu chuẩn cũ
+
+Danh sách dưới đây ghi lại lần rà trước. Xem [nguồn lượt 2](nguon-2.json) để biết các ảnh đã bổ sung sau khi nới tiêu chuẩn.
 
 - `san-chim-vam-ho` — Đã thử tên ngoại ngữ trên Commons, bài về Ba Tri và Bến Tre, Flickr, Pexels và Unsplash. Chưa thấy cảnh rừng ven sông có chim được xác nhận ở Vàm Hồ.
 - `nha-tho-da-phat-diem` — Tìm bằng tiếng Pháp trên Commons và xem ảnh trong các bài ngoại ngữ chỉ thấy ảnh cũ hoặc thiếu ngày chụp. [Ảnh của risastla](https://www.flickr.com/photos/risastla/55319399800/) chỉ rộng 1529 px. [Video gắn thẻ Phat Diem](https://www.pexels.com/video/brvt-vi-t-nam-25903786/) ghi BRVT, hình nhà thờ hai tháp khác Phương Đình.

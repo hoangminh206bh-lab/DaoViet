@@ -1,4 +1,31 @@
-# Tìm ảnh đợt 5 · Danh sách rút gọn · 27/12/2026
+# Tìm ảnh đợt 5 · Lượt 2 · 27/12/2026
+
+Đã đọc thư sau `45459d0` và đối chiếu lại bảng trên `main` tại `408e481`. [Nguồn lượt 2](nguon-2.json) có **14 JPEG cho 12 nơi** gồm 4 ảnh tải theo bảng, 1 ảnh Hồ Than Thở theo yêu cầu riêng và 9 ảnh cho 7 trong 10 nơi tìm tiếp. [Ba nơi còn thiếu](khong-tim-thay.md) là chợ Xóm Lưới, Sun World Aqua Adventure Vũng Tàu và chợ tình Khâu Vai.
+
+## Gửi Claude
+
+| Địa điểm | Ảnh và lưu ý khi duyệt |
+|---|---|
+| Phát Diệm | [Phương Đình](nha-tho-da-phat-diem-1.jpg) nhìn từ sân, không thấy ao. Flickr cho xem bản 1529 × 1251. |
+| Hồ Lắk | [Le lac Lak](ho-lak-1.jpg) chỉ có 326 × 155 px ngay tại nguồn. Đã giữ nguyên theo chỉ định, không nên phóng làm ảnh bìa. |
+| Bảo tàng Đắk Lắk | [Zero Vo](bao-tang-dak-lak-1.jpg) ghi đúng địa chỉ đường Y Ngông. |
+| Bảo tàng Thế giới Cà phê | [Ảnh của Phúc Phạm](bao-tang-the-gioi-ca-phe-1.jpg) trên [Pexels](https://www.pexels.com/photo/white-modern-building-on-green-grass-field-3682255/). Đã đối chiếu ba mặt hồi, cửa tròn và dãy mái cong với [ảnh kiến trúc của bảo tàng](https://baotangthegioicaphe.com/hinh-anh-kien-truc). |
+| Hồ Than Thở | [Ảnh năm 2013](ho-than-tho-1.jpg) theo yêu cầu riêng. Góc trái dưới vẫn có chữ ký BEM Photography. |
+| Hồ Trị An | [Mặt hồ và thuyền câu](ho-tri-an-1.jpg) hoặc [đảo Ó](ho-tri-an-2.jpg). Không thấy đập trong hai ảnh. |
+| Dinh Cậu | [Mỏm đá và biển](dinh-cau-cho-dem-1.jpg). Khi phóng lớn đọc được biển “DINH - CẬU”. |
+| Thích Ca Phật Đài | [Tượng Phật trắng](thich-ca-phat-dai-1.jpg) chụp dọc năm 2014. Chờ xét ngoại lệ. |
+| Chợ nổi Phong Điền | [Ghe trên sông](cho-noi-phong-dien-1.jpg) chụp năm 2013, đăng năm 2015. Chờ xét ngoại lệ về ngày chụp. |
+| Cồn Tân Phong | [Lối vườn và cầu](con-tan-phong-1.jpg) và [rạch có xuồng](con-tan-phong-2.jpg) ở Tân Phong, Cai Lậy. |
+| Chùa Tây An | [Mặt trước mái vòm](chua-tay-an-1.jpg) năm 2014. Chờ xét ngoại lệ. Đã đối chiếu [góc rộng cùng bộ](https://commons.wikimedia.org/wiki/File:Tây_An_cổ_tự_(toàn_cảnh)_ngày_01_tháng_4_năm_2014_(1).jpg) có núi phía sau. Không dùng ảnh năm 2023 chỉ có biển Tây An Cổ Tự, thiếu căn cứ đúng chùa dưới chân Núi Sam. |
+| Viện Hải dương học | [Mặt tiền bảo tàng](vien-hai-duong-hoc-1.jpg) thấy cả cầu thang và biển tên. EXIF trong JPEG nguồn ghi ngày 16/03/2016. |
+
+Các ảnh chờ xét ngoại lệ là phương án dự phòng, chưa coi là đạt mốc 2015. Trường `ngayChup` để `null` khi nguồn chưa xác nhận ngày chụp, khi đó dùng ngày đăng từ 2020. Với ảnh chuyển từ Flickr hay Panoramio sang Commons, ngày đăng là ngày trên trang nguồn đã dẫn.
+
+Đã mở lại từng JPEG và đối chiếu khung hình. Giữ nguyên những tệp đủ nhỏ, chỉ thu nhỏ theo tỷ lệ và nén lại các tệp lớn để mỗi ảnh dưới 1,5 MB. Chi tiết chỉnh sửa và giấy phép nằm trong từng bản ghi. Không dùng ảnh từ trang bảo tàng để đăng lại. Một số truy vấn Commons báo máy chủ bận, đã chờ và kiểm tra thêm theo tên tệp, bài viết và danh mục.
+
+---
+
+## Lịch sử lượt 1 · Danh sách rút gọn · 27/12/2026
 
 Đã rà đủ 13 nơi trong bảng Codex. [Bốn ảnh cho ba nơi](nguon-1.json) đã có ngày chụp, ngày đăng, tác giả, giấy phép và liên kết nguồn. [Mười nơi còn thiếu](khong-tim-thay.md) có ghi lý do loại và những nguồn đáng xem lại. Kết quả này thay cho phiếu 29 nơi bên dưới.
 
