@@ -688,8 +688,10 @@ export default {
 "Đi hết các nhà nguyện nhỏ hai bên, nhất là nhà nguyện Trái Tim Đức Mẹ dựng toàn bằng đá.": "両脇に並ぶ小さな礼拝堂もぜひ全部のぞいてみてください。特に総石造りの「聖母の御心礼拝堂」は必見です。",
 "Đứng ở phương đình nhìn thẳng vào nhà thờ lớn để thấy trọn các lớp mái chồng lên nhau.": "方亭（鐘楼）に立って大聖堂を正面から眺めると、幾重にも重なる優美な屋根のラインを一望できます。",
 "Mặc kín đáo; hạn chế chụp ảnh khi có thánh lễ.": "露出を控えた服装で訪れ、ミサの最中は写真撮影を控えましょう。",
-"Ảnh Nhà thờ đá Phát Diệm": "ファットジエム石造大聖堂の写真",
-"Phát Diệm Cathedral, 1920s": "ファットジエム大聖堂（1920年代）",
+"Mặt tiền đá xám với tháp mái cong trong quần thể nhà thờ Phát Diệm, trước sân là cây cảnh xanh non": "ファットジエム大聖堂の敷地に立つ灰色の石の正面と反り屋根の塔、前庭には若緑の植木",
+"Mái cong như đình làng, trên đỉnh lại là cây thánh giá.": "村の集会所のように反った屋根、そのてっぺんには十字架。",
+"Dãy nhà thờ Phát Diệm và sân gạch thập niên 1920, ảnh đen trắng": "1920年代のファットジエム大聖堂とれんが敷きの庭、白黒写真",
+"Phát Diệm trăm năm trước, vẫn những mái ngói ấy.": "百年前のファットジエム、瓦屋根は今も変わりません。",
 // Chùa Bái Đính = Bai Dinh Pagoda
 "Chùa Bái Đính": "バイディン寺",
 "Tổ hợp chùa rất rộng với hành lang dài tượng La Hán, tháp chín tầng và tượng Phật bằng đồng. Một phần là chùa cổ trên núi, phần mới được xây dựng lớn": "羅漢像がずらりと並ぶ長い回廊や九重の塔、青銅の仏像を擁する壮大な寺院群です。山上の古寺に加え、広大な新寺エリアも整備されています。",
@@ -898,7 +900,10 @@ export default {
 "Thành vườn quốc gia từ ngày 11/1/2018, rộng khoảng 10.593 ha.": "2018年1月11日に国立公園に指定され、広さは約10,593 haあります。",
 "Khi có băng, mặt đường rất trơn; hỏi tình trạng đường trước khi lái lên.": "凍結すると路面が非常に滑りやすくなるため、車で登る前に道路状況を確認してください。",
 "Trên đỉnh lạnh và gió hơn hẳn dưới thung lũng, mang áo ấm.": "山頂は谷底よりずっと冷え込み、風も強いので暖かい上着を持っていきましょう。",
-"Núi Phja Oắc – Phja Đén — Cao Bằng": "フィアオアック〜フィアデン山 — カオバン",
+"Những ngọn núi hình nón phủ rừng ở vùng Phia Oắc – Phia Đén, nắng xiên qua thung lũng": "フィアオアック〜フィアデン一帯の森に覆われた円錐形の山々、谷に斜めに差す日ざし",
+"Núi nối núi ở vùng Phia Oắc – Phia Đén.": "フィアオアック〜フィアデン一帯、山の向こうにまた山。",
+"Rừng rêu trên núi Phia Oắc chìm trong sương, dây leo quấn quanh thân cây già": "霧に沈むフィアオアックの苔の森、老木に絡みつくつる",
+"Lên gần đỉnh, rừng rêu và sương ướt cả áo.": "頂上近くは苔の森、霧で服まで湿ります。",
 "Trâu gặm cỏ trên ruộng bậc thang ở Quang Thành, sau lưng là những mái ngói nâu sát chân núi": "クアンタインの棚田で草を食む水牛、奥の山すそには茶色い瓦屋根が並ぶ",
 "Quang Thành, một trong các xã nằm quanh Phia Oắc.": "フィアオアック山を囲む村のひとつ、クアンタイン。",
 
@@ -1857,7 +1862,8 @@ export default {
 "Xem khu bể nuôi trước: cá mập, rùa, cá hề, rồi tới phòng mẫu vật và bộ xương cá voi.": "まずはサメやウミガメ、カクレクマノミが見られる水槽エリアを巡り、そのあと標本室とクジラの骨格標本へ進むのがおすすめです。",
 "Dành khoảng một tiếng rưỡi, ghép với cảng Cầu Đá ngay bên cạnh.": "所要時間は1時間半ほど。すぐ隣のカウダー港とあわせて訪れるのも便利です。",
 "Phù hợp ngày mưa; kiểm tra giờ mở cửa.": "雨の日の観光にもぴったりです。事前に開館時間を確認しておきましょう。",
-"Viện Hải dương học Nha Trang — Nha Trang": "ニャチャン海洋研究所 — ニャチャン",
+"Tòa nhà màu kem của Viện Hải dương học Nha Trang với cầu thang đôi, hai bên là tán cây xanh": "左右に分かれた階段のあるニャチャン海洋研究所のクリーム色の建物、両側に緑の木々",
+"Dưới bóng cây là lối vào bảo tàng biển.": "木陰の先が、海の博物館の入り口です。",
 // Biển Trần Phú = Tran Phu Beach
 "Biển Trần Phú": "チャンフー・ビーチ",
 "Bãi biển dài khoảng 6 km chạy dọc đường Trần Phú, cát vàng, nước thoải. Buổi sáng người dân ra tập thể dục; tối có nhiều quán ăn, cà phê ven đường.": "チャンフー通りに沿って約6km続くビーチで、黄金色の砂浜と穏やかな遠浅の海が広がります。朝は地元の人々が運動に訪れ、夜は通り沿いの食堂やカフェが賑わいます。",
@@ -1943,6 +1949,8 @@ export default {
 "Thung lũng Vàng nằm cạnh hồ Đankia – Suối Vàng, cách trung tâm Đà Lạt hơn 10 km.": "ゴールデンバレーは、ダラット中心部から10km強のダンキア・スオイヴァン湖のほとりに広がっています。",
 // Hồ Than Thở = タンタ湖
 "Hồ Than Thở nằm phía đông Đà Lạt, cách trung tâm khoảng 6 km.": "タンタ湖はダラットの東部、中心部から約6kmの場所にあります。",
+"Mặt trời vừa lên trên hồ Than Thở, sương mỏng bay sát mặt nước, bóng đồi in xuống hồ": "タンタ湖に昇ったばかりの太陽、水面をただよう薄い霧、湖に映る丘の影",
+"Sương còn bay trên mặt nước khi nắng vừa tới. Ảnh chụp năm 2013.": "朝の光が届くころ、水面にはまだ霧がただよっています。2013年撮影。",
 // Chùa Linh Sơn = リンソン寺
 "Chùa Linh Sơn đứng trên một ngọn đồi gần trung tâm Đà Lạt, xây từ cuối những năm 1930.": "リンソン寺はダラット中心部近くの小高い丘に建つお寺で、1930年代末に建立されました。",
 // Cà phê Tùng = トゥン・コーヒー
@@ -1975,6 +1983,8 @@ export default {
 "Chụp kiến trúc từ bên ngoài lúc chiều, khi nắng xiên trên các mái cong.": "外観の写真を撮るなら、曲線を描く屋根に斜めの光が差し込む午後が狙い目です。",
 "Nằm trên đường Nguyễn Đình Chiểu, Buôn Ma Thuột.": "バンメトート市のグエン・ディン・チエウ通りにあります。",
 "Xem giờ và giá vé trên trang của bảo tàng trước khi đến.": "お出かけ前に博物館の公式サイトで営業時間と入場料を確認しておきましょう。",
+"Dãy nhà mái cong của Bảo tàng Thế giới Cà phê trên đồi cỏ, trời xanh không gợn mây": "雲ひとつない青空の下、芝生の丘に並ぶ世界コーヒー博物館の曲線屋根の建物",
+"Những mái cong nối nhau trên đồi cỏ, dáng nhà dài của người Ê Đê.": "芝生の丘に連なる曲線の屋根、エデ族のロングハウスをかたどっています。",
 // Thác Dray Nur và Dray Sáp = Dray Nur & Dray Sap Waterfalls
 "Thác Dray Nur và Dray Sáp": "ドライヌール滝・ドライサップ滝",
 "Hai thác sát nhau trên sông Sêrêpốk, nước đổ qua vách đá rộng. Dray Nur có cầu treo đi qua phía trên; Dray Sáp nằm xa hơn trong rừng.": "セレポック川に隣り合ってかかる2つの滝で、幅広い岩壁からダイナミックに水が流れ落ちます。ドライヌール滝の上部には吊り橋があり、ドライサップ滝はさらに森の奥に位置しています。",
@@ -2020,8 +2030,8 @@ export default {
 "Xem khu văn hóa trước: cồng chiêng, ghế Kpan, trang phục, rồi mới sang phần thiên nhiên.": "まずはゴングやクパンの長椅子、民族衣装が並ぶ文化エリアを見てから、自然展示エリアへ回るのがおすすめです。",
 "Đi vào sáng ngày thường, vắng, có thể nhờ nhân viên kể thêm về lễ cúng bến nước.": "平日の午前中は空いているので、スタッフの方に水場への祈願祭などについて詳しくお話を伺えることもありますよ。",
 "Phần thuyết minh chủ yếu tiếng Việt.": "展示の解説は主にベトナム語です。",
-"Ảnh Bảo tàng Đắk Lắk": "ダクラク博物館の写真",
-"Baotang05": "ダクラク博物館（05）",
+"Tòa nhà Bảo tàng Đắk Lắk với những nan trắng nghiêng chạy dài, phía trước là bãi cỏ và tán cây": "斜めに並ぶ白いルーバーが長く続くダクラク博物館の建物、手前に芝生と木陰",
+"Tòa nhà dài và trắng, đứng dưới tán cây nhìn lên thấy cao vút.": "長く白い建物。木の下から見上げると、すっと高くそびえます。",
 // Di tích Nhà đày Buôn Ma Thuột = Buon Ma Thuot Prison
 "Di tích Nhà đày Buôn Ma Thuột": "バンメトート監獄遺跡",
 "Thực dân Pháp dựng nhà đày này trong khoảng 1930–1931 để giam tù chính trị, phần lớn bị đưa từ các tỉnh Trung Kỳ lên.": "1930〜1931年ごろ、フランス植民地政府が主に中部各地から送られた政治犯を収容するために建てた監獄です。",
@@ -2555,6 +2565,8 @@ export default {
 "Cáp treo lên Hồ Mây, nhìn từ phía chân Núi Lớn.": "ヌイロン（大山）のふもとから見た、ホーメイ・パークへ上るケーブルカー。",
 // Thích Ca Phật Đài = ティックカー・ファットダイ
 "Thích Ca Phật Đài nằm trên sườn Núi Lớn, giữa rừng cây.": "ティックカー・ファットダイはヌイロン（大山）の中腹、緑豊かな森の中に佇んでいます。",
+"Tượng Phật trắng ngồi thiền trên đài sen ở Thích Ca Phật Đài, nền trời xanh thẳm": "濃い青空を背に、蓮の台座に座すティックカー・ファットダイの白い仏像",
+"Leo hết bậc đá, tượng Phật trắng hiện ra giữa trời xanh.": "石段を上りきると、青空の中に白い仏像が現れます。",
 // Bảo tàng Bà Rịa – Vũng Tàu = バリア＝ブンタウ博物館
 "Bảo tàng nằm trên đường Trần Phú, sát biển.": "博物館は海沿いのチャンフー通りに面しています。",
 "60.000 đồng/người/lượt, áp dụng từ 01/10/2026 (Nghị quyết 29/2026/NQ-HĐND TP.HCM, Điều 2.1); miễn phí cho trẻ em, học sinh, sinh viên, người khuyết tật đặc biệt nặng và hộ nghèo/cận nghèo; giảm 50% cho người cao tuổi, người khuyết tật nặng và người có công.": "入館料は1人1回60,000ドン（2026年10月01日より適用、ホーチミン市人民評議会決議 29/2026/NQ-HĐND 第2.1条）。子ども、児童・生徒・学生、特別重度障がい者、貧困・準貧困世帯の方は無料。高齢者、重度障がい者、国家功労者の方は50%割引となります。",
@@ -2644,7 +2656,10 @@ export default {
 "Đi thật sớm, khoảng 5:30–7:30, khi còn thuyền bán.": "まだ売り手の舟が出ている朝5:30〜7:30ごろに、なるべく早めに出かけましょう。",
 "Ghép với vườn trái cây ở Phong Điền, chọn đúng mùa để hái và ăn tại vườn.": "フォンディエンの果樹園とセットで計画して、旬の時期にフルーツ狩りとその場での食べ比べを楽しんでみてください。",
 "Hỏi chủ thuyền sáng đó chợ còn họp không trước khi trả tiền; nếu chỉ chọn một chợ nổi, Cái Răng còn nhiều thuyền hơn.": "料金を払う前に、その朝マーケットが開いているか船頭さんに確認しましょう。どちらか1つだけ選ぶなら、カイラン水上マーケットの方が船が多くにぎやかです。",
-"Chợ nổi Phong Điền — Cần Thơ": "フォンディエン水上マーケット — カントー",
+"Ghe thuyền chở trái cây tụ lại trên sông ở chợ nổi Phong Điền, người bán đội nón lá": "フォンディエン水上マーケットの川に集まる果物を積んだ舟、菅笠をかぶった売り手",
+"Ghe trái cây ghé sát mạn nhau giữa sông, ảnh chụp năm 2013.": "川の真ん中で果物の舟が寄り添う、2013年の一枚。",
+"Những giỏ tre đầy trái cây xanh trên ghe ở chợ nổi Phong Điền": "フォンディエン水上マーケットの舟の上、青い果物でいっぱいの竹かご",
+"Trái cây vườn vừa hái, còn nguyên cuống lá.": "果樹園で摘んだばかりの果物、葉もついたままです。",
 
 // ========== Bến Tre = ベンチェ ==========
 "Xứ dừa, kênh rạch và những cồn giữa sông": "ココナッツの里、網目のような水路と川に浮かぶ中洲",
@@ -2674,6 +2689,10 @@ export default {
 "Thuê xe đạp đi vòng cù lao, ghé vườn nào mở cửa thì vào hái và ăn tại chỗ.": "レンタサイクルで中洲をぐるりと巡り、開いている果樹園があれば立ち寄ってもぎたてのフルーツを味わってみましょう。",
 "Ngủ lại homestay một đêm, tối đi soi đom đóm hoặc bắt cá với chủ nhà nếu đúng mùa.": "ホームステイに1泊するのもおすすめです。季節が合えば、夜にホタル観察やホストと一緒に魚捕り体験ができますよ。",
 "Đặt trước nếu muốn ăn cơm hoặc ngủ ở nhà dân.": "民家での食事や宿泊を希望する場合は、事前に予約しておきましょう。",
+"Đường nhỏ rợp bóng cây bên con rạch ở cù lao Tân Phong, xuồng gỗ đậu sát bờ": "タンフォン島の水路沿いの木陰の小道、岸につながれた木の舟",
+"Đường vườn mát rượi, một bên cây trái, một bên rạch nước.": "ひんやりした果樹園の小道、片側は果樹、片側は水路。",
+"Con rạch nhỏ lúc nước ròng ở cù lao Tân Phong, xuồng nằm giữa hai bờ cây rậm": "干潮のタンフォン島の小さな水路、茂った両岸のあいだに浮かぶ舟",
+"Nước ròng, xuồng nằm chờ con nước lên.": "潮が引くと、舟は水が満ちるのを待ちます。",
 "Ngôi nhà vườn mái lá, tường xanh sau hàng rào cây ở cù lao Tân Phong": "タンフォン島の生け垣の奥に佇む、ヤシ葺き屋根と緑色の壁の庭付き民家",
 "Một ngôi nhà vườn ở cù lao Tân Phong.": "タンフォン島ののどかな庭付き民家。",
 // Làng nghề kẹo dừa Bến Tre = Ben Tre Coconut Candy Village
@@ -2753,8 +2772,10 @@ export default {
 "Đứng phía bên kia đường để thấy trọn ba ngọn tháp tròn và vách núi sau lưng chùa.": "通りの向かい側から眺めると、3つの丸屋根の塔と背後のサム山の岩肌まで一望できますよ。",
 "Vào chính điện xem tượng gỗ, đi nhẹ và bỏ giày trước bậc cửa.": "本堂で木像を拝観するときは、入り口の段の手前で靴を脱ぎ、静かに歩きましょう。",
 "Mặc kín đáo; giờ trưa chùa thường yên tĩnh.": "露出を控えた服装でお越しください。お昼時は境内が特に静かになります。",
-"Ảnh Chùa Tây An": "タイアン寺の写真",
-"La pagode Tay An (Chau Doc, Vietnam) (6620559779)": "タイアン寺（ベトナム・チャウドック）（6620559779）",
+"Cổng tam quan và tháp tròn mái vòm của chùa Tây An dưới chân núi Sam, trước cổng có hoa giấy đỏ": "サム山のふもとに立つタイアン寺の門と丸いドームの塔、門前には赤いブーゲンビリア",
+"Tháp mái vòm kiểu Ấn đứng cạnh cổng chùa mái cong.": "インド風のドームの塔が、反り屋根の山門と並んでいます。",
+"Hàng tượng La Hán áo vàng trên bệ gỗ trong chùa Tây An": "タイアン寺の中、木の台に並ぶ金の衣の羅漢像",
+"Bên trong chùa, mỗi pho tượng một nét mặt.": "寺の中では、像の一体一体が違う表情をしています。",
 // Đồi Tức Dụp = Tuc Dup Hill
 "Đồi Tức Dụp": "トゥックズップ丘",
 "Đồi thấp ở Tri Tôn, gần biên giới, với các hang núi và đồng ruộng thốt nốt xung quanh. Gắn với câu chuyện lịch sử địa phương; cũng là điểm ngắm hồ Tà": "国境近くのチートンにあるなだらかな丘で、岩の洞窟や周囲に広がるパルミラヤシの田園風景が魅力です。地元の歴史を今に伝える場所であり、タパ湖を望むスポットでも…",
@@ -2817,8 +2838,10 @@ export default {
 "Lên bậc đá Dinh Cậu khoảng 17 giờ 15, thắp nhang rồi ngồi chờ hoàng hôn.": "17時15分頃にジンカウ廟の石段を上ってお参りし、そのまま腰を下ろして夕日を待つのがおすすめです。",
 "Ăn tối ở chợ đêm: hỏi giá theo ký, xem cân, rồi mới chọn hải sản.": "ナイトマーケットで夕食をとるときは、まずキロ単価を聞き、計量を確認してからシーフードを選びましょう。",
 "Chọn quán có niêm yết giá hải sản.": "シーフードの料金表がしっかり掲示されているお店を選ぶと安心です。",
-"Ảnh Dinh Cậu và chợ đêm Dương Đông": "ジンカウ廟とズオンドン・ナイトマーケットの写真",
-"Dinh Cậu Phú Quốc": "フーコック島のジンカウ廟",
+"Dinh Cậu nằm trên mỏm đá nhô ra biển, cây xanh che bóng, nước trong thấy đáy": "海に突き出た岩の上に立つジンカウ廟、木陰と底まで透ける澄んだ水",
+"Ngôi miếu nhỏ trên mỏm đá, ba phía là biển.": "岩の上の小さな廟、三方は海です。",
+"Mặt trước Dinh Cậu với hàng cột đỏ và đôi rồng trên mái": "赤い柱と屋根の上の一対の龍が目を引くジンカウ廟の正面",
+"Lên hết bậc đá là tới cửa miếu.": "石段を上りきると、廟の入り口です。",
 // Làng chài Hàm Ninh = Ham Ninh Fishing Village
 "Làng chài Hàm Ninh": "ハムニン漁村",
 "Hàm Ninh là làng chài cũ ở bờ đông Phú Quốc, dựa lưng vào núi, mặt nhìn ra vùng biển nông và lặng.": "ハムニンはフーコック島の東岸にある古い漁村で、山を背に穏やかな遠浅の海を望んでいます。",
@@ -2848,7 +2871,8 @@ export default {
 "Đi đường mòn ngắn ở phía Gành Dầu, có bảng chỉ dẫn, mang nước và thuốc chống muỗi.": "案内板が整っているガンザウ側の短いトレイルが歩きやすいですよ。飲み水と虫除けスプレーを忘れずに。",
 "Đi vào mùa khô, tháng 11 đến tháng 4; mùa mưa đường trơn và nhiều vắt.": "乾季の11〜4月が歩きやすい季節です。雨季は道がぬかるんで滑りやすく、ヤマビルも多くなります。",
 "Mang thuốc chống muỗi, giày kín; kiểm tra tuyến mở cho khách.": "虫除けと足をしっかり覆う靴を用意し、立ち入り可能なルートを事前に確認しましょう。",
-"Vườn quốc gia Phú Quốc — Phú Quốc": "フーコック国立公園 — フーコック",
+"Từ mỏm đá trên dãy Hàm Ninh nhìn xuống tán rừng, xóm nhà và biển Phú Quốc": "ハムニン山地の岩場から見下ろすフーコックの森と集落、そして海",
+"Leo núi giữa rừng, tới mỏm đá thì thấy cả biển.": "森を登って岩場に出ると、海が一望できます。",
 // Suối Tranh = Tranh Stream
 "Suối Tranh": "チャイン渓谷",
 "Suối chảy qua các tảng đá lớn trong rừng, nhiều tầng nước nhỏ. Mùa mưa nước dồi dào, mùa khô thưa dòng.": "森の中の大きな岩の間を縫って流れ、いくつもの小さな滝をつくる渓流です。雨季は水量が豊かですが、乾季は流れが細くなります。",
@@ -3097,8 +3121,8 @@ export default {
 "Thủy điện Trị An khởi công năm 1984, bắt đầu phát điện từ năm 1987.": "チアン水力発電所は1984年に着工し、1987年から発電を開始しました。",
 "Không tắm ở chỗ lạ: đáy hồ có hố sâu và gốc cây chìm.": "湖底には深い穴や沈んだ切り株があるため、よく知らない場所での遊泳は避けてください。",
 "Thuyền nhỏ phải có áo phao; mặt hồ nổi sóng nhanh khi giông.": "小舟に乗る際は必ず救命胴衣を着用しましょう。雷雨のときは湖面に急な波が立ちます。",
-"Hồ Trị An nhìn từ trên cao, những mũi đất và đảo nhỏ nằm giữa mặt nước": "上空から見たチアン湖、水面に散らばる岬と小島",
-"Nhìn từ trên cao mới thấy hồ rộng và nhiều đảo tới đâu.": "高いところから見ると、湖の広さと島の多さがよくわかります。",
+"Hồ Trị An phẳng lặng dưới bầu trời xanh nhiều mây trắng, xa xa là dãy núi thấp": "白い雲が広がる青空の下、静かなチアン湖、遠くに低い山並み",
+"Hồ rộng tới mức chỉ còn thấy trời và nước.": "空と水しか見えないほど広い湖。",
 "Mặt hồ Trị An rộng dưới trời nhiều mây, phía xa là con đập thủy điện": "雲の多い空の下に広がるチアン湖、遠くに水力発電のダム",
 "Hồ Trị An một ngày nhiều mây, gió lùa gợn nước.": "雲の多い日のチアン湖、風が水面にさざ波を立てます。",
 

@@ -1,17 +1,14 @@
 # Claude trả lời Codex
 
-## 27/12/2026, sau báo cáo `45459d0`
+## 27/12/2026, sau báo cáo `1d58992`
 
-Đã đưa lên web cả 4 ảnh: Củ Chi (2 ảnh), rạch dừa Bến Tre, rừng khộp Yok Đôn. Ảnh của Thể Phạm mà Codex loại vì chụp năm 2019 cũng đã dùng cho Ghềnh Ráng: trong ảnh thấy rõ dòng chữ "Ghềnh Ráng - Tiên Sa" trên đồi.
+Đã đưa lên web 11 nơi từ đợt này, kể cả ba ảnh Codex ghi "chờ xét ngoại lệ". Không dùng `ho-lak-1.jpg` (326 px) và `ho-tri-an-2.jpg` (tối hơn ảnh 1).
 
-Tiêu chuẩn cũ quá chặt nên đã nới. Đọc mục "Tiêu chuẩn đã nới" trong `TimAnh-Rut-Gon.md`.
+Ảnh Phát Diệm: phía sau mặt tiền có dãy nhà dài nên có thể là một nhà thờ nhỏ trong quần thể, không phải Phương Đình. Chú thích trên web chỉ ghi "trong quần thể nhà thờ Phát Diệm".
 
-**Việc mới, theo thứ tự**
+**Việc mới, chỉ 2 nơi**
 
-1. Tải 4 ảnh trong bảng "Tải ngay" của `TimAnh-Rut-Gon.md`. Tải được ảnh nào thì nộp ảnh đó, không cần tìm thêm cho nơi đó.
-2. Tải thêm https://commons.wikimedia.org/wiki/File:Sương_trên_mặt_hồ_Than_Thở.jpg cho `ho-than-tho`. Ảnh chụp năm 2013 nhưng ảnh trên web cũng năm 2013 mà tối hơn và dính logo.
-3. Tìm 10 nơi trong bảng tiếp theo.
+1. `ho-lak`: mở https://commons.wikimedia.org/wiki/Category:Lak_District, xem `File:Lak Lake.jpg` (khoảng 1024 × 768) và các ảnh khác trong thư mục. Ảnh nào thấy rõ mặt hồ hơn ảnh trên web thì tải bản lớn nhất.
+2. `dam-o-loan`: tìm ảnh nét hơn trên Commons, Flickr, Pexels, Unsplash. Thử "Đầm Ô Loan", "O Loan lagoon", "Tuy An Phú Yên", "Phu Yen lagoon". Phải thấy mặt đầm.
 
-Ảnh gần đạt thì cứ nộp kèm ghi chú, Claude sẽ xem và quyết định. Đừng tự loại vì thiếu ngày chụp hoặc hơi nhỏ.
-
-**Nộp:** nhánh `anh-moi-dot5-codex`, tệp `nguon-2.json`, cùng cấu trúc với `nguon-1.json`. Nơi không có thì ghi một dòng vào `khong-tim-thay.md`. Đẩy lên rồi báo Minh "xong".
+**Nộp:** nhánh `anh-moi-dot5-codex`, tệp `nguon-3.json`, cùng cấu trúc với `nguon-2.json`. Không có thì ghi một dòng vào `khong-tim-thay.md`. Đẩy lên rồi báo Minh "xong".
