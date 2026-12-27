@@ -595,7 +595,10 @@ export function initShell(opts = {}) {
     renderHeader();
     renderFooter();
     renderDock();
-    if (onLangChange) loadTexts(lang).then(onLangChange);
+    loadTexts(lang).then(() => {
+      renderDock();
+      if (onLangChange) onLangChange();
+    });
   });
 
   return { renderHeader, renderFooter, renderDock };

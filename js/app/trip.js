@@ -488,18 +488,22 @@ function renderPage() {
     }).catch(manual);
   });
 
+  const cleanTripUrl = () => {
+    const curLang = new URLSearchParams(location.search).get("lang");
+    history.replaceState(null, "", curLang ? `./chuyen-di.html?lang=${encodeURIComponent(curLang)}` : "./chuyen-di.html");
+  };
   const applyShared = root.querySelector("#tr-apply-shared");
   if (applyShared && sharedPreview) applyShared.addEventListener("click", () => {
     const sp = sharedPreview;
     sharedPreview = null;
-    history.replaceState(null, "", "./chuyen-di.html");
+    cleanTripUrl();
     if (sp.auto) applyAuto(sp.days);
     else replacePlan((p) => ({ ...p, people: sp.people, days: sp.days.map((items) => newDay(items)) }), t("plan.shared.apply") + " ✓");
   });
   const dismissShared = root.querySelector("#tr-dismiss-shared");
   if (dismissShared) dismissShared.addEventListener("click", () => {
     sharedPreview = null;
-    history.replaceState(null, "", "./chuyen-di.html");
+    cleanTripUrl();
     renderPage();
   });
 

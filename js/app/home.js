@@ -64,7 +64,7 @@ function resumeHtml(lang) {
 function renderHome() {
   if (scrollCleanup) { scrollCleanup(); scrollCleanup = null; }
   const lang = langStore.get();
-  document.title = "Dạo Việt — " + (lang === "vi" ? "Đi chậm, nhìn kỹ" : "Travel slowly, look closely");
+  document.title = t("ct.about.t");
 
   const heroScenes = HERO_REGIONS.map((id) => regionById(id)).filter((r) => r && r.hero);
   const journeyRegs = JOURNEY_REGIONS.map((id) => regionById(id)).filter(Boolean);

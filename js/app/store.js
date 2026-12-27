@@ -50,6 +50,13 @@ export const toggleIn = (store, id) =>
 
 // Language (vi, en, zh, ko, ja)
 const LANG_IDS = ["vi", "en", "zh", "ko", "ja"];
+const normalizeLang = (raw) => {
+  const s = String(raw || "").trim().toLowerCase();
+  if (!s) return "";
+  if (s === "zh" || s.startsWith("zh-")) return "zh";
+  return LANG_IDS.includes(s) ? s : "";
+};
+export const langParamValue = (l) => (l === "zh" ? "zh-Hans" : l);
 const detectLang = () => {
   const n = (navigator.language || "en").toLowerCase();
   if (n.startsWith("zh")) return "zh";
@@ -58,22 +65,33 @@ const detectLang = () => {
   if (n.startsWith("vi")) return "vi";
   return "en";
 };
-export const langStore = makeStore("lang", detectLang(), (v) => (LANG_IDS.includes(v) ? v : "vi"));
+export const langStore = makeStore("lang", detectLang(), (v) => normalizeLang(v) || "vi");
 
 // Liên kết từ trang cũ / trang quốc tế mang theo ?lang=
-const urlLang = new URLSearchParams(location.search).get("lang");
-if (urlLang) {
-  const l = urlLang.toLowerCase().startsWith("zh") ? "zh" : urlLang;
-  if (LANG_IDS.includes(l)) langStore.set(l);
+const urlLang = normalizeLang(new URLSearchParams(location.search).get("lang"));
+if (urlLang) langStore.set(urlLang);
+
+// Đồng bộ khóa ngôn ngữ với trang tĩnh lienhe-thanhcong.html (js/i18n.js đọc 'dao-viet.language'),
+// cập nhật <html lang> và giữ đồng bộ tham số ?lang= trên URL khi khách đổi ngôn ngữ để F5 không bị quay về ngôn ngữ cũ.
+export function syncLangUrl(l = langStore.get()) {
+  try {
+    const sp = new URLSearchParams(location.search);
+    if (!sp.has("lang")) return;
+    const nextVal = langParamValue(l);
+    if (sp.get("lang") === nextVal) return;
+    sp.set("lang", nextVal);
+    history.replaceState(null, "", `${location.pathname}?${sp.toString()}${location.hash}`);
+  } catch { /* ignore */ }
 }
 
-// Đồng bộ khóa ngôn ngữ với trang tĩnh lienhe-thanhcong.html (js/i18n.js đọc 'dao-viet.language')
 const syncLegacyLang = (l) => {
   try {
-    const mapped = l === "zh" ? "zh-Hans" : l;
+    const mapped = langParamValue(l);
+    document.documentElement.lang = mapped;
     if (mapped === "vi") localStorage.removeItem("dao-viet.language");
     else localStorage.setItem("dao-viet.language", mapped);
   } catch { /* ignore */ }
+  syncLangUrl(l);
 };
 syncLegacyLang(langStore.get());
 langStore.subscribe(syncLegacyLang);

@@ -66,7 +66,8 @@ function groupsFor(lang) {
     add(`\n// ========== ${r.name} = ${r.nm?.[nm] || r.name} ==========`, regionStrings(r));
     for (const p of PLACES.filter((x) => x.r === r.id)) {
       const named = p.nm?.[key];
-      add(`// ${p.n} = ${named || p.nm?.en || p.n}`, [named ? "" : p.n, ...placeStrings(p).filter((s) => !p.full.trMap?.[key]?.[s])]);
+      const sh = shortText(p.s);
+      add(`// ${p.n} = ${named || p.nm?.en || p.n}`, [named ? "" : p.n, sh, ...placeStrings(p).filter((s) => !p.full.trMap?.[key]?.[s])]);
     }
   }
   return groups;
