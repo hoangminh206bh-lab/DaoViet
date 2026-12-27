@@ -135,6 +135,7 @@ const texts = {};
 export async function loadTexts(lang) {
   if (texts[lang] || !["zh", "ko", "ja"].includes(lang)) return;
   texts[lang] = await import(`./dich-${lang}.js`).then((m) => m.default).catch(() => ({}));
+  hayCache.clear();
 }
 const trText = (s, lang) => texts[lang]?.[s] || "";
 
@@ -152,6 +153,7 @@ export function regionBest(r, lang) {
   if (!r) return "";
   if (lang === "vi") return r.best || "";
   if (lang === "en" && REGIONS_EN[r.id]?.best) return REGIONS_EN[r.id].best;
+  if (r.best && trText(r.best, lang)) return trText(r.best, lang);
   const ms = Array.isArray(r.bestM) ? [...new Set(r.bestM)].sort((a, b) => a - b) : [];
   if (!ms.length) return r.best || "";
   const ranges = [];
@@ -185,7 +187,11 @@ export function placeShort(p, lang) {
   return lang === "vi" ? s : trText(s, lang) || p.se || s;
 }
 
-export const shortIsOriginal = (p, lang) => lang !== "vi" && !p?.se;
+export const shortIsOriginal = (p, lang) => {
+  if (lang === "vi" || !p) return false;
+  if (lang === "en") return !p.se;
+  return !trText(tidySnippet(p.s), lang) && !p.se;
+};
 
 export function tx(text, full, lang) {
   if (!text) return "";
@@ -314,17 +320,18 @@ export const esc = (s) =>
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&#39;");
 
-const LEGAL_RE = /^(?!gồm|đã gồm|incl)(?=.*(?:Nghị quyết|NQ-HĐND|Resolution|Trung tâm|Center|Centre|Conservation|thông báo|BQL|Ban Quản lý|Hội trường|Department|\btheo |official|công bố|No\.|decision))/;
+const LEGAL_RE = /^(?!gồm|đã gồm|incl|含|包含|포함|含み|含む)(?=.*(?:Nghị quyết|NQ-HĐND|Resolution|Trung tâm|Center|Centre|Conservation|thông báo|BQL|Ban Quản lý|Hội trường|Department|\btheo |official|công bố|No\.|decision|决议|管理委员会|保护中心|人民议会|결의|관리위원회|보존센터|인민의회|決議|管理委員会|保存センター|人民評議会))/i;
 
 /** Tách giá vé thành phần khách cần đọc và phần căn cứ (nghị quyết, nơi công bố) để in nhỏ. */
 export function ticketParts(tk, full, lang) {
   let text = tx(tk.text, full, lang);
   let basis = "";
-  text = text.replace(/\s*\(([^()]{12,})\)/g, (all, inner) => {
-    const [src, ...rest] = inner.split(/;\s+/);
+  text = text.replace(/\s*[(（]([^()（）]{10,})[)）]/g, (all, inner) => {
+    const [src, ...rest] = inner.split(/[;；]\s*/);
     if (basis || !LEGAL_RE.test(src) || /\d[.,]000/.test(src)) return all;
     basis = src;
-    return rest.length ? ` (${rest.join("; ")})` : "";
+    const isFull = all.includes("（");
+    return rest.length ? (isFull ? `（${rest.join("；")}）` : ` (${rest.join("; ")})`) : "";
   }).trim();
   const amount = tk.amount && !tk.unverified ? fmtMoney(tk.amount, lang) : "";
   const shown = amount && text.replace(/\D+/g, " ").split(" ").join("").includes(String(tk.amount));

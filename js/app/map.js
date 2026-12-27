@@ -64,10 +64,15 @@ function drawRegionBubbles(lang) {
   });
   const edgeX1 = map.containerPointToLayerPoint([4, 0]).x;
   const edgeX2 = map.containerPointToLayerPoint([map.getSize().x - 4, 0]).x;
+  const labelW = (s, cap) => {
+    let px = 0;
+    for (const ch of s) px += /[\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]/.test(ch) ? 13 : 7.2;
+    return Math.min(cap, Math.ceil(px));
+  };
   groups.forEach((g, i) => {
     const names = g.ids.map((id) => regionName(regionById(id), lang));
     const text = names.length > 1 ? `${names[0]} +${names.length - 1}` : names[0];
-    const w = Math.min(170, text.length * 7.2 + 6);
+    const w = labelW(text, 180) + 8;
     const { x, y } = g.pt;
     const others = dots.filter((_, k) => k !== i);
     const spot = [
@@ -103,7 +108,9 @@ function drawPinNames(lang) {
   const right = map.containerPointToLayerPoint([map.getSize().x - 2, 0]).x;
   seen.forEach(({ p, pt }, i) => {
     const name = placeName(p, lang);
-    const w = Math.min(190, name.length * 7 + 16);
+    let px = 0;
+    for (const ch of name) px += /[\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]/.test(ch) ? 13 : 7;
+    const w = Math.min(210, Math.ceil(px) + 16);
     const others = pinBoxes.filter((_, k) => k !== i);
     const sides = [{ x1: pt.x + 11, x2: pt.x + 11 + w }, { x1: pt.x - 11 - w, x2: pt.x - 11 }]
       .map((b) => ({ ...b, y1: pt.y - 11, y2: pt.y + 11 }));

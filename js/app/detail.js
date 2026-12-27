@@ -201,7 +201,7 @@ function renderPage() {
       <dt class="text-mute">${esc(t("region"))}</dt>
       <dd><a href="./vung-dat.html?r=${encodeURIComponent(r.id)}">${esc(regionName(r, lang))}</a></dd>
       <dt class="text-mute">${esc(t("duration"))}</dt>
-      <dd>${esc(full.durationMin ? `${full.durationMin} ${t("min")}${full.durationEst ? ` (${t("estimate")})` : ""}` : full.durationText || t("na"))}</dd>
+      <dd>${esc(full.durationMin ? `${full.durationMin} ${t("min")}${full.durationEst ? ` (${t("estimate")})` : ""}` : (full.durationText ? tx(full.durationText, full, lang) : t("na")))}</dd>
       ${ticketHoursHtml(full, lang)}
       <dt class="text-mute">${esc(t("coords"))}</dt>
       <dd>${hasCoords(p) ? `${p.lat.toFixed(4)}, ${p.lng.toFixed(4)}<span class="text-mute" style="display:block;font-size:.76rem;">${esc(t("coords.type." + (p.cs || "area_reference")))}</span>` : esc(t("coords.none"))}</dd>

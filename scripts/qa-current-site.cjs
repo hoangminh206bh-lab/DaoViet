@@ -349,6 +349,86 @@ test('Tìm nhanh từ trang địa danh: gõ không dấu, Enter mở đúng nơ
   await page.waitForURL(/dia-danh\.html\?id=hon-bay-canh/);
 }, { viewport: PHONE });
 
+test('Đổi ngôn ngữ từ URL có ?lang= giữ nguyên sau khi F5 và khi chuyển trang', async (page) => {
+  await open(page, 'vung-dat.html?r=phan-thiet&lang=ja', '#dv-lang-sel');
+  assert.equal(await page.evaluate(() => document.documentElement.lang), 'ja');
+  await page.selectOption('#dv-lang-sel', 'ko');
+  await page.waitForFunction(() => document.documentElement.lang === 'ko' && new URLSearchParams(location.search).get('lang') === 'ko');
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await page.waitForSelector('.drop-cap');
+  assert.equal(await page.evaluate(() => document.documentElement.lang), 'ko');
+  assert.equal(await page.inputValue('#dv-lang-sel'), 'ko');
+  assert.match(await page.locator('.drop-cap').textContent(), /[\uac00-\ud7af]/);
+  await page.locator('#st-rail [data-st-sel]').nth(1).click();
+  await page.waitForURL(/[?&]p=/);
+  assert.equal(new URL(page.url()).searchParams.get('lang'), 'ko');
+  await page.click('.nav-desktop a[href="./index.html"]');
+  await page.waitForSelector('#compass-body');
+  assert.equal(await page.evaluate(() => document.documentElement.lang), 'ko');
+  assert.match(await page.title(), /[\uac00-\ud7af]/);
+});
+
+for (const [lang, htmlLang, scriptRe] of [
+  ['zh', 'zh-Hans', /[\u4e00-\u9fff]/],
+  ['ko', 'ko', /[\uac00-\ud7af]/],
+  ['ja', 'ja', /[\u3040-\u30ff\u4e00-\u9fff]/],
+]) {
+  test(`Đa ngôn ngữ (${lang}): trang chủ, khám phá, vùng, chi tiết, bản đồ, yêu thích, nhật ký, ghi công`, async (page) => {
+    // 1. Trang chủ: tiêu đề tab, La bàn, Tháng này, Hành trình
+    await open(page, `index.html?lang=${lang}`, '#compass-body .compass__reg-name');
+    assert.equal(await page.evaluate(() => document.documentElement.lang), htmlLang);
+    assert.match(await page.title(), scriptRe, `title trang chủ ${lang}`);
+    assert.doesNotMatch(await page.title(), /Travel slowly/i);
+    for (const sel of ['.compass__reg-link .text-ink-2', '.month-card__note', '#j-tag']) {
+      const txt = await page.locator(sel).first().textContent();
+      assert.match(txt, scriptRe, `${sel} (${lang}): ${txt}`);
+    }
+
+    // 2. Trang vùng: Đà Lạt & Phan Thiết (tiêu đề phụ, giới thiệu dài, điểm nhấn, lý do nên đi)
+    for (const rid of ['da-lat', 'phan-thiet']) {
+      await open(page, `vung-dat.html?r=${rid}&lang=${lang}`, '.drop-cap');
+      assert.match(await page.locator('.drop-cap').textContent(), scriptRe, `intro ${rid} ${lang}`);
+      assert.match(await page.locator('h2.balance').first().textContent(), scriptRe, `tagline ${rid} ${lang}`);
+      assert.match(await page.locator('.highlight-note').first().textContent(), scriptRe, `highlight ${rid} ${lang}`);
+    }
+
+    // 3. Trang chi tiết: Hồ Xuân Hương & Bãi Sao (chú thích, giá vé, giờ mở cửa, giới thiệu, trải nghiệm)
+    for (const pid of ['xuanhuong', 'bai-sao']) {
+      await open(page, `dia-danh.html?id=${pid}&lang=${lang}`, '#dt-story .drop-cap');
+      assert.equal(await page.locator('#dt-story .notice').count(), 0, `${pid} ${lang} còn thông báo chưa dịch`);
+      assert.match(await page.locator('h1').first().textContent(), scriptRe, `h1 ${pid} ${lang}`);
+      assert.match(await page.locator('#dt-story .drop-cap').textContent(), scriptRe, `intro ${pid} ${lang}`);
+      assert.match(await page.locator('#dt-quick').textContent(), scriptRe, `quick ${pid} ${lang}`);
+      const capCount = await page.locator('#dt-story figcaption').count();
+      if (capCount > 0) {
+        assert.match(await page.locator('#dt-story figcaption').first().textContent(), scriptRe, `caption ${pid} ${lang}`);
+      }
+    }
+
+    // 4. Khám phá, Yêu thích, Bản đồ, Nhật ký, Ghi công
+    await open(page, `kham-pha.html?lang=${lang}`, '#ex-grid article');
+    assert.match(await page.locator('#ex-grid .place-card__title').first().textContent(), scriptRe);
+    assert.match(await page.locator('#ex-grid .text-ink-2').first().textContent(), scriptRe);
+
+    await open(page, `yeu-thich.html?lang=${lang}`, '#fv-suggest article');
+    assert.match(await page.locator('#fv-suggest .place-card__title').first().textContent(), scriptRe);
+    assert.match(await page.locator('#fv-suggest .text-ink-2').first().textContent(), scriptRe);
+
+    await open(page, `ban-do.html?lang=${lang}`, '#mp-list li');
+    assert.match(await page.locator('#mp-list li').first().textContent(), scriptRe);
+
+    await open(page, `nhat-ky.html?lang=${lang}`, '#jn-place option');
+    const opts = await page.locator('#jn-place option').allTextContents();
+    const localized = opts.slice(1).filter((s) => scriptRe.test(s)).length;
+    assert.ok(localized >= 243, `Nhật ký ${lang}: chỉ ${localized}/245 tên được bản địa hóa`);
+
+    await open(page, `ghi-cong.html?lang=${lang}`, '#cr-list li');
+    const crNames = await page.locator('#cr-list li > div:first-child > a').allTextContents();
+    const crLocalized = crNames.filter((s) => scriptRe.test(s)).length;
+    assert.ok(crLocalized >= crNames.length - 5, `Ghi công ${lang}: chỉ ${crLocalized}/${crNames.length} tên được bản địa hóa`);
+  });
+}
+
 (async () => {
   const browser = await chromium.launch();
   let failed = 0;

@@ -1,16 +1,21 @@
 // Dạo Việt — Region Panorama Stage & Story Controller (Pure Vanilla ES Module)
 import {
-  PLACES, REGIONS, esc, groupName, hero, loadCoreData, loadPlace, monthName,
+  PLACES, REGIONS, esc, groupName, hasTranslation, hero, loadCoreData, loadPlace, monthName,
   placeById, placeName, placeShort, placesOfRegion, regionBest, regionById,
-  regionText, regionHero, focusStyle, regionIndex, regionName, regionTagline, shortIsOriginal,
+  regionText, regionHero, focusStyle, regionIndex, regionName, regionTagline,
   thumb, tx,
 } from "./data.js";
 import { isReducedMotion, journeyPos, langStore, toggleIn, visitedStore } from "./store.js";
 import { creditsBlockHtml, favBtnHtml, icon, imgHtml, initShell, noPhotoArt, showLoadError, observeReveals, selectBtnHtml, setTheme, t, wireCreditsBlock, wirePanoramas, ticketHoursHtml } from "./shell.js";
 
-const clipText = (s, n) => (!s || s.length <= n ? s || "" : s.slice(0, n).replace(/\s+\S*$/, "") + "…");
+const clipText = (s, n) => {
+  if (!s || s.length <= n) return s || "";
+  const cut = s.slice(0, n);
+  if (/[\u3040-\u30ff\u4e00-\u9fff]/.test(cut)) return cut.replace(/[，、；：,\s]+$/, "") + "…";
+  return cut.replace(/\s+\S*$/, "").replace(/[,;:\-–—\s]+$/, "") + "…";
+};
 /** Lấy trọn những câu đầu, để thẻ không bị cắt giữa câu. */
-const leadText = (s) => /^.{20,150}[.!?。](?=\s|$)/u.exec(s || "")?.[0] || s || "";
+const leadText = (s) => /^.{10,150}(?:[.!?](?=\s|$)|[。！？])/u.exec(s || "")?.[0] || s || "";
 const preload = (src) => { if (!src) return; const i = new Image(); i.src = src; };
 
 const params = new URLSearchParams(location.search);
@@ -249,7 +254,7 @@ function renderPage() {
             <dd>${esc(full.durationMin ? `${full.durationMin} ${t("min")}${full.durationEst ? ` (${t("estimate")})` : ""}` : t("na"))}</dd>
       ${ticketHoursHtml(full, lang)}
           </dl>
-          ${lang !== "vi" && shortIsOriginal(place, lang) && !full.trMap ? `<p class="text-mute" style="margin-top:10px;font-size:.76rem;">${esc(t("content.vi.only"))}</p>` : ""}
+          ${lang !== "vi" && !hasTranslation(full, lang) ? `<p class="text-mute" style="margin-top:10px;font-size:.76rem;">${esc(t("content.vi.only"))}</p>` : ""}
         `;
       }).catch(() => {
         const body = document.getElementById("st-drawer-body");
@@ -317,9 +322,11 @@ function renderPage() {
   const selectChapter = (id) => {
     selectedPlaceId = id || null;
     if (selectedPlaceId) journeyPos.set((m) => ({ ...m, [r.id]: selectedPlaceId }));
+    const curLang = new URLSearchParams(location.search).get("lang");
     const u = new URLSearchParams();
     u.set("r", r.id);
     if (selectedPlaceId) u.set("p", selectedPlaceId);
+    if (curLang) u.set("lang", curLang);
     history.replaceState(null, "", `./vung-dat.html?${u.toString()}`);
     updateStage();
   };

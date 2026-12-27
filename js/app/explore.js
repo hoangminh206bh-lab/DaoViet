@@ -137,6 +137,7 @@ function openQuickView(id) {
 }
 
 function syncUrl() {
+  const curLang = new URLSearchParams(location.search).get("lang");
   const p = new URLSearchParams();
   if (state.q) p.set("q", state.q);
   if (state.macro) p.set("m", state.macro);
@@ -144,6 +145,7 @@ function syncUrl() {
   if (state.interest) p.set("i", state.interest);
   if (state.onlyImg) p.set("img", "1");
   if (state.sort && state.sort !== "default") p.set("sort", state.sort);
+  if (curLang) p.set("lang", curLang);
   const qs = p.toString();
   history.replaceState(null, "", qs ? `./kham-pha.html?${qs}` : "./kham-pha.html");
 }
@@ -337,6 +339,7 @@ function renderPage() {
   });
 
   renderResults();
+  if (qvPlaceId) openQuickView(qvPlaceId);
 }
 
 loadCoreData().then(() => {

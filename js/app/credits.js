@@ -1,5 +1,5 @@
 // Dạo Việt — Credits & Data Sources Page Controller (Pure Vanilla ES Module)
-import { PLACES, REGIONS, esc, loadCoreData, loadCredits, norm, regionById, regionName } from "./data.js";
+import { PLACES, REGIONS, esc, loadCoreData, loadCredits, norm, placeById, placeName, regionById, regionName } from "./data.js";
 import { langStore } from "./store.js";
 import { initShell, showLoadError, t } from "./shell.js";
 
@@ -9,8 +9,15 @@ let filterQ = "";
 function renderList() {
   const lang = langStore.get();
   const nq = norm(filterQ);
+  const labelOf = (c) => {
+    const p = placeById(c.id);
+    return p ? placeName(p, lang) : c.name;
+  };
   const rows = nq
-    ? allCredits.filter((c) => norm(`${c.name} ${c.author || ""} ${c.license || ""} ${c.region}`).includes(nq))
+    ? allCredits.filter((c) => {
+        const r = regionById(c.region);
+        return norm(`${labelOf(c)} ${c.name} ${r ? regionName(r, lang) : ""} ${c.author || ""} ${c.license || ""} ${c.region}`).includes(nq);
+      })
     : allCredits;
 
   const listEl = document.getElementById("cr-list");
@@ -23,7 +30,7 @@ function renderList() {
     return `
       <li style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.88rem;">
         <div>
-          <a href="./dia-danh.html?id=${encodeURIComponent(c.id)}" style="font-weight:500;">${esc(c.name)}</a>
+          <a href="./dia-danh.html?id=${encodeURIComponent(c.id)}" style="font-weight:500;">${esc(labelOf(c))}</a>
           ${r ? ` <span class="text-mute">(${esc(regionName(r, lang))})</span>` : ""}
         </div>
         <div class="text-mute" style="font-size:.82rem;">
