@@ -1,0 +1,46 @@
+[
+  {
+    "id": "doi-cat-bay",
+    "file": "doi-cat-bay.jpg",
+    "trang": "https://commons.wikimedia.org/wiki/File:RB_20231118_Mui_Ne_Vietnam_126.jpg",
+    "tacGia": "Monster4711",
+    "giayPhep": "CC BY-SA 3.0",
+    "ngayChup": "2023-11-18",
+    "noiGhiTrenTrang": "Mui Ne, Vietnam (Sand dunes)",
+    "chacDungNoi": true,
+    "ghiChu": ""
+  },
+  {
+    "id": "doi-che-moc-chau",
+    "file": "doi-che-moc-chau.jpg",
+    "trang": "https://www.pexels.com/photo/green-fields-of-farmland-in-hilly-village-4669490/",
+    "tacGia": "Quang Nguyen Vinh",
+    "giayPhep": "Pexels License",
+    "ngayChup": "2020-06-12",
+    "noiGhiTrenTrang": "Mộc Châu, Sơn La, Vietnam",
+    "chacDungNoi": true,
+    "ghiChu": "Ảnh flycam (DJI FC7203) nhìn từ trên cao xuống các luống chè Mộc Châu"
+  },
+  {
+    "id": "vuon-quoc-gia-cat-tien",
+    "file": "vuon-quoc-gia-cat-tien.jpg",
+    "trang": "https://commons.wikimedia.org/wiki/File:Cat_Tien_Nat_Park_D_2021-11-06_by_1April1950.jpg",
+    "tacGia": "1April1950",
+    "giayPhep": "CC BY-SA 4.0",
+    "ngayChup": "2021-11-06",
+    "noiGhiTrenTrang": "Cat Tien National Park (Vietnam) Crocodile Lake",
+    "chacDungNoi": true,
+    "ghiChu": "Toàn cảnh Bàu Sấu (Crocodile Lake) và rừng Vườn quốc gia Cát Tiên lúc hoàng hôn"
+  },
+  {
+    "id": "vuon-quoc-gia-cat-tien",
+    "file": "vuon-quoc-gia-cat-tien-2.jpg",
+    "trang": "https://commons.wikimedia.org/wiki/File:Cat_Tien_Nat_Park_C_2021-11-06_by_1April1950.jpg",
+    "tacGia": "1April1950",
+    "giayPhep": "CC BY-SA 4.0",
+    "ngayChup": "2021-11-06",
+    "noiGhiTrenTrang": "Cat Tien National Park (Vietnam) Crocodile Lake",
+    "chacDungNoi": true,
+    "ghiChu": "Ảnh dự phòng sáng rõ: Bàu Sấu trong Vườn quốc gia Cát Tiên"
+  }
+]
