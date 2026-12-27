@@ -54,3 +54,17 @@ Các nơi dưới đây đã được tìm trên Wikimedia Commons, Pexels, Unsp
 - `cot-moc-km0-ha-giang` (Cột mốc Km0 Hà Giang): Đã thử `"Ha Giang Km0"`, `"Cột mốc Km0"` trên Commons và Pexels (ảnh `Ha Giang City Square.jpg` năm 2025 chỉ thấy tượng đài quảng trường, không thấy cột mốc Km0).
 - `ruong-bac-thang-yen-minh` (Ruộng bậc thang Yên Minh, Hà Giang): Đã thử `"Yen Minh"`, `"Yên Minh"`, `Category:Đồi thông Yên Minh` trên Commons và Pexels (không có ảnh từ 2020+ ghi rõ đúng Yên Minh).
 - `cao-nguyen-sa-phin` (Cao nguyên Sà Phìn, Hà Giang): Đã thử `"Sa Phin"`, `"Sà Phìn"`, `"Vuong Palace"`, `Category:Dinh thự họ Vương` (không có ảnh từ 2020+ không dính logo/dấu ấn ghi rõ đúng Sà Phìn).
+- `canh-dong-dien-gio-tuy-phong` (Cánh đồng điện gió Tuy Phong, Phan Thiết): Đã thử `"Tuy Phong" wind`, `"wind turbines" "Binh Thuan"`, `Category:Tuy Phong District` trên Commons và Pexels (ảnh tua-bin gió trên Pexels là khu vực Bàu Trắng/Bắc Bình hoặc không xác định đúng Tuy Phong).
+- `dinh-van-thuy-tu` (Dinh Vạn Thủy Tú, Phan Thiết): Đã thử `"Van Thuy Tu"`, `"Dinh Vạn Thủy Tú"`, `Category:Van Thuy Tu Temple` trên Commons và Pexels (không có ảnh từ 2020+).
+- `truong-duc-thanh` (Trường Dục Thanh, Phan Thiết): Đã thử `"Duc Thanh School"`, `"Trường Dục Thanh"`, `Category:Duc Thanh School` trên Commons và Pexels (không có ảnh từ 2020+).
+- `bai-ca-duoc` (Bãi đá Cà Dược, Phan Thiết): Đã thử `"Ca Duoc"`, `"Bãi Cà Dược"`, `Category:Binh Thuan` trên Commons và Pexels (không tìm thấy ảnh xác minh đúng bãi).
+- `thac-bac-sa-pa` (Thác Bạc, Sa Pa): Đã thử `"Silver Waterfall" Sapa`, `"Thác Bạc"`, `Category:Bac Waterfalls` trên Commons và Pexels (không có ảnh từ 2020+ đạt chuẩn toàn cảnh).
+- `rung-thong-ban-ang` (Rừng thông Bản Áng, Mộc Châu): Đã thử `"Ban Ang" Moc Chau`, `"Rừng thông Bản Áng"`, `Category:Bản Áng` trên Commons và Pexels (không có ảnh từ 2020+).
+- `ban-pom-coong` (Bản Pòm Coọng, Mai Châu): Đã thử `"Pom Coong"`, `"Bản Pòm Coọng"`, `Category:Mai Chau District` trên Commons và Pexels (không có ảnh từ 2020+ ghi rõ đúng bản).
+- `bao-tang-cham` (Bảo tàng Điêu khắc Chăm, Đà Nẵng): Đã thử `"Cham Sculpture"`, `"Museum of Cham Sculpture"`, `Category:Museum of Cham Sculpture` trên Commons và Pexels (ảnh 2023 trên Commons chỉ chụp cận cảnh từng tượng hiện vật, không có ảnh toàn cảnh tòa nhà từ 2020+).
+- `lang-rau-tra-que` (Làng rau Trà Quế, Hội An): Đã thử `"Tra Que" Hoi An`, `"Làng rau Trà Quế"`, `Category:Trà Quế` trên Commons và Pexels (không có ảnh từ 2020+).
+- `suoi-nuoc-mooc` (Suối Nước Moọc, Phong Nha): Đã thử `"Suoi Nuoc Mooc"`, `"Suối Nước Moọc"` trên Commons và Pexels (không có ảnh từ 2020+).
+- `bai-xep` (Bãi Xép, Phú Yên): Đã thử `"Bai Xep" Phu Yen`, `"Bãi Xép"`, `Category:Xep Beach, Tuy An` trên Commons và Pexels (không có ảnh từ 2020+).
+- `dam-o-loan` (Đầm Ô Loan, Phú Yên): Đã thử `"O Loan" Phu Yen`, `"Đầm Ô Loan"`, `Category:O Loan lagoon` trên Commons và Pexels (không có ảnh từ 2020+).
+- `chua-long-son` (Chùa Long Sơn, Nha Trang): Đã thử `"Long Son Pagoda"`, `"Long Son" Nha Trang`, `Category:Long Son Pagoda` trên Commons và Pexels (không có ảnh toàn cảnh từ 2020+ xác minh đúng Chùa Long Sơn Nha Trang).
+- `vien-hai-duong-hoc` (Viện Hải dương học, Nha Trang): Đã thử `"Institute of Oceanography" Nha Trang`, `"Viện Hải dương học"`, `Category:Museums in Nha Trang` trên Commons và Pexels (không có ảnh toàn cảnh từ 2020+).

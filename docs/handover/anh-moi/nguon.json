@@ -317,5 +317,104 @@
     "noiGhiTrenTrang": "Dong Van, Vietnam (Dong Van Old Town Market)",
     "chacDungNoi": true,
     "ghiChu": "Toàn cảnh cổng Chợ Phố cổ Đồng Văn, dãy nhà cổ và núi đá vôi phía sau"
+  },
+  {
+    "id": "lang-chai-mui-ne",
+    "file": "lang-chai-mui-ne.jpg",
+    "trang": "https://commons.wikimedia.org/wiki/File:M%C5%A9i_N%C3%A9_Fishing_Village.jpg",
+    "tacGia": "Woong Deewaa",
+    "giayPhep": "CC BY-SA 4.0",
+    "ngayChup": "2020-01-30",
+    "noiGhiTrenTrang": "Mũi Né Fishing Village, Phan Thiết",
+    "chacDungNoi": true,
+    "ghiChu": "Toàn cảnh từ trên cao vịnh Làng chài Mũi Né với hàng trăm thuyền đánh cá và thuyền thúng"
+  },
+  {
+    "id": "bai-bien-co-thach",
+    "file": "bai-bien-co-thach.jpg",
+    "trang": "https://www.pexels.com/photo/co-thach-beach-vietnam-8257910/",
+    "tacGia": "Quang Nguyen Vinh",
+    "giayPhep": "Pexels License",
+    "ngayChup": null,
+    "noiGhiTrenTrang": "Co Thach Beach, Vietnam",
+    "chacDungNoi": true,
+    "ghiChu": "Không rõ ngày chụp trên Pexels (đăng 2021-06-08). Toàn cảnh bãi đá rêu xanh Cổ Thạch lúc bình minh"
+  },
+  {
+    "id": "bai-bien-co-thach",
+    "file": "bai-bien-co-thach-2.jpg",
+    "trang": "https://www.pexels.com/photo/co-thach-beach-vietnam-8257907/",
+    "tacGia": "Quang Nguyen Vinh",
+    "giayPhep": "Pexels License",
+    "ngayChup": null,
+    "noiGhiTrenTrang": "Co Thach Beach, Vietnam",
+    "chacDungNoi": true,
+    "ghiChu": "Không rõ ngày chụp trên Pexels (đăng 2021-06-08). Ảnh dự phòng góc rộng bãi đá rêu xanh Cổ Thạch nhìn ra biển"
+  },
+  {
+    "id": "dao-phu-quy",
+    "file": "dao-phu-quy.jpg",
+    "trang": "https://www.pexels.com/photo/scenic-coastal-view-from-phu-quy-island-vietnam-38530767/",
+    "tacGia": "Khang Nguyễn Đặng Trí",
+    "giayPhep": "Pexels License",
+    "ngayChup": null,
+    "noiGhiTrenTrang": "Phu Quy, Lam Dong, Vietnam (Phu Quy Island)",
+    "chacDungNoi": true,
+    "ghiChu": "Không rõ ngày chụp trên Pexels (đăng 2026-07-11). Toàn cảnh bờ biển và đại dương nhìn từ đảo Phú Quý"
+  },
+  {
+    "id": "co-do-hoa-lu",
+    "file": "co-do-hoa-lu.jpg",
+    "trang": "https://commons.wikimedia.org/wiki/File:Gate_at_Hoa_Lu_-_Vietnam_-_August_2023.jpg",
+    "tacGia": "Anass Sedrati",
+    "giayPhep": "CC BY-SA 4.0",
+    "ngayChup": "2023-08-21",
+    "noiGhiTrenTrang": "Hoa Lu, Ninh Binh, Vietnam",
+    "chacDungNoi": true,
+    "ghiChu": "Toàn cảnh cổng đền và quần thể di tích Cố đô Hoa Lư dưới chân núi đá vôi"
+  },
+  {
+    "id": "co-do-hoa-lu",
+    "file": "co-do-hoa-lu-2.jpg",
+    "trang": "https://commons.wikimedia.org/wiki/File:Temple_of_Emperor_Le_Dai_Hanh,_Hoa_L%C6%B0,_Ninh_B%C3%ACnh,_Vietnam,_20240203_1525_5704.jpg",
+    "tacGia": "Jakub Hałun",
+    "giayPhep": "CC BY 4.0",
+    "ngayChup": "2024-02-03",
+    "noiGhiTrenTrang": "Temple of Emperor Le Dai Hanh, Hoa Lư, Ninh Bình, Vietnam",
+    "chacDungNoi": true,
+    "ghiChu": "Ảnh dự phòng khuôn viên Đền Vua Lê Đại Hành tại Cố đô Hoa Lư"
+  },
+  {
+    "id": "cau-ngoi-thanh-toan",
+    "file": "cau-ngoi-thanh-toan.jpg",
+    "trang": "https://www.pexels.com/photo/street-vendors-sitting-beside-a-wooden-bridge-14022382/",
+    "tacGia": "Quang Nguyen Vinh",
+    "giayPhep": "Pexels License",
+    "ngayChup": null,
+    "noiGhiTrenTrang": "Huế, Vietnam (Thanh Toan Bridge)",
+    "chacDungNoi": true,
+    "ghiChu": "Không rõ ngày chụp trên Pexels (đăng 2022-10-14). Toàn cảnh Cầu ngói Thanh Toàn soi bóng xuống con kênh ở Huế"
+  },
+  {
+    "id": "cau-ngoi-thanh-toan",
+    "file": "cau-ngoi-thanh-toan-2.jpg",
+    "trang": "https://www.pexels.com/photo/woman-standing-beside-a-walk-bridge-14022412/",
+    "tacGia": "Quang Nguyen Vinh",
+    "giayPhep": "Pexels License",
+    "ngayChup": null,
+    "noiGhiTrenTrang": "Vietnam (Thanh Toan Bridge)",
+    "chacDungNoi": true,
+    "ghiChu": "Không rõ ngày chụp trên Pexels (đăng 2022-10-14). Ảnh dự phòng góc chính diện Cầu ngói Thanh Toàn"
+  },
+  {
+    "id": "nha-tho-nui-nha-trang",
+    "file": "nha-tho-nui-nha-trang.jpg",
+    "trang": "https://commons.wikimedia.org/wiki/File:Entrance_of_Nha_Trang_Cathedral.jpg",
+    "tacGia": "Baoothersks",
+    "giayPhep": "CC BY-SA 4.0",
+    "ngayChup": "2022-07-04",
+    "noiGhiTrenTrang": "Nha Trang Cathedral (Cathedral of Christ the King)",
+    "chacDungNoi": true,
+    "ghiChu": "Góc rộng Nhà thờ Núi Nha Trang nhìn xuống toàn cảnh phố biển và dãy núi phía xa"
   }
 ]
