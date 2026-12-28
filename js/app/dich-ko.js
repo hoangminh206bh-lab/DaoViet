@@ -2464,7 +2464,7 @@ export default {
 "Làng chài Mũi Né nhìn từ trên đường.": "언덕 도로에서 내려다본 무이네 어촌.",
 // Đồi Hồng (đồi cát đỏ) = Mui Ne Red Dunes (Doi Hong)
 "Đồi Hồng (đồi cát đỏ)": "도이홍 (붉은 모래 언덕)",
-"Đồi cát đỏ cam nằm gần Hòn Rơm, nhỏ và gần quốc lộ hơn đồi cát bay. Cát đổi màu rõ theo giờ: cam đậm chiều muộn, hồng nhạt buổi sớm.": "혼롬 가까이에 있는 붉은 주황빛 모래 언덕으로, 무이네 붉은 사구(도이깟바이)보다 규모는 아담하고 국도에서 더 가까워요. 이른 아침엔 연분홍빛, 늦은 오후엔 짙은 주황빛으로 시간마다 모래 색이 뚜렷하게 변한답니다.",
+"Đồi Hồng là tên khác của đồi cát bay, dải cát đỏ cam gần Hòn Rơm, ngay sát đường lớn. Cát đổi màu rõ theo giờ: cam đậm chiều muộn, hồng nhạt buổi sớm.": "도이홍은 바람에 날리는 모래언덕, 도이깟바이의 다른 이름으로, 혼롬 근처 큰길 바로 옆에 있는 주황빛 붉은 모래밭입니다. 모래 색은 시간에 따라 뚜렷이 바뀌어 늦은 오후에는 짙은 주황, 이른 아침에는 옅은 분홍입니다.",
 "Khoảng 5 giờ chiều, cả đồi cát đỏ lên như than hồng, bóng người đổ dài mấy mét. Nhỏ thôi, leo vài phút là tới đỉnh, nên đi với trẻ con cũng không mệt. Ngồi trên sống cát chờ mặt trời lặn, gió thổi cát chạy rì rào qua chân, vậy là đủ một buổi hẹn.": "오후 5시쯤이면 모래 언덕 전체가 숯불처럼 붉게 타오르고, 사람 그림자가 몇 미터씩 길게 드리워져요. 언덕이 아담해 몇 분만 걸으면 정상에 닿아서 아이들과 함께 오르기에도 부담이 없죠. 모래 능선에 앉아 발끝을 스치는 바람 소리를 들으며 일몰을 기다리면, 그 자체로 완벽한 데이트가 된답니다.",
 "Đến khoảng 4 giờ rưỡi chiều, trượt cát trước rồi ngồi chờ hoàng hôn.": "오후 4시 반쯤 도착해 먼저 신나게 모래 썰매를 탄 뒤, 천천히 앉아 노을을 기다려 보세요.",
 "Hỏi giá thuê ván trước và trông đồ cá nhân cẩn thận khi trượt.": "썰매 대여료는 타기 전에 미리 확인하고, 썰매를 탈 때 소지품을 잘 챙겨 주세요.",
@@ -3450,7 +3450,7 @@ export default {
 "Nhà thờ chính Văn miếu Trấn Biên": "쩐비엔 문묘 대성전",
 // Cù lao Phố và chùa Đại Giác = Pho Islet & Dai Giac Pagoda
 "Cù lao Phố và chùa Đại Giác": "꾸라오포 강섬과 다이작 사원",
-"Cù lao Phố là thương cảng sầm uất từ thế kỷ XVII, nằm giữa sông Đồng Nai. Chùa Đại Giác là di tích nổi bật còn lại, gắn với cộng đồng người Hoa.": "꾸라오포는 17세기 번화한 무역항이었던 동나이강 한가운데의 강섬이에요. 이곳에 남은 대표 유적인 다이작 사원은 화교 공동체의 역사와 깊이 맞닿아 있어요.",
+"Cù lao Phố nằm giữa sông Đồng Nai, từ cuối thế kỷ XVII là thương cảng sầm uất do nhóm người Hoa theo Trần Thượng Xuyên gây dựng. Chùa Đại Giác trên cù lao là một trong những ngôi chùa cổ nhất Biên Hòa, đã hơn 300 năm tuổi.": "꾸라오포 강섬은 동나이강 한가운데 있으며, 17세기 말부터 쩐트엉쑤옌을 따라온 중국계 이주민들이 일군 번화한 무역항이었습니다. 섬 안의 다이작 사원은 비엔호아에서 가장 오래된 사찰 중 하나로 300년이 넘었습니다.",
 "Qua một cây cầu là hết tiếng xe tải, trước mặt chỉ còn đường làng, đình cũ, giàn trầu và mùi nhang. Hơn ba trăm năm trước thuyền buôn đậu kín bến này, giờ chỉ có mấy đứa nhỏ câu cá. Hợp với ai mê chuyện xưa và thích đạp xe thong thả không cần đích đến.": "다리 하나만 건너면 트럭 소음이 뚝 끊기고, 소박한 마을길과 오래된 사당, 빈랑 덩굴, 은은한 향냄새가 반겨 줘요. 300여 년 전에는 무역선들로 발 디딜 틈 없던 포구였지만, 지금은 아이들이 낚시를 드리우는 고즈넉한 풍경만 남아 있어요. 옛이야기를 좋아하거나 목적지 없이 느긋하게 자전거를 타고 싶은 분들께 제격이에요.",
 "Đạp xe quanh cù lao, ghé chùa Đại Giác, chùa Ông và đền thờ Nguyễn Hữu Cảnh.": "자전거를 타고 섬을 한 바퀴 돌며 다이작 사원, 옹 사원, 응우옌흐우깐 사당에 들러 보세요.",
 "Ngồi uống nước ở một quán ven sông lúc chiều, nhìn sang phía thành phố.": "늦은 오후 강변 카페에 앉아 시원한 음료를 마시며 강 건너 도시 풍경을 바라보세요.",

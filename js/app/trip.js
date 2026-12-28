@@ -350,17 +350,17 @@ function renderPage() {
 
       <!-- 4. SETTINGS & BUDGET SUMMARY -->
       <div style="display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));margin-bottom:24px;">
-        <label class="planner-day" style="margin:0;">
+        <label class="planner-day" style="margin:0;display:flex;flex-direction:column;gap:8px;">
           <span class="eyebrow text-mute">${esc(t("plan.start"))}</span>
-          <input id="tr-start" type="date" class="field" style="margin-top:8px;" value="${esc(plan.start)}">
+          <input id="tr-start" type="date" class="field" style="margin-top:auto;" value="${esc(plan.start)}">
         </label>
-        <label class="planner-day" style="margin:0;">
+        <label class="planner-day" style="margin:0;display:flex;flex-direction:column;gap:8px;">
           <span class="eyebrow text-mute">${esc(t("plan.people"))}</span>
-          <input id="tr-people" type="number" min="1" max="50" class="field" style="margin-top:8px;" value="${plan.people}">
+          <input id="tr-people" type="number" min="1" max="50" class="field" style="margin-top:auto;" value="${plan.people}">
         </label>
-        <label class="planner-day no-print" style="margin:0;">
+        <label class="planner-day no-print" style="margin:0;display:flex;flex-direction:column;gap:8px;">
           <span class="eyebrow text-mute">${esc(t("plan.pace"))}</span>
-          <input id="tr-pace" type="number" min="1" max="8" class="field" style="margin-top:8px;" value="${plan.pace}">
+          <input id="tr-pace" type="number" min="1" max="8" class="field" style="margin-top:auto;" value="${plan.pace}">
         </label>
         <div class="planner-day" style="margin:0;background:var(--c-deep);color:#fff;border-top:6px solid var(--c-pop);">
           <span class="eyebrow" style="color:rgba(244,239,230,.7);">${esc(t("plan.total"))}</span>
@@ -418,7 +418,7 @@ function renderPage() {
                 }).join("")}
               </div>` : `<p class="text-mute" style="padding:18px 0;font-size:.9rem;">${esc(t("plan.day.empty"))}</p>`}
 
-            <div style="margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));">
+            <div style="margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));align-items:end;">
               <label style="grid-column:1/-1;">
                 <span class="eyebrow text-mute">${esc(t("plan.day.note"))}</span>
                 <input type="text" class="field" data-day-note="${di}" placeholder=" " value="${esc(day.note)}" style="margin-top:4px;min-height:38px;">

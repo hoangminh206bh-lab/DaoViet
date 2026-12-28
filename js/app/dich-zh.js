@@ -2464,7 +2464,7 @@ export default {
 "Làng chài Mũi Né nhìn từ trên đường.": "从公路高处俯瞰美奈渔村。",
 // Đồi Hồng (đồi cát đỏ) = Mui Ne Red Dunes (Doi Hong)
 "Đồi Hồng (đồi cát đỏ)": "红丘（红沙丘）",
-"Đồi cát đỏ cam nằm gần Hòn Rơm, nhỏ và gần quốc lộ hơn đồi cát bay. Cát đổi màu rõ theo giờ: cam đậm chiều muộn, hồng nhạt buổi sớm.": "这片橘红色沙丘紧邻汉罗姆（Hòn Rơm），比美奈飞沙丘更小巧，也离公路更近。沙丘色泽会随时间明显变幻：清晨透着温柔浅粉，傍晚则变成浓郁炽热的深橘色。",
+"Đồi Hồng là tên khác của đồi cát bay, dải cát đỏ cam gần Hòn Rơm, ngay sát đường lớn. Cát đổi màu rõ theo giờ: cam đậm chiều muộn, hồng nhạt buổi sớm.": "红丘是飞沙丘的另一个名字，位于汉罗姆（Hòn Rơm）附近，紧邻大路，是一片橙红色的沙地。沙色随时间明显变化：傍晚深橙，清晨浅粉。",
 "Khoảng 5 giờ chiều, cả đồi cát đỏ lên như than hồng, bóng người đổ dài mấy mét. Nhỏ thôi, leo vài phút là tới đỉnh, nên đi với trẻ con cũng không mệt. Ngồi trên sống cát chờ mặt trời lặn, gió thổi cát chạy rì rào qua chân, vậy là đủ một buổi hẹn.": "大概下午 5 点左右，整片沙丘会被夕阳染得像炭火一样红亮，人影在沙地上拉出好几米长。沙丘不大，爬几分钟就能登顶，带小朋友来也毫不费力。坐在沙脊上静静等一场日落，听着微风卷起细沙从脚边簌簌流过，这就是一场恰到好处的浪漫约会。",
 "Đến khoảng 4 giờ rưỡi chiều, trượt cát trước rồi ngồi chờ hoàng hôn.": "建议下午 4 点半左右过来，先玩一会儿滑沙，再坐下来静候落日。",
 "Hỏi giá thuê ván trước và trông đồ cá nhân cẩn thận khi trượt.": "租滑沙板前先问清价钱，玩的时候留意随身财物。",
@@ -3450,7 +3450,7 @@ export default {
 "Nhà thờ chính Văn miếu Trấn Biên": "镇边文庙主殿",
 // Cù lao Phố và chùa Đại Giác = Pho Islet & Dai Giac Pagoda
 "Cù lao Phố và chùa Đại Giác": "铺洲与大觉寺",
-"Cù lao Phố là thương cảng sầm uất từ thế kỷ XVII, nằm giữa sông Đồng Nai. Chùa Đại Giác là di tích nổi bật còn lại, gắn với cộng đồng người Hoa.": "铺洲坐落在同奈河心，早在17世纪便是繁华一时的商港。岛上留存至今的大觉寺颇具代表性，与当地华人社群渊源深厚。",
+"Cù lao Phố nằm giữa sông Đồng Nai, từ cuối thế kỷ XVII là thương cảng sầm uất do nhóm người Hoa theo Trần Thượng Xuyên gây dựng. Chùa Đại Giác trên cù lao là một trong những ngôi chùa cổ nhất Biên Hòa, đã hơn 300 năm tuổi.": "铺洲位于同奈河中央，自17世纪末起是一座繁忙的商港，由跟随陈上川前来的华人兴建。洲上的大觉寺是边和最古老的寺庙之一，已有300多年历史。",
 "Qua một cây cầu là hết tiếng xe tải, trước mặt chỉ còn đường làng, đình cũ, giàn trầu và mùi nhang. Hơn ba trăm năm trước thuyền buôn đậu kín bến này, giờ chỉ có mấy đứa nhỏ câu cá. Hợp với ai mê chuyện xưa và thích đạp xe thong thả không cần đích đến.": "跨过一座桥，大货车的喧嚣瞬间消失，眼前只剩下乡间小道、古老亭祠、槟榔藤架和淡淡香火味。三百多年前这里曾是商船云集的码头，如今只剩几个孩子悠闲垂钓。特别适合爱听往事、喜欢漫无目的慢骑单车的你。",
 "Đạp xe quanh cù lao, ghé chùa Đại Giác, chùa Ông và đền thờ Nguyễn Hữu Cảnh.": "骑着单车环岛漫游，顺路探访大觉寺、关帝庙（翁庙）与阮有镜祠。",
 "Ngồi uống nước ở một quán ven sông lúc chiều, nhìn sang phía thành phố.": "午后找一家江边小茶座歇歇脚，隔水远眺对岸的城市轮廓。",

@@ -2464,7 +2464,7 @@ export default {
 "Làng chài Mũi Né nhìn từ trên đường.": "上の道路から見下ろすムイネー漁村。",
 // Đồi Hồng (đồi cát đỏ) = Mui Ne Red Dunes (Doi Hong)
 "Đồi Hồng (đồi cát đỏ)": "ドイホン（赤い砂丘）",
-"Đồi cát đỏ cam nằm gần Hòn Rơm, nhỏ và gần quốc lộ hơn đồi cát bay. Cát đổi màu rõ theo giờ: cam đậm chiều muộn, hồng nhạt buổi sớm.": "ホンロム近くにある赤みがかったオレンジ色の砂丘で、ムイネー赤い砂丘（飛砂丘）より小ぶりなうえ国道からもすぐ近く。時間帯によって砂の色がはっきり変わり、朝はやさしいピンク色、夕方遅めには深いオレンジ色に染まります。",
+"Đồi Hồng là tên khác của đồi cát bay, dải cát đỏ cam gần Hòn Rơm, ngay sát đường lớn. Cát đổi màu rõ theo giờ: cam đậm chiều muộn, hồng nhạt buổi sớm.": "ドイホンは「飛ぶ砂丘」ドイカットバイの別名で、ホンロム近く、大通りのすぐそばに広がるオレンジがかった赤い砂地です。砂の色は時間とともにはっきり変わり、夕方は濃いオレンジ、早朝は淡いピンクになります。",
 "Khoảng 5 giờ chiều, cả đồi cát đỏ lên như than hồng, bóng người đổ dài mấy mét. Nhỏ thôi, leo vài phút là tới đỉnh, nên đi với trẻ con cũng không mệt. Ngồi trên sống cát chờ mặt trời lặn, gió thổi cát chạy rì rào qua chân, vậy là đủ một buổi hẹn.": "夕方5時ごろになると、砂丘全体が熾火のように赤く燃え上がり、人の影が何メートルも長く伸びます。小ぶりなので数分登ればてっぺんに着き、小さなお子さん連れでも疲れにくいのが嬉しいところ。砂の尾根に座って夕日を待ちながら、風が運ぶ砂が足元をさらさらと撫でていくのを感じるだけで、それだけで素敵なデートになりますよ。",
 "Đến khoảng 4 giờ rưỡi chiều, trượt cát trước rồi ngồi chờ hoàng hôn.": "夕方4時半ごろに着いて、まずはサンドボードでひと遊びしてからゆっくり夕日を待つのがおすすめです。",
 "Hỏi giá thuê ván trước và trông đồ cá nhân cẩn thận khi trượt.": "ボードを借りる前に料金を確認し、滑っている間も貴重品の管理に気をつけてくださいね。",
@@ -3450,7 +3450,7 @@ export default {
 "Nhà thờ chính Văn miếu Trấn Biên": "チャンビエン文廟の本殿",
 // Cù lao Phố và chùa Đại Giác = Pho Islet & Dai Giac Pagoda
 "Cù lao Phố và chùa Đại Giác": "フォー中州とダイザック寺",
-"Cù lao Phố là thương cảng sầm uất từ thế kỷ XVII, nằm giữa sông Đồng Nai. Chùa Đại Giác là di tích nổi bật còn lại, gắn với cộng đồng người Hoa.": "ドンナイ川に浮かぶフォー中州は、17世紀から大いに栄えた歴史ある貿易港です。中でも華人コミュニティと深い関わりを持つダイザック寺が、往時の面影を伝える代表的な史跡として残っています。",
+"Cù lao Phố nằm giữa sông Đồng Nai, từ cuối thế kỷ XVII là thương cảng sầm uất do nhóm người Hoa theo Trần Thượng Xuyên gây dựng. Chùa Đại Giác trên cù lao là một trong những ngôi chùa cổ nhất Biên Hòa, đã hơn 300 năm tuổi.": "フォー中州はドンナイ川にあり、17世紀末から、陳上川に従って来た華人たちが築いたにぎやかな貿易港でした。中州にあるダイザック寺はビエンホアで最も古い寺の一つで、300年以上の歴史があります。",
 "Qua một cây cầu là hết tiếng xe tải, trước mặt chỉ còn đường làng, đình cũ, giàn trầu và mùi nhang. Hơn ba trăm năm trước thuyền buôn đậu kín bến này, giờ chỉ có mấy đứa nhỏ câu cá. Hợp với ai mê chuyện xưa và thích đạp xe thong thả không cần đích đến.": "橋を一本渡った途端にトラックの騒音が遠のき、目の前にはのどかな村道と古い亭（ディン）、キンマの棚、ほのかな線香の香りが広がります。300年以上前には商船がびっしり並んでいた船着き場も、今は子どもたちがのんびり釣り糸を垂れるばかり。歴史のロマンが好きな方や、行き先を決めずに自転車でのんびり走りたい方にぴったりです。",
 "Đạp xe quanh cù lao, ghé chùa Đại Giác, chùa Ông và đền thờ Nguyễn Hữu Cảnh.": "中州を自転車で巡りながら、ダイザック寺や関帝廟（オン寺）、グエン・フウ・カイン廟を訪ねてみてください。",
 "Ngồi uống nước ở một quán ven sông lúc chiều, nhìn sang phía thành phố.": "夕暮れどきに川沿いの小さなカフェで飲み物を片手に、対岸の街並みを眺めるのも心地よい時間です。",

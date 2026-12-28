@@ -753,6 +753,31 @@ const CREDITS_HTML = `
   <li lang="en">The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30</li>
 `;
 
+// Ghi chú tiếng Việt trong phần nguồn ảnh → [en, zh, ko, ja]; câu dài đặt trước để không bị thay lẻ
+const CREDIT_NOTES = [
+  ["cho ảnh, không xác nhận riêng quyền đối với tượng. Chuyển WebP, có cắt khung khi hiển thị.", "for the photo; rights to the statue itself are not separately confirmed. Converted to WebP and cropped on screen.", "仅指照片，未另行确认雕像本身的权利。已转为 WebP，显示时有裁切。", "사진에 한하며, 조각상 자체의 권리는 따로 확인하지 않았습니다. WebP로 변환했고 화면에서는 일부가 잘려 보입니다.", "写真に対するもので、像自体の権利は別途確認していません。WebPに変換し、表示時に一部を切り取っています。"],
+  ["Giấy phép ảnh không xác nhận riêng quyền tác phẩm xuất hiện trong ảnh; chỉ dùng trong ngữ cảnh giới thiệu địa danh phi thương mại.", "The photo license does not separately cover works shown in the photo; used only to introduce the place, non-commercially.", "照片许可不单独涵盖照片中出现的作品；仅用于非商业的景点介绍。", "사진 라이선스는 사진 속 작품의 권리까지 따로 보장하지 않으며, 비상업적인 장소 소개에만 사용합니다.", "写真のライセンスは写っている作品の権利までは保証しません。非営利の観光地紹介にのみ使用しています。"],
+  ["Lưới lấy mẫu ~90 m, tô bóng tĩnh nhìn từ trên, không phóng đại hình học. Bờ biển xấp xỉ; các điểm tham khảo từ", "Grid sampled at about 90 m, static shading seen from above, no vertical exaggeration. The coastline is approximate; reference points from", "网格采样约90米，俯视静态阴影，未夸大地形。海岸线为近似；参考点来自", "약 90m 간격 격자, 위에서 본 고정 음영이며 지형을 과장하지 않았습니다. 해안선은 대략적이며, 기준점 출처:", "約90m間隔の格子、真上から見た固定の陰影で、地形の誇張はありません。海岸線はおおよその形です。参照点の出典："],
+  ["Ảnh tư liệu Bãi Sau gần Hòn Bà, tháng 4/2023, trước đợt chỉnh trang đường Thùy Vân.", "Back Beach near Hon Ba, April 2023, before the Thuy Van Street renovation.", "后滩近 Hòn Bà 岛一带，摄于2023年4月，Thùy Vân 街整修之前。", "혼바섬 근처 바이사우 해변, 2023년 4월, 투이번 거리 정비 전 촬영.", "ホンバー島近くのバックビーチ、2023年4月、トゥイヴァン通りの改修前に撮影。"],
+  ["Tháp Tam Thắng nhìn từ quảng trường, ảnh năm 2026.", "Tam Thang Tower seen from the square, 2026.", "从广场看 Tam Thắng 塔，摄于2026年。", "광장에서 본 땀탕 타워, 2026년 촬영.", "広場から見たタムタン塔、2026年撮影。"],
+  ["Ảnh tư liệu Tượng Chúa Kitô Vua, chụp năm 2013.", "The Christ the King statue, photographed in 2013.", "基督君王像，摄于2013年。", "그리스도왕상, 2013년 촬영.", "キリスト像、2013年撮影。"],
+  ["Ảnh tư liệu nhìn Bãi Trước từ Núi Lớn, tháng 5/2022.", "Front Beach seen from Nui Lon, May 2022.", "从大山（Núi Lớn）俯瞰前滩，摄于2022年5月。", "누이런산에서 본 바이쯔억 해변, 2022년 5월.", "ヌイロン山から見たフロントビーチ、2022年5月。"],
+  ["Ảnh chụp ngày 2/5/2026, nhìn từ trên cao.", "Aerial view, taken on 2 May 2026.", "航拍，摄于2026年5月2日。", "2026년 5월 2일에 위에서 내려다본 사진.", "2026年5月2日、上空から撮影。"],
+  ["Ảnh tư liệu năm 2012.", "Photo from 2012.", "摄于2012年。", "2012년 사진.", "2012年の写真。"],
+  ["Ảnh chụp năm 2016.", "Photo from 2016.", "摄于2016年。", "2016년 사진.", "2016年の写真。"],
+  ["Ảnh chụp năm 2013.", "Photo from 2013.", "摄于2013年。", "2013년 사진.", "2013年の写真。"],
+  ["Bản WebP đã giảm kích thước.", "Resized and converted to WebP.", "已缩小并转为 WebP。", "크기를 줄여 WebP로 변환했습니다.", "縮小してWebPに変換しています。"],
+  ["Bản đồ minh họa:", "Illustrated map:", "示意地图：", "안내 지도:", "イラスト地図："],
+  ["Khung mở đầu / Hero:", "Opening photo:", "开篇照片：", "첫 화면 사진:", "冒頭の写真："],
+  [">giấy phép</a>", ">license</a>", ">许可</a>", ">라이선스</a>", ">ライセンス</a>"],
+];
+
+function creditsHtml(lang) {
+  const k = ["en", "zh", "ko", "ja"].indexOf(lang) + 1;
+  if (!k) return CREDITS_HTML.replace("Khung mở đầu / Hero:", "Ảnh mở đầu:");
+  return CREDIT_NOTES.reduce((html, row) => html.replaceAll(row[0], row[k]), CREDITS_HTML);
+}
+
 const params = new URLSearchParams(location.search);
 let currentTheme = Object.hasOwn(THEME_IDS, params.get("theme") || "") ? params.get("theme") : "all";
 const initialPlaceParam = params.get("place") || "";
@@ -949,7 +974,7 @@ function render() {
     <section class="coastal-credits wrap" id="nguon">
       <details>
         <summary>${esc(u.creditsTitle)}</summary>
-        <ul>${CREDITS_HTML}</ul>
+        <ul>${creditsHtml(lang)}</ul>
       </details>
     </section>
   `;
