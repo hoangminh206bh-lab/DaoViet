@@ -401,6 +401,17 @@
         948
       ],
       "ghi_chu": "Không thấy thời lượng vô lý rõ rệt ở riêng 8 lượt tàu, phà, bay. 4 lưu ý liên quan đến chặng nối và khoảng cách. Không xác nhận lịch chạy theo ngày."
+    },
+    "doi_chieu_sau_khi_sua": {
+      "commit": "4851aea22369154af8968b6c959ea65160469f12",
+      "ghi_chu": "Giữ câu gốc và kết quả tra cứu theo cd22c2f để đối chiếu. Trên 4851aea, 25 trong 29 câu về bữa ăn đã đổi. Không tính việc đổi câu là xác nhận thực đơn.",
+      "dong_bua_an_con_nguyen_can_kiem": [
+        61,
+        64,
+        288,
+        456
+      ],
+      "di_chuyen": "Ở lich-trinh-them.js hiện có 13 dòng khớp. Đã tách ô tô và máy bay tại 732–733, thêm thời gian đi Chu Lai tại 949. Vẫn nên chừa thêm giờ nối chuyến tại 643 và kiểm tra quãng đường từ Hội An tại 941. Nguồn của dòng 940 bản cũ tính từ Đà Nẵng."
     }
   }
 ]
