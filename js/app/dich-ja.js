@@ -2096,7 +2096,7 @@ export default {
 "Cà phê Tùng ở số 6 Khu Hòa Bình đã mở hơn nửa thế kỷ.": "ホアビン地区6番地にあるトゥン・コーヒーは、半世紀以上も愛され続ける老舗カフェです。",
 "Khoảng 7:00–21:30 hằng ngày": "毎日7:00〜21:30ごろ",
 "Không bán vé, chỉ trả tiền nước": "チケット不要。飲み物代だけ",
-// Bảo tàng Trà Long Đỉnh = Long Dinh 茶博物館
+// Bảo tàng Trà Long Đỉnh = ロンディン茶博物館
 "Ở thôn Phát Chi, xã Trạm Hành, Bảo tàng Trà Long Đỉnh trưng bày dụng cụ, máy móc và tư liệu về nghề trà, kèm vườn trà mẫu và khu thưởng trà. Tùy gói,": "チャムハン地区ファットチー村にあるロンディン茶博物館では、製茶の道具や機械、資料を展示しているほか、見本茶園や試飲エリアも併設しています。プランによって…",
 "Khoảng 8:00–16:30 hằng ngày": "毎日8:00〜16:30ごろ",
 "Khoảng 99.000 đến 150.000 đồng một người; giá có thể đổi": "1人約99,000〜150,000ドン。料金は変わる場合あり",

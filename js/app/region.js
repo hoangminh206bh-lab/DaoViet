@@ -7,7 +7,7 @@ import {
   thumb, tx,
 } from "./data.js";
 import { isReducedMotion, journeyPos, langStore, toggleIn, visitedStore } from "./store.js";
-import { creditsBlockHtml, favBtnHtml, icon, imgHtml, initShell, noPhotoArt, scrollHint, showLoadError, observeReveals, setTheme, t, thumbBehind, tripBtnHtml, wireCreditsBlock, wirePanoramas, stayText, ticketHoursHtml } from "./shell.js";
+import { creditsBlockHtml, escHere, favBtnHtml, icon, imgHtml, initShell, keepFocus, noPhotoArt, observeReveals, scrollHint, setTheme, showLoadError, stayText, t, thumbBehind, ticketHoursHtml, tripBtnHtml, wireCreditsBlock, wirePanoramas } from "./shell.js";
 
 const clipText = (s, n) => {
   if (!s || s.length <= n) return s || "";
@@ -23,6 +23,7 @@ const params = new URLSearchParams(location.search);
 let regionId = params.get("r") || "ha-giang";
 let selectedPlaceId = params.get("p") || null;
 let infoOpen = false;
+let pickedGroup = "";
 let containMode = false;
 let keyHandler = null;
 
@@ -222,6 +223,7 @@ function renderPage() {
 
   const renderDrawer = (place) => {
     drawerEl.classList.toggle("is-open", infoOpen);
+    drawerEl.inert = !infoOpen;
     infoBtn.setAttribute("aria-expanded", String(infoOpen));
     if (!infoOpen) return;
 
@@ -246,10 +248,10 @@ function renderPage() {
           <a href="./dia-danh.html?id=${encodeURIComponent(place.id)}" class="btn btn-solid btn-sm" style="margin-left:auto;">${esc(t("read.full"))} ${icon("arrow", 15)}</a>
         </div>` : ""}
     `;
-    drawerEl.querySelector("#st-drawer-close").addEventListener("click", () => { infoOpen = false; renderDrawer(place); });
+    drawerEl.querySelector("#st-drawer-close").addEventListener("click", () => { closeInfo(place); });
     const visBtn = drawerEl.querySelector("#st-vis-btn");
     if (visBtn && place) {
-      visBtn.addEventListener("click", () => { toggleIn(visitedStore, place.id); renderDrawer(place); });
+      visBtn.addEventListener("click", () => { toggleIn(visitedStore, place.id); keepFocus(drawerEl, () => renderDrawer(place)); });
     }
     if (place) {
       loadPlace(place.id).then((full) => {
@@ -271,6 +273,8 @@ function renderPage() {
       });
     }
   };
+
+  const closeInfo = (place) => { infoOpen = false; renderDrawer(place); infoBtn.focus({ preventScroll: true }); };
 
   const stageEl = document.getElementById("dv-stage");
 
@@ -354,10 +358,12 @@ function renderPage() {
     btn.addEventListener("click", () => selectChapter(btn.dataset.stSel || null));
   });
 
-  root.querySelectorAll("[data-grp]").forEach((btn) => btn.addEventListener("click", () => {
-    root.querySelectorAll("[data-grp]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-    root.querySelectorAll("#st-grid [data-in]").forEach((c) => { c.hidden = Boolean(btn.dataset.grp) && c.dataset.in !== btn.dataset.grp; });
-  }));
+  const showGroup = () => {
+    root.querySelectorAll("[data-grp]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.grp === pickedGroup)));
+    root.querySelectorAll("#st-grid [data-in]").forEach((c) => { c.hidden = Boolean(pickedGroup) && c.dataset.in !== pickedGroup; });
+  };
+  root.querySelectorAll("[data-grp]").forEach((btn) => btn.addEventListener("click", () => { pickedGroup = btn.dataset.grp; showGroup(); }));
+  if (pickedGroup) showGroup(); // đổi ngôn ngữ thì trang vẽ lại, giữ nhóm khách đang chọn
 
   scrollHint(railEl);
 
@@ -378,8 +384,8 @@ function renderPage() {
     if (stageEl.getBoundingClientRect().bottom < window.innerHeight * 0.4) return;
     if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
     else if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
-    else if (e.key === "Escape") {
-      if (infoOpen) { infoOpen = false; renderDrawer(selectedPlaceId ? placeById(selectedPlaceId) : null); }
+    else if (escHere(e)) {
+      if (infoOpen) closeInfo(selectedPlaceId ? placeById(selectedPlaceId) : null);
       else if (selectedPlaceId) selectChapter(null);
     }
   };

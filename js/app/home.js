@@ -128,7 +128,7 @@ function renderHome() {
           <h1 class="hero__title balance">${popLast(t("home.title"))}</h1>
           <p class="hero__lead pretty">${esc(t("home.lead"))}</p>
 
-          ${resumeHtml(lang)}
+          <div id="hero-resume-box">${resumeHtml(lang)}</div>
           <form class="hero-search" id="hero-search-form" role="search" action="./kham-pha.html" method="get">
             ${icon("search", 18)}
             <label class="sr-only" for="hero-q">${esc(t("hero.search.ph"))}</label>
@@ -604,6 +604,10 @@ function renderCompass() {
 
 loadCoreData().then(() => {
   festStore.subscribe(renderFest);
+  favStore.subscribe(() => {
+    const box = document.getElementById("hero-resume-box");
+    if (box) box.innerHTML = resumeHtml(langStore.get());
+  });
   initShell({ active: "home", overlay: true, onLangChange: renderHome });
   renderHome();
 }).catch((err) => showLoadError("home-root", "home", err));

@@ -179,7 +179,7 @@ ao Cơm gà xé trộn hành tây, rau răm trong phố cổ. | Shredded chicken
 -
 s cu-lao-cham f20
 at Hải sản và rau rừng ở Bãi Ông hoặc Bãi Làng. | Seafood and wild greens at Ong Beach or Lang Beach. | Ông 滩或 Làng 滩的海鲜和野菜。 | 옹 해변이나 랑 해변에서 해산물과 산나물. | オン浜かラン浜で海鮮と山菜。
-c lang-gom-thanh-ha m30`,
+c lang-gom-thanh-ha f45`,
 "phong-nha": `
 s dong-phong-nha p30
 at Cá trắm sông Son ở các quán ven sông gần bến thuyền. | River carp from the Son River at riverside places near the boat pier. | 船码头附近河边餐馆的 Son 河草鱼。 | 선착장 근처 강변 식당에서 선강 초어 요리. | 船着き場近くの川沿いの店でソン川の草魚。
@@ -225,7 +225,7 @@ ao Bò nướng than Lạc Cảnh ở 44 Nguyễn Bỉnh Khiêm, tự nướng t
 -
 s hon-mun f30
 at Hải sản trên nhà bè giữa vịnh; hỏi trước xem tour đã gồm bữa trưa chưa. | Seafood on a floating house in the bay; check first whether your tour includes lunch. | 海湾渔排上的海鲜，先问清行程是否含午餐。 | 만 한가운데 수상 식당에서 해산물. 투어에 점심이 포함인지 먼저 물어보세요. | 湾に浮かぶいかだで海鮮。ツアーに昼食が含まれるか先に確認を。
-c vien-hai-duong-hoc m15
+c vien-hai-duong-hoc f30
 ao Khu ăn uống ở chợ đêm, gần quảng trường 2 Tháng 4. | The food stalls at the night market, near 2 April Square. | 四月二日广场附近夜市的美食摊。 | 4월 2일 광장 근처 야시장의 먹거리 구역. | 4月2日広場近くの夜市の屋台。
 -
 s vinwonders-nha-trang k15`,

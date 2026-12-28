@@ -287,7 +287,9 @@ function mountFall(canvas) {
       const thin = o.thin > 0.4 ? Math.max(0, Math.min(1, (o.y - photoEnd + 40) / 80)) : 1;
       if (!thin || (o.thin > 0.22 && maps.some((m) => o.x > m.left - 12 && o.x < m.right + 12 && o.y > m.top - 12 && o.y < m.bottom + 12))) continue;
       const x = o.x + Math.sin(o.sway) * o.swaySize;
-      o.see += ((text.covers(x, o.y) ? 0 : 1) - o.see) * fade;
+      const edge = Math.max(0, o.r - PAD);
+      const hides = text.covers(x, o.y) || (edge > 0 && (text.covers(x - edge, o.y) || text.covers(x + edge, o.y) || text.covers(x, o.y + edge) || text.covers(x, o.y - edge)));
+      o.see += ((hides ? 0 : 1) - o.see) * fade;
       if (o.see < 0.03) continue;
       g.save();
       g.globalAlpha = o.a * thin * o.see;

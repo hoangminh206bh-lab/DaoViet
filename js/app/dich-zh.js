@@ -2096,7 +2096,7 @@ export default {
 "Cà phê Tùng ở số 6 Khu Hòa Bình đã mở hơn nửa thế kỷ.": "位于和平区6号的松咖啡，已经默默飘香了半个多世纪。",
 "Khoảng 7:00–21:30 hằng ngày": "每天约7:00–21:30",
 "Không bán vé, chỉ trả tiền nước": "无需门票，只付饮料钱",
-// Bảo tàng Trà Long Đỉnh = Long Dinh 茶博物馆
+// Bảo tàng Trà Long Đỉnh = 龙顶茶博物馆
 "Ở thôn Phát Chi, xã Trạm Hành, Bảo tàng Trà Long Đỉnh trưng bày dụng cụ, máy móc và tư liệu về nghề trà, kèm vườn trà mẫu và khu thưởng trà. Tùy gói,": "位于站行社发芝村的Long Dinh茶博物馆，展示了制茶器具、机械和历史文献，并配有示范茶园与品茶区。根据所选套餐…",
 "Khoảng 8:00–16:30 hằng ngày": "每天约8:00–16:30",
 "Khoảng 99.000 đến 150.000 đồng một người; giá có thể đổi": "每人约99,000至150,000越南盾；价格可能有变",
@@ -2771,7 +2771,7 @@ export default {
 "Hải sản tươi ở Chợ Xóm Lưới.": "Xóm Lưới 市场的新鲜海产。",
 "Sạp hải sản mở ra vỉa hè ở Chợ Xóm Lưới, khách đứng chọn hàng": "Xóm Lưới 市场临街的海鲜摊，顾客正在挑选",
 "Sạp chợ mở ngay ra vỉa hè.": "摊位直接开在人行道边。",
-// Sun World Vũng Tàu Aqua Adventure = Sun World Vũng Tàu Aqua Adventure
+// Sun World Vũng Tàu Aqua Adventure = 头顿太阳世界Aqua Adventure水上乐园
 "Aqua Adventure là công viên nước ven biển trong khu Blanca City, trên đường 3 Tháng 2.": "Aqua Adventure 是位于 3 月 2 日路 Blanca City 内的海滨水上乐园。",
 "Mở theo mùa, có lúc chỉ mở thứ Sáu đến Chủ nhật; xem lịch trước khi đi": "按季节开放，有时仅周五至周日；出发前请查看日程",
 "Khoảng 199.000 đồng một người ngày thường; cuối tuần và lễ 300.000 đồng người lớn, 250.000 đồng trẻ em; giá có thể đổi": "平日每人约199,000越南盾；周末和节假日成人300,000越南盾，儿童250,000越南盾；价格可能有变",

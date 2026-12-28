@@ -294,7 +294,7 @@ ao @2`],
 ["Hai ngày ngoài biển | Two days on the water | 海上两天 | 바다에서 이틀 | 海で2日", `
 s hon-mun f30
 at @3
-c bai-bien-nha-trang m25
+c bai-bien-nha-trang f45
 ao @4
 -
 s vien-hai-duong-hoc m15
@@ -358,7 +358,7 @@ o chodem m8
 ao @1
 -
 s cap-treo-da-lat m15
-s truclam w5
+s truclam k15
 at @4
 c datanla m10
 ao @3`],
@@ -971,7 +971,7 @@ ao @nha-trang.2
 -
 s hon-mun f30
 at @nha-trang.3
-c bai-bien-nha-trang m25
+c bai-bien-nha-trang f45
 ao @nha-trang.4
 -
 as @nha-trang.0
@@ -1004,7 +1004,7 @@ ao @nha-trang.2
 -
 s hon-mun f30
 at @nha-trang.3
-c bai-bien-nha-trang m25
+c bai-bien-nha-trang f45
 ao @nha-trang.4
 -
 as @nha-trang.0

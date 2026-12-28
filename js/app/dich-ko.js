@@ -2096,7 +2096,7 @@ export default {
 "Cà phê Tùng ở số 6 Khu Hòa Bình đã mở hơn nửa thế kỷ.": "호아빈 광장 6번지에 자리한 뚱 커피는 반세기 넘게 문을 열어 온 달랏의 노포 카페예요.",
 "Khoảng 7:00–21:30 hằng ngày": "매일 약 7:00~21:30",
 "Không bán vé, chỉ trả tiền nước": "입장권 없음, 음료값만 내면 됩니다",
-// Bảo tàng Trà Long Đỉnh = Long Dinh 차 박물관
+// Bảo tàng Trà Long Đỉnh = 롱딘 차 박물관
 "Ở thôn Phát Chi, xã Trạm Hành, Bảo tàng Trà Long Đỉnh trưng bày dụng cụ, máy móc và tư liệu về nghề trà, kèm vườn trà mẫu và khu thưởng trà. Tùy gói,": "짬한면 팟찌 마을의 롱딘 차 박물관은 제다 도구와 기계, 차 산업 자료를 전시하고 시범 차밭과 시음 공간도 갖추고 있어요. 패키지 구성에 따라…",
 "Khoảng 8:00–16:30 hằng ngày": "매일 약 8:00~16:30",
 "Khoảng 99.000 đến 150.000 đồng một người; giá có thể đổi": "1인 약 99,000~150,000동, 가격은 바뀔 수 있음",

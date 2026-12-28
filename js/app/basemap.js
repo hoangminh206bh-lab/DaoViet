@@ -2,6 +2,7 @@
 // Nhìn xa: nền địa hình không chữ + tên vùng và nhãn biển đảo của Việt Nam do trang tự đặt.
 // Nhìn gần (từ mức 10): nền đường phố có tên đường, hồ, phường bằng tiếng Việt.
 import { REGIONS, esc, regionById, regionName } from "./data.js";
+import { t } from "./shell.js";
 
 const ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services";
 const STREET_FROM = 10;
@@ -79,6 +80,13 @@ function decorate(map) {
 /** regionsFrom: từ mức phóng nào thì hiện tên vùng (trang Bản đồ tự ghi tên vùng ở mức xa hơn). */
 export function addBaseMap(map, lang, { regionsFrom = 0 } = {}) {
   const L = window.L;
+  // Leaflet ghi nhãn nút bằng tiếng Anh, nên dựng lại nút phóng to, thu nhỏ theo ngôn ngữ đang đọc
+  if (map.zoomControl) {
+    const { position } = map.zoomControl.options;
+    map.zoomControl.remove();
+    map.zoomControl = L.control.zoom({ position, zoomInTitle: t("map.in"), zoomOutTitle: t("map.out") }).addTo(map);
+  }
+  map.on("popupopen", (e) => e.popup.getElement()?.querySelector(".leaflet-popup-close-button")?.setAttribute("aria-label", t("close")));
   map.attributionControl?.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noreferrer">Leaflet</a>');
   L.tileLayer(`${ESRI}/World_Terrain_Base/MapServer/tile/{z}/{y}/{x}`, {
     attribution: "Tiles © Esri", maxNativeZoom: 9, maxZoom: 17, className: "map-terrain",

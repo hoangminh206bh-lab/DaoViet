@@ -6,7 +6,7 @@ import {
 } from "./data.js";
 import { langStore, prefStore } from "./store.js";
 import { placeScore } from "./reco.js";
-import { favBtnHtml, hydrateImages, icon, imgHtml, initShell, keepFocus, observeReveals, regionOptions, showLoadError, t, stayText, ticketHoursHtml, tripBtnHtml } from "./shell.js";
+import { escHere, favBtnHtml, hydrateImages, icon, imgHtml, initShell, keepFocus, observeReveals, regionOptions, showLoadError, t, stayText, ticketHoursHtml, tripBtnHtml } from "./shell.js";
 
 const PAGE_SIZE = 30;
 const params = new URLSearchParams(location.search);
@@ -42,8 +42,8 @@ function ensureQuickView() {
   qvBackdrop.addEventListener("click", closeQuickView);
   document.addEventListener("keydown", (e) => {
     if (!qvPlaceId) return;
-    if (e.key === "Escape") closeQuickView();
-    if (e.key === "Tab") {
+    if (escHere(e)) closeQuickView();
+    if (e.key === "Tab" && !document.querySelector("dialog[open]")) {
       const items = [...qvDrawer.querySelectorAll("a[href],button")];
       const first = items[0], last = items[items.length - 1];
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }

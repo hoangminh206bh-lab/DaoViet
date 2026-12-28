@@ -17,10 +17,13 @@ function makeStore(key, initial, sanitize) {
   load();
   const subs = new Set();
   const notify = () => subs.forEach((f) => { try { f(state); } catch { /* ignore */ } });
+  /** Trả về false khi trình duyệt không cho lưu; lúc đó giá trị mới chỉ còn trong thẻ đang mở. */
   const set = (next) => {
     state = typeof next === "function" ? next(state) : next;
-    try { localStorage.setItem(PREFIX + key, JSON.stringify(state)); } catch { /* quota */ }
+    let saved = true;
+    try { localStorage.setItem(PREFIX + key, JSON.stringify(state)); } catch { saved = false; }
     notify();
+    return saved;
   };
   window.addEventListener("storage", (e) => {
     if (e.key === PREFIX + key && e.newValue !== null) {
@@ -33,6 +36,7 @@ function makeStore(key, initial, sanitize) {
   return {
     get: () => state,
     set,
+    undo: (prev) => { state = prev; notify(); },
     reload: () => { load(); notify(); },
     subscribe: (fn) => { subs.add(fn); return () => subs.delete(fn); },
   };
@@ -44,8 +48,13 @@ const cleanIds = (v) =>
 export const favStore = makeStore("fav", [], cleanIds);
 export const visitedStore = makeStore("visited", [], cleanIds);
 
-export const toggleIn = (store, id) =>
-  store.set((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+/** Thêm hoặc bỏ một địa danh. Không lưu được thì trả lại như cũ và báo, để khách không tưởng là đã lưu. */
+export function toggleIn(store, id) {
+  const prev = store.get();
+  if (store.set(prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id])) return;
+  store.undo(prev);
+  document.dispatchEvent(new CustomEvent("dv:nosave"));
+}
 
 // Language (vi, en, zh, ko, ja)
 const LANG_IDS = ["vi", "en", "zh", "ko", "ja"];

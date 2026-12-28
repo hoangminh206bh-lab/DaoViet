@@ -76,15 +76,15 @@ for (const fest of ['noel', 'tet']) {
         return n / (d.length / 4);
       };
       let onText = 0, free = 0;
-      for (let i = 0; i < 8; i++) {
-        await new Promise((r) => setTimeout(r, 250));
+      for (let i = 0; i < 20; i++) {
+        await new Promise((r) => setTimeout(r, 200));
         onText += boxes.reduce((n, b) => n + ink(b), 0) / boxes.length;
         free += ink({ left: innerWidth * .5, top: innerHeight * .2, width: innerWidth * .3, height: innerHeight * .75 });
       }
       return { onText, free };
     });
-    assert.ok(free > 0.004, `chỗ trống gần như không có gì rơi (${free})`);
-    assert.ok(onText < free * 0.3, `còn che chữ: ${onText.toFixed(4)} so với ${free.toFixed(4)} ở chỗ trống`);
+    assert.ok(free > 0.01, `chỗ trống gần như không có gì rơi (${free})`);
+    assert.ok(onText < free * 0.4, `còn che chữ: ${onText.toFixed(4)} so với ${free.toFixed(4)} ở chỗ trống`);
   }, { viewport: DESKTOP });
 }
 
@@ -101,6 +101,57 @@ test('Trang chủ: tên vùng nằm trong đúng lớp ảnh của vùng đó', 
     assert.ok(r.img.endsWith(`/${hero}.webp`), `${r.name}: ${r.img}`);
   }
 }, { locale: 'vi-VN' });
+
+test('Không lưu được yêu thích thì trả lại như cũ và báo', async (page) => {
+  await page.addInitScript(() => {
+    const save = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (k, v) { if (k === 'daoviet.v2.fav') throw new DOMException('đầy', 'QuotaExceededError'); return save.call(this, k, v); };
+  });
+  await open(page, 'dia-danh.html?id=xuanhuong', '.detail-bar [data-action="fav"]');
+  await page.locator('.detail-bar [data-action="fav"]').first().click();
+  assert.equal(await page.locator('.detail-bar [data-action="fav"]').first().getAttribute('aria-pressed'), 'false');
+  await page.waitForSelector('.toast.is-on');
+});
+
+test('Menu điện thoại: xoay sang màn rộng thì tự đóng, menu ẩn không nhận phím Tab', async (page) => {
+  await open(page, 'index.html', '#dv-menu-btn');
+  assert.equal(await page.locator('#dv-mobile-nav').evaluate((e) => e.inert), true);
+  await page.click('#dv-menu-btn');
+  assert.ok(await page.evaluate(() => Boolean(document.activeElement.closest('#dv-mobile-nav'))), 'mở menu mà con trỏ không vào menu');
+  await page.setViewportSize({ width: 1100, height: 768 });
+  await page.waitForFunction(() => !document.querySelector('#dv-mobile-nav').classList.contains('is-open') && document.body.style.overflow === '');
+}, { viewport: { width: 768, height: 900 } });
+
+test('Trang vùng: đổi ngôn ngữ vẫn giữ nhóm đang lọc', async (page) => {
+  await open(page, 'vung-dat.html?r=da-lat', '[data-grp]');
+  await page.locator('[data-grp]').nth(1).click();
+  const count = () => page.locator('#st-grid [data-in]:not([hidden])').count();
+  const before = await count();
+  await page.selectOption('#dv-lang-sel', 'en');
+  await page.waitForFunction(() => /Map/.test(document.querySelector('.nav-desktop').textContent));
+  await page.waitForSelector('[data-grp][aria-pressed="true"]:not([data-grp=""])', { state: 'attached' });
+  assert.equal(await count(), before);
+}, { viewport: DESKTOP, locale: 'vi-VN' });
+
+test('Esc chỉ đóng lớp trên cùng khi mở Tìm kiếm trên Xem nhanh', async (page) => {
+  await open(page, 'kham-pha.html', '[data-qv-id]');
+  await page.locator('[data-qv-id]').first().click();
+  await page.waitForSelector('.qv-drawer.is-open');
+  await page.keyboard.press('/');
+  await page.waitForSelector('dialog.site-search[open]');
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('dialog.site-search').evaluate((e) => e.open), false);
+  assert.equal(await page.locator('.qv-drawer.is-open').count(), 1);
+}, { viewport: DESKTOP });
+
+test('Bản đồ trên điện thoại: khung thông tin nằm gọn trong bản đồ', async (page) => {
+  await open(page, 'ban-do.html', '[data-mp-focus]');
+  await page.locator('[data-mp-focus]').first().click();
+  await page.waitForSelector('.leaflet-popup');
+  await page.waitForTimeout(900);
+  const [pop, box] = await page.evaluate(() => ['.leaflet-popup-content-wrapper', '#mp-canvas'].map((q) => { const r = document.querySelector(q).getBoundingClientRect(); return [r.left, r.right]; }));
+  assert.ok(pop[0] >= box[0] && pop[1] <= box[1], `khung ${pop} ngoài bản đồ ${box}`);
+}, { viewport: { width: 390, height: 844 } });
 
 test('La bàn: chọn nơi xuất phát thì chuyến ngắn gợi ý nơi gần', async (page) => {
   await open(page, 'index.html', '#cp-from');

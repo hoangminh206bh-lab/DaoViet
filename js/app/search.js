@@ -123,6 +123,17 @@ export function openSearch() {
   input.focus();
 }
 
+/** Ngôn ngữ vừa đổi trong lúc bảng đang mở (chẳng hạn đổi ở thẻ khác): đổi nhãn và kết quả tại chỗ, giữ chữ đang gõ. */
+export function refreshSearch() {
+  if (!dialog?.open) return;
+  dialog.setAttribute("aria-label", t("search"));
+  const input = dialog.querySelector("input");
+  input.setAttribute("aria-label", t("search"));
+  input.placeholder = t("search.ph");
+  dialog.querySelector("[data-search-close]").setAttribute("aria-label", t("close"));
+  renderResults();
+}
+
 /** Gắn một lần cho cả trang; nút nằm trong thanh đầu trang nên nghe từ document. */
 export function setupSearch() {
   document.addEventListener("click", (e) => { if (e.target.closest?.("[data-dv-search]")) openSearch(); });

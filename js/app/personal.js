@@ -64,5 +64,6 @@ function renderFavs() {
 loadCoreData().then(() => {
   initShell({ active: "fav", onLangChange: renderFavs });
   favStore.subscribe(renderFavs);
+  visitedStore.subscribe(renderFavs);
   renderFavs();
 }).catch((err) => showLoadError("personal-root", "fav", err));

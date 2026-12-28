@@ -1,7 +1,7 @@
 // Dạo Việt — Shared Page Shell (Header, Footer, Icons, Reveal, Lightbox)
 import { LANGS, MACROS, PLACES, REGIONS, esc, ticketParts, tx, loadCredits, loadTexts, photoFocus, photoFocusY, placeById, placeName, regionById, regionName, tFor, thumb } from "./data.js";
 import { favStore, isReducedMotion, langStore, motionStore, toggleIn } from "./store.js";
-import { setupSearch } from "./search.js";
+import { refreshSearch, setupSearch } from "./search.js";
 import { festSwitchHtml, initFestive } from "./festive.js";
 
 const ICON_PATHS = {
@@ -262,27 +262,43 @@ export function syncMotionClass() {
 let lbEl = null;
 export function openLightbox(src, caption = "") {
   if (!lbEl) {
-    lbEl = document.createElement("div");
+    // showModal() tự giữ con trỏ bàn phím trong khung ảnh, đóng thì trả về ảnh vừa bấm
+    lbEl = document.createElement("dialog");
     lbEl.className = "lightbox";
-    lbEl.setAttribute("role", "dialog");
-    lbEl.setAttribute("aria-modal", "true");
     lbEl.innerHTML = `<button type="button" class="lightbox__close" aria-label="Close">${icon("close", 22)}</button><img class="lightbox__img" src="" alt=""><p class="lightbox__cap"></p>`;
     document.body.appendChild(lbEl);
     lbEl.querySelector(".lightbox__close").addEventListener("click", closeLightbox);
     lbEl.addEventListener("click", (e) => { if (e.target === lbEl) closeLightbox(); });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && lbEl.classList.contains("is-open")) closeLightbox(); });
+    lbEl.addEventListener("close", () => { lbEl.classList.remove("is-open"); document.body.style.overflow = ""; });
   }
   lbEl.querySelector(".lightbox__img").src = src;
   lbEl.querySelector(".lightbox__img").alt = caption;
   lbEl.querySelector(".lightbox__close").setAttribute("aria-label", t("close"));
   lbEl.querySelector(".lightbox__cap").textContent = caption;
+  lbEl.setAttribute("aria-label", caption || t("lightbox.open"));
   lbEl.classList.add("is-open");
+  if (!lbEl.open) lbEl.showModal();
   document.body.style.overflow = "hidden";
 }
 export function closeLightbox() {
-  if (!lbEl) return;
-  lbEl.classList.remove("is-open");
-  document.body.style.overflow = "";
+  if (lbEl?.open) lbEl.close();
+}
+
+/** Phím Esc này có dành cho lớp nằm dưới không, hay một khung đang mở ở trên đã nhận rồi. */
+export const escHere = (e) => e.key === "Escape" && !e.defaultPrevented && !document.querySelector("dialog[open]");
+
+let toastEl = null, toastEnd = 0;
+function toast(text) {
+  if (!toastEl) {
+    toastEl = document.createElement("p");
+    toastEl.className = "toast no-print";
+    toastEl.setAttribute("role", "status");
+    document.body.appendChild(toastEl);
+  }
+  toastEl.textContent = text;
+  toastEl.classList.add("is-on");
+  clearTimeout(toastEnd);
+  toastEnd = setTimeout(() => toastEl.classList.remove("is-on"), 6000);
 }
 
 // Global event delegation for fav / select / lightbox buttons
@@ -290,6 +306,7 @@ let delegated = false;
 function setupDelegation() {
   if (delegated) return;
   delegated = true;
+  document.addEventListener("dv:nosave", () => { syncActionButtons(); toast(t("save.fail")); });
   document.addEventListener("click", (e) => {
     const btn = e.target.closest("[data-action]");
     if (!btn) return;
@@ -416,7 +433,19 @@ export function initShell(opts = {}) {
     progEl.style.width = `${Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100)).toFixed(1)}%`;
   };
 
-  const renderHeader = () => {
+  /** Mở hoặc đóng menu điện thoại: khóa cuộn, chặn bấm vào menu ẩn, đưa con trỏ bàn phím vào rồi trả lại. */
+  const menuItems = () => [...drawerEl.querySelectorAll("a, button")].filter((el) => el.getClientRects().length);
+  const setDrawer = (open) => {
+    drawerOpen = open;
+    drawerEl.classList.toggle("is-open", open);
+    drawerEl.inert = !open;
+    document.body.style.overflow = open ? "hidden" : "";
+    renderHeader();
+    (open ? menuItems()[0] : headerEl.querySelector("#dv-menu-btn"))?.focus({ preventScroll: true });
+  };
+
+  const renderHeader = () => keepFocus(headerEl, drawHeader);
+  const drawHeader = () => {
     const lang = langStore.get();
     document.documentElement.lang = lang === "zh" ? "zh-Hans" : lang;
     const skipEl = document.querySelector(".skip-link");
@@ -472,13 +501,7 @@ export function initShell(opts = {}) {
       syncMotionClass();
       renderHeader();
     });
-    headerEl.querySelector("#dv-menu-btn").addEventListener("click", () => {
-      drawerOpen = !drawerOpen;
-      drawerEl.classList.toggle("is-open", drawerOpen);
-      document.body.style.overflow = drawerOpen ? "hidden" : "";
-      updateHeaderStyle();
-      renderHeader();
-    });
+    headerEl.querySelector("#dv-menu-btn").addEventListener("click", () => setDrawer(!drawerOpen));
     updateHeaderStyle();
   };
 
@@ -521,14 +544,18 @@ export function initShell(opts = {}) {
 
   window.addEventListener("scroll", updateHeaderStyle, { passive: true });
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && drawerOpen) {
-      drawerOpen = false;
-      drawerEl.classList.remove("is-open");
-      document.body.style.overflow = "";
-      updateHeaderStyle();
-      renderHeader();
-    }
+    if (!drawerOpen) return;
+    if (escHere(e)) { setDrawer(false); return; }
+    if (e.key !== "Tab" || document.querySelector("dialog[open]")) return;
+    // Menu đang mở thì phím Tab đi vòng giữa nút đóng và các mục trong menu
+    const items = [headerEl.querySelector("#dv-menu-btn"), ...menuItems()];
+    const at = items.indexOf(document.activeElement);
+    e.preventDefault();
+    items[(at + (e.shiftKey ? -1 : 1) + items.length) % items.length].focus();
   });
+  // Xoay ngang hoặc kéo rộng tới cỡ có thanh menu đầy đủ thì nút đóng biến mất, nên tự đóng menu
+  window.matchMedia("(min-width: 1024px)").addEventListener("change", (e) => { if (e.matches && drawerOpen) setDrawer(false); });
+  drawerEl.inert = true;
 
   initFestive(headerEl, t);
   renderHeader();
@@ -541,7 +568,8 @@ export function initShell(opts = {}) {
       if (langStore.get() !== lang) return;
       renderHeader();
       renderFooter();
-          if (onLangChange) onLangChange();
+      if (onLangChange) onLangChange();
+      refreshSearch();
     });
   });
 

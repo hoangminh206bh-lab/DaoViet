@@ -11,6 +11,16 @@ import { creditsBlockHtml, favBtnHtml, icon, imgHtml, initShell, noPhotoArt, sho
 const params = new URLSearchParams(location.search);
 const placeId = currentId(params.get("id") || "deo-ma-pi-leng");
 let miniMap = null;
+
+/** Nút "Đánh dấu đã đến" theo đúng danh sách đã lưu, kể cả khi đánh dấu ở thẻ khác. */
+function syncVisited() {
+  const btn = document.getElementById("dt-vis");
+  if (!btn) return;
+  const on = visitedStore.get().includes(placeId);
+  btn.setAttribute("aria-pressed", String(on));
+  btn.textContent = on ? t("visited.yes") : t("visited.mark");
+}
+visitedStore.subscribe(syncVisited);
 let wholePhoto = false;
 
 function figureHtml(c, tint, full, lang) {
@@ -159,13 +169,7 @@ function renderPage() {
   wireCreditsBlock(root);
 
   // Wire buttons
-  document.getElementById("dt-vis").addEventListener("click", () => {
-    toggleIn(visitedStore, p.id);
-    const on = visitedStore.get().includes(p.id);
-    const b = document.getElementById("dt-vis");
-    b.setAttribute("aria-pressed", String(on));
-    b.textContent = on ? t("visited.yes") : t("visited.mark");
-  });
+  document.getElementById("dt-vis").addEventListener("click", () => toggleIn(visitedStore, p.id));
 
   // Bản đồ nhỏ: lúc mở chỉ có ghim của nơi này; lăn chuột thu nhỏ mới hiện các nơi khác
   if (hasCoords(p) && window.L) {
