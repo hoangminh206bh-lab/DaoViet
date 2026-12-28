@@ -2599,8 +2599,12 @@ export default {
 "Sạp chợ mở ngay ra vỉa hè.": "摊位直接开在人行道边。",
 // Sun World Vũng Tàu Aqua Adventure = Sun World Vũng Tàu Aqua Adventure
 "Aqua Adventure là công viên nước ven biển trong khu Blanca City, trên đường 3 Tháng 2. Hồ tạo sóng, sông lười và các cụm đường trượt tạo lựa chọn cho": "Aqua Adventure 是位于2月3日路 Blanca City 内的海滨水上乐园，造浪池、漂流河与多组滑道为游客带来丰富选择…",
-"Bờ biển Vũng Tàu nhìn từ trên núi, phố xá san sát chạy ra tận mép sóng": "从山上俯瞰头顿海岸，密集的街区一直延伸到浪边",
-"Bờ biển Vũng Tàu năm 2022, trước khi công viên nước mở cửa. Công viên cũng nằm dọc dải biển này.": "2022年的头顿海岸，那时水上乐园尚未开业。乐园也坐落在这条海岸线上。",
+"Dòng sông lười xanh biếc uốn giữa hàng dừa ở Aqua Adventure, hai bên là tháp và ống trượt nước": "Aqua Adventure 碧蓝的懒人河在椰树间蜿蜒，两旁是滑梯塔与水滑道",
+"Dòng sông lười ở Aqua Adventure, tháng 8 năm 2026.": "Aqua Adventure 的懒人河，2026年8月。",
+"Đường trượt nhiều làn đỏ, cam, vàng chạy dài từ tháp cao, ống trượt xanh uốn bên cạnh": "红、橙、黄多道滑梯从高塔直冲而下，绿色滑道在旁盘绕",
+"Đường trượt nhiều làn dưới trời nắng.": "晴空下的多道滑梯。",
+"Nhà nước nhiều tầng với xô nước khổng lồ trên đỉnh, ống trượt xanh đổ xuống hồ cạn": "顶部有巨型水桶的多层戏水屋，青绿色滑道通向浅水池",
+"Khu nhà nước cho gia đình và trẻ nhỏ.": "适合家庭和孩子的戏水屋。",
 
 // ========== Cần Thơ = 芹苴 ==========
 "Chợ nổi, vườn trái cây và đời sống sông nước": "水上市场、果园飘香与地道水乡慢生活",

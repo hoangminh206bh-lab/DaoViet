@@ -71,7 +71,7 @@ const PHOTO_FOCUS = {
   "yen-tu": .34, "dinh": .36,
   "hang-toi": .57, "dia-dao-cu-chi": .4, "lang-nghe-keo-dua": .55, "ghenh-rang-tien-sa": .7, "bao-tang-cham": .52,
   "bao-tang-the-gioi-ca-phe": .49, "bao-tang-dak-lak": .45, "nha-tho-da-phat-diem": .6, "dinh-cau-cho-dem": .56, "ho-tri-an": .12, "vien-hai-duong-hoc": .58, "chua-tay-an": .3, "cho-noi-phong-dien": .38, "con-tan-phong": .42, "ho-than-tho": .78, "vuon-quoc-gia-phu-quoc": .38,
-  "lang-co": .36, "lang-rau-tra-que": .36, "ban-pom-coong": .36, "ho-may-park": .57, "hon-chong": .44, "hon-rom": 0.08, "cu-lao-cham": 0.12
+  "lang-co": .36, "lang-rau-tra-que": .36, "ban-pom-coong": .36, "ho-may-park": .57, "hon-chong": .44, "hon-rom": 0.08, "cu-lao-cham": 0.12, "aqua-adventure": 0.34
 };
 /** Ảnh đứng: điểm nhấn theo chiều dọc (0 = mép trên) để khung ngang không cắt mất phần chính. Không ghi thì giữ mức chung. */
 const PHOTO_FOCUS_Y = { "lang-gom-thanh-ha": .4, "eo-gio": .46, "nui-sam": .45, "la-pan-tan": .42, "dao-ly-son": .5,

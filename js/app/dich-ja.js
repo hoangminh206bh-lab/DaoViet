@@ -2599,8 +2599,12 @@ export default {
 "Sạp chợ mở ngay ra vỉa hè.": "歩道に面して開く店先。",
 // Sun World Vũng Tàu Aqua Adventure = Sun World ブンタウ・アクア・アドベンチャー
 "Aqua Adventure là công viên nước ven biển trong khu Blanca City, trên đường 3 Tháng 2. Hồ tạo sóng, sông lười và các cụm đường trượt tạo lựa chọn cho": "アクア・アドベンチャーは3月2日通りのブランカ・シティ内にある海辺のウォーターパークです。波のプールや流れるプール、多彩なスライダーが揃い、家族連れやグループにもぴったりの遊び場に…",
-"Bờ biển Vũng Tàu nhìn từ trên núi, phố xá san sát chạy ra tận mép sóng": "山の上から見たブンタウの海岸、街並みが波打ち際まで続く",
-"Bờ biển Vũng Tàu năm 2022, trước khi công viên nước mở cửa. Công viên cũng nằm dọc dải biển này.": "ウォーターパーク開業前、2022年のブンタウの海岸。パークもこの海岸沿いにあります。",
+"Dòng sông lười xanh biếc uốn giữa hàng dừa ở Aqua Adventure, hai bên là tháp và ống trượt nước": "アクアアドベンチャーのヤシの間を曲がりくねる青い流れるプール、両側にスライダーの塔",
+"Dòng sông lười ở Aqua Adventure, tháng 8 năm 2026.": "アクアアドベンチャーの流れるプール、2026年8月。",
+"Đường trượt nhiều làn đỏ, cam, vàng chạy dài từ tháp cao, ống trượt xanh uốn bên cạnh": "高い塔から長く伸びる赤・オレンジ・黄色のレーンと、そばで曲線を描く緑のチューブ",
+"Đường trượt nhiều làn dưới trời nắng.": "青空の下の多レーンスライダー。",
+"Nhà nước nhiều tầng với xô nước khổng lồ trên đỉnh, ống trượt xanh đổ xuống hồ cạn": "てっぺんに巨大なバケツがある多層のウォーターハウスと、浅いプールへ下りる青緑のスライダー",
+"Khu nhà nước cho gia đình và trẻ nhỏ.": "家族連れや小さな子ども向けのウォーターハウス。",
 
 // ========== Cần Thơ = カントー ==========
 "Chợ nổi, vườn trái cây và đời sống sông nước": "水上マーケットと果樹園、豊かな水辺の暮らし",

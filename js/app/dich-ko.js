@@ -2599,8 +2599,12 @@ export default {
 "Sạp chợ mở ngay ra vỉa hè.": "인도 바로 옆에 열린 가게들.",
 // Sun World Vũng Tàu Aqua Adventure = Sun World 붕따우 아쿠아 어드벤처
 "Aqua Adventure là công viên nước ven biển trong khu Blanca City, trên đường 3 Tháng 2. Hồ tạo sóng, sông lười và các cụm đường trượt tạo lựa chọn cho": "아쿠아 어드벤처는 3월 2일 거리(3 Tháng 2)의 블랑카 시티(Blanca City) 단지 안에 있는 해변 워터파크예요. 파도풀과 유수풀, 다양한 슬라이드 존이 마련되어 있어 물놀이를 즐기기에 좋은 선택지가…",
-"Bờ biển Vũng Tàu nhìn từ trên núi, phố xá san sát chạy ra tận mép sóng": "산 위에서 본 붕따우 해안, 빼곡한 시가지가 파도 끝까지 이어진 모습",
-"Bờ biển Vũng Tàu năm 2022, trước khi công viên nước mở cửa. Công viên cũng nằm dọc dải biển này.": "워터파크가 문을 열기 전, 2022년의 붕따우 해안. 워터파크도 이 해안을 따라 자리해 있어요.",
+"Dòng sông lười xanh biếc uốn giữa hàng dừa ở Aqua Adventure, hai bên là tháp và ống trượt nước": "아쿠아 어드벤처의 야자수 사이로 굽이치는 푸른 유수풀과 양옆의 슬라이드 타워",
+"Dòng sông lười ở Aqua Adventure, tháng 8 năm 2026.": "아쿠아 어드벤처의 유수풀, 2026년 8월.",
+"Đường trượt nhiều làn đỏ, cam, vàng chạy dài từ tháp cao, ống trượt xanh uốn bên cạnh": "높은 타워에서 길게 내려오는 빨강, 주황, 노랑 슬라이드와 옆으로 휘감긴 초록 튜브",
+"Đường trượt nhiều làn dưới trời nắng.": "맑은 하늘 아래 여러 레인의 슬라이드.",
+"Nhà nước nhiều tầng với xô nước khổng lồ trên đỉnh, ống trượt xanh đổ xuống hồ cạn": "꼭대기에 거대한 물통이 달린 여러 층의 물놀이 시설과 얕은 풀로 내려오는 청록색 슬라이드",
+"Khu nhà nước cho gia đình và trẻ nhỏ.": "가족과 아이들을 위한 물놀이 시설.",
 
 // ========== Cần Thơ = 껀터 ==========
 "Chợ nổi, vườn trái cây và đời sống sông nước": "수상시장과 과수원, 그리고 정겨운 강변의 일상",
