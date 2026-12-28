@@ -1,0 +1,417 @@
+[
+  {
+    "vung": "ha-noi",
+    "dong": "Ngõ Đồng Xuân có bún ốc nguội, bánh tôm; sau đó uống cà phê trứng ở phố Nguyễn Hữu Huân.",
+    "van_de": "Ngõ Đồng Xuân có bún ốc Thúy và bánh tôm. Chưa thấy nguồn xác nhận riêng món ốc nguội tại ngõ.",
+    "nen_sua": "Ngõ Đồng Xuân có bún ốc, bánh tôm. Ghé phố Nguyễn Hữu Huân uống cà phê trứng.",
+    "nguon": [
+      "https://mia.vn/cam-nang-du-lich/ngo-dong-xuan-ha-noi-21802",
+      "https://mia.vn/cam-nang-du-lich/top-quan-ca-phe-trung-ha-noi-16336"
+    ]
+  },
+  {
+    "vung": "ha-giang",
+    "dong": "Đồ nướng, xôi ngũ sắc trong mấy căn nhà cổ quanh chợ Đồng Văn.",
+    "van_de": "Có xôi ngũ sắc ở Đồng Văn, chưa xác nhận các nhà cổ quanh chợ bán cả hai món vào buổi tối.",
+    "nen_sua": "Dạo phố cổ Đồng Văn, ghé hàng đồ nướng hoặc hỏi mua xôi ngũ sắc.",
+    "nguon": [
+      "https://sinhtour.vn/nha-hang-cao-nguyen-dong-van/",
+      "https://sinhtour.vn/dac-san-dong-van/"
+    ]
+  },
+  {
+    "vung": "ha-giang",
+    "dong": "Thịt lợn đen, rau cải mèo ở trung tâm Mèo Vạc.",
+    "van_de": "Nguồn có nhắc lợn cắp nách ở Mèo Vạc, chưa xác nhận cải mèo đi kèm tại quán ở trung tâm.",
+    "nen_sua": "Ghé quán ở Mèo Vạc ăn thịt lợn, hỏi thêm rau theo mùa.",
+    "nguon": [
+      "https://mia.vn/cam-nang-du-lich/lon-cap-nach-ha-giang-dac-san-dan-da-cua-vung-cao-ha-giang-3426"
+    ]
+  },
+  {
+    "vung": "ha-giang",
+    "dong": "Cơm homestay ở Du Già có gà đồi, cá suối, rau rừng.",
+    "van_de": "Gà bản và cá suối là món địa phương. Thực đơn ở từng nhà và rau rừng chưa xác nhận được.",
+    "nen_sua": "Nghỉ ở Du Già, hỏi chủ nhà trước xem có gà bản, cá suối và rau gì.",
+    "nguon": [
+      "https://mia.vn/cam-nang-du-lich/tham-quan-thac-du-gia-13305"
+    ]
+  },
+  {
+    "vung": "sa-pa",
+    "dong": "Thịt nướng cuốn cải mèo, trứng nướng, cơm lam quanh Nhà thờ đá.",
+    "van_de": "Có đồ nướng gần nhà thờ. Chưa xác nhận xiên thịt cuốn cải mèo và trứng nướng tại cùng khu bán hàng.",
+    "nen_sua": "Ghé khu chợ đêm Sa Pa ăn xiên nướng, tìm thêm cơm lam.",
+    "nguon": [
+      "https://blog.vexere.com/cho-dem-sapa/",
+      "https://sinhtour.vn/cho-phien-sapa/"
+    ]
+  },
+  {
+    "vung": "sa-pa",
+    "dong": "Lợn cắp nách quay, rau su su luộc ở các quán trong thị xã.",
+    "van_de": "Có lợn cắp nách ở Sa Pa. Chưa xác minh quán phục vụ kèm su su luộc.",
+    "nen_sua": "Thử lợn cắp nách ở Sa Pa, gọi thêm đĩa rau theo mùa.",
+    "nguon": [
+      "https://blog.vexere.com/du-lich-sa-pa-thang-6-co-gi-hot/",
+      "https://blog.vexere.com/an-gi-o-sapa-top-4-dac-san-sapa-vua-la-vua-ngon/"
+    ]
+  },
+  {
+    "vung": "ninh-binh",
+    "dong": "Dê tái chanh, ốc núi ở bến Tam Cốc.",
+    "van_de": "Chưa xác nhận quán bán cả hai món ngay bến. Ốc núi còn phụ thuộc mùa.",
+    "nen_sua": "Ăn dê tái chanh ở Tam Cốc, hỏi thêm ốc núi khi vào mùa.",
+    "nguon": [
+      "https://mia.vn/cam-nang-du-lich/thit-de-com-chay-mon-an-gay-nho-thuong-cua-co-do-ninh-binh-3152",
+      "https://mia.vn/cam-nang-du-lich/tu-che-bien-ban-da-biet-cach-cach-luoc-oc-nui-ninh-binh-chua-3042",
+      "https://sinhtour.vn/tam-coc-bich-dong/"
+    ]
+  },
+  {
+    "vung": "cao-bang",
+    "dong": "Vịt quay 7 vị, bánh áp chao ở phố đi bộ Kim Đồng, thành phố Cao Bằng.",
+    "van_de": "Có địa chỉ vịt quay ở đường Kim Đồng. Chưa xác minh hàng bánh áp chao trong đoạn phố đi bộ.",
+    "nen_sua": "Ăn vịt quay bảy vị trên phố Kim Đồng, tìm thêm bánh áp chao trong thành phố.",
+    "nguon": [
+      "https://sinhtour.vn/dac-san-cao-bang/",
+      "https://mia.vn/cam-nang-du-lich/thuong-thuc-banh-ap-chao-cao-bang-16630"
+    ]
+  },
+  {
+    "vung": "cao-bang",
+    "dong": "Cá suối, vịt cỏ quanh thác; mùa thu có hạt dẻ Trùng Khánh rang nóng.",
+    "van_de": "Có đặc sản Trùng Khánh nhưng chưa xác nhận các hàng quanh thác bán vịt cỏ và hạt dẻ rang tại chỗ.",
+    "nen_sua": "Ăn trưa ở khu Bản Giốc. Vào mùa thu, hỏi mua hạt dẻ Trùng Khánh.",
+    "nguon": [
+      "https://vnexpress.net/cam-nang-du-lich-cao-bang-4445913.html",
+      "https://sinhtour.vn/dac-san-cao-bang/"
+    ]
+  },
+  {
+    "vung": "cao-bang",
+    "dong": "Miến dong Phja Đén nấu với gà hoặc vịt ở vùng Nguyên Bình.",
+    "van_de": "Nguồn xác nhận nơi sản xuất miến, chưa chỉ được quán nấu miến gà hoặc vịt tại đó.",
+    "nen_sua": "Ghé Nguyên Bình hỏi mua miến dong Phja Đén về làm quà.",
+    "nguon": [
+      "https://crystalbay.com/52-thuong-thuc-mien-dong-phia-den-dac-san-tru-danh-cao-bang-n53879.html"
+    ]
+  },
+  {
+    "vung": "moc-chau",
+    "dong": "Sữa tươi, sữa chua, bánh sữa ở các cửa hàng nông trường dọc quốc lộ 6.",
+    "van_de": "Có sản phẩm sữa Mộc Châu, chưa đối chiếu đủ ba loại ở cửa hàng nông trường.",
+    "nen_sua": "Ghé cửa hàng ở Mộc Châu mua sữa tươi hoặc sữa chua.",
+    "nguon": [
+      "https://vietsensetravel.com/trang-trai-bo-sua-moc-chau-n.html",
+      "https://vietsensetravel.com/mon-ngon-moc-chau-n.html"
+    ]
+  },
+  {
+    "vung": "mai-chau",
+    "dong": "Ngô luộc, cơm lam, trứng nướng ở dãy quán trên đỉnh đèo.",
+    "van_de": "Nguồn xác nhận cơm lam, đồ nướng trên đèo Thung Khe, chưa rõ có trứng nướng và ngô luộc cùng lúc.",
+    "nen_sua": "Dừng ở dãy quán trên đỉnh đèo ăn cơm lam, chọn thêm món nướng.",
+    "nguon": [
+      "https://sinhtour.vn/deo-thung-khe/"
+    ]
+  },
+  {
+    "vung": "cat-ba",
+    "dong": "Bánh đa cua hoặc bún tôm quanh chợ Cát Bà.",
+    "van_de": "Có bún tôm ở Cát Bà. Chưa xác nhận bún tôm hay bánh đa cua quanh chợ.",
+    "nen_sua": "Thử bún tôm Cát Bà, hỏi quán gần chỗ nghỉ.",
+    "nguon": [
+      "https://vietsensetravel.com/nhung-mon-an-ngon-dac-san-cat-ba-khach-du-lich-khong-the-bo-lo-n.html",
+      "https://sinhtour.vn/cho-cat-ba/"
+    ]
+  },
+  {
+    "vung": "da-nang",
+    "dong": "Bún chả cá, ốc hút và đồ ăn vặt quanh chợ Cồn.",
+    "van_de": "Xác nhận được ốc hút ở chợ Cồn. Chưa thấy địa chỉ cụ thể cho bún chả cá trong khu này.",
+    "nen_sua": "Ghé chợ Cồn ăn ốc hút rồi dạo khu quà vặt.",
+    "nguon": [
+      "https://crystalbay.com/62-an-gi-o-cho-con-da-nang-chi-voi-200k-n63757.html"
+    ]
+  },
+  {
+    "vung": "phong-nha",
+    "dong": "Gà nướng chấm muối cheo, quán nào trong thị trấn cũng có.",
+    "van_de": "Nguồn chỉ dẫn một số quán. Cụm “quán nào trong thị trấn cũng có” khẳng định quá rộng.",
+    "nen_sua": "Ở Phong Nha, tìm quán có gà nướng chấm muối cheo.",
+    "nguon": [
+      "https://mia.vn/cam-nang-du-lich/ga-nuong-cham-muoi-cheo-quang-binh-dac-san-phong-nha-6253"
+    ]
+  },
+  {
+    "vung": "phong-nha",
+    "dong": "Cơm quán dọc đường Hồ Chí Minh, gần lối vào động Thiên Đường.",
+    "van_de": "Có nhà hàng ở khu động. Chưa xác minh dãy quán cơm trên đường Hồ Chí Minh gần lối vào.",
+    "nen_sua": "Ăn trưa ở khu dịch vụ động Thiên Đường, hỏi món trước khi gọi.",
+    "nguon": [
+      "https://www.openstreetmap.org/node/4738239288",
+      "https://vietsensetravel.com/dong-thien-duong-n.html"
+    ]
+  },
+  {
+    "vung": "quy-nhon",
+    "dong": "Phố ẩm thực Ngô Văn Sở, gần ba chục hàng ăn vặt, đông từ chiều tối.",
+    "van_de": "Nguồn mô tả hơn 30 gian hàng, không phải gần 30. Số quầy có thể thay đổi.",
+    "nen_sua": "Chiều tối ghé phố ẩm thực Ngô Văn Sở, dọc phố có nhiều hàng ăn vặt.",
+    "nguon": [
+      "https://mia.vn/cam-nang-du-lich/pho-am-thuc-quy-nhon-18413"
+    ]
+  },
+  {
+    "vung": "nha-trang",
+    "dong": "Bánh căn hải sản hoặc bò nướng than ở đường Nguyễn Bỉnh Khiêm.",
+    "van_de": "Xác nhận bò nướng Lạc Cảnh ở số 44 Nguyễn Bỉnh Khiêm. Chưa xác minh bánh căn hải sản trên cùng đường.",
+    "nen_sua": "Ghé Lạc Cảnh ở 44 Nguyễn Bỉnh Khiêm ăn bò nướng than.",
+    "nguon": [
+      "https://mia.vn/cam-nang-du-lich/bo-nuong-lac-canh-quan-bo-nuong-ngon-so-1-tai-nha-trang-khong-nen-bo-lo-640",
+      "https://www.openstreetmap.org/node/3093670170",
+      "https://vinwonders.com/vi/wonderpedia/news/bo-tui-7-quan-banh-can-nha-trang/"
+    ]
+  },
+  {
+    "vung": "nha-trang",
+    "dong": "Hải sản trên nhà bè giữa vịnh, thường đi kèm tour đảo.",
+    "van_de": "Ghé làng chài không bảo đảm tiền tour bao gồm bữa hải sản trên bè.",
+    "nen_sua": "Muốn ăn hải sản trên bè, hỏi trước tour có gồm bữa trưa không.",
+    "nguon": [
+      "https://vietgoing.com/tour/dest-174-lang-chai-nha-trang.html"
+    ]
+  },
+  {
+    "vung": "nha-trang",
+    "dong": "Chợ đêm gần quảng trường 2 Tháng 4 có ốc, mực nướng.",
+    "van_de": "Có khu ẩm thực chợ đêm nhưng chưa xác nhận quầy bán cả ốc và mực nướng.",
+    "nen_sua": "Ghé chợ đêm gần quảng trường 2 Tháng 4 tìm món hải sản.",
+    "nguon": [
+      "https://vietsensetravel.com/cho-dem-nha-trang-n.html",
+      "https://vinwonders.com/vi/wonderpedia/news/review-chi-tiet-cho-dem-nha-trang-o-dau-co-gi-hap-dan/"
+    ]
+  },
+  {
+    "vung": "phan-thiet",
+    "dong": "Hải sản ở Liên Hương hoặc Phan Rí Cửa, trên đường quay về.",
+    "van_de": "Nguồn về Cổ Thạch xác nhận đường qua Liên Hương, chưa chỉ được quán hải sản ở hai điểm dừng.",
+    "nen_sua": "Trên đường về qua Liên Hương, ghé quán hỏi hải sản trong ngày.",
+    "nguon": [
+      "https://vietgoing.com/destination/610-bai-da-co-thach.html",
+      "https://crystalbay.com/63-bien-co-thach-binh-thuan-co-tam-duoc-khong-n60892.html"
+    ]
+  },
+  {
+    "vung": "can-tho",
+    "dong": "Cá lóc nướng trui, trái cây trong vườn ở Phong Điền.",
+    "van_de": "Có vườn trái cây ở Phong Điền, chưa xác minh vườn nào phục vụ cá lóc nướng trui.",
+    "nen_sua": "Ghé vườn ở Phong Điền ăn trái cây, hỏi trước nếu muốn đặt cá nướng.",
+    "nguon": [
+      "https://vinpearl.com/vi/review-kinh-nghiem-vi-vu-cho-noi-phong-dien-can-tho-chi-tiet-nhat",
+      "https://mia.vn/cam-nang-du-lich/cho-phong-dien-can-tho-15103"
+    ]
+  },
+  {
+    "vung": "ca-mau",
+    "dong": "Vọp nướng, tôm đất ở Năm Căn, ngủ lại một đêm cho đỡ vội.",
+    "van_de": "Có vọp nướng ở Cà Mau, chưa xác nhận quán bán vọp và tôm đất tại Năm Căn. Nguồn có chỉ rõ cua Năm Căn.",
+    "nen_sua": "Dừng ở Năm Căn ăn cua, nghỉ lại một đêm cho đỡ vội.",
+    "nguon": [
+      "https://blog.vexere.com/am-thuc-ca-mau/",
+      "https://mia.vn/cam-nang-du-lich/dac-san-ca-mau-thom-ngon-12497",
+      "https://vietsensetravel.com/nam-can-ca-mau-n.html"
+    ]
+  },
+  {
+    "vung": "ha-tien",
+    "dong": "Bánh canh ghẹ ở đường Trần Hầu.",
+    "van_de": "Chưa xác nhận được địa chỉ trên Trần Hầu. Nguồn ghi bánh canh chả ghẹ ở 82 Chi Lăng và xôi ở 10 Trần Hầu.",
+    "nen_sua": "Bánh canh chả ghẹ ở 82 Chi Lăng.",
+    "nguon": [
+      "https://blog.vexere.com/am-thuc-ha-tien/"
+    ]
+  },
+  {
+    "vung": "ha-tien",
+    "dong": "Chợ đêm Hà Tiên có xôi Hà Tiên, sò huyết nướng.",
+    "van_de": "Nguồn ghi có sò huyết, chưa xác nhận món sò huyết nướng bán buổi tối.",
+    "nen_sua": "Ghé chợ đêm Hà Tiên ăn xôi, dạo hàng hải sản.",
+    "nguon": [
+      "https://vinpearl.com/vi/cho-dem-ha-tien-bi-kiep-vui-choi-an-uong-vui-het-nac",
+      "https://vinwonders.com/vi/wonderpedia/news/cho-dem-ha-tien-khu-cho-dem-dac-sac-cua-mien-tay/"
+    ]
+  },
+  {
+    "vung": "ha-tien",
+    "dong": "Ghẹ, nhum, cá mú do nhà dân trên đảo nấu, nên đặt theo tàu.",
+    "van_de": "Chặng đến quần đảo Bà Lụa, chưa xác nhận nhà dân trên đảo nào nhận nấu cả ba món hay nhận đặt qua tàu.",
+    "nen_sua": "Hỏi trước người đưa ra Bà Lụa xem có thể đặt cơm hải sản ở đâu.",
+    "nguon": [
+      "https://mia.vn/cam-nang-du-lich/quan-dao-ba-lua-tieu-ha-long-cua-vung-dat-phuong-nam-11650"
+    ]
+  },
+  {
+    "vung": "phu-quoc",
+    "dong": "Ghẹ Hàm Ninh luộc, ăn trên nhà bè cạnh cầu cảng.",
+    "van_de": "Có ghẹ và nhà bè ở Hàm Ninh, nhưng Tuổi Trẻ ghi cầu cảng cũ đã tháo dỡ từ ngày 3/1/2020. Chưa xác minh lại mốc hẹn bên cầu.",
+    "nen_sua": "Ăn ghẹ luộc ở Hàm Ninh, hỏi nhà bè chỉ đường trước khi tới.",
+    "nguon": [
+      "https://tuoitre.vn/cau-cang-thuong-mai-dich-vu-ham-ninh-o-phu-quoc-mo-huong-phat-trien-du-lich-20241106150024176.htm",
+      "https://vinwonders.com/vi/wonderpedia/news/ghe-ham-ninh-phu-quoc/"
+    ]
+  },
+  {
+    "vung": "con-dao",
+    "dong": "Bún riêu cua, cháo hàu ở các quán gần chợ Côn Đảo.",
+    "van_de": "Có quán bún riêu và cháo hàu trên đảo. Chưa xác nhận cả hai ở gần chợ.",
+    "nen_sua": "Ăn bún riêu cua ở Côn Đảo hoặc ghé đường Huỳnh Thúc Kháng thử cháo hàu.",
+    "nguon": [
+      "https://mia.vn/cam-nang-du-lich/kham-pha-cho-con-dao-duy-nhat-tai-vung-bien-xinh-dep-6953",
+      "https://mia.vn/cam-nang-du-lich/dac-san-chao-hau-con-dao-thom-ngon-nuc-tieng-gan-xa-6751",
+      "https://www.openstreetmap.org/node/7187657885"
+    ]
+  },
+  {
+    "vung": "mu-cang-chai",
+    "dong": "Gà đồi, cá suối ở các quán dọc quốc lộ 32.",
+    "van_de": "Quốc lộ 32 dài, chưa xác nhận quán có cả hai món trên đoạn Khau Phạ – La Pán Tẩn.",
+    "nen_sua": "Dọc đường đến La Pán Tẩn, hỏi quán xem có gà đồi hoặc cá suối.",
+    "nguon": [
+      "https://www.greensm.com/vn-vi/news/ruong-bac-thang-mu-cang-chai",
+      "https://sinhtour.vn/dac-san-mu-cang-chai/"
+    ]
+  },
+  {
+    "vung": "ly-son",
+    "dong": "Gỏi tỏi, gỏi rong biển ở các quán gần bến tàu.",
+    "van_de": "Có cả hai món ở Lý Sơn nhưng danh sách địa chỉ chưa cho thấy cả hai cùng bán sát bến.",
+    "nen_sua": "Ở Lý Sơn, hỏi quán ăn xem có gỏi tỏi hay gỏi rong biển.",
+    "nguon": [
+      "https://vinpearl.com/vi/dac-san-ly-son-quang-ngai",
+      "https://mia.vn/cam-nang-du-lich/dac-san-ly-son-21480"
+    ]
+  },
+  {
+    "vung": "xuyen-viet",
+    "dong": "Về sân bay Nội Bài.",
+    "van_de": "lich-trinh-them.js dòng 643. Mốc 150 phút cho ô tô từ Hạ Long hơi sát nếu nối chuyến bay. Hướng ngược lại được ước tính khoảng 3 giờ, chưa tính làm thủ tục.",
+    "nen_sua": "Từ Hạ Long về Nội Bài, chừa khoảng 3 giờ đi xe và thêm giờ làm thủ tục.",
+    "nguon": [
+      "https://mia.vn/cam-nang-du-lich/nhung-cach-di-chuyen-tu-noi-bai-den-ha-long-de-dang-ban-da-biet-chua-3438"
+    ]
+  },
+  {
+    "vung": "ba-mien",
+    "dong": "Ra sân bay Đà Nẵng rồi bay vào TP.HCM, khoảng 1 giờ 25 phút trên trời.",
+    "van_de": "lich-trinh-them.js dòng 732. 45 phút là thời gian đi ô tô. Chuyến bay 85 phút hợp lý nhưng lịch chỉ ghi một chặng ô tô. Cần tách giờ đi xe, làm thủ tục và bay.",
+    "nen_sua": "Đi ô tô ra sân bay Đà Nẵng, chừa giờ làm thủ tục rồi bay khoảng 1 giờ 25 phút vào TP.HCM.",
+    "nguon": [
+      "https://crystalbay.com/35-bay-tu-da-nang-vao-sai-gon-mat-bao-lau-n59307.html"
+    ]
+  },
+  {
+    "vung": "hoi-an-ly-son",
+    "dong": "Vào cảng Sa Kỳ (Quảng Ngãi), hơn 120 km. Gọi hỏi giờ tàu từ hôm trước.",
+    "van_de": "lich-trinh-them.js dòng 940. Chặng khởi hành ở Hội An. Nguồn ghi khoảng 130 km từ Đà Nẵng qua Hội An, chưa xác nhận hơn 120 km từ Hội An. Cần đến cảng sớm để làm thủ tục.",
+    "nen_sua": "Từ Hội An đi cảng Sa Kỳ, hỏi giờ tàu từ hôm trước và đến trước giờ chạy 45 phút.",
+    "nguon": [
+      "https://crystalbay.com/63-cang-sa-ky-cach-ly-son-bao-nhieu-km-n56566.html",
+      "https://phuquocexpress.com/lich-tau-tuyen-sa-ky-ly-son"
+    ]
+  },
+  {
+    "vung": "hoi-an-ly-son",
+    "dong": "Tàu về lại Sa Kỳ, rồi ra sân bay Chu Lai hoặc ngược lên Đà Nẵng.",
+    "van_de": "lich-trinh-them.js dòng 948. 35 phút hợp lý cho tàu về Sa Kỳ. Nếu nối chuyến bay, còn khoảng 50–60 phút taxi đến sân bay Chu Lai, chưa kể thời gian chờ.",
+    "nen_sua": "Đi tàu về Sa Kỳ, thêm khoảng một giờ ô tô đến sân bay Chu Lai hoặc đi tiếp về Đà Nẵng.",
+    "nguon": [
+      "https://crystalbay.com/63-cang-sa-ky-cach-ly-son-bao-nhieu-km-n56566.html",
+      "https://phuquocexpress.com/lich-tau-tuyen-sa-ky-ly-son"
+    ]
+  },
+  {
+    "tong_ket": true,
+    "dong_bua_an_da_doc": 145,
+    "da_kiem": 130,
+    "dung": 100,
+    "khong_tra_ra": 30,
+    "ngoai_pham_vi": [
+      85,
+      119,
+      126,
+      190,
+      260,
+      300,
+      339,
+      345,
+      371,
+      376,
+      398,
+      432,
+      440,
+      460,
+      467
+    ],
+    "dong_can_xem_lai": [
+      28,
+      47,
+      51,
+      54,
+      64,
+      67,
+      79,
+      95,
+      99,
+      104,
+      113,
+      116,
+      131,
+      163,
+      188,
+      192,
+      206,
+      225,
+      228,
+      230,
+      290,
+      347,
+      383,
+      391,
+      393,
+      396,
+      421,
+      426,
+      458,
+      465
+    ],
+    "cach_dem": "Số dòng theo bản a02a7b9. Đúng khi có căn cứ cho món chính tại khu vực nêu trong câu. Không tra ra gồm cả câu chỉ xác nhận được một phần hoặc có mốc gây nhầm. Các dòng ngoài phạm vi không chỉ nơi bán cụ thể hoặc chỉ nêu tên món. Không xác nhận quán còn mở từng ngày.",
+    "di_chuyen": {
+      "da_doc": 12,
+      "chang_tau_pha_bay": [
+        644,
+        676,
+        713,
+        732,
+        789,
+        948,
+        1179,
+        1207
+      ],
+      "chang_o_to_nhac_den_tau_pha_bay": [
+        428,
+        643,
+        675,
+        940
+      ],
+      "can_xem_lai": [
+        643,
+        732,
+        940,
+        948
+      ],
+      "ghi_chu": "Không thấy thời lượng vô lý rõ rệt ở riêng 8 lượt tàu, phà, bay. 4 lưu ý liên quan đến chặng nối và khoảng cách. Không xác nhận lịch chạy theo ngày."
+    }
+  }
+]
