@@ -122,7 +122,7 @@ ul, ol { padding: 0; list-style: none; }
 .btn-seal { background: var(--c-pop); color: var(--c-deep); border-color: var(--c-pop); font-weight: 600; }
 .btn-seal:hover { background: var(--c-deep); border-color: var(--c-deep); color: var(--c-pop); }
 .on-dark .btn-seal:hover { background: #fff; border-color: #fff; color: var(--c-deep); }
-.btn-light { color: #fff; border-color: rgba(255,255,255,.68); background: rgba(255,255,255,.06); backdrop-filter: blur(6px); }
+.btn-light { color: #fff; border-color: rgba(255,255,255,.68); background: rgba(255,255,255,.06); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .btn-light:hover { background: #fff; color: var(--ink); border-color: #fff; }
 .btn-sm { min-height: 36px; padding: .35rem .85rem; font-size: .8rem; }
 .btn:disabled { opacity: .45; cursor: not-allowed; pointer-events: none; }
@@ -161,6 +161,16 @@ ul, ol { padding: 0; list-style: none; }
 }
 .field:focus { border-color: var(--ink); outline: none; box-shadow: 0 0 0 3px rgba(28,26,22,.1); }
 textarea.field { min-height: 110px; resize: vertical; line-height: 1.55; }
+/* Tự vẽ mũi tên: Safari để kiểu mặc định thì ô chọn thành nền trắng chữ trắng */
+select.field, .lang-select {
+  -webkit-appearance: none; appearance: none; cursor: pointer; text-overflow: ellipsis;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%231c1a16' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1.5 1.5 4.5 4.5 4.5-4.5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; background-size: 11px auto;
+}
+select.field { padding-right: 2.1rem; }
+/* iPhone tự phóng to trang khi chạm vào ô có chữ nhỏ hơn 16px */
+@supports (-webkit-touch-callout: none) {
+  input, select, textarea, .field, .lang-select { font-size: 16px !important; }
+}
 
 .notice {
   border-left: 3px solid var(--seal);
@@ -222,10 +232,11 @@ textarea.field { min-height: 110px; resize: vertical; line-height: 1.55; }
 .header-actions { display: flex; align-items: center; gap: 6px; }
 .lang-select {
   min-height: 38px; padding: 0 12px; border-radius: 999px;
-  border: 1px solid var(--line); background: transparent; font-size: .82rem; cursor: pointer;
+  border: 1px solid var(--line); background-color: transparent; font-size: .82rem;
+  padding-right: 28px;
 }
-@media (max-width: 379px) { .lang-select { width: 84px; padding: 0 8px; } .header-actions { gap: 2px; } }
-.site-header .lang-select { border-color: rgba(255,255,255,.48); color: #fff; }
+@media (max-width: 379px) { .lang-select { width: 84px; padding: 0 22px 0 8px; background-position: right 8px center; } .header-actions { gap: 2px; } }
+.site-header .lang-select { border-color: rgba(255,255,255,.48); color: #fff; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1.5 1.5 4.5 4.5 4.5-4.5'/%3E%3C/svg%3E"); }
 .site-header .lang-select option { color: var(--ink); background: var(--paper); }
 .motion-toggle {
   display: none; align-items: center; justify-content: center;
@@ -464,7 +475,7 @@ html.reduce-motion img[data-pano].pano-y { animation: none !important; transform
   max-width: 620px; padding: 6px 6px 6px 18px;
   border-radius: 999px;
   background: rgba(251,248,242,.92); color: var(--ink);
-  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
   box-shadow: 0 18px 46px rgba(0,0,0,.28);
 }
 .hero-search input {
@@ -649,7 +660,7 @@ html.reduce-motion .journey__dots { display: none; }
   position: absolute; top: 16px; left: 20px; z-index: 2;
   font-family: var(--font-display); font-size: 1.15rem; font-style: italic;
   color: rgba(255,255,255,.86);
-  background: rgba(0,0,0,.35); backdrop-filter: blur(6px);
+  background: rgba(0,0,0,.35); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
   padding: 4px 12px; border-radius: 999px;
 }
 .bento-card__title {
@@ -780,7 +791,7 @@ html.reduce-motion .journey__dots { display: none; }
 .stage__rail {
   display: flex; gap: 4px; overflow-x: auto;
   border-top: 1px solid rgba(255,255,255,.22);
-  background: rgba(0,0,0,.42); backdrop-filter: blur(8px);
+  background: rgba(0,0,0,.42); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
   padding: 4px clamp(12px, 3vw, 32px);
 }
 .stage__tab {
@@ -864,7 +875,7 @@ html.reduce-motion .rail-more svg { animation: none !important; }
 .place-card__actions {
   position: absolute; top: 8px; right: 8px; z-index: 3;
   display: flex; gap: 2px; border-radius: 999px;
-  background: rgba(20,18,15,.52); backdrop-filter: blur(6px); padding: 2px;
+  background: rgba(20,18,15,.52); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); padding: 2px;
 }
 .place-card__body { padding: 14px 16px 16px; display: flex; flex-direction: column; flex: 1; }
 .place-card__title {
@@ -1084,7 +1095,7 @@ html[lang="ko"] body { word-break: keep-all; overflow-wrap: break-word; }
   font-size: .76rem; font-weight: 500;
   background: rgba(28, 26, 22, .76); color: #fff;
   border: 1px solid rgba(255,255,255,.28);
-  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
   opacity: .92;
   transition: background-color .22s, transform .22s var(--ease), opacity .22s;
 }
@@ -1093,7 +1104,7 @@ html[lang="ko"] body { word-break: keep-all; overflow-wrap: break-word; }
 
 .qv-backdrop {
   position: fixed; inset: 0; z-index: 1260;
-  background: rgba(16, 14, 12, .52); backdrop-filter: blur(4px);
+  background: rgba(16, 14, 12, .52); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
   opacity: 0; pointer-events: none; transition: opacity .3s var(--ease);
 }
 .qv-backdrop.is-open { opacity: 1; pointer-events: auto; }
@@ -1176,7 +1187,7 @@ html[lang="ko"] body { word-break: keep-all; overflow-wrap: break-word; }
 
 .coastal-subnav {
   position: sticky; top: var(--header-h); z-index: 900;
-  background: color-mix(in srgb, var(--paper) 95%, transparent); backdrop-filter: blur(10px);
+  background: color-mix(in srgb, var(--paper) 95%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
 }
 .coastal-subnav__inner {
@@ -1672,7 +1683,7 @@ body.is-themed {
 .journey__dot-btn[aria-current="true"] .journey__dot-line { height: 3px; background: var(--c-pop); }
 .bento-card { background: var(--c-deep); }
 .bento-card__title { color: var(--c-pop); }
-.bento-card__num { background: var(--c-pop); color: var(--c-deep); backdrop-filter: none; font-style: normal; }
+.bento-card__num { background: var(--c-pop); color: var(--c-deep); -webkit-backdrop-filter: none; backdrop-filter: none; font-style: normal; }
 .region-row { padding-inline: 16px; border-radius: 8px; transition: background-color .25s, color .25s; }
 .region-row::before {
   content: ""; align-self: center; width: 16px; height: 16px; border-radius: 50%; flex-shrink: 0;

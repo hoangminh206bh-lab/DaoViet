@@ -31,6 +31,16 @@ let pMap = new Map();
 let rMap = new Map();
 let initPromise = null;
 
+/**
+ * Đợi tới khi giao diện thật sự có tác dụng. Safari chạy module trước lúc đó, và còn chờ cả phông chữ Google
+ * rồi mới áp dụng CSS, nên ở lần mở đầu tiên bản đồ đo ra khung cao 0 và nằm lệch chỗ.
+ */
+async function cssReady() {
+  const on = () => getComputedStyle(document.documentElement).getPropertyValue("--paper").trim();
+  const until = performance.now() + 6000;
+  while (!on() && performance.now() < until) await new Promise((next) => setTimeout(next, 25));
+}
+
 export function loadCoreData() {
   if (!initPromise) {
     initPromise = Promise.all([
@@ -39,6 +49,7 @@ export function loadCoreData() {
       fetch("./data/legacy-groups.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
       fetch("./data/regions-en.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
       import("./store.js").then((m) => loadTexts(m.langStore.get())),
+      cssReady(),
     ]).then(([places, regions, lg, regEn]) => {
       PLACES = places;
       REGIONS = regions;
