@@ -729,7 +729,8 @@ c chua-cau-hoi-an w5
 ao @hoi-an.1
 -
 s bien-an-bang m15
-xc c45 Ra sân bay Đà Nẵng rồi bay vào TP.HCM, khoảng 1 giờ 25 phút trên trời. | Transfer to Da Nang Airport, then fly to Ho Chi Minh City, about 1 hr 25 min in the air. | 去岘港机场飞胡志明市，飞行约 1 小时 25 分钟。 | 다낭 공항으로 가서 호찌민시로 비행, 약 1시간 25분. | ダナン空港からホーチミン市へ、空の上は約1時間25分。
+xc c50 Ra sân bay Đà Nẵng. | Transfer to Da Nang Airport. | 前往岘港机场。 | 다낭 공항으로 이동. | ダナン空港へ。
+xc y85 Bay vào TP.HCM. | Fly to Ho Chi Minh City. | 飞往胡志明市。 | 호찌민시로 비행. | ホーチミン市へ飛ぶ。
 o pho-di-bo-nguyen-hue
 ao @tp-ho-chi-minh.1
 -
@@ -937,7 +938,7 @@ at @hoi-an.1
 c rung-dua-bay-mau m20
 ao @hoi-an.3
 -
-xs c150 Vào cảng Sa Kỳ (Quảng Ngãi), hơn 120 km. Gọi hỏi giờ tàu từ hôm trước. | Drive to Sa Ky Port in Quang Ngai, just over 120 km. Call the day before to check the boat times. | 开往广义的 Sa Kỳ 港，一百二十多公里。提前一天打电话问船班。 | 꽝응아이 사끼 항구까지 120km 남짓. 전날 배 시간을 전화로 확인하세요. | クアンガイのサーキー港まで120km余り。前日に船の時刻を電話で確認。
+xs c150 Vào cảng Sa Kỳ (Quảng Ngãi), khoảng 120 km. Gọi hỏi giờ tàu từ hôm trước và tới sớm 45 phút. | Drive to Sa Ky Port in Quang Ngai, about 120 km. Call the day before for boat times and arrive 45 minutes early. | 开往广义的 Sa Kỳ 港，约120公里。提前一天打电话问船班，并提早45分钟到。 | 꽝응아이 사끼 항구까지 약 120km. 전날 배 시간을 전화로 확인하고 45분 일찍 도착하세요. | クアンガイのサーキー港まで約120km。前日に船の時刻を電話で確認し、45分前には到着を。
 at @ly-son.0
 c cong-to-vo f45
 ao @ly-son.1
@@ -945,7 +946,7 @@ ao @ly-son.1
 s dao-ly-son b10 300
 -
 xs @ly-son.0
-xc f35 Tàu về lại Sa Kỳ, rồi ra sân bay Chu Lai hoặc ngược lên Đà Nẵng. | Boat back to Sa Ky, then on to Chu Lai Airport or up to Da Nang. | 乘船回 Sa Kỳ，再去 Chu Lai 机场或北上岘港。 | 배로 사끼로 돌아와 쭈라이 공항이나 다낭으로. | 船でサーキーへ戻り、チューライ空港かダナンへ。`],
+xc f35 Tàu về lại Sa Kỳ, rồi thêm khoảng một giờ ô tô ra sân bay Chu Lai, hoặc ngược lên Đà Nẵng. | Boat back to Sa Ky, then about an hour by car to Chu Lai Airport, or up to Da Nang. | 乘船回 Sa Kỳ，再坐约一小时车到 Chu Lai 机场，或北上岘港。 | 배로 사끼로 돌아와 차로 약 한 시간 쭈라이 공항, 또는 다낭으로. | 船でサーキーへ戻り、車で約1時間のチューライ空港か、ダナンへ。`],
 ["quy-nhon-phu-yen-nha-trang",
 "Quy Nhơn – Phú Yên – Nha Trang | Quy Nhon – Phu Yen – Nha Trang | 归仁－富安－芽庄 | 꾸이년 – 푸옌 – 나트랑 | クイニョン・フーイエン・ニャチャン",
 "Chạy dọc biển xuống phía nam, từ cát trắng Kỳ Co tới Gành Đá Đĩa, qua đèo Cả rồi vào Nha Trang. | South along the sea, from the white sand of Ky Co to the basalt columns of Ganh Da Dia, over Ca Pass and into Nha Trang. | 沿海一路向南，从奇科的白沙到石碟滩，翻过 Cả 山口进芽庄。 | 바다를 따라 남쪽으로. 끼꼬의 흰 모래에서 간다디아 주상절리, 까 고개를 넘어 나트랑까지. | 海沿いを南へ。キーコーの白い砂からガインダーディアの柱状節理、カー峠を越えてニャチャンへ。",

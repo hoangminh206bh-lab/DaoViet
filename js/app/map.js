@@ -124,12 +124,14 @@ function drawPinNames(lang) {
   });
 }
 
+const NARROW = 560;
+
 /** Nút "Vị trí của tôi" dưới hai nút phóng to, thu nhỏ. Chỉ hỏi vị trí khi khách bấm. */
 function addMyPlace(m) {
   const L = window.L;
   if (!navigator.geolocation) return;
   const Btn = L.Control.extend({
-    options: { position: "topleft" },
+    options: { position: m.zoomControl.options.position },
     onAdd() {
       const box = L.DomUtil.create("div", "leaflet-bar map-me");
       box.innerHTML = `<button type="button" title="${esc(t("map.me"))}" aria-label="${esc(t("map.me"))}">${icon("pin", 17)}</button>`;
@@ -222,6 +224,9 @@ function updateMarkersAndList() {
   shownList = list;
 
   const bounds = [];
+  // Màn hẹp: khung thông tin rộng gần bằng bản đồ, nên chừa mép hai bên cho vừa
+  const wide = map.getContainer().clientWidth || 600;
+  const narrow = wide < NARROW;
   list.forEach((p) => {
     const r = regionById(p.r);
     const [edge] = r?.theme || ["#0f3a30"];
@@ -244,7 +249,7 @@ function updateMarkersAndList() {
           ${favBtnHtml(p.id)}
         </div>
       </div>`;
-    m.bindPopup(popupHtml, { minWidth: 236, maxWidth: 290, autoPanPaddingTopLeft: [54, 46], autoPanPaddingBottomRight: [12, 12] });
+    m.bindPopup(popupHtml, { minWidth: 236, maxWidth: Math.min(290, wide - 64), autoPanPaddingTopLeft: [narrow ? 8 : 54, 46], autoPanPaddingBottomRight: [narrow ? 8 : 12, 12] });
     m.addTo(markersLayer);
     markerById.set(p.id, m);
     bounds.push([p.lat, p.lng]);
@@ -312,6 +317,8 @@ function renderPage() {
       maxBoundsViscosity: 0.75,
     }).setView([15.8, 108.5], 6);
 
+    // Trên điện thoại đặt nút phóng to ở góc dưới để khung thông tin không đè lên
+    if (map.getContainer().clientWidth < NARROW) map.zoomControl.setPosition("bottomleft");
     addBaseMap(map, lang, { regionsFrom: 99 });
     markersLayer = window.L.layerGroup();
     regionLayer = window.L.layerGroup().addTo(map);

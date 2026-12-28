@@ -573,8 +573,9 @@ html.reduce-motion .prologue__word { opacity: 1 !important; }
 .journey__layer img { width: 100%; height: 100%; object-fit: cover; }
 .journey__scrim {
   position: absolute; inset: 0; z-index: 15; pointer-events: none;
-  background: linear-gradient(to top, rgba(0,0,0,.78) 0%, rgba(0,0,0,.08) 48%, rgba(0,0,0,.44) 100%);
+  background: linear-gradient(to top, rgba(0,0,0,.78) 0%, rgba(0,0,0,.42) 34%, rgba(0,0,0,.08) 62%, rgba(0,0,0,.44) 100%);
 }
+.journey__bottom .eyebrow { text-shadow: 0 1px 10px rgba(0,0,0,.7); }
 .journey__top {
   position: absolute; inset: 78px 0 auto 0; z-index: 25;
   display: flex; align-items: flex-start; justify-content: space-between;
@@ -1828,7 +1829,8 @@ body.is-themed {
 .it-stop { display: grid; grid-template-columns: 124px 1fr; gap: 16px; align-items: start; }
 .it-stop__img { display: block; aspect-ratio: 4/3; border-radius: 10px; overflow: hidden; }
 .it-stop h4 { display: flex; align-items: flex-start; gap: 9px; font-weight: 500; font-size: 1.28rem; line-height: 1.28; }
-.it-stop h4 a { text-decoration: none; }
+.it-stop h4 a { text-decoration: none; padding-block: 6px; margin-block: -6px; }
+.notice > a { display: inline-block; padding-block: 6px; }
 .it-stop h4 a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .it-num {
   display: inline-grid; place-items: center; flex-shrink: 0; width: 25px; height: 25px; margin-top: 1px; border-radius: 50%;

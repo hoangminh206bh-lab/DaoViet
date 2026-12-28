@@ -23,7 +23,7 @@ s pho-co-ha-noi w7
 at Chả cá Lã Vọng ở phố Chả Cá, hoặc bún thang phố Cầu Gỗ. | Turmeric fish with dill on Cha Ca street, or bun thang on Cau Go street. | Chả Cá 街的姜黄莳萝煎鱼，或 Cầu Gỗ 街的鸡丝米粉。 | 짜까 거리의 강황 생선구이나 꺼우고 거리의 분탕. | チャーカー通りの魚のターメリック焼き、またはカウゴー通りのブンタン。
 c nha-tu-hoa-lo w15
 o cho-dong-xuan m10
-ao Ngõ Đồng Xuân có bún ốc nguội, bánh tôm; sau đó uống cà phê trứng ở phố Nguyễn Hữu Huân. | Dong Xuan alley for cold snail noodles and shrimp cakes, then egg coffee on Nguyen Huu Huan street. | 同春巷里有凉螺粉和虾饼，之后去 Nguyễn Hữu Huân 街喝蛋咖啡。 | 동쑤언 골목에서 우렁이 냉국수와 새우전, 그다음 응우옌흐우후언 거리에서 에그커피. | ドンスアン路地でタニシの冷麺とエビの揚げ物、そのあとグエンフウフアン通りでエッグコーヒー。
+ao Ngõ Đồng Xuân có bún ốc, bánh tôm; sau đó uống cà phê trứng ở phố Nguyễn Hữu Huân. | Dong Xuan alley for snail noodles and shrimp cakes, then egg coffee on Nguyen Huu Huan street. | 同春巷里有螺蛳米粉和虾饼，之后去 Nguyễn Hữu Huân 街喝蛋咖啡。 | 동쑤언 골목에서 우렁이 국수와 새우전, 그다음 응우옌흐우후언 거리에서 에그커피. | ドンスアン路地でタニシの麺とエビの揚げ物、そのあとグエンフウフアン通りでエッグコーヒー。
 -
 s lang-gom-bat-trang c40
 at Canh măng mực trong mâm cỗ Bát Tràng, nên gọi đặt trước ở quán trong làng. | Bamboo shoot and squid soup from the Bat Trang feast; call ahead to a village restaurant. | 钵场宴席上的笋丝鱿鱼汤，最好提前向村里的餐馆预订。 | 밧짱 잔칫상의 죽순 오징어국. 마을 식당에 미리 예약하세요. | バッチャンの宴席料理、タケノコとイカのスープ。村の食堂に予約を。
@@ -43,13 +43,13 @@ s cot-co-lung-cu m60
 at Thắng cố, mèn mén ở chợ Đồng Văn, đông nhất sáng Chủ nhật. | Thang co stew and steamed corn at Dong Van market, busiest on Sunday morning. | 同文集市的 thắng cố 杂锅和玉米饭，周日上午最热闹。 | 동반 시장에서 탕꼬와 멘멘. 일요일 아침이 가장 붐벼요. | ドンヴァン市場でタンコーとメンメン。日曜の朝がいちばんにぎやか。
 c bai-da-mat-trang m50
 c pho-co-dong-van m10
-ao Đồ nướng, xôi ngũ sắc trong mấy căn nhà cổ quanh chợ Đồng Văn. | Grilled skewers and five-colour sticky rice in the old houses around Dong Van market. | 同文老市场周围古屋里的烧烤和五色糯米饭。 | 동반 옛 시장 주변 고택에서 숯불구이와 오색 찹쌀밥. | ドンヴァン旧市場まわりの古民家で串焼きと五色おこわ。
+ao Phố cổ Đồng Văn buổi tối: đồ nướng, xôi ngũ sắc. | An evening in Dong Van old quarter: grilled skewers and five-colour sticky rice. | 晚上逛同文老街：烧烤和五色糯米饭。 | 저녁엔 동반 옛 거리에서 숯불구이와 오색 찹쌀밥. | 夜はドンヴァン旧市街で串焼きと五色おこわ。
 -
 s deo-ma-pi-leng m35
 s song-nho-que p60
-at Thịt lợn đen, rau cải mèo ở trung tâm Mèo Vạc. | Black pork and mountain mustard greens in the centre of Meo Vac. | 苗旺中心的黑猪肉和高山芥菜。 | 메오박 중심가에서 흑돼지와 산갓나물. | メオヴァック中心部で黒豚と高原のからし菜。
+at Thịt lợn đen ở trung tâm Mèo Vạc, thêm đĩa rau theo mùa. | Black pork in the centre of Meo Vac, with a plate of seasonal greens. | 苗旺中心的黑猪肉，再来一盘时令青菜。 | 메오박 중심가에서 흑돼지에 제철 나물 한 접시. | メオヴァック中心部で黒豚と季節の青菜。
 xc m150 Chạy sang Du Già, đường núi vắng, tới nơi thì trời vừa tối. | Ride on to Du Gia on a quiet mountain road, arriving around dusk. | 前往游家，山路安静，到时天刚黑。 | 한적한 산길로 주지아까지. 도착하면 해 질 무렵이에요. | 静かな山道をズーザーへ。着くころには日暮れ。
-ao Cơm homestay ở Du Già có gà đồi, cá suối, rau rừng. | Homestay dinner in Du Gia with hill chicken, stream fish and wild greens. | 在游家民宿吃晚饭：走地鸡、溪鱼、野菜。 | 주지아 홈스테이 저녁상: 토종닭, 민물고기, 산나물. | ズーザーのホームステイで地鶏、川魚、山菜の夕食。
+ao Ăn cơm homestay ở Du Già; hỏi chủ nhà xem hôm đó có gà bản hay cá suối. | Homestay dinner in Du Gia; ask your host if there is village chicken or stream fish that day. | 在游家民宿吃晚饭，可以问主人当天有没有土鸡或溪鱼。 | 주지아 홈스테이에서 저녁. 그날 토종닭이나 민물고기가 있는지 주인에게 물어보세요. | ズーザーのホームステイで夕食。その日に地鶏か川魚があるか、宿の人に聞いてみて。
 -
 s thung-lung-du-gia
 ao Về thành phố Hà Giang ăn cháo ấu tẩu nóng, quán thường mở từ chiều. | Back in Ha Giang city, a bowl of hot au tau porridge; stalls usually open from late afternoon. | 回河江市吃一碗热的 ấu tẩu 粥，店家多从傍晚开始营业。 | 하장 시내로 돌아와 뜨거운 어우떠우 죽. 보통 오후 늦게 문을 엽니다. | ハザン市内に戻って熱いアウタウ粥。店は夕方から開くところが多い。`,
@@ -75,7 +75,7 @@ ao Miến lươn trộn hoặc miến lươn nước ở trung tâm Ninh Bình. 
 -
 s hang-mua
 s tam-coc-bich-dong b15
-at Dê tái chanh, ốc núi ở bến Tam Cốc. | Goat with lime and mountain snails near Tam Coc wharf. | 三谷码头边的柠檬山羊肉和山螺。 | 땀꼭 선착장 근처에서 라임 염소고기와 산우렁이. | タムコック船着き場でヤギのライム和えと山カタツムリ。
+at Dê tái chanh ở Tam Cốc; mùa hè có thêm ốc núi. | Goat with lime in Tam Coc; mountain snails too in summer. | 三谷的柠檬山羊肉，夏天还有山螺。 | 땀꼭에서 라임 염소고기, 여름엔 산우렁이도. | タムコックでヤギのライム和え。夏は山カタツムリも。
 c nha-tho-da-phat-diem c50
 ao Gỏi cá nhệch ở Kim Sơn, gần nhà thờ Phát Diệm. | Rice-paddy eel salad in Kim Son, near Phat Diem Cathedral. | 金山的生拌鳗鱼片，就在发艳教堂附近。 | 팟지엠 성당 근처 낌선에서 넥 생선회 무침. | ファットジエム教会近く、キムソンでニェック（ウナギに似た魚）の刺身。`,
 "ha-long": `
@@ -91,16 +91,16 @@ at Măng trúc Yên Tử và cơm rau rừng ở chân núi. | Yen Tu bamboo sho
 "cao-bang": `
 s pac-bo c75
 c ho-thang-hen c70
-ao Vịt quay 7 vị, bánh áp chao ở phố đi bộ Kim Đồng, thành phố Cao Bằng. | Seven-spice roast duck and fried duck cakes on Kim Dong walking street, Cao Bang city. | 高平市金童步行街的七味烤鸭和鸭肉炸糕。 | 까오방 시내 낌동 보행자 거리에서 일곱 가지 향신료 오리구이와 압차오. | カオバン市キムドン歩行者通りで七味アヒルのローストと揚げ餅。
+ao Vịt quay 7 vị trên phố Kim Đồng, thành phố Cao Bằng; trời lạnh thì tìm thêm bánh áp chao nóng. | Seven-spice roast duck on Kim Dong street, Cao Bang city; on cold nights look for hot fried duck cakes too. | 高平市金童街的七味烤鸭，天冷时再找热乎的鸭肉炸糕。 | 까오방 시내 낌동 거리에서 일곱 가지 향신료 오리구이. 추운 날엔 뜨거운 압차오도 찾아보세요. | カオバン市キムドン通りで七味アヒルのロースト。寒い日は熱々の揚げ餅も。
 -
 as Bánh cuốn canh, chan nước xương nóng, ở trung tâm thành phố. | Rice rolls served in hot bone broth, in the city centre. | 市中心的肠粉配热骨汤。 | 시내에서 뜨거운 사골국에 담가 먹는 반꾸온. | 市内中心部で、熱い骨スープに浸すバインクオン。
 s thac-ban-gioc c130
-at Cá suối, vịt cỏ quanh thác; mùa thu có hạt dẻ Trùng Khánh rang nóng. | Stream fish and free-range duck near the falls; hot roasted Trung Khanh chestnuts in autumn. | 瀑布附近的溪鱼和土鸭，秋天有热炒的重庆栗子。 | 폭포 근처에서 민물고기와 들오리, 가을엔 군밤(쭝카인 밤). | 滝の近くで川魚と地アヒル。秋は焼きたてのチュンカイン栗。
+at Ăn trưa ở khu Bản Giốc; mùa thu nhớ hỏi hạt dẻ Trùng Khánh. | Lunch near Ban Gioc; in autumn, ask for Trung Khanh chestnuts. | 在板约瀑布一带吃午饭，秋天记得找重庆县的栗子。 | 반족 폭포 근처에서 점심, 가을엔 쭝카인 밤을 찾아보세요. | バンゾック周辺で昼食。秋ならチュンカイン栗を探してみて。
 c dong-nguom-ngao m10
 ao Cơm nhà sàn đá ở bản Khuổi Ky, cách thác vài phút. | Dinner in a stone stilt house in Khuoi Ky village, minutes from the falls. | 离瀑布几分钟的 Khuổi Ky 石头村，在石头吊脚楼吃晚饭。 | 폭포에서 몇 분 거리, 쿠오이끼 돌집 마을에서 저녁. | 滝から数分のクオイキー村、石の高床式の家で夕食。
 -
 s phja-oac c150
-at Miến dong Phja Đén nấu với gà hoặc vịt ở vùng Nguyên Bình. | Phja Den canna noodles with chicken or duck in Nguyen Binh. | 元平一带的 Phja Đén 蕉芋粉丝煮鸡或鸭。 | 응우옌빈에서 피아덴 당면을 닭이나 오리와 함께. | グエンビン地方のピアデン春雨を鶏かアヒルのスープで。`,
+at Ăn trưa ở Nguyên Bình, mua thêm miến dong Phja Đén về làm quà. | Lunch in Nguyen Binh, and pick up some Phja Den canna noodles to take home. | 在元平吃午饭，顺便买些 Phja Đén 蕉芋粉丝带回家。 | 응우옌빈에서 점심, 피아덴 당면은 선물로 사 가세요. | グエンビンで昼食。ピアデン春雨をお土産に。`,
 "moc-chau": `
 s thac-dai-yem
 s cau-kinh-bach-long m12
@@ -112,7 +112,7 @@ s rung-thong-ban-ang w10
 at Sữa tươi, sữa chua, bánh sữa ở các cửa hàng nông trường dọc quốc lộ 6. | Fresh milk, yoghurt and milk cakes at farm shops along Highway 6. | 6号国道沿线农场店的鲜奶、酸奶和奶糕。 | 6번 국도변 목장 가게에서 우유, 요구르트, 우유과자. | 国道6号沿いの牧場直営店で牛乳、ヨーグルト、ミルク菓子。`,
 "mai-chau": `
 s deo-thung-khe
-at Ngô luộc, cơm lam, trứng nướng ở dãy quán trên đỉnh đèo. | Boiled corn, bamboo rice and grilled eggs at the stalls on top of the pass. | 山口顶上小摊的煮玉米、竹筒饭和烤蛋。 | 고갯마루 노점에서 옥수수, 대나무통밥, 구운 달걀. | 峠の頂上の屋台でゆでトウモロコシ、竹筒ご飯、焼き卵。
+at Cơm lam và đồ nướng ở dãy quán trên đỉnh đèo. | Bamboo rice and grilled bites at the stalls on top of the pass. | 山口顶上小摊的竹筒饭和烧烤。 | 고갯마루 노점에서 대나무통밥과 구이. | 峠の頂上の屋台で竹筒ご飯と焼き物。
 c ban-lac c25
 c ban-pom-coong w10
 ao Mâm cơm Thái ở nhà sàn: cá suối nướng, gà đồi, xôi ngũ sắc. | A Thai family tray in a stilt house: grilled stream fish, hill chicken, five-colour sticky rice. | 吊脚楼里的泰族家常饭：烤溪鱼、走地鸡、五色糯米饭。 | 고상가옥에서 타이족 밥상: 민물고기 구이, 토종닭, 오색 찹쌀밥. | 高床式の家でターイ族の食卓。川魚の炭火焼き、地鶏、五色おこわ。
@@ -126,7 +126,7 @@ at Hải sản trên tàu hoặc trên bè cá trong vịnh. | Seafood on the bo
 c bai-cat-co m15
 ao Các quán hải sản dọc đường Một Tháng Tư, sát bến tàu. | Seafood restaurants along Mot Thang Tu street by the pier. | 码头边 Một Tháng Tư 街上的海鲜店。 | 선착장 옆 못탕뜨 거리의 해산물 식당. | 船着き場そば、モッタントゥー通りの海鮮食堂。
 -
-as Bánh đa cua hoặc bún tôm quanh chợ Cát Bà. | Crab noodle soup or shrimp vermicelli around Cat Ba market. | 吉婆市场周围的蟹汤面或虾米粉。 | 깟바 시장 주변에서 게살 국수나 새우 분. | カットバー市場まわりで蟹の麺かエビのブン。
+as Bún tôm hoặc bánh đa cua ở trung tâm Cát Bà. | Shrimp vermicelli or crab noodle soup in the centre of Cat Ba. | 吉婆镇中心的虾米粉或蟹汤面。 | 깟바 중심가에서 새우 분이나 게살 국수. | カットバー中心部でエビのブンか蟹の麺。
 s vuon-quoc-gia-cat-ba m30
 c phao-dai-than-cong m30`,
 "hue": `
@@ -159,7 +159,7 @@ o cau-rong m10
 -
 s ba-na-hills c45
 at Ăn trưa ở các nhà hàng trong khu Bà Nà, đi trước 11 giờ 30 cho đỡ chen. | Lunch at the restaurants inside Ba Na; go before 11:30 to skip the crowd. | 在巴拿山景区内的餐厅吃午饭，11点半前去人少些。 | 바나힐 안 식당에서 점심. 11시 30분 전에 가면 덜 붐벼요. | バーナー内のレストランで昼食。11時半前なら混雑を避けやすい。
-ao Bún chả cá, ốc hút và đồ ăn vặt quanh chợ Cồn. | Fish cake noodles, snails and street snacks around Con market. | Cồn 市场周围的鱼饼米粉、炒螺和小吃。 | 꼰 시장 주변에서 어묵국수, 우렁이 볶음, 길거리 간식. | コン市場のまわりで魚のすり身麺、巻き貝、屋台の軽食。
+ao Ốc hút và đồ ăn vặt ở chợ Cồn. | Stir-fried snails and street snacks at Con market. | Cồn 市场的炒螺和小吃。 | 꼰 시장에서 우렁이 볶음과 길거리 간식. | コン市場で巻き貝の炒め物と屋台の軽食。
 -
 s ban-dao-son-tra m30
 at Bánh xèo, nem lụi ở đường Hoàng Diệu. | Sizzling pancakes and pork skewers on Hoang Dieu street. | Hoàng Diệu 街的越式煎饼和烤肉串。 | 호앙지에우 거리에서 반쎄오와 넴루이. | ホアンジエウ通りでバインセオとネムルイ。
@@ -184,11 +184,11 @@ c lang-gom-thanh-ha m30`,
 s dong-phong-nha p30
 at Cá trắm sông Son ở các quán ven sông gần bến thuyền. | River carp from the Son River at riverside places near the boat pier. | 船码头附近河边餐馆的 Son 河草鱼。 | 선착장 근처 강변 식당에서 선강 초어 요리. | 船着き場近くの川沿いの店でソン川の草魚。
 c hang-toi m25
-ao Gà nướng chấm muối cheo, quán nào trong thị trấn cũng có. | Grilled chicken with cheo salt, a local herb and chilli dip, all over town. | 镇上到处都有的烤鸡蘸 cheo 香盐。 | 마을 어디서나 파는, 쩨오 소금에 찍어 먹는 닭구이. | 町のどの店にもある、チェオ塩につけて食べる焼き鶏。
+ao Gà nướng chấm muối cheo ở các quán trong thị trấn Phong Nha. | Grilled chicken with cheo salt, a local herb and chilli dip, in Phong Nha town. | 峰牙镇上的烤鸡蘸 cheo 香盐。 | 퐁냐 마을 식당에서 쩨오 소금에 찍어 먹는 닭구이. | フォンニャの町の食堂で、チェオ塩につけて食べる焼き鶏。
 -
 as Cháo canh, sợi bột dày nấu với cá lóc. | Chao canh, thick noodles with snakehead fish. | Cháo canh：粗米粉条煮黑鱼。 | 짜오까인: 굵은 면과 가물치로 끓인 아침 국수. | チャオカイン。太めの麺をライギョのスープで。
 s dong-thien-duong m35
-at Cơm quán dọc đường Hồ Chí Minh, gần lối vào động Thiên Đường. | Rice meals along the Ho Chi Minh Road near the Paradise Cave entrance. | 胡志明路边、天堂洞入口附近的家常饭馆。 | 천국동굴 입구 근처 호찌민 도로변 밥집. | 天国洞窟の入口近く、ホーチミン道路沿いの食堂。
+at Ăn trưa ở khu nhà hàng ngay động Thiên Đường. | Lunch at the restaurants by Paradise Cave. | 在天堂洞旁的餐厅吃午饭。 | 천국동굴 바로 옆 식당가에서 점심. | 天国洞窟のすぐそばのレストランで昼食。
 c suoi-nuoc-mooc m15`,
 "quy-nhon": `
 s eo-gio m40
@@ -202,7 +202,7 @@ as Bún chả cá ở đường Nguyễn Huệ. | Fish cake noodle soup on Nguye
 s hon-kho f15
 at Cá, mực vừa cập bến ở làng chài Nhơn Hải. | Just-landed fish and squid in Nhon Hai fishing village. | Nhơn Hải 渔村刚上岸的鱼和鱿鱼。 | 년하이 어촌에서 갓 잡은 생선과 오징어. | ニョンハイ漁村で水揚げしたばかりの魚とイカ。
 c thap-banh-it m50
-ao Phố ẩm thực Ngô Văn Sở, gần ba chục hàng ăn vặt, đông từ chiều tối. | Ngo Van So food street, about thirty stalls, lively from early evening. | Ngô Văn Sở 美食街，近三十个小吃摊，傍晚开始热闹。 | 응오반써 먹거리 골목, 서른 곳 가까운 노점이 저녁부터 북적여요. | ゴーヴァンソー屋台通り。三十軒ほどの店が夕方からにぎわう。`,
+ao Phố ẩm thực Ngô Văn Sở, cả dãy hàng ăn vặt, đông từ chiều tối. | Ngo Van So food street, a whole row of snack stalls, lively from early evening. | Ngô Văn Sở 美食街，一整排小吃摊，傍晚开始热闹。 | 응오반써 먹거리 골목, 줄지어 선 노점이 저녁부터 북적여요. | ゴーヴァンソー屋台通り。ずらりと並ぶ店が夕方からにぎわう。`,
 "phu-yen": `
 s ganh-da-dia m60
 at Sò huyết, hàu ở mấy quán ven đầm Ô Loan. | Blood cockles and oysters beside O Loan lagoon. | 乌鸾潟湖边小店的血蚶和牡蛎。 | 오롼 석호 옆 식당에서 꼬막과 굴. | オーロアン潟のほとりで赤貝と牡蠣。
@@ -221,12 +221,12 @@ at Nem nướng Ninh Hòa cuốn bánh tráng, có nhiều quán ở trung tâm.
 c chua-long-son m15
 c nha-tho-nui-nha-trang m5
 o bai-bien-nha-trang m10
-ao Bánh căn hải sản hoặc bò nướng than ở đường Nguyễn Bỉnh Khiêm. | Seafood banh can or charcoal beef on Nguyen Binh Khiem street. | 海鲜小圆饼，或 Nguyễn Bỉnh Khiêm 街的炭烤牛肉。 | 해산물 반깐이나 응우옌빈키엠 거리의 숯불 소고기. | 海鮮バインカン、またはグエンビンキエム通りの炭火焼き牛肉。
+ao Bò nướng than Lạc Cảnh ở 44 Nguyễn Bỉnh Khiêm, tự nướng tại bàn. | Lac Canh charcoal beef at 44 Nguyen Binh Khiem, grilled at your own table. | Nguyễn Bỉnh Khiêm 街44号的 Lạc Cảnh 炭烤牛肉，自己在桌上烤。 | 응우옌빈키엠 44번지 락깐의 숯불 소고기, 테이블에서 직접 구워요. | グエンビンキエム通り44番ラックカインの炭火焼き牛肉。席で自分で焼きます。
 -
 s hon-mun f30
-at Hải sản trên nhà bè giữa vịnh, thường đi kèm tour đảo. | Seafood on a floating house in the bay, usually part of the island tour. | 海湾渔排上的海鲜，一般含在跳岛行程里。 | 만 한가운데 수상 식당에서 해산물, 보통 섬 투어에 포함. | 湾に浮かぶいかだで海鮮。たいてい島めぐりツアーに含まれる。
+at Hải sản trên nhà bè giữa vịnh; hỏi trước xem tour đã gồm bữa trưa chưa. | Seafood on a floating house in the bay; check first whether your tour includes lunch. | 海湾渔排上的海鲜，先问清行程是否含午餐。 | 만 한가운데 수상 식당에서 해산물. 투어에 점심이 포함인지 먼저 물어보세요. | 湾に浮かぶいかだで海鮮。ツアーに昼食が含まれるか先に確認を。
 c vien-hai-duong-hoc m15
-ao Chợ đêm gần quảng trường 2 Tháng 4 có ốc, mực nướng. | The night market near 2 April Square for snails and grilled squid. | 四月二日广场附近夜市的螺和烤鱿鱼。 | 4월 2일 광장 근처 야시장에서 조개와 오징어구이. | 4月2日広場近くの夜市で貝と焼きイカ。
+ao Khu ăn uống ở chợ đêm, gần quảng trường 2 Tháng 4. | The food stalls at the night market, near 2 April Square. | 四月二日广场附近夜市的美食摊。 | 4월 2일 광장 근처 야시장의 먹거리 구역. | 4月2日広場近くの夜市の屋台。
 -
 s vinwonders-nha-trang k15`,
 "da-lat": `
@@ -342,7 +342,7 @@ ao Lẩu mắm, nem nướng quanh bến Ninh Kiều và chợ đêm. | Fermente
 s cho-noi-cai-rang p40
 as Hủ tiếu, bún riêu và cà phê gọi từ ghe, ăn luôn trên thuyền. | Noodles and coffee ordered from a passing boat and eaten on yours. | 向旁边的船叫粿条、蟹汤米粉和咖啡，就在船上吃。 | 옆 배에서 후띠에우와 분리에우, 커피를 시켜 배 위에서 아침. | 隣の舟に麺とコーヒーを注文し、そのまま舟の上で朝ごはん。
 s cho-noi-phong-dien m30
-at Cá lóc nướng trui, trái cây trong vườn ở Phong Điền. | Straw-grilled snakehead fish and garden fruit in Phong Dien. | Phong Điền 果园里的稻草烤黑鱼和水果。 | 퐁디엔 과수원에서 짚불 가물치구이와 과일. | フォンディエンの果樹園でライギョのわら焼きと果物。
+at Trái cây tại vườn ở Phong Điền; muốn ăn cá lóc nướng trui thì đặt trước. | Fruit straight from the gardens of Phong Dien; order ahead if you want straw-grilled snakehead fish. | Phong Điền 果园现摘水果，想吃稻草烤黑鱼要提前预订。 | 퐁디엔 과수원에서 갓 딴 과일. 짚불 가물치구이는 미리 주문하세요. | フォンディエンの果樹園でもぎたての果物。ライギョのわら焼きは予約を。
 c vuon-co-bang-lang c60`,
 "ben-tre": `
 s con-phung p15
@@ -378,7 +378,7 @@ at Cá lóc nướng trui cuốn lá sen non ở vùng Tràm Chim. | Straw-grill
 "ca-mau": `
 s mui-ca-mau c150
 at Cua Cà Mau, cá thòi lòi nướng, ốc len xào dừa ở Đất Mũi. | Ca Mau crab, grilled mudskipper and coconut mud snails at Dat Mui. | 金瓯角的金瓯蟹、烤弹涂鱼和椰汁炒泥螺。 | 땅끝 덧무이에서 까마우 게, 짱뚱어구이, 코코넛 고둥볶음. | 最南端のダットムイでカマウ蟹、ムツゴロウの焼き物、巻き貝のココナツ炒め。
-ao Vọp nướng, tôm đất ở Năm Căn, ngủ lại một đêm cho đỡ vội. | Grilled mud clams and shrimp in Nam Can; stay the night rather than rush back. | 南根的烤泥蚌和河虾，住一晚更从容。 | 남깐에서 조개구이와 새우, 하룻밤 묵으면 여유로워요. | ナムカンで焼き貝とエビ。一泊すると慌てずにすむ。
+ao Cua Năm Căn, ngủ lại một đêm cho đỡ vội. | Nam Can mud crab; stay the night rather than rush back. | 南根的青蟹，住一晚更从容。 | 남깐의 머드크랩, 하룻밤 묵으면 여유로워요. | ナムカンのマッドクラブ。一泊すると慌てずにすむ。
 -
 s hon-da-bac c100
 at Cá lóc nướng trui, gỏi ong non và mật ong ở rừng U Minh. | Straw-grilled snakehead fish, young bee salad and honey in U Minh forest. | 乌明森林的稻草烤黑鱼、蜂蛹沙拉和蜂蜜。 | 우민 숲에서 짚불 가물치구이, 벌 유충 무침, 꿀. | ウーミンの森でライギョのわら焼き、蜂の子の和え物、はちみつ。
@@ -386,12 +386,12 @@ c rung-u-minh-ha c50`,
 "ha-tien": `
 as Bún kèn ở đường Mạc Tử Hoàng hoặc Chi Lăng. | Bun ken, noodles in coconut fish curry, on Mac Tu Hoang or Chi Lang street. | Mạc Tử Hoàng 街或 Chi Lăng 街的椰香鱼咖喱米粉（bún kèn）。 | 막뜨호앙 거리나 찌랑 거리에서 코코넛 생선 카레국수 분껜. | マックトゥーホアン通りかチーラン通りでブンケン（ココナツと魚のカレー麺）。
 s thach-dong m12
-at Bánh canh ghẹ ở đường Trần Hầu. | Crab noodle soup on Tran Hau street. | Trần Hầu 街的花蟹粗米粉。 | 쩐허우 거리에서 꽃게 반까인. | チャンハウ通りで渡り蟹のバインカイン。
+at Bánh canh chả ghẹ ở đường Chi Lăng. | Noodle soup with crab cake on Chi Lang street. | Chi Lăng 街的花蟹饼粗米粉。 | 찌랑 거리에서 꽃게 어묵 반까인. | チーラン通りで渡り蟹のすり身入りバインカイン。
 c mui-nai m15
-ao Chợ đêm Hà Tiên có xôi Hà Tiên, sò huyết nướng. | Ha Tien night market for local sticky rice and grilled cockles. | 河仙夜市的河仙糯米饭和烤血蚶。 | 하띠엔 야시장에서 하띠엔 찹쌀밥과 꼬막구이. | ハティエン夜市でハティエンおこわと焼き赤貝。
+ao Chợ đêm Hà Tiên có xôi Hà Tiên và mấy dãy hàng hải sản. | Ha Tien night market for local sticky rice and rows of seafood stalls. | 河仙夜市的河仙糯米饭，还有成排的海鲜摊。 | 하띠엔 야시장에서 하띠엔 찹쌀밥과 해산물 노점. | ハティエン夜市でハティエンおこわと、並ぶ海鮮の屋台。
 -
 s quan-dao-ba-lua c40
-at Ghẹ, nhum, cá mú do nhà dân trên đảo nấu, nên đặt theo tàu. | Crab, sea urchin and grouper cooked by island families; order through your boat. | 岛上人家做的蟹、海胆和石斑鱼，可随船预订。 | 섬 주민이 차려 주는 게, 성게, 능성어. 배편과 함께 예약하세요. | 島の家庭が作る蟹、ウニ、ハタ。船と一緒に予約を。`,
+at Cơm hải sản trên đảo; hỏi đặt trước qua chủ tàu. | A seafood lunch on the island; ask your boat owner to book it ahead. | 岛上的海鲜饭，可请船主提前帮忙预订。 | 섬에서 해산물 점심. 배 주인에게 미리 예약을 부탁하세요. | 島で海鮮の昼食。船の人に頼んで先に予約を。`,
 "soc-trang-bac-lieu": `
 as Bún nước lèo Sóc Trăng, nước dùng nấu từ mắm và cá lóc. | Soc Trang noodle soup, with a broth of fermented fish and snakehead. | 朔庄 bún nước lèo，用鱼酱和黑鱼熬汤。 | 젓갈과 가물치로 국물을 낸 속짱 분느억레오. | 発酵魚とライギョでだしを取るソクチャンのブンヌオックレオ。
 s chua-doi m12
@@ -416,12 +416,12 @@ ao Bún quậy, tự pha nước chấm, ở trung tâm Dương Đông. | Bun qu
 -
 s suoi-tranh m20
 s lang-chai-ham-ninh m15
-at Ghẹ Hàm Ninh luộc, ăn trên nhà bè cạnh cầu cảng. | Boiled Ham Ninh crab on the floating houses by the jetty. | 栈桥旁渔排上的水煮咸宁花蟹。 | 선착장 옆 수상 식당에서 삶은 함닌 꽃게. | 桟橋わきの水上いかだでハムニンの茹で蟹。
+at Ghẹ Hàm Ninh luộc, ăn trên nhà bè ở làng chài. | Boiled Ham Ninh crab on the floating houses in the fishing village. | 渔村渔排上的水煮咸宁花蟹。 | 어촌의 수상 식당에서 삶은 함닌 꽃게. | 漁村の水上いかだでハムニンの茹で蟹。
 c vuon-quoc-gia-phu-quoc m50`,
 "con-dao": `
 s nha-tu-con-dao
 s mieu-ba-phi-yen m10
-at Bún riêu cua, cháo hàu ở các quán gần chợ Côn Đảo. | Crab noodle soup and oyster porridge near Con Dao market. | 昆岛市场附近的蟹汤米粉和牡蛎粥。 | 꼰다오 시장 근처에서 게살 분리에우와 굴죽. | コンダオ市場近くで蟹のブンリュウと牡蠣粥。
+at Bún riêu cua, hoặc cháo hàu ở đường Huỳnh Thúc Kháng. | Crab noodle soup, or oyster porridge on Huynh Thuc Khang street. | 蟹汤米粉，或 Huỳnh Thúc Kháng 街的牡蛎粥。 | 게살 분리에우, 또는 후인툭캉 거리의 굴죽. | 蟹のブンリュウ、またはフインテュックカン通りの牡蠣粥。
 c bai-dam-trau m30
 o nghia-trang-hang-duong m30
 ao Ốc vú nàng nướng mỡ hành ở trung tâm; nhớ mua mứt hạt bàng. | Limpets grilled with spring onion in town; take home candied sea almonds. | 镇中心的葱油烤帽贝，别忘了买榄仁果蜜饯。 | 시내에서 파기름 삿갓조개구이, 선물로 반얀 아몬드 과자. | 町の中心でカサガイのネギ油焼き。モモタマナの実の砂糖菓子も忘れずに。
@@ -460,7 +460,7 @@ ao Cơm homestay với thịt trâu gác bếp, rau cải mèo. | Homestay dinne
 s ruong-bac-thang-mu-cang-chai m30`,
 "ly-son": `
 s dao-ly-son f35 240
-at Gỏi tỏi, gỏi rong biển ở các quán gần bến tàu. | Garlic shoot salad and seaweed salad near the pier. | 码头附近的蒜苗沙拉和海藻沙拉。 | 선착장 근처에서 마늘순 무침과 해초 무침. | 船着き場近くでニンニクの芽の和え物と海藻の和え物。
+at Gỏi tỏi, gỏi rong biển ở các quán trên đảo. | Garlic shoot salad and seaweed salad at the island's eateries. | 岛上小馆的蒜苗沙拉和海藻沙拉。 | 섬 식당에서 마늘순 무침과 해초 무침. | 島の食堂でニンニクの芽の和え物と海藻の和え物。
 c cong-to-vo b15
 ao Cháo nhum, ốc xà cừ, cua dẹt vừa đánh bắt trong ngày. | Sea urchin porridge, turban snails and flat crab caught that day. | 当天捕捞的海胆粥、夜光螺和扁蟹。 | 그날 잡은 성게죽, 소라, 납작게. | その日にとれたウニの粥、夜光貝、平たい蟹。
 -
