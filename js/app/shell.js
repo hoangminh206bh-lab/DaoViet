@@ -2,6 +2,7 @@
 import { LANGS, PLACES, REGIONS, esc, ticketParts, tx, loadCredits, loadTexts, photoFocus, photoFocusY, placeById, placeName, tFor } from "./data.js";
 import { basketStore, favStore, importToPlan, isReducedMotion, langStore, motionStore, planStore, plannedIds, takeLegacyQueue, toggleIn } from "./store.js";
 import { setupSearch } from "./search.js";
+import { festSwitchHtml, initFestive } from "./festive.js";
 
 const ICON_PATHS = {
   arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
@@ -441,6 +442,7 @@ export function initShell(opts = {}) {
           ${links.map((l) => `<a href="${l.href}" class="nav-link${active === l.id ? " is-active" : ""}">${esc(l.label)}${l.badge ? `<span class="nav-badge">${l.badge}</span>` : ""}</a>`).join("")}
         </nav>
         <div class="header-actions">
+          ${festSwitchHtml(t)}
           <button type="button" class="search-btn" data-dv-search aria-haspopup="dialog" aria-label="${esc(t("search"))}" title="${esc(t("search"))}">${icon("search", 21)}</button>
           <button type="button" id="dv-motion-btn" class="motion-toggle" aria-pressed="${reduced}" title="${esc(reduced ? t("motion.on") : t("motion.reduce"))}">${esc(t("motion.reduce"))}</button>
           <label class="sr-only" for="dv-lang-sel">${esc(t("nav.lang"))}</label>
@@ -458,7 +460,7 @@ export function initShell(opts = {}) {
       { id: "credits", href: "./ghi-cong.html", label: t("nav.credits") },
     ];
     drawerEl.setAttribute("aria-label", t("nav.menu"));
-    drawerEl.innerHTML = `<nav>${allMobileLinks.map((l, i) => `
+    drawerEl.innerHTML = `${festSwitchHtml(t, "fest-switch--menu")}<nav>${allMobileLinks.map((l, i) => `
       <a href="${l.href}" class="mobile-drawer__link">
         <span><span class="mobile-drawer__num">${String(i + 1).padStart(2, "0")}</span>${esc(l.label)}</span>
         ${l.badge ? `<span class="nav-badge">${l.badge}</span>` : ""}
@@ -583,6 +585,7 @@ export function initShell(opts = {}) {
     }
   });
 
+  initFestive(headerEl);
   renderHeader();
   renderFooter();
   renderDock();

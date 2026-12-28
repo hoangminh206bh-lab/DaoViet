@@ -4,19 +4,22 @@ import {
   monthName, placeById, placeName, regionBest, regionById, regionHero, photoFocus, focusStyle, regionName,
   regionTagline, thumb,
 } from "./data.js";
-import { favStore, isReducedMotion, langStore, planStore, plannedIds, prefStore } from "./store.js";
+import { favStore, festNow, festStore, isReducedMotion, langStore, planStore, plannedIds, prefStore } from "./store.js";
 import { topPlaces, topRegions } from "./reco.js";
+import { festSwitchHtml, mountFall } from "./festive.js";
 import { creditsBlockHtml, favBtnHtml, hydrateImages, icon, imgHtml, initShell, keepFocus, observeReveals, popLast, selectBtnHtml, setTheme, showLoadError, t, wireCreditsBlock, wirePanoramas } from "./shell.js";
 
-const HERO_REGIONS = ["da-lat", "ha-long", "ha-giang", "ninh-binh", "phu-quoc"];
+// Đi từ Bắc, qua Trung, sang miền Tây rồi xuống Nam, mỗi hướng hai nơi
+const HERO_REGIONS = ["ha-giang", "ha-long", "hoi-an", "da-lat", "can-tho", "chau-doc", "vung-tau", "phu-quoc"];
 const JOURNEY_REGIONS = ["ha-giang", "hoi-an", "da-lat", "phu-quoc"];
 const BENTO_REGIONS = ["ninh-binh", "sa-pa", "hue", "nha-trang"];
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 
-let activeHero = 0;
+let activeHero = HERO_REGIONS.indexOf("da-lat"); // ảnh mở đầu
 let showMoreInterests = false;
 let scrollCleanup = null;
+let fallCleanup = null;
 
 function clipFor(motion, p) {
   const e = 1 - p;
@@ -51,6 +54,32 @@ function monthPicks(month) {
 
 // Ảnh đại diện vùng đang chụp lúc công trình quây giàn giáo thì dùng ảnh khác cho thẻ này
 const MONTH_PHOTO = { "tp-ho-chi-minh": "buu-dien-trung-tam-sai-gon" };
+
+// Nơi gợi ý theo mùa; câu ngắn dưới tên lấy từ dict.js (fest.<id>)
+const FEST_PLACES = {
+  noel: ["nha-tho-da-phat-diem", "nha-tho-lon-ha-noi", "nha-tho-da-sa-pa", "nhathotho"],
+  tet: ["lang-hoa-sa-dec", "pho-co-hoi-an", "dai-noi-hue", "ho-hoan-kiem", "doi-che-moc-chau"],
+};
+
+function renderFest() {
+  const el = document.getElementById("dv-fest");
+  const now = festNow();
+  if (!el || !FEST_PLACES[now]) return;
+  const lang = langStore.get();
+  el.innerHTML = `<div class="wrap">
+    <p class="eyebrow">${esc(t(`fest.${now}.k`))}</p>
+    <h2 id="fest-h" class="font-display balance">${esc(t(`fest.${now}.title`))}</h2>
+    <div class="fest-grid">
+      ${FEST_PLACES[now].map((id) => placeById(id)).filter(Boolean).slice(0, 4).map((p) => `
+        <a href="./dia-danh.html?id=${encodeURIComponent(p.id)}" class="fest-card">
+          <span class="fest-card__media">${imgHtml(thumb(p.id), placeName(p, lang), { tint: regionById(p.r)?.theme[0], style: "width:100%;height:100%;" })}</span>
+          <span class="fest-card__text"><span class="fest-card__name font-display">${esc(placeName(p, lang))}</span>
+          <span class="fest-card__note">${esc(t(`fest.at.${p.id}`))}</span></span>
+        </a>`).join("")}
+    </div>
+  </div>`;
+  hydrateImages(el);
+}
 
 /** Khách quay lại: mở tiếp chuyến đang soạn, hoặc các nơi đã lưu. */
 function resumeHtml(lang) {
@@ -102,11 +131,13 @@ function renderHome() {
       <div class="hero__slides" id="hero-slides">
         ${heroScenes.map((r, i) => `
           <div class="hero__slide${i === activeHero ? " is-active" : ""}" data-hero-idx="${i}" style="background:${esc(r.theme[0])}">
-            <img data-pano src="${esc(regionHero(r))}" alt="${esc(regionName(r, lang))}" loading="${i === 0 ? "eager" : "lazy"}" decoding="${i === 0 ? "sync" : "async"}">
+            <img data-pano src="${esc(regionHero(r))}" alt="${esc(regionName(r, lang))}" loading="${i === activeHero ? "eager" : "lazy"}" decoding="${i === activeHero ? "sync" : "async"}">
           </div>`).join("")}
       </div>
       <div class="hero__scrim"></div>
       <div class="hero__mist"></div>
+
+      ${festSwitchHtml(t, "fest-switch--hero")}
 
       <div class="hero__content" id="hero-content">
         <div>
@@ -152,6 +183,9 @@ function renderHome() {
         ${prologueWords.map((w, i) => `<span class="prologue__word${i >= prologuePop ? " pop" : ""}">${esc(w)}&nbsp;</span>`).join("")}
       </p>
     </div></section>
+
+    <!-- GỢI Ý THEO MÙA (Noel, Tết) -->
+    <section class="fest-sec on-dark" id="dv-fest" aria-labelledby="fest-h"></section>
 
     <!-- 5. PERSONALIZATION COMPASS -->
     <section class="compass" id="dv-compass" aria-labelledby="compass-h">
@@ -289,6 +323,9 @@ function renderHome() {
     ${creditsBlockHtml()}
   `;
   wirePanoramas(root);
+  renderFest();
+  if (fallCleanup) fallCleanup();
+  fallCleanup = mountFall(document.getElementById("dv-hero"));
   wireCreditsBlock(root, REGIONS.map((r) => r.hero).filter(Boolean));
 
   // Wire Hero Orbital Switcher
@@ -304,9 +341,17 @@ function renderHome() {
     if (enterReg) enterReg.textContent = regionName(r, lang);
     setTheme(r.theme);
   };
+  // Điện thoại: dãy ảnh vuốt ngang, đưa ảnh đang mở vào giữa
+  const centerOrbital = (smooth) => {
+    const btn = document.querySelector(`[data-orbital="${activeHero}"]`);
+    const nav = btn?.parentElement;
+    if (!nav || nav.scrollWidth <= nav.clientWidth) return;
+    nav.scrollTo({ left: btn.offsetLeft - nav.offsetLeft - (nav.clientWidth - btn.offsetWidth) / 2, behavior: smooth && !isReducedMotion() ? "smooth" : "instant" });
+  };
   document.querySelectorAll("[data-orbital]").forEach((btn) => {
-    btn.addEventListener("click", () => setHeroScene(Number(btn.dataset.orbital)));
+    btn.addEventListener("click", () => { setHeroScene(Number(btn.dataset.orbital)); centerOrbital(true); });
   });
+  centerOrbital(false);
 
   // Wire Region Index Hover Preview
   const prevImg = document.getElementById("r-preview-img");
@@ -561,6 +606,7 @@ function renderCompass() {
 }
 
 loadCoreData().then(() => {
+  festStore.subscribe(renderFest);
   initShell({ active: "home", overlay: true, onLangChange: renderHome });
   renderHome();
 }).catch((err) => showLoadError("home-root", "home", err));

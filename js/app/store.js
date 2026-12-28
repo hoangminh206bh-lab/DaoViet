@@ -101,6 +101,16 @@ export const motionStore = makeStore("reduceMotion", false, (v) => Boolean(v));
 export const isReducedMotion = () =>
   motionStore.get() || window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
 
+// Trang trí theo mùa: khách chọn Noel, Tết hoặc tắt. Chưa chọn thì tháng 12 hiện Noel, từ 1/1 tới rằm tháng Giêng hiện Tết.
+export const festStore = makeStore("fest", "auto", (v) => (["noel", "tet", "off"].includes(v) ? v : "auto"));
+export const festNow = (now = new Date()) => {
+  const pick = festStore.get();
+  if (pick !== "auto") return pick;
+  const m = now.getMonth() + 1;
+  if (m === 12) return "noel";
+  return m === 1 || (m === 2 && now.getDate() <= 20) ? "tet" : "off";
+};
+
 // Personalization preferences
 export const prefStore = makeStore(
   "prefs",
