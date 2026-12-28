@@ -13,7 +13,7 @@
 
 .site-header .fest-switch { display: none; }
 @media (min-width: 640px) { .site-header .fest-switch { display: inline-flex; } .site-header .fest-btn span { display: none; } }
-@media (min-width: 1340px) { .site-header .fest-btn span { display: inline; } }
+@media (min-width: 768px) and (max-width: 1023px), (min-width: 1240px) { .site-header .fest-btn span { display: inline; } }
 @media (min-width: 1024px) and (max-width: 1239px) { .nav-desktop { gap: 15px; } }
 
 /* Điện thoại: thanh đầu trang chật nên hai nút nằm ngay dưới, và có cả trong menu */
@@ -139,8 +139,11 @@ html[data-fest="noel"] .brand-mark .dot, html[data-fest="tet"] .brand-mark .dot 
 html[data-fest="noel"] .brand-mark .dot { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23f6bf3c' d='M12 1l3.2 7.2 7.8.8-5.9 5.2 1.7 7.7L12 17.9l-6.8 4 1.7-7.7L1 9l7.8-.8z'/%3E%3C/svg%3E"); }
 html[data-fest="tet"] .brand-mark .dot { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%23f7b500'%3E%3Ccircle cx='12' cy='6' r='5'/%3E%3Ccircle cx='17.7' cy='10.2' r='5'/%3E%3Ccircle cx='15.5' cy='17' r='5'/%3E%3Ccircle cx='8.5' cy='17' r='5'/%3E%3Ccircle cx='6.3' cy='10.2' r='5'/%3E%3C/g%3E%3Ccircle cx='12' cy='12.2' r='3.2' fill='%23c4481a'/%3E%3C/svg%3E"); }
 
+/* Tuyết, cánh mai, cánh đào rơi khắp màn hình: trên nội dung, dưới thanh đầu trang và các hộp mở ra */
+.fest-fall { position: fixed; left: 0; top: 0; z-index: 1000; pointer-events: none; transition: opacity .35s var(--ease); }
+body:has(:is(.detail-hero, .stage).is-contain) .fest-fall { opacity: 0; }
+
 /* Khung ảnh mở đầu ở trang chủ */
-.fest-fall { position: absolute; inset: 0; z-index: 6; width: 100%; height: 100%; pointer-events: none; }
 .fest-corner {
   position: absolute; z-index: 7; right: 0; top: calc(var(--header-h) - 8px); width: clamp(210px, min(33vw, 54vh), 520px); aspect-ratio: 420/300;
   pointer-events: none; opacity: 0; transform-origin: 100% 0; transition: opacity .5s var(--ease);
@@ -170,7 +173,6 @@ html[data-fest="tet"] .fest-sec { background: #7a1518; }
 @media (max-width: 900px) { .fest-grid { grid-template-columns: repeat(2, 1fr); gap: 16px 14px; } }
 @media (max-width: 480px) { .fest-card__name { font-size: 1.25rem; } .fest-card__note { font-size: .82rem; } .fest-card__text { padding: 14px 14px 18px; } }
 
-.page-head > .fest-fall { z-index: 1; }
 @media (prefers-reduced-motion: reduce) { .fest-corner, .fest-treo, .page-head::after { animation: none !important; } }
 html.reduce-motion :is(.fest-corner, .fest-treo), html.reduce-motion .page-head::after { animation: none !important; }
 @media print { .fest-garland, .fest-drip, .fest-side, .fest-scene, .fest-treo, .fest-fall, .fest-corner, .fest-sec, .page-head::after, .why-go::after, .deep-panel::after, .place-card__media::before, .month-card::before { display: none !important; } }

@@ -6,7 +6,7 @@ import {
   thumb, tx,
 } from "./data.js";
 import { isReducedMotion, journeyPos, langStore, toggleIn, visitedStore } from "./store.js";
-import { creditsBlockHtml, favBtnHtml, icon, imgHtml, initShell, noPhotoArt, showLoadError, observeReveals, selectBtnHtml, setTheme, t, wireCreditsBlock, wirePanoramas, ticketHoursHtml } from "./shell.js";
+import { creditsBlockHtml, favBtnHtml, icon, imgHtml, initShell, noPhotoArt, scrollHint, showLoadError, observeReveals, selectBtnHtml, setTheme, t, wireCreditsBlock, wirePanoramas, ticketHoursHtml } from "./shell.js";
 
 const clipText = (s, n) => {
   if (!s || s.length <= n) return s || "";
@@ -344,6 +344,8 @@ function renderPage() {
   railEl.querySelectorAll("[data-st-sel]").forEach((btn) => {
     btn.addEventListener("click", () => selectChapter(btn.dataset.stSel || null));
   });
+
+  scrollHint(railEl);
 
   // Swipe support
   let pt = null;

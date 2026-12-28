@@ -6,7 +6,7 @@ import {
 } from "./data.js";
 import { favStore, festNow, festStore, isReducedMotion, langStore, planStore, plannedIds, prefStore } from "./store.js";
 import { topPlaces, topRegions } from "./reco.js";
-import { festSwitchHtml, mountFall } from "./festive.js";
+import { festSwitchHtml, mountCorner } from "./festive.js";
 import { creditsBlockHtml, favBtnHtml, hydrateImages, icon, imgHtml, initShell, keepFocus, observeReveals, popLast, selectBtnHtml, setTheme, showLoadError, t, wireCreditsBlock, wirePanoramas } from "./shell.js";
 
 // Đi từ Bắc, qua Trung, sang miền Tây rồi xuống Nam, mỗi hướng hai nơi
@@ -19,7 +19,6 @@ const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 let activeHero = HERO_REGIONS.indexOf("da-lat"); // ảnh mở đầu
 let showMoreInterests = false;
 let scrollCleanup = null;
-let fallCleanup = null;
 
 function clipFor(motion, p) {
   const e = 1 - p;
@@ -324,8 +323,7 @@ function renderHome() {
   `;
   wirePanoramas(root);
   renderFest();
-  if (fallCleanup) fallCleanup();
-  fallCleanup = mountFall(document.getElementById("dv-hero"), true);
+  mountCorner(document.getElementById("dv-hero"));
   wireCreditsBlock(root, REGIONS.map((r) => r.hero).filter(Boolean));
 
   // Wire Hero Orbital Switcher

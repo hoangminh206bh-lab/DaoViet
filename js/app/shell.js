@@ -23,6 +23,24 @@ const ICON_PATHS = {
   print: '<path d="M6 9V4h12v5M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v6H6z"/>',
 };
 
+/** Thanh cuộn ngang: hiện mũi tên ở mép phải khi còn mục bị khuất, chạm vào thì cuộn tiếp. */
+export function scrollHint(el) {
+  if (!el) return;
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "rail-more no-print";
+  btn.tabIndex = -1;
+  btn.setAttribute("aria-hidden", "true");
+  btn.innerHTML = icon("right", 18);
+  el.after(btn);
+  const sync = () => btn.classList.toggle("is-on", el.scrollLeft + el.clientWidth < el.scrollWidth - 12);
+  btn.addEventListener("click", () => el.scrollBy({ left: el.clientWidth * 0.7, behavior: isReducedMotion() ? "auto" : "smooth" }));
+  el.addEventListener("scroll", sync, { passive: true });
+  new ResizeObserver(sync).observe(el);
+  document.fonts?.ready.then(sync);
+  sync();
+}
+
 export function icon(name, size = 18, filled = false) {
   const fill = filled ? "currentColor" : "none";
   return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${fill}" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON_PATHS[name] || ""}</svg>`;

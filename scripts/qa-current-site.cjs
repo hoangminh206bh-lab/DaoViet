@@ -280,21 +280,36 @@ test('Điện thoại: chữ mở đầu không dính mép màn hình', async (p
 
 test('Trang trí Noel, Tết có ở mọi trang, tắt được, "Toàn ảnh" không bị che', async (page) => {
   const shown = (sel) => page.locator(sel).first().isVisible();
+  // Lớp tuyết, hoa phủ cả màn hình: đếm điểm ảnh đã vẽ, 0 là không có gì rơi
+  const falling = () => page.evaluate(async () => {
+    await new Promise((r) => setTimeout(r, 500));
+    const c = document.querySelector('.fest-fall');
+    if (!c || getComputedStyle(c).opacity === '0') return 0;
+    const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+    let n = 0;
+    for (let i = 3; i < d.length; i += 16) n += d[i] > 40;
+    return n;
+  });
   await open(page, 'index.html', '#dv-hero');
   for (const kind of ['noel', 'tet']) {
     if ((await page.evaluate(() => document.documentElement.dataset.fest)) !== kind) await page.click(`.site-header [data-fest-btn="${kind}"]`);
     assert.equal(await page.locator('.site-header [data-fest-btn][aria-pressed="true"]').count(), 1, 'chỉ một nút được bật');
     for (const sel of ['.fest-garland', '.fest-scene', '#dv-hero .fest-corner']) assert.ok(await shown(sel), `${kind}: thiếu ${sel}`);
+    assert.ok(await falling() > 300, `${kind}: không có tuyết, hoa rơi`);
   }
   for (const [path, sel] of [['kham-pha.html', '.page-head'], ['vung-dat.html?r=da-lat', '#dv-stage'], ['dia-danh.html?id=xuanhuong', '#dt-hero']]) {
     await open(page, path, sel);
     assert.ok(await shown('.fest-garland') && await shown('.fest-scene'), `${path}: thiếu trang trí`);
+    assert.ok(await falling() > 100, `${path}: không có tuyết, hoa rơi`);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${path}: tràn ngang`);
   }
   await page.click('#dt-fit');
   assert.equal(await shown('#dt-hero .fest-treo'), false, 'đồ treo còn che ảnh khi xem Toàn ảnh');
+  await page.waitForFunction(() => getComputedStyle(document.querySelector('.fest-fall')).opacity === '0');
+  assert.equal(await falling(), 0, 'tuyết, hoa còn che ảnh khi xem Toàn ảnh');
   await page.click('.site-header [data-fest-btn="tet"]');
   for (const sel of ['.fest-garland', '.fest-scene']) assert.equal(await shown(sel), false, `tắt rồi mà còn ${sel}`);
+  assert.equal(await falling(), 0, 'tắt rồi mà còn tuyết, hoa rơi');
 });
 
 test('Ghi công ảnh nằm cuối trang, không đè lên ảnh, đủ tác giả và giấy phép', async (page) => {

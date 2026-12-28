@@ -1,6 +1,6 @@
 // Dạo Việt — Hành trình ven biển Vũng Tàu (Editorial Coastal Journey, 5 languages)
 import { esc, loadCoreData } from "./data.js";
-import { favBtnHtml, icon, initShell, observeReveals, selectBtnHtml, setTheme, showLoadError, t } from "./shell.js";
+import { favBtnHtml, icon, initShell, observeReveals, scrollHint, selectBtnHtml, setTheme, showLoadError, t } from "./shell.js";
 import { langStore } from "./store.js";
 
 const SEA_LABELS = {
@@ -990,6 +990,7 @@ function updateScrollSpy() {
   }
   if (chosen === activeChapter) return;
   activeChapter = chosen;
+  scrollHint(document.querySelector(".coastal-subnav__inner"));
   document.querySelectorAll(".coastal-subnav__link").forEach((a) => {
     a.classList.toggle("is-active", a.dataset.chapter === chosen);
   });
