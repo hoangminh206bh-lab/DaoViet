@@ -13,6 +13,7 @@ export const LANGS = [
 export const MACROS = [
   { id: "bac", key: "macro.bac" },
   { id: "trung", key: "macro.trung" },
+  { id: "tay", key: "macro.tay" },
   { id: "nam", key: "macro.nam" },
 ];
 

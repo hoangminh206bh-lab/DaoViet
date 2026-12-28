@@ -34,9 +34,9 @@ const VI_UI = {
   regions: "Bốn vùng chọn lọc",
   title: "Việt Nam, theo nhịp riêng của bạn",
   tagline: "Ấn bản cẩm nang chọn lọc · 5 ngôn ngữ",
-  intro: "Khám phá {count} địa danh tiêu biểu ở Đà Lạt, Vũng Tàu, Hà Giang và Phan Thiết — hoặc mở toàn bộ 245 địa danh thuộc 31 vùng đất.",
+  intro: "Khám phá {count} địa danh tiêu biểu ở Đà Lạt, Vũng Tàu, Hà Giang và Phan Thiết — hoặc mở toàn bộ 256 địa danh thuộc 35 vùng đất.",
   explore: "Khám phá vùng đất",
-  browseAll: "Xem tất cả 31 vùng đất",
+  browseAll: "Xem tất cả 35 vùng đất",
   all: "Tất cả điểm đến",
   dalat: "Đà Lạt",
   vt: "Vũng Tàu",
@@ -65,7 +65,7 @@ const VI_UI = {
   plannerDesc: "Sắp xếp địa danh theo ngày, dự toán chi phí và mở chỉ đường Google Maps trên công cụ Chuyến đi của Dạo Việt.",
   openPlanner: "Mở công cụ Lập chuyến đi",
   plannerSteps: "Chọn các điểm đến bạn thích, bấm mở Chuyến đi để phân bổ theo ngày, ghi chú và in lịch trình.",
-  plannerNotice: "Trang này chọn {count} địa danh tiêu biểu của 4 vùng, có đủ 5 ngôn ngữ. Mở trang Khám phá để xem cả 245 địa danh thuộc 31 vùng.",
+  plannerNotice: "Trang này chọn {count} địa danh tiêu biểu của 4 vùng, có đủ 5 ngôn ngữ. Mở trang Khám phá để xem cả 256 địa danh thuộc 35 vùng.",
   coast: "Hành trình ven biển",
   coastDesc: "Đọc bán đảo Vũng Tàu qua ba góc nhìn: núi và mũi đá, hai bờ biển và ký ức phố biển.",
   coastOpen: "Mở Hành trình ven biển",
@@ -89,11 +89,11 @@ const VI_UI = {
 };
 
 const BROWSE_ALL_LABEL = {
-  vi: "Xem tất cả 31 vùng đất",
-  en: "Browse all 31 regions",
-  zh: "浏览全部 31 个地区",
-  ko: "전체 31개 지역 둘러보기",
-  ja: "全31地域を見る",
+  vi: "Xem tất cả 35 vùng đất",
+  en: "Browse all 35 regions",
+  zh: "浏览全部 35 个地区",
+  ko: "전체 35개 지역 둘러보기",
+  ja: "全35地域を見る",
 };
 
 const OPEN_REGION_FULL = {

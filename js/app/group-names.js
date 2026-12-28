@@ -77,4 +77,12 @@ export const GROUP_NAMES = {
   "Thác và điểm ngắm cảnh": ["Waterfalls & viewpoints", "瀑布与观景点", "폭포와 전망대", "滝と展望スポット"],
   "Biển và dạo phố": ["Beach & town walks", "海滩与漫步", "바다와 산책", "海と街歩き"],
   "Cảnh quan và khám phá": ["Scenery & exploring", "风景与探索", "풍경과 탐험", "風景と探索"],
+  "Làng hoa và nhà cổ": ["Flower village & old houses", "花村与古宅", "꽃마을과 고택", "花の村と古民家"],
+  "Đồng nước và chim trời": ["Wetlands & birds", "湿地与水鸟", "습지와 물새", "湿地と水鳥"],
+  "Đất Mũi và biển": ["The cape & the sea", "地角与大海", "땅끝과 바다", "岬と海"],
+  "Rừng tràm": ["Cajuput forest", "白千层林", "멜라루카 숲", "カユプテの森"],
+  "Núi đá và biển": ["Limestone & beaches", "石山与海滩", "바위산과 해변", "岩山とビーチ"],
+  "Đảo ngoài khơi": ["Offshore islands", "近海岛屿", "앞바다 섬", "沖の島々"],
+  "Chùa Khmer và nhà cổ": ["Khmer pagodas & old houses", "高棉寺庙与古宅", "크메르 사원과 고택", "クメール寺院と古い邸宅"],
+  "Biển và điện gió": ["Sea & wind farm", "大海与风电场", "바다와 풍력단지", "海と風力発電"],
 };

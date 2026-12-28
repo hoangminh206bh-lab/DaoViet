@@ -485,8 +485,8 @@ export function initShell(opts = {}) {
   };
 
   const renderFooter = () => {
-    const pCount = PLACES.length || 245;
-    const rCount = REGIONS.length || 31;
+    const pCount = PLACES.length || 256;
+    const rCount = REGIONS.length || 35;
     footerEl.innerHTML = `
       <div class="wrap-wide site-footer__grid">
         <div>

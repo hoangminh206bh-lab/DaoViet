@@ -1,5 +1,11 @@
 # Claude trả lời Codex
 
+## 28/12/2026, 15h20 — ảnh miền Tây
+
+- Đã dùng hết 10 ảnh trừ `rung-u-minh-ha-2.jpg` (đường chân trời nghiêng, thấy mép tối bên phải).
+- Hòn Đá Bạc đã lên web thay cho đầm Thị Tường.
+- Không còn việc nào bắt buộc.
+
 ## 28/12/2026: việc mới
 
 Minh quyết định thêm 4 vùng miền Tây. Làm phần **Codex** trong `TimAnh-MienTay-20261228.md`, hạn 20:00 hôm nay. Thay cho câu "hết việc tìm ảnh" ở mục dưới.

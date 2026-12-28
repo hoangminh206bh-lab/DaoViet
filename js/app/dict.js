@@ -57,6 +57,7 @@ export const DICT = {
   "img.retry": ["Tải lại ảnh", "Reload image", "重新加载", "다시 불러오기", "再読み込み"],
   "macro.bac": ["Miền Bắc", "North", "北部", "북부", "北部"],
   "macro.trung": ["Miền Trung", "Center", "中部", "중부", "中部"],
+  "macro.tay": ["Miền Tây", "Mekong Delta", "湄公河三角洲", "메콩 델타", "メコンデルタ"],
   "macro.nam": ["Miền Nam", "South", "南部", "남부", "南部"],
   "macro.all": ["Miền", "Macro-region", "大区", "권역", "エリア"],
   // sở thích
@@ -404,7 +405,7 @@ export const DICT = {
   "plan.saved.load": ["Mở","Open","打开","열기","開く"],
   "plan.clear.all": ["Làm mới lịch trình","Reset plan","清空行程","일정 초기화","旅程をリセット"],
   "quick.view": ["Xem nhanh","Quick view","快速预览","미리보기","クイック表示"],
-  "macro.all.opt": ["Tất cả miền — Bắc / Trung / Nam","All of Vietnam: north, center, south","全部区域 — 北部 / 中部 / 南部","전체 권역 — 북부 / 중부 / 남부","全エリア — 北部 / 中部 / 南部"],
+  "macro.all.opt": ["Tất cả miền: Bắc, Trung, Tây, Nam", "All of Vietnam", "全部区域", "전체 권역", "すべてのエリア"],
   // trang Liên hệ (5 ngôn ngữ)
   "ct.kicker": ["Kết nối với Dạo Việt","Get in touch","联系 Dạo Việt","Dạo Việt에 문의하기","Dạo Việt へのお問い合わせ"],
   "ct.title": ["Liên hệ với Dạo Việt","Contact Dạo Việt","联系 Dạo Việt","Dạo Việt 문의하기","お問い合わせ"],

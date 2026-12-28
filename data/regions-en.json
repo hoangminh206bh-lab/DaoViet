@@ -501,5 +501,69 @@
       "Check the wind and wave forecast before you go to the port",
       "The lanes are narrow; ride slowly and wear a helmet"
     ]
+  },
+  "sa-dec": {
+    "best": "September – January",
+    "bestNote": "September–November is the flood season, good for Tram Chim; flowers peak from the middle of the last lunar month.",
+    "intro": "Sa Dec sits by the Tien River, and a whole village here lives by growing flowers. Just before Tet the racks are in full bloom and growers paddle between the rows to water them. In town is the old house behind the novel \"The Lover\"; farther out is Tram Chim, where flocks of waterbirds rise from the flooded grassland.",
+    "why": [
+      "A flower village over a century old, at its best just before Tet",
+      "Huynh Thuy Le house and the love story in \"The Lover\"",
+      "Flooded fields, cajuput forest and birds at Tram Chim"
+    ],
+    "transport": "About 3 hours by bus from Ho Chi Minh City and just over 1 hour from Can Tho. Tram Chim is about 2 hours by road from Sa Dec, so give it a separate half day.",
+    "food": "Sa Dec rice noodle soup, Lai Vung fermented pork, prawn crackers, and small river fish with sesbania flowers in the flood season.",
+    "tips": [
+      "For the fullest rows, come before the 23rd of the last lunar month; after that the pots are shipped out to market",
+      "Ask the grower before taking photos and keep off the flower beds"
+    ]
+  },
+  "ca-mau": {
+    "best": "December – April",
+    "bestNote": "The dry season has easy roads and clear skies. May–November is rainy, but the forest is at its greenest.",
+    "intro": "Ca Mau is the last piece of mainland Vietnam, with sea on three sides and canals running everywhere. Mangroves creep out over the mudflats and the land keeps growing. Follow the road to its end at Dat Mui and there is only sea in front of you.",
+    "why": [
+      "Stand at the southernmost point of the mainland",
+      "Ride a longtail boat through mangrove and cajuput forest",
+      "Crab, straw-grilled snakehead fish and forest honey"
+    ],
+    "transport": "About 5–6 hours by car from Ho Chi Minh City, using the Can Tho – Ca Mau expressway; Ca Mau also has an airport. Dat Mui is over 100 km beyond the city.",
+    "food": "Ca Mau crab, straw-grilled snakehead fish, fermented-fish hotpot, salted mangrove crab, grilled clams, forest honey.",
+    "tips": [
+      "Stay a night in Dat Mui or Nam Can so you do not have to rush",
+      "Bring sunscreen and insect repellent"
+    ]
+  },
+  "ha-tien": {
+    "best": "November – April",
+    "bestNote": "The dry season brings calm seas and little rain; around June–September the southwest wind can stop the island boats.",
+    "intro": "Ha Tien sits right by Cambodia, small but with hills, caves, a lagoon and the sea. Back in the 18th century Mac Thien Tich was already writing poems about its ten finest views. See Thach Dong in the morning, swim at Mui Nai in the afternoon, and take a boat to the islands the next day.",
+    "why": [
+      "Thach Dong and Mui Nai beach are only a few kilometers from town",
+      "Shallow water and close-set islands in the Ba Lua archipelago",
+      "High-speed boats to Phu Quoc"
+    ],
+    "transport": "About 7–8 hours by bus from Ho Chi Minh City, or 2–3 hours from Chau Doc. High-speed boats link Ha Tien and Phu Quoc in about 1–2 hours.",
+    "food": "Coconut-curry fish noodles, crab noodle soup, Ha Tien sticky rice, steamed rice noodles, boiled blue crab.",
+    "tips": [
+      "Carry ID, as this is a border area",
+      "Book island boats ahead; weekends fill up"
+    ]
+  },
+  "soc-trang-bac-lieu": {
+    "best": "November – April",
+    "bestNote": "The dry season is easiest. At the full moon of the 10th lunar month Soc Trang holds the Ok Om Bok festival with long-boat races.",
+    "intro": "Kinh, Khmer and Chinese families have shared this land for generations. Soc Trang has golden Khmer pagodas among old trees; Bac Lieu has the mansion of a once-famous playboy and a line of white wind turbines standing off the shore.",
+    "why": [
+      "Bat Pagoda, with bats hanging in its trees",
+      "The Bac Lieu Prince's house and its legends",
+      "White wind turbines out on the shore"
+    ],
+    "transport": "About 4–5 hours by car from Ho Chi Minh City to Soc Trang, then about 1 more hour to Bac Lieu.",
+    "food": "Soc Trang fish noodle soup, durian mung-bean pastry, fried prawn cakes, Bac Lieu spicy beef noodles.",
+    "tips": [
+      "At Khmer pagodas take off your shoes and cover shoulders and knees",
+      "Visit the wind farm early or after 4 pm to avoid the heat"
+    ]
   }
 }

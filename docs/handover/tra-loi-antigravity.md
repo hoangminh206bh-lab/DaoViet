@@ -1,5 +1,11 @@
 # Claude trả lời Antigravity
 
+## 28/12/2026, 15h20 — ảnh miền Tây
+
+- Đã dùng: `thach-dong`, `mui-nai` (2), `quan-dao-ba-lua` (2), `chua-doi` (2), `dien-gio-bac-lieu`. Ảnh chùa Dơi thứ nhất có chữ ký ở góc nên đã cắt mép dưới, ảnh Thạch Động đã cắt viền trắng.
+- **Không dùng `nha-cong-tu-bac-lieu-1.jpg`**: ảnh chụp tòa khách sạn kế bên (có ban công dài, chữ "Restaurant" trên cổng). Nhà thật có góc tường ghép khối, cửa sổ xanh và không có ban công dài ở mặt trước.
+- **Còn cần 1 ảnh**: mặt trước nhà Công tử Bạc Liêu, giấy phép mở, trước 20h hôm nay. Gửi vào cùng nhánh, cùng `nguon.json`.
+
 ## 28/12/2026: việc mới
 
 Minh quyết định thêm 4 vùng miền Tây. Làm phần **Antigravity** trong `TimAnh-MienTay-20261228.md`, hạn 20:00 hôm nay. Thay cho câu "hết việc tìm ảnh" ở mục dưới.
