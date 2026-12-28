@@ -1,0 +1,311 @@
+[
+  {
+    "id": "dinh-vua-meo",
+    "gio": "07:00–17:00 hằng ngày",
+    "ve": "Người lớn 20.000–30.000 đồng (phổ biến 30.000 đồng); trẻ em miễn phí hoặc 10.000–20.000 đồng tùy chiều cao và quy định tại thời điểm tham quan",
+    "nguon": [
+      "https://pystravel.vn/tin/18217-ve-tham-quan-ha-giang.html",
+      "https://sovaba.travel/blog/kham-pha-dinh-nha-ho-vuong"
+    ],
+    "ngayNguon": "2026-10",
+    "chinhThuc": false,
+    "ghiChu": "Đã tìm trang chính thức của Ban quản lý di tích Dinh họ Vương nhưng không có website công bố riêng; đối chiếu từ PYS Travel (10/2026) và Sovaba Travel đều ghi 07:00–17:00 hằng ngày."
+  },
+  {
+    "id": "nha-tho-phan-thiet",
+    "gio": null,
+    "ve": null,
+    "nguon": [
+      "https://i-catholic.org/nha-tho/chinh-toa-phan-thiet-phan-thiet-phan-thiet",
+      "https://netdepconggiao.com/gio-le/nha-tho-chinh-toa-phan-thiet-lam-dong"
+    ],
+    "ngayNguon": "2026-12",
+    "chinhThuc": false,
+    "ghiChu": "Đã tra trên i-catholic.org, netdepconggiao.com, giole.com.vn và hồ sơ Google của Nhà thờ Chính tòa Phan Thiết: giáo xứ không công bố khung giờ mở cửa tham quan du lịch riêng và không thu vé; chỉ có lịch Thánh lễ (T2–T6: 04:30 và 17:30; T7: 04:30 và 17:00; Chúa nhật: 05:00, 07:00, 17:00, 19:00), nhà thờ thường mở quanh các khung giờ lễ này."
+  },
+  {
+    "id": "nha-tho-da-phat-diem",
+    "gio": "07:00–18:00 hằng ngày (tham khảo; tránh tham quan bên trong nhà thờ lớn vào giờ lễ sáng 05:00–05:30, tối 19:00–19:30 và sáng Chủ nhật ~08:30, 10:30)",
+    "ve": null,
+    "nguon": [
+      "https://ninhbinhdestination.com/diem-den/nha-tho-da-phat-diem/"
+    ],
+    "ngayNguon": "2026-12",
+    "chinhThuc": false,
+    "ghiChu": "NinhBinhDestination (kiểm tra 27/12/2026) ghi giờ tham quan tham khảo 07:00–18:00 và xác nhận chưa thấy thông báo chính thức của giáo xứ về vé vào cửa (cần hỏi khi đến; một số khu vực bên trong nhà thờ lớn có thể đóng ngoài giờ lễ)."
+  },
+  {
+    "id": "ho-thang-hen",
+    "gio": null,
+    "ve": "Chưa thống nhất giữa các nguồn: một số bảng giá ghi miễn phí vào cổng, bài viết cũ (2022) ghi 30.000 đồng/người; thuê thuyền vòng hồ khoảng 20.000 đồng/người (cần xác nhận tại chỗ)",
+    "nguon": [
+      "https://namthientravel.com.vn/ho-thang-hen-cao-bang/"
+    ],
+    "ngayNguon": "2026-10",
+    "chinhThuc": false,
+    "ghiChu": "Đã tra trên Nam Thiên Travel (10/2026), Tour.Pro.Vn và Traveloka nhưng không có nguồn chính thức công bố khung giờ mở cửa cố định; đây là hồ sinh thái tự nhiên, du khách thường tham quan ban ngày (gợi ý 06:00–17:30)."
+  },
+  {
+    "id": "rung-thong-ban-ang",
+    "gio": "07:00–21:00 hằng ngày (tham khảo tại KDL Phoenix Rừng thông Bản Áng; các dịch vụ ngoài trời có thể đóng sớm hơn)",
+    "ve": "Người lớn và trẻ từ 1m trở lên 80.000 đồng/người, trẻ em dưới 1m miễn phí (vé vào KDL Phoenix Rừng thông Bản Áng)",
+    "nguon": [
+      "https://travel.com.vn/en/tin-tuc-du-lich/rung-thong-ban-ang-moc-chau-v18678.aspx"
+    ],
+    "ngayNguon": "2026-11",
+    "chinhThuc": false,
+    "ghiChu": "Tham khảo từ Vietravel (17/11/2026) về KDL Phoenix Rừng thông Bản Áng; đường dân cư trong bản đi lại tự do, chỉ khu du lịch Phoenix thu vé."
+  },
+  {
+    "id": "lang-rau-tra-que",
+    "gio": "08:00–18:00 hằng ngày",
+    "ve": "35.000 đồng/khách",
+    "nguon": [
+      "https://danangfantasticity.com/len-lich-kham-pha-da-nang-2026-cap-nhat-gia-ve-tham-quan-cac-diem-khu-du-lich"
+    ],
+    "ngayNguon": "2026-01",
+    "chinhThuc": true,
+    "ghiChu": "Lấy từ Cổng thông tin Du lịch Đà Nẵng (danangfantasticity.com) cập nhật bảng giá vé tham quan năm 2026."
+  },
+  {
+    "id": "eo-gio",
+    "gio": "06:00–18:00 hằng ngày (một số nguồn ghi 07:00–19:00)",
+    "ve": "25.000 đồng/người, trẻ em dưới 0,9m miễn phí",
+    "nguon": [
+      "https://quynhonhotel.com/eo-gio/",
+      "https://vietinsiders.com/places/eo-gio-quy-nhon/"
+    ],
+    "ngayNguon": "2026-06",
+    "chinhThuc": false,
+    "ghiChu": "Chưa tìm thấy trang web chính thức của ban quản lý KDL Eo Gió; hai nguồn du lịch địa phương lệch nhau 1 tiếng (Quy Nhơn Hotel ghi 06:00–18:00, VietInsiders ghi 07:00–19:00), cùng thống nhất vé 25.000 đồng."
+  },
+  {
+    "id": "bai-xep",
+    "gio": "07:00–18:00 hằng ngày (có thể thay đổi theo mùa và thời tiết biển)",
+    "ve": "20.000 đồng/người, trẻ em dưới 1,2m miễn phí (tắm nước ngọt 20.000 đồng/người)",
+    "nguon": [
+      "https://namthientravel.com.vn/check-in-bai-xep-phu-yen/"
+    ],
+    "ngayNguon": "2026-01",
+    "chinhThuc": false,
+    "ghiChu": "Lấy từ Nam Thiên Travel (cập nhật 06/01/2026); chưa tìm thấy cổng thông tin chính thức riêng của điểm du lịch Gành Ông – Bãi Xép."
+  },
+  {
+    "id": "con-phung",
+    "gio": null,
+    "ve": "Người lớn 40.000 đồng, trẻ em 20.000 đồng (vé vào cổng KDL Cồn Phụng; miễn vé cổng khi đặt tour 4 cồn từ 95.000 đồng/khách)",
+    "nguon": [
+      "https://dulichconphung.com/du-lich-con-phung-ben-tre.html"
+    ],
+    "ngayNguon": "2026",
+    "chinhThuc": false,
+    "ghiChu": "Đã tra trên conphungtourist.com và dulichconphung.com: trang web không ghi rõ khung giờ mở cửa cụ thể nên để null (hồ sơ Google của KDL Cồn Phụng ghi 07:00–17:00 hằng ngày, một số hồ sơ khác ghi 24/24 do có lưu trú trên cồn)."
+  },
+  {
+    "id": "con-tan-phong",
+    "gio": null,
+    "ve": null,
+    "nguon": [
+      "https://crystalbay.com/cam-nang-du-lich-tien-giang-tu-a--z-kham-pha-vung-dat-miet-vuon-song-nuoc-tru-phu-n50320.html"
+    ],
+    "ngayNguon": "2024-06",
+    "chinhThuc": false,
+    "ghiChu": "Đã tra trên Crystal Bay và các cẩm nang du lịch Tiền Giang: Cồn Tân Phong là cù lao dân cư (xã Tân Phong, Cai Lậy) không có cổng thu vé hay giờ mở cửa thống nhất; phà sang cồn và từng vườn trái cây/điểm sinh thái trên cồn thu phí riêng (tham khảo một số vườn ghi 20.000 đồng/người)."
+  },
+  {
+    "id": "chua-dai-giac-cu-lao-pho",
+    "gio": null,
+    "ve": null,
+    "nguon": [],
+    "ngayNguon": null,
+    "chinhThuc": false,
+    "ghiChu": "Đã tìm trên Google, phatgiao.org.vn và paivietnam.vn nhưng không thấy giờ mở cửa chính thức được công bố cho Chùa Đại Giác (Cù lao Phố, Biên Hòa, Đồng Nai); đây là cơ sở Phật giáo, không thu vé tham quan."
+  },
+  {
+    "id": "chua-go-ken",
+    "gio": "07:00–19:00 hằng ngày",
+    "ve": null,
+    "nguon": [
+      "https://sundaygo.vn/chua-go-ken-tay-ninh/"
+    ],
+    "ngayNguon": "2026-08",
+    "chinhThuc": false,
+    "ghiChu": "Lấy từ Sunday Go (08/2026); không thấy trang chính thức riêng của Chùa Gò Kén (Thiền Lâm Tự), chùa mở cửa tự do không thu vé."
+  },
+  {
+    "id": "hon-da-bac",
+    "gio": "07:00–19:00 hằng ngày (tham khảo)",
+    "ve": "Người lớn 20.000 đồng, trẻ em 10.000 đồng",
+    "nguon": [
+      "https://nucuoimekong.com/hon-da-bac-ca-mau",
+      "https://tour.pro.vn/gia-ve-tham-quan-hon-da-bac"
+    ],
+    "ngayNguon": "2026-04",
+    "chinhThuc": false,
+    "ghiChu": "Đối chiếu từ Nụ Cười Mê Kông (cập nhật 03/04/2026) và Tour.Pro.Vn; chưa tìm thấy trang thông báo chính thức riêng của Ban quản lý KDL Hòn Đá Bạc."
+  },
+  {
+    "id": "ba-na-hills",
+    "gio": "08:00–22:00 hằng ngày (cáp treo vận hành tùy tuyến, khoảng 08:00–19:00 hoặc từ 07:00–07:30 mùa cao điểm; nên kiểm tra lịch vận hành ngày đi)",
+    "ve": "Khách ngoại tỉnh: người lớn (>1,4m) 1.000.000 đồng, trẻ em (1m–1,4m) và người cao tuổi (>70 tuổi) 800.000 đồng; khách nội tỉnh: 650.000 / 550.000 đồng; trẻ dưới 1m miễn phí (gồm cáp treo khứ hồi và tham quan; combo buffet ngoại tỉnh 1.300.000 / 1.000.000 đồng)",
+    "nguon": [
+      "https://sunworld.vn/vi/banahills/tin-tuc-sunworld/bang-gia-ve-va-dich-vu-tai-sun-world-ba-na-hills-nam-2026-19796",
+      "https://visitdanang.travel/vi/kham-pha-gio-mo-cua-va-hoat-dong-dem-tai-ba-na-hills-tu-a-den-z-22994"
+    ],
+    "ngayNguon": "2026-07",
+    "chinhThuc": true,
+    "ghiChu": "Giá vé lấy trực tiếp từ thông báo chính thức năm 2026 của Sun World Ba Na Hills; giờ mở cửa tổng thể 08:00–22:00 tham khảo thêm từ Visit Da Nang (2026) vì lịch vận hành từng tuyến cáp trên sunworld.vn thay đổi theo đợt."
+  },
+  {
+    "id": "fansipan",
+    "gio": "Thứ 2–Thứ 5 và Chủ nhật 08:00–14:30 (lượt lên), Thứ 6–Thứ 7 08:00–15:30 (có thể thay đổi theo thời tiết và bảo trì)",
+    "ve": "Cáp treo khứ hồi: người lớn (>1,4m) 800.000–850.000 đồng (Thứ 7 và ngày lễ 850.000 đồng), trẻ em (1m–1,4m) 550.000 đồng, trẻ dưới 1m miễn phí; tàu hỏa Mường Hoa khứ hồi ~180.000–200.000 đồng; tàu leo núi đỉnh chiều lên 150.000 đồng, chiều xuống 120.000 đồng",
+    "nguon": [
+      "https://dulichlaocai.vn/18229/TinChiTiet/Cap-nhat-gia-ve-tham-quan-cac-diem-du-lich-tai-Sa-Pa-moi-nhat-.pvd",
+      "https://hdvlocal.com/blogs/du-lich/dinh-fansipan-sa-pa",
+      "https://www.traveloka.com/vi-vn/activities/vietnam/product/sun-world-fansipan-legend-cable-car-in-sapa-2000908873656"
+    ],
+    "ngayNguon": "2026-12",
+    "chinhThuc": false,
+    "ghiChu": "Trên sunworld.vn hiện chỉ tìm thấy bài bảng giá cũ (2022–2024) và các bài ưu đãi ngắn hạn; giá vé 2026 đối chiếu từ Cổng TT Du lịch tỉnh Lào Cai (dulichlaocai.vn), HDV Local (12/2026) và Traveloka (niêm yết 850.000 đồng); giờ vận hành theo hồ sơ Google Ga cáp treo Sun World Fansipan Legend."
+  },
+  {
+    "id": "cap-treo-hon-thom",
+    "gio": "09:30–11:30, 13:30–14:00 và 15:30–17:30 hằng ngày (khung giờ vận hành cáp treo áp dụng từ 01/01/2026)",
+    "ve": "Người lớn (>1,4m) 850.000 đồng, trẻ em (1m–1,4m) 700.000 đồng, trẻ dưới 1m miễn phí (gồm cáp treo khứ hồi, công viên nước Aquatopia và công viên Exotica; combo buffet 1.150.000 / 900.000 đồng)",
+    "nguon": [
+      "https://sunworld.vn/vi/hon-thom/di-chuyen/thong-bao-bang-gia-tai-sun-world-phu-quoc-tu-24-04-2023html"
+    ],
+    "ngayNguon": "2026-03",
+    "chinhThuc": true,
+    "ghiChu": "Lấy trực tiếp từ trang thông báo chính thức của Sun World Hon Thom (bảng giá và khung giờ áp dụng từ 01/01/2026)."
+  },
+  {
+    "id": "nui-ba-den",
+    "gio": "Thứ 2–Thứ 6: cáp Vân Sơn và Chùa Hang 06:00–20:30 (tuyến Tâm An nghỉ), khu tâm linh 06:30–20:00; Thứ 7: cáp Vân Sơn và Chùa Hang 05:30–21:00, Tâm An 06:30–19:00; Chủ nhật: cáp Vân Sơn và Chùa Hang 05:30–20:30, Tâm An 06:30–19:00 (cổng KDL mở trước 1 tiếng và đóng sau 1 tiếng; áp dụng từ 28/09/2026)",
+    "ve": "Vé cổng KDL: người lớn 10.000 đồng, trẻ em 5.000 đồng; cáp Đỉnh Vân Sơn 450.000 / 350.000 đồng; cáp Chùa Hang 2 chiều 250.000 / 150.000 đồng (1 chiều 150.000 / 100.000 đồng); cáp Tâm An 450.000 / 350.000 đồng; combo Vân Sơn + Chùa Hang 650.000 / 500.000 đồng; vé sau 17:00 tuyến Vân Sơn 300.000 / 200.000 đồng; trẻ dưới 1m và người từ 80 tuổi miễn phí",
+    "nguon": [
+      "https://sunworld.vn/vi/ba-den/tin-tuc-sunworld/cap-nhat-gia-ve-nui-ba-den-2026-va-cac-combo-uu-dai-30294",
+      "https://sunworld.vn/vi/ba-den/tin-tuc-sunworld/sun-world-ba-den-mountain-cap-nhat-lich-van-hanh-tu-ngay-28-9-2026-30039"
+    ],
+    "ngayNguon": "2026-09",
+    "chinhThuc": true,
+    "ghiChu": "Lấy trực tiếp từ hai thông báo chính thức ngày 28–29/09/2026 của Sun World Ba Den Mountain (bảng giá áp dụng 28/09–31/12/2026; trẻ em tính từ 1m đến dưới 1,4m)."
+  },
+  {
+    "id": "ho-may-park",
+    "gio": "08:00–22:00 hằng ngày (khu trò chơi hoạt động 08:00–18:00)",
+    "ve": "Vé trọn gói (cáp treo khứ hồi + xe điện + trò chơi): người lớn (>1,3m) 500.000 đồng, trẻ em (1m–1,3m) 250.000 đồng, trẻ dưới 1m miễn phí; vé cáp treo ngắm cảnh Royal Garden 100.000 / 50.000 đồng; vé tour đêm 200.000 / 100.000 đồng",
+    "nguon": [
+      "https://homaypark.com/ve-ho-may-park/"
+    ],
+    "ngayNguon": "2026-08",
+    "chinhThuc": true,
+    "ghiChu": "Lấy trực tiếp từ bảng giá chính thức 2026 trên homaypark.com."
+  },
+  {
+    "id": "aqua-adventure",
+    "gio": "Chỉ mở 3 ngày cuối tuần (từ 19/10/2026): Thứ Sáu và Chủ nhật 10:00–17:00, Thứ Bảy 10:00–21:00; Thứ Hai đến Thứ Năm đóng cửa",
+    "ve": "Vé công viên nước từ 150.000 đồng; vé học sinh, sinh viên 95.000 đồng (ưu đãi đến 31/12/2026); vé vào cửa sau 18:00 Thứ Bảy 50.000 đồng; combo vé + buffet trưa 480.000 đồng",
+    "nguon": [
+      "https://sunworld.vn/vi/vung-tau/tin-tuc-sunworld/lich-van-hanh-chinh-thuc-cong-vien-nuoc-sun-world-vung-tau-tu-ngay-19-10-2026-32937",
+      "https://palacelonghairesort.vn/cong-vien-nuoc-vung-tau/"
+    ],
+    "ngayNguon": "2026-12",
+    "chinhThuc": true,
+    "ghiChu": "Thông báo chính thức trên sunworld.vn (15/10/2026) xác nhận công viên chỉ mở T6–CN và T7 mở đến 21:00 từ 19/10/2026; khung giờ chi tiết 10:00–17:00 và bảng giá mới nhất cập nhật 02/12/2026 từ hệ thống đặt vé sunworld.vn ghi nhận qua Palace Long Hai Resort (giá khai trương 199.000đ đã hết hạn 31/05/2026)."
+  },
+  {
+    "id": "thunglungtinhyeu",
+    "gio": "07:00–17:00 hằng ngày",
+    "ve": "Vé tham quan cơ bản (gồm xe điện nội khu, đạp vịt hồ Đa Thiện): người lớn (>=1,4m) 250.000 đồng, trẻ em (1m–dưới 1,4m) 125.000–150.000 đồng, người cao tuổi (>60 tuổi) 125.000 đồng, trẻ dưới 1m miễn phí; vé kèm cầu kính Ngàn Thông 400.000–420.000 đồng/người lớn (dịp lễ Tết phụ thu 20.000 đồng/người lớn)",
+    "nguon": [
+      "https://merperle.vn/vi/properties/merperle-dalat-hotel/articles/thung-lung-tinh-yeu-da-lat",
+      "https://eholiday.vn/ve-thung-lung-tinh-yeu-da-lat/"
+    ],
+    "ngayNguon": "2026-12",
+    "chinhThuc": false,
+    "ghiChu": "Trang chính thức ttchospitality.vn trình bày bảng giá dưới dạng hình ảnh; số liệu đối chiếu từ bài cập nhật 13/12/2026 của MerPerle Dalat Hotel (dẫn nguồn TTC Hospitality) và Eholiday (2026)."
+  },
+  {
+    "id": "thac-prenn",
+    "gio": "07:00–17:00 hằng ngày",
+    "ve": "Gói tham quan Prenn_Goodlife: ngày thường 220.000 đồng, ngày lễ 255.000 đồng (gói kèm xe thăm đền Hùng 270.000 / 299.000 đồng); trẻ em 1,1m–1,4m bằng 1/2 giá người lớn, trẻ dưới 1,1m miễn phí",
+    "nguon": [
+      "https://tearesortprenn.doidep.com/tin-tuc/thien-duong-nghi-duong-giai-tri-tea-resort-prenn-review-dia-chi-gia-ve-kinh-nghiem-vui-choi"
+    ],
+    "ngayNguon": "2024-08",
+    "chinhThuc": true,
+    "ghiChu": "Lấy từ trang chính thức Tea Resort Prenn (tearesortprenn.doidep.com), bài niêm yết bảng giá văn bản gần nhất đăng ngày 11/08/2024; chưa thấy bài công bố bảng giá văn bản năm 2026 trên trang này, nên kiểm tra lại trước khi đi."
+  },
+  {
+    "id": "landmark-81",
+    "gio": "09:30–22:00 hằng ngày cho Đài quan sát SkyView (lấy vé trước 21:00); TTTM Vincom Center mở từ 09:00",
+    "ve": "TTTM miễn phí vào cửa; Đài quan sát SkyView: Thứ 2–Thứ 6 người lớn 300.000 đồng, học sinh/sinh viên 200.000 đồng, trẻ em và người trên 60 tuổi 150.000 đồng; Thứ 7–Chủ nhật người lớn 500.000 đồng, trẻ em và người trên 60 tuổi 250.000 đồng",
+    "nguon": [
+      "https://market.vinhomes.vn/blog/landmark-81"
+    ],
+    "ngayNguon": "2026-11",
+    "chinhThuc": true,
+    "ghiChu": "Lấy từ cổng thông tin chính thức của Vinhomes (market.vinhomes.vn, cập nhật 11/2026)."
+  },
+  {
+    "id": "cau-kinh-bach-long",
+    "gio": "07:00–18:00 hằng ngày (có thể điều chỉnh theo thời tiết)",
+    "ve": "Vé Cầu kính Bạch Long (gồm vé cổng Mộc Châu Island, Động Chim Thần, xe điện nội khu): Thứ 2–Thứ 5 người lớn (>1,4m) 550.000 đồng, trẻ em (1m–1,4m) 350.000 đồng; Thứ 6–Chủ nhật và ngày lễ người lớn 650.000 đồng, trẻ em 350.000–450.000 đồng; trẻ dưới 1m miễn phí (vé tham quan không lên cầu kính 100.000–150.000 đồng/người lớn)",
+    "nguon": [
+      "https://travel.com.vn/en/tin-tuc-du-lich/cau-kinh-bach-long-moc-chau-v18679.aspx",
+      "https://tecotrip.com/ve-tham-quan/ve-cau-kinh-bach-long"
+    ],
+    "ngayNguon": "2026-11",
+    "chinhThuc": false,
+    "ghiChu": "Trang chính thức mocchauisland.com đăng bảng giá dạng hình ảnh; số liệu đối chiếu từ Vietravel (17/11/2026) và Tecotrip (2026), lưu ý giá trẻ em cuối tuần có nơi ghi 350.000đ và có nơi ghi 350.000–450.000đ."
+  },
+  {
+    "id": "rung-tram-tra-su",
+    "gio": "06:30–18:00 hằng ngày",
+    "ve": "Vé vào cổng: người lớn (>1,3m) 120.000 đồng, trẻ em dưới 1,3m miễn phí vé cổng; tàu máy (tắc ráng) 80.000 đồng/khách (từ 15/05/2026); xuồng chèo tay 70.000 đồng/khách",
+    "nguon": [
+      "https://www.trasu.vn/2026/05/thong-bao-ieu-chinh-gia-ve-tai-rung.html",
+      "https://www.trasu.vn/p/gia-ve-tham-quan-khu-du-lich.html"
+    ],
+    "ngayNguon": "2026-05",
+    "chinhThuc": true,
+    "ghiChu": "Lấy trực tiếp từ thông báo điều chỉnh giá vé chính thức trên trasu.vn (áp dụng từ 15/05/2026)."
+  },
+  {
+    "id": "thac-ban-gioc",
+    "gio": "07:00–18:00 hằng ngày (tham khảo; một số nguồn ghi mùa đông 07:30–17:30)",
+    "ve": "Người lớn 45.000 đồng (một số nguồn ghi 40.000 đồng); bè tre ra chân thác khoảng 50.000 đồng/người/lượt",
+    "nguon": [
+      "https://travel.com.vn/tin-tuc-du-lich/thac-ban-gioc-v18597.aspx",
+      "https://namthientravel.com.vn/ho-thang-hen-cao-bang/"
+    ],
+    "ngayNguon": "2026-10",
+    "chinhThuc": false,
+    "ghiChu": "Chưa tìm thấy bảng giá mới trực tiếp trên cổng Ban quản lý thác Bản Giốc; Vietravel (15/10/2026) ghi tham khảo 45.000 đồng và 07:00–18:00, lưu ý cần xác nhận lại tại quầy."
+  },
+  {
+    "id": "ban-cat-cat",
+    "gio": "06:00–18:00 hằng ngày",
+    "ve": "Người lớn 150.000 đồng, trẻ em (1m–1,4m) 70.000 đồng, trẻ dưới 1m miễn phí",
+    "nguon": [
+      "https://dulichlaocai.vn/18229/TinChiTiet/Cap-nhat-gia-ve-tham-quan-cac-diem-du-lich-tai-Sa-Pa-moi-nhat-.pvd",
+      "https://hdvlocal.com/blogs/du-lich/ban-cat-cat-sa-pa"
+    ],
+    "ngayNguon": "2026-12",
+    "chinhThuc": true,
+    "ghiChu": "Giá vé 150.000đ / 70.000đ xác nhận trên Cổng thông tin Du lịch tỉnh Lào Cai (dulichlaocai.vn) và khớp với HDV Local (12/2026), Tour.Pro.Vn (2026); một nguồn lẻ (dulichsapa.org.vn) ghi vé trẻ em 80.000đ."
+  },
+  {
+    "id": "vinwonders-nha-trang",
+    "gio": "08:30–21:30 hằng ngày (kéo dài đến 21:30 từ 03/08/2026; cáp treo vận hành đến 22:30)",
+    "ve": "Vé tiêu chuẩn (gồm cáp treo khứ hồi): khách cao >=1,4m 1.050.000 đồng, trẻ em (1m–dưới 1,4m) và người cao tuổi (>=60 tuổi) 800.000 đồng; vé sau 16:00: 700.000 / 550.000 đồng; combo tiêu chuẩn + buffet: 1.330.000 / 950.000 / 1.090.000 đồng",
+    "nguon": [
+      "https://seayoutravel.vn/cap-nhat-vinwonders-nha-trang-moi-nhat/"
+    ],
+    "ngayNguon": "2026-08",
+    "chinhThuc": false,
+    "ghiChu": "Cập nhật theo biểu giá và giờ hoạt động mới từ tháng 08/2026 sau khi khai trương Thủy cung Vương Quốc Hải Thần (tăng từ 950.000đ lên 1.050.000đ); nguồn qua Sea You Travel (29/08/2026), nên kiểm tra lại trên vinwonders.com khi đặt."
+  }
+]
