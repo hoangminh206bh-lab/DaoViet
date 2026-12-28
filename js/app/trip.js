@@ -1,14 +1,15 @@
-// Dạo Việt — Trang Lịch trình: mỗi vùng có sẵn lịch từng ngày, ghi rõ đi đâu, ăn gì ở khu nào và đi bằng gì.
+// Dạo Việt — Trang Lịch trình: mỗi vùng có vài kiểu đi, thêm các cung nối nhiều vùng. Ngày nào cũng ghi rõ đi đâu, ăn gì ở khu nào và đi bằng gì.
 import {
   MACROS, REGIONS, esc, googleMapsDirUrl, hasCoords, loadCoreData, placeById, placeName, placeShort, placesOfRegion,
   regionBest, regionById, regionHero, regionName, regionText, thumb,
 } from "./data.js";
 import { langStore } from "./store.js";
 import { addBaseMap } from "./basemap.js";
-import { itinerary } from "./lich-trinh.js";
+import { planCount, plansOf, routes } from "./lich-trinh.js";
 import { hydrateImages, icon, imgHtml, initShell, showLoadError, t } from "./shell.js";
 
-const DAY_COLORS = ["#b3261e", "#0f766e", "#1d4ed8", "#a15c07"];
+const DAY_COLORS = ["#b3261e", "#0f766e", "#1d4ed8", "#a15c07", "#7c3aed", "#be185d", "#3f6212", "#0e7490"];
+const dayColor = (i) => DAY_COLORS[i % DAY_COLORS.length];
 const LANG_AT = { vi: 0, en: 1, zh: 2, ko: 3, ja: 4 };
 
 /* Hình nhỏ cho từng cách đi */
@@ -22,12 +23,17 @@ const GO = {
   k: '<path d="M2.6 7.2 21.4 3M12 5.2V9M6.4 9h11.2c1.2 2.6 1.2 7 0 10H6.4c-1.2-3-1.2-7.4 0-10ZM5.6 14h12.8M12 9v5"/>',
   j: '<path d="M3 16v-4.4h4.6L9.4 7H20v9M9.2 16h5.6M8 11.6h12M14 7v4.6"/><circle cx="6.6" cy="16.8" r="2.4"/><circle cx="17.4" cy="16.8" r="2.4"/>',
   r: '<path d="M6.4 4h11.2c.8 0 1.4.6 1.4 1.4v9.2c0 1.4-1 2.4-2.4 2.4H7.4C6 17 5 16 5 14.6V5.4C5 4.6 5.6 4 6.4 4ZM5 10.6h14M12 4v6.6M7.6 17l-2 3.4M16.4 17l2 3.4M8.4 13.8h.01M15.6 13.8h.01"/>',
+  y: '<path d="M10.4 13.6 3.6 11.8l1.2-1.6 6.4.2 4.4-5c.9-1 2.6-1.6 3.6-.8s.6 2.6-.2 3.6l-4.2 5.2 1 6.2-1.6 1.2-2.6-5.8-3.2 3.2.4 2.4-1.2.8-1.6-3.2-3.4-1.4.8-1.2 2.4.2Z"/>',
+  h: '<path d="M2.6 20.4 9 7.6l3.4 6.2 2.4-3.8 6.6 10.4ZM16.6 3.4v5M14.4 6l2.2-2.6L18.8 6M7 11.6l2 1.4 1.8-1.6"/>',
 };
 const EAT = '<path d="M3 11.4h18c0 4.4-3 8-6.6 8.6H9.6C6 19.4 3 15.8 3 11.4ZM8 8.4c-1-1.2 1-2.2 0-3.6M12 8.4c-1-1.2 1-2.2 0-3.6M16 8.4c-1-1.2 1-2.2 0-3.6"/>';
 const svg = (d, size = 20) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 
 let map = null;
 let regionId = "ha-noi";
+let planAt = 0;       // kiểu đi đang xem trong vùng
+let routeId = "";     // có giá trị khi đang xem cung nối nhiều vùng
+let tab = "region";
 
 const span = (min) => {
   const h = Math.floor(min / 60), m = min % 60;
@@ -55,7 +61,9 @@ function stopHtml(x, n, lang) {
     </article>`;
 }
 
-function dayHtml(day, di, lang) {
+const regionsOfDay = (day) => [...new Set(day.filter((x) => x.id).map((x) => placeById(x.id).r))];
+
+function dayHtml(day, di, lang, isRoute) {
   const slots = [];
   let n = 0;
   day.forEach((x) => {
@@ -63,17 +71,18 @@ function dayHtml(day, di, lang) {
     slots.at(-1).html += stopHtml(x, x.id ? ++n : 0, lang);
   });
   const stops = day.filter((x) => x.id).map((x) => placeById(x.id));
+  const where = isRoute ? regionsOfDay(day).map((id) => regionName(regionById(id), lang)).join(" → ") : "";
   return `
-    <section class="it-day" id="d${di + 1}" style="--day:${DAY_COLORS[di]};">
+    <section class="it-day" id="d${di + 1}" style="--day:${dayColor(di)};">
       <header class="it-day__head">
-        <h3 class="font-display">${esc(t("plan.day", { n: di + 1 }))}</h3>
+        <h3 class="font-display">${esc(t("plan.day", { n: di + 1 }))}${where ? `<small>${esc(where)}</small>` : ""}</h3>
         ${stops.length > 1 ? `<a class="btn btn-sm no-print" href="${esc(googleMapsDirUrl(stops))}" target="_blank" rel="noreferrer">${icon("pin", 14)} ${esc(t("plan.gmaps"))}</a>` : ""}
       </header>
       ${slots.map((s) => `<div class="it-slot"><p class="it-slot__name">${esc(t(`it.${s.slot}`))}</p><div class="it-slot__body">${s.html}</div></div>`).join("")}
     </section>`;
 }
 
-function drawMap(days, lang) {
+function drawMap(days, lang, isRoute) {
   if (map) { map.remove(); map = null; }
   const el = document.getElementById("it-map");
   const L = window.L;
@@ -82,7 +91,7 @@ function drawMap(days, lang) {
   addBaseMap(map, lang);
   const all = [];
   days.forEach((day, di) => {
-    const color = DAY_COLORS[di];
+    const color = dayColor(di);
     const line = [];
     let n = 0;
     day.forEach((x) => {
@@ -98,37 +107,125 @@ function drawMap(days, lang) {
       }).bindPopup(`<strong>${esc(t("plan.day", { n: di + 1 }))} · ${n}</strong><br><a href="${placeUrl(p.id)}">${esc(name)}</a>`).addTo(map);
     });
     if (line.length > 1) L.polyline(line, { color, weight: 3.5, opacity: 0.85, dashArray: "6 7" }).addTo(map);
+    // Cung nhiều vùng: nối cuối ngày này với đầu ngày sau bằng nét mảnh để thấy cả đường đi
+    if (isRoute && all.length && line.length) L.polyline([all.at(-1), line[0]], { color: "#5b4a3a", weight: 2, opacity: 0.55, dashArray: "2 7" }).addTo(map);
     all.push(...line);
   });
   if (all.length === 1) map.setView(all[0], 12, { animate: false });
   else if (all.length) map.fitBounds(all, { padding: [40, 40], maxZoom: 14, animate: false });
 }
 
+const nDays = (n) => t("it.days", { n });
+const regionUrl = (id, v = 0) => `./chuyen-di.html?r=${encodeURIComponent(id)}${v ? `&v=${v}` : ""}`;
+const routeUrl = (id) => `./chuyen-di.html?c=${encodeURIComponent(id)}`;
+/** Các vùng một cung đi qua, theo thứ tự, kèm những ngày ở đó */
+function legsOf(route) {
+  const legs = [];
+  route.days.forEach((day, di) => regionsOfDay(day).forEach((id) => {
+    const leg = legs.find((x) => x.id === id);
+    if (leg) leg.to = di + 1; else legs.push({ id, from: di + 1, to: di + 1 });
+  }));
+  return legs;
+}
+
 function pickerHtml(lang) {
+  const L = LANG_AT[lang];
   const groups = MACROS.map((m) => ({ m, list: REGIONS.filter((r) => r.macro === m.id) }));
-  return `
-    <div class="it-pick no-print">
+  const on = tab === "region";
+  const lengths = [[2, 4], [5, 6], [7, 14]].map(([a, b]) => ({ a, b, list: routes().filter((c) => c.days.length >= a && c.days.length <= b).sort((x, y) => x.days.length - y.days.length) }));
+  const pickers = on ? `
       <label class="it-pick__select"><span class="eyebrow">${esc(t("it.pick"))}</span>
         <select id="it-region" class="field">
-          ${groups.map(({ m, list }) => `<optgroup label="${esc(t(m.key))}">${list.map((r) => `<option value="${r.id}"${r.id === regionId ? " selected" : ""}>${esc(regionName(r, lang))}</option>`).join("")}</optgroup>`).join("")}
+          ${routeId ? `<option value="" selected disabled>${esc(t("it.pick"))}</option>` : ""}
+          ${groups.map(({ m, list }) => `<optgroup label="${esc(t(m.key))}">${list.map((r) => `<option value="${r.id}"${!routeId && r.id === regionId ? " selected" : ""}>${esc(regionName(r, lang))}</option>`).join("")}</optgroup>`).join("")}
         </select>
       </label>
       <div class="it-pick__chips">
-        ${groups.map(({ m, list }) => `<div class="it-pick__row"><span class="it-pick__macro">${esc(t(m.key))}</span><div>${list.map((r) => `<a class="chip" href="./chuyen-di.html?r=${r.id}" data-it-region="${r.id}"${r.id === regionId ? ' aria-current="true"' : ""}>${esc(regionName(r, lang))}</a>`).join("")}</div></div>`).join("")}
+        ${groups.map(({ m, list }) => `<div class="it-pick__row"><span class="it-pick__macro">${esc(t(m.key))}</span><div>${list.map((r) => `<a class="chip" href="${regionUrl(r.id)}" data-it-region="${r.id}"${!routeId && r.id === regionId ? ' aria-current="true"' : ""}>${esc(regionName(r, lang))}</a>`).join("")}</div></div>`).join("")}
+      </div>` : `
+      <label class="it-pick__select"><span class="eyebrow">${esc(t("it.pick.route"))}</span>
+        <select id="it-route" class="field">
+          ${routeId ? "" : `<option value="" selected disabled>${esc(t("it.pick.route"))}</option>`}
+          ${lengths.map(({ a, b, list }) => `<optgroup label="${esc(nDays(`${a}–${b}`))}">${list.map((c) => `<option value="${c.id}"${c.id === routeId ? " selected" : ""}>${esc(c.name[L])} (${esc(nDays(c.days.length))})</option>`).join("")}</optgroup>`).join("")}
+        </select>
+      </label>
+      <div class="it-pick__chips">
+        ${lengths.map(({ a, b, list }) => `<div class="it-pick__row"><span class="it-pick__macro">${esc(nDays(`${a}–${b}`))}</span><div>${list.map((c) => `<a class="chip" href="${routeUrl(c.id)}" data-it-route="${c.id}"${c.id === routeId ? ' aria-current="true"' : ""}>${esc(c.name[L])} <small>${esc(nDays(c.days.length))}</small></a>`).join("")}</div></div>`).join("")}
+      </div>`;
+  return `
+    <div class="it-pick no-print">
+      <div class="it-tabs">
+        <button type="button" data-it-tab="region" aria-pressed="${on}">${esc(t("it.tab.region"))}</button>
+        <button type="button" data-it-tab="route" aria-pressed="${!on}">${esc(t("it.tab.route"))}</button>
       </div>
+      ${pickers}
     </div>`;
+}
+
+const routeCard = (c, lang) => {
+  const legs = legsOf(c);
+  const r = regionById(legs[0].id);
+  return `
+    <a class="it-route" href="${routeUrl(c.id)}" data-it-route="${c.id}">
+      <span class="it-route__img">${legs.slice(0, 3).map((x) => `<i>${imgHtml(regionHero(regionById(x.id)), "", { tint: r.theme[0], style: "width:100%;height:100%;" })}</i>`).join("")}</span>
+      <span class="it-route__text"><strong class="font-display">${esc(c.name[LANG_AT[lang]])}</strong><em>${esc(nDays(c.days.length))}</em><span>${esc(c.sub[LANG_AT[lang]])}</span></span>
+    </a>`;
+};
+
+function regionTop(r, days, lang) {
+  const name = regionName(r, lang);
+  const list = plansOf(r.id);
+  return `
+      <section class="it-top" id="it-top" aria-live="polite">
+        <div class="it-top__img">${imgHtml(regionHero(r), name, { tint: r.theme[0], eager: true, style: "width:100%;height:100%;" })}</div>
+        <div class="it-top__text">
+          <h2 class="font-display">${esc(t("it.of", { r: name }))}</h2>
+          <p class="it-top__meta"><strong>${esc(nDays(days.length))}</strong><span>${esc(t("best"))}: ${esc(regionBest(r, lang))}</span></p>
+          <p class="it-top__way"><strong>${esc(t("it.arrive"))}.</strong> ${esc((regionText(r, lang) || r).transport)}</p>
+          <div class="it-top__btns no-print">
+            <a class="btn btn-solid" href="./vung-dat.html?r=${encodeURIComponent(r.id)}">${esc(t("it.region", { r: name }))} ${icon("arrow", 16)}</a>
+            <button type="button" class="btn" id="it-print">${icon("print", 16)} ${esc(t("print"))}</button>
+          </div>
+        </div>
+      </section>
+      ${list.length > 1 ? `
+      <div class="it-plans no-print" id="it-plans" style="--n:${list.length > 4 ? 3 : list.length};">
+        <p class="eyebrow">${esc(t("it.ways"))}</p>
+        <div>${list.map((p, i) => `<a href="${regionUrl(r.id, i)}" data-it-plan="${i}"${i === planAt ? ' aria-current="true"' : ""}><strong>${esc(p.name[LANG_AT[lang]])}</strong><small>${esc(nDays(p.days.length))}</small></a>`).join("")}</div>
+      </div>` : ""}`;
+}
+
+function routeTop(c, lang) {
+  const legs = legsOf(c);
+  const first = regionById(legs[0].id);
+  return `
+      <section class="it-top" id="it-top" aria-live="polite">
+        <div class="it-top__img it-top__img--many">${legs.slice(0, 4).map((x) => `<i>${imgHtml(regionHero(regionById(x.id)), regionName(regionById(x.id), lang), { tint: first.theme[0], eager: true, style: "width:100%;height:100%;" })}</i>`).join("")}</div>
+        <div class="it-top__text">
+          <h2 class="font-display">${esc(c.name[LANG_AT[lang]])}</h2>
+          <p class="it-top__meta"><strong>${esc(nDays(c.days.length))}</strong><span>${esc(legs.map((x) => regionName(regionById(x.id), lang)).join(" → "))}</span></p>
+          <p class="it-top__way">${esc(c.sub[LANG_AT[lang]])}</p>
+          <div class="it-top__btns no-print">
+            <button type="button" class="btn btn-solid" id="it-print">${icon("print", 16)} ${esc(t("print"))}</button>
+          </div>
+        </div>
+      </section>`;
 }
 
 function render() {
   const lang = langStore.get();
-  const r = regionById(regionId) || REGIONS[0];
-  regionId = r.id;
-  const days = itinerary(r.id);
+  const route = routes().find((c) => c.id === routeId);
+  const r = regionById(route ? legsOf(route)[0].id : regionId) || REGIONS[0];
+  if (!route) regionId = r.id;
+  if (!plansOf(regionId)[planAt]) planAt = 0;
+  const days = route ? route.days : plansOf(r.id)[planAt].days;
   const tr = regionText(r, lang) || r;
-  const name = regionName(r, lang);
   const used = new Set(days.flat().map((x) => x.id));
-  const more = placesOfRegion(r.id).filter((p) => !used.has(p.id));
-  document.title = `${t("it.of", { r: name })} — Dạo Việt`;
+  const more = route ? [] : placesOfRegion(r.id).filter((p) => !used.has(p.id));
+  const related = route
+    ? routes().filter((c) => c !== route && legsOf(c).some((x) => legsOf(route).some((y) => y.id === x.id))).slice(0, 3)
+    : routes().filter((c) => legsOf(c).some((x) => x.id === r.id));
+  document.title = `${route ? route.name[LANG_AT[lang]] : t("it.of", { r: regionName(r, lang) })} — Dạo Việt`;
 
   const root = document.getElementById("trip-root");
   root.innerHTML = `
@@ -137,59 +234,68 @@ function render() {
         <p class="eyebrow text-seal">${esc(t("nav.trip"))}</p>
         <h1 class="page-title">${esc(t("it.title"))}</h1>
         <p class="text-ink-2" style="margin-top:8px;max-width:640px;">${esc(t("it.sub"))}</p>
+        <p class="it-count">${esc(t("it.count", { n: planCount(), r: REGIONS.length, c: routes().length }))}</p>
       </div>
     </section>
     <div class="wrap it">
       ${pickerHtml(lang)}
-      <section class="it-top" id="it-top" aria-live="polite">
-        <div class="it-top__img">${imgHtml(regionHero(r), name, { tint: r.theme[0], eager: true, style: "width:100%;height:100%;" })}</div>
-        <div class="it-top__text">
-          <h2 class="font-display">${esc(t("it.of", { r: name }))}</h2>
-          <p class="it-top__meta"><strong>${esc(t("it.days", { n: days.length }))}</strong><span>${esc(t("best"))}: ${esc(regionBest(r, lang))}</span></p>
-          <p class="it-top__way"><strong>${esc(t("it.arrive"))}.</strong> ${esc(tr.transport)}</p>
-          <div class="it-top__btns no-print">
-            <a class="btn btn-solid" href="./vung-dat.html?r=${encodeURIComponent(r.id)}">${esc(t("it.region", { r: name }))} ${icon("arrow", 16)}</a>
-            <button type="button" class="btn" id="it-print">${icon("print", 16)} ${esc(t("print"))}</button>
-          </div>
-        </div>
-      </section>
+      ${route ? routeTop(route, lang) : regionTop(r, days, lang)}
       <div class="it-grid">
         <div class="it-days">
-          ${days.map((d, i) => dayHtml(d, i, lang)).join("")}
+          ${days.map((d, i) => dayHtml(d, i, lang, !!route)).join("")}
           <p class="it-note">${esc(t("it.note"))}</p>
         </div>
         <aside class="it-aside">
           <div class="it-map no-print"><div id="it-map" class="mini-map" role="region" aria-label="${esc(t("it.map"))}"></div><p class="map-hint">${esc(t("map.wheel"))}</p></div>
+          ${route ? `
+          <div class="deep-panel on-dark">
+            <h3 class="font-display">${esc(t("it.through"))}</h3>
+            <ul class="it-legs">${legsOf(route).map((x) => `<li><a href="#d${x.from}">${esc(t("plan.day", { n: x.from === x.to ? x.from : `${x.from}–${x.to}` }))}</a><span><a href="${regionUrl(x.id)}" data-it-region="${x.id}">${esc(regionName(regionById(x.id), lang))}</a>${esc(t("best"))}: ${esc(regionBest(regionById(x.id), lang))}</span></li>`).join("")}</ul>
+          </div>` : `
           <div class="deep-panel on-dark">
             <h3 class="font-display">${esc(t("it.dishes"))}</h3>
             <p>${esc(tr.food)}</p>
             ${tr.tips?.length ? `<h3 class="font-display">${esc(t("tips"))}</h3><ul>${tr.tips.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
-          </div>
+          </div>`}
           ${more.length ? `<div class="it-more no-print"><h3 class="font-display">${esc(t("it.more"))}</h3><div>${more.map((p) => `<a class="chip" href="${placeUrl(p.id)}">${esc(placeName(p, lang))}</a>`).join("")}</div></div>` : ""}
         </aside>
       </div>
+      ${related.length ? `<section class="it-also no-print"><h2 class="font-display">${esc(t(route ? "it.other" : "it.also"))}</h2><div>${related.map((c) => routeCard(c, lang)).join("")}</div></section>` : ""}
     </div>`;
 
   hydrateImages(root);
-  const go = (id) => {
-    regionId = id;
-    history.replaceState(null, "", `./chuyen-di.html?r=${id}`);
+  const show = (next, target = "it-top") => {
+    ({ regionId = regionId, planAt = 0, routeId = "" } = next);
+    tab = routeId ? "route" : "region";
+    history.replaceState(null, "", routeId ? routeUrl(routeId) : regionUrl(regionId, planAt));
     render();
-    const top = document.getElementById("it-top");
-    top.scrollIntoView({ block: "start", behavior: "smooth" });
+    document.getElementById(target)?.scrollIntoView({ block: "start", behavior: "smooth" });
   };
-  root.querySelector("#it-region").addEventListener("change", (e) => go(e.target.value));
-  root.querySelectorAll("[data-it-region]").forEach((a) => a.addEventListener("click", (e) => {
+  const onPick = (attr, pick) => root.querySelectorAll(`[${attr}]`).forEach((a) => a.addEventListener("click", (e) => {
     if (e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();
-    go(a.dataset.itRegion);
+    pick(a.getAttribute(attr));
   }));
+  root.querySelector("#it-region")?.addEventListener("change", (e) => show({ regionId: e.target.value }));
+  root.querySelector("#it-route")?.addEventListener("change", (e) => show({ routeId: e.target.value }));
+  onPick("data-it-region", (id) => show({ regionId: id }));
+  onPick("data-it-route", (id) => show({ routeId: id }));
+  onPick("data-it-plan", (i) => show({ planAt: Number(i) }, "it-plans"));
+  onPick("data-it-tab", (id) => {
+    tab = id;
+    render();
+    root.querySelector(`[data-it-tab="${id}"]`).focus({ preventScroll: true });
+  });
   root.querySelector("#it-print").addEventListener("click", () => window.print());
-  drawMap(days, lang);
+  drawMap(days, lang, !!route);
 }
 
 loadCoreData().then(() => {
-  regionId = regionById(new URLSearchParams(location.search).get("r"))?.id || "ha-noi";
+  const qs = new URLSearchParams(location.search);
+  routeId = routes().find((c) => c.id === qs.get("c"))?.id || "";
+  regionId = regionById(qs.get("r"))?.id || "ha-noi";
+  planAt = Number(qs.get("v")) || 0;
+  tab = routeId ? "route" : "region";
   initShell({ active: "trip", onLangChange: render });
   render();
 }).catch((err) => showLoadError("trip-root", "trip", err));

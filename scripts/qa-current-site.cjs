@@ -43,6 +43,58 @@ test('Lịch trình: đủ 35 vùng, vùng nào cũng có nơi ghé, bữa ăn v
   }
 });
 
+test('Lịch trình: mọi kiểu đi và cung nối nhiều vùng đều dựng được, đủ 5 ngôn ngữ', async (page) => {
+  await open(page, 'chuyen-di.html', TRIP);
+  const bad = await page.evaluate(async () => {
+    const { plansOf, routes, planCount } = await import('./js/app/lich-trinh.js');
+    const { REGIONS, placeById } = await import('./js/app/data.js');
+    const out = [];
+    const check = (tag, name, days, home) => {
+      if (name.length !== 5 || name.some((x) => !x)) out.push(`${tag}: tên thiếu ngôn ngữ`);
+      if (!days.length) out.push(`${tag}: không có ngày nào`);
+      const seen = new Set();
+      days.flat().forEach((x) => {
+        const five = x.eat || x.note;
+        if (five) { if (five.length !== 5 || five.some((v) => !v)) out.push(`${tag}: câu thiếu ngôn ngữ ${five[0]}`); return; }
+        const p = placeById(x.id);
+        if (!p) out.push(`${tag}: không có địa danh ${x.id}`);
+        else if (home && p.r !== home) out.push(`${tag}: ${x.id} thuộc vùng khác`);
+        if (home !== 'ha-giang' && seen.has(x.id)) out.push(`${tag}: lặp ${x.id}`);
+        seen.add(x.id);
+      });
+    };
+    REGIONS.forEach((r) => plansOf(r.id).forEach((p, i) => check(`${r.id}#${i}`, p.name, p.days, r.id)));
+    routes().forEach((c) => { check(c.id, c.name, c.days); if (c.sub.length !== 5) out.push(`${c.id}: lời giới thiệu`); });
+    if (planCount() < 120) out.push(`chỉ còn ${planCount()} lịch trình`);
+    return out;
+  });
+  assert.deepEqual(bad, []);
+});
+
+test('Lịch trình: đổi kiểu đi, đổi sang cung nhiều vùng, link mở lại đúng chỗ', async (page) => {
+  await open(page, 'chuyen-di.html?r=da-lat', TRIP);
+  const days = () => page.locator('.it .it-day').count();
+  assert.equal(await days(), 3);
+  await page.click('[data-it-plan="1"]');
+  assert.equal(await days(), 1);
+  assert.match(page.url(), /r=da-lat&v=1/);
+  await page.reload();
+  await page.waitForSelector(TRIP);
+  assert.equal(await days(), 1);
+  await page.click('[data-it-tab="route"]');
+  const ids = await page.locator('.it-pick__chips [data-it-route]').evaluateAll((els) => els.map((e) => e.dataset.itRoute));
+  assert.ok(ids.length >= 20, ids.join());
+  for (const id of ids) {
+    await page.locator(`.it-pick__chips [data-it-route="${id}"]`).click();
+    await page.waitForFunction((x) => new URLSearchParams(location.search).get('c') === x, id);
+    assert.ok(await days() >= 2, id);
+    assert.ok(await page.locator('.it-legs li').count() >= 2, `${id} phải đi qua ít nhất hai vùng`);
+    assert.doesNotMatch(await page.locator('.it').innerText(), /undefined|NaN|\[object|it\.by\./, id);
+  }
+  await open(page, 'chuyen-di.html?c=xuyen-viet', TRIP);
+  assert.equal(await days(), 14);
+});
+
 test('Lịch trình: link cũ vẫn mở được, link trang vùng dẫn đúng vùng', async (page) => {
   for (const old of ['chuyen-di.html?plan=xuanhuong', 'chuyen-di.html?auto=1', 'lap-ke-hoach.html?add=dalat%3Aga']) {
     await open(page, old);
@@ -420,8 +472,8 @@ for (const [lang, htmlLang, scriptRe] of [
     await open(page, `ban-do.html?lang=${lang}`, '#mp-list li');
     assert.match(await page.locator('#mp-list li').first().textContent(), scriptRe);
 
-    for (const r of ['hue', 'ca-mau']) {
-      await open(page, `chuyen-di.html?r=${r}&lang=${lang}`, '.it .it-day');
+    for (const r of ['r=hue', 'r=ca-mau&v=1', 'c=xuyen-viet']) {
+      await open(page, `chuyen-di.html?${r}&lang=${lang}`, '.it .it-day');
       for (const sel of ['.it h2', '.it .it-go', '.it .it-eat']) {
         for (const txt of await page.locator(sel).allTextContents()) assert.match(txt, scriptRe, `${r} ${sel} (${lang}): ${txt}`);
       }

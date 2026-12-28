@@ -1,9 +1,11 @@
 // Dạo Việt — Lịch trình gợi ý cho từng vùng: đi đâu, ăn gì ở chỗ nào, đi bằng gì.
+import { CUNG, KIEU_DI } from "./lich-trinh-them.js";
+
 // Mỗi dòng là một chặng, dấu - là sang ngày mới.
 //   s / t / c / o   = sáng, trưa, chiều, tối; theo sau là mã địa danh rồi cách đi và số phút ước chừng
 //   as / at / ac / ao = bữa ăn; năm thứ tiếng cách nhau bằng dấu |  (Việt | Anh | Trung | Hàn | Nhật)
 //   xs / xt / xc / xo = chặng chưa có trang riêng: cách đi, rồi lời gợi ý bằng năm thứ tiếng
-// Cách đi: w đi bộ, b xe đạp, m xe máy hoặc taxi, c ô tô, p thuyền, f ca nô hoặc tàu cao tốc, k cáp treo, j xe jeep, r tàu hỏa, h đi bộ đường rừng
+// Cách đi: w đi bộ, b xe đạp, m xe máy hoặc taxi, c ô tô, p thuyền, f ca nô hoặc tàu cao tốc, k cáp treo, j xe jeep, r tàu hỏa, h đi bộ đường rừng, y máy bay
 const RAW = {
 "ha-noi": `
 s lang-bac
@@ -469,18 +471,42 @@ xs f15 Ra đảo Bé (An Bình) tắm biển: nước trong, đảo nhỏ đi b�
 
 const SLOT = { s: "am", t: "noon", c: "pm", o: "eve" };
 
-const byMin = (go) => ({ by: go?.[0] || "", min: go ? Number(go.slice(1)) : 0 });
 const five = (s) => s.split("|").map((x) => x.trim());
+const byMin = (go) => (go && go !== "-" ? { by: go[0], min: Number(go.slice(1)) } : { by: "", min: 0 });
 
-/** Trả về mảng ngày; mỗi ngày gồm chặng { slot, id, by, min }, chặng tự do { slot, note, by, min } và bữa ăn { slot, eat }. */
-export function itinerary(regionId) {
-  const raw = RAW[regionId];
-  if (!raw) return [];
+/** "@3" là câu thứ tư của chính vùng này, "@hue.2" là câu thứ ba của Huế. kind: a (bữa ăn) hoặc x (lời gợi ý) */
+function recall(ref, kind, home) {
+  const [, id = home, n] = /^@(?:([a-z-]+)\.)?(\d+)$/.exec(ref);
+  return RAW[id].split("\n").filter((l) => l[0] === kind && l[1] !== " ")[n].slice(3);
+}
+
+function parse(raw, home) {
   return raw.trim().split(/\n-\n/).map((day) => day.split("\n").map((line) => {
-    const [, key, rest] = /^(\S+) (.+)$/.exec(line);
-    if (key[0] === "a") return { slot: SLOT[key[1]], eat: five(rest) };
-    if (key[0] === "x") return { slot: SLOT[key[1]], ...byMin(rest.split(" ")[0]), note: five(rest.slice(rest.indexOf(" "))) };
+    const [, key, text] = /^(\S+) (.+)$/.exec(line);
+    const kind = key.length > 1 ? key[0] : "";
+    const rest = kind && text[0] === "@" ? recall(text, kind, home) : text;
+    if (kind === "a") return { slot: SLOT[key[1]], eat: five(rest) };
+    if (kind === "x") return { slot: SLOT[key[1]], ...byMin(rest.split(" ")[0]), note: five(rest.slice(rest.indexOf(" "))) };
     const [id, go] = rest.split(" ");
     return { slot: SLOT[key], id, ...byMin(go) };
   }));
 }
+
+const FULL = five("Lịch đầy đủ | Full plan | 完整行程 | 전체 코스 | じっくりコース");
+const cache = new Map();
+const once = (key, make) => { if (!cache.has(key)) cache.set(key, make()); return cache.get(key); };
+
+/**
+ * Các kiểu đi của một vùng, kiểu đầu là lịch đầy đủ: [{ name: [5 tiếng], days }].
+ * Mỗi ngày gồm chặng { slot, id, by, min }, chặng tự do { slot, note, by, min } và bữa ăn { slot, eat }.
+ */
+export const plansOf = (regionId) => once(regionId, () => (RAW[regionId]
+  ? [{ name: FULL, days: parse(RAW[regionId], regionId) },
+    ...(KIEU_DI[regionId] || []).map(([name, raw]) => ({ name: five(name), days: parse(raw, regionId) }))]
+  : []));
+
+/** Cung nối nhiều vùng: [{ id, name, sub, days }] */
+export const routes = () => once("*", () => CUNG.map(([id, name, sub, raw]) => ({ id, name: five(name), sub: five(sub), days: parse(raw, "") })));
+
+/** Tổng số lịch trình đang có */
+export const planCount = () => Object.keys(RAW).reduce((n, id) => n + plansOf(id).length, routes().length);
