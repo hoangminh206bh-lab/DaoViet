@@ -377,6 +377,58 @@
     "ngayNguon": null
   },
   {
+    "id": "vuon-quoc-gia-cat-ba",
+    "kieu": "co-cong",
+    "gioMo": null,
+    "gioDong": null,
+    "nghi": null,
+    "ve": 80000,
+    "veTreEm": 40000,
+    "ghiChu": "Giá tham khảo. Học sinh, sinh viên 40.000 đồng.",
+    "nguon": "https://mia.vn/cam-nang-du-lich/vuon-quoc-gia-cat-ba-hai-phong-18826",
+    "trich": "Hiện tại, giá vé tham quan Vườn quốc gia Cát Bà rơi vào khoảng:\nNgười lớn: 80.000 VNĐ/lượt\nTrẻ em, học sinh, sinh viên: 40.000 VNĐ/lượt\nLưu ý: Đây là mức giá chỉ có giá trị tham khảo và có thể thay đổi.",
+    "ngayNguon": "2026-09"
+  },
+  {
+    "id": "phao-dai-than-cong",
+    "kieu": "co-cong",
+    "gioMo": null,
+    "gioDong": null,
+    "nghi": null,
+    "ve": null,
+    "veTreEm": null,
+    "ghiChu": "Hỏi trạm gác trước khi lên tham quan.",
+    "nguon": "https://vinwonders.com/vi/wonderpedia/news/phao-dai-than-cong-cat-ba/",
+    "trich": "Pháo đài Thần công Cát Bà được xây dựng từ năm 1940 với vai trò là cứ điểm quân sự quan trọng trong lịch sử chống Pháp và Mỹ. Hiện tại khu vực này đã không còn mở cửa đón khách du lịch. Tuy nhiên, du khách vẫn có thể xin phép trạm gác để lên tham quan và ngắm cảnh.\n[2025-05 · https://vinpearl.com/vi/ghe-phao-dai-than-cong-cat-ba-di-tich-lich-su-o-hai-phong] Giá vé Pháo đài Thần công Cát Bà tham khảo:\nNgười lớn: 80.000 VNĐ/vé\nTrẻ em: 20.000 VNĐ/vé",
+    "ngayNguon": "2025-07"
+  },
+  {
+    "id": "bai-cat-co",
+    "kieu": "tu-do",
+    "gioMo": null,
+    "gioDong": null,
+    "nghi": null,
+    "ve": null,
+    "veTreEm": null,
+    "ghiChu": null,
+    "nguon": null,
+    "trich": null,
+    "ngayNguon": null
+  },
+  {
+    "id": "lang-chai-cai-beo",
+    "kieu": "co-cong",
+    "gioMo": null,
+    "gioDong": null,
+    "nghi": null,
+    "ve": null,
+    "veTreEm": null,
+    "ghiChu": "Giá thuê tàu không phải vé vào làng.",
+    "nguon": "https://mia.vn/cam-nang-du-lich/lang-chai-cai-beo-18135",
+    "trich": "Thuê canô/tàu tại Bến Bèo với giá thuê tham khảo như sau:\n- Canô: 2–5 triệu đồng/chuyến (tham quan 2–4 tiếng).\n- Tàu gỗ: 2–4 triệu đồng/chuyến (15–48 khách).",
+    "ngayNguon": "2026-09"
+  },
+  {
     "id": "dong-thien-duong",
     "kieu": "co-cong",
     "gioMo": "07:00",
