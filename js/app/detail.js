@@ -94,7 +94,7 @@ function renderPage() {
         <aside class="detail-aside" aria-label="${esc(t("detail.quick"))}">
           <div class="deep-panel on-dark">
             <h2 class="eyebrow pop">${esc(t("detail.quick"))}</h2>
-            <dl id="dt-quick" style="margin-top:12px;display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:.88rem;">
+            <dl id="dt-quick" style="margin-top:12px;display:grid;grid-template-columns:fit-content(5.6rem) 1fr;gap:8px 16px;font-size:.88rem;">
               <dt class="text-mute">${esc(t("region"))}</dt>
               <dd><a href="./vung-dat.html?r=${encodeURIComponent(r.id)}">${esc(regionName(r, lang))}</a></dd>
               <dt class="text-mute">${esc(t("coords"))}</dt>

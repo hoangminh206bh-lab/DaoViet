@@ -144,7 +144,8 @@ export default {
 "Đoan Môn, lối vào Hoàng thành Thăng Long.": "升龙皇城入口——端门。",
 // Nhà thờ Lớn Hà Nội = St. Joseph's Cathedral, Hanoi
 "Nhà thờ Lớn Hà Nội": "河内大教堂（圣约瑟夫大教堂）",
-"Nhà thờ kiểu Gothic với mặt tiền sẫm màu và hai tháp chuông, xây cuối thế kỷ XIX. Phố nhỏ xung quanh là nơi tụ tập của những quán cà phê và kem.": "一座建于19世纪末的哥特式教堂，斑驳深沉的石墙立面配着两座高耸钟楼。周边的幽静小街满是人气咖啡馆和冰淇淋店。",
+"Nhà thờ kiểu Gothic với mặt tiền sẫm màu và hai tháp chuông, xây cuối thế kỷ XIX.": "一座建于19世纪末的哥特式教堂，斑驳深沉的石墙立面配着两座高耸钟楼。",
+"Nhà thờ kiểu Gothic với mặt tiền sẫm màu và hai tháp chuông, xây cuối thế kỷ XIX. Mấy con phố nhỏ xung quanh đầy quán cà phê và quán kem.": "一座建于19世纪末的哥特式教堂，斑驳深沉的石墙立面配着两座高耸钟楼。周边的幽静小街满是人气咖啡馆和冰淇淋店。",
 "Ngồi xuống một chiếc ghế con, gọi ly trà chanh, nhìn mặt đá sẫm màu của nhà thờ và dòng người qua lại: giới trẻ Hà Nội hẹn nhau ở đây đúng kiểu đó. Mùa thu có thêm mấy xe hoa đỗ dọc phố. Đêm Noel thì đông nghẹt, nhưng cũng là đêm khu này rộn ràng nhất năm.": "找张小凳子坐下，点杯冰爽的柠檬茶，望着大教堂沧桑深灰的石墙和眼前川流不息的人群——河内年轻人约会聚会就是这个味儿。秋天街边还会停满装满鲜花的自行车；平安夜虽说挤得水泄不通，却也是这一带一年中最热闹迷人的夜晚。",
 "Khoảng 8:00–11:00 và 14:00–20:00 hằng ngày; Chủ nhật 7:00–11:00 và 15:00–21:00": "每天约8:00–11:00、14:00–20:00；周日7:00–11:00、15:00–21:00",
 "Ngồi quán cà phê ở lầu đối diện nhìn xuống sân nhà thờ": "找家对面楼上的咖啡馆，居高临下俯瞰教堂广场",
@@ -264,7 +265,7 @@ export default {
 "Khu vực biên giới cần mang giấy tờ tùy thân": "边境地区出行记得随身携带身份证件",
 "Trên bản đồ mới, Hà Giang nằm trong tỉnh Tuyên Quang": "在新版行政区划地图上，河江现归属宣光省",
 // Đèo Mã Pí Lèng = 马皮冷山口
-"Mã Pí Lèng nằm trên cung đường Hạnh Phúc nối Đồng Văn với Mèo Vạc, uốn lượn dọc sườn núi đá vôi dựng đứng. Dừng chân tại các điểm ngắm cảnh an toàn…": "马皮冷山口坐落在连接同文与苗旺的幸福路上，紧贴陡峭的石灰岩绝壁蜿蜒盘旋。在安全的观景台驻足远眺…",
+"Mã Pí Lèng nằm trên cung đường Hạnh Phúc nối Đồng Văn với Mèo Vạc, uốn lượn dọc sườn núi đá vôi dựng đứng.": "马皮冷山口坐落在连接同文与苗旺的幸福路上，紧贴陡峭的石灰岩绝壁蜿蜒盘旋。",
 "Mã Pí Lèng nằm trên cung đường Hạnh Phúc nối Đồng Văn với Mèo Vạc, uốn lượn dọc sườn núi đá vôi dựng đứng. Đứng ở điểm ngắm trên đèo nhìn xuống, sông Nho Quế chỉ còn là một vệt xanh dưới đáy vực.": "马皮冷山口坐落在连接同文与苗旺的幸福路上，紧贴陡峭的石灰岩绝壁蜿蜒盘旋。站在山口观景台俯瞰，脚下的儒桂河宛如深谷底的一抹翡翠。",
 "Dừng xe, tắt máy, thứ nghe rõ nhất là tiếng gió. Dưới chân, sông Nho Quế chỉ còn là một sợi xanh nằm im giữa hai vách đá. Người chạy vòng Hà Giang hay nhắc đây là đoạn nhớ nhất: mệt, hơi run tay lái, nhưng tới nơi thì chẳng ai muốn đi tiếp ngay. Tháng 9 đến tháng 11 trời trong, nhìn được xa nhất.": "停好车、熄了火，耳边最清晰的就是呼呼的山风声。低头望去，儒桂河像一条碧绿的丝带，静静躺在两岸峭壁之间。走过河江环线的人，总把这一段挂在嘴边：一路骑得又累，握着车把都有点发抖，可真到了这儿，谁都不舍得马上离开。9月到11月天高气爽，视野最开阔。",
 "Mở cửa tự do; chỉ nên đi ban ngày khi trời quang": "全天免费通行；建议仅在白天天气晴朗时前往",
@@ -330,8 +331,8 @@ export default {
 "Nhìn qua cổng đá treo đèn lồng đỏ vào phố cổ Đồng Văn, sau lưng phố là núi đá phủ mây": "透过挂满红灯笼的石门望向同文古街，背后是云雾缭绕的喀斯特石山",
 "Cổng chợ phố cổ Đồng Văn.": "同文古街集市石门。",
 // Dinh thự họ Vương (Sà Phìn) = 王氏宅邸（萨芬）
-"Nằm lọt giữa thung lũng Sà Phìn xanh bóng cây sa mộc, dinh thự họ Vương là một trong những công trình kiến trúc đặc sắc nhất cao nguyên đá. Thiết kế…": "藏身在杉木苍翠的萨芬山谷之中，王氏宅邸堪称岩石高原最具特色的古建筑之一。宅邸布局精巧…",
-"Nằm lọt giữa thung lũng Sà Phìn xanh bóng cây sa mộc, dinh thự họ Vương là một trong những công trình kiến trúc đặc sắc nhất cao nguyên đá. Nhà xây đầu thế kỷ XX, khép kín với nhiều sân trong, tường đá dày và gỗ chạm khắc tinh xảo.": "藏身在杉木苍翠的萨芬山谷之中，王氏宅邸堪称岩石高原最具特色的古建筑之一。这座建于20世纪初的合院式大宅重重院落相连，石墙厚实，木雕工艺极为精细。",
+"Dinh thự họ Vương nằm lọt giữa thung lũng Sà Phìn, quanh nhà là hàng sa mộc cao vút.": "王氏宅邸藏身萨芬山谷之中，四周环绕着高耸的杉木。",
+"Dinh thự họ Vương nằm lọt giữa thung lũng Sà Phìn, quanh nhà là hàng sa mộc cao vút. Nhà xây đầu thế kỷ XX, khép kín với nhiều sân trong, tường đá dày và gỗ chạm khắc tinh xảo.": "王氏宅邸藏身萨芬山谷之中，四周环绕着高耸的杉木。这座建于20世纪初的合院式大宅重重院落相连，石墙厚实，木雕工艺极为精细。",
 "Tổ hợp nhà gỗ – đá nhiều nếp nối tiếp nhau, từ cổng vòm chạm hoa văn đến dãy kho, khu sinh hoạt và tháp canh.": "整座土木石建筑群层层递进，从雕花拱门步入，依次分布着库房、起居院落和防御碉楼。",
 "Đi từ cổng đá vào, nhà nối nhà, sân nối sân, gỗ sa mộc sẫm màu và mát lạnh cả giữa trưa. Nghe chuyện dòng họ Vương giàu lên từ thời buôn thuốc phiện rồi dựng cả một pháo đài giữa núi, bạn sẽ nhìn từng lỗ châu mai theo cách khác. Ai mê phim cổ trang hay nhà cũ thường ở lại lâu hơn dự tính.": "从石门跨入，重重院落、厅堂相通，深色的杉木即便在正午时分也透着沁人凉意。听完王氏家族当年因鸦片贸易发家、在深山修起这座城堡式大宅的往事，再看墙上一个个射击孔，感觉完全不一样。喜欢古装剧或老建筑的人，逛起来往往比预计待得更久。",
 "30.000 đồng/người/lượt, áp dụng từ 01/01/2026 (Nghị quyết 39/2025/NQ-HĐND tỉnh Tuyên Quang, Điều 3 — Di tích kiến trúc - nghệ thuật Khu nhà Vương); miễn phí trẻ em dưới 6 tuổi và người khuyết tật đặc biệt nặng; giảm 50% cho trẻ em từ 6 tuổi, học sinh, sinh viên và người cao tuổi.": "30,000越南盾/人/次，自01/01/2026起执行（依据宣光省人民议会第39/2025/NQ-HĐND号决议第3条——王氏宅邸建筑艺术遗迹）；6岁以下儿童及特重度残障人士免票；6岁及以上儿童、在校学生及老年人享50%半价优惠。",
@@ -359,8 +360,8 @@ export default {
 "Những triền ruộng bậc thang Bản Luốc mùa lúa chín trải dài qua sườn núi Hoàng Su Phì dưới mây trời.": "云天之下，金秋时节的本洛村梯田沿着黄树肥山坡层层舒展。",
 "Ruộng bậc thang Bản Luốc ở Hoàng Su Phì mùa lúa ngả vàng.": "稻浪泛黄的黄树肥本洛村梯田。",
 // Dốc Thẩm Mã = 审马坡
-"Dốc Thẩm Mã là đoạn đường uốn lượn liên tiếp qua sườn núi đá vôi trên hành trình lên Đồng Văn. Nhìn từ điểm cao phía trên, mặt đường xám mảnh vắt qua": "审马坡是前往同文路上沿着喀斯特山坡连续蜿蜒的盘山路段。从上方高处俯瞰，纤细的灰白路面横跨层峦…",
-"Dốc Thẩm Mã là đoạn đường uốn lượn liên tiếp qua sườn núi đá vôi trên hành trình lên Đồng Văn. Nhìn từ điểm cao phía trên, mặt đường xám mảnh vắt qua những tầng núi đối lập rõ rệt với mảng cây xanh thung lũng.": "审马坡是前往同文路上沿着喀斯特山坡连续蜿蜒的盘山路段。从上方高处俯瞰，纤细的灰白公路横跨重重山峦，与谷底苍翠林木形成鲜明对比。",
+"Dốc Thẩm Mã là đoạn đường uốn lượn liên tiếp qua sườn núi đá vôi trên hành trình lên Đồng Văn.": "审马坡是前往同文路上沿着喀斯特山坡连续蜿蜒的盘山路段。",
+"Dốc Thẩm Mã là đoạn đường uốn lượn liên tiếp qua sườn núi đá vôi trên hành trình lên Đồng Văn. Đứng trên cao nhìn xuống, con đường xám mảnh gấp khúc từng vòng giữa sườn đá, bên dưới là thung lũng xanh.": "审马坡是前往同文路上沿着喀斯特山坡连续蜿蜒的盘山路段。从上方高处俯瞰，纤细的灰白公路横跨重重山峦，与谷底苍翠林木形成鲜明对比。",
 "Tương truyền đây là nơi người dân xưa thử sức ngựa thồ hàng sau khi vượt dốc lên cao nguyên đá.": "相传古时候，当地人就靠这段陡坡来检验驮马的脚力——能一口气驮货翻上岩石高原的才是好马。",
 "Nhìn từ đỉnh dốc xuống, con đường gấp khúc như dải lụa ai thả trên sườn núi, xe máy bò lên nhỏ bằng con kiến. Đây thường là tấm hình mở đầu của mọi chuyến chạy vòng Hà Giang. Ở điểm dừng hay có các em nhỏ đeo gùi hoa; hỏi chuyện các em một chút trước khi giơ máy lên chụp.": "站在坡顶往下看，之字形公路像谁随手丢在山坡上的丝带，往上爬坡的摩托车小得像一只只蚂蚁。这往往是很多人河江环线之旅的第一张大片。观景台常有背着花篓的小朋友，举起相机前不妨先笑一笑、和他们聊两句。",
 "Dừng tại bãi đất rộng phía đỉnh dốc để quan sát trọn những khúc cua chữ chi.": "把车停在坡顶宽敞的观景空地，正好可以把整排之字形发卡弯尽收眼底。",
@@ -398,7 +399,7 @@ export default {
 "Hai ngọn núi đôi xanh tròn nổi bật giữa cánh đồng và thị trấn Tam Sơn, Quản Bạ.": "掩映在田野与管簿三山镇之间的两座浑圆翠绿双山。",
 "Toàn cảnh thung lũng Tam Sơn và cụm Núi Đôi Quản Bạ.": "三山山谷与管簿双山全景。",
 // Bãi đá Mặt Trăng Đồng Văn = 同文月球石滩
-"Những dải đá vôi sắc cạnh, phủ màu xám bạc kéo dài nối tiếp qua triền núi tạo nên khung cảnh tĩnh lặng và hoang sơ đặc trưng của cao nguyên đá. Nơi…": "连绵起伏的银灰色尖锐石灰岩铺满山坡，勾勒出岩石高原独有的静谧与荒凉之美。这里…",
+"Những dải đá vôi sắc cạnh, phủ màu xám bạc kéo dài nối tiếp qua triền núi, nhìn như bề mặt mặt trăng.": "连绵起伏的银灰色尖锐石灰岩铺满山坡，宛如荒凉神秘的月球表面。",
 "Những dải đá vôi sắc cạnh, phủ màu xám bạc kéo dài nối tiếp qua triền núi, nhìn như bề mặt mặt trăng. Giữa các hốc đá, người Mông vẫn gùi đất lên trồng ngô.": "连绵起伏的银灰色尖锐石灰岩铺满山坡，宛如荒凉神秘的月球表面。即便如此，赫蒙族乡亲依然背土填进石缝里种出了片片玉米。",
 "Đá tai mèo xám ngắt, lởm chởm, chạy hút mắt mà gần như không thấy đất. Vậy mà người Mông vẫn gùi từng gùi đất đổ vào hốc đá để trồng ngô. Nhìn mấy cây ngô mọc lên từ đá, tự nhiên thấy chuyện của mình nhẹ đi. Đi giày đế cứng, đá ở đây sắc thật.": "满眼都是灰暗嶙峋的猫耳石，一眼望去几乎见不到泥土。可赫蒙族人偏偏一背篓一背篓地背来泥土，填进石头坑里种玉米。看着从石缝里倔强长出来的玉米苗，心里那些烦恼瞬间轻了不少。记得穿双硬底鞋，这儿的石头是真锋利。",
 "Thường không thu vé; dịch vụ riêng có thể tính phí.": "通常免门票；部分单独景点或服务可能会另行收费。",
@@ -424,8 +425,8 @@ export default {
 "Thung lũng lúa chín vàng ở Du Già với nếp nhà sàn gỗ dưới làn mây núi.": "云雾群山下，杜家山谷金黄的稻田与古朴木质吊脚楼。",
 "Cánh đồng lúa chín vàng và sương sớm tại Du Già.": "晨雾轻笼下的杜家金色稻田。",
 // Bản Giàng Chu Phìn = 江朱芬村
-"Giàng Chu Phìn mang vẻ đẹp tĩnh lặng của vùng cao biên viễn: những sườn núi dốc đứng khép lại quanh thảm xanh nương rẫy và con đường nhỏ men theo…": "江朱芬村带着边陲高原独有的静谧之美：陡峭山坡合抱翠绿的坡地农田，一条细窄小路顺着山脊蜿蜒…",
-"Giàng Chu Phìn mang vẻ đẹp tĩnh lặng của vùng cao biên viễn: những sườn núi dốc đứng khép lại quanh thảm xanh nương rẫy và con đường nhỏ men theo triền đồi. Xã nằm ngoài trục đường chính nên vắng xe, gặp nhiều nhất là người Mông đi nương.": "江朱芬村带着边陲高原独有的静谧之美：陡峭山坡合抱翠绿的坡地农田，一条细窄小路顺着山脊蜿蜒。因为不在主干道上，这里车辆稀少，路上最常遇见的是背着背篓去干农活的赫蒙族乡亲。",
+"Giàng Chu Phìn nằm trên vùng núi cao của Mèo Vạc, sườn núi dốc đứng ôm lấy nương rẫy xanh và con đường nhỏ men theo triền đồi.": "江朱芬村带着边陲高原独有的静谧之美：陡峭山坡合抱翠绿的坡地农田，一条细窄小路顺着山脊蜿蜒。",
+"Giàng Chu Phìn nằm trên vùng núi cao của Mèo Vạc, sườn núi dốc đứng ôm lấy nương rẫy xanh và con đường nhỏ men theo triền đồi. Xã nằm ngoài trục đường chính nên vắng xe, gặp nhiều nhất là người Mông đi nương.": "江朱芬村带着边陲高原独有的静谧之美：陡峭山坡合抱翠绿的坡地农田，一条细窄小路顺着山脊蜿蜒。因为不在主干道上，这里车辆稀少，路上最常遇见的是背着背篓去干农活的赫蒙族乡亲。",
 "Ở đây gần như không có quán xá, cũng chẳng có bảng check-in. Chỉ có nương ngô dựng đứng, tiếng chuông đeo cổ bò và vài mái nhà nằm lẻ trên triền núi. Hợp với người chạy xe chắc tay, thích rẽ vào những con đường ít ai chỉ. Đổ đầy xăng và mang nước trước khi đi.": "这里几乎没有什么餐馆商铺，也没有网红打卡牌。有的只是挂在陡坡上的玉米地、叮当作响的牛铃声，以及三三两两散落在山腰的屋顶。特别适合骑车技术稳、爱拐进小众秘境的人。出发前别忘了加满油、备足饮用水。",
 "Quan sát cách người dân canh tác nương ngô xen giữa đá vôi trên triền dốc.": "不妨停下来看看当地人如何在陡峭的乱石坡缝隙间耕种玉米。",
 "Ngắm toàn cảnh thung lũng khi nắng chiều rọi xiên qua khe núi.": "午后斜阳穿过山谷豁口时，正是俯瞰整片谷地的绝佳时刻。",
@@ -477,7 +478,7 @@ export default {
 "Cột mốc đá Km0 Hà Giang đặt dưới hàng cây xanh tại khu công viên trung tâm.": "矗立在市中心公园绿树荫下的河江Km0石质零公里界碑。",
 "Điểm khởi hành quen thuộc của hành trình Hà Giang.": "开启河江环线之旅最经典的出发地标。",
 // Cầu treo Bản Nhùng = 本农吊桥
-"Bắc qua khe suối đá mát lạnh chảy xiết dưới tán rừng xanh, cầu treo Bản Nhùng nối những triền ruộng bậc thang hai bên bờ. Tiếng nước va vào đá và sắc": "横跨在绿林掩映、湍急清凉的乱石溪流之上，本农吊桥连接着两岸层叠的梯田。溪水击石的声响与满谷翠色…",
+"Bắc qua khe suối đá mát lạnh chảy xiết dưới tán rừng xanh, cầu treo Bản Nhùng nối những triền ruộng bậc thang hai bên bờ.": "横跨在绿林掩映、湍急清凉的乱石溪流之上，本农吊桥连接着两岸层叠的梯田。",
 "Bắc qua khe suối đá mát lạnh chảy xiết dưới tán rừng xanh, cầu treo Bản Nhùng nối những triền ruộng bậc thang hai bên bờ. Đứng giữa cầu chỉ nghe tiếng nước va vào đá, hai bên là lúa.": "横跨在绿林掩映、湍急清凉的乱石溪流之上，本农吊桥连接着两岸层叠的梯田。站在桥中央，耳畔满是溪水击打卵石的哗哗声，两侧全是绵延的稻田。",
 "Cầu hơi rung dưới chân, nước trắng xóa bên dưới, ruộng bậc thang nằm hai bên bờ. Ngồi trên tảng đá, thả chân xuống suối một lúc là quên luôn điện thoại. Chỗ này ít người biết, hợp với ai đã lên tới Hoàng Su Phì và muốn có một buổi chiều chẳng phải làm gì.": "脚下吊桥微微晃动，桥下溪水溅起雪白水花，两岸梯田层层铺开。坐在大石头上，把双脚泡进冰凉的溪水里发会儿呆，连手机都忘了看。知道这里的人不多，特别适合已经来到黄树肥、只想什么都不干安安静静虚度一个下午的人。",
 "Đứng giữa cầu nghe tiếng suối chảy và ngắm bậc ruộng lúa men theo triền dốc.": "站在吊桥中央，听着潺潺溪声，静静欣赏顺着山坡铺展的层层梯田。",
@@ -513,8 +514,8 @@ export default {
 "Thung lũng Pả Vi xanh mướt với những ụ rơm dưới chân dãy núi đá vôi Mèo Vạc.": "苗旺石灰岩群山脚下，草垛错落、绿意盎然的巴伟山谷。",
 "Đồng xanh và dãy núi đá bao quanh thung lũng Pả Vi.": "绿野与环抱四周的石山勾勒出的巴伟山谷。",
 // Cao nguyên Sà Phìn = 萨芬高原谷地
-"Sà Phìn gây ấn tượng với những ngọn núi đá vôi hình chóp vây quanh thung lũng yên tĩnh, điểm xuyết hàng cây sa mộc cao vút và nếp nhà cổ. Khung cảnh…": "萨芬最令人难忘的，是环抱静谧山谷的锥形石灰岩山峰，其间点缀着高耸挺拔的杉木与古朴老宅。这里的景致…",
-"Sà Phìn gây ấn tượng với những ngọn núi đá vôi hình chóp vây quanh thung lũng yên tĩnh, điểm xuyết hàng cây sa mộc cao vút và nếp nhà cổ. Rẽ khỏi đường chính một đoạn là hết tiếng xe, chỉ còn núi và mấy mái nhà.": "萨芬最令人难忘的，是环抱静谧山谷的锥形石灰岩山峰，其间点缀着高耸挺拔的杉木与古朴老宅。只要从主路拐进去一小段，车马喧嚣瞬间消散，眼前只剩群山与几片宁静屋檐。",
+"Quanh Sà Phìn là những ngọn núi đá vôi hình chóp; trong thung lũng yên tĩnh có hàng sa mộc cao vút và mấy nếp nhà cổ.": "萨芬最令人难忘的，是环抱静谧山谷的锥形石灰岩山峰，其间点缀着高耸挺拔的杉木与古朴老宅。",
+"Quanh Sà Phìn là những ngọn núi đá vôi hình chóp; trong thung lũng yên tĩnh có hàng sa mộc cao vút và mấy nếp nhà cổ. Rẽ khỏi đường chính một đoạn là hết tiếng xe, chỉ còn núi và mấy mái nhà.": "萨芬最令人难忘的，是环抱静谧山谷的锥形石灰岩山峰，其间点缀着高耸挺拔的杉木与古朴老宅。只要从主路拐进去一小段，车马喧嚣瞬间消散，眼前只剩群山与几片宁静屋檐。",
 "Chiều muộn, nắng xiên qua hàng sa mộc, những đỉnh núi nhọn đổ bóng xuống thung lũng và cả vùng im như tờ. Xem xong dinh họ Vương đừng vội lên xe. Đi bộ ra ngoài làng một đoạn, bạn sẽ gặp trẻ con chăn dê, nương ngô và khói bếp, những thứ mà đứng trong dinh không thấy được.": "傍晚时分，夕阳斜斜穿过挺拔的杉木林，尖尖的山峰把长影投向谷底，整片山谷静得出奇。逛完王氏宅邸先别急着上车离开，顺着村外小路往外溜达一会儿，你会遇见放羊的孩子、成片的玉米地和升起的炊烟——这些生动风景，可是站在大宅高墙里看不到的。",
 "Đi dạo chậm quanh đường đồi để quan sát dáng núi chóp Sà Phìn từ xa.": "沿着山坡小路慢慢踱步，远眺萨芬错落秀美的锥形群峰。",
 "Kết hợp tham quan Dinh thự họ Vương ngay trong cùng thung lũng.": "正好可以与同一山谷内的王氏宅邸一并游览。",
@@ -780,8 +781,8 @@ export default {
 "Chọn đơn vị có giấy phép và áo phao đủ": "务必选择正规持牌船家，并确认救生衣配备齐全",
 // Vịnh Hạ Long = Ha Long Bay
 "Vịnh Hạ Long": "下龙湾",
-"Hàng nghìn đảo đá vôi nhỏ nhô lên giữa mặt nước, trải rộng trên diện tích hàng trăm km². Tùy giờ, màu nước đổi từ lục sang xanh xám, và đảo hiện ra…": "数千座石灰岩小岛星罗棋布地耸立在数百平方公里的海面上。随着天色流转，海水在翠绿与灰蓝之间变幻，群岛若隐若现…",
-"Hàng nghìn đảo đá vôi nhỏ nhô lên giữa mặt nước, trải rộng trên diện tích hàng trăm km². Tùy giờ, màu nước đổi từ lục sang xanh xám, và đảo hiện ra nhiều lớp trong sương.": "数千座石灰岩小岛星罗棋布地耸立在数百平方公里的海面上。随着天色流转，海水在翠绿与灰蓝之间变幻，层峦叠嶂的岛影在薄雾中若隐若现。",
+"Hơn 1.600 đảo đá vôi lớn nhỏ nhô lên giữa mặt nước phẳng lặng.": "1600多座大大小小的石灰岩岛屿耸立在平静的海面上。",
+"Hơn 1.600 đảo đá vôi lớn nhỏ nhô lên giữa mặt nước phẳng lặng. Tùy giờ, màu nước đổi từ lục sang xanh xám, và đảo hiện ra nhiều lớp trong sương.": "1600多座大大小小的石灰岩岛屿耸立在平静的海面上。随着天色流转，海水在翠绿与灰蓝之间变幻，层峦叠嶂的岛影在薄雾中若隐若现。",
 "Tỉnh dậy trên tàu, kéo rèm ra, đảo đá nằm sát cửa sổ, sương còn bay là là trên nước: khoảnh khắc đó là lý do người ta chọn ngủ lại vịnh. Cặp đôi có hoàng hôn trên boong, nhóm bạn có kayak và câu mực đêm, gia đình thì khỏi phải chạy từng điểm. Chỉ có một ngày vẫn đi được, nhưng sẽ tiếc buổi sáng ấy.": "在游船上自然醒来，拉开窗帘，石岛就在窗外触手可及，晨雾贴着海面轻飘——正是为了这一瞬，无数人才选择在海上住一晚。情侣可以在甲板看日落，三五好友能划皮划艇、夜钓鱿鱼，全家出游也省去奔波赶景点之苦。只有一天当然也能玩，只是难免会惦记错过那个清晨。",
 "Tàu rời bến từ 5:30, về bến muộn nhất 19:00; từ 1/4 đến 31/10 là 5:00 và 20:00": "船只5:30起出港，最晚19:00返港；4月1日至10月31日为5:00和20:00",
 "250.000 đồng/người/lượt phí tham quan tuyến phổ biến trong ngày VHL1 hoặc VHL2 (chưa gồm tiền tàu và phí qua cảng); tuyến ven bờ VHL8 70.000 đồng, VHL6 150.000 đồng, tuyến gộp VHL7 600.000 đồng (Nghị quyết 51/2025/NQ-HĐND áp dụng từ 01/05/2025, tiếp tục kế thừa tại Nghị quyết 12/2026/NQ-HĐND hiệu lực 18/12/2026). Miễn phí vào Ngày Di sản Văn hóa Việt Nam (23/11) và Ngày Văn hóa Việt Nam (24/11).": "热门一日游线路VHL1或VHL2景区观光费为250,000越南盾/人/次（不含船费及码头港务费）；近岸线路VHL8 70,000越南盾，VHL6 150,000越南盾，联程线路VHL7 600,000越南盾（依据2025年05月01日起实施的第51/2025/NQ-HĐND号决议，并由2026年12月18日生效的第12/2026/NQ-HĐND号决议延续执行）。越南文化遗产日（11月23日）及越南文化日（11月24日）免收观光费。",
@@ -2019,7 +2020,7 @@ export default {
 "Từ Langbiang nhìn xuống đồng nhà kính và phố nhà Đà Lạt, một chú ngựa gặm cỏ phía trước": "从浪平山俯瞰大叻的温室农田与城景，近处一匹马儿在草地上悠闲吃草",
 "Nhìn từ Langbiang về phía Đà Lạt.": "从浪平山远眺大叻。",
 // Đồi chè Cầu Đất = 求地茶山
-"Đồi chè Cầu Đất thuộc phường Xuân Trường – Đà Lạt, cách trung tâm Đà Lạt khoảng 20 km về phía đông nam. Những hàng chè chạy theo triền cao nguyên tạo": "求地茶山位于大叻春长坊，距市中心东南方向约20公里。连绵起伏的茶垄顺着高原山坡铺展开来，勾勒出…",
+"Đồi chè Cầu Đất thuộc phường Xuân Trường – Đà Lạt, cách trung tâm Đà Lạt khoảng 20 km về phía đông nam.": "茶美（Cầu Đất）茶园位于春长坊，距大叻市中心东南约20公里。",
 // Ga Đà Lạt = 大叻火车站
 "Ga Đà Lạt được người Pháp xây từ 1932 đến 1938, là nhà ga đầu mối của tuyến đường sắt Tháp Chàm – Đà Lạt. Mặt tiền ba chóp nhọn được cách điệu theo…": "大叻火车站由法国人于1932至1938年间修建，曾是塔占—大叻铁路线的终点站。正门三座尖顶的设计灵感源自…",
 "Khoảng 6:00–18:00 hằng ngày": "每天约6:00–18:00",
@@ -2051,7 +2052,7 @@ export default {
 "Mở cửa tự do cả ngày (nên đi ban ngày khi có nắng)": "全天免费开放（推荐白天阳光好时前往）",
 "Miễn phí ngắm cảnh ven hồ (thuyền, kayak và khu nghỉ dưỡng tính riêng)": "湖畔赏景免费（游船、皮划艇及度假村项目另行收费）",
 // Vườn hoa thành phố Đà Lạt = 大叻城市花园
-"Vườn hoa thành phố ở số 2 Trần Nhân Tông, phường Lâm Viên – Đà Lạt, do Công ty Cổ phần Dịch vụ Đô thị Đà Lạt quản lý. Đây là nơi trưng bày hoa và cây": "大叻城市花园位于大叻林园坊陈仁宗路2号，由大叻城市服务股份公司运营管理，汇集展示了丰富多样的花卉与植物…",
+"Vườn hoa thành phố ở số 2 Trần Nhân Tông, phường Lâm Viên – Đà Lạt, gần Hồ Xuân Hương.": "市花园位于大叻市林荫坊陈仁宗街2号，靠近春香湖。",
 "6:30–18:00 hằng ngày": "每天6:30–18:00",
 "100.000 đồng người lớn, 50.000 đồng trẻ em": "成人100,000越南盾，儿童50,000越南盾",
 "Vé người lớn 100.000 đồng, trẻ dưới 1,2 m 50.000 đồng, đã gồm thuế. Ngày lễ lịch có thể khác, xem trang của vườn hoa trước khi đi.": "成人票100,000越南盾，1.2米以下儿童50,000越南盾，含税。节假日时间可能不同，出发前请看花园官网。",
@@ -2221,8 +2222,8 @@ export default {
 "Các điểm cách nhau xa, nên gom theo hướng": "各景点之间距离较远，建议按同一方向串起来玩",
 "Trên bản đồ mới, Phan Thiết nằm trong tỉnh Lâm Đồng": "在最新行政区划地图上，潘切已划归林同省管辖",
 // Tháp Pô Sah Inư = 波沙努占族古塔
-"Trên ngọn đồi Bà Nài trên tuyến đường nối trung tâm Phan Thiết với Mũi Né, cụm tháp Pô Sah Inư đã đứng hơn một nghìn năm. Những khối gạch đỏ nun": "在连接潘切市区和美奈的公路旁，巴奈山丘（Bà Nài）上的波沙努占族古塔已静静伫立了逾千年，那些红褐色的烧制砖块…",
-"Trên ngọn đồi Bà Nài trên tuyến đường nối trung tâm Phan Thiết với Mũi Né, cụm tháp Pô Sah Inư đã đứng hơn một nghìn năm. Những khối gạch đỏ nung được xếp khít không lộ mạch vữa nổi bật dưới nền trời xanh cao và gió biển thổi qua tán cây.": "在连接潘切市区和美奈的公路旁，巴奈山丘（Bà Nài）上的波沙努占族古塔已静静伫立了逾千年。烧制红砖严丝合缝地垒砌在一起，几乎看不出灰缝，在澄澈高远的蓝天下格外醒目，耳边还有海风掠过树梢的沙沙声。",
+"Trên đồi Bà Nài, giữa đường từ trung tâm Phan Thiết ra Mũi Né, cụm tháp Pô Sah Inư đã đứng hơn một nghìn năm.": "在连接潘切市区和美奈的公路旁，巴奈山丘（Bà Nài）上的波沙努占族古塔已静静伫立了逾千年。",
+"Trên đồi Bà Nài, giữa đường từ trung tâm Phan Thiết ra Mũi Né, cụm tháp Pô Sah Inư đã đứng hơn một nghìn năm. Những khối gạch đỏ xếp khít, không thấy mạch vữa, nổi bật dưới trời xanh, gió biển thổi qua tán cây.": "在连接潘切市区和美奈的公路旁，巴奈山丘（Bà Nài）上的波沙努占族古塔已静静伫立了逾千年。烧制红砖严丝合缝地垒砌在一起，几乎看不出灰缝，在澄澈高远的蓝天下格外醒目，耳边还有海风掠过树梢的沙沙声。",
 "Người ta kể tháp gắn với công chúa Pô Sah Inư, hiền và được dân Chăm thương quý. Lên đồi lúc chiều, gạch đỏ hắt nắng, gió biển thổi qua, xa xa thuyền cá đang ra khơi. Ngay bên cạnh còn dấu nền Lầu Ông Hoàng, nơi Hàn Mặc Tử từng hẹn với Mộng Cầm. Đi hai người, nghe chuyện ấy càng thấy hợp.": "当地流传着古塔与温柔贤惠、深受占族人爱戴的波沙努公主的故事。傍晚时分登上山丘，夕阳把红砖映得暖融融的，海风拂面，远处的渔船正缓缓出海。旁边还留着黄公楼（Lầu Ông Hoàng）的旧址，那是越南诗人韩默子当年与恋人梦琴约会的地方——要是情侣同行，听完这段往事，氛围感直接拉满。",
 "Khoảng 10.000 đến 15.000 đồng một người; giá có thể đổi": "每人约10,000至15,000越南盾；价格可能有变",
 "Quan sát kỹ các mảng gạch trang trí cửa vòm và đường gờ giật cấp quanh thân tháp.": "不妨走近细看拱门上的砖雕纹饰，以及塔身层层内收的精致线脚。",
@@ -2248,8 +2249,8 @@ export default {
 "Bờ cát thoai thoải và kè đá tại bãi đá Ông Địa hướng ra biển xanh Phan Thiết.": "地公石滩平缓的沙滩与石堤，面向潘切蔚蓝的大海。",
 "Khung cảnh bờ biển và ghềnh đá Ông Địa.": "地公石滩的海岸与礁石风光。",
 // Biển Cổ Thạch = 古石七彩卵石滩
-"Cổ Thạch gây ấn tượng với những bãi đá cuội tròn và khối đá lớn trải dọc bờ cát, đổi màu theo từng buổi trong ngày. Đặc biệt khi nắn": "古石滩最让人惊艳的，是铺满海岸的圆润彩石与巨岩，会随早晚光线变幻出不同色彩。尤其是当夕阳…",
-"Cổ Thạch gây ấn tượng với những bãi đá cuội tròn và khối đá lớn trải dọc bờ cát, đổi màu theo từng buổi trong ngày. Đặc biệt khi nắng xuống sát đường chân trời, mặt biển và đá đen ánh lên màu cam rực.": "古石滩最让人惊艳的，是铺满海岸的圆润彩石与巨岩，会随早晚光线变幻出不同色彩。尤其是夕阳贴近海平面时，整片海面和深色礁石都会泛起耀眼的橘红色光芒。",
+"Dọc bờ cát Cổ Thạch là những bãi đá cuội tròn và khối đá lớn, đổi màu theo từng buổi trong ngày.": "古石滩最让人惊艳的，是铺满海岸的圆润彩石与巨岩，会随早晚光线变幻出不同色彩。",
+"Dọc bờ cát Cổ Thạch là những bãi đá cuội tròn và khối đá lớn, đổi màu theo từng buổi trong ngày. Đặc biệt khi nắng xuống sát đường chân trời, mặt biển và đá đen ánh lên màu cam rực.": "古石滩最让人惊艳的，是铺满海岸的圆润彩石与巨岩，会随早晚光线变幻出不同色彩。尤其是夕阳贴近海平面时，整片海面和深色礁石都会泛起耀眼的橘红色光芒。",
 "Khoảng tháng 2 đến giữa tháng 3, rêu xanh mướt phủ kín bãi đá, sóng rút là cả bờ biển sáng lên màu non. Dân chụp ảnh tới từ 5 giờ sáng chỉ để canh vài chục phút đó. Ngoài mùa rêu thì có bãi đá bảy màu, nhặt lên viên nào cũng khác. Rêu trơn lắm, mang giày bám và đừng giẫm lên nhiều.": "大概每年 2 月到 3 月中旬，嫩绿的青苔会铺满整片礁石，浪花一退，整条海岸线瞬间亮成一片翠绿。摄影发烧友们凌晨 5 点就来蹲守，只为抢拍那短短几十分钟的绝美瞬间。错过青苔季也没关系，旁边的七彩卵石滩同样惊艳，随手捡起每一颗石头花纹都不重样。不过青苔超级滑，一定要穿防滑鞋，也尽量别大面积踩踏青苔哦。",
 "Đón bình minh hoặc hoàng hôn trên ghềnh đá để ngắm phản chiếu mặt nước.": "在礁石边守一场日出或日落，欣赏天光映在海面上的绚丽倒影。",
 "Kết hợp tham quan Chùa Cổ Thạch (Chùa Hang) nằm ngay sát sườn đồi đá.": "可以顺道逛逛紧挨着石山山坡的古石寺（又称岩洞寺）。",
@@ -2264,7 +2265,7 @@ export default {
 "Những luống đá phủ rêu xanh ở Cổ Thạch chạy dài ra phía biển": "古石海滩披满绿苔的条条岩礁绵延伸向大海",
 "Rêu xanh trên bãi đá Cổ Thạch.": "古石礁滩上的翠绿青苔。",
 // Thác Tà Pứa = 塔普阿瀑布
-"Ít ai ngờ ngay trong vùng nắng gió vẫn có một dải thác rừng xanh ngắt tuôn xuống hồ đá mát lạnh. Cung đường đèo Tà Pứa dẫn vào thác mở ra cảm giác…": "很少有人想到，在这片阳光炽热、海风呼啸的土地深处，竟藏着一帘从翠绿山林倾泻而下的清凉瀑布。通往瀑布的塔普阿盘山公路（Tà Pứa）一路带来…",
+"Ít ai ngờ ngay trong vùng nắng gió vẫn có một dải thác rừng xanh ngắt tuôn xuống hồ đá mát lạnh.": "很少有人想到，在这片阳光炽热、海风呼啸的土地深处，竟藏着一帘从翠绿山林倾泻而下的清凉瀑布。",
 "Ít ai ngờ ngay trong vùng nắng gió vẫn có một dải thác rừng xanh ngắt tuôn xuống hồ đá mát lạnh. Cung đường đèo Tà Pứa dẫn vào thác rất hợp cho một ngày bạn muốn đổi biển lấy rừng.": "很少有人想到，在这片阳光炽热、海风呼啸的土地深处，竟藏着一帘从翠绿山林倾泻而下的清凉瀑布。如果想在海边玩腻了换换口味、钻进山林吸吸氧，沿着塔普阿盘山公路（Tà Pứa）进山看瀑布再合适不过。",
 "Xe leo hết đèo, không khí đổi hẳn: mùi lá ẩm, tiếng ve, rồi tiếng nước. Dưới chân thác có hồ nhỏ mát lạnh, ngâm chân một lúc là quên cái nắng Phan Thiết. Đường xa và ít quán, nên hợp với nhóm bạn thích chạy xe khám phá hơn là chuyến đi cần tiện nghi. Mưa lớn thì đừng vào.": "车子翻过垭口，空气瞬间变了味儿：先是湿润的树叶清香，接着是蝉鸣，然后就能听见哗哗的水声。瀑布底下有个清凉透心的小水潭，把脚泡进去一会儿，潘切的燥热立马烟消云散。这儿路途偏远、小店很少，更适合喜欢骑车探险的年轻朋友结伴来玩，不太适合追求舒适配套的度假游。遇到大雨天就千万别进山了。",
 "Đứng ở khoảng đất an toàn phía dưới cảm nhận hơi nước mát và tiếng thác đổ.": "站在瀑布下方的安全平地上，尽情感受扑面而来的清凉水雾和隆隆水声。",
@@ -2289,7 +2290,7 @@ export default {
 "Tháp nước Phan Thiết đứng bên bờ sông Cà Ty trong nắng chiều": "午后阳光下矗立在嘎蒂河畔的潘切水塔",
 "Tháp nước bên sông Cà Ty, Phan Thiết.": "潘切嘎蒂河畔的水塔。",
 // Cánh đồng điện gió Tuy Phong = 绥丰风电场
-"Dọc vùng đất đầy nắng gió Tuy Phong, những cánh quạt turbine khổng lồ nổi bật giữa nền trời xanh thẳm và sườn đồi xương rồng. Đây là minh chứng sinh…": "在阳光炽烈、海风常年吹拂的绥丰大地上，巨大的白色风电叶片矗立在深蓝天空与长满仙人掌的山坡之间，格外醒目。这生动展现了…",
+"Dọc vùng đất đầy nắng gió Tuy Phong, những cánh quạt turbine khổng lồ nổi bật giữa nền trời xanh thẳm và sườn đồi xương rồng.": "在阳光炽烈、海风常年吹拂的绥丰大地上，巨大的白色风电叶片矗立在深蓝天空与长满仙人掌的山坡之间，格外醒目。",
 "Dọc vùng đất đầy nắng gió Tuy Phong, những cánh quạt turbine khổng lồ nổi bật giữa nền trời xanh thẳm và sườn đồi xương rồng. Tới gần mới thấy cánh quạt to cỡ nào, gió thổi ù ù bên tai.": "在阳光炽烈、海风常年吹拂的绥丰大地上，巨大的白色风电叶片矗立在深蓝天空与长满仙人掌的山坡之间，格外醒目。走近了才知道这些大风车有多庞大，耳边全是呼呼作响的风声。",
 "Lại gần mới biết cánh quạt to cỡ nào, tiếng gió vù vù trên đầu, cừu gặm cỏ dưới chân trụ. Mùa khô, đất cằn, trời xanh gắt, nhìn vừa hoang vừa lạ, nhóm bạn trẻ hay dừng lại chụp cả buổi. Đứng trên đường công cộng thôi, đừng vào khu trụ có rào.": "走近了才真切感受到风机叶片有多壮观，头顶风声呼呼直响，塔柱脚下还有羊群悠闲地啃着草。旱季时土地干涸、天空蓝得发亮，有种既荒凉又酷炫的异域感，年轻人经常在这儿一拍就是半天。不过记住站在公共道路上拍就好，千万别翻进有围栏的风机区域。",
 "Dừng ngắm cảnh từ tuyến đường công cộng ven đồi vào buổi sáng hoặc chiều nắng xiên.": "建议上午或傍晚阳光斜射时，在山坡旁的公共公路边停车赏景拍照。",
@@ -2317,8 +2318,8 @@ export default {
 "Ngọn hải đăng Kê Gà vươn cao trên đảo đá hoa cương giữa bầu trời bình minh hồng vàng.": "粉金色的黎明天空下，鸡牙灯塔高耸于花岗岩小岛之上。",
 "Hải đăng Kê Gà trong ánh bình minh.": "晨曦中的鸡牙灯塔。",
 // Dinh Vạn Thủy Tú = 万水秀神殿
-"Dinh Vạn Thủy Tú là nơi thể hiện rõ nhất đời sống tâm linh gắn với biển cả của ngư dân Phan Thiết.": "万水秀神殿最鲜活地承载着潘切渔民世代相传的海洋信仰。",
-"Dinh Vạn Thủy Tú là nơi thể hiện rõ nhất đời sống tâm linh gắn với biển cả của ngư dân Phan Thiết. Trong gian thờ thoảng mùi nhang, bộ xương cá Ông dài hơn 20 mét nằm im, đứng cạnh mới thấy mình nhỏ và hiểu vì sao người đi biển gọi cá voi là Ông.": "万水秀神殿最鲜活地承载着潘切渔民世代相传的海洋信仰。在香火缭绕的正殿里，一具长达 20 多米的鲸鱼骨架静静陈列其中；站在旁边，你会瞬间觉得自己无比渺小，也终于明白为什么讨海人总是满怀敬畏地尊称鲸鱼为“翁”（鲸鱼神）。",
+"Dinh Vạn Thủy Tú là nơi ngư dân Phan Thiết thắp hương trước khi ra khơi.": "万水秀神殿是潘切渔民出海前上香祈福的地方。",
+"Dinh Vạn Thủy Tú là nơi ngư dân Phan Thiết thắp hương trước khi ra khơi. Trong gian thờ thoảng mùi nhang, bộ xương cá Ông dài hơn 20 mét nằm im, đứng cạnh mới thấy mình nhỏ và hiểu vì sao người đi biển gọi cá voi là Ông.": "万水秀神殿是潘切渔民出海前上香祈福的地方。在香火缭绕的正殿里，一具长达 20 多米的鲸鱼骨架静静陈列其中；站在旁边，你会瞬间觉得自己无比渺小，也终于明白为什么讨海人总是满怀敬畏地尊称鲸鱼为“翁”（鲸鱼神）。",
 "Bộ xương dài hơn 20 m nằm trong gian nhà thơm mùi nhang, đứng cạnh mới thấy mình bé. Với ngư dân, đó là Ông, là người cứu họ giữa bão, nên cá voi dạt vào bờ được để tang như người nhà. Nghe xong câu chuyện ấy, nhìn mấy chiếc thuyền ngoài cửa biển sẽ thấy khác đi nhiều.": "这具 20 多米长的庞大骨架静卧在幽幽檀香的大殿里，站在一旁真觉得自己好渺小。在当地渔民心里，鲸鱼是风浪里搭救过他们的“南海仁鱼神”，所以只要有鲸鱼搁浅，全村都会像送别亲人一样为它守孝安葬。听完这些故事再走出去看海口外的渔船，心境会变得很不一样。",
 "Khoảng 15.000 đồng người lớn, 5.000 đồng trẻ em; giá có thể đổi": "成人约15,000越南盾，儿童约5,000越南盾；价格可能有变",
 "Tham quan gian thờ chính và khu trưng bày bộ xương cá voi cổ.": "参观正殿祭堂与古老鲸鱼骨架陈列区。",
@@ -2331,8 +2332,8 @@ export default {
 "Bộ xương cá voi khổng lồ trưng bày trang trọng bên trong Dinh Vạn Thủy Tú.": "万水秀神殿内庄重陈列着的巨型鲸鱼骨架。",
 "Hiện vật xương cá Ông bên trong khu trưng bày Dinh Vạn Thủy Tú.": "万水秀神殿陈列区内的鲸鱼神骨架展品。",
 // Trường Dục Thanh = 育青学校遗址
-"Bước qua cổng nhỏ vào khuôn viên Trường Dục Thanh, không gian phố thị dịu lại nhường chỗ cho những nếp nhà gỗ trầm ấm, hàng cây khế cổ thụ và khoảng…": "跨过小门步入育青学校旧址，街市的喧嚣瞬间沉淀下来，取而代之的是古朴沉静的木屋、苍翠的老杨桃树和一片…",
-"Bước qua cổng nhỏ vào khuôn viên Trường Dục Thanh, không gian phố thị dịu lại nhường chỗ cho những nếp nhà gỗ trầm ấm, hàng cây khế cổ thụ và khoảng sân cỏ xanh yên tĩnh. Năm 1910, thầy giáo Nguyễn Tất Thành từng dạy học ở đây trước khi vào Sài Gòn.": "跨过小门步入育青学校旧址，街市的喧嚣瞬间沉淀下来，取而代之的是古朴沉静的木屋、苍翠的老杨桃树和一片清幽的绿草院落。1910 年，年轻的阮必成（胡志明）在南下西贡之前，曾在这里执教。",
+"Bước qua cổng nhỏ vào Trường Dục Thanh là hết tiếng phố, trước mặt là mấy nếp nhà gỗ, cây khế cổ thụ và khoảng sân cỏ xanh.": "跨过小门步入育青学校旧址，街市的喧嚣瞬间沉淀下来，取而代之的是古朴沉静的木屋、苍翠的老杨桃树和一片清幽的绿草院落。",
+"Bước qua cổng nhỏ vào Trường Dục Thanh là hết tiếng phố, trước mặt là mấy nếp nhà gỗ, cây khế cổ thụ và khoảng sân cỏ xanh. Năm 1910, thầy giáo Nguyễn Tất Thành từng dạy học ở đây trước khi vào Sài Gòn.": "跨过小门步入育青学校旧址，街市的喧嚣瞬间沉淀下来，取而代之的是古朴沉静的木屋、苍翠的老杨桃树和一片清幽的绿草院落。1910 年，年轻的阮必成（胡志明）在南下西贡之前，曾在这里执教。",
 "Lớp học nhỏ có bàn ghế gỗ, giếng nước, cây khế già vẫn ra trái. Thầy giáo trẻ dạy ở đây năm 1910 khi ấy mới khoảng 20 tuổi, rồi rời đi vào Sài Gòn và ra biển lớn. Bằng tuổi ấy mà ngồi trong lớp học này, tự nhiên cũng muốn hỏi mình sẽ đi đâu. Vườn yên, nửa tiếng là vừa.": "小小的教室里摆着老式木桌椅，院里有古井，那棵老杨桃树至今还会结果。1910 年在这里教书的年轻先生当时不过 20 岁左右，后来便离开这里去了西贡、漂洋过海走向更广阔的世界。如果正值差不多的年纪坐在这间教室里，难免会忍不住问问自己：我的路又在何方？院子很静，花半小时慢慢逛刚刚好。",
 "Khoảng 7:00 đến 17:00 hằng ngày": "每天约7:00至17:00",
 "Dạo qua dãy nhà học gỗ cũ, nhà Ngư và khu vườn yên ả phía sau.": "依次走过老木屋教室、书斋“卧游巢”与后方清幽的小花园。",
@@ -2346,8 +2347,8 @@ export default {
 "Những nếp nhà gỗ cổ truyền và sân cỏ xanh rợp bóng cây tại khuôn viên Trường Dục Thanh.": "育青学校旧址内绿树成荫的草坪与传统木构老屋。",
 "Kiến trúc gỗ cổ tại khu di tích Trường Dục Thanh.": "育青学校遗迹区内的古老木质建筑。",
 // Chùa Núi Tà Cú = 塔古山寺
-"Tách rời bãi biển bằng dãy rừng xanh mát mẻ, cụm chùa Linh Sơn Trường Thọ trên núi Tà Cú mang không khí trang nghiêm và trong lành. Từ trên cao nhìn…": "一片青翠清凉的山林将海滩隔在身后，塔古山上的灵山长寿寺群自带一份庄严与清新。站在高处放眼望去…",
-"Tách rời bãi biển bằng dãy rừng xanh mát mẻ, cụm chùa Linh Sơn Trường Thọ trên núi Tà Cú mang không khí trang nghiêm và trong lành. Từ trên cao nhìn xuống, đồng bằng thanh long và đường chân trời phía biển trải rộng dưới làn sương mỏng.": "一片青翠清凉的山林将海滩隔在身后，塔古山上的灵山长寿寺群自带一份庄严与清新。站在高处放眼望去，成片的火龙果田与远方的海天一色在薄雾中铺展到天边。",
+"Rời bãi biển, qua cánh rừng xanh mát là tới cụm chùa Linh Sơn Trường Thọ trên núi Tà Cú, yên tĩnh và thoáng gió.": "一片青翠清凉的山林将海滩隔在身后，塔古山上的灵山长寿寺群自带一份庄严与清新。",
+"Rời bãi biển, qua cánh rừng xanh mát là tới cụm chùa Linh Sơn Trường Thọ trên núi Tà Cú, yên tĩnh và thoáng gió. Từ trên cao nhìn xuống, những vườn thanh long trải ra tới tận chân trời phía biển, dưới làn sương mỏng.": "一片青翠清凉的山林将海滩隔在身后，塔古山上的灵山长寿寺群自带一份庄严与清新。站在高处放眼望去，成片的火龙果田与远方的海天一色在薄雾中铺展到天边。",
 "Cáp treo lướt trên ngọn cây, dưới kia là những ruộng thanh long xếp hàng thẳng tắp ra tới biển. Lên tới chùa thì mát, có khỉ chuyền cành, rồi tượng Phật nằm dài 49 m hiện ra giữa rừng, gương mặt rất hiền. Đưa ba mẹ đi thì đi cáp, còn hội bạn thích mồ hôi thì có đường bậc leo bộ chừng hai tiếng.": "缆车擦着树梢缓缓滑行，脚下是一排排整整齐齐延伸到海边的火龙果园。一上到山寺立刻凉快下来，林间偶尔能看见猴子在枝头蹿来跳去，再往前走，长达 49 米的白色卧佛便安详地横卧在苍翠山林间，眉眼格外慈祥。带爸妈出行直接坐缆车最省心，要是和爱爬山的朋友结伴，也可以挑战徒步石阶，大概两小时就能登顶出出汗。",
 "Khoảng 50.000 đồng người lớn, 30.000 đồng trẻ em; gồm xe điện; cáp treo tính riêng; giá có thể đổi": "成人约50,000越南盾，儿童约30,000越南盾；含电瓶车；缆车另收费；价格可能有变",
 "Lên núi bằng cáp treo hoặc đường mòn để hít thở không khí rừng mát.": "可以乘缆车或沿山间步道上山，大口呼吸清爽的森林空气。",
@@ -2442,8 +2443,8 @@ export default {
 "Bờ biển Mũi Né cong dài dưới trời nhiều mây trắng, sóng vỗ vào bậc kè bên hàng dừa": "白云满天下的美奈绵长海岸，海浪轻拍椰林旁的石砌护堤",
 "Bờ biển Mũi Né buổi sáng tháng bảy.": "七月清晨的美奈海岸。",
 // Bàu Trắng = 白沙丘（白湖）
-"Cách trung tâm Mũi Né một quãng chạy xe dọc cung đường ven biển, Bàu Trắng gây ấn tượng ngay lập tức khi những đồi cát trắng ngà mở ra cạnh mặt hồ…": "从美奈中心沿着沿海公路开上一段车程，白沙丘（白湖）一亮相就令人惊艳——连绵起伏的象牙白沙山紧挨着澄澈湖面…",
-"Cách trung tâm Mũi Né một quãng chạy xe dọc cung đường ven biển, Bàu Trắng gây ấn tượng ngay lập tức khi những đồi cát trắng ngà mở ra cạnh mặt hồ nước xanh phẳng lặng. Nơi đây đẹp nhất vào bình minh khi bóng cát còn dài và không khí còn mát.": "从美奈中心沿着沿海公路开上一段车程，白沙丘（白湖）一亮相就令人惊艳——连绵起伏的象牙白沙山紧挨着澄澈平静的一泓碧水。这里最美的是日出时分，沙丘投下长长的光影，空气也格外凉爽清新。",
+"Chạy xe từ Mũi Né dọc đường ven biển một quãng là tới Bàu Trắng, nơi những đồi cát trắng ngà nằm ngay cạnh mặt hồ xanh phẳng lặng.": "从美奈中心沿着沿海公路开上一段车程，白沙丘（白湖）一亮相就令人惊艳——连绵起伏的象牙白沙山紧挨着澄澈平静的一泓碧水。",
+"Chạy xe từ Mũi Né dọc đường ven biển một quãng là tới Bàu Trắng, nơi những đồi cát trắng ngà nằm ngay cạnh mặt hồ xanh phẳng lặng. Đẹp nhất là lúc bình minh, bóng cát còn dài và không khí còn mát.": "从美奈中心沿着沿海公路开上一段车程，白沙丘（白湖）一亮相就令人惊艳——连绵起伏的象牙白沙山紧挨着澄澈平静的一泓碧水。这里最美的是日出时分，沙丘投下长长的光影，空气也格外凉爽清新。",
 "Bốn giờ rưỡi sáng ngồi xe jeep chạy trong tối, gió lạnh, cát rít dưới bánh. Lên tới đỉnh đồi thì trời hửng, cát từ xám chuyển sang hồng, dưới kia hồ nước nằm im. Nhóm bạn, cặp đôi đều mê cảnh này. Khoảng tháng 5 sen nở trên hồ. Không cần xe địa hình mới đẹp, đi bộ lên một sống cát vắng còn yên hơn.": "凌晨四点半坐着吉普车在夜色里疾驰，迎面是微凉的风，耳边是车轮碾过细沙的沙沙声。等爬上沙丘顶端，天色刚好微亮，沙面从灰白慢慢染成温柔的粉色，山脚下的白湖静得像一面镜子——不管是和朋友还是恋人一起来，都会被这一幕美到失语。大约 5 月份湖里还会开满荷花。其实不坐越野摩托也一样出片，自己徒步走到一处没人的沙脊上，反而更安静惬意。",
 "Không thu vé vào cổng; xe jeep, xe địa hình và ván trượt cát tính riêng": "不收门票；吉普车、沙地车和滑沙板另收费",
 "Ghé sớm trước bình minh để thấy ánh sáng đầu ngày quét qua sống đồi cát.": "一定赶在日出前抵达，亲眼看看第一缕晨光掠过沙丘棱线的绝美画面。",
@@ -2478,7 +2479,7 @@ export default {
 "Sống cát mịn với những gợn sóng gió vẽ trên triền cát vàng": "细腻的沙脊，金色沙坡上是风画出的波纹",
 "Vân gió trên sống cát Mũi Né.": "美奈沙脊上的风纹。",
 // Suối Tiên Mũi Né = 仙女溪
-"Suối Tiên là một khe suối nhỏ chỉ ngập ngang mắt cá chân, len lỏi giữa hàng dừa và những vách cát bị xói mòn thành hai lớp màu đỏ cam – trắng ngà.…": "仙女溪是一条水深只没过脚踝的浅浅小溪，蜿蜒穿行在椰林与被雨水冲刷出橘红、象牙白双色层次的沙崖之间…",
+"Suối Tiên là một khe suối nhỏ chỉ ngập ngang mắt cá chân, len lỏi giữa hàng dừa và những vách cát bị xói mòn thành hai lớp màu đỏ cam – trắng ngà.": "仙女溪是一条水深只没过脚踝的浅浅小溪，蜿蜒穿行在椰林与被雨水冲刷出橘红、象牙白双色层次的沙崖之间。",
 "Suối Tiên là một khe suối nhỏ chỉ ngập ngang mắt cá chân, len lỏi giữa hàng dừa và những vách cát bị xói mòn thành hai lớp màu đỏ cam – trắng ngà. Cởi dép lội chậm dưới làn nước mát, đi một quãng là vách cát hai bên cao quá đầu người.": "仙女溪是一条水深只没过脚踝的浅浅小溪，蜿蜒穿行在椰林与被雨水冲刷出橘红、象牙白双色层次的沙崖之间。脱下拖鞋顺着清凉溪水慢慢往里走，不一会儿，两旁的沙岩峭壁便已高过头顶。",
 "Xách dép trên tay, lội nước chỉ tới mắt cá, cát dưới chân mềm và mát. Một bên vách đỏ như lửa, một bên trắng xóa như thạch cao, vừa đi vừa thấy mình nhỏ lại. Đường gần như bằng phẳng nên trẻ con với ông bà đều đi được, còn cặp đôi thì nắm tay lội là đẹp nhất. Sáng sớm vắng và mát hơn hẳn.": "手里拎着拖鞋，赤脚踩进刚没过脚踝的溪水里，脚底的细沙软绵绵又冰凉凉。抬头一看，一侧沙崖红得像火，另一侧白得像石膏，越往里走越觉得自己像闯进了微缩大峡谷。全程几乎平缓无坡，老人小孩都能轻松走完，情侣手牵手溯溪漫步更是浪漫满分。清晨来人少又凉爽，体验最好。",
 "Khoảng 15.000 đồng người lớn, 6.000 đồng trẻ em; giá có thể đổi": "成人约15,000越南盾，儿童约6,000越南盾；价格可能有变",
@@ -2714,9 +2715,9 @@ export default {
 "Tháp Tam Thắng đứng cạnh quảng trường bên Bãi Sau. Các trụ cao vươn về phía biển, đi dọc đường Thùy Vân là thấy từ xa.": "胜三塔立在后滩一侧的广场旁。柱身向海倾斜的姿态，成了 Thùy Vân 漫步线上的标志。",
 "Miễn phí tham quan quảng trường công cộng": "公共广场免费游览",
 // Bạch Dinh = 白宫（Villa Blanche）
-"Bạch Dinh là dinh thự kiểu Pháp trên sườn Núi Lớn, còn gọi là Villa Blanche. Tường trắng, mái ngói và hàng cửa vòm giúp người xem hình dung một khúc…": "白宫（Villa Blanche）是坐落在大山山坡上的法式官邸。白墙、红瓦与成排拱门让人仿佛一眼望见一段…",
+"Bạch Dinh là dinh thự kiểu Pháp trên sườn Núi Lớn, còn gọi là Villa Blanche.": "白宫是坐落在大山山坡上的法式宅邸，又称 Villa Blanche。",
 // Bãi Trước = 前滩
-"Bãi Trước nằm trong một vịnh nhỏ giữa Núi Lớn và Núi Nhỏ, sát khu phố. Thuyền neo trong vịnh và đường Quang Trung chạy dọc bờ, nên đi dạo ở đây dễ…": "前滩位于大山与小山之间的小海湾里，紧邻市区。湾内渔船点点，光中路沿海岸蜿蜒，在这里散步特别惬意…",
+"Bãi Trước nằm trong một vịnh nhỏ giữa Núi Lớn và Núi Nhỏ, sát khu phố.": "前滩位于大山与小山之间的小海湾里，紧贴市区。",
 "Mở cửa tự do cả ngày (đẹp nhất vào lúc hoàng hôn)": "全天免费开放（日落时分最美）",
 "Miễn phí tham quan công viên và bờ biển": "免费游览海滨公园与海岸线",
 // Hải đăng Vũng Tàu = 头顿灯塔
@@ -2768,7 +2769,7 @@ export default {
 "Sạp hải sản mở ra vỉa hè ở Chợ Xóm Lưới, khách đứng chọn hàng": "Xóm Lưới 市场临街的海鲜摊，顾客正在挑选",
 "Sạp chợ mở ngay ra vỉa hè.": "摊位直接开在人行道边。",
 // Sun World Vũng Tàu Aqua Adventure = Sun World Vũng Tàu Aqua Adventure
-"Aqua Adventure là công viên nước ven biển trong khu Blanca City, trên đường 3 Tháng 2. Hồ tạo sóng, sông lười và các cụm đường trượt tạo lựa chọn cho": "Aqua Adventure 是位于2月3日路 Blanca City 内的海滨水上乐园，造浪池、漂流河与多组滑道为游客带来丰富选择…",
+"Aqua Adventure là công viên nước ven biển trong khu Blanca City, trên đường 3 Tháng 2.": "Aqua Adventure 是位于 3 月 2 日路 Blanca City 内的海滨水上乐园。",
 "Mở theo mùa, có lúc chỉ mở thứ Sáu đến Chủ nhật; xem lịch trước khi đi": "按季节开放，有时仅周五至周日；出发前请查看日程",
 "Khoảng 199.000 đồng một người ngày thường; cuối tuần và lễ 300.000 đồng người lớn, 250.000 đồng trẻ em; giá có thể đổi": "平日每人约199,000越南盾；周末和节假日成人300,000越南盾，儿童250,000越南盾；价格可能有变",
 "Dòng sông lười xanh biếc uốn giữa hàng dừa ở Aqua Adventure, hai bên là tháp và ống trượt nước": "Aqua Adventure 碧蓝的懒人河在椰树间蜿蜒，两旁是滑梯塔与水滑道",
@@ -2988,7 +2989,7 @@ export default {
 "Bên trong chùa, mỗi pho tượng một nét mặt.": "走进寺里，每尊像的神情都不一样。",
 // Đồi Tức Dụp = Tuc Dup Hill
 "Đồi Tức Dụp": "即德山",
-"Đồi thấp ở Tri Tôn, gần biên giới, với các hang núi và đồng ruộng thốt nốt xung quanh. Gắn với câu chuyện lịch sử địa phương; cũng là điểm ngắm hồ Tà": "位于知宗靠近边境的一座低缓山丘，山间洞穴纵横，四周环绕着糖棕田野。这里承载着当地的历史记忆，也是远眺塔帕湖的好去处…",
+"Đồi thấp ở Tri Tôn, gần biên giới, với các hang núi và đồng ruộng thốt nốt xung quanh.": "位于知宗靠近边境的一座低缓山丘，山中石洞纵横，四周是成片的糖棕田。",
 "Đồi thấp ở Tri Tôn, gần biên giới, với các hang núi và đồng ruộng thốt nốt xung quanh. Thời chiến tranh, nhiều người từng trụ trong hang này suốt mấy tháng; gần đó là hồ Tà Pạ.": "位于知宗靠近边境的一座低缓山丘，山中石洞纵横，四周是成片的糖棕田。战争年代曾有许多人坚守在洞中数月之久；不远处就是风景秀丽的塔帕湖。",
 "Những tảng đá khổng lồ chồng lên nhau thành hang, thành ngách, chui vào là mát rượi. Trong chiến tranh, một nhóm người đã trụ lại trong mấy cái hang này hơn bốn tháng, nên người ta gọi là \"đồi hai triệu đô\". Leo xong nhìn ra, thốt nốt đứng lẻ giữa ruộng, đúng cảnh Bảy Núi. Nhóm bạn thích khám phá sẽ mê.": "巨石层层叠叠交错成洞穴与暗道，一钻进去立刻凉快下来。战争时期，一支队伍曾在这里坚守了四个多月，因此被人称作“两百万美元山”。爬出洞口远眺，一棵棵糖棕树孤零零地立在稻田中央，正是地道的七山风光。爱探险的小伙伴一定会喜欢这里。",
 "Các nguồn ghi từ 30.000 đến 80.000 đồng người lớn; hỏi giá tại cổng": "各资料写成人30,000至80,000越南盾不等；请在入口询价",
@@ -3254,7 +3255,7 @@ export default {
 "Fishignet": "渔村渔网",
 // Nhà tù Phú Quốc = Phu Quoc Prison
 "Nhà tù Phú Quốc": "富国岛监狱",
-"Di tích lịch sử, từng là nơi giam giữ tù nhân chính trị, nay là bảo tàng ngoài trời với các mô hình khu giam và hầm. Khu vực rộng và đọc thông tin…": "这座历史遗址曾关押过大批政治犯，如今是一座露天博物馆，复原了牢房与地道场景。园区面积较大，细看展陈资料…",
+"Di tích lịch sử, từng là nơi giam giữ tù nhân chính trị, nay là bảo tàng ngoài trời với các mô hình khu giam và hầm.": "这座历史遗址曾关押过大批政治犯，如今改建为露天博物馆，展示复原的牢房区与地道。",
 "Di tích lịch sử, từng là nơi giam giữ tù nhân chính trị, nay là bảo tàng ngoài trời với các mô hình khu giam và hầm. Khu này rộng, nên dành ít nhất một tiếng.": "这座历史遗址曾关押过大批政治犯，如今改建为露天博物馆，展示复原的牢房区与地道。园区颇大，建议至少预留一小时参观。",
 "Hàng rào kẽm gai, chuồng cọp ngoài trời phơi giữa nắng đảo, những mô hình khiến người ta phải quay mặt đi. Ngoài kia là biển xanh và resort, trong này là chuyện của hàng chục nghìn tù binh từng bị giam. Đi một tiếng thôi, đi chậm, rồi bạn sẽ nhìn hòn đảo này bằng con mắt khác. Có trẻ nhỏ thì nên cân nhắc.": "铁丝网、曝晒在烈日下的露天“虎笼”，还有令人不忍直视的场景复原。墙外是碧海蓝天和度假酒店，墙内则封存着数万名曾被囚禁者的悲壮往事。放慢脚步走上一个小时，你会用完全不同的目光重新看待这座海岛。若带年纪较小的孩子出行，建议酌情考虑。",
 "Xem phim tư liệu và nhà trưng bày trước rồi mới ra khu trại giam phục dựng.": "建议先看纪录片和室内展馆，了解背景后再去参观复原牢房区。",
@@ -3334,7 +3335,7 @@ export default {
 "Đặt vé máy bay trước vì ghế ít": "航班座位有限，务必提前订机票",
 // Hệ thống nhà tù Côn Đảo = Con Dao Prisons
 "Hệ thống nhà tù Côn Đảo": "昆岛监狱遗址群",
-"Quần thể di tích nơi giam giữ nhiều tù chính trị qua thời Pháp thuộc và chiến tranh, gồm các trại, chuồng cọp và nghĩa địa. Là một trong những địa…": "这片遗址群曾在法属时期和战争年代关押过无数政治犯，包含各座营房、“虎笼”与墓地。这里是越南最具分量的一处历史地标…",
+"Quần thể di tích nơi giam giữ nhiều tù chính trị qua thời Pháp thuộc và chiến tranh, gồm các trại, chuồng cọp và nghĩa địa.": "这片遗址群曾在法属时期和战争年代关押过无数政治犯，包含各座监舍、“虎笼”与墓地。",
 "Quần thể di tích nơi giam giữ nhiều tù chính trị qua thời Pháp thuộc và chiến tranh, gồm các trại, chuồng cọp và nghĩa địa. Nhiều người ra đảo chỉ để thắp nén hương cho những người đã nằm lại.": "这片遗址群曾在法属时期和战争年代关押过无数政治犯，包含各座监舍、“虎笼”与墓地。许多人专程跨海登岛，只为给长眠于此的先烈敬上一炷香。",
 "Bức tường đá dày, cánh cửa sắt thấp, trên đầu là song sắt nơi lính canh từng đi lại. Bước ra ngoài gặp biển xanh và hàng bàng già, sự tương phản đó làm nhiều người lặng đi rất lâu. Đi cùng người thuyết minh nếu có thể, nói khẽ, và đừng vội lên xe đi tắm biển ngay sau đó.": "厚重的石墙、低矮的铁门，头顶是当年狱卒巡逻踩踏的铁栅栏。跨出狱门，迎面却是湛蓝大海与苍老的榄仁树，如此强烈的反差让许多游人久久无言。有条件的话请一位讲解员同行，轻声慢走，参观完也别急着马上开车去海滩戏水。",
 "Khoảng 7:30–11:30 và 14:00–17:00 hằng ngày": "每天约7:30–11:30、14:00–17:00",
@@ -3436,7 +3437,8 @@ export default {
 "Tượng Phật Thích Ca trên núi Bà Đen.": "黑婆山上的释迦牟尼佛像。",
 // Tòa Thánh Cao Đài Tây Ninh = Cao Dai Holy See
 "Tòa Thánh Cao Đài Tây Ninh": "西宁高台教圣殿",
-"Trung tâm của đạo Cao Đài, với kiến trúc nhiều màu sắc kết hợp nhiều nền tôn giáo. Khách có thể quan sát nghi lễ vào giữa trưa từ lối dành cho khách.": "这里是高台教的总部圣殿，绚丽夺目的建筑融合了多元宗教艺术风格。游客可以在中午时分从游客专设的观礼廊道欣赏宗教仪式。",
+"Đây là tòa thánh trung tâm của đạo Cao Đài, trong ngoài sơn màu rực rỡ, thờ chung nhiều tôn giáo dưới một mái.": "这里是高台教的总部圣殿，绚丽夺目的建筑融合了多元宗教艺术风格。",
+"Đây là tòa thánh trung tâm của đạo Cao Đài, trong ngoài sơn màu rực rỡ, thờ chung nhiều tôn giáo dưới một mái. Khách có thể quan sát nghi lễ vào giữa trưa từ lối dành cho khách.": "这里是高台教的总部圣殿，绚丽夺目的建筑融合了多元宗教艺术风格。游客可以在中午时分从游客专设的观礼廊道欣赏宗教仪式。",
 "Đúng giữa trưa, chuông ngân, hàng trăm tín đồ áo trắng bước vào thành từng hàng thẳng, giữa những cột rồng xanh hồng và trần nhà vẽ mây sao. Đứng trên lầu nhìn xuống, chẳng cần hiểu hết lời kinh cũng thấy nổi da gà. Dành cho người mê văn hóa, mê màu sắc. Mặc kín đáo, để giày bên ngoài và nói thật nhỏ.": "正午钟声敲响，数百名身着白袍的信徒排成整齐队列缓步入殿，两侧是蓝粉交织的盘龙柱，头顶则是绘满星云的穹顶。站在二楼俯瞰，哪怕听不懂诵经声也会莫名心头一震、起一身鸡皮疙瘩。爱文化、爱色彩的朋友绝对不容错过。记得着装端庄、门外脱鞋，并尽量压低声音。",
 "Khoảng 7:00–22:00 hằng ngày": "每天约7:00–22:00",
 "Có mặt trước 11 giờ rưỡi, lên khu dành cho khách trên lầu để xem lễ giờ Ngọ lúc 12 giờ.": "建议11点30分前到达，提前上二楼游客区，准时观看12点的午间礼拜。",

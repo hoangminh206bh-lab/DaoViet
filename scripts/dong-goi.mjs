@@ -27,7 +27,7 @@ const write = (p, s) => { mkdirSync(dirname(join(OUT, p)), { recursive: true });
 const copy = (p) => { mkdirSync(dirname(join(OUT, p)), { recursive: true }); cpSync(join(ROOT, p), join(OUT, p), { recursive: true }); };
 
 const PAGES = ["index", "kham-pha", "vung-dat", "dia-danh", "ban-do", "chuyen-di", "yeu-thich", "nhat-ky",
-  "hanh-trinh-ven-bien", "international", "ghi-cong", "lienhe"];
+  "international", "ghi-cong", "lienhe"];
 
 /* Mã nguồn và dữ liệu */
 ["css/cinematic.css", "css/festive.css", "js/app", "js/lienhe.js", "libs", "data/index.json", "data/regions.json", "data/regions-en.json",
@@ -118,7 +118,6 @@ ban-do.html               Bản đồ
 chuyen-di.html            Lên lịch trình
 yeu-thich.html            Nơi đã lưu
 nhat-ky.html              Nhật ký chuyến đi
-hanh-trinh-ven-bien.html  Hành trình ven biển
 international.html        Hướng dẫn cho khách quốc tế
 ghi-cong.html             Nguồn ảnh và giấy phép
 

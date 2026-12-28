@@ -66,17 +66,6 @@ const VI_UI = {
   openPlanner: "Mở công cụ Lập chuyến đi",
   plannerSteps: "Chọn các điểm đến bạn thích, bấm mở Chuyến đi để phân bổ theo ngày, ghi chú và in lịch trình.",
   plannerNotice: "Trang này chọn {count} địa danh tiêu biểu của 4 vùng, có đủ 5 ngôn ngữ. Mở trang Khám phá để xem cả 260 địa danh thuộc 35 vùng.",
-  coast: "Hành trình ven biển",
-  coastDesc: "Đọc bán đảo Vũng Tàu qua ba góc nhìn: núi và mũi đá, hai bờ biển và ký ức phố biển.",
-  coastOpen: "Mở Hành trình ven biển",
-  ridge: "Núi và mũi đá",
-  ridgeDesc: "Nhìn sự tiếp nối giữa Núi Nhỏ và mũi đá phía nam bán đảo.",
-  shore: "Hai bờ biển",
-  shoreDesc: "So sánh Bãi Sau mở ra biển đông và Bãi Trước ôm vịnh phía tây.",
-  heritage: "Ký ức phố biển",
-  heritageDesc: "Đối chiếu không gian đình làng biển với biệt thự trên sườn Núi Lớn.",
-  fullCoast: "Xem tất cả địa danh Vũng Tàu",
-  noRoute: "Các chủ đề mang tính gợi mở không gian, không phải tuyến đường chỉ dẫn.",
   sources: "Nguồn ảnh và ghi công",
   heroCredits: "Ghi công ảnh bìa",
   photoNote: "Ảnh sử dụng từ bộ tư liệu thực tế của Dạo Việt; ảnh tư liệu có thể khác hiện trạng hiện tại.",
@@ -155,7 +144,7 @@ function getState() {
   const rawRegion = sp.get("region") || "";
   const placeId = sp.get("place") || "";
   const viewRaw = sp.get("view") || "";
-  const view = ["coastal", "favorites", "planner", "contact"].includes(viewRaw) ? viewRaw : "";
+  const view = ["favorites", "planner", "contact"].includes(viewRaw) ? viewRaw : "";
   let regionId = normalizeRegionId(rawRegion);
   if (placeId && !regionId) {
     const p = placeById(placeId);
@@ -194,7 +183,6 @@ function subnavHtml(state, lang, u) {
       href: routeUrl({ region: c.legacy }, lang),
       active: state.regionId === c.id && !state.placeId && !state.view,
     })),
-    { label: u.coast, href: routeUrl({ view: "coastal" }, lang), active: state.view === "coastal" },
     { label: u.favorites, href: routeUrl({ view: "favorites" }, lang), active: state.view === "favorites" },
     { label: u.planner, href: routeUrl({ view: "planner" }, lang), active: state.view === "planner" },
   ];
@@ -258,9 +246,7 @@ function renderHome(root, state, lang, u) {
     const title = u[c.uiKey] || regionName(regionById(c.id), lang);
     const desc = u[c.descKey] || "";
     const href = routeUrl({ region: c.legacy }, lang);
-    const secondBtn = c.id === "vung-tau"
-      ? `<a class="btn btn-sm" href="./hanh-trinh-ven-bien.html?lang=${encodeURIComponent(dvKey(lang))}">${esc(u.coast)}</a>`
-      : `<a class="btn btn-sm" href="./vung-dat.html?r=${encodeURIComponent(c.id)}&amp;lang=${encodeURIComponent(dvKey(lang))}">${esc(u.openRegionFull)}</a>`;
+    const secondBtn = `<a class="btn btn-sm" href="./vung-dat.html?r=${encodeURIComponent(c.id)}&amp;lang=${encodeURIComponent(dvKey(lang))}">${esc(u.openRegionFull)}</a>`;
 
     return `<article class="intl-region-card reveal">
       <a class="intl-region-card__media" href="${esc(href)}" aria-label="${esc(title)}">
@@ -335,9 +321,7 @@ function renderList(root, state, lang, u) {
           ${lead ? `<p class="intl-hero__lead pretty">${esc(lead)}</p>` : ""}
           <div class="intl-actions">
             <a class="btn btn-seal" href="./chuyen-di.html?lang=${encodeURIComponent(dvKey(lang))}">${esc(u.planner)}</a>
-            ${state.regionId === "vung-tau"
-              ? `<a class="btn btn-light" href="./hanh-trinh-ven-bien.html?lang=${encodeURIComponent(dvKey(lang))}">${esc(u.coast)}</a>`
-              : state.regionId
+            ${state.regionId
                 ? `<a class="btn btn-light" href="./vung-dat.html?r=${encodeURIComponent(state.regionId)}&amp;lang=${encodeURIComponent(dvKey(lang))}">${esc(u.openRegionFull)}</a>`
                 : ""}
           </div>
@@ -426,10 +410,8 @@ async function renderDetail(root, state, lang, u) {
   const mapsQuery = full?.mapsQuery || `${p.n}, ${regObj?.name || ""}, Việt Nam`;
   const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapsQuery)}`;
 
-  const description = info.desc || (full?.intro ? tx(full.intro, full, lang) : placeShort(p, lang));
+  const description = full?.intro ? tx(full.intro, full, lang) : info.desc;
   const photoSrc = full?.image?.file ? `./img/${full.image.file}` : (p.img ? hero(p.id) : "");
-  const photoCredit = full?.image || creditsByPlace.get(p.id);
-  const creditHtml = creditRowHtml(p, photoCredit, lang, u);
 
   document.title = `${info.name} — Dạo Việt`;
 
@@ -465,67 +447,9 @@ async function renderDetail(root, state, lang, u) {
         ${photoSrc ? `<button type="button" style="display:block;width:100%;" data-action="lightbox" data-src="${esc(photoSrc)}" data-cap="${esc(info.name)}" aria-label="${esc(`${u.photoZoom}: ${info.name}`)}">
           <img src="${esc(photoSrc)}" width="${full?.image?.w || p.iw || 1400}" height="${full?.image?.h || p.ih || 930}" fetchpriority="high" alt="${esc(info.name)}">
         </button>` : `<div style="position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--c-deep,#2e3b36);">${noPhotoArt()}</div>`}
-        <figcaption>
-          <p>${esc(u.photoNote)}</p>
-          ${creditHtml ? `<details style="margin-top:10px;"><summary style="cursor:pointer;font-weight:600;color:var(--ink);">${esc(u.sources)}</summary><ul style="margin-top:8px;display:flex;flex-direction:column;gap:6px;">${creditHtml}</ul></details>` : ""}
-        </figcaption>
       </figure>
     </section>
     ${creditsBlockHtml([p], lang, u)}
-  `;
-}
-
-function renderCoastalView(root, state, lang, u) {
-  document.title = `${u.coast} — Dạo Việt`;
-  const themes = [
-    { key: "ridge", title: u.ridge, desc: u.ridgeDesc, ids: ["hai-dang-vung-tau", "tuong-chua-kito-vua", "mui-nghinh-phong"] },
-    { key: "shore", title: u.shore, desc: u.shoreDesc, ids: ["bai-sau", "thap-quang-truong-tam-thang", "bai-truoc"] },
-    { key: "heritage", title: u.heritage, desc: u.heritageDesc, ids: ["dinh-than-thang-tam", "bach-dinh"] },
-  ];
-
-  const cardsHtml = themes.map((th) => {
-    const items = th.ids
-      .map((id) => {
-        const p = placeById(id);
-        if (!p) return "";
-        const info = intlEntry(p, lang);
-        return `<li><a href="${esc(routeUrl({ region: "vung-tau", place: id }, lang))}" style="color:var(--seal);text-underline-offset:2px;">${esc(info.name)}</a></li>`;
-      })
-      .join("");
-    return `<article class="intl-card">
-      <div class="intl-card__body">
-        <h3>${esc(th.title)}</h3>
-        <p class="intl-card__desc pretty">${esc(th.desc)}</p>
-        <ul style="display:flex;flex-direction:column;gap:6px;margin-top:6px;font-size:.94rem;">${items}</ul>
-        <div class="intl-actions" style="margin-top:14px;">
-          <a class="btn btn-sm btn-solid" href="./hanh-trinh-ven-bien.html?theme=${encodeURIComponent(th.key)}&amp;lang=${encodeURIComponent(dvKey(lang))}">${esc(u.coastOpen)} ${icon("arrow", 14)}</a>
-        </div>
-      </div>
-    </article>`;
-  }).join("");
-
-  root.innerHTML = `
-    <section class="intl-hero on-dark">
-      <img class="intl-hero__img" src="./images/final/vung-tau-sunset-desktop.webp" alt="" fetchpriority="high">
-      <div class="intl-hero__scrim" aria-hidden="true"></div>
-      <div class="wrap intl-hero__body">
-        <p class="eyebrow" style="color:rgba(255,255,255,.78);">${esc(u.vt)}</p>
-        <h1 class="intl-hero__title">${esc(u.coast)}</h1>
-        <p class="intl-hero__lead pretty">${esc(u.coastDesc)}</p>
-        <div class="intl-actions">
-          <a class="btn btn-seal" href="./hanh-trinh-ven-bien.html?lang=${encodeURIComponent(dvKey(lang))}">${esc(u.coastOpen)} ${icon("arrow", 15)}</a>
-        </div>
-      </div>
-    </section>
-    ${subnavHtml(state, lang, u)}
-    <section class="wrap intl-section">
-      <p class="text-ink-2" style="margin-bottom:20px;">${esc(u.noRoute)}</p>
-      <div class="intl-grid">${cardsHtml}</div>
-      <div class="intl-actions" style="margin-top:26px;">
-        <a class="btn btn-solid" href="${esc(routeUrl({ region: "vung-tau" }, lang))}">${esc(u.fullCoast)}</a>
-      </div>
-    </section>
-    ${creditsBlockHtml([], lang, u)}
   `;
 }
 
@@ -569,8 +493,6 @@ async function render() {
 
   if (state.placeId) {
     await renderDetail(root, state, lang, u);
-  } else if (state.view === "coastal") {
-    renderCoastalView(root, state, lang, u);
   } else if (state.view === "favorites" || state.regionId) {
     renderList(root, state, lang, u);
   } else if (state.view) {

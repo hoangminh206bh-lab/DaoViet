@@ -250,7 +250,7 @@ function renderPage() {
         body.innerHTML = `
           <p>${esc(tx(full.intro, full, lang))}</p>
           ${full.experiences?.[0] ? `<p style="margin-top:12px;border-left:2px solid var(--seal);padding-left:12px;color:var(--ink-2);">${esc(tx(full.experiences[0], full, lang))}</p>` : ""}
-          <dl style="margin-top:14px;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:.86rem;">
+          <dl style="margin-top:14px;display:grid;grid-template-columns:fit-content(5.6rem) 1fr;gap:6px 14px;font-size:.86rem;">
             <dt class="text-mute">${esc(t("duration"))}</dt>
             <dd>${esc(full.durationMin ? `${full.durationMin} ${t("min")}${full.durationEst ? ` (${t("estimate")})` : ""}` : t("na"))}</dd>
       ${ticketHoursHtml(full, lang)}

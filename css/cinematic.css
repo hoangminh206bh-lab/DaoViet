@@ -1519,9 +1519,8 @@ main:has(.photo-credits) ~ .site-footer { margin-top: 0; }
   background: var(--paper-card); border: 1px solid var(--line);
 }
 .intl-detail-figure img { width: 100%; height: auto; display: block; }
-.intl-detail-figure figcaption {
-  padding: 12px 16px; font-size: .84rem; color: var(--mute);
-  border-top: 1px solid var(--line);
+@media (max-width: 919px) {
+  .intl-detail-figure { order: -1; }
 }
 .intl-notice {
   margin-top: 24px; padding: 14px 18px; border-radius: 12px;
