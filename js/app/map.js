@@ -4,7 +4,7 @@ import {
   INTERESTS, MACROS, PLACES, esc, hasCoords, loadCoreData, matchPlace,
   googleMapsDirUrl, placeName, placeShort, regionById, regionName, thumb,
 } from "./data.js";
-import { VN_BOUNDS, addBaseMap } from "./basemap.js";
+import { VN_BOUNDS, addBaseMap, fitPins } from "./basemap.js";
 import { isReducedMotion, langStore } from "./store.js";
 import { favBtnHtml, hydrateImages, imgHtml, icon, initShell, keepFocus, regionOptions, showLoadError, t } from "./shell.js";
 
@@ -259,7 +259,7 @@ function updateMarkersAndList() {
     if (!state.region && !state.macro && !state.q && !state.interest) {
       map.fitBounds([[8.3, 102.2], [23.4, 114.8]], { paddingTopLeft: [24, 56], paddingBottomRight: [24, 24], animate: false });
     } else {
-      map.fitBounds(bounds, { padding: [36, 36], maxZoom: 12, animate: false });
+      fitPins(map, bounds, 12);
     }
   }
   syncLayers();

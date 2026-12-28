@@ -77,6 +77,23 @@ function decorate(map) {
   map.on("popupclose", () => frame.classList.remove("is-away"));
 }
 
+/** Chỉnh khung nhìn cho đủ các ghim, chừa chỗ cho dây treo mép trên; ghim nào rơi vào cảnh nhỏ ở góc hay nút phóng thì dời cả khung sang phải. */
+export function fitPins(map, points, maxZoom) {
+  const box = map.getContainer();
+  const small = box.clientWidth < 560;
+  const top = small ? 62 : 96;
+  const fit = (left) => map.fitBounds(points, { paddingTopLeft: [left, top], paddingBottomRight: [40, 34], maxZoom, animate: false });
+  fit(40);
+  // Cỡ cảnh nhỏ ở góc theo .map-frame__corner trong festive.css; không đo vì tệp đó có thể chưa tải xong
+  const bare = (document.documentElement.dataset.fest || "off") === "off" || (small && box.classList.contains("map-canvas"));
+  const w = bare ? 0 : small ? 84 : 200, h = w * 0.73;
+  const hidden = points.some((at) => {
+    const p = map.latLngToContainerPoint(at);
+    return (p.x < w + 16 && p.y > box.clientHeight - h - 16) || (p.x < 66 && p.y < 200);
+  });
+  if (hidden) fit(Math.max(74, w + 20));
+}
+
 /** regionsFrom: từ mức phóng nào thì hiện tên vùng (trang Bản đồ tự ghi tên vùng ở mức xa hơn). */
 export function addBaseMap(map, lang, { regionsFrom = 0 } = {}) {
   const L = window.L;

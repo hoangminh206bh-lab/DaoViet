@@ -299,7 +299,10 @@ test('Đầu trang và chân trang cùng màu ở cả ba chế độ', async (p
     await page.goto(BASE + 'kham-pha.html', { waitUntil: 'domcontentloaded' });
     await page.evaluate(([k, m]) => localStorage.setItem(k, JSON.stringify(m)), [P + 'fest', mode]);
     await open(page, 'kham-pha.html', '#ex-grid article');
+    // Đầu trang đổi màu dần lúc mới mở, đợi chuyển xong rồi mới so
+    await page.waitForFunction(() => !document.querySelector('.site-header').getAnimations().length);
     await page.waitForTimeout(600);
+    await page.waitForFunction(() => !document.querySelector('.site-header').getAnimations().length);
     const [head, foot] = await page.evaluate(() => ['.site-header', '.site-footer'].map((q) => getComputedStyle(document.querySelector(q)).backgroundColor));
     assert.equal(head, foot, mode);
   }

@@ -43,7 +43,6 @@ export const DICT = {
   "na": ["Chưa có thông tin chắc chắn", "Not confirmed yet", "暂无确切信息", "확실한 정보 없음", "確かな情報なし"],
   "other": ["Khác", "Other", "其他", "기타", "その他"],
   "region": ["Vùng", "Region", "地区", "지역", "地域"],
-  "region.all": ["Tất cả vùng", "All regions", "所有地区", "모든 지역", "全地域"],
   "search": ["Tìm kiếm", "Search", "搜索", "검색", "検索"],
   "min": ["phút", "min", "分钟", "분", "分"],
   "day": ["Ngày", "Day", "第", "일차", "日目"],

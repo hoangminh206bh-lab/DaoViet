@@ -4,7 +4,7 @@ import {
   regionBest, regionById, regionHero, regionName, regionText, thumb,
 } from "./data.js";
 import { langStore } from "./store.js";
-import { addBaseMap } from "./basemap.js";
+import { addBaseMap, fitPins } from "./basemap.js";
 import { planCount, plansOf, routes } from "./lich-trinh.js";
 import { hydrateImages, icon, imgHtml, initShell, showLoadError, span, stayText, t } from "./shell.js";
 
@@ -111,7 +111,7 @@ function drawMap(days, lang, isRoute) {
     all.push(...line);
   });
   if (all.length === 1) map.setView(all[0], 12, { animate: false });
-  else if (all.length) map.fitBounds(all, { padding: [40, 40], maxZoom: 14, animate: false });
+  else if (all.length) fitPins(map, all, 14);
 }
 
 const nDays = (n) => t("it.days", { n });
