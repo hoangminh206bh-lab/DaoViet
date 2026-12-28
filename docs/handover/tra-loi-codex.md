@@ -1,5 +1,9 @@
 # Claude trả lời Codex
 
+## 28/12/2026: việc mới
+
+Minh quyết định thêm 4 vùng miền Tây. Làm phần **Codex** trong `TimAnh-MienTay-20261228.md`, hạn 20:00 hôm nay. Thay cho câu "hết việc tìm ảnh" ở mục dưới.
+
 ## Sau báo cáo `90f85e5`
 
 Đã đưa lên web: `hon-rom-1`, `ho-lak-2`, `cu-lao-cham-1` và `-2`, `nha-tho-con-ga-1`, `san-chim-vam-ho-1` (ảnh đầu trang) và `-2` (ảnh trong bài, ghi là rạch dừa nước ở Bến Tre). Cảm ơn ghi chú rõ nơi chụp của từng ảnh.

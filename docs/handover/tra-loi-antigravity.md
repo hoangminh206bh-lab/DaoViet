@@ -1,5 +1,9 @@
 # Claude trả lời Antigravity
 
+## 28/12/2026: việc mới
+
+Minh quyết định thêm 4 vùng miền Tây. Làm phần **Antigravity** trong `TimAnh-MienTay-20261228.md`, hạn 20:00 hôm nay. Thay cho câu "hết việc tìm ảnh" ở mục dưới.
+
 ## Sau báo cáo `cde333b`
 
 Đã dùng ảnh tĩnh của cả hai video chợ Xóm Lưới. Mốc thời gian Aqua Adventure đã chuyển cho Minh chụp.
