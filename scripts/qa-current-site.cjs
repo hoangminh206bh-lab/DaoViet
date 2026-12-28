@@ -112,6 +112,21 @@ test('Đầu trang và chân trang cùng màu ở cả ba chế độ', async (p
   }
 });
 
+test('Chân trang xếp vùng đúng miền như dữ liệu', async (page) => {
+  await open(page, 'index.html', '.site-footer a[href*="vung-dat.html?r="]');
+  const cols = await page.evaluate(async () => {
+    const macro = Object.fromEntries((await (await fetch('./data/regions.json')).json()).map((r) => [r.id, r.macro]));
+    const groups = new Map();
+    document.querySelectorAll('.site-footer a[href*="vung-dat.html?r="]').forEach((a) => {
+      const box = a.closest('ul') || a.parentElement;
+      groups.set(box, [...(groups.get(box) || []), macro[new URL(a.href).searchParams.get('r')]]);
+    });
+    return [...groups.values()].map((g) => [...new Set(g)]);
+  });
+  assert.equal(cols.length, 4);
+  assert.ok(cols.every((c) => c.length === 1), JSON.stringify(cols));
+});
+
 test('Gợi ý điểm dừng đến từ nhiều vùng', async (page) => {
   await open(page, 'index.html', '.compass__results > div li a .text-mute');
   const regions = await page.locator('.compass__results > div li a .text-mute').allTextContents();

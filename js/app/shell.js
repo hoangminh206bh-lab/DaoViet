@@ -478,8 +478,8 @@ export function initShell(opts = {}) {
   const FOOT_REGIONS = {
     bac: ["ha-noi", "ha-long", "sa-pa", "ha-giang", "ninh-binh"],
     trung: ["da-nang", "hoi-an", "hue", "nha-trang", "da-lat"],
-    nam: ["tp-ho-chi-minh", "vung-tau", "con-dao", "tay-ninh", "dong-nai"],
-    tay: ["phu-quoc", "can-tho", "chau-doc", "ben-tre", "ca-mau"],
+    nam: ["tp-ho-chi-minh", "vung-tau", "phu-quoc", "con-dao", "tay-ninh"],
+    tay: ["can-tho", "chau-doc", "ben-tre", "ca-mau", "ha-tien"],
   };
   const renderFooter = () => {
     const lang = langStore.get();
