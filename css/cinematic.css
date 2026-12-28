@@ -935,6 +935,8 @@ html.reduce-motion .journey__sticky { position: relative; height: auto; }
 }
 .detail-bar__inner { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-block: 6px; }
 .detail-bar__region { text-decoration: none; }
+/* Tiếng Hàn chỉ xuống dòng ở khoảng trắng, không bẻ đôi từ */
+html[lang="ko"] body { word-break: keep-all; overflow-wrap: break-word; }
 .detail-bar__journey { font-size: .86rem; text-underline-offset: 4px; }
 .detail-bar__actions { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .detail-grid {
@@ -1547,6 +1549,18 @@ main:has(.photo-credits) ~ .site-footer { margin-top: 0; }
     transform: translateY(100%);
   }
   .qv-drawer.is-open { transform: translateY(0); }
+}
+@media (max-width: 479px) {
+  .detail-bar__region { gap: 4px; font-size: .8rem; text-align: left; }
+  .detail-bar__region svg { flex: none; }
+  .detail-bar__actions .icon-btn { min-width: 36px; padding: 0 6px; }
+  .detail-bar__actions .btn { padding-inline: 11px; font-size: .78rem; }
+}
+@media (max-width: 379px) {
+  .detail-bar__inner { gap: 4px; }
+  .detail-bar__region svg { display: none; }
+  .detail-bar__actions { gap: 0; }
+  .detail-bar__actions .btn { padding-inline: 10px; font-size: .75rem; }
 }
 @media (min-width: 1024px) and (max-width: 1440px) {
   /* Laptop 1280px / 1366px / 1440px balanced proportions */

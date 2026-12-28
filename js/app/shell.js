@@ -593,11 +593,12 @@ export function initShell(opts = {}) {
   favStore.subscribe(() => { renderHeader(); syncActionButtons(); });
   basketStore.subscribe(() => { renderHeader(); renderDock(); syncActionButtons(); });
   planStore.subscribe(() => { renderHeader(); });
+  // Chờ tải xong bản dịch rồi mới vẽ lại một lượt, để đầu trang và nội dung không lệch ngôn ngữ
   langStore.subscribe((lang) => {
-    renderHeader();
-    renderFooter();
-    renderDock();
     loadTexts(lang).then(() => {
+      if (langStore.get() !== lang) return;
+      renderHeader();
+      renderFooter();
       renderDock();
       if (onLangChange) onLangChange();
     });

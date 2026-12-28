@@ -90,7 +90,7 @@ test('Nơi đã xác nhận miễn phí không bị tính là chưa xác minh', 
   await open(page, 'chuyen-di.html?plan=xuanhuong', '#tr-apply-shared');
   await page.click('#tr-apply-shared');
   await page.waitForFunction(() => !/xác minh/i.test(document.getElementById('tr-total-meta').textContent));
-  await open(page, 'chuyen-di.html?plan=xuanhuong,langbiang', '#tr-apply-shared');
+  await open(page, 'chuyen-di.html?plan=xuanhuong,hang-en', '#tr-apply-shared');
   await page.click('#tr-apply-shared');
   await page.waitForFunction(() => /1 chưa xác minh/i.test(document.getElementById('tr-total-meta').textContent));
 });

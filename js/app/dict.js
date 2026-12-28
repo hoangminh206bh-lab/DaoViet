@@ -367,7 +367,7 @@ export const DICT = {
   "fest.at.dai-noi-hue": ["Đầu xuân mặc áo dài vào Đại Nội, đi chậm qua những dãy hành lang đỏ.", "Wear an ao dai in the new year and walk slowly along the red corridors.", "新春穿上奥黛走进皇城，慢慢穿过一道道红色长廊。", "새해에 아오자이를 입고 붉은 회랑을 천천히 걸어 보세요.", "新春にアオザイを着て、赤い回廊をゆっくり歩いてみてください。"],
   "fest.at.ho-hoan-kiem": ["Đêm giao thừa người ta ra bờ hồ đón năm mới, sáng mùng Một vào đền Ngọc Sơn.", "People gather by the lake on New Year's Eve, then visit Ngoc Son Temple in the morning.", "除夕夜人们聚在湖边迎新年，初一早上去玉山祠。", "섣달그믐 밤이면 호숫가에 모여 새해를 맞고, 설날 아침에는 응옥썬 사당을 찾습니다.", "大晦日の夜は湖畔で新年を迎え、元日の朝は玉山祠へお参りします。"],
   "fest.at.doi-che-moc-chau": ["Quanh Tết, mận nở trắng các bản gần đồi chè.", "Around Tet, plum trees bloom white in the villages near the tea hills.", "春节前后，茶山附近的村子里李花一片雪白。", "설 무렵이면 차밭 근처 마을마다 자두꽃이 하얗게 핍니다.", "テトの頃、茶畑近くの村はスモモの花で真っ白になります。"],
-  "hero.search.ph": ["Tìm địa danh, vùng đất (Hà Giang, Hội An, Đà Lạt…)", "Search a place or region", "搜索地点或地区（河江、会安、大叻…）", "장소·지역 검색 (하장, 호이안, 달랏…)", "スポット・地域を検索（ハザン、ホイアン、ダラット…）"],
+  "hero.search.ph": ["Tìm nơi muốn đến…", "Search a place or region", "搜索地点或地区…", "장소·지역 검색…", "スポット・地域を検索…"],
   "hero.search.go": ["Khám phá", "Explore", "探索", "탐색", "探す"],
   "hero.scenes": ["Chọn khung cảnh mở đầu", "Change the opening photo", "切换开场风景", "오프닝 장면 전환", "オープニング風景を切替"],
   "bento.k": ["Điểm dừng nổi bật", "Good places to start", "精选停靠点", "대표 명소", "注目のスポット"],
@@ -407,7 +407,7 @@ export const DICT = {
   "plan.saved.load": ["Mở","Open","打开","열기","開く"],
   "plan.clear.all": ["Làm mới lịch trình","Reset plan","清空行程","일정 초기화","旅程をリセット"],
   "quick.view": ["Xem nhanh","Quick view","快速预览","미리보기","クイック表示"],
-  "macro.all.opt": ["Tất cả miền: Bắc, Trung, Tây, Nam", "All of Vietnam", "全部区域", "전체 권역", "すべてのエリア"],
+  "macro.all.opt": ["Cả nước", "All of Vietnam", "全部区域", "전체 권역", "すべてのエリア"],
   // trang Liên hệ (5 ngôn ngữ)
   "ct.kicker": ["Kết nối với Dạo Việt","Get in touch","联系 Dạo Việt","Dạo Việt에 문의하기","Dạo Việt へのお問い合わせ"],
   "ct.title": ["Liên hệ với Dạo Việt","Contact Dạo Việt","联系 Dạo Việt","Dạo Việt 문의하기","お問い合わせ"],
