@@ -504,7 +504,6 @@ export function initShell(opts = {}) {
           <a href="./hanh-trinh-ven-bien.html">${esc(t("nav.coastal"))}</a>
           <a href="./international.html">${esc(t("nav.intl"))}</a>
           <a href="./ghi-cong.html">${esc(t("nav.credits"))}</a>
-          <a href="https://github.com/hoangminh206bh-lab/DaoViet" target="_blank" rel="noreferrer">GitHub ↗</a>
         </nav>
       </div>
       <div class="site-footer__bottom">

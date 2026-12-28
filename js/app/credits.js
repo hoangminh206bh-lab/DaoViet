@@ -56,7 +56,7 @@ function renderPage() {
     <section class="wrap" style="padding-top:32px;display:flex;flex-direction:column;gap:24px;">
       <div class="planner-day" style="margin:0;">
         <ul style="list-style:disc;padding-left:20px;display:flex;flex-direction:column;gap:10px;font-size:.95rem;color:var(--ink-2);">
-          <li>${esc(t("cr.d1"))} <strong>Dạo Việt</strong> (<a href="https://github.com/hoangminh206bh-lab/DaoViet" target="_blank" rel="noreferrer">GitHub ↗</a>).</li>
+          <li>${esc(t("cr.d1"))} <strong>Dạo Việt</strong>.</li>
           <li>${esc(t("cr.d2", { p: PLACES.length }))}</li>
           <li>${esc(t("cr.d3"))} <a href="https://commons.wikimedia.org/" target="_blank" rel="noreferrer">Wikimedia Commons</a>.</li>
           <li>${esc(t("cr.d4"))} <a href="https://www.esri.com/" target="_blank" rel="noreferrer">Esri</a> (World Terrain / World Street Map) + <a href="https://leafletjs.com/" target="_blank" rel="noreferrer">Leaflet</a>.</li>
