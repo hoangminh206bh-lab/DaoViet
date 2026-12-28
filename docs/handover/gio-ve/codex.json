@@ -947,5 +947,70 @@
     "nguon": "https://yokdonnationalpark.vn/bang-gia-dich-vu.html",
     "trich": "Mở cửa 7 giờ – 21 giờ hằng ngày\nXem bảng giá dịch vụ của Du lịch Yok Don (cập nhật từ tháng 01/2025) file mềm tại Link\n[https://yokdonnationalpark.vn/CMS/Content/YokDon/Tours/YDNP%20tourism%20service%20price%20Ver%202/YDNP%20gi%C3%A1%20d%E1%BB%8Bch%20v%E1%BB%A5%202025%201%20(3).jpg] VÉ 60.000/NGÀY/KHÁCH Đã bao gồm bảo hiểm\nVÉ HỌC SINH / SINH VIÊN 20.000/NGÀY/KHÁCH Đã bao gồm bảo hiểm\nVÉ TRẺ EM 10.000/NGÀY/KHÁCH Đã bao gồm bảo hiểm",
     "ngayNguon": "2025-01"
+  },
+  {
+    "id": "bau-trang",
+    "kieu": "tu-do",
+    "gioMo": null,
+    "gioDong": null,
+    "nghi": null,
+    "ve": 0,
+    "veTreEm": null,
+    "ghiChu": "Trượt cát và các dịch vụ tính riêng.",
+    "nguon": "https://mia.vn/cam-nang-du-lich/bau-trang-bau-sen-tieu-sa-mac-giua-long-mui-ne-7322",
+    "trich": "Bàu Trắng hiện không thu phí vào cổng, du khách chỉ phát sinh chi phí cho các hoạt động trải nghiệm tại chỗ như:\nThuê ván trượt cát khoảng 15.000 đến 20.000 VNĐ cho 30 đến 60 phút",
+    "ngayNguon": "2026-08"
+  },
+  {
+    "id": "suoi-tien-mui-ne",
+    "kieu": "co-cong",
+    "gioMo": null,
+    "gioDong": null,
+    "nghi": null,
+    "ve": 15000,
+    "veTreEm": 6000,
+    "ghiChu": null,
+    "nguon": "https://vinwonders.com/vi/wonderpedia/news/suoi-tien-mui-ne/",
+    "trich": "Vì vậy, khu du lịch có thu vé vào tham quan, nhưng cũng rất phải chăng, chỉ 15.000 VNĐ đối với người lớn và 6.000 VNĐ đối với trẻ em.",
+    "ngayNguon": "2025-07"
+  },
+  {
+    "id": "lang-chai-mui-ne",
+    "kieu": "tu-do",
+    "gioMo": null,
+    "gioDong": null,
+    "nghi": null,
+    "ve": null,
+    "veTreEm": null,
+    "ghiChu": null,
+    "nguon": null,
+    "trich": null,
+    "ngayNguon": null
+  },
+  {
+    "id": "doi-hong-mui-ne",
+    "kieu": "tu-do",
+    "gioMo": "00:00",
+    "gioDong": "24:00",
+    "nghi": null,
+    "ve": 0,
+    "veTreEm": null,
+    "ghiChu": null,
+    "nguon": "https://mia.vn/cam-nang-du-lich/doi-cat-hong-mui-ne-20822",
+    "trich": "Một điểm cộng rất lớn là khu vực Đồi Cát Hồng mở cửa tự do 24/24 và hoàn toàn miễn phí vé vào cổng.",
+    "ngayNguon": "2026-06"
+  },
+  {
+    "id": "hon-rom",
+    "kieu": "tu-do",
+    "gioMo": null,
+    "gioDong": null,
+    "nghi": null,
+    "ve": null,
+    "veTreEm": null,
+    "ghiChu": null,
+    "nguon": null,
+    "trich": null,
+    "ngayNguon": null
   }
 ]
