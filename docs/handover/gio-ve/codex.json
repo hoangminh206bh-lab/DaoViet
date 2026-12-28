@@ -429,6 +429,58 @@
     "ngayNguon": "2026-09"
   },
   {
+    "id": "cho-dong-ba",
+    "kieu": "co-cong",
+    "gioMo": "05:00",
+    "gioDong": "19:00",
+    "nghi": null,
+    "ve": null,
+    "veTreEm": null,
+    "ghiChu": "Lễ Tết có thể đóng muộn hơn.",
+    "nguon": "https://vinwonders.com/vi/wonderpedia/news/co-gi-ben-trong-cho-dong-ba-hue/",
+    "trich": "Giờ mở cửa chợ Đông Ba là từ 5:00 sáng đến khoảng 19:00 tối. Riêng các ngày Lễ Tết, chợ sẽ đóng cửa muộn hơn một chút để phục vụ nhu cầu mua sắm của mọi người.",
+    "ngayNguon": "2025-07"
+  },
+  {
+    "id": "cau-ngoi-thanh-toan",
+    "kieu": "tu-do",
+    "gioMo": null,
+    "gioDong": null,
+    "nghi": null,
+    "ve": null,
+    "veTreEm": null,
+    "ghiChu": null,
+    "nguon": null,
+    "trich": null,
+    "ngayNguon": null
+  },
+  {
+    "id": "lang-co",
+    "kieu": "tu-do",
+    "gioMo": null,
+    "gioDong": null,
+    "nghi": null,
+    "ve": 0,
+    "veTreEm": null,
+    "ghiChu": "Áp dụng cho bãi biển công cộng.",
+    "nguon": "https://mia.vn/cam-nang-du-lich/bai-bien-lang-co-19423",
+    "trich": "Vé vào cổng: Bãi biển Lăng Cô là bãi biển công cộng nên không thu phí vào cổng. Du khách có thể thoải mái tắm biển, dạo cát và chụp ảnh mà không mất thêm chi phí.",
+    "ngayNguon": "2025-10"
+  },
+  {
+    "id": "vuon-quoc-gia-bach-ma",
+    "kieu": "co-cong",
+    "gioMo": null,
+    "gioDong": null,
+    "nghi": null,
+    "ve": 60000,
+    "veTreEm": 20000,
+    "ghiChu": "Vé xe trung chuyển tính riêng.",
+    "nguon": "https://vinwonders.com/vi/wonderpedia/news/vuon-quoc-gia-bach-ma-hue/",
+    "trich": "Giá vé vào cổng:\nNgười lớn: 60.000 VNĐ/vé\nTrẻ em, học sinh, sinh viên, người cao tuổi: 20.000 VNĐ/vé\n[2025-05 · https://sinhtour.vn/nui-bach-ma/] 08:00: Đến cổng Vườn quốc gia, mua vé (giá vé người lớn 60.000đ, trẻ em 20.000đ), gửi xe và mua vé xe trung chuyển lên đỉnh (không được tự lái).",
+    "ngayNguon": "2025-12"
+  },
+  {
     "id": "dong-thien-duong",
     "kieu": "co-cong",
     "gioMo": "07:00",
