@@ -700,5 +700,70 @@
     "nguon": "https://vinwonders.com/vi/wonderpedia/news/hon-kho-quy-nhon/",
     "trich": "Giá thuê tàu tham quan đảo: Khoảng 100.000 – 1.200.000 VNĐ\nGiá thuê thuyền đánh cá của ngư dân: Khoảng 200.000 – 300.000 VNĐ\nGiá vé Hòn Khô Quy Nhơn: Miễn phí",
     "ngayNguon": "2025-07"
+  },
+  {
+    "id": "ganh-da-dia",
+    "kieu": "co-cong",
+    "gioMo": null,
+    "gioDong": null,
+    "nghi": null,
+    "ve": 40000,
+    "veTreEm": 0,
+    "ghiChu": null,
+    "nguon": "https://mia.vn/cam-nang-du-lich/review-ghenh-da-dia-phu-yen-va-nhung-trai-nghiem-thu-vi-2778",
+    "trich": "Để vào tham quan vẻ đẹp của ghềnh đá, du khách sẽ cần mua vé, giá vé là 40.000 đồng/lượt, trong đó trẻ em, người từ 80 tuổi trở lên, người khuyết tật đặc biệt và người có công với cách mạng được miễn phí tham quan.\n[2025-06 · https://vinpearl.com/vi/ganh-da-dia-phu-yen] Giá vé tham quan Gành Đá Đĩa: 40.000 VNĐ/người (đã bao gồm phí bảo hiểm).\nMiễn phí vé tham quan dành cho: Trẻ em; Người cao tuổi trên 80 tuổi; Người khuyết tật nặng; Người có công với cách mạng.",
+    "ngayNguon": "2026-06"
+  },
+  {
+    "id": "mui-dien",
+    "kieu": "co-cong",
+    "gioMo": null,
+    "gioDong": null,
+    "nghi": null,
+    "ve": 20000,
+    "veTreEm": null,
+    "ghiChu": "Vé tham quan hải đăng tính riêng.",
+    "nguon": "https://vinwonders.com/vi/wonderpedia/news/mui-dien-phu-yen/",
+    "trich": "Vé tham quan Mũi Điện Phú Yên 20.000 VNĐ/người\nPhí gửi xe 5.000 VNĐ/xe\nPhí tham quan ngọn hải đăng Mũi Đại Lãnh 10.000 VNĐ/người\n[2025-06 · https://vinpearl.com/vi/mui-dien-phu-yen] Giá vé Mũi Điện Phú Yên: 30.000 VNĐ/người\nGiá vé tham quan ngọn hải đăng: 20.000 VNĐ/người",
+    "ngayNguon": "2025-12"
+  },
+  {
+    "id": "bai-xep",
+    "kieu": "co-cong",
+    "gioMo": null,
+    "gioDong": null,
+    "nghi": null,
+    "ve": null,
+    "veTreEm": null,
+    "ghiChu": "Có thông báo ngừng đón khách. Kiểm tra trước khi đi.",
+    "nguon": "https://vinwonders.com/vi/wonderpedia/news/bai-xep-phu-yen/",
+    "trich": "Với mức giá vé vào chỉ 20.000 VNĐ/người và thời gian hoạt động từ 7:00 – 18:00, bạn có thể tham quan và tận hưởng cảnh quan thiên nhiên tuyệt vời.\n[2025-06 · https://vinpearl.com/vi/bai-xep-phu-yen] Khu du lịch Bãi Xép Phú Yên nằm trong phim “Tôi thấy hoa vàng trên cỏ xanh” đã ngừng đón khách từ 30/9/2024.",
+    "ngayNguon": "2025-07"
+  },
+  {
+    "id": "thap-nhan",
+    "kieu": "co-cong",
+    "gioMo": "06:30",
+    "gioDong": "23:00",
+    "nghi": null,
+    "ve": 0,
+    "veTreEm": null,
+    "ghiChu": null,
+    "nguon": "https://vinwonders.com/vi/wonderpedia/news/thap-nhan-phu-yen/",
+    "trich": "Giờ mở cửa: Tháp Nhạn Phú Yên không mở cửa cả ngày mà chỉ mở từ 6h30 – 23h.\nGiá vé: Miễn phí",
+    "ngayNguon": "2025-12"
+  },
+  {
+    "id": "dam-o-loan",
+    "kieu": "tu-do",
+    "gioMo": null,
+    "gioDong": null,
+    "nghi": null,
+    "ve": null,
+    "veTreEm": null,
+    "ghiChu": null,
+    "nguon": null,
+    "trich": null,
+    "ngayNguon": null
   }
 ]
