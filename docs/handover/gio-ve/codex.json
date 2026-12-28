@@ -622,5 +622,83 @@
     "nguon": "https://oxalisadventure.com/vi/tour/kham-pha-hang-en/",
     "trich": "Chi phí đi tour khám phá Hang Én là 9,500,000 VND (US$358) cho mỗi khách.\nGiá tour này đã bao gồm thuế VAT, phí tham quan và phí dịch vụ môi trường rừng, phí quản lý và các khoản khác của vườn quốc gia.",
     "ngayNguon": "2024-10"
+  },
+  {
+    "id": "eo-gio",
+    "kieu": "co-cong",
+    "gioMo": null,
+    "gioDong": null,
+    "nghi": null,
+    "ve": 50000,
+    "veTreEm": null,
+    "ghiChu": "Địa phương đề nghị hoãn tăng giá. Hỏi lại trước chuyến.",
+    "nguon": "https://crystalbay.com/62-chua-kip-nang-cap-dich-vu-gia-ve-eo-gio-da-tang-vot-127-n65106.html",
+    "trich": "Theo Znews, ngày 19/6, UBND phường Quy Nhơn Đông (tỉnh Gia Lai) đã báo cáo UBND tỉnh Gia Lai về việc điều chỉnh giá vé tham quan tại Khu du lịch Eo Gió. Theo đó, từ ngày 15/6, giá vé được tăng từ 22.000 đồng/lượt lên 50.000 đồng/lượt, tương đương mức tăng hơn 127%.\nTừ đó, UBND phường Quy Nhơn Đông đề nghị UBND tỉnh Gia Lai tạm thời chưa áp dụng mức giá vé 50.000 đồng/lượt, chờ đến khi đơn vị khai thác hoàn thiện các hạng mục hạ tầng, cảnh quan, sản phẩm và dịch vụ du lịch theo phương án đã cam kết.\n[2024-01 · https://vinpearl.com/vi/cam-nang-du-lich-eo-gio-quy-nhon] Giá vé: 25.000 VNĐ/người, trẻ em dưới 0.9m miễn phí vé",
+    "ngayNguon": "2026-06"
+  },
+  {
+    "id": "ky-co",
+    "kieu": "co-cong",
+    "gioMo": null,
+    "gioDong": null,
+    "nghi": null,
+    "ve": 100000,
+    "veTreEm": 50000,
+    "ghiChu": null,
+    "nguon": "https://vinwonders.com/vi/wonderpedia/news/ky-co-quy-nhon/",
+    "trich": "Bãi biển Kỳ Co 100.000 VNĐ/người\n[2024-12 · https://vinpearl.com/vi/ky-co-quy-nhon-kinh-nghiem-vui-choi-an-uong-chi-tiet] Giá vé vào khu du lịch Kỳ Co Quy Nhơn như sau:\nNgười lớn: 100.000 VNĐ/người\nTrẻ em: 50.000 VNĐ/người",
+    "ngayNguon": "2025-12"
+  },
+  {
+    "id": "ghenh-rang-tien-sa",
+    "kieu": "co-cong",
+    "gioMo": null,
+    "gioDong": null,
+    "nghi": null,
+    "ve": 0,
+    "veTreEm": null,
+    "ghiChu": "Vé thăm mộ Hàn Mặc Tử tính riêng.",
+    "nguon": "https://vinwonders.com/vi/wonderpedia/news/ghenh-rang-tien-sa/",
+    "trich": "Giá vé tham quan: miễn phí\nGiá vé vào thăm khu mộ Hàn Mặc Tử: 10.000 VNĐ/người",
+    "ngayNguon": "2025-07"
+  },
+  {
+    "id": "thap-doi-quy-nhon",
+    "kieu": "co-cong",
+    "gioMo": "07:00",
+    "gioDong": "17:00",
+    "nghi": null,
+    "ve": 20000,
+    "veTreEm": 0,
+    "ghiChu": "Nghỉ 11h30–13h30. Dưới 6 tuổi miễn phí.",
+    "nguon": "https://mia.vn/cam-nang-du-lich/thap-doi-quy-nhon-binh-dinh-18006",
+    "trich": "Giờ mở cửa: 7h00 – 11h30 | 13h30 – 17h00 (tất cả các ngày trong tuần).\nGiá vé: khoảng 20.000 đồng/người. Trẻ em dưới 6 tuổi và người khuyết tật được miễn phí, học sinh – sinh viên có giảm giá.\n[2024-07 · https://vinpearl.com/vi/thap-doi-quy-nhon] Thời gian mở cửa: 7:00 - 18:00 (tất cả các ngày trong tuần)\nGiá vé tham khảo: 20.000 VNĐ/ lần/ người\nTrẻ em dưới 6 tuổi, thương binh, bệnh binh, người khuyết tật: miễn phí\nTrẻ em từ 6 - 15 tuổi, đối tượng học sinh, sinh viên đi tham quan, nghiên cứu, học tập theo hình thức có tổ chức tại di tích (có giấy nhận của nhà trường): giảm 50% giá vé",
+    "ngayNguon": "2025-08"
+  },
+  {
+    "id": "thap-banh-it",
+    "kieu": "co-cong",
+    "gioMo": "07:00",
+    "gioDong": "19:00",
+    "nghi": null,
+    "ve": 15000,
+    "veTreEm": null,
+    "ghiChu": null,
+    "nguon": "https://mia.vn/cam-nang-du-lich/thap-banh-it-net-dep-in-dam-dau-an-champa-co-giua-long-binh-dinh-11791",
+    "trich": "Giờ mở cửa: 07h00 - 19h00\nGiá vé vào cổng (cập nhật năm 2025): 15.000 VND/ người\n[2025-07 · https://vinwonders.com/vi/wonderpedia/news/thap-banh-it-binh-dinh/] Giờ mở cửa: 7:00 – 18:00 hằng ngày\nGiá vé tham quan: 15.000 VNĐ/người",
+    "ngayNguon": "2025-08"
+  },
+  {
+    "id": "hon-kho",
+    "kieu": "tu-do",
+    "gioMo": null,
+    "gioDong": null,
+    "nghi": null,
+    "ve": 0,
+    "veTreEm": null,
+    "ghiChu": "Tiền tàu tính riêng.",
+    "nguon": "https://vinwonders.com/vi/wonderpedia/news/hon-kho-quy-nhon/",
+    "trich": "Giá thuê tàu tham quan đảo: Khoảng 100.000 – 1.200.000 VNĐ\nGiá thuê thuyền đánh cá của ngư dân: Khoảng 200.000 – 300.000 VNĐ\nGiá vé Hòn Khô Quy Nhơn: Miễn phí",
+    "ngayNguon": "2025-07"
   }
 ]
