@@ -2943,6 +2943,8 @@ export default {
 "Trong động có chùa, mặc kín đáo; bậc đá có chỗ trơn. Vé khoảng 20.000 đồng, giá có thể đổi.": "안에 사원이 있으니 단정하게 입으세요. 미끄러운 계단도 있습니다. 입장료는 약 20,000동이며 바뀔 수 있습니다.",
 "Khối đá Thạch Động nhô lên cuối dãy núi xanh ở Hà Tiên, trước mặt là ruộng nước và hàng thốt nốt": "하띠엔의 푸른 산줄기 끝에 솟은 탁동 바위, 앞에는 물 댄 논과 팔미라야자",
 "Thạch Động nhìn từ cánh đồng, tháng 6 năm 2021.": "들판에서 바라본 탁동, 2021년 6월.",
+"Khối đá vôi Thạch Động nhìn từ chân núi, cây và dây leo xanh phủ kín vách đá": "산기슭에서 올려다본 탁동 석회암 바위, 나무와 덩굴이 절벽을 뒤덮고 있다",
+"Khối đá nhìn từ chân núi.": "아래에서 올려다본 바위.",
 // Biển Mũi Nai = 무이나이 해변
 "Bãi biển gần Hà Tiên, nằm quanh một mũi đất nhô ra vịnh Thái Lan trông như đầu con nai. Bãi thoai thoải, sóng nhỏ, hàng dừa mọc sát bờ.": "하띠엔 가까이에 있는 해변으로, 사슴 머리처럼 생겼다는 곶을 감싸고 있습니다. 경사가 완만하고 파도가 잔잔하며 야자수가 물가까지 자랍니다.",
 "Nước ở đây không xanh trong như Phú Quốc, nhưng bãi cạn và êm nên con nít tắm cũng dễ trông. Chiều người ta trải chiếu dưới hàng dừa, kêu đĩa ghẹ luộc, ngồi chờ mặt trời lặn thẳng xuống biển. Tối gió mát, biển thưa người. Cặp đôi hay cả nhà ghé một buổi chiều là vừa.": "물이 푸꾸옥처럼 맑지는 않지만 얕고 잔잔해서 아이들이 놀기에도 마음이 놓입니다. 오후면 사람들이 야자수 아래 돗자리를 펴고 삶은 꽃게를 시켜 해가 바다로 곧장 지기를 기다립니다. 밤에는 바람이 시원하고 한적합니다. 연인이든 가족이든 오후 한나절이면 알맞습니다.",
@@ -2994,6 +2996,17 @@ export default {
 "Chỉ một phần khu điện gió mở cho khách; giá vé các nơi ghi khác nhau, hỏi tại cổng.": "일부 구역만 개방됩니다. 안내된 요금이 서로 다르니 입구에서 확인하세요.",
 "Hàng trụ điện gió đứng giữa biển Bạc Liêu lúc hoàng hôn, cầu dẫn dài chạy ngang mặt nước": "해 질 녘 박리에우 바다에 선 풍력기들, 물 위를 가로지르는 긴 다리",
 "Hoàng hôn sau hàng trụ gió, tháng 12 năm 2015.": "풍력기 뒤로 지는 해, 2015년 12월.",
+"Cây cầu dài chạy thẳng ra biển Bạc Liêu, hàng trụ điện gió trải suốt đường chân trời trong nắng chiều": "박리에우 바다로 곧게 뻗은 긴 다리, 늦은 햇살 속 수평선을 따라 늘어선 풍력기",
+"Cầu dẫn ra giữa hàng trụ gió.": "풍력기 사이로 이어지는 다리.",
+// Nhà Công tử Bạc Liêu = 박리에우 도련님의 집
+"Ngôi biệt thự kiểu Pháp trên đường Điện Biên Phủ, bên bờ sông ở trung tâm Bạc Liêu.": "박리에우 시내 강가의 디엔비엔푸 거리에 있는 프랑스식 저택입니다.",
+"Ngôi biệt thự kiểu Pháp trên đường Điện Biên Phủ, bên bờ sông ở trung tâm Bạc Liêu. Chủ nhà là ông hội đồng Trần Trinh Trạch, cha của Trần Trinh Huy, người được gọi là Công tử Bạc Liêu.": "박리에우 시내 강가의 디엔비엔푸 거리에 있는 프랑스식 저택입니다. 집주인은 대지주 쩐찐짝으로, “박리에우 도련님”이라 불린 쩐찐후이의 아버지입니다.",
+"Người ta vẫn kể chuyện cậu Ba Huy đốt tiền nấu chè để lấy lòng người đẹp. Thật tới đâu thì chẳng ai chắc, nhưng bước vào nhà là tin cậu giàu thật: cầu thang rộng, gạch hoa, đồ gỗ khảm xà cừ, phòng nào cũng cao và mát. Đi cùng bạn bè rồi nghe người thuyết minh kể chuyện là vui nhất.": "사람들은 지금도 도련님이 미인의 마음을 얻으려고 지폐를 태워 단팥죽을 끓였다고 이야기합니다. 어디까지 사실인지는 아무도 모르지만, 집에 들어서면 정말 부자였구나 싶습니다. 넓은 계단, 무늬 타일, 자개 가구, 높고 시원한 방들. 친구들과 함께 해설을 들으며 둘러보면 가장 재미있습니다.",
+"Đi theo thuyết minh, nhiều chuyện trong nhà không ghi trên bảng.": "해설을 따라가세요. 안내판에 없는 이야기가 많습니다.",
+"Tối ra quảng trường Hùng Vương xem nhà hát hình ba chiếc nón lá.": "저녁에는 흥브엉 광장에서 원뿔 모자 세 개를 닮은 극장을 보세요.",
+"Vé khoảng 45.000 đồng người lớn, 20.000 đồng trẻ em, giá có thể đổi.": "입장료는 어른 약 45,000동, 어린이 약 20,000동이며 바뀔 수 있습니다.",
+"Nhà Công tử Bạc Liêu hai tầng màu vàng kem, cửa lá sách xanh, cổng sắt mở vào sân vườn": "파란 덧창이 달린 크림색 2층 저택, 정원으로 열린 철문",
+"Mặt trước ngôi nhà trên đường Điện Biên Phủ.": "디엔비엔푸 거리에서 본 저택 정면.",
 
 // ========== Phú Quốc = 푸꾸옥 ==========
 "Đảo ngọc, nước biển trong và hoàng hôn dài": "맑은 바다와 긴 노을이 반기는 진주의 섬",

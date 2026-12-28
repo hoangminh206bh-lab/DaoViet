@@ -2943,6 +2943,8 @@ export default {
 "Trong động có chùa, mặc kín đáo; bậc đá có chỗ trơn. Vé khoảng 20.000 đồng, giá có thể đổi.": "洞内有寺庙，衣着请得体；部分石阶湿滑。门票约20,000越南盾，可能变动。",
 "Khối đá Thạch Động nhô lên cuối dãy núi xanh ở Hà Tiên, trước mặt là ruộng nước và hàng thốt nốt": "河仙的石洞山岩耸立在绿色山脊尽头，前面是水田和糖棕树",
 "Thạch Động nhìn từ cánh đồng, tháng 6 năm 2021.": "从田野望石洞，2021年6月。",
+"Khối đá vôi Thạch Động nhìn từ chân núi, cây và dây leo xanh phủ kín vách đá": "从山脚仰望石洞石灰岩山，树木和藤蔓爬满岩壁",
+"Khối đá nhìn từ chân núi.": "从山脚看石山。",
 // Biển Mũi Nai = 鹿角海滩
 "Bãi biển gần Hà Tiên, nằm quanh một mũi đất nhô ra vịnh Thái Lan trông như đầu con nai. Bãi thoai thoải, sóng nhỏ, hàng dừa mọc sát bờ.": "河仙附近的海滩，环绕着一处伸入泰国湾、形似鹿头的岬角。沙滩平缓，浪小，椰树就长在岸边。",
 "Nước ở đây không xanh trong như Phú Quốc, nhưng bãi cạn và êm nên con nít tắm cũng dễ trông. Chiều người ta trải chiếu dưới hàng dừa, kêu đĩa ghẹ luộc, ngồi chờ mặt trời lặn thẳng xuống biển. Tối gió mát, biển thưa người. Cặp đôi hay cả nhà ghé một buổi chiều là vừa.": "这里的水不像富国岛那样清澈，但又浅又平静，孩子下水也容易照看。下午人们在椰树下铺开席子，点一盘水煮花蟹，等太阳直直落进海里。晚上海风凉爽，人也少。情侣或一家人来一个下午正好。",
@@ -2994,6 +2996,17 @@ export default {
 "Chỉ một phần khu điện gió mở cho khách; giá vé các nơi ghi khác nhau, hỏi tại cổng.": "只有部分区域对游客开放；各处标价不同，请在门口询问。",
 "Hàng trụ điện gió đứng giữa biển Bạc Liêu lúc hoàng hôn, cầu dẫn dài chạy ngang mặt nước": "日落时薄辽海上的风车，长长的栈桥横过水面",
 "Hoàng hôn sau hàng trụ gió, tháng 12 năm 2015.": "风车背后的日落，2015年12月。",
+"Cây cầu dài chạy thẳng ra biển Bạc Liêu, hàng trụ điện gió trải suốt đường chân trời trong nắng chiều": "长长的栈桥笔直伸向薄辽海面，夕阳下风车排满地平线",
+"Cầu dẫn ra giữa hàng trụ gió.": "通向风车之间的栈桥。",
+// Nhà Công tử Bạc Liêu = 薄辽公子故居
+"Ngôi biệt thự kiểu Pháp trên đường Điện Biên Phủ, bên bờ sông ở trung tâm Bạc Liêu.": "这座法式别墅位于薄辽市中心河边的奠边府街。",
+"Ngôi biệt thự kiểu Pháp trên đường Điện Biên Phủ, bên bờ sông ở trung tâm Bạc Liêu. Chủ nhà là ông hội đồng Trần Trinh Trạch, cha của Trần Trinh Huy, người được gọi là Công tử Bạc Liêu.": "这座法式别墅位于薄辽市中心河边的奠边府街。主人是大地主陈贞泽，他的儿子陈贞辉就是人们所说的\"薄辽公子\"。",
+"Người ta vẫn kể chuyện cậu Ba Huy đốt tiền nấu chè để lấy lòng người đẹp. Thật tới đâu thì chẳng ai chắc, nhưng bước vào nhà là tin cậu giàu thật: cầu thang rộng, gạch hoa, đồ gỗ khảm xà cừ, phòng nào cũng cao và mát. Đi cùng bạn bè rồi nghe người thuyết minh kể chuyện là vui nhất.": "人们至今还在讲三少爷烧钞票煮甜汤讨美人欢心的故事。有几分真没人说得准，但走进屋里，你就相信他真有钱：宽大的楼梯、花砖、螺钿家具，每个房间都又高又凉。和朋友一起来，听讲解员讲故事最有意思。",
+"Đi theo thuyết minh, nhiều chuyện trong nhà không ghi trên bảng.": "跟着讲解走，很多故事牌子上没有写。",
+"Tối ra quảng trường Hùng Vương xem nhà hát hình ba chiếc nón lá.": "晚上去雄王广场，看形如三顶斗笠的剧院。",
+"Vé khoảng 45.000 đồng người lớn, 20.000 đồng trẻ em, giá có thể đổi.": "门票约成人45,000、儿童20,000越南盾，可能变动。",
+"Nhà Công tử Bạc Liêu hai tầng màu vàng kem, cửa lá sách xanh, cổng sắt mở vào sân vườn": "两层米黄色的薄辽公子故居，蓝色百叶窗，铁门通向庭院",
+"Mặt trước ngôi nhà trên đường Điện Biên Phủ.": "奠边府街上的故居正面。",
 
 // ========== Phú Quốc = 富国岛 ==========
 "Đảo ngọc, nước biển trong và hoàng hôn dài": "珍珠岛、澄澈海水与绵长日落",

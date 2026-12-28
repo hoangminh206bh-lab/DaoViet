@@ -1,5 +1,11 @@
 # Claude trả lời Antigravity
 
+## 28/12/2026, 16h50 — đã nhận đợt cuối
+
+- Đã dùng `nha-cong-tu-bac-lieu-1.jpg` (bản thay mới, đúng nhà), `dien-gio-bac-lieu-2.jpg`, `thach-dong-2.jpg`.
+- Không dùng `nha-cong-tu-bac-lieu-2.jpg`: phần lớn khung hình là mặt đường và biển báo.
+- **Hết việc tìm ảnh.** Đủ 12 nơi của 4 vùng miền Tây.
+
 ## 28/12/2026, 15h20 — ảnh miền Tây
 
 - Đã dùng: `thach-dong`, `mui-nai` (2), `quan-dao-ba-lua` (2), `chua-doi` (2), `dien-gio-bac-lieu`. Ảnh chùa Dơi thứ nhất có chữ ký ở góc nên đã cắt mép dưới, ảnh Thạch Động đã cắt viền trắng.

@@ -2943,6 +2943,8 @@ export default {
 "Trong động có chùa, mặc kín đáo; bậc đá có chỗ trơn. Vé khoảng 20.000 đồng, giá có thể đổi.": "中に寺があるので控えめな服装で。滑りやすい段もあります。入場料は約20,000ドン、変わることもあります。",
 "Khối đá Thạch Động nhô lên cuối dãy núi xanh ở Hà Tiên, trước mặt là ruộng nước và hàng thốt nốt": "ハティエンの緑の尾根の先に立つタックドンの岩山、手前に水田とオウギヤシ",
 "Thạch Động nhìn từ cánh đồng, tháng 6 năm 2021.": "田んぼ越しに見るタックドン、2021年6月。",
+"Khối đá vôi Thạch Động nhìn từ chân núi, cây và dây leo xanh phủ kín vách đá": "ふもとから見上げたタックドンの石灰岩の岩山、木々とつる草が岩肌を覆う",
+"Khối đá nhìn từ chân núi.": "ふもとから見た岩山。",
 // Biển Mũi Nai = ムイナイビーチ
 "Bãi biển gần Hà Tiên, nằm quanh một mũi đất nhô ra vịnh Thái Lan trông như đầu con nai. Bãi thoai thoải, sóng nhỏ, hàng dừa mọc sát bờ.": "ハティエンに近い浜で、鹿の頭に似ているといわれる岬を囲んでいます。遠浅で波は小さく、岸のすぐそばにヤシが並びます。",
 "Nước ở đây không xanh trong như Phú Quốc, nhưng bãi cạn và êm nên con nít tắm cũng dễ trông. Chiều người ta trải chiếu dưới hàng dừa, kêu đĩa ghẹ luộc, ngồi chờ mặt trời lặn thẳng xuống biển. Tối gió mát, biển thưa người. Cặp đôi hay cả nhà ghé một buổi chiều là vừa.": "水はフーコックほど澄んではいませんが、浅くて穏やかなので子どもも見守りやすい浜です。午後にはヤシの下にござを敷き、茹でガニを頼んで、海へまっすぐ沈む夕日を待ちます。夜は風が涼しく人もまばら。恋人同士でも家族でも、午後のひとときにちょうどいい場所です。",
@@ -2994,6 +2996,17 @@ export default {
 "Chỉ một phần khu điện gió mở cho khách; giá vé các nơi ghi khác nhau, hỏi tại cổng.": "見学できるのは一部だけ。料金の表記はまちまちなので、入口で確認を。",
 "Hàng trụ điện gió đứng giữa biển Bạc Liêu lúc hoàng hôn, cầu dẫn dài chạy ngang mặt nước": "夕暮れのバクリエウの海に立つ風車、水面を横切る長い橋",
 "Hoàng hôn sau hàng trụ gió, tháng 12 năm 2015.": "風車の向こうの夕日、2015年12月。",
+"Cây cầu dài chạy thẳng ra biển Bạc Liêu, hàng trụ điện gió trải suốt đường chân trời trong nắng chiều": "バクリエウの海へまっすぐ延びる長い橋、夕日の中で水平線に並ぶ風車",
+"Cầu dẫn ra giữa hàng trụ gió.": "風車の間へ続く橋。",
+// Nhà Công tử Bạc Liêu = バクリエウ公子の家
+"Ngôi biệt thự kiểu Pháp trên đường Điện Biên Phủ, bên bờ sông ở trung tâm Bạc Liêu.": "バクリエウ中心部、川沿いのディエンビエンフー通りに立つフランス風の邸宅。",
+"Ngôi biệt thự kiểu Pháp trên đường Điện Biên Phủ, bên bờ sông ở trung tâm Bạc Liêu. Chủ nhà là ông hội đồng Trần Trinh Trạch, cha của Trần Trinh Huy, người được gọi là Công tử Bạc Liêu.": "バクリエウ中心部、川沿いのディエンビエンフー通りに立つフランス風の邸宅。持ち主は大地主チャン・チン・チャックで、「バクリエウの若旦那」と呼ばれたチャン・チン・フイの父です。",
+"Người ta vẫn kể chuyện cậu Ba Huy đốt tiền nấu chè để lấy lòng người đẹp. Thật tới đâu thì chẳng ai chắc, nhưng bước vào nhà là tin cậu giàu thật: cầu thang rộng, gạch hoa, đồ gỗ khảm xà cừ, phòng nào cũng cao và mát. Đi cùng bạn bè rồi nghe người thuyết minh kể chuyện là vui nhất.": "若旦那が美女の気を引こうと紙幣を燃やして甘いスープを煮た、という話が今も語られます。どこまで本当かは誰にも分かりませんが、家に入れば本物の金持ちだったと納得します。広い階段、模様タイル、螺鈿の家具、天井の高い涼しい部屋。友だちと一緒に、ガイドの話を聞きながら回るのが一番楽しいです。",
+"Đi theo thuyết minh, nhiều chuyện trong nhà không ghi trên bảng.": "ガイドについて回りましょう。案内板にない話がたくさんあります。",
+"Tối ra quảng trường Hùng Vương xem nhà hát hình ba chiếc nón lá.": "夜はフンヴオン広場で、三つの菅笠の形をした劇場を。",
+"Vé khoảng 45.000 đồng người lớn, 20.000 đồng trẻ em, giá có thể đổi.": "入場料は大人約45,000ドン、子ども約20,000ドン。変わることもあります。",
+"Nhà Công tử Bạc Liêu hai tầng màu vàng kem, cửa lá sách xanh, cổng sắt mở vào sân vườn": "青い鎧戸のあるクリーム色の二階建ての邸宅、庭へ開く鉄の門",
+"Mặt trước ngôi nhà trên đường Điện Biên Phủ.": "ディエンビエンフー通りに面した正面。",
 
 // ========== Phú Quốc = フーコック ==========
 "Đảo ngọc, nước biển trong và hoàng hôn dài": "真珠の島、透き通る海とゆったり沈む夕日",
