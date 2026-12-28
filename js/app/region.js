@@ -6,7 +6,7 @@ import {
   thumb, tx,
 } from "./data.js";
 import { isReducedMotion, journeyPos, langStore, toggleIn, visitedStore } from "./store.js";
-import { creditsBlockHtml, favBtnHtml, icon, imgHtml, initShell, noPhotoArt, scrollHint, showLoadError, observeReveals, selectBtnHtml, setTheme, t, wireCreditsBlock, wirePanoramas, ticketHoursHtml } from "./shell.js";
+import { creditsBlockHtml, favBtnHtml, icon, imgHtml, initShell, noPhotoArt, scrollHint, showLoadError, observeReveals, setTheme, t, tripBtnHtml, wireCreditsBlock, wirePanoramas, ticketHoursHtml } from "./shell.js";
 
 const clipText = (s, n) => {
   if (!s || s.length <= n) return s || "";
@@ -148,6 +148,7 @@ function renderPage() {
           <div><dt class="eyebrow pop">${esc(t("food"))}</dt><dd style="margin-top:8px;font-size:.95rem;">${esc(rFood)}</dd></div>
           <div><dt class="eyebrow pop">${esc(t("tips"))}</dt><dd style="margin-top:8px;font-size:.95rem;"><ul style="list-style:disc;padding-left:18px;display:flex;flex-direction:column;gap:4px;">${rTips.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></dd></div>
         </dl>
+        <p style="margin-top:22px;">${tripBtnHtml(r, "btn btn-solid")}</p>
       </section>
 
       <!-- 3. ALL PLACES IN THIS REGION -->
@@ -168,7 +169,6 @@ function renderPage() {
                 </a>
                 <div class="place-card__actions">
                   ${favBtnHtml(p.id, { light: true })}
-                  ${selectBtnHtml(p.id, { light: true })}
                 </div>
               </div>
               <div class="place-card__body">
@@ -233,7 +233,6 @@ function renderPage() {
       ${place ? `
         <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 14px;border-top:1px solid var(--line);">
           ${favBtnHtml(place.id)}
-          ${selectBtnHtml(place.id)}
           <button type="button" id="st-vis-btn" class="chip" aria-pressed="${visited.includes(place.id)}">${esc(visited.includes(place.id) ? t("visited.yes") : t("visited.mark"))}</button>
           <a href="./dia-danh.html?id=${encodeURIComponent(place.id)}" class="btn btn-solid btn-sm" style="margin-left:auto;">${esc(t("read.full"))} ${icon("arrow", 15)}</a>
         </div>` : ""}

@@ -22,9 +22,8 @@ Website khám phá du lịch Việt Nam kết hợp trải nghiệm thị giác 
 | `vung-dat.html` | Không gian **Panorama Stage** toàn màn hình từng vùng (điều hướng nút / bàn phím / vuốt), cẩm nang mùa đẹp, ẩm thực và danh mục địa danh |
 | `dia-danh.html` | Trang chi tiết địa danh, Lightbox ảnh phóng lớn, thông tin thực tế, bản đồ nhỏ và điểm lân cận |
 | `ban-do.html` | Bản đồ du lịch Việt Nam tương tác (Leaflet cục bộ + Esri Terrain / Street Map + nhãn Hoàng Sa / Trường Sa / Biển Đông) |
-| `chuyen-di.html` | Công cụ lập kế hoạch chuyến đi: **bản đồ lộ trình nối theo ngày & ước tính km**, **lịch trình mẫu 1 chạm**, **chia sẻ lịch trình qua Link (`?plan=...`)**, lưu nhiều chuyến đi, ghi chú, dự toán và in PDF |
+| `chuyen-di.html` | Lịch trình gợi ý cho từng vùng trong 35 vùng: mỗi buổi đi đâu, ăn món gì ở khu nào, chặng kế tiếp đi bằng gì và mất khoảng bao lâu; bản đồ đánh số theo ngày, mở đường đi trên Google Maps và in được |
 | `yeu-thich.html` | Danh sách địa danh yêu thích và các điểm đã ghé thăm |
-| `nhat-ky.html` | Nhật ký du lịch cá nhân lưu cục bộ |
 | `ghi-cong.html` | Trang nguồn dữ liệu và danh sách đầy đủ tác giả, giấy phép hình ảnh |
 | `lienhe.html` | Trang liên hệ gửi góp ý / phản hồi |
 
@@ -69,10 +68,10 @@ GOOGLE_KEY=... node scripts/dich.mjs zh ko ja
 
 ```text
 index.html, kham-pha.html, vung-dat.html, dia-danh.html,
-ban-do.html, chuyen-di.html, yeu-thich.html, nhat-ky.html,
+ban-do.html, chuyen-di.html, yeu-thich.html,
 ghi-cong.html, lienhe.html     Các trang HTML độc lập tại gốc
 css/cinematic.css              Hệ thống giao diện & animation thuần CSS
-js/app/                        Các ES module thuần JS (data, store, reco, shell, dict, home, explore, region, detail, map, trip, personal, credits)
+js/app/                        Các ES module thuần JS (data, store, reco, shell, dict, home, explore, region, detail, map, basemap, trip, lich-trinh, personal, credits, festive)
 data/                          Dữ liệu 35 vùng, 260 địa danh & bảng ghi công JSON
 img/h/, img/t/                 Ảnh hero và thumbnail WebP tối ưu cục bộ
 libs/                          Thư viện cục bộ (Leaflet, EmailJS)

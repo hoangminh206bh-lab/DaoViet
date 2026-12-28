@@ -6,7 +6,7 @@ import {
 } from "./data.js";
 import { VN_BOUNDS, addBaseMap } from "./basemap.js";
 import { langStore } from "./store.js";
-import { favBtnHtml, hydrateImages, imgHtml, initShell, keepFocus, selectBtnHtml, showLoadError, t } from "./shell.js";
+import { favBtnHtml, hydrateImages, imgHtml, initShell, keepFocus, showLoadError, t } from "./shell.js";
 
 const params = new URLSearchParams(location.search);
 const state = {
@@ -161,7 +161,6 @@ function updateMarkersAndList() {
                   <span class="text-mute" style="display:block;font-size:.76rem;">${esc(regionName(r, lang))}</span>
                 </span>
               </button>
-              ${selectBtnHtml(p.id)}
             </li>`;
         }).join("")
       : `<li class="notice">${esc(t("explore.empty"))}</li>`;
@@ -203,7 +202,6 @@ function updateMarkersAndList() {
         <div style="display:flex;align-items:center;gap:6px;">
           <a href="./dia-danh.html?id=${encodeURIComponent(p.id)}" class="btn btn-solid btn-sm" style="color:#f4efe6;text-decoration:none;">${esc(t("read.full"))}</a>
           ${favBtnHtml(p.id)}
-          ${selectBtnHtml(p.id)}
         </div>
       </div>`;
     m.bindPopup(popupHtml);
@@ -214,7 +212,7 @@ function updateMarkersAndList() {
 
   if (bounds.length) {
     if (!state.region && !state.macro && !state.q && !state.interest) {
-      map.fitBounds([[8.3, 102.2], [23.4, 114.8]], { padding: [24, 24], animate: false });
+      map.fitBounds([[8.3, 102.2], [23.4, 114.8]], { paddingTopLeft: [24, 56], paddingBottomRight: [24, 24], animate: false });
     } else {
       map.fitBounds(bounds, { padding: [36, 36], maxZoom: 12, animate: false });
     }
@@ -260,7 +258,8 @@ function renderPage() {
       </aside>
       <div>
         <div id="mp-canvas" class="map-canvas" role="region" aria-label="${esc(t("nav.map"))}"></div>
-        <p class="text-mute" style="margin-top:8px;font-size:.78rem;">${esc(t("cr.d4"))} ${esc(t("map.sovereignty.note"))} ${esc(t("cr.coords.d"))}</p>
+        <p class="map-hint">${esc(t("map.wheel"))}</p>
+        <p class="text-mute" style="margin-top:4px;font-size:.78rem;">${esc(t("cr.d4"))} ${esc(t("map.sovereignty.note"))} ${esc(t("cr.coords.d"))}</p>
       </div>
     </section>
   `;

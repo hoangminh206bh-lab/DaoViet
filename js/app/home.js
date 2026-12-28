@@ -4,10 +4,10 @@ import {
   monthName, placeById, placeName, regionBest, regionById, regionHero, photoFocus, focusStyle, regionName,
   regionTagline, thumb,
 } from "./data.js";
-import { favStore, festNow, festStore, isReducedMotion, langStore, planStore, plannedIds, prefStore } from "./store.js";
+import { favStore, festNow, festStore, isReducedMotion, langStore, prefStore } from "./store.js";
 import { topPlaces, topRegions } from "./reco.js";
 import { festSwitchHtml, mountCorner } from "./festive.js";
-import { creditsBlockHtml, favBtnHtml, hydrateImages, icon, imgHtml, initShell, keepFocus, observeReveals, popLast, selectBtnHtml, setTheme, showLoadError, t, wireCreditsBlock, wirePanoramas } from "./shell.js";
+import { creditsBlockHtml, favBtnHtml, hydrateImages, icon, imgHtml, initShell, keepFocus, observeReveals, popLast, setTheme, showLoadError, t, tripBtnHtml, wireCreditsBlock, wirePanoramas } from "./shell.js";
 
 // Đi từ Bắc, qua Trung, sang miền Tây rồi xuống Nam, mỗi hướng hai nơi
 const HERO_REGIONS = ["ha-giang", "ha-long", "hoi-an", "da-lat", "can-tho", "chau-doc", "vung-tau", "phu-quoc"];
@@ -80,28 +80,12 @@ function renderFest() {
   hydrateImages(el);
 }
 
-/** Khách quay lại: mở tiếp chuyến đang soạn, hoặc các nơi đã lưu. */
+/** Khách quay lại: mở lại các nơi đã lưu. */
 function resumeHtml(lang) {
-  const plan = planStore.get();
-  const stops = plannedIds(plan).size;
   const favs = favStore.get().length;
-  if (!stops && !favs) return "";
-  const info = [];
-  if (stops) {
-    const days = plan.days.length;
-    info.push(lang === "en" && days === 1 ? "1 day" : t("pref.nd", { n: days }), lang === "en" && stops === 1 ? "1 place" : t("count.places", { n: stops }));
-    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(plan.start);
-    if (m) {
-      const now = new Date();
-      const left = Math.round((Date.UTC(m[1], m[2] - 1, m[3]) - Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
-      if (left === 0) info.push(t("resume.today"));
-      else if (left > 0) info.push(lang === "en" && left === 1 ? "1 day to go" : t("resume.left", { n: left }));
-    }
-  } else {
-    info.push(lang === "en" && favs === 1 ? "1 place" : t("count.places", { n: favs }));
-  }
-  return `<a href="./${stops ? "chuyen-di" : "yeu-thich"}.html" class="hero-resume" id="hero-resume">
-    <span><strong>${esc(t(stops ? "resume.trip" : "resume.fav"))}</strong><span>${esc(info.join(" · "))}</span></span>${icon("arrow", 18)}
+  if (!favs) return "";
+  return `<a href="./yeu-thich.html" class="hero-resume" id="hero-resume">
+    <span><strong>${esc(t("resume.fav"))}</strong><span>${esc(lang === "en" && favs === 1 ? "1 place" : t("count.places", { n: favs }))}</span></span>${icon("arrow", 18)}
   </a>`;
 }
 
@@ -308,7 +292,7 @@ function renderHome() {
       <div class="tool-grid">${[
         { href: "./ban-do.html", k: "tools.map", c: regionById("ha-long").theme },
         { href: "./chuyen-di.html", k: "tools.trip", c: regionById("hoi-an").theme },
-        { href: "./nhat-ky.html", k: "tools.journal", c: regionById("ha-giang").theme },
+        { href: "./yeu-thich.html", k: "tools.fav", c: regionById("ha-giang").theme },
       ].map((it, i) => `
         <a href="${it.href}" class="tool-row reveal" style="--c-deep:${esc(it.c[0])};--c-pop:${esc(it.c[1])}">
           <span class="font-display pop" style="font-size:1.35rem;">0${i + 1}</span>
@@ -565,8 +549,8 @@ function renderCompass() {
             </a>
           </li>`).join("")}
         <li style="list-style:none;padding-top:22px;">
-          <a href="./chuyen-di.html?auto=1" class="btn btn-seal">${esc(t("home.compass.make"))} ${icon("arrow", 16)}</a>
-          <p class="text-ink-2" style="margin-top:8px;font-size:.86rem;max-width:46ch;">${esc(t("home.compass.make.d", { n: prefs.days }))}</p>
+          <p class="text-ink-2" style="font-size:.92rem;max-width:46ch;">${esc(t("home.compass.make.d"))}</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;">${regs.map(({ r }, i) => tripBtnHtml(r, i ? "btn" : "btn btn-seal")).join("")}</div>
         </li>
       </ol>
       <div>
@@ -580,7 +564,6 @@ function renderCompass() {
                 <span class="text-mute" style="display:block;font-size:.78rem;">${esc(regionName(reg, lang))}</span>
               </a>
               ${favBtnHtml(p.id)}
-              ${selectBtnHtml(p.id)}
             </li>`;
           }).join("")}
         </ul>

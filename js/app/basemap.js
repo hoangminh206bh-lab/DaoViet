@@ -42,12 +42,46 @@ function cull(layer, showRegions) {
   });
 }
 
+/* Hình vẽ trên biển, chỉ thấy khi nhìn xa; đặt tránh nhãn Hoàng Sa, Trường Sa và tên vùng. [vĩ độ, kinh độ, hình] */
+const SEA_ART = [
+  [18.4, 113.0, "thuyen"], [18.7, 116.9, "la-ban"], [11.5, 111.2, "ca-voi"], [12.2, 115.9, "thung"],
+  [7.0, 109.4, "thuyen"], [7.6, 102.2, "thung"], [15.5, 117.4, "mua"], [20.8, 114.2, "mua"],
+];
+const ART_UNTIL = 8;
+
+/** Trang trí bản đồ: hình trên biển, dây treo mép trên và cảnh nhỏ ở góc. Hình đổi theo Noel, Tết hay ngày thường trong festive.css. */
+function decorate(map) {
+  const L = window.L;
+  const box = map.getContainer();
+  map.createPane("art").style.zIndex = 250;
+  const art = L.layerGroup(SEA_ART.map(([lat, lng, name]) => L.marker([lat, lng], {
+    pane: "art", interactive: false, keyboard: false,
+    icon: L.divIcon({ className: `map-art map-art--${name}`, iconSize: [0, 0] }),
+  })));
+  const frame = document.createElement("div");
+  frame.className = "map-frame";
+  frame.setAttribute("aria-hidden", "true");
+  frame.innerHTML = '<div class="map-frame__top"></div><div class="map-frame__corner"></div>';
+  box.append(frame);
+  box.classList.toggle("is-small", box.clientWidth < 560);
+  const sync = () => {
+    const z = map.getZoom();
+    if (z <= ART_UNTIL) art.addTo(map); else art.remove();
+    box.style.setProperty("--art", String(Math.min(1.7, 0.62 * 1.45 ** (z - 5))));
+  };
+  map.on("zoomend", sync);
+  map.whenReady(sync);
+  // Mở khung thông tin thì cất đồ treo để không che chữ
+  map.on("popupopen", () => frame.classList.add("is-away"));
+  map.on("popupclose", () => frame.classList.remove("is-away"));
+}
+
 /** regionsFrom: từ mức phóng nào thì hiện tên vùng (trang Bản đồ tự ghi tên vùng ở mức xa hơn). */
 export function addBaseMap(map, lang, { regionsFrom = 0 } = {}) {
   const L = window.L;
   map.attributionControl?.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noreferrer">Leaflet</a>');
   L.tileLayer(`${ESRI}/World_Terrain_Base/MapServer/tile/{z}/{y}/{x}`, {
-    attribution: "Tiles © Esri", maxNativeZoom: 9, maxZoom: 17,
+    attribution: "Tiles © Esri", maxNativeZoom: 9, maxZoom: 17, className: "map-terrain",
   }).addTo(map);
   L.tileLayer(`${ESRI}/World_Street_Map/MapServer/tile/{z}/{y}/{x}`, {
     attribution: "HERE, Garmin, © OpenStreetMap", minZoom: STREET_FROM, maxNativeZoom: 17, maxZoom: 17,
@@ -73,6 +107,7 @@ export function addBaseMap(map, lang, { regionsFrom = 0 } = {}) {
   };
   map.on("zoomend", sync);
   map.whenReady(sync);
+  decorate(map);
 }
 
 /** Ghim có tên, đặt đúng chỗ của địa danh. */

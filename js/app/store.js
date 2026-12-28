@@ -42,7 +42,6 @@ const cleanIds = (v) =>
   Array.isArray(v) ? [...new Set(v.filter((x) => typeof x === "string" && x.length > 0).map(currentId))] : [];
 
 export const favStore = makeStore("fav", [], cleanIds);
-export const basketStore = makeStore("basket", [], cleanIds);
 export const visitedStore = makeStore("visited", [], cleanIds);
 
 export const toggleIn = (store, id) =>
@@ -132,98 +131,6 @@ export const prefStore = makeStore(
 
 // Region panorama last viewed place
 export const journeyPos = makeStore("journey", {}, (v) => (v && typeof v === "object" ? v : {}));
-
-// Trip planner
-const uid = () => Math.random().toString(36).slice(2, 9);
-export const newId = uid;
-export const newDay = (items = []) => ({ id: uid(), items, note: "", lodging: 0, food: 0, transport: 0, other: 0 });
-const num = (x) => (typeof x === "number" && Number.isFinite(x) && x >= 0 ? x : 0);
-
-export const planStore = makeStore(
-  "plan",
-  { days: [newDay()], people: 2, pace: 3, start: "", placeNotes: {} },
-  (v) => {
-    const o = v && typeof v === "object" ? v : {};
-    const seen = new Set();
-    const days = (Array.isArray(o.days) ? o.days : []).map((d) => ({
-      id: typeof d?.id === "string" ? d.id : uid(),
-      items: cleanIds(d?.items).filter((x) => (seen.has(x) ? false : (seen.add(x), true))),
-      note: typeof d?.note === "string" ? d.note : "",
-      lodging: num(d?.lodging),
-      food: num(d?.food),
-      transport: num(d?.transport),
-      other: num(d?.other),
-    }));
-    return {
-      days: days.length ? days : [newDay()],
-      people: Math.max(1, Math.round(num(o.people)) || 2),
-      pace: Math.min(8, Math.max(1, Math.round(num(o.pace)) || 3)),
-      start: typeof o.start === "string" ? o.start : "",
-      placeNotes: o.placeNotes && typeof o.placeNotes === "object" ? o.placeNotes : {},
-    };
-  }
-);
-
-export const plannedIds = (plan) => new Set((plan?.days || []).flatMap((d) => d.items));
-
-export function importToPlan(ids) {
-  const cur = planStore.get();
-  const have = plannedIds(cur);
-  const fresh = ids.filter((id) => placeById(id) && !have.has(id));
-  const skipped = ids.length - fresh.length;
-  if (!fresh.length) return { added: 0, skipped };
-
-  const sorted = [...fresh].sort((a, b) => {
-    const pa = placeById(a), pb = placeById(b);
-    const ra = regionIndex(pa.r), rb = regionIndex(pb.r);
-    return ra - rb || (pb.lat ?? 0) - (pa.lat ?? 0);
-  });
-
-  const days = cur.days.map((d) => ({ ...d, items: [...d.items] }));
-  for (const id of sorted) {
-    let target = days.find(
-      (d) => d.items.length < cur.pace && (d.items.length === 0 || placeById(d.items[d.items.length - 1])?.r === placeById(id)?.r)
-    );
-    if (!target) target = days.find((d) => d.items.length < cur.pace && d.items.length === 0);
-    if (!target) {
-      target = newDay();
-      days.push(target);
-    }
-    target.items.push(id);
-  }
-  planStore.set({ ...cur, days });
-  return { added: fresh.length, skipped };
-}
-
-// Các trang 3D và trang chi tiết cũ (đã gỡ) từng lưu lựa chọn ở khóa riêng, dạng "dalat:ga".
-// Lấy ra một lần rồi xóa khóa cũ để điểm đã gỡ không quay lại.
-const LEGACY_QUEUE_KEY = "dao-viet.trip-queue.v1";
-export const legacyKeyToId = (key) => String(key || "").trim().split(":").pop();
-export function takeLegacyQueue() {
-  if (!PLACES.length) return [];
-  try {
-    const raw = localStorage.getItem(LEGACY_QUEUE_KEY);
-    if (!raw) return [];
-    localStorage.removeItem(LEGACY_QUEUE_KEY);
-    const items = JSON.parse(raw)?.items;
-    return cleanIds(Array.isArray(items) ? items.map(legacyKeyToId) : []).filter((id) => placeById(id));
-  } catch { return []; }
-}
-
-// Saved multiple trips
-export const savedTripsStore = makeStore("savedTrips", [], (v) =>
-  Array.isArray(v)
-    ? v.filter((t) => t && typeof t.id === "string" && typeof t.name === "string" && t.plan && Array.isArray(t.plan.days))
-    : []
-);
-
-// Travel Journal
-export const journalStore = makeStore("journal", [], (v) =>
-  Array.isArray(v)
-    ? v.filter((e) => e && typeof e.id === "string" && typeof e.text === "string")
-        .map((e) => ({ id: e.id, date: String(e.date || ""), place: String(e.place || ""), title: String(e.title || ""), text: e.text }))
-    : []
-);
 
 export function sortedByRegion(ids) {
   return [...ids].filter((i) => placeById(i)).sort((a, b) => regionIndex(placeById(a).r) - regionIndex(placeById(b).r));

@@ -13,23 +13,11 @@ const tests = [];
 const test = (name, fn, opts = {}) => tests.push({ name, fn, opts });
 
 const store = (page, key) => page.evaluate((k) => JSON.parse(localStorage.getItem(k) || 'null'), P + key);
-const planned = async (page) => ((await store(page, 'plan'))?.days || []).flatMap((d) => d.items);
 const open = async (page, path, ready) => {
   await page.goto(BASE + path, { waitUntil: 'domcontentloaded' });
   if (ready) await page.waitForSelector(ready, { state: 'attached' });
 };
-const TRIP = '#tr-total-meta';
-const applyTemplate = (page, id) => page.click(`[data-apply-tpl="${id}"]`);
-
-test('Điểm chọn ở trang 3D cũ được chuyển vào lịch trình', async (page) => {
-  await open(page, 'kham-pha.html', '#ex-grid article');
-  await page.evaluate(() => localStorage.setItem('dao-viet.trip-queue.v1', JSON.stringify({ version: 1, items: ['ha-giang:deo-ma-pi-leng', 'phan-thiet:mui-ne'], meta: {} })));
-  await open(page, 'lap-ke-hoach.html');
-  await page.waitForURL(/chuyen-di\.html/);
-  await page.waitForSelector(TRIP, { state: 'attached' });
-  assert.deepEqual((await planned(page)).sort(), ['deo-ma-pi-leng', 'mui-ne']);
-  assert.equal(await page.evaluate(() => localStorage.getItem('dao-viet.trip-queue.v1')), null);
-});
+const TRIP = '.it .it-day';
 
 test('Trang 3D và bản đồ ảnh cũ chuyển về trang vùng, trang vùng không còn khối 3D', async (page) => {
   for (const [old, region] of [['ha-giang-3d.html', 'ha-giang'], ['phan-thiet-3d.html', 'phan-thiet'], ['dalat-3d.html', 'da-lat'], ['vung-tau-3d.html', 'vung-tau'], ['prototype-vung-tau-photo-map/index.html', 'vung-tau']]) {
@@ -41,83 +29,91 @@ test('Trang 3D và bản đồ ảnh cũ chuyển về trang vùng, trang vùng 
   }
 });
 
-test('Liên kết ?add= từ trang chi tiết cũ thêm đúng địa danh và dọn URL', async (page) => {
-  await open(page, 'lap-ke-hoach.html?add=dalat%3Aga');
-  await page.waitForURL(/chuyen-di\.html/);
-  await page.waitForSelector(TRIP, { state: 'attached' });
-  assert.deepEqual(await planned(page), ['ga']);
-  assert.ok(!page.url().includes('add='));
-});
-
-test('Dùng mẫu và làm mới đều hoàn tác được, không mất chi phí', async (page) => {
+test('Lịch trình: đủ 35 vùng, vùng nào cũng có nơi ghé, bữa ăn và cách đi', async (page) => {
   await open(page, 'chuyen-di.html', TRIP);
-  await applyTemplate(page, 'dalat-3d');
-  await page.fill('[data-day-cost="0:lodging"]', '500000');
-  await page.locator('[data-day-cost="0:lodging"]').blur();
-  const before = await store(page, 'plan');
-  await page.click('#tr-reset');
-  assert.equal((await planned(page)).length, 0);
-  const undo = await page.locator('#tr-undo').boundingBox();
-  assert.ok(undo.y > 64 && undo.y < DESKTOP.height, 'nút Hoàn tác phải nằm trong tầm nhìn');
-  await page.click('#tr-undo');
-  assert.deepEqual(await store(page, 'plan'), before);
-  await page.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
-  await applyTemplate(page, 'phuquoc-2d');
-  assert.ok((await planned(page)).includes('bai-sao'));
-  await page.click('#tr-undo');
-  assert.deepEqual(await store(page, 'plan'), before);
+  const ids = await page.locator('[data-it-region]').evaluateAll((els) => [...new Set(els.map((e) => e.dataset.itRegion))]);
+  assert.equal(ids.length, 35, ids.join());
+  for (const id of ids) {
+    await page.evaluate((r) => document.querySelector(`[data-it-region="${r}"]`).click(), id);
+    await page.waitForFunction((r) => new URLSearchParams(location.search).get('r') === r, id);
+    assert.ok(await page.locator('.it .it-day').count() >= 1, `${id} không có ngày nào`);
+    assert.ok(await page.locator('.it .it-eat').count() >= 1, `${id} chưa ghi bữa ăn`);
+    assert.ok(await page.locator('.it .it-go').count() >= 1, `${id} chưa ghi cách đi`);
+    assert.doesNotMatch(await page.locator('.it').innerText(), /undefined|NaN|\[object/, id);
+  }
 });
 
-test('Tab giữa các ô chi phí giữ con trỏ, tổng tiền cập nhật', async (page) => {
-  await open(page, 'chuyen-di.html', TRIP);
-  await page.focus('[data-day-cost="0:lodging"]');
-  await page.keyboard.type('300000');
-  await page.keyboard.press('Tab');
-  assert.equal(await page.evaluate(() => document.activeElement.dataset.dayCost), '0:food');
-  assert.match(await page.textContent('#tr-total'), /300[.,]000/);
+test('Lịch trình: link cũ vẫn mở được, link trang vùng dẫn đúng vùng', async (page) => {
+  for (const old of ['chuyen-di.html?plan=xuanhuong', 'chuyen-di.html?auto=1', 'lap-ke-hoach.html?add=dalat%3Aga']) {
+    await open(page, old);
+    await page.waitForURL(/chuyen-di\.html/);
+    await page.waitForSelector(TRIP);
+  }
+  await open(page, 'vung-dat.html?r=da-lat', 'main a[href*="chuyen-di.html?r=da-lat"]');
+  await page.locator('main a[href*="chuyen-di.html?r=da-lat"]').first().click();
+  await page.waitForSelector(TRIP);
+  assert.match(await page.locator('.it h2').first().innerText(), /Đà Lạt/);
 });
 
-test('Ngày khởi hành hiện trên từng ngày', async (page) => {
-  await open(page, 'chuyen-di.html', TRIP);
-  await applyTemplate(page, 'dalat-3d');
-  await page.fill('#tr-start', '2027-01-30');
-  await page.locator('#tr-start').blur();
-  const dates = await page.locator('[data-day-date]').allTextContents();
-  assert.match(dates[0], /30/); assert.match(dates[2], /1.*2|1\/2/);
+test('Nhật ký đã gỡ: link cũ về Yêu thích, không trang nào còn dẫn tới', async (page) => {
+  await open(page, 'nhat-ky.html');
+  await page.waitForURL(/yeu-thich\.html/);
+  for (const path of ['index.html', 'yeu-thich.html', 'chuyen-di.html', 'dia-danh.html?id=ga']) {
+    await open(page, path, '.site-footer a');
+    assert.equal(await page.locator('a[href*="nhat-ky"]').count(), 0, path);
+  }
 });
 
-test('Nơi đã xác nhận miễn phí không bị tính là chưa xác minh', async (page) => {
-  await open(page, 'chuyen-di.html?plan=xuanhuong', '#tr-apply-shared');
-  await page.click('#tr-apply-shared');
-  await page.waitForFunction(() => !/xác minh/i.test(document.getElementById('tr-total-meta').textContent));
-  await open(page, 'chuyen-di.html?plan=xuanhuong,hang-en', '#tr-apply-shared');
-  await page.click('#tr-apply-shared');
-  await page.waitForFunction(() => /1 chưa xác minh/i.test(document.getElementById('tr-total-meta').textContent));
+const wheelZoom = async (page, sel, dy) => {
+  await page.locator(sel).evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  await page.waitForTimeout(500);
+  const scale = () => page.locator(`${sel} .leaflet-proxy`).evaluate((e) => Number(/scale\(([\d.e+-]+)\)/.exec(e.style.transform)?.[1] || 0));
+  const top = () => page.locator(sel).evaluate((e) => e.getBoundingClientRect().top);
+  for (let i = 0, last = null; i < 12; i++) { const y = await top(); if (y === last) break; last = y; await page.waitForTimeout(250); }
+  const box = await page.locator(sel).boundingBox();
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.waitForTimeout(150);
+  const before = { y: await page.evaluate(() => scrollY), z: await scale() };
+  await page.mouse.wheel(0, dy);
+  await page.waitForTimeout(900);
+  return { moved: Math.abs(await page.evaluate(() => scrollY) - before.y), ratio: (await scale()) / before.z };
+};
+
+test('Lăn chuột trên bản đồ thì phóng to thu nhỏ, trang đứng yên', async (page) => {
+  for (const [path, sel] of [['ban-do.html', '#mp-canvas'], ['chuyen-di.html?r=hue', '#it-map']]) {
+    await open(page, path, `${sel} .leaflet-proxy`);
+    const zoomIn = await wheelZoom(page, sel, -300);
+    assert.ok(zoomIn.ratio > 1.5 && zoomIn.moved < 2, `${path}: ${JSON.stringify(zoomIn)}`);
+    const zoomOut = await wheelZoom(page, sel, 300);
+    assert.ok(zoomOut.ratio < 0.7 && zoomOut.moved < 2, `${path}: ${JSON.stringify(zoomOut)}`);
+  }
 });
 
-test('Số trên menu không đếm hai lần', async (page) => {
-  await open(page, 'kham-pha.html', '#ex-grid article');
-  for (let i = 0; i < 3; i++) await page.locator('#ex-grid [data-action="select"]').nth(i).click();
-  await page.click('#dv-dock-go');
-  await page.waitForSelector(TRIP, { state: 'attached' });
-  assert.equal(await page.textContent('.nav-desktop a[href*="chuyen-di"] .nav-badge'), '3');
+test('Bản đồ nhỏ ở trang địa danh chỉ hiện nơi đó, lăn ra mới thấy nơi khác', async (page) => {
+  await open(page, 'dia-danh.html?id=chua-cau-hoi-an', '#dt-minimap .leaflet-proxy');
+  const others = () => page.locator('#dt-minimap path.leaflet-interactive').count();
+  assert.equal(await page.locator('#dt-minimap .map-pin').count(), 1);
+  assert.equal(await others(), 0);
+  await page.waitForLoadState('load');
+  await wheelZoom(page, '#dt-minimap', 300);
+  await page.waitForFunction(() => document.querySelectorAll('#dt-minimap path.leaflet-interactive').length > 50, null, { timeout: 5000 });
+  await wheelZoom(page, '#dt-minimap', -900);
+  assert.equal(await others(), 0);
 });
 
-test('La bàn tạo lịch đủ ngày và không đè lịch đang có', async (page) => {
-  await open(page, 'index.html', '#compass-body a[href*="auto=1"]');
-  await page.evaluate((k) => localStorage.setItem(k, JSON.stringify({ month: 3, days: 7, pace: 'mid', budget: 'any', interests: ['van-hoa'], touched: true })), P + 'prefs');
-  await open(page, 'chuyen-di.html?auto=1', '#tr-notice');
-  const plan = await store(page, 'plan');
-  assert.equal(plan.days.length, 7);
-  assert.ok(plan.days.every((d) => d.items.length >= 1 && d.items.length <= 3));
-  const ids = plan.days.flatMap((d) => d.items);
-  assert.equal(new Set(ids).size, ids.length);
-  await open(page, 'chuyen-di.html?auto=1', '#tr-apply-shared');
-  assert.deepEqual(await store(page, 'plan'), plan);
+test('Đầu trang và chân trang cùng màu ở cả ba chế độ', async (page) => {
+  for (const mode of ['noel', 'tet', 'off']) {
+    await page.goto(BASE + 'kham-pha.html', { waitUntil: 'domcontentloaded' });
+    await page.evaluate(([k, m]) => localStorage.setItem(k, JSON.stringify(m)), [P + 'fest', mode]);
+    await open(page, 'kham-pha.html', '#ex-grid article');
+    await page.waitForTimeout(600);
+    const [head, foot] = await page.evaluate(() => ['.site-header', '.site-footer'].map((q) => getComputedStyle(document.querySelector(q)).backgroundColor));
+    assert.equal(head, foot, mode);
+  }
 });
 
 test('Gợi ý điểm dừng đến từ nhiều vùng', async (page) => {
-  await open(page, 'index.html', '#compass-body [data-action="select"]');
+  await open(page, 'index.html', '.compass__results > div li a .text-mute');
   const regions = await page.locator('.compass__results > div li a .text-mute').allTextContents();
   assert.equal(regions.length, 6);
   assert.ok(new Set(regions).size >= 3, regions.join());
@@ -159,7 +155,7 @@ test('Phím mũi tên không kéo trang vùng về đầu', async (page) => {
   await page.waitForURL(/[?&]p=/);
 });
 
-for (const [name, path, root] of [['Trang chủ', 'index.html', 'home'], ['Khám phá', 'kham-pha.html', 'explore'], ['Bản đồ', 'ban-do.html', 'map'], ['Chuyến đi', 'chuyen-di.html', 'trip'], ['Vùng', 'vung-dat.html?r=hue', 'region'], ['Chi tiết', 'dia-danh.html?id=ga', 'detail']]) {
+for (const [name, path, root] of [['Trang chủ', 'index.html', 'home'], ['Khám phá', 'kham-pha.html', 'explore'], ['Bản đồ', 'ban-do.html', 'map'], ['Lịch trình', 'chuyen-di.html', 'trip'], ['Vùng', 'vung-dat.html?r=hue', 'region'], ['Chi tiết', 'dia-danh.html?id=ga', 'detail']]) {
   test(`${name}: mất dữ liệu thì báo lỗi, không trắng trang`, async (page) => {
     await page.route('**/data/index.json', (r) => r.abort());
     await open(page, path, `#${root}-root [role="alert"]`);
@@ -209,18 +205,6 @@ test('Điện thoại: ô tìm kiếm và thanh dính nằm gọn một hàng', 
   assert.ok(bar.height < 60, `thanh dính cao ${bar.height}`);
 }, { viewport: PHONE });
 
-test('Điểm dùng chung vé trong ngày chỉ tính tiền một lần', async (page) => {
-  const total = async (days) => {
-    await open(page, 'chuyen-di.html', TRIP);
-    await page.evaluate(([k, d]) => localStorage.setItem(k, JSON.stringify({ people: 2, days: d.map((items) => ({ items })) })), [P + 'plan', days]);
-    await open(page, 'chuyen-di.html', TRIP);
-    return Number((await page.textContent('#tr-total')).replace(/\D/g, ''));
-  };
-  assert.equal(await total([['vinh-ha-long', 'hang-sung-sot', 'dao-ti-top']]), 500000);
-  assert.equal(await total([['vinh-ha-long'], ['hang-sung-sot']]), 1000000);
-  assert.equal(await total([['pho-co-hoi-an', 'chua-cau-hoi-an', 'my-son']]), 360000);
-});
-
 test('Trang chủ: La bàn đứng trước hành trình, có 4 vùng đang vào mùa', async (page) => {
   await open(page, 'index.html', '#compass-body select');
   const y = (sel) => page.locator(sel).evaluate((e) => e.getBoundingClientRect().top + scrollY);
@@ -231,20 +215,6 @@ test('Trang chủ: La bàn đứng trước hành trình, có 4 vùng đang vào
   await page.waitForFunction(() => Math.abs(document.querySelector('#dv-compass').getBoundingClientRect().top) < 120);
 });
 
-test('Khách quay lại thấy chuyến đang soạn và số ngày còn lại', async (page) => {
-  await open(page, 'index.html', '#hero-search-form');
-  await page.evaluate((k) => {
-    const d = new Date(); d.setDate(d.getDate() + 5);
-    const start = [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-');
-    localStorage.setItem(k, JSON.stringify({ start, days: [{ items: ['ga', 'xuanhuong'] }, { items: ['tuyenlam'] }] }));
-  }, P + 'plan');
-  await open(page, 'index.html', '#hero-resume');
-  const text = await page.textContent('#hero-resume');
-  assert.ok(text.includes('2 ngày') && text.includes('3 địa danh') && text.includes('còn 5 ngày'), text);
-  await page.click('#hero-resume');
-  await page.waitForURL(/chuyen-di\.html/);
-});
-
 test('Khám phá mặc định trộn nhiều vùng; Yêu thích trống có gợi ý bấm tim được', async (page) => {
   await open(page, 'kham-pha.html', '#ex-grid article');
   const regions = await page.locator('#ex-grid article .text-seal').allTextContents();
@@ -252,8 +222,7 @@ test('Khám phá mặc định trộn nhiều vùng; Yêu thích trống có g�
   await open(page, 'yeu-thich.html', '#fv-suggest article');
   assert.equal(await page.locator('#fv-suggest article').count(), 6);
   await page.locator('#fv-suggest [data-action="fav"]').first().click();
-  await page.waitForSelector('#fv-to-plan');
-  assert.equal((await store(page, 'fav')).length, 1);
+  await page.waitForFunction((k) => JSON.parse(localStorage.getItem(k) || '[]').length === 1, P + 'fav');
 });
 
 test('Điện thoại: chữ mở đầu không dính mép màn hình', async (page) => {
@@ -392,7 +361,7 @@ for (const [lang, htmlLang, scriptRe] of [
   ['ko', 'ko', /[\uac00-\ud7af]/],
   ['ja', 'ja', /[\u3040-\u30ff\u4e00-\u9fff]/],
 ]) {
-  test(`Đa ngôn ngữ (${lang}): trang chủ, khám phá, vùng, chi tiết, bản đồ, yêu thích, nhật ký, ghi công`, async (page) => {
+  test(`Đa ngôn ngữ (${lang}): trang chủ, khám phá, vùng, chi tiết, bản đồ, yêu thích, lịch trình, ghi công`, async (page) => {
     // 1. Trang chủ: tiêu đề tab, La bàn, Tháng này, Hành trình
     await open(page, `index.html?lang=${lang}`, '#compass-body .compass__reg-name');
     assert.equal(await page.evaluate(() => document.documentElement.lang), htmlLang);
@@ -424,7 +393,7 @@ for (const [lang, htmlLang, scriptRe] of [
       }
     }
 
-    // 4. Khám phá, Yêu thích, Bản đồ, Nhật ký, Ghi công
+    // 4. Khám phá, Yêu thích, Bản đồ, Lịch trình, Ghi công
     await open(page, `kham-pha.html?lang=${lang}`, '#ex-grid article');
     assert.match(await page.locator('#ex-grid .place-card__title').first().textContent(), scriptRe);
     assert.match(await page.locator('#ex-grid .text-ink-2').first().textContent(), scriptRe);
@@ -436,10 +405,16 @@ for (const [lang, htmlLang, scriptRe] of [
     await open(page, `ban-do.html?lang=${lang}`, '#mp-list li');
     assert.match(await page.locator('#mp-list li').first().textContent(), scriptRe);
 
-    await open(page, `nhat-ky.html?lang=${lang}`, '#jn-place option');
-    const opts = await page.locator('#jn-place option').allTextContents();
-    const localized = opts.slice(1).filter((s) => scriptRe.test(s)).length;
-    assert.ok(localized >= 243, `Nhật ký ${lang}: chỉ ${localized}/245 tên được bản địa hóa`);
+    for (const r of ['hue', 'ca-mau']) {
+      await open(page, `chuyen-di.html?r=${r}&lang=${lang}`, '.it .it-day');
+      for (const sel of ['.it h2', '.it .it-go', '.it .it-eat']) {
+        for (const txt of await page.locator(sel).allTextContents()) assert.match(txt, scriptRe, `${r} ${sel} (${lang}): ${txt}`);
+      }
+// Tên đường, tên chợ được giữ tiếng Việt trong ngoặc hay trong câu; cả dòng tiếng Việt thì là sót bản dịch
+      const left = (await page.locator('.it .it-days, .it .it-top').allInnerTexts()).join('\n').split('\n')
+        .filter((x) => /[ăđơưạảấầẩẫậắằẳẵặẹẻẽềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/i.test(x) && !scriptRe.test(x));
+      assert.deepEqual(left, [], `${r} (${lang}) còn dòng tiếng Việt`);
+    }
 
     await open(page, `ghi-cong.html?lang=${lang}`, '#cr-list li');
     const crNames = await page.locator('#cr-list li > div:first-child > a').allTextContents();

@@ -4,9 +4,9 @@ import {
   loadCoreData, loadPlace, matchPlace, placeById, placeName, placeShort, regionById,
   regionIndex, regionName, thumb, tx,
 } from "./data.js";
-import { importToPlan, langStore, prefStore } from "./store.js";
+import { langStore, prefStore } from "./store.js";
 import { placeScore } from "./reco.js";
-import { favBtnHtml, hydrateImages, icon, imgHtml, initShell, keepFocus, observeReveals, showLoadError, selectBtnHtml, t, ticketHoursHtml } from "./shell.js";
+import { favBtnHtml, hydrateImages, icon, imgHtml, initShell, keepFocus, observeReveals, showLoadError, t, ticketHoursHtml, tripBtnHtml } from "./shell.js";
 
 const PAGE_SIZE = 30;
 const params = new URLSearchParams(location.search);
@@ -95,18 +95,13 @@ function openQuickView(id) {
     </div>
     <div class="qv-drawer__foot">
       ${favBtnHtml(p.id)}
-      ${selectBtnHtml(p.id)}
-      <button type="button" id="qv-add-plan" class="btn btn-sm">${esc(t("plan.add"))}</button>
+      ${tripBtnHtml(r)}
       <a href="./dia-danh.html?id=${encodeURIComponent(p.id)}" class="btn btn-solid btn-sm" style="margin-left:auto;">${esc(t("read.full"))} ${icon("arrow", 15)}</a>
     </div>
   `;
 
   hydrateImages(qvDrawer);
   qvDrawer.querySelector("#qv-close").addEventListener("click", closeQuickView);
-  qvDrawer.querySelector("#qv-add-plan").addEventListener("click", (ev) => {
-    const res = importToPlan([p.id]);
-    ev.currentTarget.textContent = res.added ? t("plan.added1") : t("plan.exists");
-  });
 
   qvBackdrop.classList.add("is-open");
   qvDrawer.classList.add("is-open");
@@ -217,7 +212,6 @@ function renderResults() {
           </a>
           <div class="place-card__actions">
             ${favBtnHtml(p.id, { light: true })}
-            ${selectBtnHtml(p.id, { light: true })}
           </div>
           <button type="button" class="place-card__qv" data-qv-id="${esc(p.id)}">${esc(t("quick.view"))}</button>
         </div>

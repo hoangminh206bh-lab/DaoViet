@@ -72,6 +72,11 @@ html[data-fest="tet"] .fest-treo { background-image: url(../img/fest/treo-tet.sv
 }
 html[data-fest="noel"] .page-head::after { content: ""; background-image: url(../img/fest/nhanh-thong.svg); }
 html[data-fest="tet"] .page-head::after { content: ""; background-image: url(../img/fest/canh-mai.svg); }
+/* Tết có thêm cành đào ở góc trái, để thấy cả mai lẫn đào */
+html[data-fest="tet"] .page-head::before {
+  content: ""; position: absolute; z-index: 1; pointer-events: none; left: 0; top: calc(var(--header-h) - 8px); width: clamp(118px, 17vw, 300px); aspect-ratio: 420/300;
+  background: url(../img/fest/canh-dao.svg) left top / contain no-repeat; filter: drop-shadow(0 8px 12px rgba(0,0,0,.28)); transform-origin: 0 0; animation: festSway 9s ease-in-out infinite alternate-reverse;
+}
 
 /* Hai bên lề, chỉ khi màn đủ rộng để không chạm chữ */
 .fest-side { display: none; position: fixed; z-index: 30; top: calc(var(--header-h) + 72px); width: 76px; pointer-events: none; opacity: 0; transform: translateY(-14px); transition: opacity .45s var(--ease), transform .45s var(--ease); }
@@ -88,7 +93,7 @@ html[data-fest="tet"] .fest-couplet {
 }
 .fest-couplet::before, .fest-couplet::after { content: ""; position: absolute; left: 50%; width: 30px; height: 30px; margin-left: -15px; background: url(../img/fest/ic-tet.svg) center / contain no-repeat; }
 .fest-couplet::before { top: -17px; }
-.fest-couplet::after { bottom: -17px; }
+.fest-couplet::after { bottom: -17px; background-image: url(../img/fest/ic-dao.svg); }
 
 /* Thẻ ảnh: tuyết phủ mép trên, hoa ở góc */
 html:is([data-fest="noel"], [data-fest="tet"]) :is(.month-card, .fest-card) { position: relative; }
@@ -100,6 +105,7 @@ html[data-fest="noel"] .place-grid > :nth-child(3n) .place-card__media::before, 
 html[data-fest="tet"] :is(.place-card__media, .month-card, .bento-card, .fest-card)::before {
   content: ""; position: absolute; left: 0; top: 0; width: 92px; aspect-ratio: 92/64; z-index: 2; pointer-events: none; background: url(../img/fest/hoa-goc.svg) left top / contain no-repeat;
 }
+html[data-fest="tet"] :is(.place-grid > :nth-child(even) .place-card__media, .month-card:nth-child(even), .bento-card:nth-child(even), .fest-card:nth-child(even))::before { background-image: url(../img/fest/hoa-goc-dao.svg); }
 html[data-fest="tet"] .bento-card::before { left: auto; right: 0; width: 120px; transform: scaleX(-1); }
 /* Ô nội dung chính: cành thông hoặc cành mai ở góc trên bên phải */
 html:is([data-fest="noel"], [data-fest="tet"]) :is(.why-go, .deep-panel) { position: relative; }
@@ -107,7 +113,8 @@ html:is([data-fest="noel"], [data-fest="tet"]) :is(.why-go, .deep-panel)::after 
   content: ""; position: absolute; right: -12px; top: -24px; width: 86px; aspect-ratio: 104/76; pointer-events: none; transform: scaleX(-1); background: left top / contain no-repeat; filter: drop-shadow(0 3px 4px rgba(0,0,0,.22));
 }
 html[data-fest="noel"] :is(.why-go, .deep-panel)::after { background-image: url(../img/fest/thong-goc.svg); }
-html[data-fest="tet"] :is(.why-go, .deep-panel)::after { background-image: url(../img/fest/hoa-goc.svg); }
+html[data-fest="tet"] .why-go::after { background-image: url(../img/fest/hoa-goc-dao.svg); }
+html[data-fest="tet"] .deep-panel::after { background-image: url(../img/fest/hoa-goc.svg); }
 /* Dòng nhỏ trên mỗi tựa đề */
 html:is([data-fest="noel"], [data-fest="tet"]) .eyebrow.eyebrow.eyebrow:not(a, a *, label, .place-card *, form *)::before {
   content: ""; display: inline-block; flex: none; width: 21px; height: 21px; margin: 0 7px 0 0; vertical-align: -5px; border: 0; border-radius: 0; background: center / contain no-repeat;
@@ -115,6 +122,7 @@ html:is([data-fest="noel"], [data-fest="tet"]) .eyebrow.eyebrow.eyebrow:not(a, a
 html[data-fest="noel"] .eyebrow.eyebrow.eyebrow:not(a, a *, label, .place-card *, form *)::before { background-image: url(../img/fest/ic-noel.svg); }
 html[data-fest="noel"] :is(.on-dark, .page-head, .deep-panel) .eyebrow.eyebrow.eyebrow:not(a, a *, label, .place-card *, form *)::before { background-image: url(../img/fest/ic-noel-sang.svg); }
 html[data-fest="tet"] .eyebrow.eyebrow.eyebrow:not(a, a *, label, .place-card *, form *)::before { background-image: url(../img/fest/ic-tet.svg); }
+html[data-fest="tet"] :is(section:nth-of-type(even), .deep-panel) .eyebrow.eyebrow.eyebrow:not(a, a *, label, .place-card *, form *)::before { background-image: url(../img/fest/ic-dao.svg); }
 
 /* Cảnh nhà thờ trong tuyết, Khuê Văn Các ngày xuân trên chân trang */
 .fest-scene { display: none; position: relative; overflow: hidden; margin-top: 64px; }
@@ -128,8 +136,12 @@ html[data-fest="tet"] .fest-scene__wish { color: #a11d1d; }
 html[data-fest="noel"] .fest-scene__art { background-image: url(../img/fest/canh-noel.svg); }
 html[data-fest="tet"] .fest-scene__art { background-image: url(../img/fest/canh-tet.svg); }
 html:is([data-fest="noel"], [data-fest="tet"]) body .site-footer { margin-top: 0; }
-html[data-fest="noel"] .site-footer { background: #0f3324; }
-html[data-fest="tet"] .site-footer { background: #7a1518; }
+/* Đầu trang, khối tựa đề và chân trang dùng chung một màu và một lớp hoa văn (xem --bar trong cinematic.css) */
+html { --bar-art: url(../img/fest/hoa-van.svg); }
+html[data-fest="noel"] { --bar: #0f3324; --bar-art: url(../img/fest/hoa-van-noel.svg); }
+html[data-fest="tet"] { --bar: #7a1518; --bar-art: url(../img/fest/hoa-van-tet.svg); }
+html:is([data-fest="noel"], [data-fest="tet"]) .page-head { background-color: var(--bar); }
+html:is([data-fest="noel"], [data-fest="tet"]) :is(.site-header.is-solid, .page-head, .site-footer) { border-color: #ffc233; }
 
 /* Dấu chấm của tên web đổi theo mùa */
 html[data-fest="noel"] .brand-mark .dot, html[data-fest="tet"] .brand-mark .dot {
@@ -152,9 +164,67 @@ body:has(:is(.detail-hero, .stage).is-contain) .fest-fall { opacity: 0; }
 }
 html[data-fest="noel"] .fest-corner { opacity: 1; background-image: url(../img/fest/nhanh-thong.svg); }
 html[data-fest="tet"] .fest-corner { opacity: 1; background-image: url(../img/fest/canh-mai.svg); }
+.fest-corner--l { right: auto; left: 0; width: clamp(150px, min(25vw, 42vh), 400px); background-position: left top; transform-origin: 0 0; animation-direction: alternate-reverse; }
+html[data-fest="noel"] .fest-corner--l { display: none; }
+html[data-fest="tet"] .fest-corner--l { background-image: url(../img/fest/canh-dao.svg); }
 @keyframes festSway { from { transform: rotate(-.7deg); } to { transform: rotate(1deg); } }
 
-@media (min-width: 1024px) and (max-height: 720px) { .fest-corner { width: 290px; } }
+@media (min-width: 1024px) and (max-height: 720px) { .fest-corner { width: 290px; } .fest-corner--l { width: 230px; } }
+
+/* ---- Bản đồ ---- */
+/* Hình trên biển: cỡ theo mức phóng (--art), đổi áo theo mùa */
+.map-art { pointer-events: none; }
+.map-art::before {
+  content: ""; position: absolute; left: 0; top: 0; width: calc(var(--w, 84px) * var(--art, 1)); aspect-ratio: var(--ti-le, 1); transform: translate(-50%, -50%);
+  background: center / contain no-repeat; filter: drop-shadow(0 3px 4px rgba(20,60,80,.22));
+}
+.map-art--thuyen { --w: 88px; --ti-le: 122/120; }
+.map-art--ca-voi { --w: 96px; --ti-le: 130/96; }
+.map-art--thung { --w: 76px; --ti-le: 104/100; }
+.map-art--la-ban { --w: 104px; --ti-le: 120/122; }
+.map-art--mua { --w: 150px; --ti-le: 236/90; }
+.map-art--thuyen::before { background-image: url(../img/fest/bd-thuyen.svg); }
+.map-art--ca-voi::before { background-image: url(../img/fest/bd-ca-voi.svg); }
+.map-art--thung::before { background-image: url(../img/fest/bd-thung.svg); }
+.map-art--la-ban::before { background-image: url(../img/fest/bd-la-ban.svg); }
+html[data-fest="noel"] .map-art--thuyen::before { background-image: url(../img/fest/bd-thuyen-noel.svg); }
+html[data-fest="noel"] .map-art--ca-voi::before { background-image: url(../img/fest/bd-ca-voi-noel.svg); }
+html[data-fest="noel"] .map-art--thung::before { background-image: url(../img/fest/bd-thung-noel.svg); }
+html[data-fest="noel"] .map-art--mua::before { background-image: url(../img/fest/bd-tuan-loc.svg); }
+html[data-fest="tet"] .map-art--thuyen::before { background-image: url(../img/fest/bd-thuyen-tet.svg); }
+html[data-fest="tet"] .map-art--ca-voi::before { background-image: url(../img/fest/bd-ca-voi-tet.svg); }
+html[data-fest="tet"] .map-art--thung::before { background-image: url(../img/fest/bd-thung-tet.svg); }
+html[data-fest="tet"] .map-art--mua { --w: 112px; --ti-le: 190/130; }
+html[data-fest="tet"] .map-art--mua::before { background-image: url(../img/fest/bd-den-troi.svg); }
+/* Khung bản đồ: viền, dây treo mép trên, cảnh nhỏ góc dưới bên trái */
+.map-frame { position: absolute; inset: 0; z-index: 900; pointer-events: none; border-radius: inherit; overflow: hidden; transition: opacity .3s; }
+.map-frame.is-away { opacity: 0; }
+.map-frame::after { content: ""; position: absolute; inset: 6px; border: 2px solid color-mix(in srgb, var(--bar, var(--c-deep)) 62%, transparent); border-radius: 9px; }
+.map-frame__top { position: absolute; left: 0; right: 0; top: 0; height: 66px; background: center top / auto 100% repeat-x; filter: drop-shadow(0 3px 3px rgba(0,0,0,.25)); }
+.map-frame__corner { position: absolute; left: 0; bottom: 0; width: 200px; aspect-ratio: 182/132; background: left bottom / contain no-repeat; filter: drop-shadow(0 2px 4px rgba(0,0,0,.22)); }
+.is-small > .map-frame .map-frame__top { height: 42px; }
+.is-small > .map-frame .map-frame__corner { width: 84px; }
+.map-canvas.is-small .map-frame__corner { display: none; }
+html[data-fest="noel"] .map-frame__top { background-image: url(../img/fest/vong-thong.svg); }
+html[data-fest="tet"] .map-frame__top { background-image: url(../img/fest/day-long-den.svg); }
+html[data-fest="noel"] .map-frame__corner { background-image: url(../img/fest/bd-goc-noel.svg); }
+html[data-fest="tet"] .map-frame__corner { background-image: url(../img/fest/bd-goc-tet.svg); }
+html:is([data-fest="noel"], [data-fest="tet"]) .leaflet-container .leaflet-top { top: 62px; }
+html:is([data-fest="noel"], [data-fest="tet"]) .leaflet-container.is-small .leaflet-top { top: 38px; }
+.leaflet-container .leaflet-left { left: 6px; }
+.leaflet-container .leaflet-top { top: 6px; }
+/* Số địa danh của mỗi vùng: quả châu Noel, lồng đèn Tết */
+html[data-fest="noel"] .map-bubble__n { background: radial-gradient(circle at 34% 28%, #ff9a86, #d2352c 46%, #8a1a1c); color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.5); }
+html[data-fest="noel"] .map-bubble:nth-child(even) .map-bubble__n { background: radial-gradient(circle at 34% 28%, #5fb98a, #1c7a4c 46%, #0f4a2e); }
+html[data-fest="tet"] .map-bubble__n { background: linear-gradient(90deg, #8f1414, #e8402f 50%, #8f1414); color: #ffe08a; border-color: #f3bd3e; }
+html:is([data-fest="noel"], [data-fest="tet"]) .map-bubble::before {
+  content: ""; position: absolute; z-index: 1; left: 50%; top: -6px; width: 13px; height: 7px; margin-left: -6.5px; border-radius: 2px; background: #e9b440; box-shadow: 0 0 0 1.5px #fff;
+}
+html[data-fest="tet"] .map-bubble::after {
+  content: ""; position: absolute; left: 50%; top: 100%; z-index: -1; width: 12px; height: 9px; margin: -1px 0 0 -6px; background: repeating-linear-gradient(90deg, #f3bd3e 0 2px, transparent 2px 5px);
+}
+html:is([data-fest="noel"], [data-fest="tet"]) .map-bubble:is(:hover, :focus-visible) .map-bubble__n { background: #ffd23f; color: #17382f; text-shadow: none; }
+@media print { .map-frame, .map-art { display: none; } }
 
 /* Gợi ý theo mùa ở trang chủ */
 .fest-sec { display: none; position: relative; overflow: hidden; color: #fff; padding-block: clamp(56px, 8vw, 96px); }
@@ -173,6 +243,6 @@ html[data-fest="tet"] .fest-sec { background: #7a1518; }
 @media (max-width: 900px) { .fest-grid { grid-template-columns: repeat(2, 1fr); gap: 16px 14px; } }
 @media (max-width: 480px) { .fest-card__name { font-size: 1.25rem; } .fest-card__note { font-size: .82rem; } .fest-card__text { padding: 14px 14px 18px; } }
 
-@media (prefers-reduced-motion: reduce) { .fest-corner, .fest-treo, .page-head::after { animation: none !important; } }
-html.reduce-motion :is(.fest-corner, .fest-treo), html.reduce-motion .page-head::after { animation: none !important; }
-@media print { .fest-garland, .fest-drip, .fest-side, .fest-scene, .fest-treo, .fest-fall, .fest-corner, .fest-sec, .page-head::after, .why-go::after, .deep-panel::after, .place-card__media::before, .month-card::before { display: none !important; } }
+@media (prefers-reduced-motion: reduce) { .fest-corner, .fest-treo, .page-head::after, .page-head::before { animation: none !important; } }
+html.reduce-motion :is(.fest-corner, .fest-treo), html.reduce-motion .page-head::after, html.reduce-motion .page-head::before { animation: none !important; }
+@media print { .page-head::before, .fest-garland, .fest-drip, .fest-side, .fest-scene, .fest-treo, .fest-fall, .fest-corner, .fest-sec, .page-head::after, .why-go::after, .deep-panel::after, .place-card__media::before, .month-card::before { display: none !important; } }

@@ -86,10 +86,10 @@ export function initFestive(headerEl, t) {
   dress();
 }
 
-/** Cành thông, cành mai ở góc và đồ treo trên ảnh mở đầu trang chủ. */
+/** Cành thông, cành mai ở góc phải, cành đào ở góc trái và đồ treo trên ảnh mở đầu trang chủ. */
 export function mountCorner(heroEl) {
   if (!heroEl || heroEl.querySelector(".fest-corner")) return;
-  heroEl.insertAdjacentHTML("beforeend", '<div class="fest-corner" aria-hidden="true"></div><div class="fest-treo" aria-hidden="true"></div>');
+  heroEl.insertAdjacentHTML("beforeend", '<div class="fest-corner" aria-hidden="true"></div><div class="fest-corner fest-corner--l" aria-hidden="true"></div><div class="fest-treo" aria-hidden="true"></div>');
 }
 
 /* ---- Tuyết, cánh mai, cánh đào rơi khắp màn hình ---- */
@@ -116,13 +116,31 @@ const petal = (light, dark) => sprite((g) => {
   g.globalAlpha = 0.55; g.strokeStyle = dark; g.lineWidth = 2.4;
   g.beginPath(); g.moveTo(0, 24); g.lineTo(0, -8); g.stroke();
 });
-const flower = (light, dark, heart) => sprite((g) => {
+// Mai: năm cánh tròn vàng, nhụy nâu. Đào: cánh nhọn hai lớp, hồng đậm, nhụy trắng.
+const mai = () => sprite((g) => {
   for (let i = 0; i < 5; i++) {
-    g.save(); g.rotate((i * Math.PI * 2) / 5); g.translate(0, -16);
-    petalPath(g, 14); g.fillStyle = light; g.fill();
-    g.strokeStyle = dark; g.lineWidth = 1.4; g.stroke(); g.restore();
+    g.save(); g.rotate((i * Math.PI * 2) / 5);
+    g.beginPath(); g.ellipse(0, -17, 11.5, 13, 0, 0, 7); g.fillStyle = "#ffdc3a"; g.fill();
+    g.strokeStyle = "#e39a08"; g.lineWidth = 1.5; g.stroke(); g.restore();
   }
-  g.beginPath(); g.arc(0, 0, 6, 0, 7); g.fillStyle = heart; g.fill();
+  g.strokeStyle = "#b5541a"; g.fillStyle = "#a3410f"; g.lineWidth = 1.4;
+  for (let i = 0; i < 9; i++) {
+    const a = (i * Math.PI * 2) / 9, x = Math.cos(a) * 10, y = Math.sin(a) * 10;
+    g.beginPath(); g.moveTo(0, 0); g.lineTo(x, y); g.stroke();
+    g.beginPath(); g.arc(x, y, 2, 0, 7); g.fill();
+  }
+});
+const dao = () => sprite((g) => {
+  for (const [r, w, color, turn] of [[30, 15, "#f2598b", 0], [20, 10, "#ff96b5", Math.PI / 5]]) {
+    for (let i = 0; i < 5; i++) {
+      g.save(); g.rotate((i * Math.PI * 2) / 5 + turn);
+      g.beginPath(); g.moveTo(0, 0); g.bezierCurveTo(-w, -r * 0.28, -w, -r * 0.74, 0, -r); g.bezierCurveTo(w, -r * 0.74, w, -r * 0.28, 0, 0);
+      g.fillStyle = color; g.fill(); g.strokeStyle = "#cf2f68"; g.lineWidth = 1.3; g.stroke(); g.restore();
+    }
+  }
+  g.beginPath(); g.arc(0, 0, 4, 0, 7); g.fillStyle = "#a01147"; g.fill();
+  g.fillStyle = "#fff0c2";
+  for (let i = 0; i < 7; i++) { g.beginPath(); g.arc(Math.cos(i * 0.9) * 9, Math.sin(i * 0.9) * 9, 1.6, 0, 7); g.fill(); }
 });
 // Lõi trắng, viền xanh băng: trên ảnh tối thấy trắng, trên nền giấy sáng vẫn thấy rõ
 const snow = () => sprite((g) => {
@@ -152,7 +170,7 @@ const star = () => sprite((g) => {
 // Mỗi loại: [tỉ lệ cộng dồn, cách vẽ, cỡ nhỏ nhất, cỡ thêm khi ở gần, có lật như cánh hoa không]
 const KINDS = {
   noel: [[0.6, snow, 3.2, 5.6, 0], [0.9, crystal, 7.5, 6.5, 0], [1, star, 5.5, 4, 0]],
-  tet: [[0.42, () => petal("#ffe05a", "#f0a800"), 6.5, 5.5, 1], [0.82, () => petal("#ffc4d2", "#ec7494"), 6.5, 5.5, 1], [0.92, () => flower("#ffd23a", "#eaa30a", "#c4481a"), 9, 5, 0], [1, () => flower("#ffb3c6", "#ea7896", "#c22f55"), 9, 5, 0]],
+  tet: [[0.33, () => petal("#ffe05a", "#f0a800"), 6.5, 5.5, 1], [0.66, () => petal("#ff9dba", "#e8447a"), 6.5, 5.5, 1], [0.83, mai, 9.5, 5.5, 0], [1, dao, 9.5, 5.5, 0]],
 };
 const drawn = new Map();
 const picture = (make) => drawn.get(make) || drawn.set(make, make()).get(make);
@@ -175,7 +193,7 @@ function mountFall(canvas) {
   const g = canvas.getContext("2d");
   let w = 0, h = 0, kind = "", items = [], raf = 0, last = 0, scrolled = 0, y0 = window.scrollY, photoEnd = 0, maps = [];
 
-  // Trên ảnh lớn của địa danh, vùng đất thì rơi thưa để không che cảnh; trên bản đồ thì không rơi
+  // Trên ảnh lớn của địa danh, vùng đất thì rơi thưa để không che cảnh; trên bản đồ cũng rơi thưa để còn đọc tên
   const measure = () => {
     const photo = document.querySelector(".detail-hero, .stage");
     photoEnd = photo ? photo.getBoundingClientRect().bottom : 0;
@@ -217,7 +235,7 @@ function mountFall(canvas) {
       if (o.y < -70) o.y += h + 90;
       if (o.x > w + 40) o.x -= w + 80;
       const thin = o.thin > 0.4 ? Math.max(0, Math.min(1, (o.y - photoEnd + 40) / 80)) : 1;
-      if (!thin) continue;
+      if (!thin || (o.thin > 0.22 && maps.some((m) => o.x > m.left - 12 && o.x < m.right + 12 && o.y > m.top - 12 && o.y < m.bottom + 12))) continue;
       g.save();
       g.globalAlpha = o.a * thin;
       g.translate(o.x + Math.sin(o.sway) * o.swaySize, o.y); g.rotate(o.turn);
@@ -225,7 +243,6 @@ function mountFall(canvas) {
       g.drawImage(o.img, -o.r, -o.r, o.r * 2, o.r * 2);
       g.restore();
     }
-    for (const m of maps) g.clearRect(m.left, m.top, m.width, m.height);
     raf = requestAnimationFrame(draw);
   }
   window.addEventListener("scroll", () => { scrolled += window.scrollY - y0; y0 = window.scrollY; measure(); }, { passive: true });

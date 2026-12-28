@@ -4,9 +4,9 @@ import {
   haversineKm, hero, loadCoreData, loadPlace, mapsUrl, placeById, placeName,
   placeShort, regionById, regionName, thumb, tx,
 } from "./data.js";
-import { importToPlan, isReducedMotion, langStore, toggleIn, visitedStore } from "./store.js";
+import { isReducedMotion, langStore, toggleIn, visitedStore } from "./store.js";
 import { addBaseMap, namedPin } from "./basemap.js";
-import { creditsBlockHtml, favBtnHtml, icon, imgHtml, initShell, noPhotoArt, showLoadError, observeReveals, selectBtnHtml, setTheme, t, wireCreditsBlock, wirePanDrag, wirePanoramas, ticketHoursHtml } from "./shell.js";
+import { creditsBlockHtml, favBtnHtml, icon, imgHtml, initShell, noPhotoArt, showLoadError, observeReveals, setTheme, t, tripBtnHtml, wireCreditsBlock, wirePanDrag, wirePanoramas, ticketHoursHtml } from "./shell.js";
 
 const params = new URLSearchParams(location.search);
 const placeId = currentId(params.get("id") || "deo-ma-pi-leng");
@@ -79,11 +79,9 @@ function renderPage() {
           <a href="./vung-dat.html?r=${encodeURIComponent(p.r)}&p=${encodeURIComponent(p.id)}" class="detail-bar__journey">${esc(t("detail.in.journey"))}</a>
           <div class="detail-bar__actions">
             ${favBtnHtml(p.id, { label: true })}
-            ${selectBtnHtml(p.id, { label: true })}
-            <button type="button" id="dt-add-plan" class="btn btn-solid btn-sm">${esc(t("plan.add"))}</button>
+            ${tripBtnHtml(r, "btn btn-solid btn-sm")}
           </div>
         </div>
-        <p id="dt-plan-msg" role="status" class="wrap text-seal" style="display:none;padding-bottom:8px;font-size:.82rem;"></p>
       </div>
 
       <div class="wrap detail-grid">
@@ -105,7 +103,8 @@ function renderPage() {
 
           ${hasCoords(p) ? `
             <div>
-              <div id="dt-minimap" style="isolation:isolate;width:100%;aspect-ratio:4/3;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#e5dfd0;"></div>
+              <div id="dt-minimap" class="mini-map" style="aspect-ratio:4/3;"></div>
+              <p class="map-hint">${esc(t("map.wheel.one"))}</p>
               <p style="margin-top:8px;display:flex;gap:14px;font-size:.86rem;">
                 <a href="${esc(mapsUrl(p.lat, p.lng))}" target="_blank" rel="noreferrer">OpenStreetMap ↗</a>
                 <a href="${esc(googleMapsUrl(p.lat, p.lng))}" target="_blank" rel="noreferrer">Google Maps ↗</a>
@@ -157,12 +156,6 @@ function renderPage() {
   wireCreditsBlock(root);
 
   // Wire buttons
-  document.getElementById("dt-add-plan").addEventListener("click", () => {
-    const res = importToPlan([p.id]);
-    const msgEl = document.getElementById("dt-plan-msg");
-    msgEl.style.display = "block";
-    msgEl.innerHTML = `${esc(res.added ? t("plan.added1") : t("plan.exists"))} <a href="./chuyen-di.html" style="text-decoration:underline;">${esc(t("plan.open"))}</a>`;
-  });
   document.getElementById("dt-vis").addEventListener("click", () => {
     toggleIn(visitedStore, p.id);
     const on = visitedStore.get().includes(p.id);
@@ -171,17 +164,18 @@ function renderPage() {
     b.textContent = on ? t("visited.yes") : t("visited.mark");
   });
 
-  // Bản đồ nhỏ: ghim có tên + các điểm gần đó
+  // Bản đồ nhỏ: lúc mở chỉ có ghim của nơi này; lăn chuột thu nhỏ mới hiện các nơi khác
   if (hasCoords(p) && window.L) {
-    const mapEl = document.getElementById("dt-minimap");
-    miniMap = window.L.map(mapEl, { zoomControl: true, scrollWheelZoom: false, minZoom: 5, maxZoom: 17 })
-      .setView([p.lat, p.lng], p.cs === "area_reference" ? 12 : 14);
+    const L = window.L;
+    const from = p.cs === "area_reference" ? 12 : 14;
+    miniMap = L.map(document.getElementById("dt-minimap"), { minZoom: 5, maxZoom: 17 }).setView([p.lat, p.lng], from);
     addBaseMap(miniMap, lang);
-    nearby.forEach(({ x }) => {
-      window.L.circleMarker([x.lat, x.lng], { radius: 6, color: r.theme[0], weight: 2, fillColor: "#fff", fillOpacity: 1 })
-        .bindPopup(`<a href="./dia-danh.html?id=${encodeURIComponent(x.id)}">${esc(placeName(x, lang))}</a>`)
-        .addTo(miniMap);
-    });
+    const others = L.layerGroup(PLACES.filter((x) => x.id !== p.id && hasCoords(x)).map((x) =>
+      L.circleMarker([x.lat, x.lng], { radius: 7, color: "#fff", weight: 2, fillColor: regionById(x.r).theme[0], fillOpacity: 1 })
+        .bindTooltip(esc(placeName(x, lang)), { direction: "top", offset: [0, -6] })
+        .bindPopup(`<a href="./dia-danh.html?id=${encodeURIComponent(x.id)}">${esc(placeName(x, lang))}</a>`)));
+    const syncOthers = () => (miniMap.getZoom() < from ? others.addTo(miniMap) : others.remove());
+    miniMap.on("zoomend", syncOthers);
     namedPin([p.lat, p.lng], placeName(p, lang), r.theme).addTo(miniMap);
   }
 
@@ -193,6 +187,12 @@ function renderPage() {
       heroBg.style.transform = `translate3d(0, ${(y * 0.16).toFixed(1)}px, 0)`;
     }, { passive: true });
   }
+
+  // Cột phải dài hơn màn hình: cho cuộn hết cột rồi mới giữ lại, để bản đồ nhỏ không bị khuất tới cuối bài
+  const aside = root.querySelector(".detail-aside");
+  const fitAside = () => aside.style.setProperty("--fit", `${window.innerHeight - aside.offsetHeight - 20}px`);
+  new ResizeObserver(fitAside).observe(aside);
+  window.onresize = fitAside;
 
   // Load full place JSON
   loadPlace(p.id).then((full) => {

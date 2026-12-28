@@ -26,7 +26,7 @@ const read = (p) => readFileSync(join(ROOT, p), "utf8");
 const write = (p, s) => { mkdirSync(dirname(join(OUT, p)), { recursive: true }); writeFileSync(join(OUT, p), s); };
 const copy = (p) => { mkdirSync(dirname(join(OUT, p)), { recursive: true }); cpSync(join(ROOT, p), join(OUT, p), { recursive: true }); };
 
-const PAGES = ["index", "kham-pha", "vung-dat", "dia-danh", "ban-do", "chuyen-di", "yeu-thich", "nhat-ky",
+const PAGES = ["index", "kham-pha", "vung-dat", "dia-danh", "ban-do", "chuyen-di", "yeu-thich",
   "ghi-cong", "lienhe"];
 
 /* Mã nguồn và dữ liệu */
@@ -115,9 +115,8 @@ kham-pha.html             Tìm và lọc địa danh
 vung-dat.html             Trang của từng vùng
 dia-danh.html             Trang của từng địa danh
 ban-do.html               Bản đồ
-chuyen-di.html            Lên lịch trình
+chuyen-di.html            Lịch trình từng vùng: đi đâu, ăn gì, đi bằng gì
 yeu-thich.html            Nơi đã lưu
-nhat-ky.html              Nhật ký chuyến đi
 ghi-cong.html             Nguồn ảnh và giấy phép
 
 CÁC THƯ MỤC

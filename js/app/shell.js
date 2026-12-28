@@ -1,6 +1,6 @@
-// Dạo Việt — Shared Page Shell (Header, Footer, SelectionDock, Icons, Reveal, Lightbox)
-import { LANGS, PLACES, REGIONS, esc, ticketParts, tx, loadCredits, loadTexts, photoFocus, photoFocusY, placeById, placeName, tFor } from "./data.js";
-import { basketStore, favStore, importToPlan, isReducedMotion, langStore, motionStore, planStore, plannedIds, takeLegacyQueue, toggleIn } from "./store.js";
+// Dạo Việt — Shared Page Shell (Header, Footer, Icons, Reveal, Lightbox)
+import { LANGS, MACROS, PLACES, REGIONS, esc, ticketParts, tx, loadCredits, loadTexts, photoFocus, photoFocusY, placeById, placeName, regionById, regionName, tFor } from "./data.js";
+import { favStore, isReducedMotion, langStore, motionStore, toggleIn } from "./store.js";
 import { setupSearch } from "./search.js";
 import { festSwitchHtml, initFestive } from "./festive.js";
 
@@ -19,6 +19,7 @@ const ICON_PATHS = {
   expand: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
   search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
   pin: '<path d="M12 21s-6-5.5-6-11a6 6 0 1 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/>',
+  route: '<circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="5" r="2.2"/><path d="M8.2 19H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.8"/>',
   trash: '<path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13"/>',
   print: '<path d="M6 9V4h12v5M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v6H6z"/>',
 };
@@ -56,11 +57,9 @@ export function favBtnHtml(id, { light = false, label = false } = {}) {
   return `<button type="button" class="icon-btn${light ? " is-light" : ""}${label ? " is-label" : ""}" data-action="fav" data-id="${esc(id)}" aria-pressed="${on}" aria-label="${esc(txt)}" title="${esc(txt)}">${icon("heart", 18, on)}${label ? `<span>${esc(on ? t("fav.saved") : t("fav.short"))}</span>` : ""}</button>`;
 }
 
-export function selectBtnHtml(id, { light = false, label = false } = {}) {
-  const on = basketStore.get().includes(id);
-  const txt = on ? t("sel.remove") : t("sel.add");
-  return `<button type="button" class="icon-btn${light ? " is-light" : ""}${label ? " is-label" : ""}" data-action="select" data-id="${esc(id)}" aria-pressed="${on}" aria-label="${esc(txt)}" title="${esc(txt)}">${icon(on ? "check" : "plus", 18)}${label ? `<span>${esc(on ? t("sel.on") : t("sel.short"))}</span>` : ""}</button>`;
-}
+/** Nút mở lịch trình có sẵn của một vùng. */
+export const tripBtnHtml = (r, cls = "btn btn-sm") =>
+  `<a href="./chuyen-di.html?r=${encodeURIComponent(r.id)}" class="${cls}">${icon("route", 16)} ${esc(t("it.of", { r: regionName(r, langStore.get()) }))}</a>`;
 
 /** Tranh nền cho nơi chưa có ảnh riêng: trời, nắng, núi và mặt nước theo màu của vùng. Không ghi chữ lên khung ảnh. */
 export function noPhotoArt() {
@@ -205,7 +204,7 @@ export function keepFocus(root, render) {
 /** Báo lỗi tải dữ liệu kèm nút thử lại, thay cho trang trắng. */
 export function showLoadError(rootId, active, err) {
   console.error(err);
-  if (!document.getElementById("dv-header")) initShell({ active, hideDock: true, onLangChange: () => showLoadError(rootId, active, err) });
+  if (!document.getElementById("dv-header")) initShell({ active, onLangChange: () => showLoadError(rootId, active, err) });
   const root = document.getElementById(rootId);
   if (!root) return;
   root.innerHTML = `<div class="wrap" style="padding:130px 20px 80px;text-align:center;">
@@ -292,10 +291,6 @@ function setupDelegation() {
       e.preventDefault();
       toggleIn(favStore, id);
       syncActionButtons();
-    } else if (act === "select" && id) {
-      e.preventDefault();
-      toggleIn(basketStore, id);
-      syncActionButtons();
     } else if (act === "lightbox" && btn.dataset.src) {
       e.preventDefault();
       openLightbox(btn.dataset.src, btn.dataset.cap || "");
@@ -305,7 +300,6 @@ function setupDelegation() {
 
 export function syncActionButtons() {
   const favs = favStore.get();
-  const basket = basketStore.get();
   document.querySelectorAll('[data-action="fav"]').forEach((btn) => {
     const id = btn.dataset.id;
     const on = favs.includes(id);
@@ -316,21 +310,11 @@ export function syncActionButtons() {
     btn.title = txt;
     btn.innerHTML = icon("heart", 18, on) + (label ? `<span>${esc(on ? t("fav.saved") : t("fav.short"))}</span>` : "");
   });
-  document.querySelectorAll('[data-action="select"]').forEach((btn) => {
-    const id = btn.dataset.id;
-    const on = basket.includes(id);
-    const label = btn.classList.contains("is-label");
-    btn.setAttribute("aria-pressed", String(on));
-    const txt = on ? t("sel.remove") : t("sel.add");
-    btn.setAttribute("aria-label", txt);
-    btn.title = txt;
-    btn.innerHTML = icon(on ? "check" : "plus", 18) + (label ? `<span>${esc(on ? t("sel.on") : t("sel.short"))}</span>` : "");
-  });
 }
 
 /**
- * Initialize shared Header, Footer, SelectionDock, language switcher & motion toggle.
- * @param {{ active: string, overlay?: boolean, hideDock?: boolean, onLangChange?: () => void }} opts
+ * Initialize shared Header, Footer, language switcher & motion toggle.
+ * @param {{ active: string, overlay?: boolean, onLangChange?: () => void }} opts
  */
 /** Khối "Nguồn & giấy phép" cuối trang: ghi công ở đây, không đè chữ lên ảnh. */
 export function creditsBlockHtml() {
@@ -376,20 +360,16 @@ export function wireCreditsBlock(root, extraIds = []) {
 }
 
 export function initShell(opts = {}) {
-  const { active = "", overlay = false, hideDock = false, onLangChange } = opts;
+  const { active = "", overlay = false, onLangChange } = opts;
   setupDelegation();
   setupSearch();
   syncMotionClass();
-  const fromLegacy = takeLegacyQueue();
-  if (fromLegacy.length) basketStore.set((prev) => [...new Set([...prev, ...fromLegacy])]);
 
   let headerEl = document.getElementById("dv-header");
   let drawerEl = document.getElementById("dv-mobile-nav");
   let footerEl = document.getElementById("dv-footer");
-  let dockEl = document.getElementById("dv-dock");
   let progEl = document.getElementById("dv-read-progress");
   let drawerOpen = false;
-  let dockExpanded = false;
 
   if (!progEl) {
     progEl = document.createElement("div");
@@ -411,12 +391,6 @@ export function initShell(opts = {}) {
     drawerEl.setAttribute("role", "dialog");
     drawerEl.setAttribute("aria-modal", "true");
     headerEl.after(drawerEl);
-  }
-  if (!dockEl) {
-    dockEl = document.createElement("aside");
-    dockEl.id = "dv-dock";
-    dockEl.className = "selection-dock no-print";
-    document.body.appendChild(dockEl);
   }
   if (!footerEl) {
     footerEl = document.createElement("footer");
@@ -440,28 +414,26 @@ export function initShell(opts = {}) {
     const skipEl = document.querySelector(".skip-link");
     if (skipEl) skipEl.textContent = t("nav.skip");
     const favCount = favStore.get().length;
-    const tripBadge = new Set([...basketStore.get(), ...plannedIds(planStore.get())]).size;
     const reduced = motionStore.get();
 
     const links = [
       { id: "home", href: "./index.html", label: t("nav.home") },
       { id: "explore", href: "./kham-pha.html", label: t("nav.explore") },
       { id: "map", href: "./ban-do.html", label: t("nav.map") },
-      { id: "trip", href: "./chuyen-di.html", label: t("nav.trip"), badge: tripBadge },
+      { id: "trip", href: "./chuyen-di.html", label: t("nav.trip") },
       { id: "fav", href: "./yeu-thich.html", label: t("nav.fav"), badge: favCount },
-      { id: "journal", href: "./nhat-ky.html", label: t("nav.journal") },
       { id: "contact", href: "./lienhe.html", label: t("nav.contact") },
     ];
 
     headerEl.innerHTML = `
       <div class="wrap-wide site-header__inner">
-        <a href="./index.html" class="brand-mark" aria-label="Dạo Việt">Dạo Việt<span class="dot" aria-hidden="true">.</span></a>
+        <a href="./index.html" class="brand-mark" aria-label="Dạo Việt"><span class="brand-mark__word">Dạo Việt<span class="dot" aria-hidden="true">.</span></span><small aria-hidden="true">${esc(t("brand.line"))}</small></a>
         <nav class="nav-desktop" aria-label="${esc(t("nav.main"))}">
           ${links.map((l) => `<a href="${l.href}" class="nav-link${active === l.id ? " is-active" : ""}">${esc(l.label)}${l.badge ? `<span class="nav-badge">${l.badge}</span>` : ""}</a>`).join("")}
         </nav>
         <div class="header-actions">
           ${festSwitchHtml(t)}
-          <button type="button" class="search-btn" data-dv-search aria-haspopup="dialog" aria-label="${esc(t("search"))}" title="${esc(t("search"))}">${icon("search", 21)}</button>
+          <button type="button" class="search-btn" data-dv-search aria-haspopup="dialog" aria-label="${esc(t("search"))}" title="${esc(t("search"))}">${icon("search", 20)}<span>${esc(t("search.pill"))}</span></button>
           <button type="button" id="dv-motion-btn" class="motion-toggle" aria-pressed="${reduced}" title="${esc(reduced ? t("motion.on") : t("motion.reduce"))}">${esc(t("motion.reduce"))}</button>
           <label class="sr-only" for="dv-lang-sel">${esc(t("nav.lang"))}</label>
           <select id="dv-lang-sel" class="lang-select">
@@ -502,27 +474,34 @@ export function initShell(opts = {}) {
     updateHeaderStyle();
   };
 
+  // Chân trang: mỗi miền vài vùng được ghé nhiều, để đọc tới cuối vẫn có chỗ đi tiếp
+  const FOOT_REGIONS = {
+    bac: ["ha-noi", "ha-long", "sa-pa", "ha-giang", "ninh-binh"],
+    trung: ["da-nang", "hoi-an", "hue", "nha-trang", "da-lat"],
+    nam: ["tp-ho-chi-minh", "vung-tau", "con-dao", "tay-ninh", "dong-nai"],
+    tay: ["phu-quoc", "can-tho", "chau-doc", "ben-tre", "ca-mau"],
+  };
   const renderFooter = () => {
+    const lang = langStore.get();
     const pCount = PLACES.length || 260;
     const rCount = REGIONS.length || 35;
+    const col = (title, links) => `
+      <nav class="site-footer__nav" aria-label="${esc(title)}">
+        <p class="site-footer__title">${esc(title)}</p>
+        ${links.map(([href, text]) => `<a href="${href}">${esc(text)}</a>`).join("")}
+      </nav>`;
+    const regionLinks = (page, ids) => ids.map(regionById).filter(Boolean).map((r) => [`./${page}.html?r=${encodeURIComponent(r.id)}`, regionName(r, lang)]);
     footerEl.innerHTML = `
       <div class="wrap-wide site-footer__grid">
-        <div>
-          <p class="font-display" style="font-size:1.9rem;">Dạo Việt<span class="text-seal">.</span></p>
-          <p style="margin-top:8px;max-width:420px;color:rgba(244,239,230,.72);font-size:.94rem;">${esc(t("foot.tag"))}</p>
-          <p style="margin-top:20px;font-size:.84rem;color:rgba(244,239,230,.58);">${esc(t("foot.stats", { p: pCount, r: rCount }))}</p>
+        <div class="site-footer__brand">
+          <p class="font-display site-footer__name">Dạo Việt<span class="text-seal">.</span></p>
+          <p class="site-footer__tag">${esc(t("foot.tag"))}</p>
+          <p class="site-footer__stats"><strong>${pCount}</strong> ${esc(t("foot.places"))}<strong>${rCount}</strong> ${esc(t("foot.regions"))}</p>
+          <button type="button" class="site-footer__search" data-dv-search aria-haspopup="dialog">${icon("search", 18)} ${esc(t("search.pill"))}</button>
         </div>
-        <nav class="site-footer__nav" aria-label="${esc(t("foot.nav"))}">
-          <a href="./kham-pha.html">${esc(t("nav.explore"))}</a>
-          <a href="./ban-do.html">${esc(t("nav.map"))}</a>
-          <a href="./chuyen-di.html">${esc(t("nav.trip"))}</a>
-          <a href="./yeu-thich.html">${esc(t("nav.fav"))}</a>
-          <a href="./nhat-ky.html">${esc(t("nav.journal"))}</a>
-        </nav>
-        <nav class="site-footer__nav" aria-label="${esc(t("foot.about"))}">
-          <a href="./lienhe.html">${esc(t("nav.contact"))}</a>
-          <a href="./ghi-cong.html">${esc(t("nav.credits"))}</a>
-        </nav>
+        ${col(t("foot.nav"), [["./kham-pha.html", t("nav.explore")], ["./ban-do.html", t("nav.map")], ["./chuyen-di.html", t("nav.trip")], ["./yeu-thich.html", t("nav.fav")], ["./lienhe.html", t("nav.contact")], ["./ghi-cong.html", t("nav.credits")]])}
+        ${MACROS.filter((m) => FOOT_REGIONS[m.id]).map((m) => col(t(m.key), regionLinks("vung-dat", FOOT_REGIONS[m.id]))).join("")}
+        ${col(t("foot.trips"), regionLinks("chuyen-di", ["ha-giang", "da-nang", "da-lat", "phu-quoc", "can-tho"]))}
       </div>
       <div class="site-footer__bottom">
         <div class="wrap-wide site-footer__bottom-inner">
@@ -530,64 +509,6 @@ export function initShell(opts = {}) {
           <span>${esc(t("foot.photos"))}</span>
         </div>
       </div>`;
-  };
-
-  const renderDock = () => {
-    const lang = langStore.get();
-    const basket = basketStore.get();
-    if (!basket.length) dockExpanded = false;
-    const show = !hideDock && basket.length > 0;
-    dockEl.classList.toggle("is-visible", show);
-    if (!show) return;
-    dockEl.setAttribute("aria-label", t("dock.label"));
-
-    const trayHtml = dockExpanded ? `
-      <div class="selection-dock__tray">
-        ${basket.map((id) => {
-          const p = placeById(id);
-          const label = p ? placeName(p, lang) : id;
-          return `<div class="selection-dock__row">
-            <a href="./dia-danh.html?id=${encodeURIComponent(id)}">${esc(label)}</a>
-            <button type="button" class="selection-dock__rm" data-dock-rm="${esc(id)}" aria-label="${esc(t("delete"))} ${esc(label)}" title="${esc(t("delete"))}">×</button>
-          </div>`;
-        }).join("")}
-      </div>` : "";
-
-    dockEl.innerHTML = `
-      ${trayHtml}
-      <div class="selection-dock__bar">
-        <button type="button" id="dv-dock-toggle" class="selection-dock__toggle" aria-expanded="${dockExpanded}">
-          <span>${esc(t("dock.count", { n: basket.length }))}</span>
-          ${icon(dockExpanded ? "down" : "up", 15)}
-        </button>
-        <div class="selection-dock__actions">
-          <button type="button" id="dv-dock-clear" class="icon-btn is-light" style="min-width:34px;min-height:34px;" aria-label="${esc(t("plan.basket.clear"))}" title="${esc(t("plan.basket.clear"))}">
-            ${icon("trash", 15)}
-          </button>
-          <button type="button" id="dv-dock-go" class="btn btn-seal btn-sm">
-            ${esc(t("plan.open"))} ${icon("arrow", 14)}
-          </button>
-        </div>
-      </div>`;
-
-    dockEl.querySelector("#dv-dock-toggle").addEventListener("click", () => {
-      dockExpanded = !dockExpanded;
-      renderDock();
-    });
-    dockEl.querySelector("#dv-dock-clear").addEventListener("click", () => {
-      basketStore.set([]);
-    });
-    dockEl.querySelector("#dv-dock-go").addEventListener("click", () => {
-      importToPlan(basketStore.get());
-      basketStore.set([]);
-      location.href = "./chuyen-di.html";
-    });
-    dockEl.querySelectorAll("[data-dock-rm]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const rmId = btn.dataset.dockRm;
-        basketStore.set((prev) => prev.filter((x) => x !== rmId));
-      });
-    });
   };
 
   window.addEventListener("scroll", updateHeaderStyle, { passive: true });
@@ -604,23 +525,19 @@ export function initShell(opts = {}) {
   initFestive(headerEl, t);
   renderHeader();
   renderFooter();
-  renderDock();
 
   favStore.subscribe(() => { renderHeader(); syncActionButtons(); });
-  basketStore.subscribe(() => { renderHeader(); renderDock(); syncActionButtons(); });
-  planStore.subscribe(() => { renderHeader(); });
   // Chờ tải xong bản dịch rồi mới vẽ lại một lượt, để đầu trang và nội dung không lệch ngôn ngữ
   langStore.subscribe((lang) => {
     loadTexts(lang).then(() => {
       if (langStore.get() !== lang) return;
       renderHeader();
       renderFooter();
-      renderDock();
-      if (onLangChange) onLangChange();
+          if (onLangChange) onLangChange();
     });
   });
 
-  return { renderHeader, renderFooter, renderDock };
+  return { renderHeader, renderFooter };
 }
 
 /** Hai hàng vé và giờ mở cho mọi khung thông tin; thiếu cả hai thì gộp còn một hàng. */
