@@ -36,7 +36,7 @@ const PAGES = ["index", "kham-pha", "vung-dat", "dia-danh", "ban-do", "chuyen-di
 /* Trang: thay thẻ module bằng khoi-dong.js, tách đoạn mã nằm trong lienhe.html ra tệp riêng */
 const modules = {};
 for (const page of PAGES) {
-  let html = read(`${page}.html`).replace(/\s*<link rel="manifest"[^>]*>/, "");
+  let html = read(`${page}.html`).replace(/\s*<link rel="(?:manifest|modulepreload|preload)"[^>]*>/g, "");
   html = html.replace(/<script type="module"(?: src="\.\/js\/app\/([a-z]+)\.js")?>([\s\S]*?)<\/script>/, (_, src, inline) => {
     const name = src || "contact";
     if (!src) write("js/app/contact.js", `// Trang Liên hệ\n${inline.replace(/^ {4}/gm, "").replaceAll("./js/app/", "./").trim()}\n`);

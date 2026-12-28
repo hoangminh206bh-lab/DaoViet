@@ -1,12 +1,12 @@
 // Dạo Việt — Place Detail Page Controller (Pure Vanilla ES Module)
 import {
-  PLACES, currentId, esc, googleMapsUrl, groupName, hasCoords, hasTranslation,
+  PLACES, currentId, esc, googleMapsDirUrl, googleMapsUrl, groupName, hasCoords, hasTranslation,
   haversineKm, hero, loadCoreData, loadPlace, mapsUrl, placeById, placeName,
   placeShort, regionById, regionName, thumb, tx,
 } from "./data.js";
 import { isReducedMotion, langStore, toggleIn, visitedStore } from "./store.js";
 import { addBaseMap, namedPin } from "./basemap.js";
-import { creditsBlockHtml, favBtnHtml, icon, imgHtml, initShell, noPhotoArt, showLoadError, observeReveals, setTheme, t, tripBtnHtml, wireCreditsBlock, wirePanDrag, wirePanoramas, ticketHoursHtml } from "./shell.js";
+import { creditsBlockHtml, favBtnHtml, icon, imgHtml, initShell, noPhotoArt, showLoadError, observeReveals, setTheme, t, thumbBehind, wireCreditsBlock, wirePanDrag, wirePanoramas, stayText, ticketHoursHtml } from "./shell.js";
 
 const params = new URLSearchParams(location.search);
 const placeId = currentId(params.get("id") || "deo-ma-pi-leng");
@@ -59,7 +59,7 @@ function renderPage() {
   root.innerHTML = `
     <article>
       <section class="detail-hero on-dark${wholePhoto && p.img ? " is-contain" : ""}" id="dt-hero" style="background:${esc(r.theme[0])};">
-        <div class="detail-hero__bg" id="dt-hero-bg">
+        <div class="detail-hero__bg" id="dt-hero-bg" style="${thumbBehind(p.img ? p.id : "", r.theme[0])}">
           ${p.img ? `<img data-pano src="${esc(hero(p.id))}" alt="${esc(placeName(p, lang))}">` : noPhotoArt()}
         </div>
         <div class="detail-hero__scrim"></div>
@@ -79,7 +79,7 @@ function renderPage() {
           <a href="./vung-dat.html?r=${encodeURIComponent(p.r)}&p=${encodeURIComponent(p.id)}" class="detail-bar__journey">${esc(t("detail.in.journey"))}</a>
           <div class="detail-bar__actions">
             ${favBtnHtml(p.id, { label: true })}
-            ${tripBtnHtml(r, "btn btn-solid btn-sm")}
+            <a href="./chuyen-di.html?r=${encodeURIComponent(r.id)}" class="btn btn-solid btn-sm">${icon("route", 16)} <span class="detail-bar__full">${esc(t("it.of", { r: regionName(r, lang) }))}</span><span class="detail-bar__short">${esc(t("nav.trip"))}</span></a>
           </div>
         </div>
       </div>
@@ -90,7 +90,7 @@ function renderPage() {
         </div>
 
         <aside class="detail-aside" aria-label="${esc(t("detail.quick"))}">
-          <div class="deep-panel on-dark">
+          <div class="deep-panel on-dark detail-quick">
             <h2 class="eyebrow pop">${esc(t("detail.quick"))}</h2>
             <dl id="dt-quick" style="margin-top:12px;display:grid;grid-template-columns:fit-content(5.6rem) 1fr;gap:8px 16px;font-size:.88rem;">
               <dt class="text-mute">${esc(t("region"))}</dt>
@@ -98,7 +98,10 @@ function renderPage() {
               <dt class="text-mute">${esc(t("coords"))}</dt>
               <dd>${hasCoords(p) ? `${p.lat.toFixed(4)}, ${p.lng.toFixed(4)}<span class="text-mute" style="display:block;font-size:.76rem;">${esc(t("coords.type." + (p.cs || "area_reference")))}</span>` : esc(t("coords.none"))}</dd>
             </dl>
-            <button type="button" id="dt-vis" class="chip" style="margin-top:14px;" aria-pressed="${visited}">${esc(visited ? t("visited.yes") : t("visited.mark"))}</button>
+            <div class="detail-quick__acts">
+            <button type="button" id="dt-vis" class="chip" aria-pressed="${visited}">${esc(visited ? t("visited.yes") : t("visited.mark"))}</button>
+            <a class="chip" href="${esc(googleMapsDirUrl([p]))}" target="_blank" rel="noreferrer">${icon("pin", 14)} ${esc(t("map.dir"))}</a>
+            </div>
           </div>
 
           ${hasCoords(p) ? `
@@ -202,7 +205,7 @@ function renderPage() {
       <dt class="text-mute">${esc(t("region"))}</dt>
       <dd><a href="./vung-dat.html?r=${encodeURIComponent(r.id)}">${esc(regionName(r, lang))}</a></dd>
       <dt class="text-mute">${esc(t("duration"))}</dt>
-      <dd>${esc(full.durationMin ? `${full.durationMin} ${t("min")}${full.durationEst ? ` (${t("estimate")})` : ""}` : (full.durationText ? tx(full.durationText, full, lang) : t("na")))}</dd>
+      <dd>${esc(stayText(full.durationMin) || (full.durationText ? tx(full.durationText, full, lang) : t("na")))}</dd>
       ${ticketHoursHtml(full, lang)}
       <dt class="text-mute">${esc(t("coords"))}</dt>
       <dd>${hasCoords(p) ? `${p.lat.toFixed(4)}, ${p.lng.toFixed(4)}<span class="text-mute" style="display:block;font-size:.76rem;">${esc(t("coords.type." + (p.cs || "area_reference")))}</span>` : esc(t("coords.none"))}</dd>

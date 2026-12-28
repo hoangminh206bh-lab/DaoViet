@@ -43,6 +43,96 @@ test('Lịch trình: đủ 35 vùng, vùng nào cũng có nơi ghé, bữa ăn v
   }
 });
 
+test('Lịch trình: ngày nào cũng đi kịp, không quá 11 tiếng cả ăn uống và đi lại', async (page) => {
+  await open(page, 'chuyen-di.html', TRIP);
+  const long = await page.evaluate(async () => {
+    const { plansOf, routes } = await import('./js/app/lich-trinh.js');
+    const { REGIONS, placeById } = await import('./js/app/data.js');
+    const out = [];
+    const check = (tag, days) => days.forEach((day, i) => {
+      const min = day.reduce((n, x) => n + (x.min || 0) + (x.eat ? 45 : x.stay || Math.min(placeById(x.id)?.d || 0, 480)), 0);
+      const trek = day.some((x) => placeById(x.id)?.d >= 960); // Hang Én: đi bộ và ngủ lại trong hang
+      if (min > 660 && !trek) out.push(`${tag} ngày ${i + 1}: ${(min / 60).toFixed(1)} giờ`);
+    });
+    REGIONS.forEach((r) => plansOf(r.id).forEach((p, i) => check(`${r.id}#${i}`, p.days)));
+    routes().forEach((c) => check(c.id, c.days));
+    return out;
+  });
+  assert.deepEqual(long, []);
+  assert.equal(await page.locator('.it-day__total').count(), await page.locator('.it .it-day').count());
+});
+
+for (const fest of ['noel', 'tet']) {
+  test(`Tuyết và cánh hoa (${fest}) né chữ mà vẫn rơi ở chỗ trống`, async (page) => {
+    await page.addInitScript((f) => localStorage.setItem('daoviet.v2.fest', JSON.stringify(f)), fest);
+    await open(page, 'index.html', '.fest-fall');
+    await page.waitForTimeout(2500);
+    const { onText, free } = await page.evaluate(async () => {
+      const c = document.querySelector('.fest-fall'), g = c.getContext('2d'), k = c.width / c.clientWidth;
+      const boxes = ['.hero__title', '.hero__lead', '.hero-search input', '.nav-desktop'].map((s) => document.querySelector(s).getBoundingClientRect());
+      const ink = (b) => {
+        const d = g.getImageData(b.left * k, b.top * k, Math.max(1, b.width * k), Math.max(1, b.height * k)).data;
+        let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 60) n++;
+        return n / (d.length / 4);
+      };
+      let onText = 0, free = 0;
+      for (let i = 0; i < 8; i++) {
+        await new Promise((r) => setTimeout(r, 250));
+        onText += boxes.reduce((n, b) => n + ink(b), 0) / boxes.length;
+        free += ink({ left: innerWidth * .5, top: innerHeight * .2, width: innerWidth * .3, height: innerHeight * .75 });
+      }
+      return { onText, free };
+    });
+    assert.ok(free > 0.004, `chỗ trống gần như không có gì rơi (${free})`);
+    assert.ok(onText < free * 0.3, `còn che chữ: ${onText.toFixed(4)} so với ${free.toFixed(4)} ở chỗ trống`);
+  }, { viewport: DESKTOP });
+}
+
+test('Trang chủ: tên vùng nằm trong đúng lớp ảnh của vùng đó', async (page) => {
+  await open(page, 'index.html', '.journey__layer');
+  const rows = await page.locator('.journey__layer').evaluateAll((els) => els.map((e) => ({
+    img: e.querySelector('img').getAttribute('src'), name: e.querySelector('.journey__region-name').textContent.trim(), link: e.querySelector('a').getAttribute('href'),
+  })));
+  assert.equal(rows.length, 4);
+  const regions = await page.evaluate(async () => (await (await fetch('./data/regions.json')).json()).map((r) => [r.id, r.hero, r.name]));
+  for (const r of rows) {
+    const [, hero, name] = regions.find(([id]) => r.link.endsWith('r=' + id));
+    assert.equal(name, r.name);
+    assert.ok(r.img.endsWith(`/${hero}.webp`), `${r.name}: ${r.img}`);
+  }
+}, { locale: 'vi-VN' });
+
+test('La bàn: chọn nơi xuất phát thì chuyến ngắn gợi ý nơi gần', async (page) => {
+  await open(page, 'index.html', '#cp-from');
+  await page.selectOption('#cp-days', '2');
+  for (const [from, far] of [['tp-ho-chi-minh', 'bac'], ['ha-noi', 'nam']]) {
+    await page.selectOption('#cp-from', from);
+    const ids = await page.locator('.compass__reg-link').evaluateAll((els) => els.map((e) => new URL(e.href).searchParams.get('r')));
+    const macro = await page.evaluate(async () => Object.fromEntries((await (await fetch('./data/regions.json')).json()).map((r) => [r.id, r.macro])));
+    assert.ok(ids.every((id) => macro[id] !== far && id !== from), `${from}: ${ids}`);
+  }
+});
+
+test('Khách ở Việt Nam mở lần đầu thấy tiếng Việt dù máy đặt tiếng Anh', async (page) => {
+  await open(page, 'index.html', '.hero__title');
+  assert.equal(await page.evaluate(() => document.documentElement.lang), 'vi');
+}, { locale: 'en-US', timezoneId: 'Asia/Ho_Chi_Minh' });
+
+test('Bản đồ: nơi chưa ghim có danh sách riêng, bấm tên thì mở đúng ghim kèm chỉ đường', async (page) => {
+  await open(page, 'ban-do.html', '#mp-list button');
+  const total = await page.evaluate(async () => { const m = await import('./js/app/data.js'); return [m.PLACES.length, m.PLACES.filter(m.hasCoords).length]; });
+  assert.equal(await page.locator('#mp-list > li').count(), total[1]);
+  assert.equal(await page.locator('#mp-loose li').count(), total[0] - total[1]);
+  for (let i = 0; i < 2; i++) { // bấm lần hai khi bản đồ đang đứng đúng chỗ vẫn phải mở được
+    await page.locator('#mp-list button').nth(4).click();
+    await page.locator('.leaflet-popup').waitFor();
+    assert.match(await page.locator('.leaflet-popup a[target="_blank"]').getAttribute('href'), /google\.com\/maps\/dir/);
+    await page.waitForTimeout(700);
+    await page.locator('.leaflet-popup-close-button').click();
+    await page.locator('.leaflet-popup').waitFor({ state: 'detached' });
+  }
+});
+
 test('Lịch trình: mọi kiểu đi và cung nối nhiều vùng đều dựng được, đủ 5 ngôn ngữ', async (page) => {
   await open(page, 'chuyen-di.html', TRIP);
   const bad = await page.evaluate(async () => {
@@ -197,6 +287,8 @@ test('Tìm kiếm nhận cách gõ phổ biến và có nút đặt lại', asyn
   assert.ok(await page.isVisible('#ex-reset'));
   await page.click('#ex-reset');
   assert.equal(await page.isVisible('#ex-reset'), false);
+  assert.equal(await page.locator('[data-ex-int]').count(), 9);
+  await page.click('#ex-more-int');
   assert.equal(await page.locator('[data-ex-int]').count(), 17);
 });
 
@@ -434,7 +526,7 @@ for (const [lang, htmlLang, scriptRe] of [
     assert.equal(await page.evaluate(() => document.documentElement.lang), htmlLang);
     assert.match(await page.title(), scriptRe, `title trang chủ ${lang}`);
     assert.doesNotMatch(await page.title(), /Travel slowly/i);
-    for (const sel of ['.compass__reg-link .text-ink-2', '.month-card__note', '#j-tag']) {
+    for (const sel of ['.compass__reg-link .text-ink-2', '.month-card__note', '.journey__layer .pretty']) {
       const txt = await page.locator(sel).first().textContent();
       assert.match(txt, scriptRe, `${sel} (${lang}): ${txt}`);
     }
@@ -494,7 +586,7 @@ for (const [lang, htmlLang, scriptRe] of [
   const browser = await chromium.launch();
   let failed = 0;
   const run = async ({ name, fn, opts }) => {
-    const ctx = await browser.newContext({ viewport: opts.viewport || DESKTOP, locale: opts.locale || 'vi-VN' });
+    const ctx = await browser.newContext({ viewport: opts.viewport || DESKTOP, locale: opts.locale || 'vi-VN', timezoneId: opts.timezoneId });
     const page = await ctx.newPage();
     page.setDefaultTimeout(15000);
     const errors = [];

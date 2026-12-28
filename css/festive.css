@@ -169,7 +169,8 @@ html[data-fest="noel"] .fest-corner--l { display: none; }
 html[data-fest="tet"] .fest-corner--l { background-image: url(../img/fest/canh-dao.svg); }
 @keyframes festSway { from { transform: rotate(-.7deg); } to { transform: rotate(1deg); } }
 
-@media (min-width: 1024px) and (max-height: 720px) { .fest-corner { width: 290px; } .fest-corner--l { width: 230px; } }
+/* Cành hoa dừng phía trên dòng chữ đầu và vòng ảnh nhỏ, màn thấp thì cành ngắn lại */
+@media (min-width: 1024px) { .fest-corner { width: clamp(200px, min(33vw, (100vh - 575px) * 1.4), 520px); } .fest-corner--l { width: clamp(150px, min(25vw, (100vh - 585px) * 1.4), 400px); } }
 
 /* ---- Bản đồ ---- */
 /* Hình trên biển: cỡ theo mức phóng (--art), đổi áo theo mùa */

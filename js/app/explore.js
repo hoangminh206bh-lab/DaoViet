@@ -6,7 +6,7 @@ import {
 } from "./data.js";
 import { langStore, prefStore } from "./store.js";
 import { placeScore } from "./reco.js";
-import { favBtnHtml, hydrateImages, icon, imgHtml, initShell, keepFocus, observeReveals, showLoadError, t, ticketHoursHtml, tripBtnHtml } from "./shell.js";
+import { favBtnHtml, hydrateImages, icon, imgHtml, initShell, keepFocus, observeReveals, regionOptions, showLoadError, t, stayText, ticketHoursHtml, tripBtnHtml } from "./shell.js";
 
 const PAGE_SIZE = 30;
 const params = new URLSearchParams(location.search);
@@ -16,11 +16,12 @@ const state = {
   macro: params.get("m") || "",
   region: params.get("r") || "",
   interest: params.get("i") || "",
-  onlyImg: params.get("img") === "1",
   sort: params.get("sort") || "default",
   limit: PAGE_SIZE,
 };
 
+const FEW_INTS = 8;
+let allInts = false;
 let qvBackdrop = null;
 let qvDrawer = null;
 let qvPlaceId = null;
@@ -124,7 +125,7 @@ function openQuickView(id) {
         </div>` : ""}
       <dl style="margin-top:18px;padding-top:14px;border-top:1px solid var(--line);display:grid;grid-template-columns:fit-content(5.6rem) 1fr;gap:6px 14px;font-size:.86rem;">
         <dt class="text-mute">${esc(t("duration"))}</dt>
-        <dd>${esc(full.durationMin ? `${full.durationMin} ${t("min")}${full.durationEst ? ` (${t("estimate")})` : ""}` : t("na"))}</dd>
+        <dd>${esc(stayText(full.durationMin) || t("na"))}</dd>
       ${ticketHoursHtml(full, lang)}
       </dl>
     `;
@@ -138,7 +139,6 @@ function syncUrl() {
   if (state.macro) p.set("m", state.macro);
   if (state.region) p.set("r", state.region);
   if (state.interest) p.set("i", state.interest);
-  if (state.onlyImg) p.set("img", "1");
   if (state.sort && state.sort !== "default") p.set("sort", state.sort);
   if (curLang) p.set("lang", curLang);
   const qs = p.toString();
@@ -165,7 +165,6 @@ function getFiltered() {
     if (state.macro && r?.macro !== state.macro) return false;
     if (state.region && p.r !== state.region) return false;
     if (state.interest && !p.i.includes(state.interest)) return false;
-    if (state.onlyImg && !p.img) return false;
     return matchPlace(p, state.q, lang) > 0;
   });
 
@@ -190,7 +189,7 @@ function renderResults() {
   if (countEl) countEl.textContent = t("count.places", { n: list.length });
 
   const resetBtn = document.getElementById("ex-reset");
-  if (resetBtn) resetBtn.style.display = state.q || state.macro || state.region || state.interest || state.onlyImg ? "" : "none";
+  if (resetBtn) resetBtn.style.display = state.q || state.macro || state.region || state.interest ? "" : "none";
 
   const grid = document.getElementById("ex-grid");
   if (!grid) return;
@@ -251,6 +250,8 @@ function renderPage() {
   document.title = `${t("nav.explore")} — Dạo Việt`;
   const root = document.getElementById("explore-root");
 
+  if (INTERESTS.indexOf(state.interest) >= FEW_INTS) allInts = true;
+  const ints = allInts ? INTERESTS : INTERESTS.slice(0, FEW_INTS);
   const filteredRegions = state.macro ? REGIONS.filter((r) => r.macro === state.macro) : REGIONS;
 
   root.innerHTML = `
@@ -279,7 +280,7 @@ function renderPage() {
           <label class="sr-only" for="ex-region">${esc(t("region"))}</label>
           <select id="ex-region" class="field">
             <option value="">${esc(t("all"))} (${filteredRegions.length})</option>
-            ${filteredRegions.map((r) => `<option value="${r.id}"${state.region === r.id ? " selected" : ""}>${esc(regionName(r, lang))}</option>`).join("")}
+            ${regionOptions(state.region, lang, state.macro)}
           </select>
         </div>
         <div>
@@ -295,11 +296,9 @@ function renderPage() {
       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-bottom:18px;border-bottom:1px solid var(--line);">
         <div class="ex-chips no-scrollbar">
         <button type="button" class="chip" data-ex-int="" aria-pressed="${state.interest === ""}">${esc(t("all"))}</button>
-        ${INTERESTS.map((i) => `<button type="button" class="chip" data-ex-int="${i}" aria-pressed="${state.interest === i}">${esc(t("int." + i))}</button>`).join("")}
+        ${ints.map((i) => `<button type="button" class="chip" data-ex-int="${i}" aria-pressed="${state.interest === i}">${esc(t("int." + i))}</button>`).join("")}
+        <button type="button" id="ex-more-int" class="chip chip-dashed">${esc(allInts ? t("less") : t("more"))}</button>
         </div>
-        <label style="margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:.84rem;cursor:pointer;">
-          <input id="ex-img" type="checkbox"${state.onlyImg ? " checked" : ""}> ${esc(t("filter.img"))}
-        </label>
       </div>
 
       <div style="display:flex;align-items:center;justify-content:space-between;padding-block:16px;">
@@ -316,7 +315,6 @@ function renderPage() {
   root.querySelector("#ex-macro").addEventListener("change", (e) => { state.macro = e.target.value; state.region = ""; state.limit = PAGE_SIZE; syncUrl(); keepFocus(root, renderPage); });
   root.querySelector("#ex-region").addEventListener("change", (e) => { state.region = e.target.value; state.limit = PAGE_SIZE; syncUrl(); renderResults(); });
   root.querySelector("#ex-sort").addEventListener("change", (e) => { state.sort = e.target.value; state.limit = PAGE_SIZE; syncUrl(); renderResults(); });
-  root.querySelector("#ex-img").addEventListener("change", (e) => { state.onlyImg = e.target.checked; state.limit = PAGE_SIZE; syncUrl(); renderResults(); });
   root.querySelectorAll("[data-ex-int]").forEach((b) => b.addEventListener("click", () => {
     state.interest = b.dataset.exInt;
     state.limit = PAGE_SIZE;
@@ -325,8 +323,13 @@ function renderPage() {
     keepFocus(root, renderPage);
     root.querySelector(".ex-chips").scrollLeft = chips;
   }));
+  root.querySelector("#ex-more-int").addEventListener("click", () => {
+    allInts = !allInts;
+    if (!allInts && INTERESTS.indexOf(state.interest) >= FEW_INTS) { state.interest = ""; syncUrl(); }
+    keepFocus(root, renderPage);
+  });
   root.querySelector("#ex-reset").addEventListener("click", () => {
-    Object.assign(state, { q: "", macro: "", region: "", interest: "", onlyImg: false, sort: "default", limit: PAGE_SIZE });
+    Object.assign(state, { q: "", macro: "", region: "", interest: "", sort: "default", limit: PAGE_SIZE });
     syncUrl();
     renderPage();
     root.querySelector("#ex-q").focus({ preventScroll: true });

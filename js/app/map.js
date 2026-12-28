@@ -1,12 +1,12 @@
 // Dạo Việt — Interactive Map Page (Pure Vanilla ES Module + Local Leaflet)
 // Nền bản đồ và nhãn biển đảo Việt Nam nằm ở basemap.js
 import {
-  INTERESTS, MACROS, PLACES, REGIONS, esc, hasCoords, loadCoreData, matchPlace,
-  placeName, placeShort, regionById, regionName, thumb,
+  INTERESTS, MACROS, PLACES, esc, hasCoords, loadCoreData, matchPlace,
+  googleMapsDirUrl, placeName, placeShort, regionById, regionName, thumb,
 } from "./data.js";
 import { VN_BOUNDS, addBaseMap } from "./basemap.js";
-import { langStore } from "./store.js";
-import { favBtnHtml, hydrateImages, imgHtml, initShell, keepFocus, showLoadError, t } from "./shell.js";
+import { isReducedMotion, langStore } from "./store.js";
+import { favBtnHtml, hydrateImages, imgHtml, icon, initShell, keepFocus, regionOptions, showLoadError, t } from "./shell.js";
 
 const params = new URLSearchParams(location.search);
 const state = {
@@ -30,7 +30,6 @@ const markerById = new Map();
 function getFiltered() {
   const lang = langStore.get();
   return PLACES.filter((p) => {
-    if (!hasCoords(p)) return false;
     const r = regionById(p.r);
     if (state.macro && r?.macro !== state.macro) return false;
     if (state.region && p.r !== state.region) return false;
@@ -125,6 +124,34 @@ function drawPinNames(lang) {
   });
 }
 
+/** Nút "Vị trí của tôi" dưới hai nút phóng to, thu nhỏ. Chỉ hỏi vị trí khi khách bấm. */
+function addMyPlace(m) {
+  const L = window.L;
+  if (!navigator.geolocation) return;
+  const Btn = L.Control.extend({
+    options: { position: "topleft" },
+    onAdd() {
+      const box = L.DomUtil.create("div", "leaflet-bar map-me");
+      box.innerHTML = `<button type="button" title="${esc(t("map.me"))}" aria-label="${esc(t("map.me"))}">${icon("pin", 17)}</button>`;
+      L.DomEvent.disableClickPropagation(box);
+      let dot = null;
+      const say = (key) => {
+        const c = m.getCenter();
+        L.popup({ closeButton: true }).setLatLng(c).setContent(`<p style="margin:0;font-size:13px;">${esc(t(key))}</p>`).openOn(m);
+      };
+      box.firstElementChild.addEventListener("click", () => navigator.geolocation.getCurrentPosition(({ coords }) => {
+        const at = L.latLng(coords.latitude, coords.longitude);
+        if (!L.latLngBounds(VN_BOUNDS).contains(at)) { say("map.me.far"); return; }
+        dot?.remove();
+        dot = L.circleMarker(at, { radius: 8, color: "#fff", weight: 3, fillColor: "#1d6fe0", fillOpacity: 1 }).bindTooltip(esc(t("map.me"))).addTo(m);
+        m.setView(at, Math.max(m.getZoom(), 11));
+      }, () => say("map.me.fail"), { timeout: 10000, maximumAge: 300000 }));
+      return box;
+    },
+  });
+  m.addControl(new Btn());
+}
+
 function syncLayers() {
   if (!map || !markersLayer) return;
   const lang = langStore.get();
@@ -143,14 +170,21 @@ function syncLayers() {
 
 function updateMarkersAndList() {
   const lang = langStore.get();
-  const list = getFiltered();
+  const all = getFiltered();
+  const list = all.filter(hasCoords);
+  const loose = all.filter((p) => !hasCoords(p));
   const countEl = document.getElementById("mp-count");
-  if (countEl) countEl.textContent = t("count.places", { n: list.length });
+  if (countEl) countEl.textContent = t("map.count", { n: list.length });
 
   const listEl = document.getElementById("mp-list");
   if (listEl) {
+    document.getElementById("mp-loose").innerHTML = loose.length ? `
+      <details class="mp-loose"><summary>${esc(t("map.loose", { n: loose.length }))}</summary>
+        <p>${esc(t("map.note"))}</p>
+        <ul>${loose.map((p) => `<li><a href="./dia-danh.html?id=${encodeURIComponent(p.id)}">${esc(placeName(p, lang))}</a> <span class="text-mute">${esc(regionName(regionById(p.r), lang))}</span></li>`).join("")}</ul>
+      </details>` : "";
     listEl.innerHTML = list.length
-      ? list.slice(0, 80).map((p) => {
+      ? list.map((p) => {
           const r = regionById(p.r);
           return `
             <li style="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);">
@@ -169,10 +203,15 @@ function updateMarkersAndList() {
     listEl.querySelectorAll("[data-mp-focus]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const m = markerById.get(btn.dataset.mpFocus);
-        if (m && map) {
-          map.once("moveend", () => { syncLayers(); m.openPopup(); });
-          map.setView(m.getLatLng(), Math.max(map.getZoom(), 12), { animate: true });
-        }
+        if (!m || !map) return;
+        // Trên điện thoại bản đồ nằm phía trên danh sách, nên đưa khách lên lại
+        const box = map.getContainer().getBoundingClientRect();
+        if (box.top < 0) window.scrollTo({ top: window.scrollY + box.top - 80, behavior: isReducedMotion() ? "auto" : "smooth" });
+        const zoom = Math.max(map.getZoom(), 12);
+        const open = () => { syncLayers(); m.openPopup(); };
+        if (map.getZoom() === zoom && map.getCenter().distanceTo(m.getLatLng()) < 5) { open(); return; }
+        map.once("moveend", open);
+        map.setView(m.getLatLng(), zoom, { animate: true });
       });
     });
   }
@@ -195,16 +234,17 @@ function updateMarkersAndList() {
     });
     const shortTxt = placeShort(p, lang);
     const popupHtml = `
-      <div style="min-width:210px;max-width:260px;font-family:var(--font-sans);">
+      <div class="map-pop">
         <p style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:${edge};font-weight:600;margin:0 0 2px;">${esc(regionName(r, lang))}</p>
         <p style="font-weight:600;font-size:15px;margin:0 0 6px;">${esc(placeName(p, lang))}</p>
         <p style="font-size:12.5px;color:#4a463d;margin:0 0 10px;line-height:1.45;">${esc(shortTxt)}</p>
         <div style="display:flex;align-items:center;gap:6px;">
           <a href="./dia-danh.html?id=${encodeURIComponent(p.id)}" class="btn btn-solid btn-sm" style="color:#f4efe6;text-decoration:none;">${esc(t("read.full"))}</a>
+          <a href="${esc(googleMapsDirUrl([p]))}" target="_blank" rel="noreferrer" class="btn btn-sm" style="text-decoration:none;">${esc(t("map.dir"))}</a>
           ${favBtnHtml(p.id)}
         </div>
       </div>`;
-    m.bindPopup(popupHtml);
+    m.bindPopup(popupHtml, { minWidth: 236, maxWidth: 290, autoPanPaddingTopLeft: [54, 46], autoPanPaddingBottomRight: [12, 12] });
     m.addTo(markersLayer);
     markerById.set(p.id, m);
     bounds.push([p.lat, p.lng]);
@@ -224,15 +264,13 @@ function renderPage() {
   if (map) { map.remove(); map = null; }
   const lang = langStore.get();
   document.title = `${t("nav.map")} — Dạo Việt`;
-  const verifiedTotal = PLACES.filter(hasCoords).length;
   const root = document.getElementById("map-root");
 
   root.innerHTML = `
-    <section class="page-head">
+    <section class="page-head page-head--slim">
       <div class="wrap">
-        <p class="eyebrow text-seal">${esc(t("nav.map"))}</p>
         <h1 class="page-title">${esc(t("tools.map"))}</h1>
-        <p class="text-ink-2" style="margin-top:8px;max-width:640px;">${esc(t("tools.map.d"))} (${verifiedTotal}/${PLACES.length})</p>
+        <p class="text-ink-2" style="margin-top:8px;max-width:640px;">${esc(t("tools.map.d"))}</p>
       </div>
     </section>
 
@@ -246,7 +284,7 @@ function renderPage() {
           </select>
           <select id="mp-region" class="field" aria-label="${esc(t("region"))}">
             <option value="">${esc(t("region"))}</option>
-            ${REGIONS.map((r) => `<option value="${r.id}"${state.region === r.id ? " selected" : ""}>${esc(regionName(r, lang))}</option>`).join("")}
+            ${regionOptions(state.region, lang, state.macro)}
           </select>
         </div>
         <select id="mp-int" class="field" aria-label="${esc(t("pref.interests"))}">
@@ -255,6 +293,7 @@ function renderPage() {
         </select>
         <p id="mp-count" class="eyebrow text-mute"></p>
         <ul id="mp-list" style="max-height:460px;overflow-y:auto;padding-right:4px;"></ul>
+        <div id="mp-loose"></div>
       </aside>
       <div>
         <div id="mp-canvas" class="map-canvas" role="region" aria-label="${esc(t("nav.map"))}"></div>
@@ -278,6 +317,7 @@ function renderPage() {
     regionLayer = window.L.layerGroup().addTo(map);
     nameLayer = window.L.layerGroup().addTo(map);
     map.on("moveend", syncLayers);
+    addMyPlace(map);
   }
 
   root.querySelector("#mp-q").addEventListener("input", (e) => { state.q = e.target.value; updateMarkersAndList(); });

@@ -62,6 +62,8 @@ const detectLang = () => {
   if (n.startsWith("ko")) return "ko";
   if (n.startsWith("ja")) return "ja";
   if (n.startsWith("vi")) return "vi";
+  // Máy đặt tiếng Anh nhưng đang ở Việt Nam thì vẫn mở bằng tiếng Việt
+  if (/^Asia\/(Ho_Chi_Minh|Saigon|Hanoi)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone || "")) return "vi";
   return "en";
 };
 export const langStore = makeStore("lang", detectLang(), (v) => normalizeLang(v) || "vi");
@@ -113,7 +115,7 @@ export const festNow = (now = new Date()) => {
 // Personalization preferences
 export const prefStore = makeStore(
   "prefs",
-  { month: new Date().getMonth() + 1, days: 4, pace: "slow", budget: "any", interests: [], touched: false },
+  { month: new Date().getMonth() + 1, days: 4, pace: "slow", budget: "any", from: "", interests: [], touched: false },
   (v) => {
     const o = v && typeof v === "object" ? v : {};
     const budget = ["low", "mid", "high"].includes(o.budget) ? o.budget : "any";
@@ -123,6 +125,7 @@ export const prefStore = makeStore(
       days: Math.min(21, Math.max(1, Number(o.days) || 4)),
       pace,
       budget,
+      from: typeof o.from === "string" ? o.from : "",
       interests: Array.isArray(o.interests) ? o.interests.filter((x) => typeof x === "string") : [],
       touched: Boolean(o.touched),
     };

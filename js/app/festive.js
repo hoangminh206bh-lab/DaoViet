@@ -180,7 +180,7 @@ function makePiece(kind, w, h, anywhere) {
   const [, make, min, more, flips] = KINDS[kind].find(([to]) => pick < to);
   return {
     img: picture(make), flips, near, thin: Math.random(),
-    r: min + near * near * more, a: 0.72 + near * 0.28,
+    r: min + near * near * more, a: 0.72 + near * 0.28, see: 0,
     x: Math.random() * (w + 60) - 30, y: anywhere ? Math.random() * h : -24 - Math.random() * 40,
     v: (kind === "noel" ? 26 : 34) + near * 44, drift: kind === "noel" ? 5 : 16 + near * 14,
     sway: Math.random() * 6.28, swaySpeed: 0.5 + Math.random() * 0.8, swaySize: 10 + near * 22,
@@ -188,11 +188,49 @@ function makePiece(kind, w, h, anywhere) {
   };
 }
 
+/** Bản đồ ô nhỏ của những chỗ đang có chữ hoặc ô bấm, để tuyết và cánh hoa bay tới đó thì mờ đi, qua khỏi lại hiện. */
+const CELL = 12, PAD = 7;
+function textShield() {
+  let cols = 0, rows = 0, grid = new Uint8Array(0), queued = true;
+  const watched = new WeakSet(), shown = new Set(), range = document.createRange();
+  const io = new IntersectionObserver((list) => list.forEach((e) => shown[e.isIntersecting ? "add" : "delete"](e.target)), { rootMargin: "25% 0px" });
+  const watch = (el) => { if (el && !watched.has(el) && !el.closest(".fest-side, .fest-garland, script, style")) { watched.add(el); io.observe(el); } };
+  const collect = () => {
+    queued = false;
+    const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    while (walk.nextNode()) if (walk.currentNode.data.trim()) watch(walk.currentNode.parentElement);
+    document.querySelectorAll("input, select, textarea, button, .btn").forEach(watch);
+  };
+  const mark = (b) => {
+    if (b.width < 2 || b.height < 2) return;
+    const x0 = Math.max(0, Math.floor((b.left - PAD) / CELL)), x1 = Math.min(cols - 1, Math.floor((b.right + PAD) / CELL));
+    const y0 = Math.max(0, Math.floor((b.top - PAD) / CELL)), y1 = Math.min(rows - 1, Math.floor((b.bottom + PAD) / CELL));
+    for (let y = y0; y <= y1; y++) grid.fill(1, y * cols + x0, y * cols + Math.max(x0, x1 + 1));
+  };
+  return {
+    changed() { queued = true; },
+    measure(w, h) {
+      if (queued) collect();
+      cols = Math.ceil(w / CELL); rows = Math.ceil(h / CELL);
+      if (grid.length !== cols * rows) grid = new Uint8Array(cols * rows); else grid.fill(0);
+      shown.forEach((el) => {
+        if (!el.isConnected) { shown.delete(el); return; }
+        if (el.matches("input, select, textarea, button, .btn")) { mark(el.getBoundingClientRect()); return; }
+        for (const n of el.childNodes) if (n.nodeType === 3 && n.data.trim()) { range.selectNode(n); for (const b of range.getClientRects()) mark(b); }
+      });
+    },
+    /** Phần màn hình đang bị chữ chiếm, 0 đến 1 */
+    share: () => grid.reduce((n, v) => n + v, 0) / (grid.length || 1),
+    covers: (x, y) => x >= 0 && y >= 0 && x < cols * CELL && y < rows * CELL && grid[Math.floor(y / CELL) * cols + Math.floor(x / CELL)] === 1,
+  };
+}
+
 /** Một lớp phủ cả màn hình, có ở mọi trang và rơi tiếp khi cuộn; không chặn bấm hay kéo. */
 function mountFall(canvas) {
   const g = canvas.getContext("2d");
-  let w = 0, h = 0, kind = "", items = [], raf = 0, last = 0, scrolled = 0, y0 = window.scrollY, photoEnd = 0, maps = [];
+  let w = 0, h = 0, kind = "", items = [], raf = 0, last = 0, scrolled = 0, looked = 0, base = 0, want = 0, y0 = window.scrollY, photoEnd = 0, maps = [];
 
+  const text = textShield();
   // Trên ảnh lớn của địa danh, vùng đất thì rơi thưa để không che cảnh; trên bản đồ cũng rơi thưa để còn đọc tên
   const measure = () => {
     const photo = document.querySelector(".detail-hero, .stage");
@@ -204,8 +242,9 @@ function mountFall(canvas) {
     const now = festNow();
     kind = isReducedMotion() || now === "off" ? "" : now;
     const area = w * h;
-    const count = kind === "noel" ? Math.min(150, Math.max(38, area / 10500)) : Math.min(100, Math.max(24, area / 16500));
-    items = kind ? Array.from({ length: Math.round(count) }, () => makePiece(kind, w, h, true)) : [];
+    base = kind === "noel" ? Math.min(150, Math.max(38, area / 10500)) : Math.min(100, Math.max(24, area / 16500));
+    want = Math.round(base);
+    items = kind ? Array.from({ length: want }, () => makePiece(kind, w, h, true)) : [];
     g.clearRect(0, 0, w, h);
     measure();
     run();
@@ -226,19 +265,33 @@ function mountFall(canvas) {
     const dt = Math.min(0.05, (now - (last || now)) / 1000);
     last = now;
     const lift = Math.max(-60, Math.min(60, scrolled)) * 0.22;
+    if (now - looked > (scrolled ? 50 : 350)) {
+      looked = now;
+      text.measure(w, h);
+      // Chữ nhiều thì thả thêm, để những khoảng trống vẫn đủ tuyết và hoa
+      want = Math.round(base / Math.max(0.45, 1 - text.share()));
+      while (items.length < want) items.push(makePiece(kind, w, h, true));
+    }
+    const fade = Math.min(1, dt * (scrolled ? 22 : 7));
     scrolled = 0;
     g.clearRect(0, 0, w, h);
     for (let i = 0; i < items.length; i++) {
       const o = items[i];
       o.y += o.v * dt - lift * (0.3 + o.near); o.x += o.drift * dt; o.sway += o.swaySpeed * dt; o.turn += o.spin * dt; o.flip += dt * 1.4;
-      if (o.y > h + 26) { items[i] = makePiece(kind, w, h, false); continue; }
+      if (o.y > h + 26) {
+        if (items.length > want) items.splice(i--, 1); else items[i] = makePiece(kind, w, h, false);
+        continue;
+      }
       if (o.y < -70) o.y += h + 90;
       if (o.x > w + 40) o.x -= w + 80;
       const thin = o.thin > 0.4 ? Math.max(0, Math.min(1, (o.y - photoEnd + 40) / 80)) : 1;
       if (!thin || (o.thin > 0.22 && maps.some((m) => o.x > m.left - 12 && o.x < m.right + 12 && o.y > m.top - 12 && o.y < m.bottom + 12))) continue;
+      const x = o.x + Math.sin(o.sway) * o.swaySize;
+      o.see += ((text.covers(x, o.y) ? 0 : 1) - o.see) * fade;
+      if (o.see < 0.03) continue;
       g.save();
-      g.globalAlpha = o.a * thin;
-      g.translate(o.x + Math.sin(o.sway) * o.swaySize, o.y); g.rotate(o.turn);
+      g.globalAlpha = o.a * thin * o.see;
+      g.translate(x, o.y); g.rotate(o.turn);
       if (o.flips) g.scale(1, 0.35 + 0.65 * Math.abs(Math.cos(o.flip)));
       g.drawImage(o.img, -o.r, -o.r, o.r * 2, o.r * 2);
       g.restore();
@@ -251,5 +304,5 @@ function mountFall(canvas) {
   festStore.subscribe(reset);
   motionStore.subscribe(reset);
   size();
-  return measure;
+  return () => { measure(); text.changed(); };
 }

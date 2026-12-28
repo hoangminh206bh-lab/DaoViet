@@ -1,5 +1,5 @@
 // Dạo Việt — Shared Page Shell (Header, Footer, Icons, Reveal, Lightbox)
-import { LANGS, MACROS, PLACES, REGIONS, esc, ticketParts, tx, loadCredits, loadTexts, photoFocus, photoFocusY, placeById, placeName, regionById, regionName, tFor } from "./data.js";
+import { LANGS, MACROS, PLACES, REGIONS, esc, ticketParts, tx, loadCredits, loadTexts, photoFocus, photoFocusY, placeById, placeName, regionById, regionName, tFor, thumb } from "./data.js";
 import { favStore, isReducedMotion, langStore, motionStore, toggleIn } from "./store.js";
 import { setupSearch } from "./search.js";
 import { festSwitchHtml, initFestive } from "./festive.js";
@@ -85,6 +85,10 @@ export function imgHtml(src, alt, { cls = "", tint = "#1c1a16", eager = false, c
     <img src="${esc(src)}" alt="${esc(alt || "")}" loading="${eager ? "eager" : "lazy"}" decoding="${eager ? "sync" : "async"}" onload="this.classList.add('is-loaded')" onerror="this.style.display='none';this.parentElement.classList.add('dv-img--placeholder')">
   </div>`;
 }
+
+/** Ảnh nhỏ cùng cảnh nằm sẵn phía sau, để khung ảnh lớn không trống lúc ảnh nét đang tải. */
+export const thumbBehind = (id, tint) =>
+  `background:${esc(tint)}${id ? ` url(${esc(thumb(id))}) ${Math.round(photoFocus(thumb(id)) * 100)}% 40% / cover no-repeat` : ""};`;
 
 export function hydrateImages(root = document) {
   root.querySelectorAll(".dv-img img:not(.is-loaded)").forEach((img) => {
@@ -189,6 +193,10 @@ export function wirePanoramas(root = document) {
   });
 }
 
+/** Các vùng xếp theo miền cho ô chọn; `macro` để trống thì lấy cả bốn miền. */
+export const regionOptions = (picked, lang, macro = "") => MACROS.filter((m) => !macro || m.id === macro).map((m) =>
+  `<optgroup label="${esc(t(m.key))}">${REGIONS.filter((r) => r.macro === m.id).map((r) => `<option value="${r.id}"${picked === r.id ? " selected" : ""}>${esc(regionName(r, lang))}</option>`).join("")}</optgroup>`).join("");
+
 export function keepFocus(root, render) {
   const el = document.activeElement;
   let sel = "";
@@ -239,7 +247,7 @@ export function observeReveals(root = document) {
           }
         });
       },
-      { rootMargin: "0px 0px -6% 0px", threshold: 0.04 }
+      { rootMargin: "0px 0px 6% 0px", threshold: 0 }
     );
   }
   els.forEach((el) => revealObserver.observe(el));
@@ -247,7 +255,7 @@ export function observeReveals(root = document) {
 
 // Sync motion preference class on <html>
 export function syncMotionClass() {
-  document.documentElement.classList.toggle("reduce-motion", motionStore.get());
+  document.documentElement.classList.toggle("reduce-motion", Boolean(isReducedMotion()));
 }
 
 // Lightbox
@@ -538,6 +546,20 @@ export function initShell(opts = {}) {
   });
 
   return { renderHeader, renderFooter };
+}
+
+/** Số phút thành chữ: "45 phút", "1 giờ 30 phút" */
+export const span = (min) => {
+  const h = Math.floor(min / 60), m = min % 60;
+  return h ? (m ? t("it.hm", { h, m }) : t("it.h", { h })) : t("it.m", { m });
+};
+/** Thời gian tham quan ước chừng của một địa danh; nơi đi trọn ngày hoặc phải ngủ lại thì nói thẳng như vậy. */
+export function stayText(min) {
+  if (!min) return "";
+  if (min >= 960) return t("it.overnight");
+  if (min >= 480) return t("it.fullday");
+  const s = t("it.about", { x: span(min) });
+  return s[0].toUpperCase() + s.slice(1);
 }
 
 /** Hai hàng vé và giờ mở cho mọi khung thông tin; thiếu cả hai thì gộp còn một hàng. */

@@ -7,7 +7,7 @@ import {
 import { favStore, festNow, festStore, isReducedMotion, langStore, prefStore } from "./store.js";
 import { topPlaces, topRegions } from "./reco.js";
 import { festSwitchHtml, mountCorner } from "./festive.js";
-import { creditsBlockHtml, favBtnHtml, hydrateImages, icon, imgHtml, initShell, keepFocus, observeReveals, popLast, setTheme, showLoadError, t, tripBtnHtml, wireCreditsBlock, wirePanoramas } from "./shell.js";
+import { creditsBlockHtml, favBtnHtml, hydrateImages, icon, imgHtml, initShell, keepFocus, observeReveals, regionOptions, popLast, setTheme, showLoadError, t, thumbBehind, tripBtnHtml, wireCreditsBlock, wirePanoramas } from "./shell.js";
 
 // Đi từ Bắc, qua Trung, sang miền Tây rồi xuống Nam, mỗi hướng hai nơi
 const HERO_REGIONS = ["ha-giang", "ha-long", "hoi-an", "da-lat", "can-tho", "chau-doc", "vung-tau", "phu-quoc"];
@@ -113,8 +113,8 @@ function renderHome() {
     <section class="hero on-dark" id="dv-hero" aria-label="Dạo Việt">
       <div class="hero__slides" id="hero-slides">
         ${heroScenes.map((r, i) => `
-          <div class="hero__slide${i === activeHero ? " is-active" : ""}" data-hero-idx="${i}" style="background:${esc(r.theme[0])}">
-            <img data-pano src="${esc(regionHero(r))}" alt="${esc(regionName(r, lang))}" loading="${i === activeHero ? "eager" : "lazy"}" decoding="${i === activeHero ? "sync" : "async"}">
+          <div class="hero__slide${i === activeHero ? " is-active" : ""}" data-hero-idx="${i}" style="${thumbBehind(r.hero, r.theme[0])}">
+            <img data-pano data-src="${esc(regionHero(r))}" alt="${esc(regionName(r, lang))}"${i === activeHero ? ' fetchpriority="high"' : ""}>
           </div>`).join("")}
       </div>
       <div class="hero__scrim"></div>
@@ -197,12 +197,20 @@ function renderHome() {
     <section class="journey on-dark" id="dv-journey" style="height:${journeyRegs.length * 130}svh;background:${esc(journeyRegs[0].theme[0])};--c-deep:${esc(journeyRegs[0].theme[0])};--c-pop:${esc(journeyRegs[0].theme[1])}" aria-label="${esc(t("home.journey.k"))}">
       <div class="journey__sticky">
         ${journeyRegs.map((r, i) => `
-          <div class="journey__layer" data-j-layer="${i}" style="z-index:${i};${i === 0 ? "clip-path:inset(0 0 0 0)" : "clip-path:inset(0 100% 0 0)"}">
+          <div class="journey__layer" data-j-layer="${i}"${i ? " inert" : ""} style="--c-deep:${esc(r.theme[0])};--c-pop:${esc(r.theme[1])};z-index:${i};${i === 0 ? "clip-path:inset(0 0 0 0)" : "clip-path:inset(0 100% 0 0)"}">
             <div class="journey__layer-inner">
-              <img data-pano src="${esc(regionHero(r))}" alt="" loading="${i < 2 ? "eager" : "lazy"}">
+              <img data-pano src="${esc(regionHero(r))}" alt="" loading="lazy">
+            </div>
+            <div class="journey__scrim"></div>
+            <div class="journey__bottom">
+              <p class="eyebrow" style="color:rgba(255,255,255,.85);">${esc(t("macro." + r.macro))}</p>
+              <h2 class="journey__region-name">${esc(regionName(r, lang))}</h2>
+              <div class="journey__bottom-row">
+                <p class="pretty" style="max-width:520px;font-size:1.05rem;color:rgba(255,255,255,.92);">${esc(regionTagline(r, lang))}</p>
+                <a href="./vung-dat.html?r=${encodeURIComponent(r.id)}" class="btn btn-seal">${esc(t("home.journey.enter"))} ${icon("arrow", 16)}</a>
+              </div>
             </div>
           </div>`).join("")}
-        <div class="journey__scrim"></div>
         <div class="journey__top">
           <p class="eyebrow" style="color:rgba(255,255,255,.9);">${esc(t("home.journey.k"))}</p>
           <p class="font-display tabular" style="text-align:right;font-size:.9rem;color:rgba(255,255,255,.88);">
@@ -218,14 +226,6 @@ function renderHome() {
               </button>
             </li>`).join("")}
         </ol>
-        <div class="journey__bottom">
-          <p id="j-macro" class="eyebrow" style="color:rgba(255,255,255,.85);">${esc(t("macro." + journeyRegs[0].macro))}</p>
-          <h2 id="j-title" class="journey__region-name">${esc(regionName(journeyRegs[0], lang))}</h2>
-          <div class="journey__bottom-row">
-            <p id="j-tag" class="pretty" style="max-width:520px;font-size:1.05rem;color:rgba(255,255,255,.92);">${esc(regionTagline(journeyRegs[0], lang))}</p>
-            <a id="j-link" href="./vung-dat.html?r=${encodeURIComponent(journeyRegs[0].id)}" class="btn btn-seal">${esc(t("home.journey.enter"))} ${icon("arrow", 16)}</a>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -310,9 +310,23 @@ function renderHome() {
   mountCorner(document.getElementById("dv-hero"));
   wireCreditsBlock(root, REGIONS.map((r) => r.hero).filter(Boolean));
 
+  // Ảnh đang mở tải trước một mình; xong rồi mới tới các cảnh còn lại, để không giành đường truyền
+  const slideImgs = [...document.querySelectorAll(".hero__slide img")];
+  const loadSlide = (i) => {
+    const img = slideImgs[i];
+    if (!img?.dataset.src) return img;
+    img.addEventListener("load", () => img.classList.add("is-in"), { once: true });
+    img.src = img.dataset.src;
+    delete img.dataset.src;
+    return img;
+  };
+  const loadRest = () => slideImgs.reduce((wait, _, i) => wait.then(() => loadSlide(i)?.decode().catch(() => {})), Promise.resolve());
+  loadSlide(activeHero).decode().catch(() => {}).then(() => setTimeout(loadRest, 400));
+
   // Wire Hero Orbital Switcher
   const setHeroScene = (idx) => {
     activeHero = idx;
+    loadSlide(idx);
     const r = heroScenes[idx];
     if (!r) return;
     document.querySelectorAll(".hero__slide").forEach((s, i) => s.classList.toggle("is-active", i === idx));
@@ -404,10 +418,6 @@ function renderHome() {
   const layers = [...document.querySelectorAll("[data-j-layer]")];
   const dotBtns = [...document.querySelectorAll("[data-j-go]")];
   const jNum = document.getElementById("j-num");
-  const jMacro = document.getElementById("j-macro");
-  const jTitle = document.getElementById("j-title");
-  const jTag = document.getElementById("j-tag");
-  const jLink = document.getElementById("j-link");
   let lastJourneyIdx = 0;
   let rafId = 0;
 
@@ -438,7 +448,8 @@ function renderHome() {
       }
     }
 
-    // 3. Sticky Cross-Vietnam Journey
+    // 3. Sticky Cross-Vietnam Journey (tên vùng nằm trong lớp ảnh của chính nó nên lúc chuyển cảnh không lệch nhau)
+    if (journeyEl && reduced) layers.forEach((l) => { l.inert = false; });
     if (journeyEl && !reduced && layers.length) {
       const rect = journeyEl.getBoundingClientRect();
       const total = Math.max(1, journeyEl.offsetHeight - vh);
@@ -460,10 +471,7 @@ function renderHome() {
         journeyEl.style.setProperty("--c-deep", r.theme[0]);
         journeyEl.style.setProperty("--c-pop", r.theme[1]);
         if (jNum) jNum.textContent = String(idx + 1).padStart(2, "0");
-        if (jMacro) jMacro.textContent = t("macro." + r.macro);
-        if (jTitle) jTitle.textContent = regionName(r, lang);
-        if (jTag) jTag.textContent = regionTagline(r, lang);
-        if (jLink) jLink.href = `./vung-dat.html?r=${encodeURIComponent(r.id)}`;
+        layers.forEach((l, k) => { l.inert = k !== idx; });
         dotBtns.forEach((b, k) => b.setAttribute("aria-current", k === idx ? "true" : "false"));
       }
     }
@@ -492,7 +500,7 @@ function renderCompass() {
   const prefs = prefStore.get();
   const regs = topRegions(prefs, 3);
   // Lý do giống hệt nhau ở cả ba gợi ý thì không nhắc lại, chỉ giữ phần riêng của từng vùng.
-  const reasonText = (x) => t(x.k, x.v);
+  const reasonText = (x) => t(x.k, x.k === "why.km" ? { ...x.v, x: regionName(regionById(x.v.x), lang) } : x.v);
   const shared = regs.length ? regs[0].reasons.map(reasonText).filter((s) => regs.every((g) => g.reasons.some((x) => reasonText(x) === s))) : [];
   const whyLine = (reasons) => cap(reasons.map(reasonText).filter((s) => !shared.includes(s)).join(" · "));
   const places = topPlaces(prefs, regs.map((x) => x.r.id), 6);
@@ -500,6 +508,13 @@ function renderCompass() {
 
   host.innerHTML = `
     <div class="compass__controls">
+      <label>
+        <span class="eyebrow text-mute">${esc(t("pref.from"))}</span>
+        <select id="cp-from" class="field" style="margin-top:8px;">
+          <option value="">${esc(t("pref.from.any"))}</option>
+          ${regionOptions(prefs.from, lang)}
+        </select>
+      </label>
       <label>
         <span class="eyebrow text-mute">${esc(t("pref.month"))}</span>
         <select id="cp-month" class="field" style="margin-top:8px;">
@@ -573,6 +588,7 @@ function renderCompass() {
   `;
 
   const patch = (p) => { prefStore.set({ ...prefStore.get(), ...p, touched: true }); keepFocus(host, renderCompass); };
+  host.querySelector("#cp-from").addEventListener("change", (e) => patch({ from: e.target.value }));
   host.querySelector("#cp-month").addEventListener("change", (e) => patch({ month: Number(e.target.value) }));
   host.querySelector("#cp-days").addEventListener("change", (e) => patch({ days: Number(e.target.value) }));
   host.querySelector("#cp-budget").addEventListener("change", (e) => patch({ budget: e.target.value }));

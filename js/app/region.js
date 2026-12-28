@@ -1,12 +1,13 @@
 // Dạo Việt — Region Panorama Stage & Story Controller (Pure Vanilla ES Module)
 import {
+  dayRange,
   PLACES, REGIONS, esc, groupName, hasTranslation, hero, loadCoreData, loadPlace, monthName,
   placeById, placeName, placeShort, placesOfRegion, regionBest, regionById,
   regionText, regionHero, focusStyle, regionIndex, regionName, regionTagline,
   thumb, tx,
 } from "./data.js";
 import { isReducedMotion, journeyPos, langStore, toggleIn, visitedStore } from "./store.js";
-import { creditsBlockHtml, favBtnHtml, icon, imgHtml, initShell, noPhotoArt, scrollHint, showLoadError, observeReveals, setTheme, t, tripBtnHtml, wireCreditsBlock, wirePanoramas, ticketHoursHtml } from "./shell.js";
+import { creditsBlockHtml, favBtnHtml, icon, imgHtml, initShell, noPhotoArt, scrollHint, showLoadError, observeReveals, setTheme, t, thumbBehind, tripBtnHtml, wireCreditsBlock, wirePanoramas, stayText, ticketHoursHtml } from "./shell.js";
 
 const clipText = (s, n) => {
   if (!s || s.length <= n) return s || "";
@@ -35,6 +36,9 @@ function renderPage() {
   const places = placesOfRegion(r.id);
   if (selectedPlaceId && !places.some((p) => p.id === selectedPlaceId)) selectedPlaceId = null;
   const order = [null, ...places.map((p) => p.id)];
+  // Vùng nhiều địa danh thì cho lọc nhanh theo nhóm
+  const placeGroups = places.length < 9 ? [] : [...new Set(places.map((p) => p.g))]
+    .map((id) => ({ id, name: groupName(r.id, id, lang), n: places.filter((p) => p.g === id).length })).filter((g) => g.name);
 
   document.title = `${regionName(r, lang)} — Dạo Việt`;
 
@@ -67,6 +71,7 @@ function renderPage() {
       <div class="stage__topbar">
         <a href="./index.html" class="eyebrow" style="text-decoration:none;color:rgba(255,255,255,.88);min-height:44px;display:inline-flex;align-items:center;">← ${esc(t("nav.home"))}</a>
         <div style="display:flex;gap:8px;align-items:center;">
+          <a href="#st-all" class="btn btn-light btn-sm">${esc(t("region.all", { n: places.length }))} ${icon("down", 15)}</a>
           <button type="button" id="st-fit" class="btn btn-light btn-sm" aria-pressed="${containMode}">${icon("expand", 15)} ${esc(t("stage.fit"))}</button>
         </div>
       </div>
@@ -139,7 +144,7 @@ function renderPage() {
                 </div>`).join("")}
             </div>
             <p style="margin-top:12px;font-size:.9rem;opacity:.85;">${esc(rBestNote)}</p>
-            <p style="margin-top:12px;font-size:.9rem;"><strong>${esc(t("region.days"))}:</strong> ${r.days[0]}–${r.days[1]} ${esc(t("days"))}</p>
+            <p style="margin-top:12px;font-size:.9rem;"><strong>${esc(t("region.days"))}:</strong> ${dayRange(r.days)} ${esc(t("days"))}</p>
           </div>
         </div>
 
@@ -152,7 +157,7 @@ function renderPage() {
       </section>
 
       <!-- 3. ALL PLACES IN THIS REGION -->
-      <section class="wrap" style="padding-bottom:72px;" aria-label="${esc(t("region.places"))}">
+      <section class="wrap" id="st-all" style="padding-bottom:72px;scroll-margin-top:72px;" aria-label="${esc(t("region.places"))}">
         <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;padding-top:24px;border-top:1px solid currentColor;margin-bottom:28px;">
           <h2 class="font-display" style="font-weight:300;font-size:clamp(1.9rem,4vw,3.1rem);">${esc(t("region.places"))} (${places.length})</h2>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
@@ -160,9 +165,13 @@ function renderPage() {
             <a href="./kham-pha.html?r=${encodeURIComponent(r.id)}" class="btn btn-sm">${esc(t("region.filter"))}</a>
           </div>
         </div>
-        <div class="place-grid">
+        ${placeGroups.length > 1 ? `<div class="region-groups" role="group" aria-label="${esc(t("region.places"))}">
+          <button type="button" class="chip" data-grp="" aria-pressed="true">${esc(t("all"))} ${places.length}</button>
+          ${placeGroups.map((g) => `<button type="button" class="chip" data-grp="${esc(g.id)}" aria-pressed="false">${esc(g.name)} ${g.n}</button>`).join("")}
+        </div>` : ""}
+        <div class="place-grid" id="st-grid">
           ${places.map((p) => `
-            <article class="place-card reveal" style="color:var(--ink);">
+            <article class="place-card reveal" data-in="${esc(p.g)}" style="color:var(--ink);">
               <div class="place-card__media">
                 <a href="./dia-danh.html?id=${encodeURIComponent(p.id)}" style="display:block;width:100%;height:100%;">
                   ${imgHtml(p.img ? thumb(p.id) : null, placeName(p, lang), { tint: r.theme[0], style: "width:100%;height:100%;" })}
@@ -251,7 +260,7 @@ function renderPage() {
           ${full.experiences?.[0] ? `<p style="margin-top:12px;border-left:2px solid var(--seal);padding-left:12px;color:var(--ink-2);">${esc(tx(full.experiences[0], full, lang))}</p>` : ""}
           <dl style="margin-top:14px;display:grid;grid-template-columns:fit-content(5.6rem) 1fr;gap:6px 14px;font-size:.86rem;">
             <dt class="text-mute">${esc(t("duration"))}</dt>
-            <dd>${esc(full.durationMin ? `${full.durationMin} ${t("min")}${full.durationEst ? ` (${t("estimate")})` : ""}` : t("na"))}</dd>
+            <dd>${esc(stayText(full.durationMin) || t("na"))}</dd>
       ${ticketHoursHtml(full, lang)}
           </dl>
           ${lang !== "vi" && !hasTranslation(full, lang) ? `<p class="text-mute" style="margin-top:10px;font-size:.76rem;">${esc(t("content.vi.only"))}</p>` : ""}
@@ -272,6 +281,7 @@ function renderPage() {
 
     stageEl.classList.toggle("is-contain", containMode);
     bgEl.classList.toggle("is-contain", containMode);
+    bgEl.style.cssText = containMode ? "" : thumbBehind(place ? (place.img ? place.id : "") : r.hero, r.theme[0]);
     bgEl.innerHTML = (containMode && src ? `<img class="stage__blur-back" src="${esc(src)}" alt="" aria-hidden="true">` : "") +
       (src ? `<img class="stage__main-img"${containMode ? "" : " data-pano"} src="${esc(src)}" alt="${esc(place ? placeName(place, lang) : regionName(r, lang))}" loading="eager" decoding="async">` : noPhotoArt());
     const mainImg = bgEl.querySelector(".stage__main-img");
@@ -343,6 +353,11 @@ function renderPage() {
   railEl.querySelectorAll("[data-st-sel]").forEach((btn) => {
     btn.addEventListener("click", () => selectChapter(btn.dataset.stSel || null));
   });
+
+  root.querySelectorAll("[data-grp]").forEach((btn) => btn.addEventListener("click", () => {
+    root.querySelectorAll("[data-grp]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+    root.querySelectorAll("#st-grid [data-in]").forEach((c) => { c.hidden = Boolean(btn.dataset.grp) && c.dataset.in !== btn.dataset.grp; });
+  }));
 
   scrollHint(railEl);
 

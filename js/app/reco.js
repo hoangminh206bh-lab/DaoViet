@@ -1,5 +1,15 @@
 // Dạo Việt — Personalization & Recommendation Scoring (Pure Vanilla ES Module)
-import { PLACES, REGIONS, regionById } from "./data.js";
+import { PLACES, REGIONS, dayRange, hasCoords, haversineKm, regionById } from "./data.js";
+
+/** Tâm của một vùng, tính từ các địa danh có tọa độ. */
+const centers = new Map();
+function centerOf(id) {
+  if (!centers.has(id)) {
+    const ps = PLACES.filter((x) => x.r === id && hasCoords(x));
+    centers.set(id, ps.length ? { lat: ps.reduce((n, x) => n + x.lat, 0) / ps.length, lng: ps.reduce((n, x) => n + x.lng, 0) / ps.length } : null);
+  }
+  return centers.get(id);
+}
 
 export function regionScore(r, p) {
   let score = 0;
@@ -7,7 +17,7 @@ export function regionScore(r, p) {
   if (r.bestM.includes(p.month)) { score += 3; reasons.push({ k: "why.month" }); }
   if (p.days >= r.days[0] && p.days <= r.days[1] + 1) {
     score += 2;
-    reasons.push({ k: "why.days", v: { a: r.days[0], b: r.days[1] } });
+    reasons.push({ k: "why.days", v: { x: dayRange(r.days) } });
   } else if (p.days < r.days[0]) {
     score -= 0.5;
   }
@@ -23,6 +33,15 @@ export function regionScore(r, p) {
     if (match) { score += 1.5; reasons.push({ k: "why.budget" }); }
     else score -= 0.5;
   }
+
+  // Chuyến ngắn thì ưu tiên nơi gần chỗ xuất phát, nơi quá xa bị trừ điểm
+  const a = p.from && centerOf(p.from), b = a && centerOf(r.id);
+  if (a && b && p.from !== r.id) {
+    const km = haversineKm([a.lat, a.lng], [b.lat, b.lng]);
+    const room = p.days <= 2 ? 220 : p.days === 3 ? 450 : p.days <= 5 ? 900 : 2000;
+    score += km <= room ? 1.5 : -Math.min(3, (km - room) / 220);
+    reasons.push({ k: "why.km", v: { x: p.from, n: Math.round(km / 10) * 10 } });
+  } else if (p.from === r.id) score -= 6;
 
   if (p.interests.length) {
     const ps = PLACES.filter((x) => x.r === r.id);

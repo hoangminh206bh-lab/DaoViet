@@ -6,7 +6,7 @@ import {
 import { langStore } from "./store.js";
 import { addBaseMap } from "./basemap.js";
 import { planCount, plansOf, routes } from "./lich-trinh.js";
-import { hydrateImages, icon, imgHtml, initShell, showLoadError, t } from "./shell.js";
+import { hydrateImages, icon, imgHtml, initShell, showLoadError, span, stayText, t } from "./shell.js";
 
 const DAY_COLORS = ["#b3261e", "#0f766e", "#1d4ed8", "#a15c07", "#7c3aed", "#be185d", "#3f6212", "#0e7490"];
 const dayColor = (i) => DAY_COLORS[i % DAY_COLORS.length];
@@ -35,10 +35,9 @@ let planAt = 0;       // kiểu đi đang xem trong vùng
 let routeId = "";     // có giá trị khi đang xem cung nối nhiều vùng
 let tab = "region";
 
-const span = (min) => {
-  const h = Math.floor(min / 60), m = min % 60;
-  return h ? (m ? t("it.hm", { h, m }) : t("it.h", { h })) : t("it.m", { m });
-};
+/** Cả ngày hết chừng mấy tiếng: đi lại, tham quan và 45 phút mỗi bữa; làm tròn nửa tiếng. */
+export const dayMinutes = (day) => day.reduce((n, x) => n + (x.min || 0) + (x.eat ? 45 : x.stay || Math.min(placeById(x.id)?.d || 0, 480)), 0);
+const halfHour = (min) => Math.max(30, Math.round(min / 30) * 30);
 const goHtml = ({ by, min }) => (by
   ? `<p class="it-go">${svg(GO[by], 19)}<span>${esc(t(`it.by.${by}`))}${min ? ` · ${esc(t("it.about", { x: span(min) }))}` : ""}</span></p>` : "");
 
@@ -56,7 +55,7 @@ function stopHtml(x, n, lang) {
       <div class="it-stop__text">
         <h4 class="font-display"><span class="it-num">${n}</span><a href="${placeUrl(p.id)}">${esc(placeName(p, lang))}</a></h4>
         <p>${esc(placeShort(p, lang))}</p>
-        ${p.d ? `<p class="it-stop__time">${esc(t("it.stay", { x: span(p.d) }))}</p>` : ""}
+        ${p.d ? `<p class="it-stop__time">${esc((x.stay || p.d) >= 480 ? stayText(x.stay || p.d) : t("it.stay", { x: span(x.stay || p.d) }))}</p>` : ""}
       </div>
     </article>`;
 }
@@ -75,7 +74,7 @@ function dayHtml(day, di, lang, isRoute) {
   return `
     <section class="it-day" id="d${di + 1}" style="--day:${dayColor(di)};">
       <header class="it-day__head">
-        <h3 class="font-display">${esc(t("plan.day", { n: di + 1 }))}${where ? `<small>${esc(where)}</small>` : ""}</h3>
+        <h3 class="font-display">${esc(t("plan.day", { n: di + 1 }))}${where ? `<small>${esc(where)}</small>` : ""}<small class="it-day__total">${esc(t("it.total", { x: span(halfHour(dayMinutes(day))) }))}</small></h3>
         ${stops.length > 1 ? `<a class="btn btn-sm no-print" href="${esc(googleMapsDirUrl(stops))}" target="_blank" rel="noreferrer">${icon("pin", 14)} ${esc(t("plan.gmaps"))}</a>` : ""}
       </header>
       ${slots.map((s) => `<div class="it-slot"><p class="it-slot__name">${esc(t(`it.${s.slot}`))}</p><div class="it-slot__body">${s.html}</div></div>`).join("")}

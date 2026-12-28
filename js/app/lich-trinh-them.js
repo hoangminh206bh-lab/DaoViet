@@ -198,7 +198,7 @@ ao @4`]],
 s ban-dao-son-tra m30
 at @0
 c ngu-hanh-son m30
-c bien-my-khe m15
+c bien-my-khe m15 60
 ao @1
 o cau-rong m10`],
 ["Hai ngày ven biển | Two days by the sea | 海边两天 | 바닷가 이틀 | 海辺で2日", `
@@ -228,7 +228,7 @@ s pho-co-hoi-an
 s chua-cau-hoi-an w5
 at @1
 c rung-dua-bay-mau m20
-c bien-an-bang m20
+c bien-an-bang m20 60
 ao @3`],
 ["Hai ngày đạp xe | Two days on a bicycle | 骑车两天 | 자전거로 이틀 | 自転車で2日", `
 s lang-rau-tra-que b15
@@ -772,7 +772,7 @@ c hang-sung-sot p40
 c dao-ti-top p20
 -
 as @ha-long.2
-s yen-tu c60
+s yen-tu c60 300
 at @ha-long.3
 xc c140 Từ Yên Tử về lại Hà Nội. | From Yen Tu back to Hanoi. | 从安子山返回河内。 | 옌뜨산에서 하노이로 돌아갑니다. | イエンツーからハノイへ戻る。`],
 ["ha-long-cat-ba",
@@ -942,7 +942,7 @@ at @ly-son.0
 c cong-to-vo f45
 ao @ly-son.1
 -
-s dao-ly-son b10
+s dao-ly-son b10 300
 -
 xs @ly-son.0
 xc f35 Tàu về lại Sa Kỳ, rồi ra sân bay Chu Lai hoặc ngược lên Đà Nẵng. | Boat back to Sa Ky, then on to Chu Lai Airport or up to Da Nang. | 乘船回 Sa Kỳ，再去 Chu Lai 机场或北上岘港。 | 배로 사끼로 돌아와 쭈라이 공항이나 다낭으로. | 船でサーキーへ戻り、チューライ空港かダナンへ。`],

@@ -322,6 +322,8 @@ export function googleMapsDirUrl(places) {
   return u.href;
 }
 
+export const dayRange = ([a, b]) => (a === b ? String(a) : `${a}–${b}`);
+
 export const esc = (s) =>
   String(s ?? "")
     .replaceAll("&", "&amp;")
