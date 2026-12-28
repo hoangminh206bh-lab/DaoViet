@@ -481,6 +481,32 @@
     "ngayNguon": "2025-12"
   },
   {
+    "id": "ba-na-hills",
+    "kieu": "co-cong",
+    "gioMo": "08:00",
+    "gioDong": "22:00",
+    "nghi": null,
+    "ve": null,
+    "veTreEm": null,
+    "ghiChu": "Kiểm tra lịch vận hành trước khi đi.",
+    "nguon": "https://sunworld.vn/vi/banahills",
+    "trich": "28/12/2026\nMở cửa 08:00 - 22:00\nĐóng cửa lúc 22:00\n*Thông tin giờ vận hành có thể thay đổi, quý khách vui lòng cập nhật trước khi tới công viên.\n[2026-06 · https://crystalbay.com/62-cap-nhat-chi-phi-di-ba-na-hills-tu-tuc-2026-moi-nhat-n64920.html] Đối với du khách ngoại tỉnh, giá vé người lớn thường dao động từ 900.000 – 1.100.000 đồng/người, trẻ em được áp dụng mức giá thấp hơn.",
+    "ngayNguon": "2026-12"
+  },
+  {
+    "id": "nha-tho-con-ga",
+    "kieu": "co-cong",
+    "gioMo": "07:00",
+    "gioDong": "18:00",
+    "nghi": null,
+    "ve": 0,
+    "veTreEm": null,
+    "ghiChu": null,
+    "nguon": "https://mia.vn/cam-nang-du-lich/nha-tho-con-ga-da-nang-13078",
+    "trich": "Giờ mở cửa: 07h00 – 18h00\nNhà thờ Con Gà Đà Nẵng mở cửa miễn phí cho mọi khách tham quan.",
+    "ngayNguon": "2026-12"
+  },
+  {
     "id": "dong-thien-duong",
     "kieu": "co-cong",
     "gioMo": "07:00",
