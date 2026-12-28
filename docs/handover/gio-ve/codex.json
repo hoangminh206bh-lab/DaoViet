@@ -765,5 +765,83 @@
     "nguon": null,
     "trich": null,
     "ngayNguon": null
+  },
+  {
+    "id": "thap-ba-ponagar",
+    "kieu": "co-cong",
+    "gioMo": "06:00",
+    "gioDong": "17:30",
+    "nghi": null,
+    "ve": 30000,
+    "veTreEm": 0,
+    "ghiChu": "Dưới 1,4m miễn phí. Có mùa đóng lúc 18h.",
+    "nguon": "https://blog.vexere.com/thap-ba-ponagar-nha-trang/",
+    "trich": "Giá vé tham quan Tháp Bà Ponagar Nha Trang mới nhất 2025\nNgười lớn: 30.000 VNĐ/khách.\nTrẻ em dưới 1m4: Miễn phí.\nThời gian mở cửa\nTháp Bà Ponagar đón khách từ khoảng 6:00 đến 17:30 hoặc 18:00 hàng ngày. Tùy theo mùa và quy định cụ thể của ban quản lý.\n[2026-06 · https://mia.vn/cam-nang-du-lich/thap-ba-ponagar-nha-trang-quan-the-kien-truc-noi-bat-cua-nguoi-cham-pa-co-xua-573] Thời gian mở cửa: 6:00 – 17:30.\nGiá vé: 30.000 VNĐ/ người. (Cập nhật năm 2026)\n[2025-07 · https://vinwonders.com/vi/wonderpedia/news/thap-ba-ponagar-nha-trang/] Tháp Bà Ponagar mở cửa đón khách vào lúc 8h00 và đóng cửa vào lúc 18h00.\nHiện nay, giá vé vào cửa tham quan tháp Bà Ponagar là 30.000 VNĐ/khách/lượt, áp dụng cho tất cả mọi người và không phát sinh thêm bất kỳ chi phí nào khác.",
+    "ngayNguon": "2026-12"
+  },
+  {
+    "id": "hon-mun",
+    "kieu": "co-cong",
+    "gioMo": null,
+    "gioDong": null,
+    "nghi": null,
+    "ve": 10000,
+    "veTreEm": null,
+    "ghiChu": "Giá tham khảo vé lẻ. Hỏi lại trước khi đi.",
+    "nguon": "https://vinpearl.com/vi/den-hon-mun-nha-trang-ngam-thien-duong-duoi-bien-dep-mien-man",
+    "trich": "Giá vé Hòn Mun Nha Trang tham khảo: 10.000 VNĐ/lượt (vé lẻ) hoặc 40.000 VNĐ/lượt (vé tour tổng hợp)\n[2025-12 · https://vinwonders.com/vi/wonderpedia/news/hon-mun-nha-trang-tron-bo-kinh-nghiem-du-lich-moi-nhat/] Giá vé hòn Mun Nha Trang hiện nay gồm có:\nVé tham quan: 22.000 VNĐ/người lớn, 11.000 VNĐ/trẻ em;",
+    "ngayNguon": "2026-07"
+  },
+  {
+    "id": "nha-tho-nui-nha-trang",
+    "kieu": "co-cong",
+    "gioMo": "08:00",
+    "gioDong": "16:15",
+    "nghi": null,
+    "ve": 0,
+    "veTreEm": null,
+    "ghiChu": "Nghỉ từ 11h15 đến 14h.",
+    "nguon": "https://vinpearl.com/vi/nha-tho-nui-nha-trang-kham-pha-cong-trinh-kien-truc-mang-dau-an-thoi-gian",
+    "trich": "Giờ mở cửa: 8h00 - 11h15 và 14h00 - 16h15\nGiá vé: Hoàn toàn miễn phí.\n[2025-07 · https://vinwonders.com/vi/wonderpedia/news/nha-tho-nui-nha-trang-dia-diem-tham-quan-check-in-dep-doc-dao/] Nhà thờ Đá Nha Trang giờ mở cửa:\nNgày thường: 5h30 – 17h\nChủ Nhật: 5h – 7h; 11h – 16h30",
+    "ngayNguon": "2025-08"
+  },
+  {
+    "id": "hon-chong",
+    "kieu": "co-cong",
+    "gioMo": "07:00",
+    "gioDong": "19:00",
+    "nghi": null,
+    "ve": 30000,
+    "veTreEm": 15000,
+    "ghiChu": "Giờ tham quan mang tính tham khảo.",
+    "nguon": "https://mia.vn/cam-nang-du-lich/kham-pha-du-lich-hon-chong-17973",
+    "trich": "Vé tham quan Hòn Chồng hiện tại có mức giá khá rẻ, chỉ 30.000 đồng/người lớn và 15.000 đồng/trẻ em.\n[2025-07 · https://vinpearl.com/vi/review-hon-chong-hon-vo-nha-trang-o-dau-choi-gi-hap-dan] Giá vé tham khảo: 30.000 VNĐ/người (tham quan khu vực bãi đá và nhà trưng bày).\nGiờ mở cửa tham khảo: 07:00 – 19:00 hàng ngày.\n[2025-12 · https://vinwonders.com/vi/wonderpedia/news/tron-bo-cam-nang-kham-pha-hon-chong-hon-vo-nha-trang-moi-nhat/] Để vào thăm thú và chụp hình tại Hòn Chồng Hòn Vợ Nha Trang, bạn chỉ mất 22.000 VNĐ/người/lượt. Riêng các bé nhỏ cao dưới 1m4 thì giá vé là 11.000 VNĐ/người/lượt.",
+    "ngayNguon": "2026-07"
+  },
+  {
+    "id": "chua-long-son",
+    "kieu": "co-cong",
+    "gioMo": "00:00",
+    "gioDong": "24:00",
+    "nghi": null,
+    "ve": 0,
+    "veTreEm": null,
+    "ghiChu": null,
+    "nguon": "https://vinpearl.com/vi/chua-long-son-ngoi-chua-linh-thieng-dep-bac-nhat-nha-trang",
+    "trich": "Giá vé tham quan: Chùa Long Sơn giá vé miễn phí và giờ mở cửa tự do, vì vậy du khách có thể ghé thăm bất cứ thời điểm nào trong ngày.\n[2025-07 · https://vinwonders.com/vi/wonderpedia/news/chua-long-son-nha-trang/] Hiện nay, chùa Long Sơn mở cửa miễn phí cho du khách đến tham quan và chiêm bái. Thời gian mở cửa chùa cũng không giới hạn. Tuy nhiên du khách cũng nên tránh việc đến tham quan chùa vào sáng sớm hoặc đêm muộn để tránh ảnh hưởng đến người coi chùa cũng như việc bị giới hạn không gian tham quan.",
+    "ngayNguon": "2025-10"
+  },
+  {
+    "id": "bai-bien-nha-trang",
+    "kieu": "tu-do",
+    "gioMo": null,
+    "gioDong": null,
+    "nghi": null,
+    "ve": 0,
+    "veTreEm": null,
+    "ghiChu": "Bãi công cộng Trần Phú. Dịch vụ tính riêng.",
+    "nguon": "https://blog.vexere.com/bai-bien-nha-trang/",
+    "trich": "Có bãi biển miễn phí nào ở Nha Trang không?\nTrả lời: Có, rất nhiều bãi biển công cộng miễn phí.\nTiêu biểu là bãi Trần Phú, Hòn Chồng và Dốc Lết.\nBạn đều có thể đến tự do và không cần mua vé.",
+    "ngayNguon": "2025-10"
   }
 ]
