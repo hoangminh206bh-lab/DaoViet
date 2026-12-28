@@ -104,7 +104,7 @@ html[data-fest="tet"] .bento-card::before { left: auto; right: 0; width: 120px; 
 /* Ô nội dung chính: cành thông hoặc cành mai ở góc trên bên phải */
 html:is([data-fest="noel"], [data-fest="tet"]) :is(.why-go, .deep-panel) { position: relative; }
 html:is([data-fest="noel"], [data-fest="tet"]) :is(.why-go, .deep-panel)::after {
-  content: ""; position: absolute; right: -8px; top: -13px; width: 104px; aspect-ratio: 104/76; pointer-events: none; transform: scaleX(-1); background: left top / contain no-repeat; filter: drop-shadow(0 3px 4px rgba(0,0,0,.22));
+  content: ""; position: absolute; right: -12px; top: -24px; width: 86px; aspect-ratio: 104/76; pointer-events: none; transform: scaleX(-1); background: left top / contain no-repeat; filter: drop-shadow(0 3px 4px rgba(0,0,0,.22));
 }
 html[data-fest="noel"] :is(.why-go, .deep-panel)::after { background-image: url(../img/fest/thong-goc.svg); }
 html[data-fest="tet"] :is(.why-go, .deep-panel)::after { background-image: url(../img/fest/hoa-goc.svg); }
