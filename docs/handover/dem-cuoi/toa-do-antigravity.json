@@ -1,0 +1,373 @@
+[
+  {
+    "id": "cap-treo-da-lat",
+    "lat": 11.92313,
+    "lng": 108.4436,
+    "nguon": [
+      "https://www.openstreetmap.org/node/357447237",
+      "https://www.google.com/maps/place/Dalat+Cable+Car+Tourist+Area/@11.9232151,108.4437784,17z/data=!3m1!4b1!4m6!3m5!1s0x31711347082ec713:0xbc862021c38b4507!8m2!3d11.9232151!4d108.4437784!16s%2Fg%2F1tfcw8_6"
+    ],
+    "chac": true,
+    "ghiChu": "Ga đi cáp treo Đà Lạt trên đồi Robin; OSM và Google Maps khớp nhau."
+  },
+  {
+    "id": "bao-tang-tra-long-dinh",
+    "lat": 11.86448,
+    "lng": 108.56699,
+    "nguon": [
+      "https://www.google.com/maps/place/B%E1%BA%A3o+T%C3%A0ng+Tr%C3%A0+Long+%C4%90%E1%BB%89nh/@11.8644829,108.5669851,17z/data=!3m1!4b1!4m6!3m5!1s0x317117f1c62140ab:0x22be8c869cf9f8fb!8m2!3d11.8644829!4d108.5669851!16s%2Fg%2F11lgkldvtk"
+    ],
+    "chac": false,
+    "ghiChu": "Chỉ có 1 nguồn định vị đúng Bảo tàng Trà Long Đỉnh (Google Maps tại QL20, thôn Phát Chi, Trạm Hành/Xuân Trường, Đà Lạt); trên OSM và Wikidata không có điểm riêng của bảo tàng (chỉ có node thôn Phát Chi 11.8711, 108.5584 cách 1,19 km)."
+  },
+  {
+    "id": "xom-chai-long-son",
+    "lat": 10.47709,
+    "lng": 107.05929,
+    "nguon": [
+      "https://www.openstreetmap.org/node/6961477855",
+      "https://www.google.com/maps/place/L%C3%A0ng+b%C3%A8+Long+S%C6%A1n/@10.4763993,107.0597789,17z/data=!3m1!4b1!4m6!3m5!1s0x31756dd39f14b087:0xe38b8a8732022fd!8m2!3d10.4763993!4d107.0597789!16s%2Fg%2F11mpr8109q"
+    ],
+    "chac": true,
+    "ghiChu": "Khu nhà bè nuôi hàu Long Sơn (Vũng Tàu), nơi du khách thường ghé; OSM và Google Maps khớp gần sát nhau."
+  },
+  {
+    "id": "lang-gom-bat-trang",
+    "lat": 20.98148,
+    "lng": 105.91566,
+    "nguon": [
+      "https://mapcarta.com/15522020",
+      "https://www.wikidata.org/wiki/Q1094370"
+    ],
+    "chac": true,
+    "ghiChu": "Khu làng cổ gốm Bát Tràng (Gia Lâm, Hà Nội), vùng rộng; OSM và Wikidata lệch 462 m (< 2 km)."
+  },
+  {
+    "id": "thung-lung-muong-hoa",
+    "lat": 22.31434,
+    "lng": 103.87694,
+    "nguon": [
+      "https://mapcarta.com/vi/N11377884269",
+      "https://www.google.com/maps/place/M%C6%B0%E1%BB%9Dng+Hoa+Valley/data=!4m7!3m6!1s0x36cd40ceae54d205:0xda1a10e93ef56ca3!8m2!3d22.314183!4d103.8765109!16s%2Fg%2F11c527gywb"
+    ],
+    "chac": true,
+    "ghiChu": "Điểm ngắm cảnh thung lũng Mường Hoa (Sa Pa, Lào Cai; tránh nhầm xã Mường Hoa ở Hòa Bình); OSM và Google Maps khớp trong 95 m."
+  },
+  {
+    "id": "van-long-ninh-binh",
+    "lat": 20.36306,
+    "lng": 105.88125,
+    "nguon": [
+      "https://www.google.com/maps/place/B%E1%BA%BFn+thuy%E1%BB%81n+V%C3%A2n+Long,+%C4%90i%E1%BB%83m+g%E1%BB%ADi+xe+mi%E1%BB%85n+ph%C3%AD+,+free+parking/@20.3630605,105.8812516,17z/data=!3m1!4b1!4m6!3m5!1s0x3135d7eaa04de0a3:0x672a89601807058c!8m2!3d20.3630605!4d105.8812516!16s%2Fg%2F11w4gnp2fb",
+      "https://vi.wikipedia.org/wiki/Khu_b%E1%BA%A3o_t%E1%BB%93n_thi%C3%AAn_nhi%C3%AAn_%C4%91%E1%BA%A5t_ng%E1%BA%ADp_n%C6%B0%E1%BB%9Bc_V%C3%A2n_Long"
+    ],
+    "chac": true,
+    "ghiChu": "Khu bảo tồn đất ngập nước rộng 3.500 ha (Gia Viễn, Ninh Bình); lấy điểm Bến thuyền Vân Long nơi khách đi đò, cách tâm khu bảo tồn trên Wikipedia 1.209 m (< 2 km)."
+  },
+  {
+    "id": "dao-ti-top",
+    "lat": 20.85905,
+    "lng": 107.08053,
+    "nguon": [
+      "https://www.openstreetmap.org/node/10635540903",
+      "https://www.google.com/maps/place/Ti+Top+Island/@20.8588745,107.0803875,17z/data=!3m1!4b1!4m6!3m5!1s0x314a5a6a4b1d429f:0xad9b9f90186655b3!8m2!3d20.8590756!4d107.080151!16s%2Fg%2F12z65xrh3"
+    ],
+    "chac": true,
+    "ghiChu": "Đảo Ti Tốp trên vịnh Hạ Long (Quảng Ninh); OSM và Google Maps khớp trong 79 m."
+  },
+  {
+    "id": "lang-chai-cua-van",
+    "lat": 20.80722,
+    "lng": 107.11789,
+    "nguon": [
+      "https://www.openstreetmap.org/node/4730877540",
+      "https://www.google.com/maps/place/L%C3%A0ng+ch%C3%A0i+C%E1%BB%ADa+V%E1%BA%A1n/data=!4m7!3m6!1s0x314a51000bfd5031:0xa47bf86b9f80d9c5!8m2!3d20.8071898!4d107.1178328!16s%2Fg%2F11y_kdwdxm"
+    ],
+    "chac": true,
+    "ghiChu": "Làng chài Cửa Vạn trên vịnh Hạ Long (Quảng Ninh; tránh nhầm vịnh Cửa Vạn ở Khánh Hòa); OSM và Google Maps khớp trong 13 m."
+  },
+  {
+    "id": "ban-pom-coong",
+    "lat": 20.65446,
+    "lng": 105.07346,
+    "nguon": [
+      "https://www.google.com/maps/place/Poom+Coong+Village,+Mai+Ch%C3%A2u,+Mai+Chau,+Phu+Tho,+Vietnam/@20.6545108,105.0736177,17z/data=!3m1!4b1!4m6!3m5!1s0x31340856b223f883:0x4c027616816fc45e!8m2!3d20.6544566!4d105.0734598!16s%2Fg%2F1v4pqgf9"
+    ],
+    "chac": false,
+    "ghiChu": "Chỉ có 1 nguồn định vị chính xác Bản Pom Coọng (Google Maps tại thị trấn Mai Châu); OSM Nominatim không có mục riêng cho Pom Coọng (chỉ có Bản Lác lân cận ở 20.6512, 105.0717 cách 403 m)."
+  },
+  {
+    "id": "phao-dai-than-cong",
+    "lat": 20.72333,
+    "lng": 107.05433,
+    "nguon": [
+      "https://www.openstreetmap.org/way/458851649",
+      "https://www.google.com/maps/place/Ph%C3%A1o+%C4%91%C3%A0i+Th%E1%BA%A7n+C%C3%B4ng+C%C3%A1t+B%C3%A0/@20.7232543,107.0544648,17z/data=!3m1!4b1!4m6!3m5!1s0x314a4432dc7b8687:0x538e5311a06862e7!8m2!3d20.7232543!4d107.0544648!16s%2Fg%2F11gd_54hxs"
+    ],
+    "chac": true,
+    "ghiChu": "Pháo đài Thần Công trên đảo Cát Bà (Hải Phòng); OSM và Google Maps khớp trong 33 m."
+  },
+  {
+    "id": "bai-cat-co",
+    "lat": 20.71823,
+    "lng": 107.05277,
+    "nguon": [
+      "https://www.openstreetmap.org/way/409741435",
+      "http://wikimapia.org/37580166/vi/Forest-on-the-Sea"
+    ],
+    "chac": true,
+    "ghiChu": "Bãi tắm Cát Cò 1 (cụm bãi Cát Cò 1–2–3, Cát Bà, Hải Phòng); OSM và Wikimapia khớp trong 61 m."
+  },
+  {
+    "id": "lang-gom-thanh-ha",
+    "lat": 15.87753,
+    "lng": 108.29961,
+    "nguon": [
+      "https://www.openstreetmap.org/node/4171964390",
+      "https://www.google.com/maps/place/Thanh+Ha+Pottery+Village,+Hoi+An/@15.8779245,108.3002394,17z/data=!3m1!4b1!4m6!3m5!1s0x31420e587421d439:0x73a31b4ddd945e16!8m2!3d15.8779245!4d108.3002394!16s%2Fg%2F11g6cwm0lv"
+    ],
+    "chac": true,
+    "ghiChu": "Làng gốm Thanh Hà (Hội An); OSM và Google Maps khớp trong 161 m."
+  },
+  {
+    "id": "lang-rau-tra-que",
+    "lat": 15.90247,
+    "lng": 108.33743,
+    "nguon": [
+      "https://www.openstreetmap.org/node/3079969135",
+      "https://mapcarta.com/vi/35927064"
+    ],
+    "chac": true,
+    "ghiChu": "Làng rau Trà Quế (Hội An), khu làng nghề rộng; OSM và GeoNames lệch 306 m (< 2 km)."
+  },
+  {
+    "id": "bien-an-bang",
+    "lat": 15.91389,
+    "lng": 108.34015,
+    "nguon": [
+      "https://www.openstreetmap.org/node/2217387212",
+      "https://www.google.com/maps/place/An+Bang+Beach/@15.9136072,108.3406489,17z/data=!3m1!4b1!4m6!3m5!1s0x31420df96d5396ab:0xed0d9e973a32b1ef!8m2!3d15.9136072!4d108.3406489!16s%2Fg%2F1pp2vlmtm"
+    ],
+    "chac": true,
+    "ghiChu": "Bãi biển An Bàng (Hội An); OSM và Google Maps khớp trong 124 m."
+  },
+  {
+    "id": "hang-toi",
+    "lat": 17.57408,
+    "lng": 106.25279,
+    "nguon": [
+      "https://www.openstreetmap.org/node/5063396623",
+      "https://www.google.com/maps/place/S%C3%B4ng+Ch%C3%A0y+-+Hang+T%E1%BB%91i/@17.5743659,106.2514176,17z/data=!3m1!4b1!4m6!3m5!1s0x3138b9001708194d:0x518a9ea61f6427ef!8m2!3d17.5743659!4d106.2514176!16s%2Fg%2F11z5gswdyy"
+    ],
+    "chac": true,
+    "ghiChu": "Khu du lịch Sông Chày – Hang Tối (Phong Nha); OSM (cửa hang) và Google Maps (trạm đón khách/zipline) cách nhau 299 m (<= 300 m)."
+  },
+  {
+    "id": "suoi-nuoc-mooc",
+    "lat": 17.55603,
+    "lng": 106.23693,
+    "nguon": [
+      "https://www.openstreetmap.org/node/4387487189",
+      "https://www.google.com/maps/place/Mooc+Spring/@17.5566597,106.2381149,17z/data=!3m1!4b1!4m6!3m5!1s0x3138b758a5240b27:0xf91467b9226a98ad!8m2!3d17.5566597!4d106.2381149!16s%2Fg%2F11bbyd5yzy"
+    ],
+    "chac": true,
+    "ghiChu": "Khu du lịch sinh thái Suối Nước Moọc (Phong Nha); OSM và Google Maps khớp trong 289 m (<= 300 m)."
+  },
+  {
+    "id": "hon-mun",
+    "lat": 12.16709,
+    "lng": 109.30539,
+    "nguon": [
+      "https://www.openstreetmap.org/relation/6726645",
+      "https://www.wikidata.org/wiki/Q32199096"
+    ],
+    "chac": true,
+    "ghiChu": "Đảo Hòn Mun, vịnh Nha Trang (Khánh Hòa); OSM và Wikidata khớp trong 132 m."
+  },
+  {
+    "id": "vinwonders-nha-trang",
+    "lat": 12.2174,
+    "lng": 109.24122,
+    "nguon": [
+      "https://www.openstreetmap.org/way/1353575545",
+      "http://wikimapia.org/6175561/Vinpearl-Land-Resort-Nha-Trang-Vietnam"
+    ],
+    "chac": true,
+    "ghiChu": "Khu vui chơi VinWonders trên đảo Hòn Tre (Nha Trang, tổ hợp rộng); lấy tọa độ cổng/quảng trường VinWonders trên OSM, cách tâm khu tổ hợp trên Wikimapia 655 m (< 2 km)."
+  },
+  {
+    "id": "chua-ba-thien-hau",
+    "lat": 10.75324,
+    "lng": 106.66118,
+    "nguon": [
+      "https://www.openstreetmap.org/way/1497050780",
+      "https://en.wikipedia.org/wiki/Thien_Hau_Temple_of_Cholon"
+    ],
+    "chac": true,
+    "ghiChu": "Chùa Bà Thiên Hậu (Hội quán Tuệ Thành, 710 Nguyễn Trãi, Chợ Lớn, TP.HCM); OSM và Wikipedia khớp trong 73 m."
+  },
+  {
+    "id": "vuon-co-bang-lang",
+    "lat": 10.28156,
+    "lng": 105.50568,
+    "nguon": [
+      "https://www.openstreetmap.org/node/3918120668",
+      "http://wikimapia.org/8409958/V%C6%B0%C6%A1%CC%80n-co%CC%80-B%C4%83%CC%80ng-L%C4%83ng"
+    ],
+    "chac": true,
+    "ghiChu": "Vườn cò Bằng Lăng (phường Thới Thuận, Thốt Nốt, Cần Thơ); OSM và Wikimapia khớp trong 97 m."
+  },
+  {
+    "id": "con-tan-phong",
+    "lat": 10.31667,
+    "lng": 106.05,
+    "nguon": [
+      "https://www.google.com/maps/place/Cu+Lao+Tan+Phong/@10.3166665,106.05,15z/data=!3m1!4b1!4m6!3m5!1s0x310a9bef23451df7:0xc0ea8607ce1d2662!8m2!3d10.3166667!4d106.05!16s%2Fg%2F1tk8l0yl",
+      "http://wikimapia.org/2865311/vi/C%C3%B9-lao-T%C3%A2n-Phong"
+    ],
+    "chac": false,
+    "ghiChu": "Cù lao Tân Phong (Cai Lậy) dài hơn 6 km trên sông Tiền; điểm tâm cù lao trên Google Maps (10.3167, 106.0500) và điểm trên Wikimapia (10.3014, 106.0606) lệch 2.053 m (vượt nhẹ ngưỡng 2 km) nên đánh dấu chac=false."
+  },
+  {
+    "id": "lang-nghe-keo-dua",
+    "lat": 10.24478,
+    "lng": 106.375,
+    "nguon": [
+      "https://www.openstreetmap.org/node/5245195021",
+      "https://www.google.com/maps/place/C%E1%BB%ADa+H%C3%A0ng+K%E1%BA%B9o+D%E1%BB%ABa+Thanh+Long/data=!4m7!3m6!1s0x310aa8f42fe19dfb:0xea3939bf4e1af75e!8m2!3d10.2447916!4d106.3750111!16s%2Fg%2F1hc22wrrz"
+    ],
+    "chac": true,
+    "ghiChu": "Làng nghề kẹo dừa Bến Tre gồm nhiều cơ sở thủ công; chọn cơ sở kẹo dừa Thanh Long tiêu biểu tại TP. Bến Tre, OSM và Google Maps khớp trong 4 m."
+  },
+  {
+    "id": "doi-tuc-dup",
+    "lat": 10.37747,
+    "lng": 104.95743,
+    "nguon": [
+      "https://www.google.com/maps/place/Khu+gi%E1%BA%A3i+tr%C3%AD+b%E1%BA%AFn+s%C3%BAng+-+%C4%90%E1%BB%93i+T%E1%BB%A9c+D%E1%BB%A5p/@10.3780259,104.9569745,17z/data=!3m1!4b1!4m6!3m5!1s0x3109f969437303af:0x23c38cc81a6971fd!8m2!3d10.3780259!4d104.9569745!16s%2Fg%2F11pys4l_1x",
+      "https://www.wikidata.org/wiki/Q10831864"
+    ],
+    "chac": true,
+    "ghiChu": "Khu di tích lịch sử Đồi Tức Dụp (Tri Tôn, An Giang); Google Maps và Wikidata khớp trong 158 m (lưu ý node OSM 4681538597 bị đặt lệch ~2,9 km về đông nam nên không dùng)."
+  },
+  {
+    "id": "lang-chai-ham-ninh",
+    "lat": 10.18058,
+    "lng": 104.04756,
+    "nguon": [
+      "https://vi.wikipedia.org/wiki/H%C3%A0m_Ninh_(Ph%C3%BA_Qu%E1%BB%91c)",
+      "https://mapcarta.com/vi/15508128"
+    ],
+    "chac": true,
+    "ghiChu": "Làng chài Hàm Ninh (bờ đông Phú Quốc); Wikipedia và GeoNames khớp trong 27 m (cũng phù hợp với OSM way/152287522 cách ~1,6 km về phía rạch Hàm)."
+  },
+  {
+    "id": "nha-tu-con-dao",
+    "lat": 8.68893,
+    "lng": 106.61482,
+    "nguon": [
+      "https://www.openstreetmap.org/way/715077456",
+      "https://dt.gov.vn/data/nha-tu-con-dao"
+    ],
+    "chac": true,
+    "ghiChu": "Khu di tích Nhà tù Côn Đảo (Trại Phú Hải); OSM và dt.gov.vn khớp trong 9 m."
+  },
+  {
+    "id": "toa-thanh-cao-dai",
+    "lat": 11.30445,
+    "lng": 106.13323,
+    "nguon": [
+      "https://www.openstreetmap.org/node/10797298246",
+      "https://vi.wikipedia.org/wiki/T%C3%B2a_Th%C3%A1nh_T%C3%A2y_Ninh"
+    ],
+    "chac": true,
+    "ghiChu": "Tòa Thánh Cao Đài Tây Ninh (Hòa Thành, Tây Ninh); OSM và Wikipedia khớp trong 189 m."
+  },
+  {
+    "id": "chua-dai-giac-cu-lao-pho",
+    "lat": 10.93282,
+    "lng": 106.82752,
+    "nguon": [
+      "https://www.openstreetmap.org/way/984907833",
+      "http://wikimapia.org/645588/vi/Ch%C3%B9a-%C4%90%E1%BA%A1i-Gi%C3%A1c"
+    ],
+    "chac": true,
+    "ghiChu": "Đại Giác Cổ Tự trên Cù lao Phố (Hiệp Hòa, Biên Hòa, Đồng Nai); OSM và Wikimapia khớp trong 9 m."
+  },
+  {
+    "id": "ruong-bac-thang-mu-cang-chai",
+    "lat": 21.79344,
+    "lng": 104.15193,
+    "nguon": [
+      "https://www.openstreetmap.org/node/6784238480",
+      "https://www.google.com/maps/place/Rice+Tray+Viewpoint+M%C3%A2m+X%C3%B4i/@21.7927997,104.1519412,17z/data=!3m1!4b1!4m6!3m5!1s0x3132da6137807673:0xde14665937f6c41!8m2!3d21.7927997!4d104.1519412!16s%2Fg%2F1pp2wz4f1"
+    ],
+    "chac": true,
+    "ghiChu": "Ruộng bậc thang Mù Cang Chải rộng khắp 3 xã; lấy điểm Đồi Mâm Xôi (La Pán Tẩn) nơi du khách tập trung ngắm ruộng, OSM và Google Maps khớp trong 143 m."
+  },
+  {
+    "id": "lang-co",
+    "lat": 16.26904,
+    "lng": 108.0632,
+    "nguon": [
+      "https://www.openstreetmap.org/way/256675637",
+      "https://www.google.com/maps/place/Lang+Co+Beach/data=!4m7!3m6!1s0x3142270b4503f9d7:0x812ddac020790670!8m2!3d16.2688157!4d108.064221!16s%2Fg%2F11bw3zwpx5"
+    ],
+    "chac": true,
+    "ghiChu": "Dải cát và bãi biển Lăng Cô (Phú Lộc, Huế); OSM và Google Maps khớp trong 224 m."
+  },
+  {
+    "id": "chua-ho-quoc",
+    "lat": 10.10973,
+    "lng": 104.02792,
+    "nguon": [
+      "https://www.openstreetmap.org/way/1489845999",
+      "http://wikimapia.org/33056121/vi/Ch%C3%B9a-H%E1%BB%99-Qu%E1%BB%91c-hay-thi%E1%BB%81n-vi%E1%BB%87n-Tr%C3%BAc-L%C3%A2m-H%E1%BB%99-Qu%E1%BB%91c-Ph%C3%BA-Qu%E1%BB%91c-Ki%C3%AAng-Giang"
+    ],
+    "chac": true,
+    "ghiChu": "Thiền viện Trúc Lâm Hộ Quốc (Suối Lớn, Dương Tơ, Phú Quốc); OSM và Wikimapia khớp trong 153 m."
+  },
+  {
+    "id": "lang-hoa-sa-dec",
+    "lat": 10.32042,
+    "lng": 105.74106,
+    "nguon": [
+      "https://www.google.com/maps/place/%C4%90%C6%B0%E1%BB%9Dng+Hoa+Sa+%C4%90%C3%A9c,+Sa+%C4%90%C3%A9c,+%C4%90%E1%BB%93ng+Th%C3%A1p,+Vietnam/@10.3204196,105.7410607,17z/data=!3m1!4b1!4m6!3m5!1s0x310a7e77e6e37e4d:0x99b9b3d2cd27692!8m2!3d10.3204196!4d105.7410607!16s%2Fg%2F11h0tcmy98"
+    ],
+    "chac": false,
+    "ghiChu": "Chỉ có 1 nguồn định vị đúng khu Đường Hoa Sa Đéc / Tân Quy Đông (Google Maps); OSM Nominatim không trả về điểm riêng cho Làng hoa Sa Đéc và Wikipedia chỉ có tọa độ trung tâm TP. Sa Đéc (10.2922, 105.7669 cách 4,2 km)."
+  },
+  {
+    "id": "rung-u-minh-ha",
+    "lat": 9.24834,
+    "lng": 104.94625,
+    "nguon": [
+      "https://www.openstreetmap.org/relation/15805643",
+      "https://en.wikipedia.org/wiki/U_Minh_H%E1%BA%A1_National_Park"
+    ],
+    "chac": true,
+    "ghiChu": "Vườn quốc gia U Minh Hạ (rừng tràm rộng tại Cà Mau); OSM và Wikipedia lệch 710 m (< 2 km)."
+  },
+  {
+    "id": "thach-dong",
+    "lat": 10.41049,
+    "lng": 104.47528,
+    "nguon": [
+      "https://www.google.com/maps/place/%C4%90%C6%B0%E1%BB%9Dng+l%C3%AAn+Th%E1%BA%A1ch+%C4%90%E1%BB%99ng,+H%C3%A0+Ti%C3%AAn,+An+Giang,+Vietnam/@10.4104941,104.475282,17z/data=!3m1!4b1!4m6!3m5!1s0x3109da79d4465f69:0x7c0fc9beb56abddc!8m2!3d10.4104941!4d104.475282!16s%2Fg%2F1tgn71w2",
+      "https://diamoitruong.com/2016/01/11/dia-di-san-thach-dong/"
+    ],
+    "chac": false,
+    "ghiChu": "Thạch Động (Mỹ Đức, Hà Tiên): Đường lên Thạch Động trên Google Maps (10.4105, 104.4753) và tọa độ địa chất trên diamoitruong.com (10.4133, 104.4733) lệch 381 m (Wikimapia 10.4125, 104.4781 cách 377 m) — vượt nhẹ ngưỡng 300 m nên đánh dấu chac=false."
+  },
+  {
+    "id": "nha-cong-tu-bac-lieu",
+    "lat": 9.2841,
+    "lng": 105.72352,
+    "nguon": [
+      "https://www.openstreetmap.org/way/225533918",
+      "https://www.google.com/maps/place/Prince+of+Bac+Lieu%E2%80%99s+House/@9.2840873,105.7236959,17z/data=!3m1!4b1!4m6!3m5!1s0x31a1099133bfc2b3:0xbf4754c74d59caa4!8m2!3d9.2840873!4d105.7236959!16s%2Fg%2F11fv44smp8"
+    ],
+    "chac": true,
+    "ghiChu": "Nhà Công tử Bạc Liêu (13 Điện Biên Phủ, Bạc Liêu); OSM và Google Maps khớp trong 38 m."
+  }
+]
