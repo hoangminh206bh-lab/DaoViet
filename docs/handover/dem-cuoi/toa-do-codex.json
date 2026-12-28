@@ -1,0 +1,379 @@
+[
+  {
+    "id": "cap-treo-da-lat",
+    "lat": 11.9230389,
+    "lng": 108.4434298,
+    "nguon": [
+      "https://www.openstreetmap.org/node/357447237",
+      "https://vietgoing.com/destination/632-doi-robin-da-lat-khu-du-lich-cap-treo-da-lat.html"
+    ],
+    "chac": true,
+    "ghiChu": "Ga cáp treo phía đồi Robin, không phải ga Trúc Lâm. Hai mốc cách nhau khoảng 74 m."
+  },
+  {
+    "id": "bao-tang-tra-long-dinh",
+    "lat": null,
+    "lng": null,
+    "nguon": [
+      "https://tamtrinhcoffee.com/bao-tang-tra-long-dinh/",
+      "https://caonguyentravel.com/bao-tang-tra-long-dinh-da-lat-khong-gian-van-hoa-doc-dao-cua-nganh-tra-viet-nam/"
+    ],
+    "chac": false,
+    "ghiChu": "Xác nhận được thôn Phát Chi, chưa định vị được bảo tàng. Không dùng điểm đồi chè Cầu Đất hay Tam Trình Coffee."
+  },
+  {
+    "id": "xom-chai-long-son",
+    "lat": 10.44895,
+    "lng": 107.1221656,
+    "nguon": [
+      "https://www.openstreetmap.org/node/6959910470",
+      "https://maps.app.goo.gl/tvt9qfE4tNKkgv3o7",
+      "https://langbelongson.com/cha-va"
+    ],
+    "chac": true,
+    "ghiChu": "Điểm đón khách tại bè sông Chà Và, Long Sơn. Ghim ở cơ sở trên bè. Hai mốc cách nhau khoảng 10 m."
+  },
+  {
+    "id": "lang-gom-bat-trang",
+    "lat": 20.9730809,
+    "lng": 105.916267,
+    "nguon": [
+      "https://www.openstreetmap.org/node/9846898217",
+      "https://maps.app.goo.gl/MLhtJ5Ve2EqeMSZ1A",
+      "https://www.greensm.com/vn-vi/news/bao-tang-gom-bat-trang"
+    ],
+    "chac": true,
+    "ghiChu": "Chọn Bảo tàng Gốm Bát Tràng làm điểm đến trong làng. Hai mốc cách nhau khoảng 16 m."
+  },
+  {
+    "id": "thung-lung-muong-hoa",
+    "lat": 22.3361784,
+    "lng": 103.8395591,
+    "nguon": [
+      "https://www.openstreetmap.org/node/5918784285",
+      "https://vietgoing.com/destination/45-thung-lung-muong-hoa.html"
+    ],
+    "chac": true,
+    "ghiChu": "Điểm ngắm thung lũng Mường Hoa phía Sa Pa. Hai mốc cách nhau khoảng 1208 m."
+  },
+  {
+    "id": "van-long-ninh-binh",
+    "lat": 20.3621746,
+    "lng": 105.8824597,
+    "nguon": [
+      "https://www.openstreetmap.org/node/5354274325",
+      "https://vietgoing.com/destination/43-dam-van-long.html"
+    ],
+    "chac": true,
+    "ghiChu": "Quầy vé thuyền tham quan đầm Vân Long. Hai mốc cách nhau khoảng 501 m."
+  },
+  {
+    "id": "dao-ti-top",
+    "lat": 20.8590756,
+    "lng": 107.080151,
+    "nguon": [
+      "https://vietgoing.com/destination/71-dao-ti-top.html",
+      "https://www.openstreetmap.org/way/342805164"
+    ],
+    "chac": true,
+    "ghiChu": "Đảo Ti Tốp, đối chiếu đường bờ đảo. Hai mốc cách nhau khoảng 48 m."
+  },
+  {
+    "id": "lang-chai-cua-van",
+    "lat": 20.8072422,
+    "lng": 107.1179445,
+    "nguon": [
+      "https://www.openstreetmap.org/node/4730877540",
+      "https://vietgoing.com/destination/701-lang-chai-cua-van.html"
+    ],
+    "chac": true,
+    "ghiChu": "Khu làng chài Cửa Vạn trên vịnh Hạ Long. Hai mốc cách nhau khoảng 61 m."
+  },
+  {
+    "id": "ban-pom-coong",
+    "lat": 20.6544566,
+    "lng": 105.0734598,
+    "nguon": [
+      "https://maps.app.goo.gl/dcULkZQEgkLLYvsu5",
+      "https://www.greensm.com/vn-vi/news/ban-pom-coong-hoa-binh"
+    ],
+    "chac": false,
+    "ghiChu": "Bản Poom Coọng ở Mai Châu. Bài Green SM và ghim liên kết là cùng một nguồn. Chỉ có một nguồn tọa độ."
+  },
+  {
+    "id": "phao-dai-than-cong",
+    "lat": 20.7234175,
+    "lng": 107.0538161,
+    "nguon": [
+      "https://www.openstreetmap.org/way/458851649",
+      "https://commons.wikimedia.org/wiki/File:View_of_the_sea_from_Cannon_Fort_Park_on_Cat_Ba_Island,_Vietnam,_20240130_1618_4458.jpg"
+    ],
+    "chac": true,
+    "ghiChu": "Khu pháo đài Cát Bà, đối chiếu GPS ảnh chụp từ trong công viên. Hai mốc cách nhau khoảng 150 m."
+  },
+  {
+    "id": "bai-cat-co",
+    "lat": 20.7177766,
+    "lng": 107.0527438,
+    "nguon": [
+      "https://www.vietnamairlines.com/us/vi/plan-book/travel/travel-guide/cat-co-beach",
+      "https://www.openstreetmap.org/way/409741435"
+    ],
+    "chac": true,
+    "ghiChu": "Bãi Cát Cò 1. Lấy ghim đích trong liên kết bản đồ của Vietnam Airlines. Hai mốc cách nhau khoảng 35 m."
+  },
+  {
+    "id": "lang-gom-thanh-ha",
+    "lat": 15.8771257,
+    "lng": 108.2989875,
+    "nguon": [
+      "https://www.openstreetmap.org/node/4171964390",
+      "https://www.greensm.com/vn-vi/news/lang-gom-thanh-ha"
+    ],
+    "chac": true,
+    "ghiChu": "Làng gốm Thanh Hà ở phía tây phố cổ. Hai mốc cách nhau khoảng 46 m."
+  },
+  {
+    "id": "lang-rau-tra-que",
+    "lat": 15.9027147,
+    "lng": 108.3360222,
+    "nguon": [
+      "https://www.openstreetmap.org/node/3079969135",
+      "https://commons.wikimedia.org/wiki/File:Hoi_An%2C_Cam_Ha%2C_Tra_Que_%2884988%29.jpg"
+    ],
+    "chac": false,
+    "ghiChu": "Chọn mốc làng rau. Ảnh chụp ở vùng ruộng Trà Quế cách xa mốc làng, chưa xác minh cổng. Hai mốc cách nhau khoảng 762 m."
+  },
+  {
+    "id": "bien-an-bang",
+    "lat": 15.9136072,
+    "lng": 108.3406489,
+    "nguon": [
+      "https://vietgoing.com/destination/805-bien-an-bang.html",
+      "https://en.wikivoyage.org/wiki/Hoi_An"
+    ],
+    "chac": true,
+    "ghiChu": "Bãi biển An Bàng ở Hội An. Hai mốc cách nhau khoảng 14 m."
+  },
+  {
+    "id": "hang-toi",
+    "lat": 17.5745312,
+    "lng": 106.2521002,
+    "nguon": [
+      "https://www.openstreetmap.org/node/4016191394",
+      "https://vietgoing.com/destination/283-song-chay-hang-toi.html"
+    ],
+    "chac": true,
+    "ghiChu": "Điểm bán vé Sông Chày – Hang Tối. Hai mốc cách nhau khoảng 182 m."
+  },
+  {
+    "id": "suoi-nuoc-mooc",
+    "lat": 17.5553924,
+    "lng": 106.2357356,
+    "nguon": [
+      "https://www.openstreetmap.org/node/4387487189",
+      "https://vietgoing.com/destination/284-suoi-nuoc-mooc.html"
+    ],
+    "chac": true,
+    "ghiChu": "Khu du lịch Suối Nước Moọc. Hai mốc cách nhau khoảng 31 m."
+  },
+  {
+    "id": "hon-mun",
+    "lat": 12.16926,
+    "lng": 109.2971112,
+    "nguon": [
+      "https://maps.app.goo.gl/guXJn3XFMzmdgRxEA",
+      "https://vietgoing.com/destination/173-hon-mun.html",
+      "https://www.greensm.com/vn-vi/news/hon-mun-nha-trang"
+    ],
+    "chac": true,
+    "ghiChu": "Bãi tắm trên Hòn Mun, đối chiếu với mốc đảo. Hai mốc cách nhau khoảng 679 m."
+  },
+  {
+    "id": "vinwonders-nha-trang",
+    "lat": 12.2162292,
+    "lng": 109.2413414,
+    "nguon": [
+      "https://vietgoing.com/destination/188-vinpearl-land-nha-trang.html",
+      "https://www.openstreetmap.org/way/1353575545"
+    ],
+    "chac": true,
+    "ghiChu": "Công viên trên đảo Hòn Tre, không phải ga cáp treo đất liền. Hai mốc cách nhau khoảng 203 m."
+  },
+  {
+    "id": "chua-ba-thien-hau",
+    "lat": 10.7532725,
+    "lng": 106.6611707,
+    "nguon": [
+      "https://vietgoing.com/destination/375-chua-ba-thien-hau.html",
+      "https://www.openstreetmap.org/way/1497050780"
+    ],
+    "chac": true,
+    "ghiChu": "Hội quán Tuệ Thành, chùa Bà Thiên Hậu tại Chợ Lớn. Hai mốc cách nhau khoảng 19 m."
+  },
+  {
+    "id": "vuon-co-bang-lang",
+    "lat": 10.2814588,
+    "lng": 105.5052518,
+    "nguon": [
+      "https://www.openstreetmap.org/node/3918120668",
+      "https://vinwonders.com/en/wonderpedia/news/bang-lang-stock-sanctuary-can-tho/"
+    ],
+    "chac": false,
+    "ghiChu": "Vườn cò ở Thốt Nốt. Bản đồ du lịch chỉ cho tâm khung nhìn, chưa xác nhận thêm được ghim. Chỉ có một nguồn tọa độ."
+  },
+  {
+    "id": "con-tan-phong",
+    "lat": 10.3188038,
+    "lng": 106.0526176,
+    "nguon": [
+      "https://www.openstreetmap.org/node/2907483778",
+      "https://commons.wikimedia.org/wiki/File:Nha_vuon_at_Tan_Phong_island,_Cai_Lay_district,_Tien_Giang,_Vietnam_-_panoramio.jpg"
+    ],
+    "chac": true,
+    "ghiChu": "Bến phà Tân Phong, đối chiếu GPS ảnh nhà vườn trên cồn. Thuộc Cai Lậy, Tiền Giang cũ. Cần xem lại nhãn Bến Tre. Hai mốc cách nhau khoảng 1503 m."
+  },
+  {
+    "id": "lang-nghe-keo-dua",
+    "lat": 10.244776,
+    "lng": 106.3749792,
+    "nguon": [
+      "https://www.openstreetmap.org/node/5245195021",
+      "https://mia.vn/cam-nang-du-lich/kham-pha-keo-dua-ben-tre-19471"
+    ],
+    "chac": false,
+    "ghiChu": "Cơ sở Thanh Long ở Bến Tre. Chưa chứng minh đây là điểm đón khách của làng nghề phường 7. Chỉ có một nguồn tọa độ."
+  },
+  {
+    "id": "doi-tuc-dup",
+    "lat": 10.3756051,
+    "lng": 104.9567009,
+    "nguon": [
+      "https://www.openstreetmap.org/node/6717760888",
+      "https://www.openstreetmap.org/node/4681538597"
+    ],
+    "chac": false,
+    "ghiChu": "Ưu tiên mốc khu di tích. Hai ghim cùng OpenStreetMap, lệch xa, chưa xác minh lối vào. Hai mốc cách nhau khoảng 2983 m."
+  },
+  {
+    "id": "lang-chai-ham-ninh",
+    "lat": 10.1809348,
+    "lng": 104.048461,
+    "nguon": [
+      "https://vietgoing.com/destination/1028-lang-chai-ham-ninh.html",
+      "https://vi.wikipedia.org/wiki/H%C3%A0m_Ninh_(Ph%C3%BA_Qu%E1%BB%91c)"
+    ],
+    "chac": true,
+    "ghiChu": "Mốc làng chài Hàm Ninh gần tâm khu Hàm Ninh ở Phú Quốc. Hai mốc cách nhau khoảng 119 m."
+  },
+  {
+    "id": "nha-tu-con-dao",
+    "lat": 8.689295,
+    "lng": 106.6145118,
+    "nguon": [
+      "https://vietgoing.com/destination/398-nha-tu-con-dao.html",
+      "https://www.openstreetmap.org/way/715077456"
+    ],
+    "chac": true,
+    "ghiChu": "Mốc Nhà tù Côn Đảo. Các trại nằm ở nhiều vị trí. Hai mốc cách nhau khoảng 70 m."
+  },
+  {
+    "id": "toa-thanh-cao-dai",
+    "lat": 11.303746,
+    "lng": 106.133717,
+    "nguon": [
+      "https://vi.wikipedia.org/wiki/T%C3%B2a_Th%C3%A1nh_T%C3%A2y_Ninh",
+      "https://vietgoing.com/destination/513-toa-thanh-tay-ninh.html"
+    ],
+    "chac": true,
+    "ghiChu": "Tòa Thánh Tây Ninh tại Hòa Thành. Hai mốc cách nhau khoảng 81 m."
+  },
+  {
+    "id": "chua-dai-giac-cu-lao-pho",
+    "lat": 10.9326532,
+    "lng": 106.8276458,
+    "nguon": [
+      "https://www.openstreetmap.org/way/984907833"
+    ],
+    "chac": false,
+    "ghiChu": "Đại Giác Cổ Tự, cù lao Phố, Biên Hòa. Loại chùa trùng tên ở Phú Nhuận. Chỉ có một nguồn tọa độ."
+  },
+  {
+    "id": "ruong-bac-thang-mu-cang-chai",
+    "lat": 21.7940824,
+    "lng": 104.1519121,
+    "nguon": [
+      "https://www.openstreetmap.org/node/6784238480",
+      "https://maps.app.goo.gl/bHKWRV4UErxZH5jQ7",
+      "https://www.greensm.com/vn-vi/news/ruong-bac-thang-mu-cang-chai"
+    ],
+    "chac": true,
+    "ghiChu": "Điểm ngắm đồi Mâm Xôi ở La Pán Tẩn. Hai mốc cách nhau khoảng 143 m."
+  },
+  {
+    "id": "lang-co",
+    "lat": 16.232062606961,
+    "lng": 108.08742297039,
+    "nguon": [
+      "https://vietgoing.com/destination/736-vinh-lang-co.html",
+      "https://www.openstreetmap.org/way/256675637"
+    ],
+    "chac": false,
+    "ghiChu": "Mốc vịnh Lăng Cô và mốc bãi biển khác nhau. Chưa xác định lối xuống biển. Hai mốc cách nhau khoảng 2681 m. Vượt ngưỡng đối chiếu."
+  },
+  {
+    "id": "chua-ho-quoc",
+    "lat": 10.110708,
+    "lng": 104.0285162,
+    "nguon": [
+      "https://www.openstreetmap.org/node/3482735052",
+      "https://vietgoing.com/destination/226-thien-vien-truc-lam-chua-ho-quoc.html"
+    ],
+    "chac": true,
+    "ghiChu": "Thiền viện Trúc Lâm Hộ Quốc, Phú Quốc. Hai mốc cách nhau khoảng 39 m."
+  },
+  {
+    "id": "lang-hoa-sa-dec",
+    "lat": 10.3153547,
+    "lng": 105.7499572,
+    "nguon": [
+      "https://vietgoing.com/destination/422-lang-hoa-sa-dec.html",
+      "https://www.openstreetmap.org/way/335378610"
+    ],
+    "chac": false,
+    "ghiChu": "Mốc làng hoa nằm trên Đường Hoa Sa Đéc. Nguồn thứ hai chỉ xác định đường, chưa xác minh cổng. Hai mốc cách nhau khoảng 15 m."
+  },
+  {
+    "id": "rung-u-minh-ha",
+    "lat": 9.2620863,
+    "lng": 104.9354202,
+    "nguon": [
+      "https://www.openstreetmap.org/node/7902288585",
+      "https://vi.wikipedia.org/wiki/V%C6%B0%E1%BB%9Dn_qu%E1%BB%91c_gia_U_Minh_H%E1%BA%A1"
+    ],
+    "chac": true,
+    "ghiChu": "Mốc tham quan Vườn quốc gia U Minh Hạ, đối chiếu mốc vùng rừng. Hai mốc cách nhau khoảng 1608 m."
+  },
+  {
+    "id": "thach-dong",
+    "lat": 10.4117699,
+    "lng": 104.475661,
+    "nguon": [
+      "https://www.openstreetmap.org/node/2327003316",
+      "https://dulichhatien.com.vn/122cBbA2953h0e1"
+    ],
+    "chac": false,
+    "ghiChu": "Thạch Động tại Hà Tiên. Trang du lịch nhúng bản đồ chỉ có tâm khung nhìn. Chỉ có một nguồn tọa độ."
+  },
+  {
+    "id": "nha-cong-tu-bac-lieu",
+    "lat": 9.2840845,
+    "lng": 105.7238055,
+    "nguon": [
+      "https://vietgoing.com/destination/251-nha-cong-tu-bac-lieu.html",
+      "https://www.openstreetmap.org/way/225533918"
+    ],
+    "chac": false,
+    "ghiChu": "Mốc biệt thự ở Bạc Liêu. Điểm OSM là nhà hàng, khách sạn cùng tên, chưa đủ chứng minh đúng nhà. Hai mốc cách nhau khoảng 50 m."
+  }
+]
