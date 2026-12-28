@@ -63,5 +63,83 @@
     "nguon": "https://mia.vn/cam-nang-du-lich/cho-dong-xuan-khu-cho-noi-tieng-va-sam-uat-nhat-thanh-pho-thu-do-2634",
     "trich": "Chợ Đồng Xuân hoạt động hằng ngày từ 6h sáng đến 18h tối, riêng khu ẩm thực ở ngõ chợ mở đến tận khuya. Vào cuối tuần (thứ Sáu – Chủ Nhật), chợ đêm Đồng Xuân mở cửa đến 22h30, là nơi lý tưởng để dạo phố, thưởng thức món ngon và hòa mình vào không khí náo nhiệt của Hà Nội về đêm.\n- Giá vé tham quan: Miễn phí.\n[2025-12 · https://vinwonders.com/vi/wonderpedia/news/kham-pha-cho-dong-xuan/] Các khu ở chợ sẽ áp dụng giờ mở cửa khác nhau. Khu vực bên trong chợ thứ 2 đến thứ 5 sẽ mở cửa từ 06h00 – 18h00, thứ 6 – thứ 7 – chủ nhật sẽ mở cửa từ 06h00 – 22h30. Khu phố ẩm thực xung quanh chợ hoạt động tất cả các ngày, mở cửa đến rạng sáng hôm sau.",
     "ngayNguon": "2026-10"
+  },
+  {
+    "id": "vinh-ha-long",
+    "kieu": "co-cong",
+    "gioMo": null,
+    "gioDong": null,
+    "nghi": null,
+    "ve": null,
+    "veTreEm": null,
+    "ghiChu": "Giờ tàu theo mùa. Vé tùy hành trình.",
+    "nguon": "https://halongbay.com.vn/p/71-thoi-gian-don-tra-khach-ve-cang-ben",
+    "trich": "Thời gian xuất bến\nMùa hè (tính từ ngày 01/4 đến hết ngày 31/10): Xuất bến từ 5 giờ, về bến chậm nhất đến 20 giờ.\nMùa đông (tính từ ngày 01/11 đến hết ngày 31/3 năm sau): Xuất bến từ 5 giờ 30, về bến chậm nhất đến 19 giờ.\n[2025-03 · https://halongbay.com.vn/p/58-muc-phi-tham-quan-vinh-ha-long] Hiện nay trên vịnh Hạ Long có 08 hành trình tham quan.\nHành trình VHL1:\nCảng tàu – động Thiên Cung - hang Đầu Gỗ - hòn Chó Đá - hang Ba Hang - hòn Đỉnh Hương - hòn Trống Mái.\nMức thu: 250.000 đồng/lần/người\nHành trình VHL3:\nCảng tàu - Trung tâm Văn hóa nổi Cửa Vạn - hang Tiên Ông - hồ Ba Hầm - đền Bà Men - Áng Dù – Rừng Trúc.\nMức thu: 200.000 đồng/lần/người",
+    "ngayNguon": "2024-11"
+  },
+  {
+    "id": "hang-sung-sot",
+    "kieu": "co-cong",
+    "gioMo": "07:30",
+    "gioDong": "17:00",
+    "nghi": null,
+    "ve": null,
+    "veTreEm": null,
+    "ghiChu": "16/4–31/10 đóng 17h30. Vé tham quan theo tuyến.",
+    "nguon": "https://halongbay.com.vn/p/71-thoi-gian-don-tra-khach-ve-cang-ben",
+    "trich": "Thời gian đón khách tại các điểm tham quan\nĐiểm tham quan Mùa hè (Từ 16/4 - 31/10) Mùa đông (01/11-15/4)\nHang Sửng Sốt 7h30-17h30 7h30-17h00\n[2025-03 · https://halongbay.com.vn/p/58-muc-phi-tham-quan-vinh-ha-long] Hành trình VHL2:\nCảng tàu - bãi tắm Soi Sim – đảo Ti Tốp - hang Sửng Sốt – vụng Tùng Sâu - động Mê Cung - hang Bồ Nâu - hang Luồn - hang Trống - hang Trinh Nữ - hang Hồ Động Tiên.\nMức thu: 250.000 đồng/lần/người",
+    "ngayNguon": "2024-11"
+  },
+  {
+    "id": "dao-ti-top",
+    "kieu": "co-cong",
+    "gioMo": "07:30",
+    "gioDong": "17:00",
+    "nghi": null,
+    "ve": null,
+    "veTreEm": null,
+    "ghiChu": "16/4–31/10 đóng 17h30. Vé tham quan theo tuyến.",
+    "nguon": "https://halongbay.com.vn/p/71-thoi-gian-don-tra-khach-ve-cang-ben",
+    "trich": "Thời gian đón khách tại các điểm tham quan\nĐiểm tham quan Mùa hè (Từ 16/4 - 31/10) Mùa đông (01/11-15/4)\nĐảo Ti Tốp 7h30-17h30 7h30-17h00\n[2025-03 · https://halongbay.com.vn/p/58-muc-phi-tham-quan-vinh-ha-long] Hành trình VHL2:\nCảng tàu - bãi tắm Soi Sim – đảo Ti Tốp - hang Sửng Sốt – vụng Tùng Sâu - động Mê Cung - hang Bồ Nâu - hang Luồn - hang Trống - hang Trinh Nữ - hang Hồ Động Tiên.\nMức thu: 250.000 đồng/lần/người",
+    "ngayNguon": "2024-11"
+  },
+  {
+    "id": "lang-chai-cua-van",
+    "kieu": "co-cong",
+    "gioMo": "08:00",
+    "gioDong": "17:00",
+    "nghi": null,
+    "ve": null,
+    "veTreEm": null,
+    "ghiChu": "Giờ trung tâm Cửa Vạn. Hè đóng 17h30. Vé theo tuyến.",
+    "nguon": "https://halongbay.com.vn/p/71-thoi-gian-don-tra-khach-ve-cang-ben",
+    "trich": "Thời gian đón khách tại các điểm tham quan\nĐiểm tham quan Mùa hè (Từ 16/4 - 31/10) Mùa đông (01/11-15/4)\nTrung tâm Văn hoá nổi Cửa Vạn 8h00-17h30 8h00-17h00\n[2025-03 · https://halongbay.com.vn/p/58-muc-phi-tham-quan-vinh-ha-long] Hành trình VHL3:\nCảng tàu - Trung tâm Văn hóa nổi Cửa Vạn - hang Tiên Ông - hồ Ba Hầm - đền Bà Men - Áng Dù – Rừng Trúc.\nMức thu: 200.000 đồng/lần/người",
+    "ngayNguon": "2024-11"
+  },
+  {
+    "id": "hang-dau-go",
+    "kieu": "co-cong",
+    "gioMo": "07:30",
+    "gioDong": "17:00",
+    "nghi": null,
+    "ve": null,
+    "veTreEm": null,
+    "ghiChu": "16/4–31/10 đóng 17h30. Vé tham quan theo tuyến.",
+    "nguon": "https://halongbay.com.vn/p/71-thoi-gian-don-tra-khach-ve-cang-ben",
+    "trich": "Thời gian đón khách tại các điểm tham quan\nĐiểm tham quan Mùa hè (Từ 16/4 - 31/10) Mùa đông (01/11-15/4)\nĐộng Thiên Cung\nHang Đầu Gỗ 7h30-17h30 7h30-17h00\n[2025-03 · https://halongbay.com.vn/p/58-muc-phi-tham-quan-vinh-ha-long] Hành trình VHL1:\nCảng tàu – động Thiên Cung - hang Đầu Gỗ - hòn Chó Đá - hang Ba Hang - hòn Đỉnh Hương - hòn Trống Mái.\nMức thu: 250.000 đồng/lần/người",
+    "ngayNguon": "2024-11"
+  },
+  {
+    "id": "yen-tu",
+    "kieu": "co-cong",
+    "gioMo": null,
+    "gioDong": null,
+    "nghi": null,
+    "ve": 0,
+    "veTreEm": null,
+    "ghiChu": "Miễn phí tham quan đến hết 31/12/2028.",
+    "nguon": "https://halongbay.com.vn/p/1394-quang-ninh-ban-hanh-nghi-quyet-moi-ve-phi-linh-vuc-van-hoa-the-thao-va-du-lich-mien-phi-tham-quan-vao-hai-ngay-dac-biet-trong-nam",
+    "trich": "Đối với Khu di tích và danh thắng Yên Tử, Nghị quyết tiếp tục duy trì mức thu phí tham quan 0 đồng/lần/người đến hết ngày 31/12/2028.",
+    "ngayNguon": "2026-12"
   }
 ]
