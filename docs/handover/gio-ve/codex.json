@@ -67,14 +67,14 @@
   {
     "id": "fansipan",
     "kieu": "co-cong",
-    "gioMo": null,
+    "gioMo": "07:30",
     "gioDong": "17:00",
     "nghi": null,
     "ve": null,
     "veTreEm": null,
-    "ghiChu": "Lịch vận hành thay đổi. Xem giờ cáp treo từng ngày.",
+    "ghiChu": "Thứ 2–5 đóng 16h. Thứ 7 7–17h. Chủ nhật 7–16h.",
     "nguon": "https://sunworld.vn/vi/fansipan",
-    "trich": "28/12/2026\nĐóng cửa lúc 17:00\n*Thông tin giờ vận hành có thể thay đổi, quý khách vui lòng cập nhật trước khi tới công viên.\n[2026-04 · https://blog.vexere.com/cap-treo-fansipan/] Ngày Giờ đón khách lên Giờ đón khách về (chuyến cuối)\nThứ 2 – Thứ 5 8:00 – 14:30 16:00 – 17:00\nThứ 6 8:00 – 15:30 17:00 – 18:00\nThứ 7 – Chủ Nhật & ngày lễ 7:30 – 15:30 17:00 – 19:00",
+    "trich": "28/12/2026\nMở cửa 07:30 - 17:00\nThứ 2 - Thứ 5\n07:30 - 16:00\nThứ 6\n07:30 - 17:00\nThứ 7\n07:00 - 17:00\nChủ nhật\n07:00 - 16:00\nĐóng cửa lúc 17:00\n*Thông tin giờ vận hành có thể thay đổi, quý khách vui lòng cập nhật trước khi tới công viên.\n[2026-04 · https://blog.vexere.com/cap-treo-fansipan/] Ngày Giờ đón khách lên Giờ đón khách về (chuyến cuối)\nThứ 2 – Thứ 5 8:00 – 14:30 16:00 – 17:00\nThứ 6 8:00 – 15:30 17:00 – 18:00\nThứ 7 – Chủ Nhật & ngày lễ 7:30 – 15:30 17:00 – 19:00",
     "ngayNguon": "2026-12"
   },
   {
