@@ -1,6 +1,6 @@
 // Dạo Việt — Place Detail Page Controller (Pure Vanilla ES Module)
 import {
-  PLACES, esc, googleMapsUrl, groupName, hasCoords, hasTranslation,
+  PLACES, currentId, esc, googleMapsUrl, groupName, hasCoords, hasTranslation,
   haversineKm, hero, loadCoreData, loadPlace, mapsUrl, placeById, placeName,
   placeShort, regionById, regionName, thumb, tx,
 } from "./data.js";
@@ -9,7 +9,7 @@ import { addBaseMap, namedPin } from "./basemap.js";
 import { creditsBlockHtml, favBtnHtml, icon, imgHtml, initShell, noPhotoArt, showLoadError, observeReveals, selectBtnHtml, setTheme, t, wireCreditsBlock, wirePanDrag, wirePanoramas, ticketHoursHtml } from "./shell.js";
 
 const params = new URLSearchParams(location.search);
-const placeId = params.get("id") || "deo-ma-pi-leng";
+const placeId = currentId(params.get("id") || "deo-ma-pi-leng");
 let miniMap = null;
 let wholePhoto = false;
 

@@ -52,7 +52,10 @@ export function loadCoreData() {
   return initPromise;
 }
 
-export const placeById = (id) => pMap.get(id);
+/** Địa danh đã gộp: mã cũ dẫn về trang mới, để link cũ và danh sách khách đã lưu không bị mất. */
+const MERGED_IDS = { "doi-hong-mui-ne": "doi-cat-bay" };
+export const currentId = (id) => MERGED_IDS[id] ?? id;
+export const placeById = (id) => pMap.get(currentId(id));
 export const regionById = (id) => rMap.get(id);
 export const placesOfRegion = (rid) => PLACES.filter((p) => p.r === rid);
 export const regionIndex = (rid) => REGIONS.findIndex((r) => r.id === rid);
@@ -77,7 +80,7 @@ const PHOTO_FOCUS = {
 /** Ảnh đứng: điểm nhấn theo chiều dọc (0 = mép trên) để khung ngang không cắt mất phần chính. Không ghi thì giữ mức chung. */
 const PHOTO_FOCUS_Y = { "lang-gom-thanh-ha": .4, "eo-gio": .46, "nui-sam": .45, "la-pan-tan": .42, "dao-ly-son": .5,
   "nha-tho-lon-ha-noi": .3, "lang-chai-mui-ne": .78, "langbiang": .66, "ga": .56, "cot-co-lung-cu": .34, "hon-ba": .64, "deo-khau-pha": .56, "hoang-thanh-thang-long": .36, "ghenh-rang-tien-sa": .04,
-  "nha-tho-da-phat-diem": 0, "bao-tang-dak-lak": .8, "ho-tri-an": .9, "ho-than-tho": .1, "vien-hai-duong-hoc": 0, "vuon-quoc-gia-phu-quoc": .55, "dinh-cau-cho-dem": .7, "thich-ca-phat-dai": .3, "nha-tho-con-ga": 0.5
+  "nha-tho-da-phat-diem": 0, "bao-tang-dak-lak": .8, "ho-tri-an": .9, "ho-than-tho": .1, "vien-hai-duong-hoc": 0, "vuon-quoc-gia-phu-quoc": .55, "dinh-cau-cho-dem": .7, "thich-ca-phat-dai": .3, "nha-tho-con-ga": 0.5, "nha-tho-tan-dinh": 0.62
 };
 export const photoFocusY = (src) => PHOTO_FOCUS_Y[/\/([a-z0-9-]+)\.webp$/.exec(src || "")?.[1]] ?? null;
 export const photoFocus = (src) => PHOTO_FOCUS[/\/([a-z0-9-]+)\.webp$/.exec(src || "")?.[1]] ?? .5;

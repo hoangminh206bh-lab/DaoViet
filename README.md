@@ -7,9 +7,9 @@ Website khám phá du lịch Việt Nam kết hợp trải nghiệm thị giác 
 
 ## Quy mô dữ liệu & tính xác thực
 
-- **35 vùng đất**, **257 địa danh** trải dài Bắc – Trung – Tây – Nam.
+- **35 vùng đất**, **260 địa danh** trải dài Bắc – Trung – Tây – Nam.
 - **35 / 35 vùng đất (100%)** có ảnh bìa cảnh quan thật đã xác minh.
-- **257 / 257 địa danh (100%)** có ảnh WebP cục bộ tối ưu dung lượng (354 dòng ghi công tác giả, giấy phép CC/PD và link nguồn gốc Wikimedia Commons, Flickr, YouTube trong [`data/credits.json`](data/credits.json)); 6 điểm dùng ảnh khu vực gần đó, trang của từng điểm ghi rõ ở phần Lưu ý.
+- **260 / 260 địa danh (100%)** có ảnh WebP cục bộ tối ưu dung lượng (358 dòng ghi công tác giả, giấy phép CC/PD và link nguồn gốc Wikimedia Commons, Flickr, YouTube trong [`data/credits.json`](data/credits.json)); 6 điểm dùng ảnh khu vực gần đó, trang của từng điểm ghi rõ ở phần Lưu ý.
 - **224 địa danh có tọa độ xác minh** trên bản đồ tương tác Leaflet (nền Esri: xem xa là bản đồ địa hình, phóng gần là bản đồ đường phố; hiển thị rõ nhãn chủ quyền **Quần đảo Hoàng Sa (Việt Nam)**, **Quần đảo Trường Sa (Việt Nam)** và **Biển Đông**).
 - **5 ngôn ngữ giao diện đồng bộ:** Tiếng Việt (`vi`), English (`en`), 简体中文 (`zh-Hans`), 한국어 (`ko`), 日本語 (`ja`).
 
@@ -18,7 +18,7 @@ Website khám phá du lịch Việt Nam kết hợp trải nghiệm thị giác 
 | Trang | Vai trò |
 | --- | --- |
 | `index.html` | Trang chủ điện ảnh: Hero chuyển cảnh vòng cung thumbnail, thanh tìm kiếm kính mờ, Lời dẫn sáng chữ theo cuộn, Hành trình xuyên Việt 7 vùng `clip-path`, lưới Bento `01–03`, La bàn cá nhân hóa và Mục lục 31 vùng |
-| `kham-pha.html` | Tìm kiếm không dấu & lọc 257 địa danh theo miền, vùng, sở thích, kèm ngăn **Xem nhanh (Quick Preview Drawer)** |
+| `kham-pha.html` | Tìm kiếm không dấu & lọc 260 địa danh theo miền, vùng, sở thích, kèm ngăn **Xem nhanh (Quick Preview Drawer)** |
 | `vung-dat.html` | Không gian **Panorama Stage** toàn màn hình từng vùng (điều hướng nút / bàn phím / vuốt), cẩm nang mùa đẹp, ẩm thực và danh mục địa danh |
 | `dia-danh.html` | Trang chi tiết địa danh, Lightbox ảnh phóng lớn, thông tin thực tế, bản đồ nhỏ và điểm lân cận |
 | `ban-do.html` | Bản đồ du lịch Việt Nam tương tác (Leaflet cục bộ + Esri Terrain / Street Map + nhãn Hoàng Sa / Trường Sa / Biển Đông) |
@@ -74,7 +74,7 @@ ban-do.html, chuyen-di.html, yeu-thich.html, nhat-ky.html,
 ghi-cong.html, lienhe.html     Các trang HTML độc lập tại gốc
 css/cinematic.css              Hệ thống giao diện & animation thuần CSS
 js/app/                        Các ES module thuần JS (data, store, reco, shell, dict, home, explore, region, detail, map, trip, personal, credits)
-data/                          Dữ liệu 35 vùng, 257 địa danh & bảng ghi công JSON
+data/                          Dữ liệu 35 vùng, 260 địa danh & bảng ghi công JSON
 img/h/, img/t/                 Ảnh hero và thumbnail WebP tối ưu cục bộ
 libs/                          Thư viện cục bộ (Leaflet, EmailJS)
 ```

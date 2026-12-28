@@ -1,5 +1,5 @@
 // Dạo Việt — Reactive localStorage Store (Pure Vanilla ES Module, Zero Framework)
-import { PLACES, placeById, regionIndex } from "./data.js";
+import { PLACES, currentId, placeById, regionIndex } from "./data.js";
 
 const PREFIX = "daoviet.v2.";
 
@@ -39,7 +39,7 @@ function makeStore(key, initial, sanitize) {
 }
 
 const cleanIds = (v) =>
-  Array.isArray(v) ? [...new Set(v.filter((x) => typeof x === "string" && x.length > 0))] : [];
+  Array.isArray(v) ? [...new Set(v.filter((x) => typeof x === "string" && x.length > 0).map(currentId))] : [];
 
 export const favStore = makeStore("fav", [], cleanIds);
 export const basketStore = makeStore("basket", [], cleanIds);
