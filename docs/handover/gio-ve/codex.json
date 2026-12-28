@@ -650,6 +650,58 @@
     "ngayNguon": "2025-02"
   },
   {
+    "id": "ban-lac",
+    "kieu": "tu-do",
+    "gioMo": null,
+    "gioDong": null,
+    "nghi": null,
+    "ve": null,
+    "veTreEm": null,
+    "ghiChu": null,
+    "nguon": null,
+    "trich": null,
+    "ngayNguon": null
+  },
+  {
+    "id": "ban-pom-coong",
+    "kieu": "tu-do",
+    "gioMo": null,
+    "gioDong": null,
+    "nghi": null,
+    "ve": 0,
+    "veTreEm": null,
+    "ghiChu": null,
+    "nguon": "https://www.greensm.com/vn-vi/news/ban-pom-coong-hoa-binh",
+    "trich": "Bản Pom Coọng có mất vé vào cửa không?\nCâu trả lời là “Không”, tham quan bản Pom Coọng hoàn toàn miễn phí.",
+    "ngayNguon": "2025-03"
+  },
+  {
+    "id": "deo-thung-khe",
+    "kieu": "tu-do",
+    "gioMo": null,
+    "gioDong": null,
+    "nghi": null,
+    "ve": null,
+    "veTreEm": null,
+    "ghiChu": null,
+    "nguon": null,
+    "trich": null,
+    "ngayNguon": null
+  },
+  {
+    "id": "pu-luong",
+    "kieu": "tu-do",
+    "gioMo": null,
+    "gioDong": null,
+    "nghi": null,
+    "ve": null,
+    "veTreEm": null,
+    "ghiChu": null,
+    "nguon": null,
+    "trich": null,
+    "ngayNguon": null
+  },
+  {
     "id": "vuon-quoc-gia-cat-ba",
     "kieu": "co-cong",
     "gioMo": null,
