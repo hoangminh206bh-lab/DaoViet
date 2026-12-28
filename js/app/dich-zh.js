@@ -87,7 +87,7 @@ export default {
 "Do mặt tiền phố xưa bị đánh thuế theo bề ngang và mật độ dân cư cao, phố cổ hình thành kiểu nhà ống đặc trưng: mặt tiền chỉ rộng 2–4 m nhưng kéo dài sâu hàng chục mét, bên trong chia nhiều gian xen kẽ giếng trời lấy sáng và thông gió (có thể xem rõ tại Nhà cổ 87 Mã Mây). Xen giữa phố chợ là hàng chục ngôi đình thờ tổ nghề, chùa nhỏ và Ô Quan Chưởng xây dựng từ thế kỷ XVIII.": "因为旧时临街铺面按宽度征税，加上人口稠密，古街逐渐演变成了极具特色的“管屋”格局：门面仅宽2–4米，进深却能延伸数十米，内部划分多进房间，并穿插天井用来采光通风（去马梅街87号古宅就能看个明白）。穿插在喧闹街市间的，还有数十座供奉各行祖师爷的亭祠、小寺，以及建于18世纪的关掌门。",
 "Nhịp sống vỉa hè và ẩm thực đường phố": "人行道上的烟火气与街头美味",
 "Sức hút của phố cổ nằm ở đời sống đang vận động chứ không phải một bảo tàng tĩnh. Vỉa hè vừa là nơi bày hàng, vừa là quán ăn sáng, hàng trà đá và điểm giao tiếp của cư dân nhiều thế hệ. Tối thứ Sáu đến Chủ nhật, trục Hàng Đào – Hàng Ngang – Hàng Đường – Đồng Xuân trở thành tuyến phố đi bộ và chợ đêm nối liền với không gian đi bộ quanh hồ Hoàn Kiếm.": "河内古街最迷人的地方在于它是鲜活运转的生活现场，而不是静止的博物馆。窄窄的人行道既是摊位、早餐摊、冰茶铺，也是几代老街坊闲话家常的客厅。每到周五晚至周日，桃街—横街—糖街—同春市场这条中轴线便会化身步行街和夜市，与还剑湖步行区连成一片。",
-"Ảnh Phố cổ Hà Nội": "河内古街照片",
+"Xe hàng rong bán phật thủ trên phố cổ Hà Nội, sau lưng là cửa hàng treo đồ đỏ": "河内古街街头卖佛手的小贩，身后店铺挂满红色饰品",
 // Văn Miếu – Quốc Tử Giám = Temple of Literature
 "Văn Miếu – Quốc Tử Giám": "文庙—国子监",
 "Quần thể sân vườn nhiều lớp cổng, ao Văn và những bia đá tiến sĩ đặt trên lưng rùa. Văn Miếu được xây từ thế kỷ XI và Quốc Tử Giám được coi là trường": "这是一座层层院门相套的园林古建群，园内有文湖与驮在石龟背上的进士碑。文庙始建于11世纪，国子监也被视作越南最早的高等学府…",
@@ -113,7 +113,7 @@ export default {
 "Bao bọc bởi tường gạch cổ giữa phố phường đông đúc, quần thể được tổ chức theo năm lớp sân nối tiếp nhau: khu Nhập Đạo, khu Thành Đạt, khu Vườn Bia – giếng Thiên Quang, khu Đại Thành và khu Thái Học. Thiết kế sân vườn xen kẽ mái ngói mũi hài và cây cổ thụ giúp tách biệt tiếng ồn đô thị chỉ sau vài bước qua cổng chính.": "古旧砖墙将喧闹街市挡在外面，整座建筑群依序铺开五进院落：入道区、成达区、碑园—天光井区、大成区以及太学区。飞檐古瓦与参天老树错落掩映，迈进大门没几步，城市的嘈杂就被隔在了身后。",
 "Kinh nghiệm tham quan ban ngày và tour đêm": "日间游览与夜游实用贴士",
 "Cổng vào chính nằm tại số 58 phố Quốc Tử Giám, lối ra ở phố Văn Miếu hoặc vườn Giám. Di tích mở cửa 08:00–17:00 hằng ngày; nên ghé vào buổi sáng trong tuần để tránh đông vào mùa thi hoặc cuối tuần. Ngoài tham quan ban ngày, Trung tâm còn tổ chức tour đêm trình chiếu ánh sáng vào tối thứ Tư, thứ Bảy và Chủ nhật (18:30–22:00; vé tour đêm tính riêng).": "正门入口位于国子监街58号，出口在文庙街或监园。古迹每天08:00–17:00开放，想避开周末或考季人潮的话，工作日上午来最舒服。除了白天逛园，景区还在每周三、周六、周日晚上（18:30–22:00）推出光影夜游体验（夜游门票需另购）。",
-"Ảnh Văn Miếu – Quốc Tử Giám": "文庙—国子监照片",
+"Lối gạch giữa hai hàng cây dẫn vào cổng Văn Miếu": "两排树间的砖道通向文庙大门",
 // Hoàng thành Thăng Long = Imperial Citadel of Thang Long
 "Hoàng thành Thăng Long": "升龙皇城",
 "Khu di tích bao gồm Đoan Môn, điện Kính Thiên và khu khảo cổ lộ ra các tầng văn hóa từ thế kỷ VII. Đây là trung tâm quyền lực qua nhiều triều đại và…": "遗址群包括端门、敬天殿，以及清晰展现7世纪以来历代文化层的考古区。这里曾是多个朝代的权力中枢，并…",
@@ -558,7 +558,7 @@ export default {
 "Trước năm 2016, chinh phục Fansipan chỉ dành cho người leo núi đường dài mất từ 1 đến 3 ngày đi bộ xuyên rừng trúc, rừng đỗ quyên theo các tuyến Trạm Tôn, Sín Chải hay Cát Cát. Từ tháng 2/2016, tuyến cáp treo ba dây Sun World Fansipan Legend rút ngắn chặng chính xuống khoảng 15 phút, đưa du khách tới độ cao gần 3.000 m rồi đi bộ thêm khoảng 600 bậc đá (hoặc tàu hỏa leo núi) lên đỉnh.": "2016年以前，登顶番西邦峰几乎只属于硬核登山客，需沿站尊（Trạm Tôn）、新寨（Sín Chải）或猫猫村（Cát Cát）等路线穿越箭竹林与杜鹃林，徒步1至3天。自2016年2月起，Sun World Fansipan Legend三索缆车把主段行程缩短到了约15分钟，将游客直送近3,000米海拔处，再步行攀登约600级台阶（或换乘登山小火车）即可轻松登顶。",
 "Hệ sinh thái đỗ quyên, biển mây và thời tiết vùng cao": "高山杜鹃生态、壮阔云海与多变山间气候",
 "Dọc sườn núi từ 2.000 m trở lên là thảm rừng á nhiệt đới và ôn đới núi cao đặc trưng của VQG Hoàng Liên, nổi tiếng với nhiều loài hoa đỗ quyên nở rộ vào khoảng tháng 3–4. Do địa hình núi cao, thời tiết trên đỉnh thay đổi rất nhanh trong ngày: buổi sáng có thể trời xanh biển mây nhưng tới trưa mây mù kéo kín tầm nhìn; nên xem dự báo và camera thời tiết trước khi mua vé lên đỉnh.": "沿山坡攀升至海拔2,000米以上，便是黄连国家公园特有的亚热带及温带高山森林，每年3–4月各色野生杜鹃竞相盛放。由于山势高峻，山顶天气一日数变：早上或许还是晴空配云海，到了中午浓雾就可能把视线遮得严严实实；买票上山前，最好先查查天气预报和实时山顶监控画面。",
-"Ảnh Đỉnh Fansipan": "番西邦峰照片",
+"Cáp treo Fansipan chạy ngang đồi hoa cam, phía sau là núi trong mây": "番西邦缆车掠过开满橙色花朵的山坡，后方群山隐在云中",
 // Thung lũng Mường Hoa = Muong Hoa Valley
 "Thung lũng Mường Hoa": "芒花谷",
 "Thung lũng dài chạy giữa các triền ruộng bậc thang, có suối Mường Hoa chảy dọc. Đường mòn xuyên qua các bản Lao Chải, Tả Van, Hầu Thào.": "绵延在层层梯田之间的狭长山谷，清澈的芒花溪顺谷潺潺流淌，山间小径一路串联起老寨（Lao Chải）、左万（Tả Van）与侯涛（Hầu Thào）等民族村寨。",
@@ -590,7 +590,7 @@ export default {
 "Canh khoảng 5 đến 7 giờ sáng nếu muốn gặp mây dày; chiều thì đến trước hoàng hôn chừng nửa tiếng để chọn chỗ.": "想看厚实壮观的云海，瞄准早上5点到7点最靠谱；看日落的话，提前半小时左右到就能挑个好机位。",
 "Ghé Thác Bạc trên đường lên đèo, rồi ngồi quán ven đường ăn đồ nướng cho ấm.": "上山口途中顺便去银瀑布逛逛，再钻进路边炭火摊吃串热乎烧烤暖暖身子。",
 "Sương dày và đường trơn vào mùa lạnh; không lái xe máy nếu ít kinh nghiệm.": "天冷时大雾浓重、路面湿滑，如果骑行山路经验不足，千万别贸然自己骑摩托车。",
-"Ảnh Đèo Ô Quy Hồ": "乌归湖山口照片",
+"Nắng cuối ngày hắt lên sườn núi ở đèo Ô Quy Hồ": "乌归湖山口，夕阳洒在山坡上",
 // Nhà thờ đá Sa Pa = Sa Pa Stone Church
 "Nhà thờ đá Sa Pa": "沙坝石教堂",
 "Nhà thờ đá của người Pháp xây từ đầu thế kỷ XX ở trung tâm thị trấn. Sân trước là nơi tụ tập buổi tối, có chợ phiên và biểu diễn nhạc của người dân.": "法国人于20世纪初建在镇中心的古老石教堂。门前广场是夜晚最热闹的聚集地，常有山区集市和当地民族音乐表演。",
@@ -609,7 +609,7 @@ export default {
 "Leo lên cây cầu bắc ngang giữa thác để đứng ngay trên dòng nước rồi vòng xuống phía bên kia.": "爬上横跨瀑布中段的小桥，站在奔流正上方近距离感受气势，再从另一侧绕道下山。",
 "Đi vào mùa mưa, khoảng tháng 6 đến tháng 9, thác mới dày; mùa khô nước mỏng hơn nhiều.": "大概6月到9月的雨季过来水量最丰沛磅礴；旱季水流会纤细不少。",
 "Đá ướt, có rêu và rất trơn khi có nước nhiều.": "水量大时岩石湿漉漉的且长满青苔，走起来非常滑。",
-"Ảnh Thác Bạc": "银瀑布照片",
+"Thác Bạc đổ nhiều tầng xuống bên cây cầu nhỏ": "银瀑布层层跌落在小桥旁",
 
 // ========== Ninh Bình = 宁平 ==========
 "Núi đá, ruộng lúa và những dòng sông lặng": "喀斯特石山、绵延稻田与静谧江水",
@@ -645,7 +645,7 @@ export default {
 "Khách tham quan Tràng An di chuyển hoàn toàn bằng đò chèo tay (thường ghép 4 khách/đò) men theo dòng sông Sào Khê len qua hàng loạt thung lũng kín và hang nước tự nhiên. Ban quản lý chia thành ba tuyến chính có độ dài khoảng 2,5–3 giờ: Tuyến 1 đi qua nhiều hang nhất (9 hang và 3 điểm tâm linh), Tuyến 2 cân bằng giữa hang động và đền chùa (4 hang, 3 điểm tâm linh), còn Tuyến 3 có hang Mây dài hơn 1.000 m cùng 3 điểm tâm linh.": "游览长安全程搭乘手划小船（通常4人拼船），沿着巢溪河穿行在一重重封闭山谷与天然水洞之间。景区共规划了三条主线，耗时均为2.5–3小时：1号线穿洞最多（9座溶洞、3处古迹寺祠）；2号线山水与人文兼顾（4座溶洞、3处寺祠）；3号线则能穿越长达1,000多米的云洞，并探访3处寺祠。",
 "Chuẩn bị thực tế cho chuyến đò kéo dài gần ba giờ": "近三小时水路游览的实用准备",
 "Giá vé niêm yết 300.000 đồng/người cao trên 1,3 m đã bao gồm cả phí danh lam và tiền đò hai chiều. Vì phần lớn hành trình ngồi ngoài trời trên thuyền không có mái che cố định, du khách nên mang mũ rộng vành, kem chống nắng hoặc áo mưa nhẹ tùy mùa, kèm nước uống. Cuối tuần và dịp lễ đầu năm bến đò thường đông, đi sớm giúp giảm thời gian xếp hàng lên thuyền.": "身高1.3米以上挂牌票价300,000越南盾/人，已含景点门票和往返船费。由于大部分行程都在无固定顶棚的露天小船上度过，建议根据季节备好宽檐遮阳帽、防晒霜或轻便雨衣，再带上一瓶饮用水。周末和年初庙会期间码头游客较多，早点出发能省去不少排队时间。",
-"Ảnh Quần thể danh thắng Tràng An": "长安名胜群实景图",
+"Tán cây rủ xuống mặt sông Tràng An, thuyền khách đi xa dưới chân núi": "长安河面上垂着树枝，远处游船行在山脚下",
 // Tam Cốc – Bích Động = Tam Coc – Bich Dong
 "Tam Cốc – Bích Động": "三谷碧洞",
 "Thuyền đi dọc sông Ngô Đồng qua ba hang tối thấp rồi quay lại giữa đồng lúa. Chùa Bích Động nằm trên sườn núi cách đó vài km.": "小船沿着梧桐河缓缓前行，穿过三座低矮幽暗的水洞后，在翠绿或金黄的稻田间折返。不远处几公里外的山腰上，还藏着清幽的碧洞寺。",
@@ -688,7 +688,7 @@ export default {
 "Từ chân núi, du khách bước lên gần 500 bậc đá trắng xây uốn theo triền núi đá tai mèo. Lên khoảng hai phần ba quãng đường, lối đi chia làm hai nhánh: nhánh bên trái dốc hơn dẫn lên đỉnh cao nhất nơi đặt tượng rồng đá chạy dọc sống núi, còn nhánh bên phải dẫn tới tháp nhỏ nhìn xuống hồ sen và cánh đồng phía bắc. Toàn bộ quãng leo mất khoảng 25–40 phút tùy thể lực.": "从山脚起步，近500级白色石阶顺着嶙峋的山势盘旋而上。爬到三分之二处步道一分为二：左路更陡，直达盘踞着石龙雕像的最高峰；右路通向一座小石塔，可俯瞰北侧的荷塘与田野。全程攀登视体力大约需要25–40分钟。",
 "Thời điểm leo đẹp nhất và lưu ý an toàn": "最佳登山时段与安全贴士",
 "Đường bậc đá hầu như không có tán cây che nắng và phần đỉnh hẹp, nhiều đá tai mèo sắc. Khung giờ lý tưởng nhất là sáng sớm (06:30–08:30) khi nắng dịu hoặc cuối chiều (16:00–17:30) để đón hoàng hôn trên cánh đồng Tam Cốc. Du khách nên mang giày thể thao bám chắc, đem theo nước uống và tránh chen lấn chụp ảnh ở mép đá sống núi.": "登山石阶几乎没有树荫遮挡，山顶空间窄且布满尖锐的石灰岩。最舒服的时段是清晨06:30–08:30阳光柔和时，或傍晚16:00–17:30守候三谷稻田的日落。记得穿抓地力好的运动鞋、带好水，在山脊边缘拍照时千万别拥挤推搡。",
-"Ảnh Hang Múa": "舞洞（卧龙山）实景图",
+"Bậc đá leo lên đỉnh Hang Múa, dưới chân núi là đồng ruộng Ninh Bình": "石阶通向舞洞山顶，山脚是宁平的田野",
 // Cố đô Hoa Lư = Hoa Lu Ancient Capital
 "Cố đô Hoa Lư": "华闾古都",
 "Kinh đô của nhà Đinh và Tiền Lê vào thế kỷ X, nằm giữa các dãy núi đá. Hai đền thờ vua Đinh và vua Lê hiện còn, dựng theo kiểu nhà gỗ nhiều lớp.": "10世纪丁朝与前黎朝的都城，隐匿在群山环抱之中。如今仍保留着供奉丁王与黎王的两座古祠，采用层叠精巧的木构建筑形制。",
@@ -746,7 +746,7 @@ export default {
 "Đi thuyền lúc sau 3 giờ chiều, khi nắng dịu và voọc hay ra vách đá kiếm ăn; mang ống nhòm nếu có.": "下午3点以后乘船最合适，阳光柔和下来，白臀叶猴也常在此时出来崖壁觅食；有条件的话带副望远镜会很加分。",
 "Đạp xe trên con đê dài trước đầm lúc hoàng hôn, một bên là nước, một bên là đồng lúa.": "傍晚沿着湿地前的长堤骑骑单车，左手是波光粼粼的水泽，右手是微风轻拂的稻田，舒服极了。",
 "Voọc rất nhạy cảm, không cho ăn và giữ khoảng cách.": "叶猴非常敏感怕生，请勿投喂并保持安全距离。",
-"Ảnh Khu bảo tồn đất ngập nước Vân Long": "云龙湿地自然保护区实景图",
+"Đầm nước Vân Long lặng như gương giữa cỏ nước và núi đá": "云龙湿地水平如镜，映着水草与石山",
 // Vườn quốc gia Cúc Phương = Cuc Phuong National Park
 "Vườn quốc gia Cúc Phương": "菊芳国家公园",
 "Vườn quốc gia đầu tiên của Việt Nam, lập năm 1962, nằm trên vùng núi đá vôi cách Hà Nội khoảng 120 km.": "越南首个国家公园，始建于1962年，坐落在距河内约120公里的石灰岩山区。",
@@ -818,7 +818,7 @@ export default {
 "Lối tham quan một chiều đi qua khoang thứ nhất giống như phòng chờ có trần nhiều vết lõm hình vỏ sò do nước bào mòn, trước khi xuyên qua một hành lang đá hẹp sang khoang thứ hai. Khoang chính rộng hàng nghìn mét vuông với trần hang vòm cao, nhiều cột nhũ đá và măng đá lớn được chiếu sáng dịu giúp người xem dễ nhận ra cấu trúc địa chất mà không bị chói mắt.": "单向步道先经过宛如“迎宾厅”的第一厅，洞顶布满水流冲刷出的扇贝状凹纹；随后穿过一道狭窄石廊，便步入气势惊人的第二厅。主厅面积达数千平方米，高耸穹顶下钟乳石柱与石笋林立，柔和的照明既凸显地质纹理，又丝毫不刺眼。",
 "Điểm nhìn trên cao khi bước ra khỏi hang": "出洞即见的绝佳高空观景台",
 "Lối ra ở phía cao hơn dẫn thẳng ra một khoảng sân đá mở nhìn xuống vùng nước xanh và các tàu du lịch neo phía dưới. Toàn bộ hành trình đi bộ trong hang mất khoảng 30–45 phút với đường bậc thang có tay vịn chắc chắn. Do hầu hết tàu tuyến VHL2 đều dừng tại đây vào khung 10:30–14:30, đi chuyến tàu sáng sớm hoặc lưu trú trên vịnh sẽ tránh được cảnh xếp hàng.": "地势较高的出口直通一方开阔的石台，碧蓝海水与停泊的游船就在脚下铺展。洞内步道全程配有结实扶手，走完大约30–45分钟。由于大部分VHL2游船都会在10:30–14:30集中停靠，坐早班船或直接在海湾过夜能轻松避开排队人潮。",
-"Ảnh Hang Sửng Sốt": "惊讶洞实景图",
+"Khách đi giữa các khối nhũ đá trong lòng hang Sửng Sốt": "游客穿行在惊讶洞的石钟乳之间",
 // Đảo Ti Tốp = Ti Top Island
 "Đảo Ti Tốp": "英雄岛（蒂托夫岛）",
 "Đảo nhỏ có bãi cát hình lưỡi liềm và một đường lên đỉnh khoảng 400 bậc. Từ đỉnh nhìn thấy các đảo xếp lớp quanh vịnh.": "这座精致小岛拥有弯月般的细沙滩，还有一条约400级台阶的登山道，站上山顶便能望见海湾四周层叠交错的群岛。",
@@ -837,7 +837,7 @@ export default {
 "Điểm thu hút lớn nhất của đảo là lối bậc đá hơn 400 bậc dẫn lên đỉnh núi cao khoảng 100 m. Từ chòi vọng cảnh trên đỉnh, du khách nhìn thấy toàn bộ bãi cát hình lưỡi liềm bên dưới cùng hàng trăm ngọn núi đá vôi nối tiếp nhau ra tận chân trời — đây là một trong những khung hình toàn cảnh dễ tiếp cận nhất trên vịnh.": "小岛最迷人的体验，便是沿着400多级石阶攀上海拔约100米的山巅。站在山顶观景亭中，脚下弯月沙滩清晰可见，远处数百座石灰岩峰峦连绵直抵天际——这是下龙湾最轻松就能打卡的经典全景机位之一。",
 "Bãi cát lưỡi liềm và lưu ý giờ tàu": "弯月沙滩与停船时间贴士",
 "Bãi tắm Vầng Trăng dưới chân đảo nhỏ nhưng nước khá trong do thủy triều lên xuống đều đặn. Vì các tàu tuyến VHL2 thường chỉ neo lại khoảng 45–60 phút, bạn nên xác nhận rõ giờ tàu nhổ neo với hướng dẫn viên; nếu muốn cả leo đỉnh lẫn tắm biển, hãy leo lên đỉnh trước rồi xuống tắm sau để đỡ mệt và kịp thay đồ.": "山脚下的新月海滩虽然不大，但因潮汐自然冲刷，海水颇为清澈。由于VHL2线游船通常只停靠45–60分钟，下船前记得跟导游确认好起航时间；若既想登顶又想游泳，先爬山后下水会更省力，也来得及冲洗换衣。",
-"Ảnh Đảo Ti Tốp": "英雄岛（蒂托夫岛）实景图",
+"Vịnh Hạ Long nhìn từ đỉnh Ti Tốp, tàu du lịch đậu giữa các đảo đá": "从英雄岛山顶俯瞰下龙湾，游船停泊在石岛之间",
 // Làng chài Cửa Vạn = Cua Van Floating Village
 "Làng chài Cửa Vạn": "门万水上渔村",
 "Cửa Vạn từng là một trong những làng chài nổi đông nhất vịnh Hạ Long, nhà gỗ dựng trên phao, xuồng buộc trước cửa.": "门万曾是下龙湾最热闹的水上渔村之一，一排排木屋建在浮排上，家家户户门前都系着小舢板。",
@@ -848,7 +848,7 @@ export default {
 "Hỏi trước xem lịch tàu của bạn có ghé Cửa Vạn không, vì chỉ một số tuyến ngủ đêm đi qua đây.": "预订前先问清楚行程是否停靠门万渔村，只有部分过夜游船航线会经过这里。",
 "Ngồi đò nan để người địa phương chèo, đi chậm qua các vách đá thay vì dùng tàu máy.": "别坐机动船，改乘当地人手划的小竹船，慢悠悠地贴着岩壁穿行才最有味道。",
 "Đây là nơi người ta sinh sống; xin phép trước khi chụp ảnh.": "这里仍是当地人的生活家园，拍摄人物或住宅前请先征得同意。",
-"Ảnh Làng chài Cửa Vạn": "门万水上渔村实景图",
+"Thuyền và nhà bè làng chài Cửa Vạn nép dưới vách núi đá vôi": "石灰岩峭壁下，门万渔村的船只与浮屋",
 // Hang Đầu Gỗ = Dau Go Cave
 "Hang Đầu Gỗ": "木头洞",
 "Hang nằm trên đảo Đầu Gỗ, gồm nhiều khoang rộng với nhũ đá. Truyền thuyết kể rằng những cây cọc gỗ dùng cho trận Bạch Đằng năm 1288 từng được cất ở…": "溶洞位于木头岛上，洞内宽阔，钟乳石林立。传说1288年白藤江之战所用的木桩就曾藏于此处…",
@@ -857,7 +857,7 @@ export default {
 "Leo khoảng 90 bậc lên cửa hang, quay lại nhìn vịnh trước khi vào.": "沿着约90级台阶爬到洞口，进洞前别忘了回头望一眼开阔的海湾风光。",
 "Ghép với động Thiên Cung ở cùng đảo: một hang nhiều nhũ sáng màu, một hang trầm và rộng.": "不妨和同岛上的天宫洞连着逛：一个钟乳石瑰丽明艳，一个沉静恢宏，反差感十足。",
 "Bậc thang dốc ở khoang đầu, lối đi khá trơn.": "第一厅台阶较陡，地面偏湿滑，脚下多加小心。",
-"Ảnh Hang Đầu Gỗ": "木头洞实景图",
+"Tia nắng rọi qua cửa hang xuống lòng hang Đầu Gỗ": "一束阳光从洞口照进木头洞",
 // Yên Tử = Yen Tu Mountain
 "Yên Tử": "安子山",
 "Vua Trần Nhân Tông nhường ngôi rồi lên Yên Tử tu hành, lập thiền phái Trúc Lâm vào cuối thế kỷ XIII.": "13世纪末，陈仁宗皇帝禅位后登上安子山修行，并在此创立了越南竹林禅派。",
@@ -907,7 +907,7 @@ export default {
 "Mang áo khoác mỏng và giày bám, nền hang ẩm và có đoạn trơn.": "洞内地面潮湿且局部湿滑，建议带上薄外套并穿防滑鞋。",
 "Đi cùng buổi với thác Bản Giốc: thác buổi sáng, hang lúc trưa nắng.": "很适合和板约瀑布安排在同一天：上午看瀑布，中午太阳晒的时候进洞避暑。",
 "Sàn ẩm và trơn, nên mang giày bám tốt.": "洞内地面潮湿易滑，请穿抓地力好的鞋子。",
-"Ảnh Động Ngườm Ngao": "昂敖洞实景",
+"Thạch nhũ và măng đá trong động Ngườm Ngao dưới ánh đèn vàng": "金色灯光下昂敖洞里的钟乳石与石笋",
 // Hồ Thang Hen = Thang Hen Lake
 "Hồ Thang Hen": "汤亨湖",
 "Cụm bảy hồ nước nằm giữa núi đá ở Trà Lĩnh, mỗi hồ có màu và mực nước khác nhau theo mùa. Vào mùa mưa nước dâng, bao quanh các hồ là đồng ruộng và…": "藏在茶岭群山间的七连湖，随季节变换，每个湖的水色和水位都各不相同。雨季水位上涨，四周环绕着田野与…",
@@ -929,7 +929,7 @@ export default {
 "Đi bộ dọc suối tới hang Cốc Bó, ghé bàn đá bên bờ nước; cả vòng chừng một tiếng.": "沿溪步行到谷坡洞，顺道看看水边的石桌，整圈逛下来大约1小时。",
 "Thăm cột mốc Km0 đường Hồ Chí Minh ở ngay lối vào khu di tích.": "别忘了打卡就在遗址入口处的胡志明公路Km0起点碑。",
 "Mặc trang phục lịch sự; đường đá có thể trơn.": "请着装得体端庄；石板路有时较滑，走路多留神。",
-"Ảnh Khu di tích Pác Bó": "北坡历史遗址区实景",
+"Suối ở Pác Bó chảy qua ghềnh đá giữa rừng núi mờ sương": "北坡的溪流穿过石滩，两旁是薄雾中的山林",
 "Pác Bó": "北坡",
 // Núi Phja Oắc – Phja Đén = Phja Oac – Phja Den Mountains
 "Núi Phja Oắc – Phja Đén": "菲亚瓦克—菲亚登峰",
@@ -1006,7 +1006,7 @@ export default {
 "Đi buổi sáng khi trời trong và ít gió, vì cầu có thể tạm đóng lúc gió lớn hoặc sương dày.": "尽量上午天气晴朗、风小的时候去，遇到大风或浓雾天气玻璃桥可能会临时关闭。",
 "Đi hết cầu rồi theo lối men vách núi để nhìn ngược lại cây cầu treo giữa hai sườn.": "走过玻璃桥后顺着崖壁步道绕一圈，可以回望整座大桥悬空横跨两山之间的震撼画面。",
 "Khi gió lớn hoặc sương dày, cầu có thể tạm đóng; kiểm tra trước.": "大风或浓雾天气桥面可能临时关闭，出发前建议先查询开放情况。",
-"Ảnh Cầu kính Bạch Long": "白龙玻璃桥实景",
+"Cầu kính Bạch Long treo ngang thung lũng, nối vào vách núi xanh": "白龙玻璃桥横跨山谷，连向青翠的山壁",
 
 // ========== Mai Châu = 梅州 ==========
 "Thung lũng lúa, nhà sàn và tiếng khèn": "稻浪山谷、高脚屋与芦笙悠扬",
@@ -1030,7 +1030,7 @@ export default {
 "Đây là bản làng có người sinh sống; giữ yên tĩnh buổi tối và xin phép khi chụp ảnh.": "这里是居民日常生活的村寨，夜间请保持安静，拍摄当地人前先礼貌征得同意。",
 "Hai người phụ nữ đội nón lá gặt lúa bên con sông nhỏ, sau lưng là rặng tre và núi Mai Châu": "两位戴斗笠的农妇在小河旁收割稻谷，身后是竹林与枚州群山",
 "Mùa gặt bên sông ở Mai Châu.": "枚州河畔的丰收季。",
-"Ảnh Bản Lác": "拉克村实景",
+"Các cô gái Thái áo trắng múa trong nhà sàn ở Bản Lác": "身穿白衣的泰族姑娘在拉克村高脚屋里跳舞",
 "Các cô gái Thái múa quạt.": "翩翩起舞的泰族姑娘扇子舞。",
 // Bản Pom Coong = Pom Coong Village
 "Bản Pom Coong": "蓬空村（Bản Pom Coong）",
@@ -1039,10 +1039,10 @@ export default {
 "Thuê xe đạp đi vòng Pom Coọng, Bản Văn, Bản Nhót, đường bằng và ít xe.": "租辆自行车串游蓬空村、文村和诺村，路平车少，骑起来毫不费力。",
 "Ngồi hiên nhà xem các cô dệt thổ cẩm, mua chiếc khăn ngay từ người dệt.": "坐在高脚屋廊下看阿姨们织锦，顺手直接向织布人挑一条围巾带回家。",
 "Dịch vụ ít hơn Bản Lác; nên đặt homestay trước.": "配套设施比拉克村少些，建议提前订好民宿。",
-"Ruộng bậc thang xanh non ở Mai Châu nằm dưới sườn núi phủ mây": "迈州嫩绿的梯田，上方山坡云雾笼罩",
-"Ruộng bậc thang Mai Châu một ngày nhiều mây.": "多云日子里的迈州梯田。",
 "Cánh đồng bản Lác với hai chòi lá, phía sau là rặng tre và núi dưới trời xanh nhiều mây": "拉克村的田野与两间茅草棚，后面是竹林和群山，蓝天上白云朵朵",
 "Cánh đồng bản Lác, gần Pom Coong.": "拉克村的田野，离蓬空村不远。",
+"Ruộng bậc thang xanh non ở Mai Châu nằm dưới sườn núi phủ mây": "迈州嫩绿的梯田，上方山坡云雾笼罩",
+"Ruộng bậc thang Mai Châu một ngày nhiều mây.": "多云日子里的迈州梯田。",
 // Đèo Thung Khe = Thung Khe Pass
 "Đèo Thung Khe": "通溪山口（Đèo Thung Khe）",
 "Đèo trên QL6 giữa Mai Châu và Mộc Châu, đỉnh đèo là điểm dừng chân nhìn xuống thung lũng Mai Châu. Vào sáng sớm, mây thường lấp đầy thung lũng.": "位于梅州与木州之间的6号国道（QL6）上，山口顶端是俯瞰梅州山谷的绝佳停靠点，清晨常常云海漫谷。",
@@ -1059,7 +1059,7 @@ export default {
 "Đi bộ hoặc chạy xe máy từ Bản Đôn sang Bản Hiêu, tắm ở thác Hiêu nhiều tầng.": "从敦村徒步或骑摩托去孝村，在层叠清凉的孝瀑布里玩水消暑。",
 "Ngồi bè trên suối Chàm qua dãy guồng nước, đi chậm và mát.": "乘竹筏顺占溪悠悠漂过成排水车，清凉又惬意。",
 "Đường vào Pù Luông nhiều đèo dốc và khúc cua gấp.": "进入蒲良的山路坡陡弯急，行车请格外注意安全。",
-"Ảnh Pù Luông": "蒲良实景",
+"Ruộng bậc thang Pù Luông vàng lúa dưới dãy núi xanh": "青山脚下，蒲良梯田稻浪泛黄",
 "Ruộng bậc thang Pù Luông 1 - NKS": "蒲良梯田 1 - NKS",
 
 // ========== Cát Bà = 吉婆岛 ==========
@@ -1096,7 +1096,7 @@ export default {
 "Chèo kayak qua hang Sáng, hang Tối lúc nước vừa phải; hỏi người dẫn giờ triều.": "趁潮位合适时划皮划艇穿过明暗洞，出发前记得向向导确认好涨退潮时间。",
 "Ghé một bãi cát nhỏ vắng để tắm, rồi ăn trưa trên bè hoặc trên tàu.": "挑一处人迹罕至的小沙滩畅游一番，随后在海上渔排或游船上享用鲜美午餐。",
 "Chọn đơn vị có áo phao và giấy phép; thời tiết bất thường vào mùa bão.": "选择正规持牌且配齐救生衣的船家，台风季出海多留意突发天气变化。",
-"Ảnh Vịnh Lan Hạ": "兰夏湾实景图",
+"Vịnh Lan Hạ nước xanh lặng giữa những đảo đá vôi": "兰夏湾碧水平静，石灰岩小岛环绕",
 "Người đội nón lá chèo thuyền nhỏ giữa mặt nước xanh của vịnh Lan Hạ": "戴着斗笠的船夫在兰夏湾碧绿海面上划着小船",
 "Một mình một thuyền giữa vịnh Lan Hạ.": "一叶孤舟，独享兰夏湾的宁静碧海。",
 // Pháo đài Thần Công = Cannon Fort
@@ -1116,7 +1116,7 @@ export default {
 "Xuống bãi trước 8 giờ sáng hoặc sau 4 giờ chiều để đỡ nắng và đỡ đông.": "建议上午8点前或下午4点以后来海滩，既不晒又避开人潮。",
 "Đi bộ qua lại giữa các bãi để chọn chỗ vắng, vì mỗi bãi đông một giờ khác nhau.": "三处海滩高峰时段各不相同，不妨走动串串场，挑一片最清静的地方待着。",
 "Mùa đông biển lạnh và có gió mạnh.": "冬季海水冰凉且海风较大。",
-"Ảnh Bãi tắm Cát Cò": "吉柯海滩实景图",
+"Bãi tắm Cát Cò nhìn từ trên cao, vịnh cát nhỏ nằm giữa núi và khách sạn": "俯瞰吉柯海滩，小沙湾夹在山与酒店之间",
 "Cat Co 1 Beach-Cát Bà Island-Andres Larin": "吉婆岛吉柯1号海滩（Andres Larin摄）",
 // Làng chài Cái Bèo = Cai Beo Floating Village
 "Làng chài Cái Bèo": "菜飘水上渔村",
@@ -1125,7 +1125,7 @@ export default {
 "Thuê thuyền nhỏ đi quanh làng khoảng một tiếng, thỏa thuận giá trước khi xuống.": "租艘小船绕着渔村逛上一小时左右，上船前记得先谈好价格。",
 "Đi lúc sáng sớm để gặp ghe đi biển về, hoặc chiều muộn khi nhà bè lên đèn.": "清晨来能赶上渔船满载归航，傍晚来则能看见渔排陆续点起温暖灯火。",
 "Hỏi giá thuyền trước khi xuống; tôn trọng không gian sinh hoạt.": "登船前先问清船费，游览时请尊重当地渔民的日常生活空间。",
-"Ảnh Làng chài Cái Bèo": "菜飘水上渔村实景图",
+"Nhà bè làng chài Cái Bèo nổi trên mặt vịnh dưới chân núi đá": "石山脚下，菜飘渔村的水上人家浮在海湾上",
 
 // ========== Huế = 顺化 ==========
 "Cố đô trầm lặng bên sông Hương": "香江畔静谧沉静的古都",
@@ -1215,7 +1215,7 @@ export default {
 "Toàn bộ khu lăng dâng cao theo 5 tầng sân chữ nhật nối nhau bằng 127 bậc đá. Ngoại thất mang gam xám trầm của bê tông rêu phong, kết hợp các trụ biểu mang dáng tháp Ấn Độ, vòm cửa gợi kiến trúc Gothic – Baroque châu Âu cùng mô-típ rồng, chữ Hán truyền thống Việt Nam. Từ bên ngoài nhìn lên, công trình tạo ấn tượng giống một tòa lâu đài đá tựa vào sườn đồi.": "整座陵园依山势逐级抬升，由5层矩形庭院与127级石阶串联而成。外部呈现青苔侵染的深灰混凝土质感，既有形似印度佛塔的石柱、欧洲哥特与巴洛克风格的拱门，又融入了越南传统的盘龙与汉字纹饰。从山脚仰望，仿佛一座倚山而立的神秘石堡。",
 "Cung Thiên Định và đỉnh cao nghệ thuật khảm sành sứ": "天定宫与碎瓷镶嵌艺术巅峰",
 "Đối lập với vẻ ngoài trầm mặc là nội thất rực rỡ bên trong Cung Thiên Định. Toàn bộ tường, cột và vòm trần được nghệ nhân Huế cẩn ghép tỉ mỉ từ hàng nghìn mảnh sành sứ, thủy tinh màu tạo thành các bức phù điêu hoa lá, tứ quý, bát bửu. Phía sau điện Khải Thành là chính tẩm, nơi đặt pho tượng đồng vua Khải Định đúc theo tỷ lệ người thật tại Pháp năm 1920 và mạ vàng; phía trên là bức tranh trần Cửu Long ẩn vân của nghệ nhân Phan Văn Tánh.": "与沉郁冷峻的外观截然相反，天定宫内部堪称金碧辉煌。顺化工匠用数千片彩色陶瓷与玻璃精心拼嵌满整座大殿的墙面、立柱与穹顶，勾勒出花鸟、四季与八宝浮雕。启成殿后的正寝安放着1920年在法国按真人比例铸造并镀金的启定帝铜像，抬头便是艺师潘文性创作的天顶画《九龙隐云》。",
-"Ảnh Lăng Khải Định": "启定皇陵实景图",
+"Bi đình đá hai tầng ở lăng Khải Định, khách đi lên bậc thềm": "启定皇陵的两层石碑亭，游客正拾级而上",
 // Lăng Tự Đức = Tomb of Tu Duc
 "Lăng Tự Đức": "嗣德皇陵",
 "Khu lăng giống một công viên hơn là một lăng mộ: hồ nước, đình tạ, rừng thông và các lối đi nhỏ. Vua Tự Đức dùng nơi này để nghỉ ngơi lúc còn sống.": "与其说这里是皇陵，倒更像一座清幽雅致的园林：湖水、水榭、松林与曲径交织。嗣德帝生前就常来这里避暑小住。",
@@ -1248,7 +1248,7 @@ export default {
 "Đi bộ qua cầu lúc gần tối, khi trời còn ánh hồng và đèn cầu vừa bật.": "趁着傍晚天边还留着一丝晚霞、桥灯初亮时，慢慢走过长钱桥。",
 "Nghe ca Huế trên thuyền chừng một tiếng, thả đèn hoa đăng; hỏi rõ giá vé trước khi xuống.": "乘龙舟听大约一小时的顺化古乐，顺手放一盏河灯；上船前记得先问清票价。",
 "Mưa phùn thường kéo dài vào mùa đông, mang áo mưa nhẹ.": "冬季顺化常有绵绵细雨，随身带件轻便雨衣准没错。",
-"Ảnh Sông Hương và cầu Trường Tiền": "香江与长钱桥实景图",
+"Cầu Trường Tiền bắc qua sông Hương nhìn từ trên cao, xa xa là dãy núi mờ": "俯瞰横跨香江的长钱桥，远处山影朦胧",
 // Chợ Đông Ba = Dong Ba Market
 "Chợ Đông Ba": "东巴市场",
 "Chợ lớn nhất Huế nằm bên sông Hương, bán từ vải vóc đến mứt, nón lá và món ăn dân dã. Tầng trong là các quầy ăn nhỏ với bún bò, bánh bèo, chè.": "顺化规模最大的传统市场，紧邻香江，从布匹、蜜饯、斗笠到街头小吃应有尽有。市场里头藏着一排排热气腾腾的小食摊，专卖顺化牛肉粉、萍饼和各色甜品。",
@@ -1257,7 +1257,7 @@ export default {
 "Ăn sáng ở khu hàng ăn: bún bò, bánh bèo, bánh lọc, cơm hến, kết bằng một ly chè.": "在美食区解决早餐：顺化牛肉粉、萍饼、水晶虾饺、蚬肉饭轮番打卡，最后用一杯顺化甜品完美收尾。",
 "Mua mè xửng, tôm chua, nón bài thơ làm quà; trả giá nhẹ nhàng, người bán rất vui chuyện.": "买些顺化芝麻软糖、酸腌虾或诗意斗笠当伴手礼；轻轻砍砍价就好，摊主大多都很健谈友善。",
 "Mua đồ nên hỏi giá và so sánh; vào giờ cao điểm trong chợ khá nóng.": "买东西建议多问几家比比价；人流高峰时市场里会比较闷热。",
-"Chợ Đông Ba — Huế": "东巴市场 — 顺化",
+"Cổng chợ Đông Ba với gánh hoa tươi và xe máy ra vào": "东巴市场门口，鲜花摊与来往的摩托车",
 // Cầu ngói Thanh Toàn = Thanh Toan Tile-Roofed Bridge
 "Cầu ngói Thanh Toàn": "清全瓦桥",
 "Cầu gỗ có mái ngói bắc qua con mương ở làng Thanh Thủy, được dựng vào thế kỷ XVIII. Làng bao quanh bởi ruộng và các vườn rau.": "这座建于18世纪的带瓦木桥横跨清水村的小河沟，四周被绿油油的稻田与农家菜园温柔环抱。",
@@ -1289,7 +1289,7 @@ export default {
 "Khu lăng rộng khoảng 18 ha gồm khoảng 40 công trình lớn nhỏ bố trí đối xứng tuyệt đối hai bên một trục thần đạo dài gần 700 m. Càng đi sâu vào trong, càng nhiều cây và nước: từ sân chầu uy nghi, khu điện thờ Sùng Ân cho tới lầu Minh Lâu giữa hai hồ sen và ba cây cầu đá bắc qua hồ Trừng Minh.": "占地约18公顷的陵园内，约40座大小建筑严格对称分布于近700米长的神道两侧。越往里走，草木与水景愈发丰盈：从庄严的拜庭、崇恩殿，一直延伸到两池荷塘环抱的明楼以及横跨澄明湖的三座石桥。",
 "Hồ Tân Nguyệt và vòng thành Bửu Thành": "新月湖与宝城圆墙",
 "Điểm kết thúc của trục tham quan là hồ Tân Nguyệt uốn cong như vầng trăng mới mọc ôm lấy ngọn đồi Khải Trạch — nơi đặt mộ nhà vua bên trong vòng tường tròn Bửu Thành rợp bóng thông. Nhờ nằm xa trung tâm hơn các lăng khác và có nhiều cây cổ thụ, Lăng Minh Mạng thường giữ được vẻ tĩnh lặng và thoáng đãng, đặc biệt đẹp vào buổi sáng nắng nhẹ.": "中轴线的尽头，是宛如一弯新月般环抱启泽山的新月湖，皇帝的墓冢便静静安息在松荫环绕的宝城圆墙之内。因为离市区比其他皇陵更远、古树参天，明命皇陵格外清幽开阔，在阳光柔和的清晨显得尤为动人。",
-"Lăng Minh Mạng — Huế": "明命皇陵 — 顺化",
+"Cầu gạch bắc qua hồ dẫn tới Minh Lâu ở lăng Minh Mạng": "明命皇陵中，砖桥跨湖通往明楼",
 // Vịnh Lăng Cô = Lang Co Bay
 "Vịnh Lăng Cô": "陵姑湾",
 "Lăng Cô là dải cát mỏng ở chân phía bắc đèo Hải Vân, một bên là biển, một bên là đầm Lập An.": "陵姑湾是海云岭北麓的一条纤细沙洲，一侧面向蔚蓝大海，另一侧紧邻宁静的立安泻湖。",
@@ -1346,7 +1346,7 @@ export default {
 "Đi chuyến cáp treo đầu ngày và ra thẳng Cầu Vàng trước, các khu khác để sau.": "抢第一班缆车上山，直奔金桥拍照，其他区域留到后面再逛。",
 "Xem dự báo trước khi mua vé: ngày mưa, sương mù có thể che gần hết cảnh.": "买票前先看天气预报：下雨天大雾弥漫，很可能什么风景都看不见。",
 "Rất đông vào giữa ngày và cuối tuần; sương mù có thể che tầm nhìn.": "中午和周末人特别多，遇到起雾还会遮挡视线。",
-"Ảnh Bà Nà Hills và Cầu Vàng": "巴拿山与金桥照片",
+"Bàn tay đá khổng lồ nâng Cầu Vàng giữa mây trên Bà Nà": "巴拿山云雾间，巨大的石手托起金桥",
 // Ngũ Hành Sơn = Marble Mountains
 "Ngũ Hành Sơn": "五行山",
 "Năm ngọn núi đá vôi cùng đá cẩm thạch đứng giữa đồng bằng, đặt tên theo ngũ hành. Núi Thủy Sơn có nhiều hang, chùa và các đường bậc đá.": "五座石灰岩和大理石山峰拔地而起，以“金木水火土”五行命名。其中水山最为精彩，藏着众多溶洞、古刹和蜿蜒石阶。",
@@ -1369,7 +1369,7 @@ export default {
 "Trong năm ngọn núi, Thủy Sơn là ngọn lớn nhất và là nơi tập trung hầu hết điểm tham quan chính: chùa Tam Thai (dựng từ thế kỷ XVII, quốc tự dưới thời vua Minh Mạng), chùa Linh Ứng cổ, động Tàng Chơn, động Vân Thông và nổi bật nhất là động Huyền Không có lỗ thông thiên rộng lớn đón ánh nắng mặt trời rọi xuống giữa lòng hang. Bên trong các hang động còn lưu giữ hàng chục bài ma nhai (bia khắc trên vách đá) thời Lê – Nguyễn đã được UNESCO ghi danh Di sản Tư liệu khu vực châu Á – Thái Bình Dương năm 2022.": "在五座山峰中，水山面积最大，也汇集了几乎所有核心景点：始建于17世纪并在明命朝被封为国寺的三台寺、古老的灵应寺、藏真洞、云通洞，以及最负盛名的玄空洞——洞顶宽阔的天窗将日光引入洞心。洞壁上还珍藏着数十篇黎朝至阮朝时期的摩崖石刻，已于2022年被联合国教科文组织列入亚太地区世界记忆名录。",
 "Động Âm Phủ và làng đá mỹ nghệ Non Nước": "阴府洞与润水石雕工艺村",
 "Ngay chân ngọn Thủy Sơn là Động Âm Phủ với hành lang đá dài tái hiện quan niệm dân gian về cõi thiện – ác (thu vé riêng 20.000 đồng). Bao quanh chân núi là làng đá mỹ nghệ Non Nước hình thành từ thế kỷ XVII–XVIII, nơi du khách có thể quan sát nghệ nhân đẽo gọt tượng và đồ trang trí bằng đá. Nên ghé Ngũ Hành Sơn từ 07:00–09:30 sáng hoặc 15:00–17:00 để tránh nắng gắt khi leo bậc đá.": "水山脚下便是阴府洞，幽长的石廊生动再现了民间关于善恶轮回的想象（需另购票20,000越南盾）。环绕山脚的是形成于17至18世纪的润水石雕工艺村，你可以亲眼看到工匠们精雕细琢石像和摆件。建议在上午07:00–09:30或下午15:00–17:00前来，避开烈日暴晒，爬台阶会舒服很多。",
-"Ảnh Ngũ Hành Sơn": "五行山照片",
+"Mái chùa nép giữa cây xanh trên Ngũ Hành Sơn": "五行山上，寺庙屋顶掩映在绿树间",
 // Bán đảo Sơn Trà = Son Tra Peninsula
 "Bán đảo Sơn Trà": "山茶半岛",
 "Bán đảo phủ rừng nhô ra biển Đông, là nơi sinh sống của voọc chà vá chân nâu. Con đường vòng quanh bán đảo đưa tới chùa Linh Ứng với tượng Phật Quan…": "郁郁葱葱的森林半岛探入Biển Đông，是珍稀红腿白臀叶猴的栖息地。沿着环岛公路前行，便会抵达灵应寺，瞻仰高达…",
@@ -1390,7 +1390,7 @@ export default {
 "Ra bãi trước 5 giờ rưỡi để đón bình minh, rồi tắm cùng người Đà Nẵng tới khoảng 7 giờ.": "5点半前到沙滩看一场绝美日出，再跟着岘港本地人一起晨泳到7点左右。",
 "Tắm trong khu có cờ và cứu hộ; tối ghé quán hải sản ven biển, xem giá trước khi gọi.": "下水请在插有安全旗且有救生员的区域活动；晚上去海边吃海鲜大排档记得先看清标价再点单。",
 "Chú ý cờ báo hiệu và khu vực tắm có nhân viên cứu hộ.": "请留意海滩警示旗，并在有救生员看护的区域游泳。",
-"Ảnh Biển Mỹ Khê": "美溪海滩照片",
+"Bãi cát Mỹ Khê với hàng dù, rặng dừa và hai tòa nhà cao tầng phía sau": "美溪海滩上一排排遮阳伞、椰子树，后方是两栋高楼",
 // Cầu Rồng = Dragon Bridge
 "Cầu Rồng": "龙桥",
 "Cầu thép dài khoảng 666 m, dáng rồng vàng uốn qua sông Hàn, đưa vào sử dụng năm 2013. Cuối tuần, rồng phun lửa và nước vào khoảng 21 giờ.": "这座长约666米的钢铁大桥如一条金龙蜿蜒横跨韩江，于2013年通车。每逢周末晚上21点左右，龙头还会上演喷火、喷水表演。",
@@ -1487,7 +1487,7 @@ export default {
 "Phố cổ thay đổi rõ rệt theo từng khung giờ trong ngày. Buổi sáng sớm là khoảng thời gian dễ nhìn rõ nhất từng chi tiết chạm khắc gỗ, ngói rêu và sinh hoạt thường nhật của cư dân địa phương quanh chợ Hội An. Từ chiều muộn sang tối, khu phố bước vào khung giờ dành cho người đi bộ và xe không động cơ; hàng nghìn đèn lồng vải lụa dọc sông Hoài tạo nên bầu không khí rực rỡ nhưng đông đúc hơn nhiều.": "古镇一天之中的气质变化非常明显。清晨最适合细品木雕花纹、青苔古瓦，以及会安市场周边原汁原味的市井烟火；到了傍晚入夜，街区转入步行与非机动车时段，怀河两岸数以千计的绸布灯笼亮起，流光溢彩，但也热闹拥挤得多。",
 "Cách dùng vé tham quan và kinh nghiệm đi thực tế": "古镇门票用法与实用逛街经验",
 "Du khách mua vé tại các quầy chính thức trước khi vào khu phố cổ và giữ lại cuống vé để ra vào thuận tiện trong thời gian lưu trú. Các công trình di tích thường đông từ 09:30 đến 11:30 và từ 16:00 đến 19:00, vì vậy nên sắp xếp thăm nhà cổ, hội quán vào đầu giờ sáng hoặc đầu giờ chiều. Vào các tối 14 âm lịch hằng tháng, phố cổ thường tổ chức Đêm phố cổ tắt đèn điện và thắp đèn lồng; nên kiểm tra lịch địa phương nếu muốn trùng dịp.": "入镇前可在官方售票亭购票，住宿期间保留好票根即可随时顺畅进出。古迹景点通常在09:30–11:30和16:00–19:00人流最密，建议把逛古宅、会馆安排在一大早或午后初段。每月农历14日晚，古镇常会举办“古镇之夜”熄灯点灯笼活动，想赶上这份浪漫的话记得提前核对当地日程。",
-"Ảnh Phố cổ Hội An": "会安古镇照片",
+"Góc phố Hội An với những ngôi nhà tường vàng dưới nắng": "阳光下会安街角的黄墙老屋",
 // Chùa Cầu = Japanese Covered Bridge
 "Chùa Cầu": "来远桥（日本廊桥）",
 "Cây cầu có mái che nối hai khu phố Nhật và Hoa trong phố cổ, dựng từ khoảng thế kỷ XVII. Trong cầu có một ngôi miếu nhỏ.": "这座带顶棚的古桥大约建于17世纪，连接着古镇昔日的日本街与华人街，桥身一侧还附设着一座小庙。",
@@ -1509,7 +1509,7 @@ export default {
 "Khác với cầu giao thông thông thường, Chùa Cầu là cây cầu gỗ dài khoảng 18 m đặt trên trụ gạch đá, phía trên lợp mái ngói âm dương che nắng mưa. Một gian miếu nhỏ gắn liền vào mặt bắc của cầu, thờ Bắc Đế Trấn Vũ — vị thần được cư dân địa phương tin tưởng sẽ che chở vùng sông nước khỏi thiên tai, lũ lụt. Hai đầu cầu đặt tượng gỗ hình khỉ và chó, gắn với truyền thuyết dân gian về năm khởi công và hoàn thành.": "不同于寻常的过河桥梁，来远桥是一座长约18米的砖石墩木桥，顶部覆盖遮风挡雨的阴阳瓦。桥北侧紧连着一间小庙，供奉当地人深信能镇水消灾、保佑水乡平安的北帝镇武。桥的两端安放着猴与狗的木雕，相传寓意着古桥动工（申年）与竣工（戌年）的年份。",
 "Dấu ấn nhiều đợt trùng tu và lần đại tu gần đây": "历代修缮印记与近年大修",
 "Trải qua hơn bốn thế kỷ chịu tác động của khí hậu nhiệt đới và các trận lụt lớn vùng hạ lưu Thu Bồn, Chùa Cầu đã trải qua nhiều lần sửa chữa lớn từ thế kỷ XVIII đến nay. Trong đợt trùng tu quy mô lớn hoàn thành năm 2024, các nghệ nhân đã hạ giải từng cấu kiện gỗ, bảo tồn tối đa vật liệu gốc còn tốt và gia cố phần móng trụ để công trình tiếp tục đón khách an toàn.": "四个多世纪以来，饱受热带气候与秋盆河下游洪涝考验的来远桥，自18世纪起历经多次大修。在2024年完工的大规模修缮工程中，工匠们将木构件逐一拆解养护，最大限度保留完好的原材并加固桥墩地基，让这座古桥得以安全地继续迎接八方来客。",
-"Ảnh Chùa Cầu": "来远桥照片",
+"Chùa Cầu Hội An soi bóng xuống lạch nước giữa hai dãy nhà cổ": "会安来远桥倒映在老屋之间的水道里",
 // Rừng dừa Bảy Mẫu = Bay Mau Coconut Forest
 "Rừng dừa Bảy Mẫu": "七亩水椰林",
 "Rừng dừa nước ở Cẩm Thanh, nơi thuyền thúng đưa khách luồn trong lạch hẹp. Người chèo thường biểu diễn quay thúng và hát; có thể thử bắt cua, câu cá.": "位于锦清乡的水椰林，坐着圆圆的簸箕船穿行在窄窄的水道里。船家常常会献上惊险有趣的旋转簸箕船表演和欢快歌声，还能顺便体验钓螃蟹、撒网捕鱼。",
@@ -1553,7 +1553,7 @@ export default {
 "Đạp xe từ phố cổ qua đường Hai Bà Trưng, hai bên là ruộng lúa, tầm 20 phút.": "从古镇沿着征氏二女王路（Hai Bà Trưng）骑车穿过稻田，大概20分钟就到。",
 "Gọi nước ở quán ven bãi để dùng ghế dù, tắm sáng sớm hoặc sau 4 giờ chiều; mùa đông sóng lớn, hạn chế xuống nước.": "在海边小馆点杯饮料就能免费用躺椅遮阳伞；清晨或下午4点后下海最舒服，冬季风浪大则尽量别下水。",
 "Chú ý cờ cảnh báo sóng và khu vực có cứu hộ.": "留意海浪警示旗，尽量在有救生员的区域下水。",
-"Ảnh Biển An Bàng": "安邦海滩照片",
+"Bãi An Bàng một ngày mây xám, sóng trắng đánh dài vào bờ cát": "阴云下的安邦海滩，长长的白浪拍上沙岸",
 // Thánh địa Mỹ Sơn = My Son Sanctuary
 "Thánh địa Mỹ Sơn": "美山圣地",
 "Quần thể đền tháp Chăm Pa trong thung lũng, xây từ thế kỷ IV đến XIII để thờ thần Shiva. Nhiều tháp đã hư hại trong chiến tranh, phần còn lại được…": "藏身山谷中的占婆古塔群，始建于4世纪至13世纪，用来祭祀湿婆神。许多古塔在战火中受损，留存至今的遗址被…",
@@ -1576,7 +1576,7 @@ export default {
 "Điểm khiến giới khảo cổ đặc biệt quan tâm ở Mỹ Sơn là kỹ thuật xây tháp bằng gạch nung xếp khít hầu như không thấy mạch vữa, sau đó nghệ nhân mới chạm khắc hoa văn trực tiếp lên mặt gạch kết hợp các trụ cửa, vòm cuốn và tượng thần tạc từ đá sa thạch. Dù nhiều tháp lớn (đặc biệt ở nhóm A) bị bom đạn tàn phá nặng nề trong chiến tranh năm 1969, các nhóm B, C, D, G và K được bảo tồn và trùng tu hợp tác quốc tế vẫn giữ rõ phong cách nghệ thuật qua nhiều giai đoạn.": "最令考古界惊叹的，是美山古塔几乎不见灰缝的密砌红砖工艺——工匠们砌好砖墙后直接在砖面上精雕细琢，再搭配砂岩雕成的门柱、门楣与神像。尽管许多大型塔庙（尤其是A塔群）在1969年战火中惨遭轰炸毁坏，但经过国际合作保护修缮的B、C、D、G、K塔群依然清晰展现着不同历史时期的艺术风采。",
 "Trải nghiệm tham quan, xe điện và biểu diễn nghệ thuật Chăm": "游览体验、电瓶车接驳与占婆艺术演出",
 "Vé vào cổng đã bao gồm tham quan Bảo tàng Mỹ Sơn, xe điện trung chuyển 2 km vào khu tháp và xem biểu diễn múa dân gian Chăm theo các khung giờ trong ngày. Do thung lũng trũng và rất oi bức từ 10:30 đến 15:00 vào mùa khô, nên ghé ngay buổi sáng sớm (06:30–09:00) để vừa mát mẻ vừa dễ cảm nhận sự tĩnh lặng của khu đền cổ giữa rừng núi.": "景区门票一价包含美山博物馆、往返古塔区2公里的电瓶车接驳以及每日多场占婆民间舞蹈演出。旱季10:30至15:00之间山谷低洼非常炎热，推荐一早（06:30–09:00）入园，既凉爽宜人，又能静静感受深山古刹的幽远氛围。",
-"Ảnh Thánh địa Mỹ Sơn": "美山圣地照片",
+"Tháp gạch Chăm cổ ở Mỹ Sơn đứng giữa rừng xanh": "美山古老的占族砖塔矗立在绿林中",
 // Cù Lao Chàm = Cham Islands
 "Cù Lao Chàm": "占婆岛",
 "Cù Lao Chàm gồm tám đảo, cách Cửa Đại khoảng 15 km; dân sống chủ yếu trên Hòn Lao, quanh Bãi Làng và Bãi Hương.": "占婆岛由八座岛屿组成，距离大门港约15公里；岛民主要聚居在主岛劳岛的村滩和香滩一带。",
@@ -1732,7 +1732,7 @@ export default {
 "Đi ca nô từ Nhơn Lý chuyến sáng sớm, khi bãi vắng và biển lặng.": "从仁理坐清晨头班快艇出发，这时候海滩人少、海面也最平静。",
 "Ghép lặn ngắm san hô ở Bãi Dứa hoặc Hòn Sẹo trong cùng buổi, nhớ mặc áo phao.": "可以顺便把菠萝滩（Bãi Dứa）或疤岛（Hòn Sẹo）浮潜排在同一个上午，下水记得穿好救生衣。",
 "Kiểm tra thời tiết biển, tàu có thể ngưng chạy khi sóng lớn.": "出发前留意海况天气，风浪大时船只可能会停航。",
-"Ảnh Kỳ Co": "奇科海滩实景图",
+"Bãi Kỳ Co nhìn từ trên núi, vịnh nước xanh ôm lấy dải cát vàng": "从山上俯瞰奇科海滩，碧蓝海湾环抱金色沙滩",
 "Thuyền cá đậu trên vịnh Nhơn Lý, sau lưng là triền núi và những cột điện gió": "渔船停泊在仁理湾，身后是山坡与风力发电机",
 "Thuyền cá ở Nhơn Lý, vùng biển có bãi Kỳ Co.": "仁理的渔船，奇哥海滩（Kỳ Co）就在这片海岸。",
 // Ghềnh Ráng Tiên Sa = Ghenh Rang Tien Sa
@@ -1756,7 +1756,7 @@ export default {
 "Đi vòng quanh chân tháp, tìm tượng chim thần Garuda ở các góc mái.": "绕着塔基走一圈，找找屋檐四角雕刻的神鸟迦楼罗石像。",
 "Bước vào lòng tháp ngước nhìn lên, sẽ thấy gạch xếp thu nhỏ dần lên tận đỉnh.": "走进塔内抬头仰望，能看到红砖层层向内收拢，一直延伸到塔顶。",
 "Khuôn viên nhỏ; không leo lên chân tháp.": "园区不大，参观时请勿攀爬塔基。",
-"Ảnh Tháp Đôi": "双占婆塔实景图",
+"Hai ngọn tháp gạch của Tháp Đôi đứng cạnh nhau giữa công viên": "公园里并肩而立的双占婆塔两座砖塔",
 // Tháp Bánh Ít = Banh It Cham Towers
 "Tháp Bánh Ít": "饼叶占婆塔（Tháp Bánh Ít）",
 "Nhóm bốn tháp Chăm trên đỉnh đồi, cách Quy Nhơn khoảng 20 km về phía bắc, xây vào khoảng thế kỷ XI–XII.": "坐落在山顶的四座占婆古塔群，位于归仁以北约20公里处，约建于11至12世纪。",
@@ -1767,7 +1767,7 @@ export default {
 "Lên đồi khoảng 4 giờ chiều, xem hết bốn tháp rồi chờ mặt trời xuống phía núi.": "下午4点左右上山，逛完四座古塔正好等夕阳缓缓沉入群山。",
 "Vào tháp chính xem tượng thần Shiva, để ý ngọn tháp có mái cong như chiếc yên ngựa.": "进主塔看看湿婆神像，别忘了留意那座屋顶弧度像马鞍一样的独特古塔。",
 "Thường thu vé nhỏ; không leo lên tháp.": "一般需购少量门票，参观时请勿攀爬古塔。",
-"Ảnh Tháp Bánh Ít": "饼叶占婆塔实景图",
+"Chân tháp Bánh Ít bằng gạch đỏ dưới trời xanh": "蓝天下饼叶占婆塔的红砖塔身",
 // Hòn Khô = Hon Kho Island
 "Hòn Khô": "干岛（Hòn Khô）",
 "Hòn Khô nằm ngoài khơi làng chài Nhơn Hải, đi thuyền hoặc ca nô khoảng 10–15 phút.": "干岛位于仁海渔村外海，坐木船或快艇只需10–15分钟就能上岛。",
@@ -1779,7 +1779,7 @@ export default {
 "Vài ngày thủy triều rút sâu, giữa làng Nhơn Hải và đảo lộ ra một lối đi rêu xanh dài khoảng 500 m.": "在潮水大退的日子里，仁海渔村和海岛之间会露出一条长约500米的青苔海上小径。",
 "Đừng lội ra đảo theo lối rêu nếu không có người địa phương dẫn; nước lên nhanh.": "没有当地人带路千万别顺着青苔路涉水上岛，涨潮速度非常快。",
 "Trên đảo ít bóng râm và dịch vụ; mang nước, mũ và kem chống nắng.": "岛上遮阳处和配套设施不多，记得备好饮用水、帽子和防晒霜。",
-"Hòn Khô — Quy Nhơn": "干岛 — 归仁",
+"Bãi cát nhìn ra Hòn Khô, thuyền cá neo trên mặt biển xanh": "从沙滩望向干岛，渔船停泊在蓝色海面",
 
 // ========== Phú Yên = 富安 ==========
 "Hoa vàng, cỏ xanh và biển nguyên sơ": "黄花绿草与原生态碧海",
@@ -1838,7 +1838,7 @@ export default {
 "Leo bộ lên lúc gần tối để thấy cả hoàng hôn lẫn thành phố lên đèn.": "赶在黄昏前步行上山，既能看落日余晖，又能顺势欣赏华灯初上的城市夜景。",
 "Hỏi người địa phương xem tối đó có biểu diễn nghệ thuật ở sân tháp không.": "可以顺口问问本地人，当晚塔前广场有没有传统艺术演出。",
 "Bậc thang dốc khoảng 10 phút.": "石阶略陡，步行登顶大约需要10分钟。",
-"Ảnh Tháp Nhạn": "燕塔照片",
+"Tháp Nhạn bằng gạch đỏ đứng giữa sân trên đỉnh núi, bên cây trút lá": "山顶院子里的红砖燕塔，旁边是一棵落叶的树",
 // Đầm Ô Loan = O Loan Lagoon
 "Đầm Ô Loan": "乌鸾潭",
 "Đầm nước lợ rộng, có cầu bắc ngang và các bè nuôi hải sản. Ven đầm là đồng muối, vườn dừa và những quán nhỏ bán sò huyết.": "一片开阔的咸淡水潟湖，湖上有跨湖大桥和星罗棋布的海鲜养殖排。岸边连着盐田、椰林和一间间专卖血蚶的临水小馆。",
@@ -1927,7 +1927,7 @@ export default {
 "Leo từ chính điện lên tượng Phật nằm rồi tới tượng Phật trắng trên đỉnh.": "从大雄宝殿一路往上，先经过卧佛像，再登顶瞻仰白色大佛。",
 "Đi kèm nhà thờ Núi, cách khoảng 500 m, là trọn một buổi sáng nhẹ nhàng.": "和距离仅约500米的芽庄大教堂安排在一起，正好凑成一个轻松惬意的上午行程。",
 "Mặc kín đáo; nắng nóng, nên đi chiều muộn.": "请穿着得体；白天气温较高，建议傍晚天气凉爽时前往。",
-"Ảnh Chùa Long Sơn": "龙山寺实景图",
+"Cổng chùa Long Sơn giữa vườn cây, tượng Phật trắng ngồi trên đồi phía sau": "绿树间的龙山寺山门，后方山丘上端坐着白色大佛",
 // Viện Hải dương học Nha Trang = Institute of Oceanography
 "Viện Hải dương học Nha Trang": "芽庄海洋研究所",
 "Viện nghiên cứu biển lâu đời, có bảo tàng trưng bày hàng nghìn mẫu vật. Phần bể nuôi trưng bày rạn san hô và cá biển.": "历史悠久的海洋科研机构，馆内收藏展示着数千件珍贵标本，还有活体水族区展示珊瑚礁与各色海鱼。",
@@ -2121,7 +2121,7 @@ export default {
 "Đi cầu treo qua các gốc si trên sông Sêrêpốk, đi chậm và từng tốp nhỏ.": "走过架在斯雷博克河古榕树间的吊桥时，放慢脚步、分小批通行更安全。",
 "Thăm nhà sàn cổ và khu mộ vua săn voi, hỏi người trong buôn kể chuyện thay vì chỉ đọc bảng.": "探访百年古吊脚楼和“捕象王”陵墓，别光看介绍牌，多找村里人聊聊天，故事鲜活得多。",
 "Chọn trải nghiệm không cưỡi voi; hỗ trợ các mô hình bảo tồn.": "请选择不骑象的生态游览方式，支持大象保护项目。",
-"Ảnh Buôn Đôn": "本敦村实景图",
+"Voi chở khách lội qua khúc sông ở Buôn Đôn": "大象驮着游客涉过本敦村的河段",
 // Hồ Lắk = Lak Lake
 "Hồ Lắk": "勒湖（Hồ Lắk）",
 "Hồ nước ngọt tự nhiên lớn nhất Tây Nguyên, cách Buôn Ma Thuột khoảng 55 km. Ven hồ có buôn của người M’nông, nhà dài và thuyền độc mộc.": "越南西原地区最大的天然淡水湖，距邦美蜀约55公里。湖畔分布着莫农族村寨，随处可见传统长屋和独木舟。",
@@ -2511,7 +2511,7 @@ export default {
 "Mua cà phê, ngồi bệt ở công viên trước nhà thờ khoảng 7 đến 8 giờ sáng.": "早上7点到8点左右，买杯咖啡学着当地人在教堂前的公园席地而坐。",
 "Sang Bưu điện ngay cạnh, rồi đi bộ qua đường sách Nguyễn Văn Bình.": "顺道拐去旁边的中心邮局，再漫步到阮文平书街逛逛。",
 "Bên trong có thể đóng cửa do trùng tu; kiểm tra trước.": "教堂内部可能因修缮暂时关闭，出发前记得先确认。",
-"Ảnh Nhà thờ Đức Bà Sài Gòn": "西贡圣母大教堂实景",
+"Nhà thờ Đức Bà Sài Gòn lên đèn ban đêm, giàn giáo trùng tu bao quanh": "夜里亮灯的西贡圣母大教堂，四周搭着修缮脚手架",
 // Bưu điện Trung tâm Sài Gòn = Saigon Central Post Office
 "Bưu điện Trung tâm Sài Gòn": "西贡中心邮局",
 "Tòa nhà xây cuối thế kỷ XIX với mái vòm sắt, tường vàng và những ô cửa gỗ cao. Bên trong vẫn là bưu điện hoạt động, có bản đồ cổ trên tường.": "建于19世纪末的法式老建筑，有着铁艺穹顶、明黄外墙和高大的木百叶窗。里面至今仍在正常营业，墙上还保留着古老的西贡地图。",
@@ -2565,7 +2565,7 @@ export default {
 "Lên một quán cà phê trong chung cư 42 trước 17 giờ để có chỗ ban công lúc lên đèn.": "想抢到华灯初上时的绝佳阳台位，记得在17点前先去42号咖啡公寓坐下。",
 "Đi bộ ra bến Bạch Đằng ngắm sông, thích thì đi thêm một chuyến buýt đường sông.": "顺着路走到白藤码头吹风看河景，兴致来了还可以顺便搭一趟水上巴士。",
 "Rất đông vào các dịp lễ; giữ chặt đồ đạc.": "节假日期间人潮汹涌，务必保管好随身财物。",
-"Ảnh Phố đi bộ Nguyễn Huệ": "阮惠步行街实景",
+"Phố đi bộ Nguyễn Huệ với hàng cổng trang trí hình cánh hoa": "阮惠步行街上一排花瓣造型的装饰",
 // Chợ Lớn và chùa Bà Thiên Hậu = Cho Lon & Thien Hau Temple
 "Chợ Lớn và chùa Bà Thiên Hậu": "堤岸与天后宫",
 "Chợ Lớn là khu người Hoa lâu đời với các hội quán, tiệm thuốc bắc và chợ Bình Tây. Chùa Bà Thiên Hậu, dựng từ thế kỷ XIX, có mái gốm trang trí nhiều…": "堤岸是历史悠久的华人聚居区，遍布古老会馆、中药铺与平西市场。建于19世纪的天后宫，屋脊上饰有层层叠叠的精巧陶塑…",
@@ -2613,7 +2613,7 @@ export default {
 "Đi xuồng vào khu Rừng Sác xem căn cứ cũ và rừng đước, hỏi giờ nước lớn.": "乘船深入萨林（Rừng Sác）探访旧时战地遗迹与红树林秘境，记得先打听好涨潮时间。",
 "Ghé đảo Khỉ, cất kỹ kính, nón, điện thoại; trưa ăn hải sản ở chợ Hàng Dương.": "去猴岛玩一定收好眼镜、帽子和手机；中午就去行阳市场挑新鲜海鲜现点现做。",
 "Khỉ hay giật đồ, giữ chặt túi và không cho ăn.": "林里的猴子挺调皮、爱抢东西，抓牢随身包，也别随手投喂。",
-"Ảnh Rừng ngập mặn Cần Giờ": "芹蒢红树林实景",
+"Rừng đước Cần Giờ chạy dài bên bờ sông": "芹蒢的红树林沿着河岸延伸",
 // Landmark 81 = Landmark 81
 "Landmark 81": "Landmark 81地标大厦",
 "Tòa tháp cao 81 tầng ở Bình Thạnh, thuộc nhóm cao nhất Đông Nam Á khi hoàn thành năm 2018. Đài quan sát trên cao cho tầm nhìn toàn thành phố và sông…": "矗立在平盛郡的81层摩天高楼，2018年落成时跻身东南亚最高建筑之列。高空观景台将整座城景与蜿蜒的…",
@@ -2774,7 +2774,7 @@ export default {
 "Chợ thưa dần theo thời gian; chốt giá thuyền trước.": "如今集市规模随时代略有缩减；出发前务必先敲定包船价钱。",
 "Ghe chở dừa chạy ngang chợ nổi Cái Răng, phía sau là dãy thuyền neo dọc bờ kè": "满载椰子的小船穿行丐冷水上市场，后方是沿河堤停泊的船队",
 "Một đoạn sông ở chợ nổi Cái Răng.": "丐冷水上市场河段一景。",
-"Ảnh Chợ nổi Cái Răng": "丐冷水上市场实景",
+"Ghe bán trái cây cập sát thuyền khách trên chợ nổi Cái Răng": "丐冷水上市场，水果船紧靠着游船",
 "Thuyền bán hàng cập mạn thuyền khách ở chợ nổi Cái Răng.": "丐冷水上市场上，商贩小船紧贴游客船舷兜售商品。",
 // Bến Ninh Kiều = Ninh Kieu Wharf
 "Bến Ninh Kiều": "宁桥码头",
@@ -2817,7 +2817,7 @@ export default {
 "Đi từ tam quan qua hồ sen tới chánh điện, nhìn những cột gỗ lim lớn đỡ mái.": "从三门出发，跨过荷花池缓步走向大雄宝殿，仰望撑起飞檐的粗壮铁力木大柱。",
 "Ghé chung chuyến với làng du lịch Mỹ Khánh hoặc vườn trái cây Phong Điền, cùng đường.": "与美庆旅游村或丰田果园正好顺路，可以安排在同一天游览。",
 "Mặc kín đáo, giữ im lặng trong khu thờ.": "请着装端庄得体，进入殿堂礼佛区保持安静。",
-"Ảnh Thiền viện Trúc Lâm Phương Nam": "南方竹林禅院实景",
+"Chánh điện Thiền viện Trúc Lâm Phương Nam mái ngói cong giữa sân gạch rộng": "南方竹林禅院正殿，飞檐瓦顶立在宽阔的砖院中",
 // Chợ nổi Phong Điền = Phong Dien Floating Market
 "Chợ nổi Phong Điền": "丰田水上市场",
 "Chợ nổi Phong Điền từng là nơi thương hồ gom trái cây của vùng vườn Cần Thơ.": "丰田水上市场曾是商船收购芹苴果园丰硕鲜果的集散地。",
@@ -2851,7 +2851,7 @@ export default {
 "Đi xuồng chèo tay qua rạch dừa nước, tầm sáng sớm khi nước đủ cao.": "趁清晨水位充沛时，坐一趟手摇小船慢悠悠划过水椰林水道。",
 "Xem khu di tích Đạo Dừa với những cột rồng nhiều màu, nghe câu chuyện ông Đạo ngày trước.": "逛逛色彩斑斓、盘龙柱林立的“椰子教”遗迹，顺便听导游讲讲当年椰子道人的奇闻轶事。",
 "Hỏi rõ giá tour và các khoản phụ thu trước khi đi.": "报名出发前先问清行程包含项目与可能的额外费用。",
-"Ảnh Cồn Phụng": "凤洲实景",
+"Bến thuyền dưới tán cây bên bờ sông Tiền ở Cồn Phụng": "凤洲前江岸边树荫下的小码头",
 "Tàu du lịch cặp bến cồn Phụng": "靠泊在凤洲码头的观光游船",
 // Cồn Tân Phong = Tan Phong Islet
 "Cồn Tân Phong": "新丰洲",
@@ -2927,7 +2927,7 @@ export default {
 "Dịp Vía Bà (tháng 4 âm lịch) rất đông; giữ đồ đạc.": "圣母诞祭期间（农历4月）非常拥挤，注意看好随身物品。",
 "Miếu Bà Chúa Xứ sáng đèn ban đêm, mái ngói cong nhiều tầng viền đèn vàng": "夜幕下灯火通明的主处圣母庙，层叠飞檐勾勒着暖金色灯带",
 "Miếu Bà Chúa Xứ núi Sam lên đèn buổi tối.": "华灯初上的杉山主处圣母庙。",
-"Ảnh Miếu Bà Chúa Xứ núi Sam": "杉山主处圣母庙照片",
+"Hàng quán che dù trước Miếu Bà Chúa Xứ, phía sau là sườn núi Sam": "主处圣母庙前撑着伞的摊档，后方是杉山山坡",
 "Con đường dẫn vào miếu, hai bên là hàng quán.": "通往主处圣母庙的街道，两旁满是摊贩与店铺。",
 // Rừng tràm Trà Sư = Tra Su Cajuput Forest
 "Rừng tràm Trà Sư": "茶师白千层林",
@@ -2938,7 +2938,7 @@ export default {
 "Chọn đoạn xuồng chèo tay thay vì chỉ đi tắc ráng, mới nghe được tiếng chim.": "一定要选一段手划船体验，别只坐机动船，安静下来才听得见林间鸟鸣。",
 "Đi khoảng 6 đến 8 giờ sáng hoặc sau 15 giờ 30; lên đài quan sát nhìn trọn cánh rừng.": "推荐早上6点到8点，或下午15点30分以后入园；别忘了登上观景台把整片绿林收入眼底。",
 "Đẹp nhất vào mùa nước nổi (tháng 9–11); mùa khô nước thấp.": "丰水季（9–11月）景色最佳；旱季水位会比较低。",
-"Ảnh Rừng tràm Trà Sư": "茶师白千层林照片",
+"Rừng tràm Trà Sư với thân cây phủ dây leo soi bóng xuống nước": "茶师白千层林，爬满藤蔓的树干倒映水中",
 // Làng Chăm Châu Phong = Chau Phong Cham Village
 "Làng Chăm Châu Phong": "周风占族村",
 "Làng của cộng đồng Chăm theo đạo Hồi ở bờ sông Hậu, có thánh đường, nhà sàn và nghề dệt thổ cẩm. Phụ nữ dệt khăn, sarong trên khung gỗ trước hiên.": "坐落在后江畔的穆斯林占族村落，保留着清真寺、高脚木屋与传统织锦工艺。村里的妇女常在自家廊前的木织机上织围巾和纱笼。",
@@ -3202,7 +3202,7 @@ export default {
 "Đến trước 9 giờ sáng, khi nước trong nhất và đoàn khách chưa tới.": "最好在上午9点前到达，这时海水最清澈，旅游团也还没涌过来。",
 "Ở lại trọn buổi: tắm, chèo kayak hoặc SUP, ăn trưa ở quán ven bãi; xem giá trước khi gọi.": "完全可以泡上半天：游个泳、划皮划艇或桨板，再在海边小馆吃顿午饭；点菜前记得先看清价格。",
 "Gần bãi có khu resort lớn; hạn chế rác thải.": "沙滩附近有大型度假村，请随手带走垃圾、爱护海滩环境。",
-"Ảnh Bãi Sao": "星星沙滩照片",
+"Bãi Sao nhìn từ trên cao, dải cát trắng uốn theo làn nước trong xanh": "俯瞰星星沙滩，白沙沿着清澈碧水弯延",
 // Dinh Cậu và chợ đêm Dương Đông = Dinh Cau Rock & Night Market
 "Dinh Cậu và chợ đêm Dương Đông": "舅舅庙与阳东夜市",
 "Dinh Cậu là miếu nhỏ trên mỏm đá ven biển Dương Đông, được ngư dân thờ cúng. Cách đó không xa là chợ đêm với hải sản nướng, trái cây và đồ lưu niệm.": "舅舅庙建在阳东镇海边一块突出的礁石上，是当地渔民祈求平安的小庙。离这儿不远就是热闹的夜市，满街都是炭烤海鲜、热带水果和伴手礼。",
@@ -3223,7 +3223,7 @@ export default {
 "Đi sáng sớm: bờ đông đón mặt trời mọc, lúc đó ghe cũng vừa về.": "清晨过来最棒：东岸正好能看日出，渔船也刚刚满载靠岸。",
 "Ăn ghẹ hấp, cháo nhum ở nhà bè, hỏi giá theo ký trước khi gọi.": "在海上木筏餐厅尝尝清蒸花蟹和海胆粥，点单前记得先问清每公斤的价格。",
 "Hỏi giá theo ký trước khi gọi món.": "点菜前请先确认海鲜按公斤计价的标准。",
-"Ảnh Làng chài Hàm Ninh": "函宁渔村照片",
+"Người làng chài Hàm Ninh gỡ lưới trên cầu gỗ ven biển": "函宁渔村的村民在海边木桥上理网",
 // Nhà tù Phú Quốc = Phu Quoc Prison
 "Nhà tù Phú Quốc": "富国岛监狱",
 "Di tích lịch sử, từng là nơi giam giữ tù nhân chính trị, nay là bảo tàng ngoài trời với các mô hình khu giam và hầm.": "这座历史遗址曾关押过大批政治犯，如今改建为露天博物馆，展示复原的牢房区与地道。",
@@ -3268,7 +3268,7 @@ export default {
 "Đi chuyến sáng, xem khung giờ chạy cáp trước vì buổi trưa có lúc nghỉ.": "建议乘上午的班次，出发前先查好缆车运营时段，中午有时会暂停检修。",
 "Chơi công viên nước rồi ra Bãi Trào tắm biển, về trước hoàng hôn để dạo Thị trấn Hoàng Hôn.": "逛完水上乐园可以去潮滩游泳，日落前乘缆车返回，刚好漫步日落小镇。",
 "Cáp có thể tạm dừng khi gió mạnh.": "如遇强风天气，缆车可能会临时停运。",
-"Ảnh Cáp treo Hòn Thơm": "香岛跨海缆车照片",
+"Cabin cáp treo Hòn Thơm lướt trên biển xanh và những hòn đảo nhỏ": "香岛缆车滑过碧海与小岛上空",
 // Bãi Khem = Khem Beach
 "Bãi Khem": "凯姆沙滩（Bãi Khem）",
 "Bãi Khem (còn gọi là Bãi Kem) ở gần mũi phía nam Phú Quốc, cách Dương Đông khoảng 25 km.": "凯姆沙滩（又称奶油沙滩）靠近富国岛最南端，距离阳东镇约25公里。",
@@ -3278,7 +3278,7 @@ export default {
 "Đi buổi sáng, khi nắng chiếu thẳng mặt nước và bãi còn vắng.": "建议上午来，此时阳光洒在水面上波光粼粼，沙滩人也很少。",
 "Ghép với Bãi Sao, ngay phía bắc, trong cùng một buổi.": "星星沙滩就在紧邻北边，安排在同一个半天顺路打卡很方便。",
 "Một phần bãi thuộc các khu nghỉ dưỡng; hỏi lối vào công cộng trước khi gửi xe.": "部分沙滩归度假村所有，停车前先问清楚公共入口在哪里。",
-"Bãi Khem — Phú Quốc": "凯姆沙滩 — 富国岛",
+"Bãi Khem nhìn thẳng từ trên xuống, rừng dừa, cát trắng và nước xanh ngọc nằm sát nhau": "从正上方俯瞰凯姆沙滩，椰林、白沙与碧绿海水相连",
 // Chùa Hộ Quốc = Ho Quoc Pagoda
 "Chùa Hộ Quốc": "护国寺（Chùa Hộ Quốc）",
 "Thiền viện Trúc Lâm Hộ Quốc, quen gọi là chùa Hộ Quốc, tựa lưng vào núi và quay mặt ra biển, cách trung tâm Phú Quốc khoảng 20 km.": "竹林护国禅院通常称为护国寺，背靠山、面向海，距富国岛中心约20公里。",
@@ -3326,7 +3326,7 @@ export default {
 "Các điểm di tích chính nằm khá gần nhau ngay trung tâm Côn Đảo và đều thuộc chung một vé tham quan 60.000 đồng (áp dụng từ 01/10/2026 theo Nghị quyết 29/2026/NQ-HĐND TP.HCM). Nổi bật nhất là Bảo tàng Côn Đảo, Dinh Chúa Đảo, Trại Phú Hải (xây từ 1862 với tường đá dày), khu Chuồng Cọp kiểu Pháp xây bí mật năm 1940 và khu Chuồng Cọp kiểu Mỹ (Trại Phú Bình) xây năm 1971.": "主要遗址点彼此相距不远，就在昆岛中心区，一票通游60,000越南盾（依据胡志明市人民议会第29/2026/NQ-HĐND号决议，自01/10/2026起执行）。最具代表性的包括昆岛博物馆、岛主府、始建于1862年的厚石墙富海营、1940年秘密修建的法式“虎笼”，以及1971年建成的美式“虎笼”（富平营）。",
 "Hành trình tưởng niệm chậm rãi và trang nghiêm": "放慢脚步，走一趟肃穆的缅怀之旅",
 "Tham quan đầy đủ Bảo tàng cùng các trại giam chính thường mất trọn một buổi (khoảng 2,5–3 giờ). Phần lớn du khách kết hợp tham quan cụm nhà tù ban ngày với việc viếng Nghĩa trang Hàng Dương — nơi yên nghỉ của hàng nghìn chiến sĩ yêu nước và nữ anh hùng Võ Thị Sáu. Nên giữ thái độ nghiêm trang, ăn mặc kín đáo và hạn chế chụp ảnh tạo dáng trong các phòng giam.": "完整走完博物馆与主要监区通常需要大半天（约2.5–3小时）。多数游客会在白天参观监狱遗址，再搭配祭拜杭阳陵园——这里安息着成千上万名爱国烈士与女英雄武氏六。参观时请保持肃穆，着装得体，避免在牢房内摆拍。",
-"Ảnh Hệ thống nhà tù Côn Đảo": "昆岛监狱遗址群照片",
+"Dãy phòng giam mái ngói hai bên khoảng sân sỏi ở nhà tù Côn Đảo": "昆岛监狱，碎石院子两侧是一排排瓦顶牢房",
 "Nhà tù Côn Đảo": "昆岛监狱",
 // Nghĩa trang Hàng Dương = Hang Duong Cemetery
 "Nghĩa trang Hàng Dương": "杭阳陵园",
@@ -3337,7 +3337,7 @@ export default {
 "Mặc kín đáo, viếng đài tưởng niệm trước, sau đó mới tới mộ chị Võ Thị Sáu ở khu B.": "请穿着端庄，先到纪念碑前祭拜，之后再前往B区瞻仰武氏六烈士墓。",
 "Thắp hương ở nơi quy định, giữ yên lặng, không quay phim người đang viếng.": "请在指定区域上香，保持安静，切勿拍摄正在祭拜的民众。",
 "Nhiều người đến vào ban đêm theo tục lệ; đi theo hướng dẫn địa phương.": "按当地习俗，不少人会选择夜间前来祭拜；请遵照现场工作人员的指引。",
-"Ảnh Nghĩa trang Hàng Dương": "杭阳陵园照片",
+"Cổng tam quan trắng và bốn trụ đá ở nghĩa trang Hàng Dương": "杭阳陵园的白色三关门与四根石柱",
 "Nghĩa Trang Hàng Dương Võ Thị Sáu Côn Đảo Vũng Tàu (02-09-2014) - panoramio (8)": "昆岛杭阳陵园武氏六烈士墓（02-09-2014）",
 // Bãi Đầm Trầu = Dam Trau Beach
 "Bãi Đầm Trầu": "丹特劳沙滩（Bãi Đầm Trầu）",
@@ -3365,7 +3365,7 @@ export default {
 "Vào thắp nhang, đọc bảng kể sự tích, đi nhẹ vì dân đảo tới cúng mỗi ngày.": "进庙敬炷香、读读碑牌上的典故，脚步放轻，岛民每天都会前来礼拜。",
 "Đi bộ thêm ra hồ An Hải gần đó, mùa hè sen nở thơm cả một góc.": "顺路步行到旁边的安海湖转转，夏天满池荷花绽放，清香飘满一隅。",
 "Mặc kín đáo; giữ yên lặng.": "请穿着得体，保持安静。",
-"Ảnh Miếu bà Phi Yến": "飞燕夫人庙照片",
+"Sân miếu bà Phi Yến với lư hương đá trước gian thờ mái ngói": "飞燕夫人庙的院子，瓦顶殿堂前立着石香炉",
 "An Sơn Miếu ở Côn Đảo nơi thờ bà Phi Yến": "昆岛供奉飞燕夫人的安山庙",
 // Hòn Bảy Cạnh = Bay Canh Island
 "Hòn Bảy Cạnh": "七角岛（Hòn Bảy Cạnh）",
@@ -3425,7 +3425,7 @@ export default {
 "Đón hoàng hôn trên bờ đê hoặc bãi cỏ ven hồ, nhìn về phía núi Bà Đen.": "在湖堤或湖畔草坪上看日落，远方的黑婆山剪影格外迷人。",
 "Thuê thuyền ra đảo Nhím chơi nửa ngày, hỏi giá trước và mặc áo phao.": "可以租船去刺猬岛玩半天，出发前谈好船价，上船务必穿好救生衣。",
 "Đường vào hồ nhiều đoạn đất; hỏi tình trạng đường.": "进湖路段有不少土路，出发前最好先打听一下路况。",
-"Ảnh Hồ Dầu Tiếng": "油汀湖照片",
+"Thuyền nhỏ trên hồ Dầu Tiếng lúc hoàng hôn, xa xa là núi Bà Đen": "黄昏时油汀湖上的小船，远处是黑婆山",
 // Vườn quốc gia Lò Gò – Xa Mát = Lo Go – Xa Mat National Park
 "Vườn quốc gia Lò Gò – Xa Mát": "洛戈-萨马特国家公园（Lò Gò – Xa Mát）",
 "Vườn quốc gia sát biên giới Campuchia, giữ rừng khộp và các loài chim, thú Nam Bộ. Có tuyến đi bộ nhẹ và thuyền trên sông Vàm Cỏ Đông.": "紧邻柬埔寨边境的国家公园，完好保存着龙脑香落叶林及越南南部珍稀鸟兽，可体验轻松的林间徒步或在东威古河泛舟。",
@@ -3476,7 +3476,7 @@ export default {
 "Đi qua các lớp cổng tới nhà bia, đọc câu chuyện người Việt đi mở đất phương Nam.": "穿过重重牌楼走向碑亭，细读越南先民开拓南疆的沧桑故事。",
 "Dạo quanh hồ Tịnh Quang lúc sáng sớm hoặc chiều mát, mặc áo dài chụp rất hợp.": "清晨或凉爽的傍晚沿着静光湖散步，穿奥黛来这儿拍照尤其有韵味。",
 "Khuôn viên lớn; chọn buổi sáng sớm.": "园区宽广，建议清晨凉快时前来游览。",
-"Ảnh Văn miếu Trấn Biên": "镇边文庙照片",
+"Văn miếu Trấn Biên mái ngói xanh soi bên hồ nước": "镇边文庙绿瓦屋顶，临着一池碧水",
 "Nhà thờ chính Văn miếu Trấn Biên": "镇边文庙主殿",
 // Cù lao Phố và chùa Đại Giác = Pho Islet & Dai Giac Pagoda
 "Cù lao Phố và chùa Đại Giác": "铺洲与大觉寺",
@@ -3485,7 +3485,7 @@ export default {
 "Đạp xe quanh cù lao, ghé chùa Đại Giác, chùa Ông và đền thờ Nguyễn Hữu Cảnh.": "骑着单车环岛漫游，顺路探访大觉寺、关帝庙（翁庙）与阮有镜祠。",
 "Ngồi uống nước ở một quán ven sông lúc chiều, nhìn sang phía thành phố.": "午后找一家江边小茶座歇歇脚，隔水远眺对岸的城市轮廓。",
 "Biển chỉ dẫn ít; dùng bản đồ.": "岛上指示牌不多，建议打开手机地图导航。",
-"Ảnh Cù lao Phố và chùa Đại Giác": "铺洲与大觉寺照片",
+"Sân chùa Đại Giác rợp bóng cây, dây cờ Phật giáo giăng ngang": "大觉寺树荫满院，挂着一串串佛教旗",
 "Chùa Đại Giác (Biên Hòa)": "边和大觉寺",
 // Khu du lịch Bửu Long = Buu Long Park
 "Khu du lịch Bửu Long": "宝龙风景区",
@@ -3613,5 +3613,5 @@ export default {
 "Ghé chùa Đục và miệng núi lửa Giếng Tiền ở ngay gần đó.": "顺路逛逛就在不远处的独寺（Chùa Đục）和井钱火山口。",
 "Cổng đá đã được xếp hạng di tích quốc gia.": "这座天然石拱门已被列为国家级名胜古迹。",
 "Không trèo lên vòm đá; đá đen quanh chân cổng sắc và trơn.": "切勿攀爬石拱门；拱门脚下的黑色火山岩既锋利又湿滑。",
-"Cổng Tò Vò — Lý Sơn": "托沃石拱门 — 李山岛",
+"Mặt trời lặn lọt giữa vòm đá Cổng Tò Vò ở Lý Sơn": "落日恰好落在李山岛托沃石拱门之间",
 };
