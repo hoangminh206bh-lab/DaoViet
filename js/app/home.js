@@ -325,7 +325,7 @@ function renderHome() {
   wirePanoramas(root);
   renderFest();
   if (fallCleanup) fallCleanup();
-  fallCleanup = mountFall(document.getElementById("dv-hero"));
+  fallCleanup = mountFall(document.getElementById("dv-hero"), true);
   wireCreditsBlock(root, REGIONS.map((r) => r.hero).filter(Boolean));
 
   // Wire Hero Orbital Switcher

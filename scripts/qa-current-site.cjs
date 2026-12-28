@@ -278,6 +278,25 @@ test('Điện thoại: chữ mở đầu không dính mép màn hình', async (p
   }
 }, { viewport: PHONE });
 
+test('Trang trí Noel, Tết có ở mọi trang, tắt được, "Toàn ảnh" không bị che', async (page) => {
+  const shown = (sel) => page.locator(sel).first().isVisible();
+  await open(page, 'index.html', '#dv-hero');
+  for (const kind of ['noel', 'tet']) {
+    if ((await page.evaluate(() => document.documentElement.dataset.fest)) !== kind) await page.click(`.site-header [data-fest-btn="${kind}"]`);
+    assert.equal(await page.locator('.site-header [data-fest-btn][aria-pressed="true"]').count(), 1, 'chỉ một nút được bật');
+    for (const sel of ['.fest-garland', '.fest-scene', '#dv-hero .fest-corner']) assert.ok(await shown(sel), `${kind}: thiếu ${sel}`);
+  }
+  for (const [path, sel] of [['kham-pha.html', '.page-head'], ['vung-dat.html?r=da-lat', '#dv-stage'], ['dia-danh.html?id=xuanhuong', '#dt-hero']]) {
+    await open(page, path, sel);
+    assert.ok(await shown('.fest-garland') && await shown('.fest-scene'), `${path}: thiếu trang trí`);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${path}: tràn ngang`);
+  }
+  await page.click('#dt-fit');
+  assert.equal(await shown('#dt-hero .fest-treo'), false, 'đồ treo còn che ảnh khi xem Toàn ảnh');
+  await page.click('.site-header [data-fest-btn="tet"]');
+  for (const sel of ['.fest-garland', '.fest-scene']) assert.equal(await shown(sel), false, `tắt rồi mà còn ${sel}`);
+});
+
 test('Ghi công ảnh nằm cuối trang, không đè lên ảnh, đủ tác giả và giấy phép', async (page) => {
   for (const [path, author] of [['index.html', 'Steffen Schmitz'], ['vung-dat.html?r=da-lat', 'Nguyên Đoàn'], ['dia-danh.html?id=xuanhuong', 'Duy Nod']]) {
     await open(page, path, '#dv-photo-credits');
@@ -291,7 +310,7 @@ test('Ghi công ảnh nằm cuối trang, không đè lên ảnh, đủ tác gi�
     const block = page.locator('#dv-photo-credits');
     assert.ok((await block.innerText()).includes(author), `${path}: thiếu ${author}`);
     assert.ok(await block.locator('.photo-credits__list a[href*="licens"]').count() > 0, `${path}: thiếu liên kết giấy phép`);
-    assert.ok(await page.evaluate(() => { const b = document.querySelector('#dv-photo-credits').getBoundingClientRect(); return Math.abs(b.bottom - document.querySelector('#dv-footer').getBoundingClientRect().top) < 140; }), `${path}: không nằm cuối trang`);
+    assert.ok(await page.evaluate(() => { const b = document.querySelector('#dv-photo-credits').getBoundingClientRect(); return Math.abs(b.bottom - [...document.querySelectorAll('.fest-scene, #dv-footer')].find((e) => e.offsetHeight).getBoundingClientRect().top) < 140; }), `${path}: không nằm cuối trang`);
   }
 });
 

@@ -585,7 +585,7 @@ export function initShell(opts = {}) {
     }
   });
 
-  initFestive(headerEl);
+  initFestive(headerEl, t);
   renderHeader();
   renderFooter();
   renderDock();

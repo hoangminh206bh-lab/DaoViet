@@ -352,6 +352,8 @@ export const DICT = {
   "fest.tet": ["Tết", "Tet", "春节", "뗏", "テト"],
   "fest.noel.tip": ["Trang trí Noel (bấm lần nữa để tắt)", "Christmas decorations (press again to turn off)", "圣诞装饰（再按一次关闭）", "크리스마스 장식 (다시 누르면 꺼짐)", "クリスマスの飾り（もう一度押すとオフ）"],
   "fest.tet.tip": ["Trang trí Tết (bấm lần nữa để tắt)", "Lunar New Year decorations (press again to turn off)", "春节装饰（再按一次关闭）", "설날 장식 (다시 누르면 꺼짐)", "旧正月の飾り（もう一度押すとオフ）"],
+  "fest.noel.wish": ["Giáng sinh an lành", "Merry Christmas", "圣诞快乐", "메리 크리스마스", "メリークリスマス"],
+  "fest.tet.wish": ["Chúc mừng năm mới", "Happy Lunar New Year", "新春快乐", "새해 복 많이 받으세요", "新年おめでとうございます"],
   "fest.noel.k": ["Mùa Giáng sinh", "Christmas time", "圣诞时节", "크리스마스 시즌", "クリスマスの季節"],
   "fest.noel.title": ["Noel này ghé nhà thờ nào?", "Which church will you visit this Christmas?", "这个圣诞去哪座教堂？", "이번 크리스마스엔 어느 성당에 갈까요?", "今年のクリスマスはどの教会へ？"],
   "fest.tet.k": ["Tết Nguyên đán", "Lunar New Year", "春节", "베트남 설날", "旧正月（テト）"],

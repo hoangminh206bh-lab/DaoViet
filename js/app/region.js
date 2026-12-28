@@ -62,6 +62,7 @@ function renderPage() {
     <section class="stage on-dark" id="dv-stage" aria-roledescription="carousel" aria-label="${esc(regionName(r, lang))}" style="background:${esc(r.theme[0])};">
       <div class="stage__bg" id="st-bg"></div>
       <div class="stage__scrim"></div>
+      <div class="fest-treo" aria-hidden="true"></div>
 
       <div class="stage__topbar">
         <a href="./index.html" class="eyebrow" style="text-decoration:none;color:rgba(255,255,255,.88);min-height:44px;display:inline-flex;align-items:center;">← ${esc(t("nav.home"))}</a>
