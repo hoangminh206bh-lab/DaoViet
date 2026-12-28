@@ -325,6 +325,58 @@
     "ngayNguon": "2026-12"
   },
   {
+    "id": "doi-che-moc-chau",
+    "kieu": "tu-do",
+    "gioMo": null,
+    "gioDong": null,
+    "nghi": null,
+    "ve": 0,
+    "veTreEm": null,
+    "ghiChu": "Áp dụng cho đồi chè Trái Tim.",
+    "nguon": "https://mia.vn/cam-nang-du-lich/vi-vu-check-in-doi-che-trai-tim-moc-chau-day-tho-mong-3802",
+    "trich": "Phí vào tham quan Đồi Chè Trái Tim Mộc Châu hoàn toàn miễn phí.",
+    "ngayNguon": "2026-06"
+  },
+  {
+    "id": "thac-dai-yem",
+    "kieu": "co-cong",
+    "gioMo": null,
+    "gioDong": null,
+    "nghi": null,
+    "ve": 50000,
+    "veTreEm": 0,
+    "ghiChu": "Dưới 1,2m miễn phí. Cầu kính tính riêng.",
+    "nguon": "https://sinhtour.vn/thac-dai-yem/",
+    "trich": "Hiện nay để du lịch đến thác Dải Yếm bạn cần mua vé để vào với điểm du lịch hấp dẫn này giá vé vào cổng của thác Dải Yếm là 50.000 đồng/ người và được miễn phí với trẻ em dưới 1m2\nNgoài ra hiện nay tại khu vực thác Dải Yếm bạn còn được xây dựng thêm cả khu vực cầu kính tình yêu, để tham quan khu vực này bạn cần phải mua vé riêng với mức giá là 100.000 đồng/ người. Đối với trẻ em cao dưới 1m3 có mức giá là 50.000 đồng.",
+    "ngayNguon": "2026-01"
+  },
+  {
+    "id": "rung-thong-ban-ang",
+    "kieu": "co-cong",
+    "gioMo": null,
+    "gioDong": null,
+    "nghi": null,
+    "ve": 30000,
+    "veTreEm": 0,
+    "ghiChu": "Miễn phí cho trẻ dưới 1m.",
+    "nguon": "https://mia.vn/cam-nang-du-lich/du-lich-ban-ang-21842",
+    "trich": "Vé vào cổng khu du lịch: 30.000 VND/người (trẻ em dưới 1 mét được miễn phí)",
+    "ngayNguon": "2026-10"
+  },
+  {
+    "id": "cau-kinh-bach-long",
+    "kieu": "co-cong",
+    "gioMo": null,
+    "gioDong": null,
+    "nghi": null,
+    "ve": 650000,
+    "veTreEm": 350000,
+    "ghiChu": "Thứ 2–5 ngoài lễ 550.000đ. Trẻ 1–1,4m. Dưới 1m miễn phí.",
+    "nguon": "https://mocchauisland.com/vi/detail/bang-gia-dich-vu-moc-chau-island-n189",
+    "trich": "[https://mocchauisland.com/upload/photos/shares/67c12ea5d5a2f.png] Vé Cầu Kính Bạch Long\nƯu đãi từ Thứ 2 - Thứ 5 (trừ các Ngày Lễ)\nThứ 6, Thứ 7, Chủ Nhật & Ngày Lễ\nNgười lớn\nAdult\n550.000đ\n650.000đ\nTrẻ em\nTrẻ cao từ 1m đến 1,4 m\n350.000đ\n350.000đ\nTrẻ em dưới 1m\nMiễn Phí",
+    "ngayNguon": null
+  },
+  {
     "id": "dong-thien-duong",
     "kieu": "co-cong",
     "gioMo": "07:00",
