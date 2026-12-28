@@ -521,7 +521,6 @@ export function initShell(opts = {}) {
         </nav>
         <nav class="site-footer__nav" aria-label="${esc(t("foot.about"))}">
           <a href="./lienhe.html">${esc(t("nav.contact"))}</a>
-          <a href="./international.html">${esc(t("nav.intl"))}</a>
           <a href="./ghi-cong.html">${esc(t("nav.credits"))}</a>
         </nav>
       </div>

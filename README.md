@@ -27,7 +27,6 @@ Website khám phá du lịch Việt Nam kết hợp trải nghiệm thị giác 
 | `nhat-ky.html` | Nhật ký du lịch cá nhân lưu cục bộ |
 | `ghi-cong.html` | Trang nguồn dữ liệu và danh sách đầy đủ tác giả, giấy phép hình ảnh |
 | `lienhe.html` | Trang liên hệ gửi góp ý / phản hồi |
-| `international.html` | Cẩm nang cho khách quốc tế |
 
 ## Chạy trực tiếp trên máy cá nhân
 

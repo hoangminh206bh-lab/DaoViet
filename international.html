@@ -1,41 +1,26 @@
 <!doctype html>
-<html lang="en">
+<html lang="vi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dạo Việt — International visitor guide</title>
-  <meta name="description" content="Dạo Việt international visitor guide to Vietnam's destinations in 5 languages: Vietnamese, English, Chinese, Korean and Japanese." />
-  <meta name="theme-color" content="#f4efe6" />
-  <link rel="icon" href="./images/brand/favicon.svg" type="image/svg+xml" />
-  <link rel="icon" href="./images/brand/favicon-32.png" type="image/png" sizes="32x32" />
-  <link rel="apple-touch-icon" href="./images/brand/apple-touch-icon.png" />
-  <link rel="manifest" href="./site.webmanifest" />
-  <link rel="canonical" href="https://hoangminh206bh-lab.github.io/DaoViet/international.html" />
-  <meta property="og:site_name" content="Dạo Việt" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Dạo Việt — International visitor guide" />
-  <meta property="og:description" content="Dạo Việt international visitor guide to Vietnam's destinations in 5 languages." />
-  <meta property="og:url" content="https://hoangminh206bh-lab.github.io/DaoViet/international.html" />
-  <meta property="og:image" content="https://hoangminh206bh-lab.github.io/DaoViet/images/final/dalat-mist-region.webp" />
-  <meta property="og:image:alt" content="Da Lat pine forest in the mist" />
-  <meta property="og:locale" content="vi_VN" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Dạo Việt — International visitor guide" />
-  <meta name="twitter:description" content="Dạo Việt international visitor guide to Vietnam's destinations in 5 languages." />
-  <meta name="twitter:image" content="https://hoangminh206bh-lab.github.io/DaoViet/images/final/dalat-mist-region.webp" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./css/cinematic.css" />
-  <script defer src="./data/international-guide.js?v=20261221-3d1"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Dạo Việt — Chuyển đến trang mới</title>
+  <meta name="robots" content="noindex">
+  <script>
+    // Trang quốc tế đã gộp vào trang chính (đủ 5 ngôn ngữ); đưa link cũ về đúng địa danh, vùng hoặc trang tương ứng
+    (function () {
+      var q = new URLSearchParams(location.search), out = new URLSearchParams();
+      var place = q.get("place"), region = q.get("region"), view = q.get("view"), page = "index.html";
+      if (q.get("lang")) out.set("lang", q.get("lang"));
+      if (place) { page = "dia-danh.html"; out.set("id", place); }
+      else if (region) { page = "vung-dat.html"; out.set("r", region === "dalat" ? "da-lat" : region); }
+      else if (view === "coastal") { page = "vung-dat.html"; out.set("r", "vung-tau"); }
+      else if (view === "favorites") page = "yeu-thich.html";
+      else if (view === "planner") page = "chuyen-di.html";
+      else if (view === "contact") page = "lienhe.html";
+      var qs = out.toString();
+      location.replace("./" + page + (qs ? "?" + qs : ""));
+    })();
+  </script>
 </head>
-<body>
-  <a href="#main" class="skip-link">Skip to content</a>
-  <main id="main" tabindex="-1">
-    <div id="intl-root">
-      <noscript><div class="wrap" style="padding:96px 20px;"><h1>Dạo Việt</h1><p>This interactive guide needs JavaScript. <a href="./index.html">Open Dạo Việt</a>.</p></div></noscript>
-    </div>
-  </main>
-  <script type="module" src="./js/app/international.js"></script>
-</body>
+<body><main><h1>Liên kết đã chuyển đến Dạo Việt mới</h1><p><a href="./index.html">Tiếp tục khám phá Dạo Việt</a></p></main></body>
 </html>

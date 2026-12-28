@@ -27,11 +27,11 @@ const write = (p, s) => { mkdirSync(dirname(join(OUT, p)), { recursive: true });
 const copy = (p) => { mkdirSync(dirname(join(OUT, p)), { recursive: true }); cpSync(join(ROOT, p), join(OUT, p), { recursive: true }); };
 
 const PAGES = ["index", "kham-pha", "vung-dat", "dia-danh", "ban-do", "chuyen-di", "yeu-thich", "nhat-ky",
-  "international", "ghi-cong", "lienhe"];
+  "ghi-cong", "lienhe"];
 
 /* Mã nguồn và dữ liệu */
 ["css/cinematic.css", "css/festive.css", "js/app", "js/lienhe.js", "libs", "data/index.json", "data/regions.json", "data/regions-en.json",
-  "data/legacy-groups.json", "data/credits.json", "data/places", "data/international-guide.js"].forEach(copy);
+  "data/legacy-groups.json", "data/credits.json", "data/places"].forEach(copy);
 
 /* Trang: thay thẻ module bằng khoi-dong.js, tách đoạn mã nằm trong lienhe.html ra tệp riêng */
 const modules = {};
@@ -84,7 +84,7 @@ write("js/mo-truc-tiep/du-lieu.js", `/* Dữ liệu trong thư mục data/, gộ
 `);
 
 /* Ảnh: đúng những tệp có mặt trên trang */
-const code = ["css/cinematic.css", "css/festive.css", "data/international-guide.js", "js/lienhe.js", ...readdirSync(join(ROOT, "js/app")).map((f) => `js/app/${f}`), ...PAGES.map((p) => `${p}.html`)].map(read).join("\n");
+const code = ["css/cinematic.css", "css/festive.css", "js/lienhe.js", ...readdirSync(join(ROOT, "js/app")).map((f) => `js/app/${f}`), ...PAGES.map((p) => `${p}.html`)].map(read).join("\n");
 const images = new Set(code.match(/(?:images|img)\/[A-Za-z0-9_./-]+\.(?:webp|avif|svg|png|jpe?g)/g));
 readdirSync(join(ROOT, "img/fest")).forEach((f) => images.add(`img/fest/${f}`));
 for (const f of readdirSync(join(ROOT, "data/places"))) {
@@ -118,7 +118,6 @@ ban-do.html               Bản đồ
 chuyen-di.html            Lên lịch trình
 yeu-thich.html            Nơi đã lưu
 nhat-ky.html              Nhật ký chuyến đi
-international.html        Hướng dẫn cho khách quốc tế
 ghi-cong.html             Nguồn ảnh và giấy phép
 
 CÁC THƯ MỤC

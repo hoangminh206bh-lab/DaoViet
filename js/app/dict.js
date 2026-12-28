@@ -341,7 +341,6 @@ export const DICT = {
   "dock.done": ["Đã thêm {a}, bỏ qua {s} trùng", "Added {a}, skipped {s} already there", "已添加 {a}，跳过 {s} 重复项", "{a}개 추가, 중복 {s}개 건너뜀", "{a} 件追加、重複 {s} 件をスキップ"],
   "confirm.yes": ["Xác nhận", "Confirm", "确认", "확인", "確認"],
   "nav.contact": ["Liên hệ", "Contact", "联系我们", "문의하기", "お問い合わせ"],
-  "nav.intl": ["Hướng dẫn quốc tế", "International guide", "国际指南", "해외 여행 안내", "海外ガイド"],
 
   // bổ sung trải nghiệm điện ảnh & tùy chọn chuyển động
   "motion.reduce": ["Giảm chuyển động", "Reduce motion", "减少动画", "모션 줄이기", "動きを減らす"],
