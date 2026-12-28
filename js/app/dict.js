@@ -57,7 +57,7 @@ export const DICT = {
   "macro.trung": ["Miền Trung – Tây Nguyên", "Central Vietnam & Highlands", "中部与西原", "중부·중부 고원", "中部・中部高原"],
   "macro.tay": ["Miền Tây", "Mekong Delta", "湄公河三角洲", "메콩 델타", "メコンデルタ"],
   "macro.nam": ["Miền Nam", "South", "南部", "남부", "南部"],
-  "macro.all": ["Miền", "Macro-region", "大区", "권역", "エリア"],
+  "macro.all": ["Miền", "Part of Vietnam", "大区", "권역", "エリア"],
   // sở thích
   "int.thien-nhien": ["Thiên nhiên", "Nature", "自然", "자연", "自然"],
   "int.chup-anh": ["Chụp ảnh", "Photography", "摄影", "사진", "写真"],

@@ -76,7 +76,8 @@ for (const fest of ['noel', 'tet']) {
         return n / (d.length / 4);
       };
       let onText = 0, free = 0;
-      for (let i = 0; i < 20; i++) {
+      // Đo 9 giây: đo ngắn hơn thì vài cánh hoa bay ngang đúng lúc cũng đủ làm lệch kết quả.
+      for (let i = 0; i < 45; i++) {
         await new Promise((r) => setTimeout(r, 200));
         onText += boxes.reduce((n, b) => n + ink(b), 0) / boxes.length;
         free += ink({ left: innerWidth * .5, top: innerHeight * .2, width: innerWidth * .3, height: innerHeight * .75 });
