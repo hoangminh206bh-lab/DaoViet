@@ -81,7 +81,7 @@ const PHOTO_FOCUS = {
   "ho-hoan-kiem": .47, "xuanhuong": .45, "doi-che-moc-chau-1": .7, "dong-phong-nha": .42, "chua-tran-quoc": .37, "lang-gom-thanh-ha": .6, "tam-coc-bich-dong": .58, "lamvien": .33, "ban-lac": .3, "hon-mun": .58, "chua-bai-dinh": .58, "toan-canh-phan-thiet": .46, "vuon-quoc-gia-cat-ba": .56, "thap-ba-ponagar": .62,
   "chua-thien-mu": .37, "hang-son-doong": .6, "cho-ben-thanh": .7, "bai-bien-co-thach": .7, "co-do-hoa-lu": .4, "nha-tho-nui-nha-trang": .38, "vuon-quoc-gia-con-dao": .44, "vuon-quoc-gia-cat-tien": .45, "mui-ne": .62,
   "deo-hai-van": .17, "ho-thang-hen": .57, "bao-tang-tra-long-dinh": .69,
-  "ganh-da-dia": .3, "thac-dray-nur": .33, "nui-ba-den": .46, "ruong-bac-thang-mu-cang-chai": .6, "hai-dang-ke-ga": .66, "landmark-81": .66, "bai-truoc": .58,
+  "ganh-da-dia": .3, "thac-dray-nur": .33, "nui-ba-den": .46, "ruong-bac-thang-mu-cang-chai": .6, "hai-dang-ke-ga": .66, "landmark-81": .66,
   "con-phung": .34, "bai-sao": .42, "hon-bay-canh": .62, "cong-to-vo": .41, "lang-chai-cai-beo": .58,
   "yen-tu": .34, "dinh": .36,
   "hang-toi": .57, "dia-dao-cu-chi": .4, "lang-nghe-keo-dua": .55, "ghenh-rang-tien-sa": .7, "bao-tang-cham": .52,
@@ -89,7 +89,9 @@ const PHOTO_FOCUS = {
   "lang-co": .36, "lang-rau-tra-que": .36, "ban-pom-coong": .36, "ho-may-park": .57, "hon-chong": .44, "hon-rom": 0.08, "cu-lao-cham": 0.12, "aqua-adventure": 0.34
 };
 /** Ảnh đứng: điểm nhấn theo chiều dọc (0 = mép trên) để khung ngang không cắt mất phần chính. Không ghi thì giữ mức chung. */
-const PHOTO_FOCUS_Y = { "lang-gom-thanh-ha": .4, "eo-gio": .46, "nui-sam": .45, "la-pan-tan": .42, "dao-ly-son": .5,
+const PHOTO_FOCUS_Y = { "caudat": 1, "bien-my-khe": 1, "nhathotho": .17, "cho-xom-luoi": 1, "hai-dang-vung-tau": .02, "cot-moc-km0-ha-giang": .05, "thap-doi-quy-nhon": .1, "thap-banh-it": .1, "my-son": .15, "chua-long-son": .1,
+  "lang-bac": 0, "thap-nhan": .1, "thap-po-sah-inu": .06, "lang-khai-dinh": .06, "cau-rong": .92, "bai-sau": .8, "bai-truoc": .7,
+  "lang-gom-thanh-ha": .3, "eo-gio": .46, "nui-sam": .45, "la-pan-tan": .42, "dao-ly-son": .5,
   "nha-tho-lon-ha-noi": .3, "lang-chai-mui-ne": .78, "langbiang": .66, "ga": .56, "cot-co-lung-cu": .34, "hon-ba": .64, "deo-khau-pha": .56, "hoang-thanh-thang-long": .36, "ghenh-rang-tien-sa": .04,
   "nha-tho-da-phat-diem": 0, "bao-tang-dak-lak": .8, "ho-tri-an": .9, "ho-than-tho": .1, "vien-hai-duong-hoc": 0, "vuon-quoc-gia-phu-quoc": .55, "dinh-cau-cho-dem": .7, "thich-ca-phat-dai": .3, "nha-tho-con-ga": 0.5, "nha-tho-tan-dinh": 0.62
 };
