@@ -1,0 +1,1 @@
+- `dam-thi-tuong` — Chưa tìm được ảnh mở có nguồn xác nhận đúng Đầm Thị Tường (đầm Bà Tường), Cà Mau trên Commons, Flickr, Pexels và Unsplash. Bài [minh họa](https://bangoaihomestay.vn/blog/dam-thi-tuong-ca-mau.html) dùng ảnh sông Mê Kông và Bến Tre. Đã nộp hai ảnh `hon-da-bac` theo danh sách dự phòng.
