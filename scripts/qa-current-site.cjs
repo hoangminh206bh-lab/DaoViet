@@ -811,6 +811,21 @@ for (const [lang, htmlLang, scriptRe] of [
   });
 }
 
+test('Đầu lịch trình không cắt mất nút khi chữ dài', async (page) => {
+  for (const [w, q] of [[900, 'lang=vi&r=phan-thiet&d=4'], [1366, 'lang=vi&r=phan-thiet&d=4'], [1366, 'lang=ja&r=phan-thiet&d=4'], [1024, 'lang=en&c=xuyen-viet']]) {
+    await page.setViewportSize({ width: w, height: 768 });
+    await open(page, `chuyen-di.html?${q}`, '#it-print');
+    const cut = await page.evaluate(() => {
+      const box = document.querySelector('.it-top').getBoundingClientRect();
+      return [...document.querySelectorAll('.it-top .btn, .it-top p')].filter((e) => {
+        const r = e.getBoundingClientRect();
+        return r.height && (r.bottom > box.bottom + 1 || r.right > box.right + 1);
+      }).length;
+    });
+    assert.equal(cut, 0, `Bị cắt ở ${w}px, ${q}`);
+  }
+});
+
 (async () => {
   const browser = await chromium.launch();
   let failed = 0;
