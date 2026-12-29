@@ -1053,9 +1053,6 @@ html[lang="ko"] body { word-break: keep-all; overflow-wrap: break-word; }
   pointer-events: none;
   text-shadow: 0 0 2px #fff, 0 0 3px #fff, 0 0 5px #fff;
 }
-/* Nền địa hình vốn xám: thêm chút nắng cho đất liền, biển vẫn xanh */
-.map-terrain { filter: sepia(.24) saturate(1.5) hue-rotate(12deg); }
-.map-street { filter: saturate(.6) brightness(1.06); }
 /* Lớp tô nổi Việt Nam nằm trong khung rộng 0 của Leaflet, nên bỏ giới hạn chiều rộng chung của svg */
 .leaflet-nuoc-pane svg { max-width: none !important; max-height: none !important; }
 .map-bubble { display: grid; place-items: center; cursor: pointer; }

@@ -73,7 +73,7 @@ function renderPage() {
           <li>${esc(t("cr.d1"))} <strong>Dạo Việt</strong>.</li>
           <li>${esc(t("cr.d2", { p: PLACES.length }))}</li>
           <li>${esc(t("cr.d3"))} ${SITES.map(([name, url]) => `<a href="${url}" target="_blank" rel="noreferrer">${name}</a>`).join(", ")}.</li>
-          <li>${esc(t("cr.d4"))} <a href="https://www.esri.com/" target="_blank" rel="noreferrer">Esri</a> (World Terrain / World Street Map) + <a href="https://leafletjs.com/" target="_blank" rel="noreferrer">Leaflet</a>.</li>
+          <li>${esc(t("cr.d4"))} <a href="https://www.naturalearthdata.com/" target="_blank" rel="noreferrer">Natural Earth</a>, <a href="https://openfreemap.org/" target="_blank" rel="noreferrer">OpenFreeMap</a> <a href="https://www.openmaptiles.org/" target="_blank" rel="noreferrer">© OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a>, <a href="https://leafletjs.com/" target="_blank" rel="noreferrer">Leaflet</a>.</li>
           <li>${esc(t("cr.d5"))}</li>
           <li><strong>${esc(t("cr.coords"))}:</strong> ${esc(t("cr.coords.d"))}</li>
         </ul>

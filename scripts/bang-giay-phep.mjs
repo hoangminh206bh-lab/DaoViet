@@ -84,7 +84,9 @@ ${Object.entries(LOOK).map(([reason, list]) => `\n- **${reason}**: ${list.split(
 | Biểu tượng Dạo Việt | \`images/brand/favicon*\`, \`icon-512.png\`, \`apple-touch-icon.png\` | Làm trong dự án, 20/12/2026 | Của dự án |
 | Ảnh hiện khi gửi link | \`images/brand/chia-se.jpg\` | Cắt từ \`h/ruong-bac-thang-mu-cang-chai.webp\`, ảnh của Hoach Le Dinh | Unsplash License |
 | Đường biên tô màu trên bản đồ | \`js/app/bien-gioi.js\` | [Natural Earth](https://www.naturalearthdata.com/), qua gói world-atlas, đã sửa phần Hoàng Sa, Trường Sa | Phạm vi công cộng |
-| Hình nền bản đồ | tải từ mạng | Esri World Terrain, World Street Map | Xem mục bản đồ trong \`VIEC-CON-LAI.md\` |
+| Nền bản đồ nhìn xa (320 ô ảnh) | \`img/ban-do/\` | [Natural Earth II, bản 1:10 triệu](https://www.naturalearthdata.com/downloads/10m-raster-data/), cắt nhỏ và tô lại màu 29/12/2026 | Phạm vi công cộng ([điều khoản](https://www.naturalearthdata.com/about/terms-of-use/)) |
+| Nền bản đồ đường phố khi phóng gần | tải từ mạng | [OpenFreeMap](https://openfreemap.org/), dữ liệu OpenStreetMap | Miễn phí, cho dùng thương mại, phải ghi nguồn ở góc bản đồ ([điều khoản](https://openfreemap.org/tos/), đọc 29/12/2026); dữ liệu OpenStreetMap theo ODbL |
+| Thư viện vẽ đường phố protomaps-leaflet 5.1.0 | \`libs/protomaps-leaflet/\` | [Protomaps](https://github.com/protomaps/protomaps-leaflet) | BSD 3-Clause, có tệp giấy phép kèm theo |
 | Thư viện bản đồ Leaflet 1.9.4 | \`libs/leaflet/\` | [leafletjs.com](https://leafletjs.com/) | BSD 2-Clause |
 | Thư viện gửi thư EmailJS 5.0.3 | \`libs/emailjs-browser-5.0.3.min.js\` | EmailJS | BSD 3-Clause, có tệp giấy phép kèm theo |
 | Phông Be Vietnam Pro, Newsreader | tải từ Google Fonts | Google Fonts | SIL Open Font License |

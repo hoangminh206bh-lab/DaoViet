@@ -87,6 +87,7 @@ write("js/mo-truc-tiep/du-lieu.js", `/* Dữ liệu trong thư mục data/, gộ
 const code = ["css/cinematic.css", "css/festive.css", "js/lienhe.js", ...readdirSync(join(ROOT, "js/app")).map((f) => `js/app/${f}`), ...PAGES.map((p) => `${p}.html`)].map(read).join("\n");
 const images = new Set(code.match(/(?:images|img)\/[A-Za-z0-9_./-]+\.(?:webp|avif|svg|png|jpe?g)/g));
 readdirSync(join(ROOT, "img/fest")).forEach((f) => images.add(`img/fest/${f}`));
+readdirSync(join(ROOT, "img/ban-do"), { recursive: true }).filter((f) => f.endsWith(".webp")).forEach((f) => images.add(`img/ban-do/${f}`));
 for (const f of readdirSync(join(ROOT, "data/places"))) {
   const p = JSON.parse(read(`data/places/${f}`));
   images.add(`img/t/${p.id}.webp`);

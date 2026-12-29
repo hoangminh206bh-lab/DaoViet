@@ -9,7 +9,7 @@ Tệp này do `scripts/bang-giay-phep.mjs` tạo ra từ `data/credits.json`. Đ
 - Ảnh có giấy phép cấm dùng thương mại (NC) hoặc cấm sửa (ND): **0**.
 - Video và nhạc trên web: **không có**.
 - Ảnh cần tự xem lại trước khi nộp đơn: **54** (cột "Cần xem").
-- Ảnh chưa có link giấy phép riêng: **13** (`g/nha-tho-da-phat-diem-1.webp`, `g/ban-lac-1.webp`, `g/bao-tang-cham-1.webp`, `g/ho-lak-1.webp`, `h/rung-ngap-man-can-gio.webp`, `h/lang-chai-ham-ninh.webp`, `h/mieu-ba-phi-yen.webp`, `h/ho-dau-tieng.webp`, `h/vien-hai-duong-hoc.webp`, `g/phja-oac-2.webp`, `g/vuon-quoc-gia-bach-ma-1.webp`, `h/lang-thoai-ngoc-hau.webp`, `h/nha-co-binh-thuy.webp`). Trang nguồn ghi là phạm vi công cộng.
+- Ảnh chưa có link giấy phép riêng: **8** (`h/lang-chai-ham-ninh.webp`, `h/mieu-ba-phi-yen.webp`, `h/ho-dau-tieng.webp`, `h/vien-hai-duong-hoc.webp`, `g/phja-oac-2.webp`, `g/vuon-quoc-gia-bach-ma-1.webp`, `h/lang-thoai-ngoc-hau.webp`, `h/nha-co-binh-thuy.webp`). Trang nguồn ghi là phạm vi công cộng.
 
 | Giấy phép | Số ảnh | Dùng thương mại |
 |---|---:|---|
@@ -41,7 +41,9 @@ Trong 54 ảnh đó, 9 ảnh có sẵn ảnh khác của cùng nơi để thay, 
 | Biểu tượng Dạo Việt | `images/brand/favicon*`, `icon-512.png`, `apple-touch-icon.png` | Làm trong dự án, 20/12/2026 | Của dự án |
 | Ảnh hiện khi gửi link | `images/brand/chia-se.jpg` | Cắt từ `h/ruong-bac-thang-mu-cang-chai.webp`, ảnh của Hoach Le Dinh | Unsplash License |
 | Đường biên tô màu trên bản đồ | `js/app/bien-gioi.js` | [Natural Earth](https://www.naturalearthdata.com/), qua gói world-atlas, đã sửa phần Hoàng Sa, Trường Sa | Phạm vi công cộng |
-| Hình nền bản đồ | tải từ mạng | Esri World Terrain, World Street Map | Xem mục bản đồ trong `VIEC-CON-LAI.md` |
+| Nền bản đồ nhìn xa (320 ô ảnh) | `img/ban-do/` | [Natural Earth II, bản 1:10 triệu](https://www.naturalearthdata.com/downloads/10m-raster-data/), cắt nhỏ và tô lại màu 29/12/2026 | Phạm vi công cộng ([điều khoản](https://www.naturalearthdata.com/about/terms-of-use/)) |
+| Nền bản đồ đường phố khi phóng gần | tải từ mạng | [OpenFreeMap](https://openfreemap.org/), dữ liệu OpenStreetMap | Miễn phí, cho dùng thương mại, phải ghi nguồn ở góc bản đồ ([điều khoản](https://openfreemap.org/tos/), đọc 29/12/2026); dữ liệu OpenStreetMap theo ODbL |
+| Thư viện vẽ đường phố protomaps-leaflet 5.1.0 | `libs/protomaps-leaflet/` | [Protomaps](https://github.com/protomaps/protomaps-leaflet) | BSD 3-Clause, có tệp giấy phép kèm theo |
 | Thư viện bản đồ Leaflet 1.9.4 | `libs/leaflet/` | [leafletjs.com](https://leafletjs.com/) | BSD 2-Clause |
 | Thư viện gửi thư EmailJS 5.0.3 | `libs/emailjs-browser-5.0.3.min.js` | EmailJS | BSD 3-Clause, có tệp giấy phép kèm theo |
 | Phông Be Vietnam Pro, Newsreader | tải từ Google Fonts | Google Fonts | SIL Open Font License |
@@ -68,7 +70,7 @@ Cột cuối: ảnh khác của cùng nơi đó đang có sẵn trên web và kh
 | `h/con-tan-phong.webp` | Cồn Tân Phong | trungydang | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | [mở](https://commons.wikimedia.org/wiki/File:T%C3%A2n_Phong,_Cai_L%E1%BA%ADy,_Ti%E1%BB%81n_Giang,_Vietnam_-_panoramio_%287%29.jpg) |  |  |
 | `h/lang-nghe-keo-dua.webp` | Làng nghề kẹo dừa Bến Tre | nakashi | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [mở](https://www.flickr.com/photos/nakashi/53855972030/) |  |  |
 | `h/san-chim-vam-ho.webp` | Sân chim Vàm Hồ | TUIBAJAVE | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [mở](https://vi.wikipedia.org/wiki/T%E1%BA%ADp_tin:R%E1%BB%ABng_ph%C3%B2ng_h%E1%BB%99_V%C3%A0m_H%E1%BB%93_%281%29.jpg) |  |  |
-| `g/ho-lak-1.webp` | Hồ Lắk | Daaé | Public domain | [mở](https://commons.wikimedia.org/wiki/File:H%E1%BB%93_L%E1%BA%AFk.JPG) |  |  |
+| `g/ho-lak-1.webp` | Hồ Lắk | Daaé | [Public domain](https://commons.wikimedia.org/wiki/Template:PD-self) | [mở](https://commons.wikimedia.org/wiki/File:H%E1%BB%93_L%E1%BA%AFk.JPG) |  |  |
 | `g/thac-dray-nur-1.webp` | Thác Dray Nur và Dray Sáp | Quang Nguyen Vinh | [Pexels License](https://www.pexels.com/license/) | [mở](https://www.pexels.com/photo/the-dray-nur-waterfall-view-from-above-6872688/) |  |  |
 | `h/bao-tang-dak-lak.webp` | Bảo tàng Đắk Lắk | Zero Vo | [Unsplash License](https://unsplash.com/license) | [mở](https://unsplash.com/photos/a-large-white-building-sitting-on-top-of-a-lush-green-field-2Re3EYuISOc) | Chụp cận công trình hoặc tượng thời nay | chưa có |
 | `h/bao-tang-the-gioi-ca-phe.webp` | Bảo tàng Thế giới Cà phê | Phúc Phạm | [Pexels License](https://www.pexels.com/license/) | [mở](https://www.pexels.com/photo/white-modern-building-on-green-grass-field-3682255/) | Chụp cận công trình hoặc tượng thời nay | chưa có |
@@ -164,7 +166,7 @@ Cột cuối: ảnh khác của cùng nơi đó đang có sẵn trên web và kh
 | `h/tuyenlam.webp` | Hồ Tuyền Lâm | Nguyên Đoàn | [Pexels License](https://www.pexels.com/license/) | [mở](https://www.pexels.com/vi-vn/anh/c-nh-d-p-c-a-h-tuy-n-lam-vi-t-nam-32457295/) |  |  |
 | `h/vuonhoa.webp` | Vườn hoa thành phố Đà Lạt | hector garcia | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [mở](https://commons.wikimedia.org/wiki/File:Da_Lat_Flower_Park_1.jpg) |  |  |
 | `h/xuanhuong.webp` | Hồ Xuân Hương | Kanazawarui | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | [mở](https://commons.wikimedia.org/wiki/File:H%E1%BB%93_Xu%C3%A2n_H%C6%B0%C6%A1ng.jpg) |  |  |
-| `g/bao-tang-cham-1.webp` | Bảo tàng Điêu khắc Chăm | Unknown author | Public domain | [mở](https://commons.wikimedia.org/wiki/File:Ecole_Francaise_dExtreme_Orient_Section_des_Antiquites_Chames_en_Tourane..jpg) |  |  |
+| `g/bao-tang-cham-1.webp` | Bảo tàng Điêu khắc Chăm | Unknown author | [Public domain](https://commons.wikimedia.org/wiki/Template:PD-Vietnam) | [mở](https://commons.wikimedia.org/wiki/File:Ecole_Francaise_dExtreme_Orient_Section_des_Antiquites_Chames_en_Tourane..jpg) |  |  |
 | `g/cau-rong-1.webp` | Cầu Rồng | Robert Montgomery | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [mở](https://www.flickr.com/photos/rmonty119/53731540810/) | Chụp cận công trình hoặc tượng thời nay | chưa có |
 | `h/ba-na-hills.webp` | Bà Nà Hills và Cầu Vàng | Deerpeter / Stadsfotos.nl | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [mở](https://commons.wikimedia.org/wiki/File:Golden_Bridge_Vietnam.jpg) | Chụp cận công trình hoặc tượng thời nay | chưa có |
 | `h/ban-dao-son-tra.webp` | Bán đảo Sơn Trà | Mustang Joe | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | [mở](https://www.flickr.com/photos/mustangjoe/54161781835/) | Chụp cận công trình hoặc tượng thời nay | chưa có |
@@ -258,7 +260,7 @@ Cột cuối: ảnh khác của cùng nơi đó đang có sẵn trên web và kh
 | `h/vuon-quoc-gia-bach-ma.webp` | Vườn quốc gia Bạch Mã | Andre Hospers | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [mở](https://commons.wikimedia.org/wiki/File:Bach_Ma_Natinal_Park_Franse_villa.jpg) |  |  |
 | `h/cong-to-vo.webp` | Cổng Tò Vò | Thuy-van.Kieu | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [mở](https://commons.wikimedia.org/wiki/File:Anh8-5.jpg) |  |  |
 | `h/dao-ly-son.webp` | Đảo Lý Sơn (đảo Lớn) | Vietnam Photographer | [Pexels License](https://www.pexels.com/license/) | [mở](https://www.pexels.com/photo/back-view-of-a-man-sitting-on-a-hill-overlooking-the-sea-25566871/) |  |  |
-| `g/ban-lac-1.webp` | Bản Lác | Viethavvh at vi.wikipedia | Public domain | [mở](https://commons.wikimedia.org/wiki/File:M%C3%BAa_qu%E1%BA%A1t.jpg) | Thấy rõ mặt người | `h/ban-lac.webp` |
+| `g/ban-lac-1.webp` | Bản Lác | Viethavvh at vi.wikipedia | [Public domain](https://commons.wikimedia.org/wiki/Template:PD-user) | [mở](https://commons.wikimedia.org/wiki/File:M%C3%BAa_qu%E1%BA%A1t.jpg) | Thấy rõ mặt người | `h/ban-lac.webp` |
 | `g/ban-pom-coong-1.webp` | Bản Pom Coong | Shyamal | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [mở](https://commons.wikimedia.org/wiki/File:Mai_Chau_rice_field.jpg) |  |  |
 | `h/ban-lac.webp` | Bản Lác | Wietse Jongsma | [Unsplash License](https://unsplash.com/license) | [mở](https://unsplash.com/photos/farmers-harvest-rice-by-a-tranquil-river-Gg0HBGW0yr0) |  |  |
 | `h/ban-pom-coong.webp` | Bản Pom Coong | Motbit | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [mở](https://commons.wikimedia.org/wiki/File:C%C3%A1nh_%C4%91%E1%BB%93ng_b%E1%BA%A3n_L%C3%A1c.jpg) |  |  |
@@ -294,7 +296,7 @@ Cột cuối: ảnh khác của cùng nơi đó đang có sẵn trên web và kh
 | `h/vien-hai-duong-hoc.webp` | Viện Hải dương học Nha Trang | Phương Huy | Public domain | [mở](https://commons.wikimedia.org/wiki/File:Vi%E1%BB%87n_H%E1%BA%A3i_d%C6%B0%C6%A1ng_h%E1%BB%8Dc_-_B%E1%BA%A3o_t%C3%A0ng_H%E1%BA%A3i_d%C6%B0%C6%A1ng_h%E1%BB%8Dc.jpg) |  |  |
 | `h/vinwonders-nha-trang.webp` | VinWonders Nha Trang | Nam Phong Bùi | [Pexels License](https://www.pexels.com/license/) | [mở](https://www.pexels.com/photo/vinpearl-resort-nha-trang-in-vietnam-20316070/) | Chụp cận công trình hoặc tượng thời nay | chưa có |
 | `g/co-do-hoa-lu-1.webp` | Cố đô Hoa Lư | Jakub Hałun | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [mở](https://commons.wikimedia.org/wiki/File:Temple_of_Emperor_Le_Dai_Hanh,_Hoa_L%C6%B0,_Ninh_B%C3%ACnh,_Vietnam,_20240203_1525_5704.jpg) |  |  |
-| `g/nha-tho-da-phat-diem-1.webp` | Nhà thờ đá Phát Diệm | Unknown | Public domain | [mở](https://commons.wikimedia.org/wiki/File:Ph%C3%A1t_Di%E1%BB%87m_Cathedral,_1920s.jpg) |  |  |
+| `g/nha-tho-da-phat-diem-1.webp` | Nhà thờ đá Phát Diệm | Unknown | [Public domain](https://commons.wikimedia.org/wiki/Template:PD-Vietnam) | [mở](https://commons.wikimedia.org/wiki/File:Ph%C3%A1t_Di%E1%BB%87m_Cathedral,_1920s.jpg) |  |  |
 | `h/chua-bai-dinh.webp` | Chùa Bái Đính | Braven Nguyen | [Pexels License](https://www.pexels.com/license/) | [mở](https://www.pexels.com/photo/bai-dinh-temple-in-vietnam-14281265/) | Chụp cận công trình hoặc tượng thời nay | chưa có |
 | `h/co-do-hoa-lu.webp` | Cố đô Hoa Lư | Anass Sedrati | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [mở](https://commons.wikimedia.org/wiki/File:Gate_at_Hoa_Lu_-_Vietnam_-_August_2023.jpg) |  |  |
 | `h/hang-mua.webp` | Hang Múa | lumoplank | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) | [mở](https://commons.wikimedia.org/wiki/File:Ninh_Binh_-_NinhBinh1648.jpg) |  |  |
@@ -387,7 +389,7 @@ Cột cuối: ảnh khác của cùng nơi đó đang có sẵn trên web và kh
 | `h/nha-tho-duc-ba.webp` | Nhà thờ Đức Bà Sài Gòn | Allan Henderson | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) | [mở](https://commons.wikimedia.org/wiki/File:Saigon_Notre-Dame_Cathedral.jpg) |  |  |
 | `h/nha-tho-tan-dinh.webp` | Nhà thờ Tân Định | Huy Nguyễn | [Pexels License](https://www.pexels.com/license/) | [mở](https://www.pexels.com/photo/iconic-pink-church-in-ho-chi-minh-city-vietnam-31622146/) |  |  |
 | `h/pho-di-bo-nguyen-hue.webp` | Phố đi bộ Nguyễn Huệ | Steffen Schmitz | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [mở](https://commons.wikimedia.org/wiki/File:Ho_Chi_Minh_City,_Nguyen_Hue_Street,_2020-01_CN-03.jpg) | Chụp cận công trình hoặc tượng thời nay | chưa có |
-| `h/rung-ngap-man-can-gio.webp` | Rừng ngập mặn Cần Giờ | Genghiskhanviet | Public domain | [mở](https://commons.wikimedia.org/wiki/File:CangioBioReserve.JPG) |  |  |
+| `h/rung-ngap-man-can-gio.webp` | Rừng ngập mặn Cần Giờ | Genghiskhanviet | [Public domain](https://commons.wikimedia.org/wiki/Template:PD-self) | [mở](https://commons.wikimedia.org/wiki/File:CangioBioReserve.JPG) |  |  |
 | `g/aqua-adventure-1.webp` | Sun World Vũng Tàu Aqua Adventure | Đông Tà | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | [mở](https://www.youtube.com/watch?v=0Q6w6V1DTuo) | Chụp cận công trình hoặc tượng thời nay | chưa có |
 | `g/aqua-adventure-2.webp` | Sun World Vũng Tàu Aqua Adventure | Đông Tà | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | [mở](https://www.youtube.com/watch?v=9O4oc5HyUls) | Chụp cận công trình hoặc tượng thời nay | chưa có |
 | `g/bach-dinh-1.webp` | Bạch Dinh | trungydang | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | [mở](https://commons.wikimedia.org/wiki/File:Bach_dinh,_duong_Tran_phu,_tp_Vung_tau,_Vietnam_-_panoramio.jpg) |  |  |

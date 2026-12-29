@@ -10,7 +10,7 @@ Website khám phá du lịch Việt Nam kết hợp trải nghiệm thị giác 
 - **35 vùng đất**, **260 địa danh** trải dài Bắc – Trung – Tây – Nam.
 - **35 / 35 vùng đất (100%)** có ảnh bìa cảnh quan thật đã xác minh.
 - **260 / 260 địa danh (100%)** có ảnh WebP cục bộ tối ưu dung lượng (358 dòng ghi công tác giả, giấy phép CC/PD và link nguồn gốc Wikimedia Commons, Flickr, YouTube trong [`data/credits.json`](data/credits.json)); 6 điểm dùng ảnh khu vực gần đó, trang của từng điểm ghi rõ ở phần Lưu ý.
-- **224 địa danh có tọa độ xác minh** trên bản đồ tương tác Leaflet (nền Esri: xem xa là bản đồ địa hình, phóng gần là bản đồ đường phố; hiển thị rõ nhãn chủ quyền **Quần đảo Hoàng Sa (Việt Nam)**, **Quần đảo Trường Sa (Việt Nam)** và **Biển Đông**).
+- **224 địa danh có tọa độ xác minh** trên bản đồ tương tác Leaflet (xem xa là nền địa hình Natural Earth có sẵn trong `img/ban-do/`, phóng gần là đường phố từ OpenFreeMap; hiển thị rõ nhãn chủ quyền **Quần đảo Hoàng Sa (Việt Nam)**, **Quần đảo Trường Sa (Việt Nam)** và **Biển Đông**).
 - **5 ngôn ngữ giao diện đồng bộ:** Tiếng Việt (`vi`), English (`en`), 简体中文 (`zh-Hans`), 한국어 (`ko`), 日本語 (`ja`).
 
 ## Danh sách các trang HTML độc lập
@@ -21,7 +21,7 @@ Website khám phá du lịch Việt Nam kết hợp trải nghiệm thị giác 
 | `kham-pha.html` | Tìm kiếm không dấu & lọc 260 địa danh theo miền, vùng, sở thích, kèm ngăn **Xem nhanh (Quick Preview Drawer)** |
 | `vung-dat.html` | Không gian **Panorama Stage** toàn màn hình từng vùng (điều hướng nút / bàn phím / vuốt), cẩm nang mùa đẹp, ẩm thực và danh mục địa danh |
 | `dia-danh.html` | Trang chi tiết địa danh, Lightbox ảnh phóng lớn, thông tin thực tế, bản đồ nhỏ và điểm lân cận |
-| `ban-do.html` | Bản đồ du lịch Việt Nam tương tác (Leaflet cục bộ + Esri Terrain / Street Map + nhãn Hoàng Sa / Trường Sa / Biển Đông) |
+| `ban-do.html` | Bản đồ du lịch Việt Nam tương tác (Leaflet cục bộ + Natural Earth + OpenFreeMap + nhãn Hoàng Sa / Trường Sa / Biển Đông) |
 | `chuyen-di.html` | 125 lịch trình gợi ý: mỗi vùng vài kiểu đi (đi trong ngày, thong thả, đi cùng trẻ nhỏ, ngày mưa...) và 20 cung nối nhiều vùng từ 2 tới 14 ngày; mỗi buổi ghi đi đâu, ăn món gì ở khu nào, chặng kế tiếp đi bằng gì và mất khoảng bao lâu; bản đồ đánh số theo ngày, mở đường đi trên Google Maps và in được |
 | `yeu-thich.html` | Danh sách địa danh yêu thích và các điểm đã ghé thăm |
 | `ghi-cong.html` | Trang nguồn dữ liệu và danh sách đầy đủ tác giả, giấy phép hình ảnh |
