@@ -7,7 +7,7 @@ import { langStore } from "./store.js";
 import { addBaseMap, fitPins } from "./basemap.js";
 import { planCount, plansOf, routes } from "./lich-trinh.js";
 import { NGU_DOC_DUONG, clockOf, nightRegion } from "./gio-di.js";
-import { dishesFor } from "./mon-an.js";
+import { dishesFor, seasonOf } from "./mon-an.js";
 import { hydrateImages, icon, imgHtml, initShell, showLoadError, span, t } from "./shell.js";
 
 const DAY_COLORS = ["#b3261e", "#0f766e", "#1d4ed8", "#a15c07", "#7c3aed", "#be185d", "#3f6212", "#0e7490"];
@@ -54,7 +54,11 @@ const placeUrl = (id) => `./dia-danh.html?id=${encodeURIComponent(id)}`;
 
 /** Bữa ăn: giờ và lời nhắc ở dòng đầu, món gợi ý và đặc sản của vùng ở các dòng dưới */
 function eatHtml(e, slot, { text = "", dish = "" }, tip, lang) {
-  const names = tip ? tip.dishes.map((d) => `<span>${esc(d[LANG_AT[lang]])}</span>`).join("") : "";
+  const names = tip ? tip.dishes.map((d) => {
+    const season = seasonOf(d, lang), about = tip.fresh.includes(d) && d.about[LANG_AT[lang]];
+    const chip = `<span class="it-chip">${esc(d[LANG_AT[lang]])}${season ? ` <small>(${esc(season)})</small>` : ""}</span>`;
+    return about ? `<span class="it-known">${chip} ${esc(about)}</span>` : chip;
+  }).join(" ") : "";
   const label = tip && (tip.kind === "ds" ? t("it.tip.ds", { r: regionName(regionById(tip.r), lang) }) : t(`it.tip.${tip.kind}`));
   return `<div class="it-eat">${svg(EAT, 24)}<div>
     <p>${at(e)} <strong>${esc(text ? t(`it.eat.${slot}`) : t(`it.eat.${slot}`).replace(/[.：:]$/, ""))}</strong>${text ? ` ${esc(text)}` : ""}</p>

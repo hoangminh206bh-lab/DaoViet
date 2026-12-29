@@ -23,10 +23,10 @@ as Phở bò ở phố Bát Đàn hoặc Lý Quốc Sư. | Beef pho on Bat Dan o
 s ho-hoan-kiem w10
 s nha-tho-lon-ha-noi w7
 s pho-co-ha-noi w7
-at Chả cá Lã Vọng ở phố Chả Cá, hoặc bún thang phố Cầu Gỗ. | Turmeric fish with dill on Cha Ca street, or bun thang on Cau Go street. | Chả Cá 街的姜黄莳萝煎鱼，或 Cầu Gỗ 街的鸡丝米粉。 | 짜까 거리의 강황 생선구이나 꺼우고 거리의 분탕. | チャーカー通りの魚のターメリック焼き、またはカウゴー通りのブンタン。
+at Bún ốc, bánh tôm trong ngõ chợ Đồng Xuân, bán tới khoảng 5 giờ chiều. | Snail noodles and shrimp cakes in Dong Xuan market alley, which closes around 5 pm. | 同春市场小巷里的螺蛳米粉和虾饼，大约下午5点收摊。 | 동쑤언 시장 골목의 우렁이 국수와 새우전. 오후 5시쯤 문을 닫아요. | ドンスアン市場の路地でタニシの麺とエビの揚げ物。夕方5時ごろまで。
 c cho-dong-xuan w12
 c nha-tu-hoa-lo m12
-ao Ngõ Đồng Xuân có bún ốc, bánh tôm; sau đó uống cà phê trứng ở phố Nguyễn Hữu Huân. | Dong Xuan alley for snail noodles and shrimp cakes, then egg coffee on Nguyen Huu Huan street. | 同春巷里有螺蛳米粉和虾饼，之后去 Nguyễn Hữu Huân 街喝蛋咖啡。 | 동쑤언 골목에서 우렁이 국수와 새우전, 그다음 응우옌흐우후언 거리에서 에그커피. | ドンスアン路地でタニシの麺とエビの揚げ物、そのあとグエンフウフアン通りでエッグコーヒー。
+ao Chả cá Lã Vọng ở phố Chả Cá; sau đó uống cà phê trứng ở phố Nguyễn Hữu Huân. | Turmeric fish with dill on Cha Ca street, then egg coffee on Nguyen Huu Huan street. | Chả Cá 街的姜黄莳萝煎鱼，之后去 Nguyễn Hữu Huân 街喝蛋咖啡。 | 짜까 거리의 강황 생선구이, 그다음 응우옌흐우후언 거리에서 에그커피. | チャーカー通りの魚のターメリック焼き、そのあとグエンフウフアン通りでエッグコーヒー。
 -
 s lang-gom-bat-trang c40
 at Canh măng mực trong mâm cỗ Bát Tràng, nên gọi đặt trước ở quán trong làng. | Bamboo shoot and squid soup from the Bat Trang feast; call ahead to a village restaurant. | 钵场宴席上的笋丝鱿鱼汤，最好提前向村里的餐馆预订。 | 밧짱 잔칫상의 죽순 오징어국. 마을 식당에 미리 예약하세요. | バッチャンの宴席料理、タケノコとイカのスープ。村の食堂に予約を。
@@ -61,7 +61,7 @@ ao Ăn cơm homestay ở Du Già; hỏi chủ nhà xem hôm đó có gà bản h
 n ha-giang
 s thung-lung-du-gia
 xc m130 Chạy về thành phố Hà Giang, khoảng 70 km đường núi. | Ride back to Ha Giang city, about 70 km of mountain road. | 骑车返回河江市，约70公里山路。 | 하장 시내로 돌아가요. 산길로 70km쯤이에요. | ハザン市へ戻る。山道を約70km。
-ao Về thành phố Hà Giang ăn cháo ấu tẩu nóng, quán thường mở từ chiều. | Back in Ha Giang city, a bowl of hot au tau porridge; stalls usually open from late afternoon. | 回河江市吃一碗热的 ấu tẩu 粥，店家多从傍晚开始营业。 | 하장 시내로 돌아와 뜨거운 어우떠우 죽. 보통 오후 늦게 문을 엽니다. | ハザン市内に戻って熱いアウタウ粥。店は夕方から開くところが多い。`,
+ao Về thành phố Hà Giang, quán cháo ấu tẩu mở từ chiều. Chọn quán lâu năm, vì củ ấu tẩu nấu chưa kỹ có độc. | Back in Ha Giang city, au tau porridge stalls open from late afternoon. Pick a long-running one: the root is poisonous if undercooked. | 回到河江市，ấu tẩu 粥店从傍晚开始营业。请选老店，这种块根没煮透会有毒。 | 하장 시내로 돌아오면 오후 늦게 어우떠우 죽집이 문을 열어요. 덜 익히면 독이 있는 뿌리라 오래된 가게를 고르세요. | ハザン市内へ戻ると、夕方からアウタウ粥の店が開く。火の通りが足りないと毒のある根なので、長く続く店を選んで。`,
 "sa-pa": `
 s ban-cat-cat m15
 at Cá hồi, cá tầm Sa Pa làm gỏi hoặc lẩu, có nhiều ở trung tâm thị xã. | Sa Pa salmon and sturgeon, raw or in hotpot, easy to find in the town centre. | 沙坝三文鱼和鲟鱼，可生拌或涮锅，镇中心很多。 | 사파 연어와 철갑상어를 회나 전골로, 시내에 많아요. | サパのサーモンやチョウザメを刺身か鍋で。町の中心に店が多い。
@@ -92,7 +92,7 @@ s vinh-ha-long p45 180
 at Ăn trưa hải sản ngay trên tàu, thường có sẵn trong vé tour. | Seafood lunch on the boat, usually included in the tour. | 在船上吃海鲜午餐，一般包含在行程里。 | 배 위에서 해산물 점심, 보통 투어에 포함돼 있어요. | 船の上で海鮮ランチ。たいていツアー代に含まれる。
 c hang-sung-sot p40
 c dao-ti-top p20
-ao Chả mực giã tay ở chợ Hạ Long 1. | Hand-pounded squid cakes at Ha Long 1 market. | 下龙一市场的手打鱿鱼饼。 | 하롱1 시장의 손으로 다진 오징어 어묵. | ハロン第1市場の手つきイカのさつま揚げ。
+ao Chả mực giã tay ở khu Hòn Gai, quanh chợ Hạ Long 1. | Hand-pounded squid cakes in Hon Gai, around Ha Long 1 market. | 鸿基区下龙一市场周边的手打鱿鱼饼。 | 혼가이 지역 하롱1 시장 주변의 손으로 다진 오징어 어묵. | ホンガイ地区、ハロン第1市場周辺の手つきイカのさつま揚げ。
 -
 as Bánh cuốn hoặc xôi trắng ăn với chả mực ở khu Hòn Gai. | Rice rolls or sticky rice with squid cake in Hon Gai. | 鸿基一带的肠粉或糯米饭配鱿鱼饼。 | 혼가이에서 반꾸온이나 흰 찹쌀밥에 오징어 어묵. | ホンガイ地区でバインクオンか白いおこわにイカのさつま揚げ。
 s yen-tu c70
@@ -234,7 +234,7 @@ at Nem nướng Ninh Hòa cuốn bánh tráng, có nhiều quán ở trung tâm.
 c chua-long-son m15
 c nha-tho-nui-nha-trang m5
 o bai-bien-nha-trang m10
-ao Bò nướng than Lạc Cảnh ở 44 Nguyễn Bỉnh Khiêm, tự nướng tại bàn. | Lac Canh charcoal beef at 44 Nguyen Binh Khiem, grilled at your own table. | Nguyễn Bỉnh Khiêm 街44号的 Lạc Cảnh 炭烤牛肉，自己在桌上烤。 | 응우옌빈키엠 44번지 락깐의 숯불 소고기, 테이블에서 직접 구워요. | グエンビンキエム通り44番ラックカインの炭火焼き牛肉。席で自分で焼きます。
+ao Bò nướng than Lạc Cảnh ở đường Nguyễn Bỉnh Khiêm, tự nướng tại bàn. | Lac Canh charcoal beef on Nguyen Binh Khiem street, grilled at your own table. | Nguyễn Bỉnh Khiêm 街的 Lạc Cảnh 炭烤牛肉，自己在桌上烤。 | 응우옌빈키엠 거리 락깐의 숯불 소고기, 테이블에서 직접 구워요. | グエンビンキエム通りのラックカインの炭火焼き牛肉。席で自分で焼きます。
 -
 s hon-mun f30
 at Hải sản trên nhà bè giữa vịnh; hỏi trước xem tour đã gồm bữa trưa chưa. | Seafood on a floating house in the bay; check first whether your tour includes lunch. | 海湾渔排上的海鲜，先问清行程是否含午餐。 | 만 한가운데 수상 식당에서 해산물. 투어에 점심이 포함인지 먼저 물어보세요. | 湾に浮かぶいかだで海鮮。ツアーに昼食が含まれるか先に確認を。
@@ -436,7 +436,7 @@ s bai-khem m8 60
 at Gỏi cá trích, nhum nướng ngay trên Bãi Sao. | Herring salad and grilled sea urchin right on Sao Beach. | 就在星滩上吃生拌鲱鱼和烤海胆。 | 사오 해변 바로 앞에서 청어회무침과 성게구이. | サオビーチの浜辺でニシンの刺身和えと焼きウニ。
 c bai-sao m12
 o dinh-cau-cho-dem w10
-ao Hải sản nướng, đậu phộng tẩm vị ở chợ đêm Dương Đông. | Grilled seafood and flavoured peanuts at Duong Dong night market. | 阳东夜市的烤海鲜和各味花生。 | 즈엉동 야시장에서 해산물구이와 맛땅콩. | ズオンドン夜市で焼き海鮮と味つきピーナツ。
+ao Hải sản nướng, đậu phộng tẩm vị ở trung tâm Dương Đông. | Grilled seafood and flavoured peanuts in central Duong Dong. | 阳东中心的烤海鲜和各味花生。 | 즈엉동 중심가에서 해산물구이와 맛땅콩. | ズオンドン中心部で焼き海鮮と味つきピーナツ。
 -
 g 8:00
 s cap-treo-hon-thom m45
@@ -451,7 +451,7 @@ c suoi-tranh m15`,
 "con-dao": `
 s nha-tu-con-dao
 s mieu-ba-phi-yen m10
-at Bún riêu cua, hoặc cháo hàu ở đường Huỳnh Thúc Kháng. | Crab noodle soup, or oyster porridge on Huynh Thuc Khang street. | 蟹汤米粉，或 Huỳnh Thúc Kháng 街的牡蛎粥。 | 게살 분리에우, 또는 후인툭캉 거리의 굴죽. | 蟹のブンリュウ、またはフインテュックカン通りの牡蠣粥。
+at Cháo hàu ở đường Huỳnh Thúc Kháng, hoặc bún riêu cua ở trung tâm thị trấn. | Oyster porridge on Huynh Thuc Khang street, or crab noodle soup in the town centre. | Huỳnh Thúc Kháng 街的牡蛎粥，或镇中心的蟹汤米粉。 | 후인툭캉 거리의 굴죽, 또는 읍내 중심의 게살 분리에우. | フイントゥックカン通りの牡蠣粥、または町の中心で蟹のブンリュウ。
 c bai-dam-trau m30
 o nghia-trang-hang-duong m10
 ao Ốc vú nàng nướng mỡ hành ở trung tâm; nhớ mua mứt hạt bàng. | Limpets grilled with spring onion in town; take home candied sea almonds. | 镇中心的葱油烤帽贝，别忘了买榄仁果蜜饯。 | 시내에서 파기름 삿갓조개구이, 선물로 반얀 아몬드 과자. | 町の中心でカサガイのネギ油焼き。モモタマナの実の砂糖菓子も忘れずに。

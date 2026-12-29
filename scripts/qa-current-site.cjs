@@ -93,6 +93,9 @@ test('Lịch trình: ngày nào cũng có ăn sáng, ăn trưa, nghỉ ngơi, gi
   assert.match(day3, /Tam Cốc[\s\S]*Ăn trưa[\s\S]*Ô tô tới Vịnh Hạ Long/);
   // Bữa nào cũng có món gợi ý, bữa trưa và tối ở quán có thêm đặc sản của đúng vùng
   assert.match(day3, /Ăn sáng[\s\S]*Gợi ý món:\s*(Bún mọc|Miến lươn)[\s\S]*Gợi ý món: Dê tái chanh[\s\S]*Đặc sản Ninh Bình:[\s\S]*Đặc sản Vịnh Hạ Long:/);
+  // Món lạ có câu tả ở lần đầu nhắc tới, món theo mùa có ghi tháng
+  assert.match(await page.locator('.it-known:has-text("Ngán nướng")').first().innerText(), /con giống ngao nhưng to hơn/);
+  assert.match(await page.locator('.it-chip:has-text("Cốm làng Vòng")').first().innerText(), /tháng 8–10/);
   assert.equal(await page.locator('.it-eat:not(:has(.it-dish))').count(), await page.locator('.it-eat:has-text("ngay trên tàu")').count());
 });
 

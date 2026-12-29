@@ -6,8 +6,6 @@ import { NGU_DOC_DUONG, nightRegion } from "./gio-di.js";
 const MON = new Map(`
 pho | Phở bò | Beef pho | 牛肉河粉 | 소고기 쌀국수 | 牛肉のフォー
 pho-chua | Phở chua | Sour pho (no broth) | 酸河粉 | 새콤한 비빔 쌀국수 퍼쭈어 | 甘酸っぱい和え麺フォーチュア
-pho-kho | Phở khô | Dry pho with broth on the side | 干拌河粉 | 비빔 쌀국수 퍼코 | 汁なしフォー
-pho-con-sui | Phở cốn sủi | Pho with crispy toppings and thick gravy | 脆片浓汁河粉 | 바삭한 고명을 올린 퍼꼰쑤이 | 揚げトッピングのフォー・コンスイ
 banh-mi | Bánh mì | Banh mi | 越式法棍 | 반미 | バインミー
 xoi | Xôi | Sticky rice | 糯米饭 | 찰밥 쏘이 | おこわ
 xoi-xeo | Xôi xéo | Sticky rice with mung bean and fried shallots | 绿豆油葱糯米饭 | 녹두 찰밥 쏘이쎄오 | 緑豆と揚げ玉ねぎのおこわ
@@ -48,8 +46,6 @@ nem-yen-mac | Nem Yên Mạc | Yen Mac fermented pork | 安谟酸肉 | 옌막 �
 ruou-kim-son | Rượu Kim Sơn | Kim Son rice wine | 金山米酒 | 낌선 쌀술 | キムソンの米焼酎
 sa-sung | Sá sùng rang | Roasted sandworms | 炒沙虫 | 갯지렁이 사숭 볶음 | ホシムシの炒り物
 ngan | Ngán nướng | Grilled ngan clams | 烤 Ngán 贝 | 응안 조개구이 | ガン貝の焼き物
-banh-gai | Bánh gai | Ramie-leaf sticky cake | 苎麻叶糯米糕 | 모시잎 떡 | カラムシの黒餅
-ga-tien-yen | Gà đồi Tiên Yên | Tien Yen hill chicken | 先安走地鸡 | 띠엔옌 토종닭 | ティエンイエンの地鶏
 vit-quay | Vịt quay 7 vị | Seven-spice roast duck | 七味烤鸭 | 7가지 향신료 오리구이 | 7種スパイスの鴨の丸焼き
 banh-ap-chao | Bánh áp chao | Fried duck fritters | 油炸鸭肉糯米饼 | 오리고기 찹쌀튀김 | 鴨肉の揚げ餅
 lap-xuong | Lạp xưởng | Smoked sausage | 腊肠 | 훈제 소시지 랍쓰엉 | 干しソーセージ
@@ -58,7 +54,6 @@ mien-dong | Miến dong | Arrowroot glass noodles | 竹芋粉丝 | 칡가루 당
 be-chao | Bê chao | Fried young beef | 油炸小牛肉 | 송아지 튀김 | 子牛の揚げ物
 cai-meo | Rau cải mèo | Highland mustard greens | 高山芥菜 | 고산 갓나물 | 高地のからし菜
 ca-suoi | Cá suối nướng | Grilled stream fish | 烤溪鱼 | 계곡 생선구이 | 川魚の炭火焼き
-sua-tuoi | Sữa tươi | Fresh milk | 鲜牛奶 | 신선한 우유 | 新鮮な牛乳
 sua-chua | Sữa chua | Farm yogurt | 农场酸奶 | 목장 요거트 | 牧場のヨーグルト
 man-hau | Mận hậu | Moc Chau plums | 木州李子 | 목쩌우 자두 | モクチャウのスモモ
 com-lam | Cơm lam | Bamboo-tube rice | 竹筒饭 | 대통밥 | 竹筒ご飯
@@ -84,7 +79,6 @@ mi-quang | Mì Quảng | Mi Quang noodles | 广南面 | 미꽝 | ミークアン
 bun-cha-ca | Bún chả cá | Fish cake noodles | 鱼饼米粉 | 어묵 쌀국수 | さつま揚げの米麺
 cuon-heo | Bánh tráng cuốn thịt heo | Pork rolled in rice paper | 米纸卷猪肉 | 돼지고기 라이스페이퍼 쌈 | 豚肉のライスペーパー巻き
 banh-xeo | Bánh xèo | Sizzling pancake | 越式煎饼 | 반쎄오 | バインセオ
-be-thui | Bê thui | Roast young beef | 烤小牛肉 | 송아지 통구이 | 子牛のあぶり焼き
 goi-nam-o | Gỏi cá Nam Ô | Nam O raw fish salad | 南乌生鱼沙拉 | 남오 생선회 무침 | ナムオーの魚の和え物
 cha-bo | Chả bò | Beef sausage roll | 牛肉扎肉 | 소고기 햄 짜보 | 牛肉ハムのチャーボー
 kho-me | Bánh khô mè | Sesame crisps | 芝麻脆饼 | 참깨 과자 | ゴマ菓子
@@ -99,7 +93,7 @@ luon-om | Lươn om | Braised eel | 焖鳝鱼 | 장어 조림 | ウナギの煮�
 khoai-deo | Khoai deo | Chewy dried sweet potato | 红薯干 | 쫀득한 고구마 말랭이 | 干し芋コアイゼオ
 xeo-qb | Bánh xèo Quảng Bình | Quang Binh red rice pancake | 广平红米煎饼 | 꽝빈식 반쎄오 | クアンビン風バインセオ
 hoi-long-heo | Bánh hỏi lòng heo | Fine rice vermicelli with pork offal | 细米粉配猪杂 | 가는 쌀국수와 돼지 내장 | 細い米麺と豚モツ
-bun-ram | Bún rạm | Field crab noodles | 小蟹米粉 | 민물게 쌀국수 | 小ガニの米麺
+bun-ram | Bún rạm | Lagoon crab noodles | 小蟹米粉 | 석호 게 쌀국수 | 小ガニの米麺
 tom-nhay | Bánh xèo tôm nhảy | Fresh shrimp pancake | 鲜虾脆煎饼 | 새우 반쎄오 | エビのバインセオ
 nem-cho-huyen | Nem chua Chợ Huyện | Cho Huyen fermented pork | 县市酸肉 | 쩌후옌 넴쭈어 | チョーフエンの発酵豚肉
 it-la-gai | Bánh ít lá gai | Ramie-leaf rice cake | 苎麻叶糯米糕 | 모시풀 떡 | カラムシの草餅
@@ -122,10 +116,8 @@ uot-long-ga | Bánh ướt lòng gà | Rice sheets with chicken giblets | 鸡杂
 sua-dau | Sữa đậu nành nóng | Hot soy milk | 热豆浆 | 따뜻한 두유 | 温かい豆乳
 atiso | Atiso | Artichoke tea | 朝鲜蓟茶 | 아티초크 차 | アーティチョーク茶
 dau-tay | Dâu tây | Strawberries | 草莓 | 딸기 | いちご
-ca-phe | Cà phê | Coffee | 咖啡 | 커피 | コーヒー
 uot-thit-nuong | Bánh ướt thịt nướng | Rice sheets with grilled pork | 烤肉粉皮 | 구운 고기 반으엇 | 焼き豚の蒸しライスペーパー
 bun-do | Bún đỏ | Red noodle soup | 红汤米粉 | 붉은 쌀국수 | 赤いスープの米麺
-canh-thut | Canh thụt | Bamboo-tube forest soup | 竹筒野菜汤 | 대나무통 국 까인툿 | 竹筒の野草スープ
 bo-dak-lak | Bơ Đắk Lắk | Dak Lak avocados | 得乐牛油果 | 닥락 아보카도 | ダクラクのアボカド
 ca-lang | Cá lăng | River catfish | 江鲶 | 메기류 민물고기 까랑 | 川ナマズ
 lau-tha | Lẩu thả | Raw fish hotpot | 鲜鱼火锅 | 생선회 전골 러우타 | 魚の鍋ラウター
@@ -176,7 +168,6 @@ vop | Vọp nướng | Grilled mangrove clams | 烤红树蛤 | 맹그로브 조�
 hu-tieu-hap | Hủ tiếu hấp | Steamed hu tieu | 蒸粿条 | 찐 후띠에우 | 蒸しフーティウ
 canh-ghe | Bánh canh chả ghẹ | Crab cake thick noodles | 花蟹饼粗米粉 | 꽃게 어묵 굵은 국수 | ワタリガニの太麺
 ca-xiu | Cà xỉu | Ca xiu lamp shells | 海豆芽 | 개맛 조개 까씨우 | シャミセンガイ
-tam-xiu-mai | Bánh tằm xíu mại | Thick rice noodles with meatballs | 肉丸粗米粉 | 미트볼 쌀국수 반땀 | 肉団子の太い米麺バインタム
 bo-cay | Bún bò cay | Spicy beef noodles | 辣牛肉米粉 | 매운 소고기 국수 | 辛い牛肉麺
 banh-pia | Bánh pía | Durian mung bean pastry | 榴莲绿豆饼 | 두리안 녹두 과자 | ドリアン餡のバインピア
 lap-vung-thom | Lạp xưởng Vũng Thơm | Vung Thom sausage | 永香腊肠 | 붕텀 소시지 | ヴントムの干しソーセージ
@@ -209,63 +200,181 @@ goi-toi | Gỏi tỏi | Garlic shoot salad | 凉拌蒜苗 | 마늘종 샐러드 
 goi-rong-bien | Gỏi rong biển | Seaweed salad | 凉拌海藻 | 해초 샐러드 | 海藻サラダ
 toi-ly-son | Tỏi Lý Sơn | Ly Son garlic | 李山大蒜 | 리선 마늘 | リーソンのニンニク
 cua-det | Cua dẹt | Flat crab | 扁蟹 | 납작게 | 平たいカニ
+con-sui | Cốn sủi | Con sui noodles | Cốn sủi 拌粉 | 꼰쑤이 국수 | コンスイ麺
+bun-cha | Bún chả | Grilled pork with noodles | 烤肉米线 | 분짜 | ブンチャー
+de-nui | Thịt dê núi | Mountain goat | 山羊肉 | 산염소 고기 | 山ヤギ料理
+cha-muc | Chả mực giã tay | Hand-pounded squid cakes | 手打鱿鱼饼 | 손으로 다진 오징어 어묵 | 手つきイカのさつま揚げ
+sua-chua-tc | Sữa chua trân châu | Yogurt with tapioca pearls | 珍珠酸奶 | 타피오카 펄 요거트 | タピオカヨーグルト
+ca-tam | Cá tầm | Sturgeon | 鲟鱼 | 철갑상어 | チョウザメ
+chao-ga | Cháo gà | Chicken porridge | 鸡肉粥 | 닭죽 | 鶏のお粥
+ga-den | Gà đen | Black-boned chicken | 乌骨鸡 | 오골계 | 烏骨鶏
+banh-canh-cua | Bánh canh cua | Thick noodles with crab | 蟹肉粗米粉 | 게살 굵은 국수 | カニの太麺バインカイン
+ga-muoi-cheo | Gà nướng muối cheo | Grilled chicken with cheo salt | 烤鸡配香草辣盐 | 향신 소금에 찍는 닭구이 | 鶏の炭火焼きと香草塩
+ca-tram | Cá trắm sông Son | Son River carp | Son 江草鱼 | 썬강 초어 | ソン川の草魚
+ram-tom-dat | Chả ram tôm đất | Crispy shrimp rolls | 酥炸小虾卷 | 바삭한 새우말이 튀김 | エビの小さな揚げ春巻き
+cua-hd | Cua huỳnh đế | Spanner crab | 旭蟹 | 후인데 게 | アサヒガニ
+ga-com-lam | Gà nướng cơm lam Bản Đôn | Ban Don grilled chicken with bamboo-tube rice | 烤鸡配竹筒饭 | 닭구이와 대통밥 | 鶏の炭火焼きと竹筒ご飯
+ca-phe-bmt | Cà phê Buôn Ma Thuột | Buon Ma Thuot coffee | 邦美蜀咖啡 | 부온마투옷 커피 | バンメトートのコーヒー
+mi-quang-pt | Mì Quảng Phan Thiết | Phan Thiet mi Quang noodles | 藩切广南面 | 판티엣식 미꽝 | ファンティエット風ミークアン
+rang-muc | Răng mực nướng | Grilled squid mouths | 烤鱿鱼嘴 | 오징어 입 구이 | イカのくちばし焼き
+banh-canh-ghe | Bánh canh ghẹ | Thick noodles with blue crab | 花蟹粗米粉 | 꽃게 굵은 국수 | ワタリガニの太麺バインカイン
+nem-buoi | Nem bưởi | Pomelo-peel rolls | 柚子皮素酸肉 | 포멜로 껍질 넴 | ザボンの皮のネム
+ga-buoi | Gà hấp bưởi | Chicken steamed with pomelo | 柚子蒸鸡 | 포멜로 닭찜 | 鶏のザボン蒸し
+bun-mam | Bún mắm | Fermented fish noodle soup | 鱼酱米粉 | 삭힌 생선 국물 쌀국수 분맘 | 発酵魚スープの麺ブンマム
+tam-bi | Bánh tằm bì | Thick rice noodles with shredded pork | 猪皮丝粗米条 | 돼지껍질채 쌀면 반땀 | 豚皮の細切りの太麺バインタム
+tam-cay | Bánh tằm cay | Spicy thick rice noodles | 辣味粗米条 | 매콤한 쌀면 반땀 | 辛い太麺バインタム
+tam-ngan-dua | Bánh tằm Ngan Dừa | Ngan Dua thick rice noodles | Ngan Dừa 粗米条 | 응안즈어 쌀면 반땀 | ガンズアの太麺バインタム
+bun-goi-da | Bún gỏi dà | Tamarind shrimp noodles | 酸子虾米粉 | 타마린드 새우 쌀국수 | タマリンド味のエビ麺
+cua-mat-trang | Cua mặt trăng | Moon crab | 月亮蟹 | 달무늬 게 | 月模様のカニ
 `.trim().split("\n").map((line) => { const [id, ...names] = line.split(" | "); return [id, names]; }));
+
+/* Một câu tả cho món khách dễ không biết. Dấu "-": tên món ở tiếng đó đã đủ rõ */
+`
+men-men | ngô xay đồ hai lần cho tơi, người Mông ăn thay cơm | ground corn steamed twice, eaten by the Hmong instead of rice | 玉米磨碎蒸两遍，苗族人当米饭吃 | 간 옥수수를 두 번 쪄서 몽족이 밥 대신 먹어요 | 挽いたトウモロコシを二度蒸し、モン族がご飯代わりに食べる
+thang-co | thịt và lòng ngựa hoặc bò, hầm lâu với thảo quả | horse or beef, meat and offal, simmered with black cardamom | 马肉或牛肉连同内脏，加草果慢炖 | 말고기나 소고기와 내장을 초과와 함께 푹 끓여요 | 馬か牛の肉と内臓を、香辛料の草果と煮込む
+con-sui | phở hoặc mì trộn sốt sệt, thịt bò, khoai chiên giòn | noodles in thick sauce with beef and crisp fried potato | 河粉或面拌浓汁，加牛肉和炸薯丝 | 걸쭉한 소스에 비빈 면에 소고기와 감자튀김을 올려요 | とろみのあるたれの麺に、牛肉と揚げ芋をのせる
+oc-nui | ốc sống trên núi đá vôi, hấp sả, chấm mắm gừng | snails from the limestone hills, steamed with lemongrass | 生活在石灰岩山上的螺，加香茅蒸 | 석회암 산에 사는 달팽이, 레몬그라스로 쪄요 | 石灰岩の山にすむ巻き貝、レモングラスで蒸す
+nem-yen-mac | thịt lợn nạc trộn bì, gói lá cho lên men chua | lean pork and shredded skin, wrapped in leaves to ferment | 瘦猪肉拌猪皮丝，用叶子包着发酵 | 돼지고기와 껍질을 잎에 싸서 새콤하게 삭혀요 | 豚肉と皮の細切りを葉で包み、発酵させたもの
+ngan | con giống ngao nhưng to hơn, nướng với mỡ hành | like a clam but bigger, grilled with scallion oil | 像蛤蜊但个头更大，配葱油烤 | 바지락보다 큰 조개, 파기름을 올려 구워요 | アサリに似た大きめの貝、ネギ油で焼く
+sa-sung | con giun biển sống dưới cát, phơi khô rồi rang giòn | a sea worm from the sand, dried and roasted until crisp | 生活在沙里的海虫，晒干后炒脆 | 모래 속에 사는 갯지렁이를 말려 바삭하게 볶아요 | 砂の中にすむ海の虫を干して、カリッと炒る
+bun-be-be | bề bề là con tôm tít, thịt ngọt | - | - | - | -
+banh-ap-chao | bột nếp bọc thịt vịt, chiên phồng, ăn lúc trời lạnh | duck in sticky rice batter, deep-fried, a cold-weather snack | 糯米糊裹鸭肉炸至蓬松，天冷时吃 | 찹쌀 반죽에 오리고기를 넣어 튀긴 겨울 간식 | もち米の生地で鴨肉を包んで揚げた、寒い季節のおやつ
+be-chao | thịt bê non chao nhanh qua dầu nóng, chấm tương | young beef flash-fried in hot oil, with soybean dip | 小牛肉在热油里快炸，蘸豆酱 | 어린 소고기를 뜨거운 기름에 살짝 튀겨 콩장에 찍어요 | 子牛肉を熱い油でさっと揚げ、大豆のたれで
+cai-meo | rau cải người Mông trồng, hơi đắng, xào hoặc nhúng lẩu | slightly bitter greens grown by the Hmong, stir-fried or in hotpot | 苗族人种的芥菜，微苦，可炒可涮 | 몽족이 기르는 갓, 살짝 쌉쌀하고 볶거나 전골에 넣어요 | モン族が育てる少し苦い青菜、炒め物や鍋に
+com-lam | gạo nếp nướng chín trong ống tre, chấm muối vừng | sticky rice cooked inside bamboo, with sesame salt | 糯米在竹筒里烤熟，蘸芝麻盐 | 찹쌀을 대나무통에 넣어 굽고 깨소금에 찍어요 | もち米を竹筒の中で焼き、ごま塩で食べる
+ruou-can | rượu ủ trong ché, cả nhóm cùng hút bằng cần tre | brewed in a jar and shared through long bamboo straws | 酿在坛子里，大家用竹管一起喝 | 항아리에 담가 여럿이 대나무 빨대로 마셔요 | かめで仕込み、みんなで竹の管から飲む
+tu-hai | loài trai biển có vòi dài, nướng mỡ hành | a sea clam with a long neck, grilled with scallion oil | 有长长水管的海贝，配葱油烤 | 긴 관이 달린 바다 조개, 파기름을 올려 구워요 | 長い水管のある海の貝、ネギ油で焼く
+ca-song | chính là cá mú, người miền Bắc gọi là cá song | - | - | - | -
+banh-da-cua | sợi bánh đa đỏ, gạch cua đồng, chả lá lốt | brown rice noodles, paddy crab and pork in lolot leaves | 红米粉配田蟹膏和蒌叶肉卷 | 붉은 쌀국수에 민물게와 라롯잎 고기말이 | 赤い米麺に田んぼのカニとロット葉の肉巻き
+com-hen | cơm nguội trộn hến nhỏ, rau sống, ruốc, tóp mỡ | cool rice with baby clams, herbs, shrimp paste and pork crackling | 凉饭拌小蚬、生菜、虾酱和猪油渣 | 식은 밥에 재첩, 채소, 새우젓, 돼지비계튀김을 비벼요 | 冷やご飯にシジミ、香草、エビ味噌、揚げ脂を混ぜる
+banh-khoai | bánh bột gạo chiên giòn nhân tôm thịt, chấm nước lèo | crisp rice pancake with shrimp and pork, and a rich peanut dip | 酥脆米饼夹虾肉，蘸浓香酱汁 | 새우와 돼지고기를 넣어 바삭하게 부쳐 진한 소스에 찍어요 | エビと豚肉入りのカリカリの米粉焼き、濃いたれで
+me-xung | kẹo mạch nha dẻo, có đậu phộng, phủ kín vừng | chewy malt candy with peanuts, coated in sesame | 裹满芝麻的麦芽软糖，夹花生 | 땅콩을 넣고 깨를 입힌 쫀득한 엿 | ピーナツ入りで、ごまをまぶした水あめ菓子
+goi-nam-o | cá tươi tái chanh, trộn thính, cuốn rau rừng | fresh fish cured in lime with roasted rice powder, rolled in wild leaves | 鲜鱼用青柠腌，拌炒米粉，卷野菜吃 | 라임에 절인 생선을 볶은 쌀가루에 버무려 산나물에 싸요 | ライムで締めた魚を炒り米粉で和え、山の葉で巻く
+cao-lau | sợi mì dày và dai, ít nước, thịt xíu, rau Trà Quế | thick chewy noodles with little broth, pork and Tra Que herbs | 粗韧的面条，汤汁很少，配叉烧和茶桂香菜 | 굵고 쫄깃한 면에 국물은 조금, 돼지고기와 짜꿰 채소 | 太くこしのある麺に少しのたれ、豚肉とチャークエの香草
+banh-vac | vỏ bột gạo mỏng trong, nhân tôm thịt, hấp chín | thin clear rice wrappers with shrimp and pork, steamed | 薄透米皮包虾肉，蒸熟 | 얇고 투명한 쌀피에 새우와 고기를 넣어 쪄요 | 薄く透ける米の皮でエビと肉を包んで蒸す
+chao-canh | gọi là cháo nhưng là sợi bột, nấu với cá lóc, tôm | called porridge, but really thick noodles with snakehead fish and shrimp | 名字叫粥，其实是粗粉条，配黑鱼和虾 | 이름은 죽이지만 굵은 면에 가물치와 새우를 넣어요 | 名前は「粥」でも中身は太い麺、雷魚とエビ入り
+khoai-deo | khoai lang luộc, thái lát, phơi nhiều nắng cho dẻo | boiled sweet potato, sliced and sun-dried until chewy | 煮熟的红薯切片，晒到软韧 | 삶은 고구마를 썰어 쫀득해질 때까지 말려요 | ゆでたサツマイモを薄切りにして天日で干す
+ga-muoi-cheo | gà vườn nướng, chấm muối giã với ớt và lá thơm | free-range chicken with salt pounded with chilli and herbs | 走地鸡烤熟，蘸辣椒香草捣的盐 | 토종닭을 구워 고추와 허브를 빻은 소금에 찍어요 | 地鶏を焼き、唐辛子と香草をついた塩で
+bun-ram | rạm là loài cua nhỏ ở đầm, giã lấy nước nấu | small lagoon crabs, pounded to make the broth | 用潟湖里的小蟹捣碎熬汤 | 석호에 사는 작은 게를 빻아 국물을 내요 | 潟湖の小さなカニをすりつぶしてだしにする
+it-la-gai | bánh nếp màu đen nhờ lá gai, nhân đậu xanh hoặc dừa | black from ramie leaves, with mung bean or coconut filling | 加苎麻叶所以是黑色，绿豆或椰丝馅 | 모시잎을 넣어 까맣고 녹두나 코코넛 소가 들어가요 | 苧麻の葉で黒くなった餅、緑豆かココナツの餡
+ram-tom-dat | bánh tráng cuốn tôm đất nhỏ, chiên giòn rụm | small shrimp rolled in rice paper and fried crisp | 米纸卷小虾，炸得酥脆 | 작은 새우를 라이스페이퍼에 말아 바삭하게 튀겨요 | 小エビをライスペーパーで巻き、カリッと揚げる
+mat-ca-ngu | mắt cá ngừ lớn, hầm thuốc bắc trong thố nhỏ | a large tuna eye, simmered with herbs in a small clay pot | 大金枪鱼的眼睛，加药材在小盅里炖 | 큰 참치 눈을 작은 뚝배기에 약재와 함께 고아요 | 大きなマグロの目を、小さな土鍋で薬草と煮込む
+bo-mot-nang | thịt bò ướp, phơi đúng một nắng, nướng lại khi ăn | marinated beef dried for one sunny day, then grilled | 牛肉腌好晒一个日头，吃时再烤 | 양념한 소고기를 하루 볕에 말렸다가 구워요 | 下味をつけた牛肉を一日だけ干し、食べる前に焼く
+bun-sua | sứa nhỏ, trong và giòn, ăn cùng chả cá | small, clear, crunchy jellyfish with fish cake | 透明爽脆的小海蜇，配鱼饼 | 작고 투명한 해파리가 오독오독, 어묵과 함께 | 小さく透き通ったコリコリのクラゲと、さつま揚げ
+banh-can | bột gạo đổ khuôn đất, nhân trứng, mực hoặc tôm | rice batter in clay moulds with egg, squid or shrimp | 米浆倒进陶模烤，加鸡蛋、鱿鱼或虾 | 쌀 반죽을 옹기 틀에 부어 달걀, 오징어, 새우를 넣어요 | 米の生地を土の型で焼き、卵やイカ、エビを入れる
+lau-ga-la-e | lá é thơm mùi chanh, họ hàng với húng quế | la e is a lemony cousin of basil | é 叶带柠檬香，是罗勒的近亲 | 에잎은 레몬 향이 나는 바질의 한 종류예요 | ラーエーはレモンの香りがするバジルの仲間
+bun-do | bún sợi to màu đỏ cam, riêu cua, trứng cút | thick red-orange noodles with crab and quail eggs | 橙红色粗米粉，配蟹膏和鹌鹑蛋 | 주황빛 굵은 면에 게살과 메추리알 | 赤みがかった太麺に、カニとウズラの卵
+lau-tha | cá mai, rau, trứng, thịt xếp hình hoa rồi chan nước lẩu | fish, herbs, egg and pork laid out like a flower, then hot broth | 鱼、菜、蛋、肉摆成花形，再浇上热汤 | 생선, 채소, 달걀, 고기를 꽃처럼 담고 뜨거운 국물을 부어요 | 魚、野菜、卵、肉を花のように盛り、熱いだしをかける
+goi-ca-mai | cá mai nhỏ và trong, tái chanh, cuốn bánh tráng | small clear fish cured in lime, rolled in rice paper | 透明的小鱼用青柠腌，卷米纸吃 | 작고 투명한 생선을 라임에 절여 라이스페이퍼에 싸요 | 小さな透き通った魚をライムで締め、ライスペーパーで巻く
+mi-quang-pt | nhiều nước hơn mì Quảng miền Trung, hay nấu với vịt | more broth than the central version, often with duck | 汤汁比中部的广南面多，常配鸭肉 | 중부식 미꽝보다 국물이 많고 오리고기를 자주 넣어요 | 中部のミークアンより汁が多く、鴨肉がよく入る
+rang-muc | phần thịt quanh miệng con mực, dai và giòn | the chewy bite around the squid's mouth | 鱿鱼嘴周围的肉，脆韧有嚼劲 | 오징어 입 둘레 살로, 쫄깃하고 오독해요 | イカの口のまわりの身、コリコリした歯ごたえ
+pha-lau | lòng bò hoặc heo nấu nước dừa, chấm bánh mì | beef or pork offal in coconut water, with bread to dip | 牛或猪内脏用椰汁卤，配面包蘸着吃 | 소나 돼지 내장을 코코넛 물에 졸여 빵을 찍어 먹어요 | 牛か豚の内臓をココナツの汁で煮て、パンをつけて食べる
+banh-khot | bánh bột gạo nhỏ chiên trong khuôn, trên có con tôm | bite-size rice cakes fried in moulds, topped with a shrimp | 小模子里煎的米饼，上面放一只虾 | 작은 틀에 부친 쌀전에 새우를 올려요 | 小さな型で焼いた米粉の生地に、エビをのせる
+banh-cong | bột gạo, đậu xanh, tôm, đổ khuôn rồi chiên ngập dầu | rice batter, mung bean and shrimp, deep-fried in a mould | 米浆、绿豆和虾倒进模子里油炸 | 쌀 반죽, 녹두, 새우를 틀에 담아 튀겨요 | 米の生地、緑豆、エビを型に入れて揚げる
+vit-chao | chao là đậu phụ lên men, nấu với vịt cho béo | - | - | - | -
+lau-mam | nước lẩu nấu từ mắm cá, nhúng cá, tôm, nhiều loại rau | broth made from fermented fish, with seafood and many greens | 用发酵鱼酱熬汤底，涮鱼虾和各种蔬菜 | 삭힌 생선으로 낸 국물에 해산물과 여러 채소를 넣어요 | 発酵魚でとっただしに、魚介といろいろな野菜を入れる
+bun-mam | nước lèo nấu từ mắm cá, thêm tôm, cá, heo quay | broth from fermented fish, with shrimp, fish and roast pork | 用发酵鱼酱熬汤，加虾、鱼和烧肉 | 삭힌 생선 국물에 새우, 생선, 구운 돼지고기를 넣어요 | 発酵魚のスープに、エビ、魚、焼き豚を入れる
+canh-vit | bột gạo cắt tay thành sợi, nấu nước cốt dừa với vịt | rice dough cut by hand, cooked with duck and coconut milk | 米团手切成条，和鸭肉、椰浆同煮 | 쌀 반죽을 손으로 썰어 오리고기와 코코넛밀크에 끓여요 | 米の生地を手で切り、鴨とココナツミルクで煮る
+bun-ken | nước dùng cá nấu với cốt dừa và bột cà ri | broth of fish, coconut milk and curry powder | 鱼肉、椰浆和咖喱粉熬的汤 | 생선에 코코넛밀크와 카레 가루를 넣은 국물 | 魚にココナツミルクとカレー粉を合わせたスープ
+tung-lo-mo | lạp xưởng bò của người Chăm, vị chua nhẹ | beef sausage made by the Cham, slightly sour | 占族人做的牛肉香肠，微酸 | 참족이 만드는 소고기 소시지, 살짝 새콤해요 | チャム族の牛肉ソーセージ、ほのかな酸味
+la-chuc | lá chúc giống lá chanh, thơm gắt, mọc vùng Bảy Núi | - | - | - | -
+ca-linh | cá nhỏ theo mùa nước nổi về, nấu canh chua với bông vàng | small flood-season fish in sour soup with yellow flowers | 随汛期而来的小鱼，与黄色田菁花煮酸汤 | 물이 불어나는 철에 오는 작은 생선을 노란 꽃과 새콤하게 끓여요 | 増水期にやってくる小魚を、黄色い花と酸っぱいスープに
+tam-bi | sợi bột gạo to, trộn bì heo, chan nước cốt dừa | thick rice noodles, shredded pork skin, coconut milk | 粗米条拌猪皮丝，浇椰浆 | 굵은 쌀면에 돼지껍질채를 얹고 코코넛밀크를 부어요 | 太い米麺に豚皮の細切り、ココナツミルクをかける
+tam-cay | sợi bột gạo to, chan cà ri cay, ăn với xíu mại | thick rice noodles in spicy curry with meatballs | 粗米条浇辣咖喱，配肉丸 | 굵은 쌀면에 매운 카레를 붓고 미트볼을 곁들여요 | 太い米麺に辛いカレーをかけ、肉団子と食べる
+tam-ngan-dua | sợi bột gạo to, bì, xíu mại, chan nước cốt dừa | thick rice noodles, shredded pork, meatballs, coconut milk | 粗米条配猪皮丝和肉丸，浇椰浆 | 굵은 쌀면에 돼지껍질채와 미트볼, 코코넛밀크 | 太い米麺に豚皮、肉団子、ココナツミルク
+vop | giống nghêu, vỏ dày, sống dưới bùn rừng đước | thick-shelled clam from the mud of mangrove forests | 像蛤蜊，壳厚，生活在红树林的泥里 | 맹그로브 숲 진흙에 사는 껍데기 두꺼운 조개 | マングローブの泥にすむ、殻の厚い貝
+ba-khia | cua nhỏ rừng ngập mặn, muối rồi trộn tỏi ớt, ăn với cơm | small mangrove crab, salted and mixed with garlic and chilli, for rice | 红树林里的小蟹，腌后拌蒜辣，下饭 | 맹그로브 숲의 작은 게를 절여 마늘, 고추에 버무린 밥반찬 | マングローブの小ガニを塩漬けにし、にんにくと唐辛子で和える
+ca-xiu | vỏ xanh, có cuống dài như cọng giá, xào hoặc muối | green shell with a long stalk, stir-fried or pickled | 绿壳带长柄，炒或腌 | 초록 껍데기에 긴 자루가 달렸고, 볶거나 절여 먹어요 | 緑の殻に長い柄、炒めるか塩漬けに
+banh-pia | vỏ nhiều lớp mỏng, nhân đậu xanh, sầu riêng, trứng muối | thin flaky layers, often with a salted egg yolk inside | 层层酥皮，里面常有咸蛋黄 | 얇은 겹겹의 피 속에 소금에 절인 노른자가 자주 들어가요 | 薄い層の皮、中に塩漬け卵の黄身が入ることも多い
+bun-goi-da | bún tôm thịt, nước dùng me chua ngọt, thêm tương | shrimp and pork in a sweet and sour broth | 虾和猪肉，汤底酸甜 | 새우와 돼지고기에 새콤달콤한 국물 | エビと豚肉、甘酸っぱいスープ
+bun-quay | bún ép tại chỗ, chả tôm cá, tự quậy nước chấm | noodles pressed to order; you stir your own dip | 现压米粉，蘸料自己搅 | 바로 뽑은 면에 소스는 직접 저어 만들어요 | その場で押し出す麺、たれは自分で混ぜる
+nhum | nhum là con cầu gai, nướng ăn phần trứng vàng | the golden roe, grilled in the shell | 吃壳里金黄的海胆黄 | 껍데기째 구워 노란 알을 먹어요 | 殻ごと焼いて黄色い身を食べる
+chao-nhum | nhum là con cầu gai, trứng vàng, nấu cháo rất ngọt | - | - | - | -
+ca-trich | cá trích tươi thái lát, trộn dừa nạo, cuốn bánh tráng | sliced raw herring with grated coconut, rolled in rice paper | 生鲱鱼片拌椰丝，卷米纸 | 청어회에 코코넛채를 버무려 라이스페이퍼에 싸요 | 生ニシンに削ったココナツ、ライスペーパーで巻く
+oc-vu-nang | ốc vỏ hình chóp, bám trên ghềnh đá, nướng hoặc hấp | cone-shaped shells from the sea rocks, grilled or steamed | 锥形壳，贴在礁石上，烤或蒸 | 원뿔 모양 껍데기로 갯바위에 붙어 살고, 굽거나 쪄요 | 円すい形の殻で磯の岩につく貝、焼くか蒸す
+mam-hau | ruột hàu đá ủ với muối, ớt và rượu trắng | rock oysters cured with salt, chilli and rice spirit | 岩牡蛎用盐、辣椒和白酒腌制 | 바위굴을 소금, 고추, 술에 삭혀요 | 岩牡蠣を塩、唐辛子、米の酒で漬ける
+mut-hat-bang | nhân của quả bàng, rang với đường hoặc muối | kernels of the sea almond, roasted with sugar or salt | 榄仁树的果仁，加糖或盐炒 | 바다아몬드 열매의 속씨를 설탕이나 소금에 볶아요 | モモタマナの種の中身を、砂糖か塩で炒る
+cua-mat-trang | mai có đốm tròn như mặt trăng, luộc hoặc hấp | round moon-like spots on the shell, boiled or steamed | 蟹壳上有月亮般的圆斑，水煮或清蒸 | 등딱지에 달 같은 둥근 무늬, 삶거나 쪄요 | 甲羅に月のような丸い模様、ゆでるか蒸す
+cua-hd | cua biển vỏ đỏ cam, thịt nhiều và chắc, thường hấp | orange-red shell, firm sweet meat, usually steamed | 橙红色的壳，肉多紧实，多清蒸 | 주황빛 껍데기에 살이 꽉 차고, 주로 쪄 먹어요 | 赤橙色の殻、身が詰まっていて、たいてい蒸す
+cua-det | cua biển mai dẹp, sống quanh ghềnh đá, thường hấp | flat-shelled crab from the sea rocks, usually steamed | 壳扁，生活在礁石间，多清蒸 | 납작한 껍데기로 갯바위에 살고, 주로 쪄 먹어요 | 殻の平たい磯のカニ、たいてい蒸す
+goi-toi | cây tỏi non chần qua, trộn đậu phộng, chua ngọt | young garlic shoots, blanched, sweet and sour with peanuts | 嫩蒜苗焯水，拌花生，酸甜口 | 어린 마늘대를 데쳐 땅콩과 새콤달콤하게 무쳐요 | 若いにんにくの茎をゆで、ピーナツと甘酸っぱく和える
+phoi-suong | bánh tráng nướng, phơi sương cho dẻo, cuốn thịt và rau rừng | toasted, softened in the night dew, for rolling pork and herbs | 烤过再让夜露打软，卷猪肉和野菜 | 구운 뒤 밤이슬에 부드럽게 해 고기와 산나물을 싸요 | 焼いてから夜露でやわらかくし、豚肉と山の葉を巻く
+nem-buoi | món chay làm từ vỏ bưởi, vị chua ngọt | vegetarian, made from pomelo peel, sweet and sour | 用柚子皮做的素食，酸甜口 | 포멜로 껍질로 만든 채식, 새콤달콤해요 | ザボンの皮で作る精進料理、甘酸っぱい
+com-vong | lúa nếp non rang, giã dẹp, gói lá sen | young sticky rice, roasted, pounded and wrapped in lotus leaf | 嫩糯米炒过捣扁，用荷叶包 | 덜 익은 찹쌀을 볶아 찧고 연잎에 싸요 | 若いもち米を炒ってつき、蓮の葉で包む
+bun-thang | gà xé, trứng và giò thái chỉ, nước dùng trong | shredded chicken, egg and pork roll in clear broth | 鸡丝、蛋丝、扎肉丝，清汤 | 닭고기, 달걀, 햄을 가늘게 썰어 맑은 국물에 | 鶏、卵、ハムの細切りに澄んだスープ
+`.trim().split("\n").forEach((line) => { const [id, ...about] = line.split(" | "); MON.get(id).about = about.map((x) => (x === "-" ? "" : x)); });
+
+/* Món chỉ có theo mùa: từ tháng nào đến tháng nào */
+Object.entries({
+  "com-vong": [8, 10], "oc-nui": [4, 8], "xoi-tram": [8, 10], "hat-de": [9, 10], "banh-ap-chao": [11, 2], "man-hau": [4, 6], "com-tu-le": [9, 10],
+  "bo-dak-lak": [5, 9], "long-khanh": [5, 8], "xeo-oc-gao": [6, 8], "quyt-hong": [12, 2], "ca-linh": [8, 11],
+}).forEach(([id, months]) => { MON.get(id).months = months; });
+const EN_MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
+/** Mùa của món theo từng ngôn ngữ, ví dụ "tháng 8–10"; món có quanh năm thì trả về chuỗi rỗng. */
+export function seasonOf(dish, lang) {
+  if (!dish.months) return "";
+  const [a, b] = dish.months;
+  return { en: `${EN_MONTHS[a - 1]}–${EN_MONTHS[b - 1]}`, zh: `${a}月–${b}月`, ko: `${a}~${b}월`, ja: `${a}〜${b}月` }[lang] || `tháng ${a}–${b}`;
+}
 
 /* Mỗi vùng: món ăn sáng / đặc sản nên thử hoặc mua về */
 const VUNG = {
-  "ha-noi": ["pho xoi-xeo banh-cuon-tt bun-rieu", "bun-thang bun-dau ca-phe-trung com-vong cha-ca"],
+  "ha-noi": ["pho xoi-xeo banh-cuon-tt bun-rieu", "bun-cha bun-thang bun-dau cha-ca ca-phe-trung com-vong"],
   "ha-giang": ["banh-cuon-trung pho-chua xoi-ngu-sac", "men-men trau-gac-bep mat-ong-bac-ha che-shan thang-co"],
-  "sa-pa": ["pho-con-sui banh-cuon xoi-ngu-sac", "thang-co rau-su-su trau-gac-bep ruou-tao-meo ca-hoi"],
-  "ninh-binh": ["mien-luon bun-moc pho", "com-chay oc-nui nem-yen-mac ruou-kim-son"],
-  "ha-long": ["banh-cuon-cha-muc bun-be-be xoi-cha-muc", "ngan sa-sung ga-tien-yen banh-gai"],
+  "sa-pa": ["con-sui banh-cuon xoi-ngu-sac", "thang-co ca-hoi ca-tam rau-su-su trau-gac-bep ruou-tao-meo"],
+  "ninh-binh": ["mien-luon bun-moc pho", "de-nui com-chay oc-nui nem-yen-mac ruou-kim-son"],
+  "ha-long": ["banh-cuon-cha-muc bun-be-be xoi-cha-muc", "cha-muc ngan sa-sung sua-chua-tc"],
   "cao-bang": ["banh-cuon-canh pho-chua xoi-tram", "lap-xuong hat-de mien-dong banh-ap-chao vit-quay"],
-  "moc-chau": ["xoi-nep-nuong pho sua-tuoi", "be-chao cai-meo sua-chua ca-suoi man-hau"],
-  "mai-chau": ["xoi-ngu-sac pho com-lam", "trau-gac-bep mang-dang ruou-can ca-suoi ga-doi"],
+  "moc-chau": ["xoi-nep-nuong pho bun-ca", "be-chao ca-suoi cai-meo ca-hoi sua-chua man-hau"],
+  "mai-chau": ["xoi-ngu-sac pho chao-ga", "com-lam ga-doi ca-suoi trau-gac-bep mang-dang ruou-can"],
   "cat-ba": ["bun-tom banh-da-cua bun-ca", "tu-hai ca-song ghe mam-cat-hai"],
-  "hue": ["bun-bo-hue banh-canh-ca-loc com-hen", "banh-khoai che-hue nem-lui me-xung banh-beo"],
+  "hue": ["bun-bo-hue com-hen banh-canh-cua", "banh-khoai che-hue nem-lui me-xung banh-beo"],
   "da-nang": ["mi-quang bun-cha-ca banh-mi", "cuon-heo goi-nam-o banh-xeo cha-bo kho-me"],
-  "hoi-an": ["banh-mi mi-quang cao-lau", "banh-vac hen-xao che-bap com-ga be-thui"],
-  "phong-nha": ["chao-canh bot-loc banh-beo", "luon-om xeo-qb khoai-deo"],
-  "quy-nhon": ["bun-cha-ca hoi-long-heo bun-ram", "nem-cho-huyen it-la-gai tom-nhay bau-da"],
+  "hoi-an": ["banh-mi mi-quang cao-lau", "banh-vac hen-xao che-bap com-ga uot-thit-nuong"],
+  "phong-nha": ["chao-canh bot-loc banh-beo", "ga-muoi-cheo ca-tram luon-om xeo-qb khoai-deo"],
+  "quy-nhon": ["bun-cha-ca hoi-long-heo bun-ram", "tom-nhay ram-tom-dat nem-cho-huyen it-la-gai bau-da"],
   "phu-yen": ["banh-canh-he hoi-long-heo bun-ca", "com-ga-py bo-mot-nang so-huyet mat-ca-ngu"],
   "nha-trang": ["bun-sua banh-can bun-ca", "banh-canh-cha-ca tom-hum yen-sao nem-ninh-hoa"],
-  "da-lat": ["mi-xiu-mai banh-can mi-quang", "atiso dau-tay sua-dau trang-nuong lau-ga-la-e uot-long-ga ca-phe"],
-  "buon-ma-thuot": ["pho-kho uot-thit-nuong ca-phe", "canh-thut ca-lang ruou-can bo-dak-lak bun-do"],
+  "da-lat": ["mi-xiu-mai banh-can mi-quang", "lau-ga-la-e uot-long-ga trang-nuong sua-dau atiso dau-tay"],
+  "buon-ma-thuot": ["uot-thit-nuong bun-rieu-cua banh-canh-ca-loc", "ga-com-lam bun-do ca-lang ca-phe-bmt ruou-can bo-dak-lak"],
   "phan-thiet": ["banh-canh-cha-ca hoi-long-heo banh-can", "lau-tha goi-ca-mai muc-mot-nang thanh-long mam-phan-thiet"],
-  "mui-ne": ["banh-canh-cha-ca banh-can mi-quang", "muc-mot-nang thanh-long mam-phan-thiet lau-tha goi-ca-mai"],
+  "mui-ne": ["banh-canh-cha-ca banh-can mi-quang-pt", "lau-tha goi-ca-mai rang-muc muc-mot-nang thanh-long mam-phan-thiet"],
   "tp-ho-chi-minh": ["com-tam hu-tieu banh-mi", "ca-phe-sua-da goi-cuon pha-lau che oc"],
-  "vung-tau": ["banh-khot hu-tieu-muc bun-ca", "bong-lan hau-long-son goi-ca-mai lau-ca-duoi"],
-  "can-tho": ["hu-tieu bun-ca com-tam", "vit-chao banh-cong tet-la-cam nem-cai-rang lau-mam"],
-  "ben-tre": ["canh-vit hu-tieu com-tam", "xeo-oc-gao keo-dua my-long son-doc loc-nuong-trui"],
+  "vung-tau": ["banh-khot hu-tieu-muc banh-canh-ghe", "lau-ca-duoi hau-long-son goi-ca-mai bong-lan"],
+  "can-tho": ["hu-tieu com-tam bun-mam", "vit-chao banh-cong tet-la-cam nem-cai-rang lau-mam"],
+  "ben-tre": ["hu-tieu com-tam banh-mi", "canh-vit loc-nuong-trui xeo-oc-gao keo-dua my-long son-doc"],
   "chau-doc": ["bun-ca bun-ken com-tam", "mam-chau-doc bo-thot-not duong-thot-not la-chuc lau-mam tung-lo-mo"],
-  "sa-dec": ["hu-tieu-sd com-tam banh-mi", "nem-lai-vung quyt-hong ca-linh phong-tom"],
-  "ca-mau": ["bun-nuoc-leo hu-tieu com-tam", "vop ba-khia tom-kho mat-ong-tram cua-ca-mau"],
-  "ha-tien": ["hu-tieu-hap xoi-ha-tien bun-ken", "ghe ca-xiu canh-ghe bo-thot-not"],
-  "soc-trang-bac-lieu": ["bun-nuoc-leo tam-xiu-mai bo-cay", "lap-vung-thom banh-pia nhan-bac-lieu banh-cong"],
+  "sa-dec": ["hu-tieu-sd com-tam banh-mi", "tam-bi ca-linh nem-lai-vung quyt-hong phong-tom"],
+  "ca-mau": ["bun-nuoc-leo tam-cay hu-tieu com-tam", "cua-ca-mau vop ba-khia tom-kho mat-ong-tram"],
+  "ha-tien": ["hu-tieu-hap xoi-ha-tien bun-ken", "ca-trich ghe ca-xiu canh-ghe"],
+  "soc-trang-bac-lieu": ["bun-nuoc-leo tam-ngan-dua bo-cay", "bun-goi-da banh-cong banh-pia lap-vung-thom nhan-bac-lieu"],
   "phu-quoc": ["bun-quay bun-ken banh-canh-cha-ca", "ruou-sim ca-trich nhum tieu-phu-quoc mam-phu-quoc ghe-ham-ninh"],
-  "con-dao": ["bun-rieu-cua chao-hau banh-mi", "mam-hau mut-hat-bang ca-mu oc-vu-nang"],
-  "tay-ninh": ["canh-trang-bang hu-tieu-chay com-tam", "phoi-suong muoi-tom mang-cau bo-to"],
-  "dong-nai": ["hu-tieu com-tam banh-mi", "buoi ca-lang goi-bien-hoa long-khanh"],
-  "mu-cang-chai": ["xoi-tu-le pho banh-cuon", "com-tu-le ca-suoi trau-gac-bep ruou-tao-meo ga-doi"],
-  "ly-son": ["chao-nhum bun-ca banh-mi", "goi-rong-bien goi-toi toi-ly-son cua-det"],
+  "con-dao": ["bun-rieu-cua chao-hau banh-mi", "oc-vu-nang cua-mat-trang ca-mu mam-hau mut-hat-bang"],
+  "tay-ninh": ["canh-trang-bang hu-tieu-chay com-tam", "bo-to phoi-suong nem-buoi muoi-tom mang-cau"],
+  "dong-nai": ["hu-tieu com-tam banh-mi", "ga-buoi ca-lang goi-bien-hoa buoi long-khanh"],
+  "mu-cang-chai": ["xoi-tu-le pho", "ca-suoi ga-den trau-gac-bep com-tu-le ruou-tao-meo"],
+  "ly-son": ["chao-nhum bun-ca banh-mi", "cua-hd goi-toi goi-rong-bien cua-det toi-ly-son"],
   // Nơi ngủ dọc đường có món sáng khác với trung tâm vùng; ở homestay thì chủ nhà nấu
-  "bac-lieu": ["bo-cay tam-xiu-mai"],
+  "bac-lieu": ["bo-cay tam-ngan-dua"],
   "du-gia": ["xoi mi-trung banh-chuoi"], "hoang-su-phi": ["xoi mi-trung banh-chuoi"], "pu-luong": ["xoi mi-trung banh-chuoi"],
   "ban-gioc": ["xoi mi-trung banh-chuoi"], "nam-cat-tien": ["mi-trung banh-mi hu-tieu"],
 };
 const MANG_THEO = "banh-mi xoi trai-cay";
 /* Đồ uống, trái cây, quà mang về: ngon nhưng không thay được một bữa */
-const QUA = new Set(`com-vong ca-phe-trung mat-ong-bac-ha che-shan ruou-tao-meo ruou-kim-son banh-gai hat-de mien-dong sua-chua man-hau ruou-can
-mam-cat-hai me-xung che-hue kho-me cha-bo che-bap khoai-deo nem-cho-huyen it-la-gai bau-da yen-sao atiso dau-tay sua-dau ca-phe bo-dak-lak thanh-long
+const QUA = new Set(`com-vong ca-phe-trung mat-ong-bac-ha che-shan ruou-tao-meo ruou-kim-son sua-chua-tc hat-de mien-dong sua-chua man-hau ruou-can
+mam-cat-hai me-xung che-hue kho-me cha-bo che-bap khoai-deo nem-cho-huyen it-la-gai bau-da yen-sao atiso dau-tay sua-dau ca-phe-bmt bo-dak-lak thanh-long
 mam-phan-thiet ca-phe-sua-da che bong-lan tet-la-cam keo-dua my-long son-doc mam-chau-doc bo-thot-not duong-thot-not nem-lai-vung quyt-hong phong-tom
-mat-ong-tram tom-kho ba-khia lap-vung-thom banh-pia nhan-bac-lieu ruou-sim tieu-phu-quoc mam-phu-quoc mam-hau mut-hat-bang phoi-suong muoi-tom mang-cau
+mat-ong-tram tom-kho ba-khia lap-vung-thom banh-pia nhan-bac-lieu nem-buoi ruou-sim tieu-phu-quoc mam-phu-quoc mam-hau mut-hat-bang phoi-suong muoi-tom mang-cau
 buoi long-khanh com-tu-le toi-ly-son nem-yen-mac`.split(/\s+/).map((id) => MON.get(id)));
 
 const list = (ids) => ids.split(" ").map((id) => MON.get(id));
-const said = (text, name) => text.includes(name[0].toLowerCase());
+/* Tên ngắn để nhận ra món đã có sẵn trong câu, ví dụ "Dê tái chanh" cũng là thịt dê */
+Object.entries({ "de-nui": "dê ", "cha-muc": "chả mực", "cua-ca-mau": "cua ", "ca-trich": "cá trích", "ga-com-lam": "gà nướng", "ga-muoi-cheo": "gà nướng", "ca-phe-bmt": "cà phê", "nhum": "nhum" })
+  .forEach(([id, key]) => { MON.get(id).key = key; });
+const said = (text, dish) => text.includes(dish.key || dish[0].toLowerCase());
 
 /**
- * Gợi ý cho từng bữa của cả lịch. Trả về Map: dòng bữa ăn → { kind: am | ds | bring, r?, dishes: [tên năm thứ tiếng] }.
+ * Gợi ý cho từng bữa của cả lịch. Trả về Map: dòng bữa ăn → { kind: am | ds | bring, r?, dishes: [tên năm thứ tiếng], fresh: [món cần kèm câu tả] }.
  */
 export function dishesFor(clocks, regionOf) {
   const tips = new Map();
@@ -285,7 +394,7 @@ export function dishesFor(clocks, regionOf) {
       const all = list((VUNG[spot] || VUNG[nightRegion(spot)])[0]);
       const n = mornings.get(spot) || 0;
       mornings.set(spot, n + 1);
-      const turn = [0, 1, 2].map((k) => all[(n * 2 + k) % 3]).sort((a, b) => said(written, a) - said(written, b));
+      const turn = all.slice(0, 3).map((_, k) => all[(n * 2 + k) % all.length]).sort((a, b) => said(written, a) - said(written, b));
       tips.set(e, { kind: "am", dishes: turn.slice(0, 2) });
       return;
     }
@@ -306,10 +415,21 @@ export function dishesFor(clocks, regionOf) {
       const able = all.filter((d) => e.kind === "eat" || !QUA.has(d));
       const fresh = able.filter((d) => !said(today, d));
       const fit = fresh.length || e.kind === "eat" ? fresh : able;
-      const dishes = fit.map((d, n) => [d, shown.get(d), n]).sort((a, b) => a[1] - b[1] || a[2] - b[2]).slice(0, 2).map(([d]) => d);
+      const order = fit.map((d, n) => [d, shown.get(d), n]).sort((a, b) => a[1] - b[1] || a[2] - b[2]).map(([d]) => d);
+      // Món ăn đứng trước, trà rượu hay quà mang về đứng sau
+      const first = order.find((d) => !QUA.has(d));
+      const dishes = (first ? [first, ...order.filter((d) => d !== first)] : order).slice(0, 2);
       dishes.forEach((d) => shown.set(d, shown.get(d) + 1));
       if (dishes.length) tips.set(e, { kind: "ds", r, dishes });
     });
+  });
+  // Câu tả chỉ hiện ở lần đầu món đó được gợi ý
+  const told = new Set();
+  clocks.flat().forEach((e) => {
+    const tip = tips.get(e);
+    if (!tip) return;
+    tip.fresh = tip.dishes.filter((d) => d.about && !told.has(d));
+    tip.fresh.forEach((d) => told.add(d));
   });
   return tips;
 }
