@@ -266,7 +266,13 @@ const readBill = (page) => page.evaluate(() => {
   const num = (s) => { const n = s.replace('đ', '').split('–').map((x) => Number(x.replaceAll('.', ''))); return [n[0], n[n.length - 1]]; };
   const rows = [...document.querySelectorAll('.tc-line li')].map((li) => ({ name: li.querySelector('span').firstChild.textContent, sum: num(li.querySelector('b').textContent), src: li.querySelector('a')?.href, text: li.querySelector('small').textContent }));
   const mil = (v) => (Math.round(v / 1e5) / 10).toLocaleString('vi-VN');
-  const [lo, hi] = rows.reduce((a, r) => [a[0] + r.sum[0], a[1] + r.sum[1]], [0, 0]);
+  // Khoản khách tự điền ở "Chưa cộng", và mục khách nhập cả mục thì thay cho các dòng bên trong
+  const own = [...document.querySelectorAll('.tc-blank input')].reduce((n, el) => n + Number(el.value.replace(/\D/g, '')), 0);
+  const lines = [...document.querySelectorAll('.tc-line')].map((el) => {
+    const typed = Number(el.querySelector('input').value.replace(/\D/g, ''));
+    return typed ? [typed, typed] : [...el.querySelectorAll('li > b')].map((x) => num(x.textContent)).reduce((a, x) => [a[0] + x[0], a[1] + x[1]], [0, 0]);
+  });
+  const [lo, hi] = lines.reduce((a, r) => [a[0] + r[0], a[1] + r[1]], [own, own]);
   return { rows, lo, hi, want: mil(lo) === mil(hi) ? mil(lo) : `${mil(lo)}–${mil(hi)}`, shown: document.getElementById('tc-sum').textContent };
 });
 
@@ -286,6 +292,7 @@ test('Trang Đà Lạt tự tính tiền: đổi số người, chỗ ngủ, nơ
   await page.click('[data-step="k"][data-by="1"]');
   assert.ok((await check('thêm người')).lo > first.lo);
   const names = (b) => b.rows.map((r) => r.name).join();
+  assert.equal(await page.locator('.tc-odd:not(:empty)').count(), 0);
   const pick = (name, value) => page.locator(`[name="${name}"][value="${value}"]`);
   await pick('p', 'datanla').check({ force: true });
   assert.match(names(await check('thêm Datanla')), /Datanla/);
@@ -302,15 +309,51 @@ test('Trang Đà Lạt tự tính tiền: đổi số người, chỗ ngủ, nơ
   assert.match(names(await check('vào phòng sớm')), /Vào phòng sớm/);
   await pick('o', 'khac').check({ force: true });
   await page.fill('#tc-gp', '900000');
+  await page.fill('#tc-ve', '20000');
+  assert.match(await page.locator('#tc-odd-ve').innerText(), /200\.000–550\.000đ/, 'giá lạ thì nhắc, vẫn cho nhập');
+  await check('giá lạ');
   await page.fill('#tc-ve', '300000');
+  assert.equal(await page.locator('#tc-odd-ve').innerText(), '');
   assert.ok((await check('tự nhập giá')).rows.some((r) => r.sum[0] === 900000));
+  // Điền khoản còn thiếu, nhập lại cả một mục, đặt mức định chi: gõ từng số vẫn giữ con trỏ trong ô
+  const missing = async () => Number((await page.locator('#tc-state').innerText()).match(/\d+/)?.[0] || 0);
+  const before = await missing(), plain = (await readBill(page)).lo;
+  await page.locator('#tc-them-cafe').pressSequentially('250000');
+  assert.equal(await page.locator('#tc-them-cafe').inputValue(), '250.000');
+  assert.equal((await check('điền cà phê')).lo, plain + 250000);
+  assert.equal(await missing(), before - 1);
+  await page.click('[data-line="eat"] summary');
+  await page.locator('#tc-own-eat').pressSequentially('1500000');
+  assert.equal(await page.locator('#tc-own-eat').inputValue(), '1.500.000');
+  const eaten = await check('nhập cả mục ăn uống');
+  await page.fill('#tc-ns', String(eaten.hi + 1000000));
+  assert.match(await page.locator('#tc-ns-say').innerText(), /Còn dư 1/);
+  await page.fill('#tc-ns', String(eaten.lo - 1000000));
+  assert.match(await page.locator('#tc-ns-say').innerText(), /Vượt 1/);
   await pick('x', 'rieng').check({ force: true });
-  assert.doesNotMatch(names(await check('đi xe nhà')), /Xe khách|xe máy/);
+  assert.doesNotMatch(names(await check('đi xe nhà')), /xe khách|xe máy/i);
+  // Ô tô: chọn cỡ xe thì số xe đổi theo, cỡ nào chưa có giá thì nằm ở "Chưa cộng"
+  await pick('x', 'san').check({ force: true });
+  await pick('d', 'oto').check({ force: true });
+  await page.click('[data-step="n"][data-by="1"]');
+  await page.click('[data-step="n"][data-by="1"]');
+  assert.match((await check('xe 4 chỗ')).rows.find((r) => /4 chỗ/.test(r.name)).text, /× 2 xe/);
+  await pick('c', '7').check({ force: true });
+  assert.doesNotMatch(names(await check('xe 7 chỗ')), /chỗ có tài xế/);
+  assert.match(await page.locator('#tc-blank').innerText(), /Thuê 1 xe 7 chỗ/);
+  await page.fill('#tc-them-xe', '2400000');
+  await pick('x', 'bay').check({ force: true });
+  assert.match(names(await check('đi máy bay')), /Xe buýt sân bay/);
   // Gửi link cho bạn đi cùng: mở lại vẫn đúng các lựa chọn
   const last = seen.at(-1);
   await page.reload();
   await page.waitForSelector('.tc-day');
   assert.equal((await readBill(page)).lo, last.lo);
+  // Mở lại từ link trống: còn nguyên lựa chọn lần trước, bấm làm lại thì về ban đầu
+  await open(page, 'da-lat-2-ngay-1-dem.html?lang=vi', '.tc-again');
+  assert.equal((await readBill(page)).lo, last.lo);
+  await page.click('.tc-again [data-reset]');
+  assert.equal((await readBill(page)).lo, first.lo);
   for (const from of ['vung-dat.html?r=da-lat&lang=vi', 'chuyen-di.html?r=da-lat&lang=vi']) {
     await open(page, from, 'a[href="./da-lat-2-ngay-1-dem.html"]');
   }
@@ -328,7 +371,7 @@ test('Lịch Đà Lạt chia theo buổi, không ghi giờ từng phút; ngày c
         ids: [...el.querySelectorAll('strong a')].map((a) => a.textContent),
         load: Object.fromEntries([...el.querySelectorAll('.tc-load [data-min]')].map((x) => [x.className, Number(x.dataset.min)])),
       })),
-      left: [...document.querySelectorAll('[data-drop]')].map((x) => x.textContent.trim()),
+      left: [...document.querySelectorAll('[data-left] strong')].flatMap((x) => x.textContent.split(', ')),
       prenn: document.querySelector('[data-price="thac-prenn"]').textContent,
     }));
     const seen = r.parts.flatMap((x) => x.ids), bill = (await readBill(page)).rows.map((x) => x.name);
@@ -351,6 +394,62 @@ test('Lịch Đà Lạt chia theo buổi, không ghi giờ từng phút; ngày c
   assert.equal(a.left.length + b.left.length + c.left.length, 0);
   assert.deepEqual([a.prenn, c.prenn], ['220.000đ', '255.000đ']);
 }, { viewport: { width: 390, height: 844 } });
+
+test('Lịch Đà Lạt: chọn ngày thì tự biết cuối tuần hay lễ, giờ tới và giờ về đổi được, nơi nhất định ghé được giữ, có lý do khi không kịp, đổi được thứ tự', async (page) => {
+  const names = () => page.evaluate(() => [...document.querySelectorAll('.tc-go strong a')].map((x) => x.textContent));
+  const kind = () => page.locator('[name="g"]:checked').inputValue();
+  await open(page, 'da-lat-2-ngay-1-dem.html?lang=vi', '.tc-day');
+  for (const [day, want] of [['2027-03-02', 'thuong'], ['2027-03-05', 'cuoi'], ['2027-02-05', 'le']]) {
+    await page.fill('#tc-ngay', day);
+    assert.equal(await kind(), want, day);
+  }
+  assert.match(await page.locator('.tc-day h3').first().innerText(), /Thứ Sáu 5\/2/);
+  assert.match(await page.locator('#tc-ngay-note').innerText(), /Tết Nguyên đán/);
+  // Đủ mọi cách đi, giờ tới, giờ về: không nơi nào mất hay lặp, không chữ hỏng, không buổi nào quá giờ
+  const bad = await page.evaluate(async () => {
+    const T = await import('./js/app/tinh-chuyen.js'), G = await import('./js/app/gia-da-lat.js'), out = [];
+    let i = 0;
+    for (const x of Object.keys(T.MODES)) for (const g of Object.keys(G.WHEN)) for (const den of [0, ...T.ARRIVE]) for (const di of [0, ...T.LEAVE]) {
+      const st = { ...T.freshState(), x, g, den, di, nd: Object.keys(G.PACES)[i % 3], s: i % 2 ? 'gui' : 'som', d: ['may', 'oto', 'khong'][i % 3], tu: i % 5 ? 'hcm' : 'khac' };
+      i++;
+      const plan = T.schedule(st, 6), seen = plan.days.flat().flatMap((d) => d.rows).filter((r) => r.id).map((r) => r.id);
+      const ok = new Set(seen).size === seen.length && seen.length + plan.left.length === st.p.length && !plan.days.flat().some((d) => d.over);
+      if (!ok || /undefined|NaN/.test(JSON.stringify([plan.days, T.bill(st, plan)]))) out.push([x, g, den, di].join());
+    }
+    return { out, i };
+  });
+  assert.ok(bad.i > 800);
+  assert.deepEqual(bad.out, []);
+  // Nơi không kịp có lý do và cách gỡ; bấm vào thì nơi đó có trong lịch
+  await open(page, 'da-lat-2-ngay-1-dem.html?lang=vi&g=cuoi&p=xuanhuong.lamvien.cap-treo-da-lat.truclam.linhphuoc.datanla.dinh.thac-prenn.langbiang.chodem', '[data-fix]');
+  const wanted = page.locator('[data-left]').first(), who = (await wanted.locator('strong').innerText()).split(', ')[0];
+  assert.ok((await wanted.locator('small').innerText()).length > 10);
+  await wanted.locator('[data-fix]').click();
+  assert.ok((await names()).includes(who), who);
+  assert.equal(await page.locator(`.tc-star[aria-pressed="true"][aria-label*="${who}"]`).count(), 1);
+  // Đánh sao một nơi đang bị loại rồi bỏ sao
+  await page.locator('[data-star="xuanhuong"]').click();
+  assert.match(page.url(), /[?&.=]xuanhuong/);
+  // Đổi thứ tự bằng nút, giữ nguyên sau khi tải lại, rồi trả về cho trang xếp
+  await open(page, 'da-lat-2-ngay-1-dem.html?lang=vi&g=cuoi', '.tc-day');
+  const auto = await names();
+  await page.click('#tc-edit');
+  await page.locator('[data-move][data-by="1"]').first().click();
+  const mine = await names();
+  assert.notDeepEqual(mine, auto);
+  assert.deepEqual([...mine].sort(), [...auto].sort());
+  await page.reload();
+  await page.waitForSelector('.tc-mine');
+  assert.deepEqual(await names(), mine);
+  // Dồn hết vào buổi đầu thì trang báo quá giờ chứ không tự bỏ nơi nào
+  await page.click('#tc-edit');
+  for (let i = 0; i < 12 && !(await page.locator('.tc-over').count()); i++) await page.locator('[data-move][data-by="-1"]:not([disabled])').last().click();
+  assert.match(await page.locator('.tc-over').first().innerText(), /Quá giờ chừng/);
+  assert.equal((await names()).length, auto.length);
+  await page.click('[data-auto]');
+  assert.deepEqual(await names(), auto);
+  assert.match(await page.locator('.tc-gmap').first().getAttribute('href'), /^https:\/\/www\.google\.com\/maps\/dir\//);
+});
 
 test('Tên trên thẻ trình duyệt đổi theo ngôn ngữ, tải lại vẫn giữ', async (page) => {
   for (const file of ['index', 'kham-pha', 'ban-do', 'chuyen-di', 'yeu-thich', 'lienhe', 'ghi-cong', 'chinh-sach']) {

@@ -24,11 +24,11 @@ const PARTS = [
   {
     h: ["Lưu ngay trên máy bạn", "Saved on your own device", "保存在你自己设备上的内容", "내 기기에 저장되는 정보", "お使いの端末に保存されるもの"],
     p: [[
-      "Nơi bạn thả tim, nơi bạn đánh dấu đã ghé, ngôn ngữ, giao diện Noel hoặc Tết, lựa chọn giảm chuyển động, các lựa chọn khi nhờ gợi ý, địa danh xem gần nhất ở mỗi vùng và lúc bạn gửi thư lần cuối.",
-      "Places you have hearted or marked as visited, your language, the Christmas or Tet look, the reduced motion setting, your choices when asking for suggestions, the last place you viewed in each region, and the time you last sent a message.",
-      "你收藏或标记去过的地点、语言、圣诞或春节外观、减少动画设置、推荐时的选择、每个地区最近看过的地点，以及上次发送留言的时间。",
-      "하트를 누르거나 방문으로 표시한 장소, 언어, 크리스마스·설 테마, 동작 줄이기 설정, 추천을 받을 때 고른 조건, 지역별로 마지막에 본 장소, 마지막으로 메시지를 보낸 시각입니다.",
-      "ハートや訪問済みを付けた場所、言語、クリスマス・テトの表示、動きを減らす設定、おすすめの条件、各地域で最後に見た場所、最後にメッセージを送った時刻です。",
+      "Nơi bạn thả tim, nơi bạn đánh dấu đã ghé, ngôn ngữ, giao diện Noel hoặc Tết, lựa chọn giảm chuyển động, các lựa chọn khi nhờ gợi ý, các lựa chọn và số tiền bạn nhập ở trang Đà Lạt 2 ngày 1 đêm, địa danh xem gần nhất ở mỗi vùng và lúc bạn gửi thư lần cuối.",
+      "Places you have hearted or marked as visited, your language, the Christmas or Tet look, the reduced motion setting, your choices when asking for suggestions, the choices and amounts you enter on the Da Lat 2-day cost page, the last place you viewed in each region, and the time you last sent a message.",
+      "你收藏或标记去过的地点、语言、圣诞或春节外观、减少动画设置、推荐时的选择、你在大叻两天一夜费用页面中的选择和填写的金额、每个地区最近看过的地点，以及上次发送留言的时间。",
+      "하트를 누르거나 방문으로 표시한 장소, 언어, 크리스마스·설 테마, 동작 줄이기 설정, 추천을 받을 때 고른 조건, 달랏 1박 2일 비용 페이지에서 고른 항목과 입력한 금액, 지역별로 마지막에 본 장소, 마지막으로 메시지를 보낸 시각입니다.",
+      "ハートや訪問済みを付けた場所、言語、クリスマス・テトの表示、動きを減らす設定、おすすめの条件、ダラット1泊2日の費用ページで選んだ内容と入力した金額、各地域で最後に見た場所、最後にメッセージを送った時刻です。",
     ], [
       "Tất cả nằm trong bộ nhớ của trình duyệt, Dạo Việt không nhận được. Muốn xoá, bạn xoá dữ liệu của trang này trong cài đặt trình duyệt.",
       "All of this stays in your browser and is not sent to us. To delete it, clear this site's data in your browser settings.",

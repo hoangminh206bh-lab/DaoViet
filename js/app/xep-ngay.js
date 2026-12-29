@@ -19,9 +19,10 @@ const EMPTY = 60; // buổi bỏ trống bị trừ điểm, để hai ngày chi
 const NOON = 11 * 60 + 30;
 const FAR = 6; // km: xa hơn mức này thì tránh xếp ngay sau một đêm ngủ trên xe
 
-/** Chạy thử một buổi theo đúng thứ tự; không kịp giờ thì trả về null. */
-function run(slot, list, base, legOf) {
+/** Chạy thử một buổi theo đúng thứ tự; không kịp giờ thì trả về null. loose: khách tự xếp thì vẫn nhận, chỉ ghi lại phần quá giờ (over) và nơi đã đóng cửa (shut). */
+function run(slot, list, base, legOf, loose) {
   let t = slot.from, pos = base, cost = 0, meal = slot.meal || 0;
+  const shut = [];
   const lunch = () => { if (meal && t >= NOON) { t += meal; meal = 0; } }; // buổi đi luôn cả ngày thì ăn trưa dọc đường
   const rows = [];
   for (const u of list) {
@@ -29,8 +30,9 @@ function run(slot, list, base, legOf) {
     t += leg;
     lunch();
     const open = u.open.find(([a, b]) => Math.max(t, a) + u.min <= b);
-    if (!open || open[0] - t > 30) return null;
-    const wait = Math.max(0, open[0] - t);
+    if (!loose && (!open || open[0] - t > 30)) return null;
+    if (!open) shut.push(u.id);
+    const wait = open ? Math.max(0, open[0] - t) : 0;
     t += wait;
     rows.push({ unit: u, from: t, to: t + u.min, leg });
     t += u.min;
@@ -39,16 +41,19 @@ function run(slot, list, base, legOf) {
     pos = u.at;
   }
   const back = legOf(pos, base);
-  if (list.length && t + back + meal > slot.to + 10) return null;
+  const over = list.length ? Math.max(0, t + back + meal - slot.to) : 0;
+  if (!loose && over > 10) return null;
   const load = (t - slot.from) / (slot.to - slot.from);
-  return { rows, back: list.length ? back : 0, cost: list.length ? cost + back + 40 * load * load : EMPTY };
+  return { rows, back: list.length ? back : 0, cost: list.length ? cost + back + 40 * load * load : EMPTY, over, shut };
 }
 
 /**
- * units: [{ id, at: [lat, lng], min, open: [[từ, đến]], early? }], slots: [{ from, to, tired?, meal? }] (phút tính từ 0 giờ).
- * legOf(a, b): số phút đi đường dùng để xếp. Trả về { slots: [{ rows: [{ unit, from, to, leg }], back }], left: [unit không đủ giờ] }.
+ * units: [{ id, at: [lat, lng], min, open: [[từ, đến]], early?, must? }], slots: [{ from, to, tired?, meal? }] (phút tính từ 0 giờ). must: nhất định phải ghé.
+ * legOf(a, b): số phút đi đường dùng để xếp. start: thứ tự khách tự xếp, mỗi buổi một danh sách unit; các nơi còn lại chỉ chen vào chỗ còn trống.
+ * tries: số thứ tự đem thử. Trả về { slots: [{ rows: [{ unit, from, to, leg }], back, over, shut }], left: [unit không đủ giờ] }.
  */
-export function arrange(units, slots, base, legOf = legMin) {
+export function arrange(all, slots, base, legOf = legMin, { start = null, tries = 90 } = {}) {
+  const units = start ? all.filter((u) => !start.flat().includes(u)) : all;
   let seed = 7;
   const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const orders = [
@@ -56,13 +61,13 @@ export function arrange(units, slots, base, legOf = legMin) {
     [...units].sort((a, b) => km(base, b.at) - km(base, a.at)),
     [...units].sort((a, b) => a.min - b.min),
   ];
-  while (units.length > 1 && orders.length < 90) {
+  while (units.length > 1 && orders.length < tries) {
     orders.push(units.map((u) => [rand(), u]).sort((a, b) => a[0] - b[0]).map(([, u]) => u));
   }
   let best = null;
   for (const order of orders) {
-    const lists = slots.map(() => []);
-    const now = slots.map(() => ({ rows: [], back: 0, cost: EMPTY }));
+    const lists = slots.map((_, i) => [...(start?.[i] || [])]);
+    const now = slots.map((slot, i) => run(slot, lists[i], base, legOf, true));
     const left = [];
     for (const u of order) {
       let pick = null;
@@ -75,7 +80,7 @@ export function arrange(units, slots, base, legOf = legMin) {
       });
       if (pick) { lists[pick.s] = pick.list; now[pick.s] = pick.res; } else left.push(u);
     }
-    const score = left.length * 1000 + now.reduce((n, x) => n + x.cost, 0);
+    const score = left.reduce((n, u) => n + (u.must ? 5000 : 1000), 0) + now.reduce((n, x) => n + x.cost, 0);
     if (!best || score < best.score) best = { score, slots: now, left };
   }
   return best;

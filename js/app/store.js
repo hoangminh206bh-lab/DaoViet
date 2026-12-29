@@ -47,6 +47,8 @@ const cleanIds = (v) =>
 
 export const favStore = makeStore("fav", [], cleanIds);
 export const visitedStore = makeStore("visited", [], cleanIds);
+/** Lựa chọn lần trước ở trang tính tiền Đà Lạt, viết giống phần đuôi của link */
+export const tripStore = makeStore("dalat", "", (v) => (typeof v === "string" ? v : ""));
 
 /** Thêm hoặc bỏ một địa danh. Không lưu được thì trả lại như cũ và báo, để khách không tưởng là đã lưu. */
 export function toggleIn(store, id) {

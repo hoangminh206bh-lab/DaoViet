@@ -48,7 +48,8 @@ Sửa cả `text` lẫn `amount` cho khớp nhau, rồi thêm trang đã xem và
 
 - `PLACES`: vé người lớn (`adult`), vé trẻ em (`kid`), giờ mở cửa. Bỏ `adult` đi thì trang ghi "Chưa rõ giá" và không cộng vào tổng.
 - `STAYS`: khách sạn, giá từng loại phòng, giờ nhận và trả phòng, phụ thu vào sớm (`early`, ví dụ `.5` là nửa tiền phòng; không biết thì để `null`).
-- `BUS`, `RIDES`, `FOODS`: xe khách, xe trong phố, món ăn.
+- `BUS`, `AIRPORT`, `RIDES`, `CARS`, `FOODS`: xe khách, xe buýt sân bay, xe trong phố, ô tô theo số chỗ, món ăn. `CARS` có `day: null` là chưa có giá, khách tự nhập; tìm được giá thì điền kiểu `day: [900000, 1200000], src: "tên nguồn"`.
+- `BUS.usual`: khoảng giá vé thường gặp. Khách nhập lệch xa khoảng này thì trang nhắc xem lại, không cấm.
 - `SRC`: tên và link nơi lấy giá. `CHECKED`: ngày xem giá, xem lại thì đổi ngày này.
 
 Giờ mở cửa viết kiểu `[H(7, 30), H(17)]` nghĩa là 7:30 đến 17:00.
@@ -59,8 +60,10 @@ Thời gian đi chơi cũng sửa ở tệp này:
 - `wait: [5, 25, 60]`: xếp hàng nhiều nhất mấy phút vào ngày thường, cuối tuần, lễ Tết.
 - `WHEN`: mức kẹt xe (`jam`) và giờ tới nơi của từng loại ngày. `jam: [.2, .8]` nghĩa là chặng 20 phút cộng thêm từ 4 đến 16 phút.
 - `le`: giá riêng ngày lễ, nơi nào có thì ghi.
+- `HOLIDAYS`: các đợt nghỉ lễ, để khách chọn ngày là trang biết ngày lễ. **Mỗi năm phải thêm lịch mới**, đang có năm 2027.
+- `PACES`: ba nhịp đi. `rest: 30` là mỗi buổi chừa thêm 30 phút nghỉ.
 
-`wait` và `jam` là ước tính, đi thực tế thấy khác thì sửa số ở đây. Cách trang xếp nơi vào từng buổi nằm ở `js/app/xep-ngay.js`, bình thường không cần đụng tới.
+`wait` và `jam` là ước tính, đi thực tế thấy khác thì sửa số ở đây. Cách cộng tiền và chia buổi nằm ở `js/app/tinh-chuyen.js`, cách xếp nơi vào từng buổi nằm ở `js/app/xep-ngay.js`, bình thường không cần đụng tới.
 
 ## 4. Đổi ảnh
 

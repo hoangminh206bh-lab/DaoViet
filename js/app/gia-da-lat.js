@@ -22,6 +22,9 @@ export const SRC = {
   datanla: ["MerPerle, bài thác Datanla", `${MP}thac-datanla-da-lat`],
   mon: ["MerPerle, bài đặc sản", `${MP}dac-san-da-lat`],
   cho: ["MerPerle, bài chợ đêm", `${MP}cho-dem-da-lat`],
+  xekhach: ["MerPerle, bài xe đi Đà Lạt", `${MP}xe-di-da-lat`],
+  sanbay: ["MerPerle, bài sân bay Liên Khương", `${MP}san-bay-lien-khuong-di-da-lat`],
+  tre: ["MerPerle, bảng chiều cao miễn vé", `${MP}bo-tui-nhung-kinh-nghiem-du-lich-da-lat-co-tre-em`],
 };
 
 /* Đi ngày nào. jam: phần kẹt xe [ít, nhiều] cộng vào mỗi chặng; bus: xe đêm tới nơi cỡ mấy giờ; day: xe sáng và xe nhà tới nơi cỡ mấy giờ (phút).
@@ -30,6 +33,24 @@ export const WHEN = {
   thuong: { name: "Ngày thường", line: "Đường thoáng, ít xếp hàng", jam: [0, .3], bus: "5–7 giờ", late: 0, day: 13 * 60 + 30 },
   cuoi: { name: "Cuối tuần", line: "Đông, chờ cáp treo lâu", jam: [.2, .8], bus: "5–7 giờ", late: 15, day: 14 * 60 + 30 },
   le: { name: "Lễ, Tết", line: "Kẹt xe, việc gì cũng chậm", jam: [.5, 1.6], bus: "5–9 giờ", late: 30, day: 16 * 60 },
+};
+
+/* Ngày nghỉ lễ, để chọn ngày đi là trang biết ngày thường hay ngày lễ. Mỗi năm thêm lịch mới vào đây.
+   Năm 2027 tính theo ngày lễ trong luật và tin báo, chưa đọc được văn bản gốc; khách vẫn đổi loại ngày bằng tay được. */
+export const HOLIDAYS = [
+  ["2027-01-01", "2027-01-03", "Tết Dương lịch"],
+  ["2027-02-04", "2027-02-10", "Tết Nguyên đán"],
+  ["2027-04-16", "2027-04-18", "Giỗ Tổ Hùng Vương"],
+  ["2027-04-30", "2027-05-03", "lễ 30/4 và 1/5"],
+  ["2027-09-02", "2027-09-05", "Quốc khánh"],
+  ["2027-11-24", "2027-11-24", "Ngày Văn hóa Việt Nam"],
+];
+
+/* Đi kiểu nào: thư thả thì ở mỗi nơi lâu nhất và mỗi buổi chừa nửa tiếng nghỉ, đi nhiều thì ghé nhanh nhất */
+export const PACES = {
+  cham: { name: "Thư thả", line: "Ở lâu, có lúc ngồi nghỉ", rest: 30 },
+  vua: { name: "Vừa phải", line: "Không vội, không trống", rest: 0 },
+  nhieu: { name: "Đi nhiều nơi", line: "Ghé nhanh, kín ngày", rest: 0 },
 };
 
 /** Khu chợ và hồ Xuân Hương, nơi tính đường đi và về */
@@ -92,23 +113,32 @@ export const STAYS = {
   },
 };
 
-export const BUS = { price: 320000, src: "futa" };
+/* price: vé TP.HCM đi Đà Lạt. usual: giá các nhà xe, khách nhập lệch xa thì trang nhắc xem lại */
+export const BUS = { price: 320000, src: "futa", usual: [200000, 550000], usualSrc: "xekhach" };
+/* Xe buýt sân bay Liên Khương về phố, một người một lượt */
+export const AIRPORT = { price: 50000, src: "sanbay" };
 /* Đi lại trong phố, giá một ngày. le: ngày lễ nhân thêm [ít, nhiều] */
 export const RIDES = {
   may: { name: "Thuê xe máy", unit: "xe máy", seats: 2, day: [120000, 150000], le: [1.3, 1.5], src: "xe", need: "phải có bằng lái" },
-  oto: { name: "Ô tô có tài xế", unit: "ô tô", seats: 4, day: [500000, 850000], src: "tlty" },
+  oto: { name: "Ô tô có tài xế" },
+  khong: { name: "Taxi, hoặc có xe sẵn", line: "Không tính tiền thuê xe" },
+};
+/* Ô tô theo số chỗ, đã trừ ghế tài xế. day để null là chưa có giá chắc chắn, khách tự nhập. */
+export const CARS = {
+  4: { seats: 4, day: [500000, 850000], src: "tlty" },
+  7: { seats: 6, day: null },
+  16: { seats: 15, day: null },
 };
 
-/* Bữa ăn: when là các kiểu đi có bữa đó. per: mấy người một phần. */
-const NIGHT = ["dem"], BUSES = ["dem", "sang"], EVERY = ["dem", "sang", "rieng"];
+/* Bữa ăn: part là bữa nào (chuyến không có bữa đó thì không tính). per: mấy người một phần. */
 export const FOODS = [
-  { name: "Bánh mì xíu mại", meal: "sáng ngày 1", price: [15000, 40000], src: "mon", when: NIGHT },
-  { name: "Bánh ướt lòng gà", meal: "trưa ngày 1", price: [35000, 35000], src: "mon", when: NIGHT },
-  { name: "Lẩu gà lá é", meal: "tối ngày 1", price: [200000, 200000], per: 2, unit: "nồi nửa con", src: "mon", when: EVERY },
-  { name: "Bánh tráng nướng", meal: "chợ đêm", price: [15000, 35000], src: "mon", when: EVERY, at: "chodem" },
-  { name: "Sữa đậu nành nóng", meal: "chợ đêm", price: [10000, 15000], src: "mon", when: EVERY, at: "chodem" },
-  { name: "Bánh căn", meal: "sáng ngày 2", price: [20000, 20000], src: "mon", when: EVERY },
-  { name: "Nem nướng", meal: "trưa ngày 2", price: [45000, 45000], src: "mon", when: EVERY },
-  { name: "Bún hoặc cơm trong chợ", meal: "tối ngày 2", price: [35000, 60000], src: "cho", when: BUSES },
+  { name: "Bánh mì xíu mại", meal: "sáng ngày 1", part: "sang1", price: [15000, 40000], src: "mon" },
+  { name: "Bánh ướt lòng gà", meal: "trưa ngày 1", part: "trua1", price: [35000, 35000], src: "mon" },
+  { name: "Lẩu gà lá é", meal: "tối ngày 1", part: "toi1", price: [200000, 200000], per: 2, unit: "nồi nửa con", src: "mon" },
+  { name: "Bánh tráng nướng", meal: "chợ đêm", part: "cho", price: [15000, 35000], src: "mon" },
+  { name: "Sữa đậu nành nóng", meal: "chợ đêm", part: "cho", price: [10000, 15000], src: "mon" },
+  { name: "Bánh căn", meal: "sáng ngày 2", part: "sang2", price: [20000, 20000], src: "mon" },
+  { name: "Nem nướng", meal: "trưa ngày 2", part: "trua2", price: [45000, 45000], src: "mon" },
+  { name: "Bún hoặc cơm trong chợ", meal: "tối ngày 2", part: "toi2", price: [35000, 60000], src: "cho" },
 ];
 export const PARKING = { price: [10000, 20000], src: "cho" };
