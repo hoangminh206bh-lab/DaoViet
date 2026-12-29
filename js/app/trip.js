@@ -7,6 +7,7 @@ import { langStore } from "./store.js";
 import { addBaseMap, fitPins } from "./basemap.js";
 import { planCount, plansOf, routes } from "./lich-trinh.js";
 import { NGU_DOC_DUONG, clockOf, nightRegion } from "./gio-di.js";
+import { dishesFor } from "./mon-an.js";
 import { hydrateImages, icon, imgHtml, initShell, showLoadError, span, t } from "./shell.js";
 
 const DAY_COLORS = ["#b3261e", "#0f766e", "#1d4ed8", "#a15c07", "#7c3aed", "#be185d", "#3f6212", "#0e7490"];
@@ -51,17 +52,30 @@ const placeInfo = (id) => { const p = placeById(id); return { r: p.r, d: p.d, at
 
 const placeUrl = (id) => `./dia-danh.html?id=${encodeURIComponent(id)}`;
 
-const eatHtml = (e, slot, text) => `<div class="it-eat">${svg(EAT, 24)}<p>${at(e)} <strong>${esc(t(`it.eat.${slot}`))}</strong> ${esc(text)}</p></div>`;
+/** Bữa ăn: giờ và lời nhắc ở dòng đầu, món gợi ý và đặc sản của vùng ở các dòng dưới */
+function eatHtml(e, slot, { text = "", dish = "" }, tip, lang) {
+  const names = tip ? tip.dishes.map((d) => `<span>${esc(d[LANG_AT[lang]])}</span>`).join("") : "";
+  const label = tip && (tip.kind === "ds" ? t("it.tip.ds", { r: regionName(regionById(tip.r), lang) }) : t(`it.tip.${tip.kind}`));
+  return `<div class="it-eat">${svg(EAT, 24)}<div>
+    <p>${at(e)} <strong>${esc(text ? t(`it.eat.${slot}`) : t(`it.eat.${slot}`).replace(/[.：:]$/, ""))}</strong>${text ? ` ${esc(text)}` : ""}</p>
+    ${dish ? `<p class="it-dish"><b>${esc(t("it.tip.dish"))}</b> ${esc(dish)}</p>` : ""}
+    ${names ? `<p class="it-dish it-dish--list"><b>${esc(label)}</b> ${names}</p>` : ""}
+  </div></div>`;
+}
 const calmHtml = (e, art, text) => `<p class="it-calm">${at(e)}${svg(art, 19)}<span>${esc(text)}</span></p>`;
 
 /** Một dòng trong ngày. e do clockOf xếp giờ, n là số thứ tự nơi ghé */
-function rowHtml(e, n, lang, isLast) {
+function rowHtml(e, n, lang, isLast, tips) {
   const { x } = e;
   if (e.kind === "go") return goHtml(e, lang);
-  if (e.kind === "eat") return eatHtml(e, x.slot, x.eat[LANG_AT[lang]]);
+  if (e.kind === "eat") {
+    // Câu tả bữa ăn ("Ăn trưa trên tàu…") để ngay dòng đầu, còn lại là món gợi ý
+    const line = x.eat[LANG_AT[lang]];
+    return eatHtml(e, x.slot, /^(Ăn|Đoàn|Về|Mua) /.test(x.eat[0]) ? { text: line } : { dish: line }, tips.get(e), lang);
+  }
   if (e.kind === "meal") {
     const key = e.what === "noon" ? (e.inside ? "noon.in" : "noon") : e.what === "eve" ? "eve" : e.late ? "am.late" : NGU_DOC_DUONG[e.night]?.here ? "am.here" : e.moved ? (e.near ? "am.pack" : "am.go") : "am";
-    return eatHtml(e, e.what, t(`it.auto.${key}`, { r: e.night ? nightName(e.night, lang) : "" }));
+    return eatHtml(e, e.what, { text: t(`it.auto.${key}`, { r: e.night ? nightName(e.night, lang) : "" }) }, tips.get(e), lang);
   }
   if (e.kind === "rest") return calmHtml(e, REST, `${t(`it.rest.${e.what}`)} · ${t("it.about", { x: span(e.to - e.from) })}`);
   if (e.kind === "home") {
@@ -87,13 +101,13 @@ const minutesOf = (rows, kinds) => rows.reduce((n, e) => n + (kinds.includes(e.k
 
 const regionsOfDay = (day) => [...new Set(day.filter((x) => x.id).map((x) => placeById(x.id).r))];
 
-function dayHtml(day, rows, di, lang, isRoute, isLast) {
+function dayHtml(day, rows, di, lang, isRoute, isLast, tips) {
   const slots = [];
   rows.forEach((e) => {
     // Ăn trưa ngay tại chỗ thì nằm chung buổi với nơi đang chơi
     const slot = e.inside ? slots.at(-1).slot : slotAt(e);
     if (slots.at(-1)?.slot !== slot) slots.push({ slot, html: "" });
-    slots.at(-1).html += rowHtml(e, day.filter((x) => x.id).indexOf(e.x) + 1, lang, isLast);
+    slots.at(-1).html += rowHtml(e, day.filter((x) => x.id).indexOf(e.x) + 1, lang, isLast, tips);
   });
   const stops = day.filter((x) => x.id).map((x) => placeById(x.id));
   // Google Maps vẽ đường ô tô; ngày có tàu, thuyền, cáp treo, máy bay hay đi bộ đường rừng thì ghi rõ
@@ -260,6 +274,7 @@ function render() {
   if (!plansOf(regionId)[planAt]) planAt = 0;
   const days = route ? route.days : plansOf(r.id)[planAt].days;
   const clocks = clockOf(days, placeInfo);
+  const tips = dishesFor(clocks, (id) => placeById(id).r);
   const tr = regionText(r, lang) || r;
   const used = new Set(days.flat().map((x) => x.id));
   const more = route ? [] : placesOfRegion(r.id).filter((p) => !used.has(p.id));
@@ -283,7 +298,7 @@ function render() {
       ${route ? routeTop(route, lang) : regionTop(r, days, lang)}
       <div class="it-grid">
         <div class="it-days">
-          ${days.map((d, i) => dayHtml(d, clocks[i], i, lang, !!route, i === days.length - 1)).join("")}
+          ${days.map((d, i) => dayHtml(d, clocks[i], i, lang, !!route, i === days.length - 1, tips)).join("")}
           <p class="it-note">${esc(t("it.note"))}</p>
         </div>
         <aside class="it-aside">

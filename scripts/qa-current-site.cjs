@@ -91,6 +91,9 @@ test('Lịch trình: ngày nào cũng có ăn sáng, ăn trưa, nghỉ ngơi, gi
   const day3 = await page.locator('#d3').innerText();
   assert.match(day3, /Ninh Bình → Vịnh Hạ Long[\s\S]*cộng lại 4 giờ 30 phút[\s\S]*Tối hôm trước ngủ ở Ninh Bình, sáng thức dậy đi chơi, 12:20 bắt đầu di chuyển tới Vịnh Hạ Long\. Thời gian di chuyển khoảng 3 giờ 30 phút\./);
   assert.match(day3, /Tam Cốc[\s\S]*Ăn trưa[\s\S]*Ô tô tới Vịnh Hạ Long/);
+  // Bữa nào cũng có món gợi ý, bữa trưa và tối ở quán có thêm đặc sản của đúng vùng
+  assert.match(day3, /Ăn sáng[\s\S]*Gợi ý món:\s*(Bún mọc|Miến lươn)[\s\S]*Gợi ý món: Dê tái chanh[\s\S]*Đặc sản Ninh Bình:[\s\S]*Đặc sản Vịnh Hạ Long:/);
+  assert.equal(await page.locator('.it-eat:not(:has(.it-dish))').count(), await page.locator('.it-eat:has-text("ngay trên tàu")').count());
 });
 
 test('Đoạn tóm tắt ở thẻ địa danh không dừng giữa chừng', async (page) => {

@@ -536,7 +536,7 @@ function parseLine(key, text, home) {
   const leg = kind === "a" ? LEG.exec(text)?.[0] || "" : "";
   const said = text.slice(leg.length);
   const rest = kind && said[0] === "@" ? recall(said, kind, home) : said;
-  if (kind === "a") return { slot: SLOT[key[1]], eat: five(rest), ...(leg && byMin(leg.trim())), ...(key[1] === "v" && { there: true }) };
+  if (kind === "a") return { slot: SLOT[key[1]], eat: five(rest), r: /^@([a-z-]+)\./.exec(said)?.[1] || home, ...(leg && byMin(leg.trim())), ...(key[1] === "v" && { there: true }) };
   if (kind === "x") return { slot: SLOT[key[1]], ...byMin(rest.split(" ")[0]), note: five(rest.slice(rest.indexOf(" "))) };
   const [id, go, stay] = rest.split(" ");
   return { slot: SLOT[key], id, ...byMin(go), ...(stay && { stay: Number(stay) }) };

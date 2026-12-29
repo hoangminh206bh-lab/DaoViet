@@ -1885,6 +1885,10 @@ body.is-themed {
 .it-stop--note { display: block; padding: 12px 16px; border-radius: 10px; background: var(--c-soft); }
 .it-eat { display: flex; gap: 12px; padding: 12px 16px; border-radius: 10px; background: color-mix(in srgb, var(--c-pop) 20%, var(--paper-card)); line-height: 1.55; }
 .it-eat svg { flex-shrink: 0; margin-top: 1px; color: #a3480f; }
+.it-dish { margin-top: 5px; }
+.it-dish b { font-weight: 600; color: #8f3d0b; }
+.it-dish--list { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; margin-top: 7px; }
+.it-dish--list span { padding: 2px 11px; border-radius: 999px; background: var(--paper-card); font-size: .92rem; }
 .it-note { font-size: .88rem; color: var(--mute); }
 .it-aside h3 { font-weight: 400; font-size: 1.5rem; line-height: 1.2; }
 .it-aside .deep-panel p { margin-top: 8px; line-height: 1.65; }
