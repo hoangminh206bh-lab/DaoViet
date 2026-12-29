@@ -109,7 +109,7 @@ export function fitPins(map, points, maxZoom) {
   const small = box.clientWidth < 560;
   const fit = (left) => map.fitBounds(points, { paddingTopLeft: [left, 40], paddingBottomRight: [40, 34], maxZoom, animate: false });
   fit(40);
-  // Cỡ cảnh nhỏ ở góc theo .map-frame__corner trong festive.css; không đo vì tệp đó có thể chưa tải xong
+  // Cỡ cảnh nhỏ ở góc theo .map-frame__corner trong festive.css
   const bare = (document.documentElement.dataset.fest || "off") === "off" || (small && box.classList.contains("map-canvas"));
   const w = bare ? 0 : small ? 84 : 140, h = w * 0.73;
   const hidden = points.some((at) => {

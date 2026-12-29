@@ -19,11 +19,6 @@ let wired = false;
 export function initFestive(headerEl, t) {
   if (wired) return;
   wired = true;
-  const css = document.createElement("link");
-  css.rel = "stylesheet";
-  css.href = "./css/festive.css";
-  document.head.append(css);
-
   const add = (cls, html = "") => {
     const el = document.createElement("div");
     el.className = `${cls} no-print`;

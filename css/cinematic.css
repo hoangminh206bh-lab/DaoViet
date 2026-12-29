@@ -1845,7 +1845,8 @@ body.is-themed {
 }
 .it-top__img { aspect-ratio: 16/9; }
 .it-top__text { padding: clamp(18px, 3vw, 36px); align-self: center; }
-@media (min-width: 900px) { .it-top { grid-template-columns: 1.1fr 1fr; } .it-top__img { aspect-ratio: 16/10; } }
+/* Chữ dài tới đâu khung cao tới đó, ảnh giãn theo; ảnh không được tự quyết chiều cao khung kẻo cắt mất nút */
+@media (min-width: 900px) { .it-top { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } .it-top__img { aspect-ratio: auto; contain: size; min-height: clamp(300px, 30vw, 390px); } }
 .it-top h2 { font-weight: 300; font-size: clamp(2rem, 4.2vw, 3.3rem); line-height: 1.1; color: var(--c-deep); }
 .it-top__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 12px; font-size: .95rem; }
 .it-top__meta strong { padding: 4px 14px; border-radius: 999px; background: var(--c-pop); color: var(--c-deep); }
