@@ -20,10 +20,11 @@
   position: absolute; z-index: 11; left: 18px; top: calc(var(--header-h) + var(--fest-h) + 14px);
   background: rgba(16,14,12,.42); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
 }
-.fest-switch--hero .fest-btn, .fest-switch--menu .fest-btn { min-height: 38px; padding: 0 13px 0 10px; font-size: .84rem; opacity: 1; }
+.fest-switch--hero .fest-btn, .fest-switch--menu .fest-btn { min-height: 44px; padding: 0 13px 0 10px; font-size: .84rem; opacity: 1; }
+.fest-switch--hero, .fest-switch--menu { gap: 8px; }
 .fest-switch--menu { margin: 18px 0 4px; }
 @media (min-width: 640px) { .fest-switch--hero, .fest-switch--menu { display: none; } }
-@media (max-width: 639px) { .hero .hero__content { padding-top: 176px; } }
+@media (max-width: 639px) { .hero .hero__content { padding-top: 188px; } }
 
 /* Vòng lá thông, dây lồng đèn dưới thanh đầu trang: nằm ở đầu trang, cuộn đi cùng trang */
 html { --fest-h: 0px; }

@@ -561,6 +561,7 @@ export function initShell(opts = {}) {
   window.matchMedia("(min-width: 1024px)").addEventListener("change", (e) => { if (e.matches && drawerOpen) setDrawer(false); });
   drawerEl.inert = true;
 
+  syncHead();
   initFestive(headerEl, t);
   renderHeader();
   renderFooter();
@@ -570,6 +571,7 @@ export function initShell(opts = {}) {
   langStore.subscribe((lang) => {
     loadTexts(lang).then(() => {
       if (langStore.get() !== lang) return;
+      syncHead();
       renderHeader();
       renderFooter();
       if (onLangChange) onLangChange();
@@ -578,6 +580,24 @@ export function initShell(opts = {}) {
   });
 
   return { renderHeader, renderFooter };
+}
+
+/** Dòng mô tả cho máy tìm kiếm đi theo ngôn ngữ đang xem; trang vùng và trang địa danh báo đúng địa chỉ của mình. */
+let descVi = null;
+function syncHead() {
+  const desc = document.querySelector('meta[name="description"]');
+  if (desc) {
+    descVi ??= desc.content;
+    desc.content = langStore.get() === "vi" ? descVi : t("ct.about.d", { p: PLACES.length, r: REGIONS.length });
+  }
+  const own = location.pathname.match(/(vung-dat|dia-danh)\.html$/);
+  const key = own?.[1] === "vung-dat" ? "r" : "id";
+  const id = own && new URLSearchParams(location.search).get(key);
+  if (!id || document.querySelector('link[rel="canonical"]')) return;
+  const link = document.createElement("link");
+  link.rel = "canonical";
+  link.href = `https://hoangminh206bh-lab.github.io/DaoViet/${own[1]}.html?${key}=${encodeURIComponent(id)}`;
+  document.head.append(link);
 }
 
 /** Số phút thành chữ: "45 phút", "1 giờ 30 phút" */
