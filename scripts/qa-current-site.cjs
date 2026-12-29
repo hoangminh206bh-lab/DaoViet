@@ -296,6 +296,7 @@ test('Trang Đà Lạt tự tính tiền: đổi số người, chỗ ngủ, nơ
   const usual = bikeOf(await check('cuối tuần'));
   await pick('g', 'le').check({ force: true });
   assert.deepEqual(bikeOf(await check('ngày lễ')), [usual[0] * 1.3, usual[1] * 1.5]);
+  assert.equal(await page.locator('#tc-min').textContent(), 'ít nhất ');
   await pick('g', 'thuong').check({ force: true });
   await pick('s', 'som').check({ force: true });
   assert.match(names(await check('vào phòng sớm')), /Vào phòng sớm/);

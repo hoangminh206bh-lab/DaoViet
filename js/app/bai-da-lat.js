@@ -327,7 +327,7 @@ function pageHtml(lang) {
       <aside class="tc-bill" id="tong-tien">
         <div class="tc-bill__top on-dark">
           <p id="tc-who"></p>
-          <p class="tc-bill__sum font-display"><b id="tc-sum"></b> triệu</p>
+          <p class="tc-bill__sum font-display"><span class="tc-min" id="tc-min"></span><b id="tc-sum"></b> triệu</p>
           <p id="tc-each"></p>
         </div>
         <div id="tc-lines"></div>
@@ -417,11 +417,14 @@ function update() {
   set("tc-early", s.early ? `Thêm ${vnd(roomOf(state.o).cost * s.early)}đ, còn phòng mới được` : "Khách sạn không ghi giá, phải hỏi");
   set("tc-count", state.p.length ? `đã chọn ${state.p.length}` : "chưa chọn nơi nào");
 
-  set("tc-who", `${n} người · ${WHEN[state.g].name.toLowerCase()} · ${ARRIVE[state.x].name.toLowerCase()} · ${esc(s.name)}`);
+  set("tc-who", `${n} người · ${state.g === "le" ? "lễ Tết" : WHEN[state.g].name.toLowerCase()} · ${ARRIVE[state.x].name.toLowerCase()} · ${esc(s.name)}`);
+  // Ngày lễ còn nhiều khoản chưa có giá riêng nên tổng chỉ là mức thấp nhất
+  const least = state.g === "le" ? "ít nhất " : "";
   set("tc-sum", short(b.sum));
+  set("tc-min", least);
   const each = `${short(b.sum.map((v) => v / n))} triệu một người`;
   set("tc-each", each);
-  set("tc-bar-sum", `${short(b.sum)} triệu`);
+  set("tc-bar-sum", `<span class="tc-min">${least}</span><i>${short(b.sum)} triệu</i>`);
   set("tc-bar-each", each);
   set("tc-lines", b.groups.map((g) => `
     <details class="tc-line" data-line="${g.name}"${openLines.has(g.name) ? " open" : ""}>

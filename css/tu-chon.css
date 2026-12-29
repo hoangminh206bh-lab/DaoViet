@@ -109,6 +109,9 @@
   .tc-line ul { padding-inline: 16px; }
 }
 
+.tc-min { font: 500 .95rem/1 var(--font-sans); white-space: pre-wrap; }
+#tc-sum, #tc-bar-sum i { font-style: normal; white-space: nowrap; }
+
 /* Lịch hai ngày */
 .tc-days { display: grid; gap: 30px; margin-top: 18px; }
 @media (min-width: 720px) { .tc-days { grid-template-columns: 1fr 1fr; } }
