@@ -51,7 +51,16 @@ Sửa cả `text` lẫn `amount` cho khớp nhau, rồi thêm trang đã xem và
 - `BUS`, `RIDES`, `FOODS`: xe khách, xe trong phố, món ăn.
 - `SRC`: tên và link nơi lấy giá. `CHECKED`: ngày xem giá, xem lại thì đổi ngày này.
 
-Giờ mở cửa viết kiểu `[H(7, 30), H(17)]` nghĩa là 7:30 đến 17:00. Cách trang xếp nơi vào từng buổi nằm ở `js/app/xep-ngay.js`, bình thường không cần đụng tới.
+Giờ mở cửa viết kiểu `[H(7, 30), H(17)]` nghĩa là 7:30 đến 17:00.
+
+Thời gian đi chơi cũng sửa ở tệp này:
+
+- `go: [60, 90]`: ở chơi từ 60 đến 90 phút.
+- `wait: [5, 25, 60]`: xếp hàng nhiều nhất mấy phút vào ngày thường, cuối tuần, lễ Tết.
+- `WHEN`: mức kẹt xe (`jam`) và giờ tới nơi của từng loại ngày. `jam: [.2, .8]` nghĩa là chặng 20 phút cộng thêm từ 4 đến 16 phút.
+- `le`: giá riêng ngày lễ, nơi nào có thì ghi.
+
+`wait` và `jam` là ước tính, đi thực tế thấy khác thì sửa số ở đây. Cách trang xếp nơi vào từng buổi nằm ở `js/app/xep-ngay.js`, bình thường không cần đụng tới.
 
 ## 4. Đổi ảnh
 

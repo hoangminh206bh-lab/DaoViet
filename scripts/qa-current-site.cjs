@@ -291,6 +291,12 @@ test('Trang Đà Lạt tự tính tiền: đổi số người, chỗ ngủ, nơ
   assert.match(names(await check('thêm Datanla')), /Datanla/);
   await pick('p', 'langbiang').uncheck({ force: true });
   assert.doesNotMatch(names(await check('bỏ Langbiang')), /Langbiang|Radar/);
+  await pick('p', 'thunglungtinhyeu').check({ force: true });
+  const bikeOf = (b) => b.rows.find((r) => r.name === 'Thuê xe máy').sum;
+  const usual = bikeOf(await check('cuối tuần'));
+  await pick('g', 'le').check({ force: true });
+  assert.deepEqual(bikeOf(await check('ngày lễ')), [usual[0] * 1.3, usual[1] * 1.5]);
+  await pick('g', 'thuong').check({ force: true });
   await pick('s', 'som').check({ force: true });
   assert.match(names(await check('vào phòng sớm')), /Vào phòng sớm/);
   await pick('o', 'khac').check({ force: true });
@@ -311,22 +317,38 @@ test('Trang Đà Lạt tự tính tiền: đổi số người, chỗ ngủ, nơ
   assert.equal(await page.locator('a[href="./da-lat-2-ngay-1-dem.html"]').count(), 0);
 });
 
-test('Lịch Đà Lạt tự xếp: không nhận phòng trước giờ khách sạn mở, giờ đi tới, nơi không kịp thì báo và không cộng vé', async (page) => {
-  const all = ['xuanhuong', 'lamvien', 'nhathotho', 'cap-treo-da-lat', 'truclam', 'langbiang', 'datanla', 'thunglungtinhyeu', 'thac-prenn', 'caudat', 'chodem'];
-  for (const q of ['x=dem&o=larita', 'x=dem&o=pine', 'x=sang&o=larita', 'x=rieng&o=pine0', `x=dem&o=larita&p=${all.join('.')}`]) {
+test('Lịch Đà Lạt chia theo buổi, không ghi giờ từng phút; ngày càng đông thì đi lại, xếp hàng càng lâu và ghé được ít nơi hơn; nơi không kịp thì không cộng vé', async (page) => {
+  const all = ['xuanhuong', 'lamvien', 'nhathotho', 'cap-treo-da-lat', 'truclam', 'langbiang', 'datanla', 'thunglungtinhyeu', 'thac-prenn', 'caudat', 'linhphuoc', 'chodem'];
+  const read = async (q) => {
     await open(page, `da-lat-2-ngay-1-dem.html?lang=vi&${q}`, '.tc-day');
-    const { days, left } = await page.evaluate(() => ({
-      days: [...document.querySelectorAll('.tc-day')].map((d) => [...d.querySelectorAll('li')].map((li) => { const [h, m] = li.querySelector('time').textContent.split(':').map(Number); return { t: h * 60 + m, text: li.querySelector('strong').textContent }; })),
-      left: [...document.querySelectorAll('[data-drop]')].map((e) => e.textContent.trim()),
+    const r = await page.evaluate(() => ({
+      parts: [...document.querySelectorAll('.tc-part')].map((el) => ({
+        name: el.querySelector('h4').firstChild.textContent.trim(), text: el.textContent,
+        ids: [...el.querySelectorAll('strong a')].map((a) => a.textContent),
+        load: Object.fromEntries([...el.querySelectorAll('.tc-load [data-min]')].map((x) => [x.className, Number(x.dataset.min)])),
+      })),
+      left: [...document.querySelectorAll('[data-drop]')].map((x) => x.textContent.trim()),
+      prenn: document.querySelector('[data-price="thac-prenn"]').textContent,
     }));
-    assert.equal(days.length, 2);
-    days.forEach((d) => d.forEach((e, i) => assert.ok(!i || e.t > d[i - 1].t, `${q}: ${e.text}`)));
-    const room = days[0].find((e) => e.text.startsWith('Nhận phòng'));
-    assert.ok(room.t >= (q.includes('larita') ? 780 : 840), `${q}: ${room.t}`);
-    const bill = (await readBill(page)).rows.map((r) => r.name);
-    left.forEach((name) => assert.ok(!bill.includes(name) && !days.flat().some((e) => e.text === name), name));
-    if (q.includes('caudat')) assert.ok(left.length >= 2);
+    const seen = r.parts.flatMap((x) => x.ids), bill = (await readBill(page)).rows.map((x) => x.name);
+    // Giờ có phút lẻ chỉ dành cho quy định của khách sạn (giữ đồ, nhận phòng, trả phòng)
+    const exact = r.parts.map((x) => x.text).join(' ').replace(/(giữ đồ từ|nhận khách từ|trả phòng) \d{1,2}:\d{2}/g, '');
+    assert.doesNotMatch(exact, /\d:\d{2}/, q);
+    r.left.forEach((name) => assert.ok(!bill.includes(name) && !seen.includes(name), `${q}: ${name}`));
+    r.parts.filter((x) => /^Trưa|^Chiều/.test(x.name) && /Nhận phòng/.test(x.text)).forEach((x) => assert.match(x.text, /Phòng nhận khách từ 1[34]:00/));
+    const sum = (key) => r.parts.reduce((n, x) => n + (x.load[key] || 0), 0);
+    return { ...r, seen, go: sum('is-go'), wait: sum('is-wait') };
+  };
+  for (const way of ['x=dem&o=larita', 'x=dem&o=pine&s=som', 'x=sang&o=larita', 'x=rieng&o=pine0']) {
+    const [easy, busy, peak] = [await read(`g=thuong&${way}&p=${all.join('.')}`), await read(`g=cuoi&${way}&p=${all.join('.')}`), await read(`g=le&${way}&p=${all.join('.')}`)];
+    assert.ok(easy.left.length < peak.left.length && busy.left.length <= peak.left.length, `${way}: ${[easy, busy, peak].map((x) => x.left.length)}`);
+    [easy, busy, peak].forEach((x) => assert.equal(x.seen.length + x.left.length, all.length, way));
   }
+  const few = 'x=dem&o=larita&p=cap-treo-da-lat.truclam.linhphuoc';
+  const [a, b, c] = [await read(`g=thuong&${few}`), await read(`g=cuoi&${few}`), await read(`g=le&${few}`)];
+  assert.ok(a.go < b.go && b.go < c.go && a.wait < b.wait && b.wait < c.wait, [a, b, c].map((x) => `${x.go}/${x.wait}`).join());
+  assert.equal(a.left.length + b.left.length + c.left.length, 0);
+  assert.deepEqual([a.prenn, c.prenn], ['220.000đ', '255.000đ']);
 }, { viewport: { width: 390, height: 844 } });
 
 test('Tên trên thẻ trình duyệt đổi theo ngôn ngữ, tải lại vẫn giữ', async (page) => {

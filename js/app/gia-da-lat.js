@@ -22,7 +22,14 @@ export const SRC = {
   datanla: ["MerPerle, bài thác Datanla", `${MP}thac-datanla-da-lat`],
   mon: ["MerPerle, bài đặc sản", `${MP}dac-san-da-lat`],
   cho: ["MerPerle, bài chợ đêm", `${MP}cho-dem-da-lat`],
-  den: ["MerPerle, bài xe đi Đà Lạt", `${MP}xe-di-da-lat`],
+};
+
+/* Đi ngày nào. jam: phần kẹt xe [ít, nhiều] cộng vào mỗi chặng; bus: xe đêm tới nơi cỡ mấy giờ; day: xe sáng và xe nhà tới nơi cỡ mấy giờ (phút).
+   Chưa có nơi nào đo kẹt xe hay xếp hàng ở Đà Lạt, nên jam ở đây và wait ở PLACES là ước tính. Đi thực tế thấy khác thì sửa. */
+export const WHEN = {
+  thuong: { name: "Ngày thường", line: "Đường thoáng, ít xếp hàng", jam: [0, .3], bus: "5–7 giờ", late: 0, day: 13 * 60 + 30 },
+  cuoi: { name: "Cuối tuần", line: "Đông, chờ cáp treo lâu", jam: [.2, .8], bus: "5–7 giờ", late: 15, day: 14 * 60 + 30 },
+  le: { name: "Lễ, Tết", line: "Kẹt xe, việc gì cũng chậm", jam: [.5, 1.6], bus: "5–9 giờ", late: 30, day: 16 * 60 },
 };
 
 /** Khu chợ và hồ Xuân Hương, nơi tính đường đi và về */
@@ -31,37 +38,38 @@ export const BASE = [11.9404, 108.4380];
 const H = (h, m = 0) => h * 60 + m;
 const ALL_DAY = [[H(5), H(22)]];
 
-/* Vé một người: adult và kid là số tiền, hoặc [thấp, cao]. free: không bán vé. Không có adult lẫn free nghĩa là chưa rõ giá. */
+/* Vé một người: adult và kid là số tiền, hoặc [thấp, cao]. free: không bán vé. Không có adult lẫn free nghĩa là chưa rõ giá.
+   le: giá khác trong ngày lễ. go: ở chơi [nhanh, thong thả] mấy phút. wait: xếp hàng nhiều nhất mấy phút vào [ngày thường, cuối tuần, lễ]. */
 export const PLACES = {
-  xuanhuong: { free: true, open: ALL_DAY },
-  lamvien: { free: true, open: ALL_DAY },
-  nhathotho: { free: true, open: [[H(6), H(18)]] },
-  "cap-treo-da-lat": { adult: 150000, kid: 120000, src: "cap", how: "vé khứ hồi", open: [[H(7, 30), H(12)], [H(13), H(16, 45)]] },
-  truclam: { free: true, open: [[H(7), H(17)]] },
-  langbiang: { adult: 50000, kid: 25000, src: "ve", open: [[H(7, 30), H(17)]], early: true },
-  linhphuoc: { free: true, open: [[H(7), H(17)]] },
-  chodem: { free: true, night: true },
-  datanla: { adult: 80000, kid: 50000, src: "ve", how: "thác 1", open: [[H(7, 30), H(16, 30)]] },
-  vuonhoa: { adult: 100000, kid: 50000, src: "hoa", open: [[H(6, 30), H(18)]] },
-  dinh: { adult: 60000, kid: 40000, src: "dinh", open: [[H(7), H(17, 30)]] },
-  thunglungtinhyeu: { adult: 250000, kid: [125000, 150000], src: "tlty", how: "gồm xe điện, đạp vịt", open: [[H(7), H(17)]] },
-  tuyenlam: { free: true, open: [[H(6), H(17, 30)]] },
-  ga: { adult: 50000, kid: 0, src: "ga", how: "vào ga, chưa gồm vé tàu", open: [[H(7), H(17)]] },
-  caudat: { free: true, open: [[H(7, 30), H(17)]], early: true },
-  domainemarie: { free: true, open: [[H(7), H(17, 30)]] },
-  "thac-prenn": { adult: 220000, kid: null, src: "prenn", how: "ngày thường", open: [[H(7, 30), H(17)]] },
-  "ca-phe-tung": { free: true, how: "chỉ trả tiền nước", open: [[H(7), H(21, 30)]] },
-  "ho-than-tho": { open: [[H(8), H(17)]] },
-  "chua-linh-son": { free: true, open: [[H(6), H(18)]] },
-  "bao-tang-lam-dong": { open: [[H(7, 30), H(11, 30)], [H(13, 30), H(17)]] },
-  "thung-lung-vang": { open: [[H(7), H(16, 30)]] },
-  "bao-tang-tra-long-dinh": { open: [[H(8), H(16, 30)]] },
+  xuanhuong: { free: true, open: ALL_DAY, go: [45, 90] },
+  lamvien: { free: true, open: ALL_DAY, go: [30, 45] },
+  nhathotho: { free: true, open: [[H(6), H(18)]], go: [20, 40] },
+  "cap-treo-da-lat": { adult: 150000, kid: 120000, src: "cap", how: "vé khứ hồi", open: [[H(7, 30), H(12)], [H(13), H(16, 45)]], weekend: [[H(7, 30), H(16, 45)]], go: [40, 60], wait: [5, 25, 60] },
+  truclam: { free: true, open: [[H(7), H(17)]], go: [60, 90] },
+  langbiang: { adult: 50000, kid: 25000, src: "ve", open: [[H(7, 30), H(17)]], early: true, go: [60, 120], wait: [0, 10, 20] },
+  linhphuoc: { free: true, open: [[H(7), H(17)]], go: [60, 90], wait: [0, 0, 15] },
+  chodem: { free: true, night: true, go: [60, 120] },
+  datanla: { adult: 80000, kid: 50000, src: "ve", how: "thác 1", open: [[H(7, 30), H(16, 30)]], go: [60, 90], wait: [0, 10, 20] },
+  vuonhoa: { adult: 100000, kid: 50000, src: "hoa", open: [[H(6, 30), H(18)]], go: [60, 90], wait: [0, 10, 20] },
+  dinh: { adult: 60000, kid: 40000, src: "dinh", open: [[H(7), H(17, 30)]], go: [60, 90], wait: [0, 10, 20] },
+  thunglungtinhyeu: { adult: 250000, kid: [125000, 150000], le: { adult: 270000 }, src: "tlty", how: "gồm xe điện, đạp vịt", open: [[H(7), H(17)]], go: [150, 240], wait: [0, 10, 25] },
+  tuyenlam: { free: true, open: [[H(6), H(17, 30)]], go: [60, 120] },
+  ga: { adult: 50000, kid: 0, src: "ga", how: "vào ga, chưa gồm vé tàu", open: [[H(7), H(17)]], go: [30, 60], wait: [0, 10, 20] },
+  caudat: { free: true, open: [[H(7, 30), H(17)]], early: true, go: [60, 120] },
+  domainemarie: { free: true, open: [[H(7), H(17, 30)]], go: [20, 40] },
+  "thac-prenn": { adult: 220000, kid: null, le: { adult: 255000 }, src: "prenn", open: [[H(7, 30), H(17)]], go: [120, 180], wait: [0, 10, 25] },
+  "ca-phe-tung": { free: true, how: "chỉ trả tiền nước", open: [[H(7), H(21, 30)]], go: [30, 60], wait: [0, 10, 20] },
+  "ho-than-tho": { open: [[H(8), H(17)]], go: [45, 75] },
+  "chua-linh-son": { free: true, open: [[H(6), H(18)]], go: [20, 40] },
+  "bao-tang-lam-dong": { open: [[H(7, 30), H(11, 30)], [H(13, 30), H(17)]], go: [45, 75] },
+  "thung-lung-vang": { open: [[H(7), H(16, 30)]], go: [120, 180] },
+  "bao-tang-tra-long-dinh": { open: [[H(8), H(16, 30)]], go: [45, 75] },
 };
 
-/* Chơi thêm ở nơi đã chọn */
+/* Chơi thêm ở nơi đã chọn, go và wait thay cho số của nơi đó */
 export const EXTRAS = {
-  radar: { at: "langbiang", name: "Xe lên đỉnh Radar", note: "ghép đủ 6 khách mới chạy", adult: 120000, kid: 120000, src: "ve" },
-  truot: { at: "datanla", name: "Xe trượt máng thác 1", note: "khứ hồi", adult: 130000, kid: 90000, src: "datanla" },
+  radar: { at: "langbiang", name: "Xe lên đỉnh Radar", note: "ghép đủ 6 khách mới chạy", adult: 120000, kid: 120000, src: "ve", go: [120, 180], wait: [15, 25, 60] },
+  truot: { at: "datanla", name: "Xe trượt máng thác 1", note: "khứ hồi", adult: 130000, kid: 90000, src: "datanla", go: [90, 120], wait: [5, 20, 45] },
 };
 
 /* Chỗ ngủ. rooms: [tên phòng, mấy khách, giá một đêm]. inAt, outAt: giờ nhận, trả phòng (phút).
@@ -85,9 +93,9 @@ export const STAYS = {
 };
 
 export const BUS = { price: 320000, src: "futa" };
-/* Đi lại trong phố, giá một ngày */
+/* Đi lại trong phố, giá một ngày. le: ngày lễ nhân thêm [ít, nhiều] */
 export const RIDES = {
-  may: { name: "Thuê xe máy", unit: "xe máy", seats: 2, day: [120000, 150000], src: "xe", need: "phải có bằng lái" },
+  may: { name: "Thuê xe máy", unit: "xe máy", seats: 2, day: [120000, 150000], le: [1.3, 1.5], src: "xe", need: "phải có bằng lái" },
   oto: { name: "Ô tô có tài xế", unit: "ô tô", seats: 4, day: [500000, 850000], src: "tlty" },
 };
 

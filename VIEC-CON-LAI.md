@@ -39,6 +39,8 @@ Trang "Đà Lạt 2 ngày 1 đêm" còn thiếu:
 - Giờ nhận phòng và phụ thu vào sớm của Pine Hill: trang của họ không ghi. Gọi 0981 393 039 hỏi rồi điền vào `STAYS` trong `js/app/gia-da-lat.js`.
 - Vé Hồ Than Thở, Bảo tàng Lâm Đồng, Thung lũng Vàng, Bảo tàng Trà Long Đỉnh, và vé trẻ em ở Thác Prenn (đang tính như người lớn).
 - Tiền xăng, cà phê và quà không cộng vì mỗi người mỗi khác.
+- Thời gian kẹt xe và xếp hàng ngày cuối tuần, lễ Tết là ước tính, chưa có nơi nào đo. Chỉ có cáp treo là có chỗ dựa: cẩm nang MerPerle ghi cuối tuần và ngày lễ hàng chờ có thể lâu hơn cả thời gian ngồi cáp (12 phút). Sửa ở `wait` và `WHEN` trong `js/app/gia-da-lat.js`.
+- Giá ngày lễ mới có của xe máy, Thác Prenn và Thung lũng Tình Yêu. Phòng, xe khách và các vé khác vẫn tính giá thường.
 - Giá xe máy, ô tô, món ăn và vài vé tham quan lấy từ cẩm nang của khách sạn MerPerle (họ ghi kiểm tra tháng 10/2026), không phải do nơi bán đăng.
 
 85 địa danh còn nhãn "chưa xác minh" ở giá vé:
