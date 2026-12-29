@@ -2,10 +2,9 @@
 .fest-switch { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; border: 1px solid var(--line); }
 .fest-btn {
   display: inline-flex; align-items: center; gap: 5px; min-height: 32px; padding: 0 8px; border-radius: 999px;
-  font-size: .78rem; line-height: 1; white-space: nowrap; opacity: .9; transition: background-color .25s, opacity .25s, color .25s;
+  font-size: .78rem; line-height: 1; white-space: nowrap; transition: background-color .25s, opacity .25s, color .25s;
 }
 .fest-btn svg { flex-shrink: 0; filter: saturate(.8); }
-.fest-btn:hover { opacity: 1; }
 .fest-btn:hover svg, .fest-btn[aria-pressed="true"] svg { filter: none; }
 .fest-btn[aria-pressed="true"] { opacity: 1; font-weight: 600; color: #fff; background: #14432f; }
 .fest-btn[data-fest-btn="tet"][aria-pressed="true"] { background: #a11d1d; }

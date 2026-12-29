@@ -18,6 +18,7 @@ const ICON_PATHS = {
   info: '<circle cx="12" cy="12" r="9"/><path d="M12 10v6M12 7h.01"/>',
   expand: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
   search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
+  still: '<circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/>',
   pin: '<path d="M12 21s-6-5.5-6-11a6 6 0 1 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/>',
   route: '<circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="5" r="2.2"/><path d="M8.2 19H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.8"/>',
   trash: '<path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13"/>',
@@ -475,7 +476,7 @@ export function initShell(opts = {}) {
         <div class="header-actions">
           ${festSwitchHtml(t)}
           <button type="button" class="search-btn" data-dv-search aria-haspopup="dialog" aria-label="${esc(t("search"))}" title="${esc(t("search"))}">${icon("search", 20)}<span>${esc(t("search.pill"))}</span></button>
-          <button type="button" id="dv-motion-btn" class="motion-toggle" aria-pressed="${reduced}" title="${esc(reduced ? t("motion.on") : t("motion.reduce"))}">${esc(t("motion.reduce"))}</button>
+          <button type="button" id="dv-motion-btn" class="motion-toggle" aria-pressed="${reduced}" aria-label="${esc(t("motion.reduce"))}" title="${esc(reduced ? t("motion.on") : t("motion.reduce"))}">${icon("still", 20)}</button>
           <label class="sr-only" for="dv-lang-sel">${esc(t("nav.lang"))}</label>
           <select id="dv-lang-sel" class="lang-select">
             ${LANGS.map((l) => `<option value="${l.id}"${l.id === lang ? " selected" : ""}>${esc(l.native)}</option>`).join("")}

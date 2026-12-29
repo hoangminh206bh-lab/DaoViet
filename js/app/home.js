@@ -145,7 +145,6 @@ function renderHome() {
             <a id="hero-enter-link" href="./vung-dat.html?r=${encodeURIComponent(curHero.id)}" class="btn btn-light">
               ${esc(t("home.journey.enter"))}: <span id="hero-enter-region">${esc(regionName(curHero, lang))}</span> ${icon("arrow", 16)}
             </a>
-            <a href="./ban-do.html" class="btn btn-light">${icon("pin", 16)} ${esc(t("nav.map"))}</a>
           </div>
 
           <div class="hero__meta">
