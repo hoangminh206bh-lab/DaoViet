@@ -101,7 +101,7 @@ export const DICT = {
   "home.prologue.k": ["Lời dẫn", "Prologue", "序", "프롤로그", "プロローグ"],
   "home.prologue": ["Việt Nam hẹp bề ngang nhưng dài bề dọc. Mỗi vùng có ánh sáng, nhịp sống và cách kể chuyện riêng. Hãy dừng lâu hơn ở những nơi đáng dừng, và để cảnh vật nói trước.", "Vietnam is long and narrow, and every region has its own light, its own pace and its own stories. Stay longer where you want to, and let the view speak first.", "越南狭长。每个地区都有自己的光线、节奏与叙事方式。在值得停留的地方多待一会儿，让风景先开口。", "베트남은 좁고 길다. 지역마다 빛과 리듬, 이야기하는 방식이 다르다. 머물 만한 곳에서는 더 오래 머물고 풍경이 먼저 말하게 하자.", "ベトナムは細長い国。地域ごとに光も暮らしのリズムも物語も違う。留まる価値のある場所では長く留まり、まず風景に語らせよう。"],
   "home.journey.k": ["Hành trình xuyên Việt", "Across Vietnam", "纵贯越南", "베트남 종단", "ベトナム縦断"],
-  "home.journey.enter": ["Vào hành trình", "Explore", "进入此旅程", "여정 들어가기", "この旅へ"],
+  "home.journey.enter": ["Vào hành trình", "View journey", "进入此旅程", "여정 들어가기", "この旅へ"],
   "home.compass.k": ["La bàn", "Compass", "罗盘", "나침반", "コンパス"],
   "home.compass.title": ["Bạn muốn đi đâu, vào lúc nào?", "Where do you want to go, and when?", "你想在什么时候去哪里？", "언제 어디로 떠나고 싶으세요?", "いつ、どこへ行きたいですか？"],
   "home.compass.places": ["Gợi ý điểm dừng", "Places to stop", "推荐停留点", "추천 장소", "おすすめスポット"],
