@@ -1,7 +1,7 @@
 // Dạo Việt — Explore & Filter All Places + Editorial Quick Preview Drawer (Pure Vanilla ES Module)
 import {
   INTERESTS, MACROS, PLACES, REGIONS, esc, groupName, hero,
-  loadCoreData, loadPlace, matchPlace, placeById, placeName, placeShort, regionById,
+  loadCoreData, loadPlace, matchFloor, matchPlace, placeById, placeName, placeShort, regionById,
   regionIndex, regionName, thumb, tx,
 } from "./data.js";
 import { langStore, prefStore } from "./store.js";
@@ -165,7 +165,7 @@ function getFiltered() {
     if (state.macro && r?.macro !== state.macro) return false;
     if (state.region && p.r !== state.region) return false;
     if (state.interest && !p.i.includes(state.interest)) return false;
-    return matchPlace(p, state.q, lang) > 0;
+    return matchPlace(p, state.q, lang) >= matchFloor(state.q, lang);
   });
 
   if (state.sort === "fit") {

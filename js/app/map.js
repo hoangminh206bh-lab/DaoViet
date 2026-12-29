@@ -1,7 +1,7 @@
 // Dạo Việt — Interactive Map Page (Pure Vanilla ES Module + Local Leaflet)
 // Nền bản đồ và nhãn biển đảo Việt Nam nằm ở basemap.js
 import {
-  INTERESTS, MACROS, PLACES, esc, hasCoords, loadCoreData, matchPlace,
+  INTERESTS, MACROS, PLACES, esc, hasCoords, loadCoreData, matchFloor, matchPlace,
   googleMapsDirUrl, placeName, placeShort, regionById, regionName, thumb,
 } from "./data.js";
 import { VN_BOUNDS, addBaseMap, fitPins } from "./basemap.js";
@@ -34,7 +34,7 @@ function getFiltered() {
     if (state.macro && r?.macro !== state.macro) return false;
     if (state.region && p.r !== state.region) return false;
     if (state.interest && !p.i.includes(state.interest)) return false;
-    return matchPlace(p, state.q, lang) > 0;
+    return matchPlace(p, state.q, lang) >= matchFloor(state.q, lang);
   });
 }
 
@@ -132,6 +132,7 @@ function drawPinNames(lang) {
 }
 
 const NARROW = 560;
+const isNarrow = () => map.getContainer().clientWidth < NARROW;
 
 /** Nút "Vị trí của tôi" dưới hai nút phóng to, thu nhỏ. Chỉ hỏi vị trí khi khách bấm. */
 function addMyPlace(m) {
@@ -158,7 +159,7 @@ function addMyPlace(m) {
       return box;
     },
   });
-  m.addControl(new Btn());
+  return new Btn().addTo(m);
 }
 
 function syncLayers() {
@@ -233,7 +234,7 @@ function updateMarkersAndList() {
   const bounds = [];
   // Màn hẹp: khung thông tin rộng gần bằng bản đồ, nên chừa mép hai bên cho vừa
   const wide = map.getContainer().clientWidth || 600;
-  const narrow = wide < NARROW;
+  const narrow = isNarrow();
   list.forEach((p) => {
     const r = regionById(p.r);
     const [edge] = r?.theme || ["#0f3a30"];
@@ -256,7 +257,7 @@ function updateMarkersAndList() {
           ${favBtnHtml(p.id)}
         </div>
       </div>`;
-    m.bindPopup(popupHtml, { minWidth: 236, maxWidth: Math.min(290, wide - 64), autoPanPaddingTopLeft: [narrow ? 8 : 54, 46], autoPanPaddingBottomRight: [narrow ? 8 : 12, 12] });
+    m.bindPopup(popupHtml, { minWidth: 236, maxWidth: Math.min(290, wide - 64), autoPanPaddingTopLeft: [narrow ? 8 : 54, 46], autoPanPaddingBottomRight: [narrow ? 8 : 12, narrow ? 66 : 12] });
     m.addTo(markersLayer);
     markerById.set(p.id, m);
     bounds.push([p.lat, p.lng]);
@@ -325,13 +326,21 @@ function renderPage() {
     }).setView([15.8, 108.5], 6);
 
     // Trên điện thoại đặt nút phóng to ở góc dưới để khung thông tin không đè lên
-    if (map.getContainer().clientWidth < NARROW) map.zoomControl.setPosition("bottomleft");
+    let narrow = isNarrow();
+    if (narrow) map.zoomControl.setPosition("bottomleft");
     addBaseMap(map, lang, { regionsFrom: 99 });
     markersLayer = window.L.layerGroup();
     regionLayer = window.L.layerGroup().addTo(map);
     nameLayer = window.L.layerGroup().addTo(map);
     map.on("moveend", syncLayers);
-    addMyPlace(map);
+    const myPlace = addMyPlace(map);
+    // Xoay máy hay kéo hẹp cửa sổ thì dời nút và dựng lại khung thông tin cho vừa
+    map.on("resize", () => {
+      if (isNarrow() === narrow) return;
+      narrow = !narrow;
+      [map.zoomControl, myPlace].forEach((c) => c?.setPosition(narrow ? "bottomleft" : "topleft"));
+      updateMarkersAndList();
+    });
   }
 
   root.querySelector("#mp-q").addEventListener("input", (e) => { state.q = e.target.value; updateMarkersAndList(); });

@@ -73,7 +73,6 @@ function renderPage() {
           ${p.img ? `<img data-pano src="${esc(hero(p.id))}" alt="${esc(placeName(p, lang))}">` : noPhotoArt()}
         </div>
         <div class="detail-hero__scrim"></div>
-        <div class="fest-treo" aria-hidden="true"></div>
         ${p.img ? `<button type="button" class="btn btn-light btn-sm detail-hero__full" id="dt-fit" aria-pressed="${wholePhoto}">${icon("expand", 15)} ${esc(t("stage.fit"))}</button>
         <img class="detail-hero__whole" src="${esc(hero(p.id))}" alt="" draggable="false">` : ""}
         <div class="wrap detail-hero__text">

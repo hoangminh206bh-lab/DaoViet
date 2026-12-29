@@ -22,7 +22,7 @@ Website khám phá du lịch Việt Nam kết hợp trải nghiệm thị giác 
 | `vung-dat.html` | Không gian **Panorama Stage** toàn màn hình từng vùng (điều hướng nút / bàn phím / vuốt), cẩm nang mùa đẹp, ẩm thực và danh mục địa danh |
 | `dia-danh.html` | Trang chi tiết địa danh, Lightbox ảnh phóng lớn, thông tin thực tế, bản đồ nhỏ và điểm lân cận |
 | `ban-do.html` | Bản đồ du lịch Việt Nam tương tác (Leaflet cục bộ + Esri Terrain / Street Map + nhãn Hoàng Sa / Trường Sa / Biển Đông) |
-| `chuyen-di.html` | 124 lịch trình gợi ý: mỗi vùng vài kiểu đi (đi trong ngày, thong thả, đi cùng trẻ nhỏ, ngày mưa...) và 20 cung nối nhiều vùng từ 2 tới 14 ngày; mỗi buổi ghi đi đâu, ăn món gì ở khu nào, chặng kế tiếp đi bằng gì và mất khoảng bao lâu; bản đồ đánh số theo ngày, mở đường đi trên Google Maps và in được |
+| `chuyen-di.html` | 125 lịch trình gợi ý: mỗi vùng vài kiểu đi (đi trong ngày, thong thả, đi cùng trẻ nhỏ, ngày mưa...) và 20 cung nối nhiều vùng từ 2 tới 14 ngày; mỗi buổi ghi đi đâu, ăn món gì ở khu nào, chặng kế tiếp đi bằng gì và mất khoảng bao lâu; bản đồ đánh số theo ngày, mở đường đi trên Google Maps và in được |
 | `yeu-thich.html` | Danh sách địa danh yêu thích và các điểm đã ghé thăm |
 | `ghi-cong.html` | Trang nguồn dữ liệu và danh sách đầy đủ tác giả, giấy phép hình ảnh |
 | `lienhe.html` | Trang liên hệ gửi góp ý / phản hồi |

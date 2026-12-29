@@ -627,9 +627,14 @@ n dong-nai
 v c75
 s ho-tri-an c100
 at @2`],
+["Một ngày thong thả ở Biên Hòa | An easy day in Bien Hoa | 边和悠闲一日 | 비엔호아에서 여유로운 하루 | ビエンホアでゆったり1日", `
+s khu-du-lich-buu-long
+s van-mieu-tran-bien m5
+at @0
+c chua-dai-giac-cu-lao-pho m20
+ao @1`],
 ["Leo núi Chứa Chan | Up Chua Chan Mountain | 登贮珍山 | 쭈어짠산 오르기 | チュアチャン山に登る", `
-s nui-chua-chan c100
-at Chôm chôm, sầu riêng, măng cụt ở vùng Long Khánh, bán dọc đường về; ngon nhất khoảng tháng 5 tới tháng 7. | Rambutan, durian and mangosteen sold along the road in Long Khanh, best from about May to July. | 回程路边 Long Khánh 一带的红毛丹、榴莲、山竹，约五月到七月最好吃。 | 돌아오는 길 롱카인에서 람부탄, 두리안, 망고스틴. 5~7월쯤이 가장 맛있어요. | 帰り道のロンカインでランブータン、ドリアン、マンゴスチン。5〜7月ごろがいちばん。`]],
+s nui-chua-chan c100`]],
 "mu-cang-chai": [
 ["Một ngày qua đèo Khau Phạ | One day over Khau Pha Pass | 一天翻越考帕山口 | 하루, 카우파 고개 넘기 | 1日でカウファ峠を越える", `
 as @0

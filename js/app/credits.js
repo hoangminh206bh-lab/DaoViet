@@ -26,8 +26,6 @@ function renderList() {
 
   const listEl = document.getElementById("cr-list");
   const countEl = document.getElementById("cr-count");
-  if (countEl) countEl.textContent = `(${rows.length} / ${allCredits.length})`;
-  if (!listEl) return;
 
   // Nhiều ảnh lấy từ cùng một nguồn thì gộp một dòng, ghi số ảnh
   const lines = [];
@@ -35,6 +33,9 @@ function renderList() {
     const same = lines.find((x) => sameSource(x.c, c));
     if (same) same.n += 1; else lines.push({ c, n: 1 });
   });
+  if (countEl) countEl.textContent = `(${t(lines.length < rows.length ? "cr.count.rows" : "cr.count", { n: rows.length, m: lines.length })})`;
+  if (!listEl) return;
+
   const moreEl = document.getElementById("cr-more");
   moreEl.hidden = lines.length <= shown;
   moreEl.textContent = t("more.n", { n: lines.length - shown });

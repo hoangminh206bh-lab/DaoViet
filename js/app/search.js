@@ -1,6 +1,6 @@
 // Dạo Việt — Ô tìm kiếm nhanh: mở từ nút kính lúp ở đầu mọi trang, hoặc bấm phím "/".
 import {
-  PLACES, REGIONS, esc, matchPlace, matchRegion, norm, placeName, regionById, regionName, thumb,
+  PLACES, REGIONS, esc, matchFloor, matchPlace, matchRegion, norm, placeName, regionById, regionName, thumb,
 } from "./data.js";
 import { langStore } from "./store.js";
 import { hydrateImages, icon, imgHtml, t } from "./shell.js";
@@ -19,7 +19,7 @@ function find(query, lang) {
   const regions = REGIONS.filter((r) => matchRegion(r, query, lang))
     .sort((a, b) => starts(regionName(b, lang)) - starts(regionName(a, lang)));
   const places = PLACES.map((p) => ({ p, score: matchPlace(p, query, lang), first: starts(placeName(p, lang)) }))
-    .filter((x) => x.score > 0)
+    .filter((x) => x.score >= matchFloor(query, lang))
     .sort((a, b) => b.score - a.score || b.first - a.first)
     .map((x) => x.p);
   return { regions, places };

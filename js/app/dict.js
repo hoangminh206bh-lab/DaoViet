@@ -240,6 +240,8 @@ export const DICT = {
   "cr.d5": ["Giá vé và giờ mở cửa lấy từ nguồn ghi ở từng địa danh; giá chưa đối chiếu được với nơi bán vé thì ghi là tham khảo, bạn nên hỏi lại trước khi đi. Đèo, bãi biển, chợ, chùa, nhà thờ không bán vé thì ghi là miễn phí.", "Prices and opening hours come from the sources listed on each page. Prices we could not check with the ticket seller are marked For reference, so please ask before you go. Passes, beaches, markets, pagodas and churches that sell no tickets are listed as free.", "票价和开放时间来自各地点页面所列来源；未能向售票方核实的价格标为“仅供参考”，出发前请再确认。不售票的山口、海滩、市场、寺庙和教堂标为免费。", "요금과 운영 시간은 각 장소에 적힌 출처에서 가져왔습니다. 매표처에서 확인하지 못한 요금은 ‘참고용’으로 표시하니 출발 전에 다시 확인해 주세요. 표를 팔지 않는 고개, 해변, 시장, 사찰, 성당은 무료로 적었습니다.", "料金と営業時間は各ページに記した出典によります。販売元で確認できなかった料金は「参考」と表示しているので、出発前にご確認ください。チケットのない峠、ビーチ、市場、寺院、教会は無料と記載しています。"],
   "cr.coords": ["Loại tọa độ", "Types of location", "坐标类型", "좌표 유형", "座標の種類"],
   "cr.coords.d": ["“Vị trí tham chiếu khu vực” là điểm đại diện cho cả khu vực, không phải cổng vào.", "\"Approximate location\" means a point for the whole area, not the entrance.", "“区域参考位置”代表整个区域，并非入口。", "‘지역 기준 위치’는 지역 전체를 대표하는 지점이며 입구가 아닙니다.", "「エリア参考位置」は地域全体の代表点で、入口ではありません。"],
+  "cr.count": ["{n} ảnh", "{n} photos", "{n} 张", "{n}장", "{n}枚"],
+  "cr.count.rows": ["{n} ảnh, gộp thành {m} dòng", "{n} photos in {m} rows", "{n} 张，合为 {m} 行", "{n}장, {m}줄로 묶음", "{n}枚、{m}行にまとめて表示"],
   "cr.images": ["Danh sách ảnh", "Image list", "图片列表", "사진 목록", "画像一覧"],
   // 404
   "nf.title": ["Không tìm thấy trang", "Page not found", "页面不存在", "페이지를 찾을 수 없습니다", "ページが見つかりません"],
@@ -356,6 +358,7 @@ export const DICT = {
   "it.tab.region": ["Đi trong một vùng", "One region", "单个地区", "한 지역", "ひとつのエリア"],
   "it.tab.route": ["Nối nhiều vùng", "Several regions", "串联多地", "여러 지역 잇기", "複数エリアをつなぐ"],
   "it.pick.route": ["Chọn cung đường", "Choose a route", "选择路线", "코스 선택", "ルートを選ぶ"],
+  "it.near": ["Bạn chọn {w}. Lịch gần nhất của {r} là {n}.", "You chose {w}. The closest plan for {r} is {n}.", "你选了{w}，{r}最接近的行程是{n}。", "{w} 선택. {r}에서 가장 가까운 일정은 {n}이에요.", "{w}を選びました。{r}でいちばん近いプランは{n}です。"],
   "it.ways": ["Chọn kiểu đi", "Choose a plan", "选择玩法", "일정 고르기", "プランを選ぶ"],
   "it.through": ["Đi qua", "On the way", "途经", "지나는 곳", "通る場所"],
   "it.also": ["Đi tiếp sang vùng khác", "Carry on to other regions", "顺路去别的地区", "다른 지역까지 이어서", "ほかのエリアへ足をのばす"],

@@ -593,7 +593,7 @@ function renderCompass() {
           </li>`).join("")}
         <li style="list-style:none;padding-top:22px;">
           <p class="text-ink-2" style="font-size:.92rem;max-width:46ch;">${esc(t("home.compass.make.d"))}</p>
-          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;">${regs.map(({ r }, i) => tripBtnHtml(r, i ? "btn" : "btn btn-seal", prefs.days)).join("")}</div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;">${regs.map(({ r }, i) => tripBtnHtml(r, i ? "btn" : "btn btn-seal", prefs.days, prefs.pace)).join("")}</div>
         </li>
       </ol>
       <div>

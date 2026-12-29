@@ -31,15 +31,12 @@ export function initFestive(headerEl, t) {
     el.innerHTML = html;
     return el;
   };
-  const words = (s) => s.split(" ").map((w) => `<span>${w}</span>`).join("");
   const garland = add("fest-garland");
   const drip = add("fest-drip");
-  const sideL = add("fest-side fest-side--l", `<div class="fest-couplet">${words("Vạn sự như ý")}</div>`);
-  const sideR = add("fest-side fest-side--r", `<div class="fest-couplet">${words("Cung chúc tân xuân")}</div>`);
   const fall = document.createElement("canvas");
   fall.className = "fest-fall no-print";
   fall.setAttribute("aria-hidden", "true");
-  headerEl.after(garland, drip, sideL, sideR, fall);
+  headerEl.after(garland, drip, fall);
 
   // Cảnh Noel, Tết đứng trên chân trang, có ở mọi trang
   const scene = add("fest-scene", '<p class="fest-scene__wish font-display"></p><div class="fest-scene__art"></div>');
@@ -64,15 +61,7 @@ export function initFestive(headerEl, t) {
     measureFall();
     onScroll();
   };
-  // Dây treo hai bên lề chỉ hiện khi đã qua ảnh lớn đầu trang và chưa tới chân trang
-  const onScroll = () => {
-    const y = window.scrollY;
-    drip.classList.toggle("is-on", y > 40);
-    const top = document.querySelector(".detail-hero, .page-head");
-    const show = !!top && y > top.offsetHeight - 60 && scene.getBoundingClientRect().top > window.innerHeight * 0.92;
-    sideL.classList.toggle("is-on", show);
-    sideR.classList.toggle("is-on", show);
-  };
+  const onScroll = () => drip.classList.toggle("is-on", window.scrollY > 40);
   document.addEventListener("click", (e) => {
     const btn = e.target.closest?.("[data-fest-btn]");
     if (btn) festStore.set(festNow() === btn.dataset.festBtn ? "off" : btn.dataset.festBtn);
@@ -86,10 +75,10 @@ export function initFestive(headerEl, t) {
   dress();
 }
 
-/** Cành thông, cành mai ở góc phải, cành đào ở góc trái và đồ treo trên ảnh mở đầu trang chủ. */
+/** Cành thông, cành mai ở góc phải, cành đào ở góc trái của ảnh mở đầu trang chủ. */
 export function mountCorner(heroEl) {
   if (!heroEl || heroEl.querySelector(".fest-corner")) return;
-  heroEl.insertAdjacentHTML("beforeend", '<div class="fest-corner" aria-hidden="true"></div><div class="fest-corner fest-corner--l" aria-hidden="true"></div><div class="fest-treo" aria-hidden="true"></div>');
+  heroEl.insertAdjacentHTML("beforeend", '<div class="fest-corner" aria-hidden="true"></div><div class="fest-corner fest-corner--l" aria-hidden="true"></div>');
 }
 
 /* ---- Tuyết, cánh mai, cánh đào rơi khắp màn hình ---- */
@@ -159,18 +148,11 @@ const crystal = () => sprite((g) => {
     }
   }
 });
-const star = () => sprite((g) => {
-  g.beginPath();
-  for (let i = 0; i < 10; i++) {
-    const a = (i * Math.PI) / 5, r = i % 2 ? 11 : 27;
-    g[i ? "lineTo" : "moveTo"](Math.sin(a) * r, -Math.cos(a) * r);
-  }
-  g.closePath(); g.fillStyle = "#ffcb3d"; g.fill(); g.strokeStyle = "#dc9a10"; g.lineWidth = 2.4; g.stroke();
-});
+const petalMai = () => petal("#ffe05a", "#f0a800"), petalDao = () => petal("#ff9dba", "#e8447a");
 // Mỗi loại: [tỉ lệ cộng dồn, cách vẽ, cỡ nhỏ nhất, cỡ thêm khi ở gần, có lật như cánh hoa không]
 const KINDS = {
-  noel: [[0.6, snow, 3.2, 5.6, 0], [0.9, crystal, 7.5, 6.5, 0], [1, star, 5.5, 4, 0]],
-  tet: [[0.33, () => petal("#ffe05a", "#f0a800"), 6.5, 5.5, 1], [0.66, () => petal("#ff9dba", "#e8447a"), 6.5, 5.5, 1], [0.83, mai, 9.5, 5.5, 0], [1, dao, 9.5, 5.5, 0]],
+  noel: [[0.85, snow, 3, 4.6, 0], [1, crystal, 6.5, 5, 0]],
+  tet: [[0.44, petalMai, 6, 4.5, 1], [0.88, petalDao, 6, 4.5, 1], [0.94, mai, 8.5, 4, 0], [1, dao, 8.5, 4, 0]],
 };
 const drawn = new Map();
 const picture = (make) => drawn.get(make) || drawn.set(make, make()).get(make);
@@ -194,7 +176,7 @@ function textShield() {
   let cols = 0, rows = 0, grid = new Uint8Array(0), queued = true;
   const watched = new WeakSet(), shown = new Set(), range = document.createRange();
   const io = new IntersectionObserver((list) => list.forEach((e) => shown[e.isIntersecting ? "add" : "delete"](e.target)), { rootMargin: "25% 0px" });
-  const watch = (el) => { if (el && !watched.has(el) && !el.closest(".fest-side, .fest-garland, script, style")) { watched.add(el); io.observe(el); } };
+  const watch = (el) => { if (el && !watched.has(el) && !el.closest(".fest-garland, script, style")) { watched.add(el); io.observe(el); } };
   const collect = () => {
     queued = false;
     const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
@@ -219,8 +201,6 @@ function textShield() {
         for (const n of el.childNodes) if (n.nodeType === 3 && n.data.trim()) { range.selectNode(n); for (const b of range.getClientRects()) mark(b); }
       });
     },
-    /** Phần màn hình đang bị chữ chiếm, 0 đến 1 */
-    share: () => grid.reduce((n, v) => n + v, 0) / (grid.length || 1),
     covers: (x, y) => x >= 0 && y >= 0 && x < cols * CELL && y < rows * CELL && grid[Math.floor(y / CELL) * cols + Math.floor(x / CELL)] === 1,
   };
 }
@@ -228,10 +208,10 @@ function textShield() {
 /** Một lớp phủ cả màn hình, có ở mọi trang và rơi tiếp khi cuộn; không chặn bấm hay kéo. */
 function mountFall(canvas) {
   const g = canvas.getContext("2d");
-  let w = 0, h = 0, kind = "", items = [], raf = 0, last = 0, scrolled = 0, looked = 0, base = 0, want = 0, y0 = window.scrollY, photoEnd = 0, maps = [];
+  let w = 0, h = 0, kind = "", items = [], raf = 0, last = 0, scrolled = 0, looked = 0, y0 = window.scrollY, photoEnd = 0, maps = [];
 
   const text = textShield();
-  // Trên ảnh lớn của địa danh, vùng đất thì rơi thưa để không che cảnh; trên bản đồ cũng rơi thưa để còn đọc tên
+  // Trên ảnh lớn của địa danh, vùng đất thì rơi thưa hơn nữa để không che cảnh; trên bản đồ thì không rơi, để còn đọc tên
   const measure = () => {
     const photo = document.querySelector(".detail-hero, .stage");
     photoEnd = photo ? photo.getBoundingClientRect().bottom : 0;
@@ -242,9 +222,9 @@ function mountFall(canvas) {
     const now = festNow();
     kind = isReducedMotion() || now === "off" ? "" : now;
     const area = w * h;
-    base = kind === "noel" ? Math.min(150, Math.max(38, area / 10500)) : Math.min(100, Math.max(24, area / 16500));
-    want = Math.round(base);
-    items = kind ? Array.from({ length: want }, () => makePiece(kind, w, h, true)) : [];
+    // Rơi thưa thôi cho đỡ rối mắt: laptop khoảng 35 tới 40, điện thoại khoảng 12 tới 14
+    const many = Math.round(kind === "noel" ? Math.min(56, Math.max(14, area / 27000)) : Math.min(46, Math.max(12, area / 31000)));
+    items = kind ? Array.from({ length: many }, () => makePiece(kind, w, h, true)) : [];
     g.clearRect(0, 0, w, h);
     measure();
     run();
@@ -268,9 +248,6 @@ function mountFall(canvas) {
     if (now - looked > (scrolled ? 50 : 350)) {
       looked = now;
       text.measure(w, h);
-      // Chữ nhiều thì thả thêm, để những khoảng trống vẫn đủ tuyết và hoa
-      want = Math.round(base / Math.max(0.45, 1 - text.share()));
-      while (items.length < want) items.push(makePiece(kind, w, h, true));
     }
     const fade = Math.min(1, dt * (scrolled ? 22 : 7));
     scrolled = 0;
@@ -279,13 +256,13 @@ function mountFall(canvas) {
       const o = items[i];
       o.y += o.v * dt - lift * (0.3 + o.near); o.x += o.drift * dt; o.sway += o.swaySpeed * dt; o.turn += o.spin * dt; o.flip += dt * 1.4;
       if (o.y > h + 26) {
-        if (items.length > want) items.splice(i--, 1); else items[i] = makePiece(kind, w, h, false);
+        items[i] = makePiece(kind, w, h, false);
         continue;
       }
       if (o.y < -70) o.y += h + 90;
       if (o.x > w + 40) o.x -= w + 80;
       const thin = o.thin > 0.4 ? Math.max(0, Math.min(1, (o.y - photoEnd + 40) / 80)) : 1;
-      if (!thin || (o.thin > 0.22 && maps.some((m) => o.x > m.left - 12 && o.x < m.right + 12 && o.y > m.top - 12 && o.y < m.bottom + 12))) continue;
+      if (!thin || maps.some((m) => o.x > m.left - 40 && o.x < m.right + 40 && o.y > m.top - 12 && o.y < m.bottom + 12)) continue;
       const x = o.x + Math.sin(o.sway) * o.swaySize;
       const edge = Math.max(0, o.r - PAD);
       const hides = text.covers(x, o.y) || (edge > 0 && (text.covers(x - edge, o.y) || text.covers(x + edge, o.y) || text.covers(x, o.y + edge) || text.covers(x, o.y - edge)));

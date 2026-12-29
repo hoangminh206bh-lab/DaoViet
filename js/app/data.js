@@ -292,6 +292,17 @@ export function matchPlace(p, query, lang) {
   return q.split(" ").every((w) => h.all.includes(` ${w}`) || (w.length >= 4 && h.tight.includes(w))) ? 1 : 0;
 }
 
+/**
+ * Mức khớp thấp nhất còn giữ lại. Từ khóa đã trúng tên nơi hay tên vùng ("hoi an") thì bỏ những nơi chỉ có từng chữ rời
+ * nằm rải rác trong câu tả.
+ */
+const floorCache = new Map();
+export function matchFloor(query, lang) {
+  const key = `${lang}:${words(query)}`;
+  if (!floorCache.has(key)) floorCache.set(key, PLACES.some((p) => matchPlace(p, query, lang) >= 3) ? 2 : 1);
+  return floorCache.get(key);
+}
+
 /** Vùng có tên (hoặc tên gọi khác) khớp từ khóa. */
 export function matchRegion(r, query, lang) {
   const q = words(query);

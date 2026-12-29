@@ -635,16 +635,18 @@ test('Trang trí Noel, Tết có ở mọi trang, tắt được, "Toàn ảnh" 
     if ((await page.evaluate(() => document.documentElement.dataset.fest)) !== kind) await page.click(`.site-header [data-fest-btn="${kind}"]`);
     assert.equal(await page.locator('.site-header [data-fest-btn][aria-pressed="true"]').count(), 1, 'chỉ một nút được bật');
     for (const sel of ['.fest-garland', '.fest-scene', '#dv-hero .fest-corner']) assert.ok(await shown(sel), `${kind}: thiếu ${sel}`);
-    assert.ok(await falling() > 300, `${kind}: không có tuyết, hoa rơi`);
+    assert.ok(await falling() > 100, `${kind}: không có tuyết, hoa rơi`);
+    // Minh muốn bớt rối mắt: không treo thêm đồ, không đính hoa lên từng thẻ ảnh hay từng dòng chữ
+    assert.equal(await page.evaluate(() => [...document.querySelectorAll('.eyebrow, .place-card__media, .bento-card, .month-card')].filter((e) => getComputedStyle(e, '::before').backgroundImage.includes('/fest/')).length), 0, `${kind}: còn hình trang trí lặp trên thẻ`);
   }
   for (const [path, sel] of [['kham-pha.html', '.page-head'], ['vung-dat.html?r=da-lat', '#dv-stage'], ['dia-danh.html?id=xuanhuong', '#dt-hero']]) {
     await open(page, path, sel);
     assert.ok(await shown('.fest-garland') && await shown('.fest-scene'), `${path}: thiếu trang trí`);
-    assert.ok(await falling() > 100, `${path}: không có tuyết, hoa rơi`);
+    assert.ok(await falling() > 20, `${path}: không có tuyết, hoa rơi`);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${path}: tràn ngang`);
   }
   await page.click('#dt-fit');
-  assert.equal(await shown('#dt-hero .fest-treo'), false, 'đồ treo còn che ảnh khi xem Toàn ảnh');
+  await page.waitForFunction(() => getComputedStyle(document.querySelector('.fest-garland')).opacity === '0');
   await page.waitForFunction(() => getComputedStyle(document.querySelector('.fest-fall')).opacity === '0');
   assert.equal(await falling(), 0, 'tuyết, hoa còn che ảnh khi xem Toàn ảnh');
   await page.click('.site-header [data-fest-btn="tet"]');

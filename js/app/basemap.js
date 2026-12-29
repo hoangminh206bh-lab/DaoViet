@@ -76,7 +76,7 @@ const SEA_ART = [
 ];
 const ART_UNTIL = 8;
 
-/** Trang trí bản đồ: hình trên biển, dây treo mép trên và cảnh nhỏ ở góc. Hình đổi theo Noel, Tết hay ngày thường trong festive.css. */
+/** Trang trí bản đồ: hình trên biển, khung viền và cảnh nhỏ ở góc. Hình đổi theo Noel, Tết hay ngày thường trong festive.css. */
 function decorate(map) {
   const L = window.L;
   const box = map.getContainer();
@@ -88,7 +88,7 @@ function decorate(map) {
   const frame = document.createElement("div");
   frame.className = "map-frame";
   frame.setAttribute("aria-hidden", "true");
-  frame.innerHTML = '<div class="map-frame__top"></div><div class="map-frame__corner"></div>';
+  frame.innerHTML = '<div class="map-frame__corner"></div>';
   box.append(frame);
   box.classList.toggle("is-small", box.clientWidth < 560);
   const sync = () => {
@@ -98,24 +98,23 @@ function decorate(map) {
   };
   map.on("zoomend", sync);
   map.whenReady(sync);
-  // Mở khung thông tin thì cất đồ treo để không che chữ
+  // Mở khung thông tin thì cất khung viền để không che chữ
   map.on("popupopen", () => frame.classList.add("is-away"));
   map.on("popupclose", () => frame.classList.remove("is-away"));
 }
 
-/** Chỉnh khung nhìn cho đủ các ghim, chừa chỗ cho dây treo mép trên; ghim nào rơi vào cảnh nhỏ ở góc hay nút phóng thì dời cả khung sang phải. */
+/** Chỉnh khung nhìn cho đủ các ghim, ghim nào rơi vào cảnh nhỏ ở góc hay nút phóng thì dời cả khung sang phải. */
 export function fitPins(map, points, maxZoom) {
   const box = map.getContainer();
   const small = box.clientWidth < 560;
-  const top = small ? 62 : 96;
-  const fit = (left) => map.fitBounds(points, { paddingTopLeft: [left, top], paddingBottomRight: [40, 34], maxZoom, animate: false });
+  const fit = (left) => map.fitBounds(points, { paddingTopLeft: [left, 40], paddingBottomRight: [40, 34], maxZoom, animate: false });
   fit(40);
   // Cỡ cảnh nhỏ ở góc theo .map-frame__corner trong festive.css; không đo vì tệp đó có thể chưa tải xong
   const bare = (document.documentElement.dataset.fest || "off") === "off" || (small && box.classList.contains("map-canvas"));
-  const w = bare ? 0 : small ? 84 : 200, h = w * 0.73;
+  const w = bare ? 0 : small ? 84 : 140, h = w * 0.73;
   const hidden = points.some((at) => {
     const p = map.latLngToContainerPoint(at);
-    return (p.x < w + 16 && p.y > box.clientHeight - h - 16) || (p.x < 66 && p.y < 200);
+    return (p.x < w + 16 && p.y > box.clientHeight - h - 16) || (p.x < 66 && p.y < 150);
   });
   if (hidden) fit(Math.max(74, w + 20));
 }
