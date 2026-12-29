@@ -233,7 +233,7 @@ s vinwonders-nha-trang k15`,
 s xuanhuong
 s lamvien w10
 s vuonhoa m8
-at Bánh ướt lòng gà ở đường Tăng Bạt Hổ. | Wet rice sheets with chicken giblets on Tang Bat Ho street. | Tăng Bạt Hổ 街的鸡杂湿米皮。 | 땅밧호 거리에서 닭내장 반으엇. | タンバットホー通りで鶏モツのせバインウオット。
+at Bánh ướt lòng gà ở đường Tăng Bạt Hổ. | Wet rice sheets with chicken giblets on Tang Bat Ho street. | Tăng Bạt Hổ 街的鸡杂蒸米皮（bánh ướt lòng gà）。 | 땅밧호 거리에서 닭내장 반으엇. | タンバットホー通りで鶏モツのせバインウオット。
 c nhathotho m8
 c dinh m8
 c domainemarie m10

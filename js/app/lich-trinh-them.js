@@ -631,7 +631,7 @@ ao @ninh-binh.1
 -
 s tam-coc-bich-dong m20
 at @ninh-binh.2
-xc c210 Sang Hạ Long, nhận phòng rồi ra bờ biển Bãi Cháy đi dạo. | On to Ha Long; check in, then stroll the Bai Chay seafront. | 前往下龙，办好入住后到 Bãi Cháy 海边走走。 | 하롱으로 이동해 체크인하고 바이짜이 해변을 산책해요. | ハロンへ移動。宿に荷物を置いてバイチャイの海辺を散歩。
+xc c210 Sang Hạ Long, nhận phòng rồi ra bờ biển Bãi Cháy đi dạo. | On to Ha Long; check in, then stroll the Bai Chay seafront. | 前往下龙，办好入住后到拜斋（Bãi Cháy）海边走走。 | 하롱으로 이동해 체크인하고 바이짜이 해변을 산책해요. | ハロンへ移動。宿に荷物を置いてバイチャイの海辺を散歩。
 ao @ha-long.1
 -
 s vinh-ha-long p30
@@ -764,7 +764,7 @@ ao @ninh-binh.1
 -
 s tam-coc-bich-dong m20
 at @ninh-binh.2
-xc c210 Sang Hạ Long, nhận phòng rồi ra bờ biển Bãi Cháy đi dạo. | On to Ha Long; check in, then stroll the Bai Chay seafront. | 前往下龙，办好入住后到 Bãi Cháy 海边走走。 | 하롱으로 이동해 체크인하고 바이짜이 해변을 산책해요. | ハロンへ移動。宿に荷物を置いてバイチャイの海辺を散歩。
+xc c210 Sang Hạ Long, nhận phòng rồi ra bờ biển Bãi Cháy đi dạo. | On to Ha Long; check in, then stroll the Bai Chay seafront. | 前往下龙，办好入住后到拜斋（Bãi Cháy）海边走走。 | 하롱으로 이동해 체크인하고 바이짜이 해변을 산책해요. | ハロンへ移動。宿に荷物を置いてバイチャイの海辺を散歩。
 ao @ha-long.1
 -
 s vinh-ha-long p30

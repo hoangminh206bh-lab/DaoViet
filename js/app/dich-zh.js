@@ -795,7 +795,7 @@ export default {
 "Nhịp thời tiết bốn mùa và thời điểm đẹp nhất": "四季气候与最佳出游时节",
 "Vịnh Hạ Long mang rõ bốn mùa miền Bắc. Từ tháng 10 đến tháng 12 và tháng 3 đến tháng 4 thường có trời trong, nhiệt độ dễ chịu, thuận lợi cho ngắm cảnh và chụp ảnh. Mùa hè (tháng 5–8) nước ấm thích hợp tắm biển và chèo kayak nhưng cần theo dõi sát dự báo áp thấp nhiệt đới hoặc bão vì cảng vụ sẽ tạm dừng lệnh xuất bến khi gió lớn. Mùa đông (tháng 1–2) thường có sương mù buổi sáng tạo khung cảnh trầm mặc.": "下龙湾尽显越北四季分明的特色。10月至12月、3月至4月大多天朗气清、气温宜人，最适合观景拍照；夏季（5–8月）海水温暖，适合下海游泳和划皮划艇，但要密切留意热带低压和台风预警，一旦起大风港务部门会暂停出航；冬季（1–2月）清晨常浮现氤氲海雾，别有一番水墨沉静之美。",
 "Chuẩn bị thực tế trước khi lên tàu": "登船前实用贴士",
-"Khách khởi hành chủ yếu từ Cảng tàu khách quốc tế Hạ Long (Bãi Cháy) hoặc Cảng tàu khách quốc tế Tuần Châu. Lưu ý mức phí tham quan 250.000 đồng (tuyến VHL1/VHL2 ban ngày) chỉ là phí danh lam thắng cảnh, chưa bao gồm phí hành khách qua cảng và tiền thuê tàu hoặc tour trọn gói. Ban Quản lý vịnh áp dụng quy định không mang đồ nhựa dùng một lần xuống tàu tham quan.": "游客主要从下龙国际邮轮港（拜寨）或巡洲国际游船港登船。请注意，VHL1/VHL2日游线250,000越南盾的费用仅限景区观光费，不含码头乘客过港费以及船费或跟团费用。下龙湾管理委员会严禁携带一次性塑料制品登船，建议自带环保水杯。",
+"Khách khởi hành chủ yếu từ Cảng tàu khách quốc tế Hạ Long (Bãi Cháy) hoặc Cảng tàu khách quốc tế Tuần Châu. Lưu ý mức phí tham quan 250.000 đồng (tuyến VHL1/VHL2 ban ngày) chỉ là phí danh lam thắng cảnh, chưa bao gồm phí hành khách qua cảng và tiền thuê tàu hoặc tour trọn gói. Ban Quản lý vịnh áp dụng quy định không mang đồ nhựa dùng một lần xuống tàu tham quan.": "游客主要从下龙国际邮轮港（拜斋）或巡洲国际游船港登船。请注意，VHL1/VHL2日游线250,000越南盾的费用仅限景区观光费，不含码头乘客过港费以及船费或跟团费用。下龙湾管理委员会严禁携带一次性塑料制品登船，建议自带环保水杯。",
 "Vịnh Hạ Long nhìn từ trên cao: du thuyền thả neo giữa mặt nước xanh, phía sau là những dãy núi đá": "高空俯瞰下龙湾：游船停泊于碧绿海面，远方石山连绵起伏",
 "Du thuyền thả neo giữa vịnh Hạ Long.": "停泊在下龙湾碧水间的游船。",
 // Hang Sửng Sốt = Sung Sot Cave (Surprise Cave)
@@ -832,7 +832,7 @@ export default {
 "Bãi cát và đường bậc đá khá đông vào khung 11:00–15:00; hỏi kỹ giờ tập trung lên tàu trước khi leo đỉnh.": "11:00–15:00期间沙滩和台阶游人较多，登顶前务必跟导游核实好集合登船时间。",
 "Mang theo nước uống và đồ bơi nếu có ý định tắm biển; dịch vụ tắm tráng và gửi đồ tại bãi thu phí riêng.": "打算下海游泳的话记得自备饮用水和泳衣；海滩的淡水淋浴与寄存服务需另行付费。",
 "Nguồn gốc tên gọi gắn với chuyến thăm năm 1962": "源自1962年历史访问的岛名故事",
-"Đảo Ti Tốp nằm ở trung tâm Vịnh Hạ Long, cách cảng tàu Bãi Cháy khoảng 7–8 km về phía đông nam, thuộc tuyến tham quan VHL2. Xưa đảo có tên là Cát Nàng. Tháng 11/1962, trong dịp Chủ tịch Hồ Chí Minh cùng nhà du hành vũ trụ Liên Xô Gherman Titov ra thăm vịnh, Bác đã đặt tên hòn đảo là Ti Tốp để ghi dấu tình hữu nghị Việt Nam – Liên Xô.": "英雄岛（蒂托夫岛）位于下龙湾中心海域，距拜寨码头东南方向约7–8公里，属于VHL2游览航线。小岛旧称吉娘岛（Cát Nàng）。1962年11月，胡志明主席陪同苏联宇航员盖尔曼·季托夫泛舟下龙湾时，特将此岛命名为“蒂托夫岛”，以铭记越苏两国的深厚情谊。",
+"Đảo Ti Tốp nằm ở trung tâm Vịnh Hạ Long, cách cảng tàu Bãi Cháy khoảng 7–8 km về phía đông nam, thuộc tuyến tham quan VHL2. Xưa đảo có tên là Cát Nàng. Tháng 11/1962, trong dịp Chủ tịch Hồ Chí Minh cùng nhà du hành vũ trụ Liên Xô Gherman Titov ra thăm vịnh, Bác đã đặt tên hòn đảo là Ti Tốp để ghi dấu tình hữu nghị Việt Nam – Liên Xô.": "英雄岛（蒂托夫岛）位于下龙湾中心海域，距拜斋码头东南方向约7–8公里，属于VHL2游览航线。小岛旧称吉娘岛（Cát Nàng）。1962年11月，胡志明主席陪同苏联宇航员盖尔曼·季托夫泛舟下龙湾时，特将此岛命名为“蒂托夫岛”，以铭记越苏两国的深厚情谊。",
 "Đỉnh ngắm toàn cảnh biểu tượng của Vịnh Hạ Long": "下龙湾极具代表性的全景制高点",
 "Điểm thu hút lớn nhất của đảo là lối bậc đá hơn 400 bậc dẫn lên đỉnh núi cao khoảng 100 m. Từ chòi vọng cảnh trên đỉnh, du khách nhìn thấy toàn bộ bãi cát hình lưỡi liềm bên dưới cùng hàng trăm ngọn núi đá vôi nối tiếp nhau ra tận chân trời — đây là một trong những khung hình toàn cảnh dễ tiếp cận nhất trên vịnh.": "小岛最迷人的体验，便是沿着400多级石阶攀上海拔约100米的山巅。站在山顶观景亭中，脚下弯月沙滩清晰可见，远处数百座石灰岩峰峦连绵直抵天际——这是下龙湾最轻松就能打卡的经典全景机位之一。",
 "Bãi cát lưỡi liềm và lưu ý giờ tàu": "弯月沙滩与停船时间贴士",
@@ -2906,12 +2906,12 @@ export default {
 
 // ========== Châu Đốc = 朱笃 ==========
 "Núi Sam, rừng tràm và biên giới miền Tây": "杉山、白千层林与西部边境风情",
-"Châu Đốc nằm sát biên giới Campuchia, là nơi giao nhau của người Kinh, Khmer, Chăm và Hoa. Buổi sáng viếng miếu Bà Chúa Xứ dưới chân núi Sam, buổi chiều ngồi xuồng vào rừng tràm Trà Sư xanh phủ bèo.": "朱笃紧邻柬埔寨边境，是京族、高棉族、占族与华人文化交融的地方。清晨到杉山脚下参拜主处圣母庙，午后乘一叶小舟钻进浮萍铺满水面的茶师白千层林，惬意极了。",
+"Châu Đốc nằm sát biên giới Campuchia, là nơi giao nhau của người Kinh, Khmer, Chăm và Hoa. Buổi sáng viếng miếu Bà Chúa Xứ dưới chân núi Sam, buổi chiều ngồi xuồng vào rừng tràm Trà Sư xanh phủ bèo.": "朱笃紧邻柬埔寨边境，是京族、高棉族、占族与华人文化交融的地方。清晨到杉山脚下参拜主处圣母庙，午后乘一叶小舟钻进浮萍铺满水面的茶苏白千层林，惬意极了。",
 "Rừng tràm đẹp nhất vào mùa nước nổi (khoảng tháng 9–11).": "白千层林最美的时候在丰水季（大约9–11月）。",
-"Xe khách từ TP.HCM khoảng 6 giờ, từ Cần Thơ khoảng 3 giờ. Trà Sư cách thị xã khoảng 25 km.": "从胡志明市坐大巴约6小时，从芹苴出发约3小时。茶师白千层林距离市区约25公里。",
+"Xe khách từ TP.HCM khoảng 6 giờ, từ Cần Thơ khoảng 3 giờ. Trà Sư cách thị xã khoảng 25 km.": "从胡志明市坐大巴约6小时，从芹苴出发约3小时。茶苏白千层林距离市区约25公里。",
 "Mắm Châu Đốc, bún cá, lẩu mắm, bò thốt nốt, bánh bò thốt nốt.": "朱笃鱼酱、鱼肉米粉、鱼酱火锅、糖棕牛肉、糖棕发糕。",
 "Lễ hội và hành hương núi Sam": "杉山庙会与朝圣氛围",
-"Rừng tràm Trà Sư nổi tiếng vào mùa nước": "丰水季如画的茶师白千层林",
+"Rừng tràm Trà Sư nổi tiếng vào mùa nước": "丰水季如画的茶苏白千层林",
 "Làng Chăm bên sông Hậu": "后江畔的占族村落",
 "Mùa lễ hội (Vía Bà) rất đông": "圣母诞祭期间人潮非常多",
 "Mặc kín đáo khi vào miếu, chùa, thánh đường": "进入庙宇、佛寺和清真寺请穿着得体端庄",
@@ -2930,7 +2930,7 @@ export default {
 "Hàng quán che dù trước Miếu Bà Chúa Xứ, phía sau là sườn núi Sam": "主处圣母庙前撑着伞的摊档，后方是杉山山坡",
 "Con đường dẫn vào miếu, hai bên là hàng quán.": "通往主处圣母庙的街道，两旁满是摊贩与店铺。",
 // Rừng tràm Trà Sư = Tra Su Cajuput Forest
-"Rừng tràm Trà Sư": "茶师白千层林",
+"Rừng tràm Trà Sư": "茶苏白千层林",
 "Rừng tràm rộng hơn 800 ha, mùa nước nổi mặt nước phủ kín bèo xanh. Khách đi xuồng chèo tay hoặc xuồng máy dọc kênh và qua cầu gỗ lên tháp quan sát.": "占地超过800公顷的白千层湿地林，到了丰水季，整片水面都被翠绿的浮萍铺满。你可以乘手划木船或机动船沿水道穿行，再走过木桥登上观景塔远眺。",
 "Xuồng rẽ một đường qua thảm bèo xanh, bèo khép lại ngay sau lưng, như bạn chưa từng đi qua. Hai bên tràm đứng thẳng, cò trắng bay lên từ gốc cây, không khí mát và ngai ngái mùi nước. Đẹp nhất từ tháng 9 đến tháng 11, mùa nước nổi. Cặp đôi chụp ảnh ở đây rất đẹp, còn trẻ con thì mê đếm chim.": "小船划开碧绿的浮萍毯，船尾刚过，浮萍又悄无声息地合拢，仿佛你从未惊扰过这片水面。两岸白千层笔直挺立，白鹭从树脚翩然起飞，空气凉爽，带着淡淡的水草清香。9月到11月的丰水季是这里最美的时候，情侣拍照特别出片，小朋友则会忙着数树上的水鸟。",
 "Khoảng 6:30–18:00 hằng ngày": "每天约6:30–18:00",
@@ -2938,7 +2938,7 @@ export default {
 "Chọn đoạn xuồng chèo tay thay vì chỉ đi tắc ráng, mới nghe được tiếng chim.": "一定要选一段手划船体验，别只坐机动船，安静下来才听得见林间鸟鸣。",
 "Đi khoảng 6 đến 8 giờ sáng hoặc sau 15 giờ 30; lên đài quan sát nhìn trọn cánh rừng.": "推荐早上6点到8点，或下午15点30分以后入园；别忘了登上观景台把整片绿林收入眼底。",
 "Đẹp nhất vào mùa nước nổi (tháng 9–11); mùa khô nước thấp.": "丰水季（9–11月）景色最佳；旱季水位会比较低。",
-"Rừng tràm Trà Sư với thân cây phủ dây leo soi bóng xuống nước": "茶师白千层林，爬满藤蔓的树干倒映水中",
+"Rừng tràm Trà Sư với thân cây phủ dây leo soi bóng xuống nước": "茶苏白千层林，爬满藤蔓的树干倒映水中",
 // Làng Chăm Châu Phong = Chau Phong Cham Village
 "Làng Chăm Châu Phong": "周风占族村",
 "Làng của cộng đồng Chăm theo đạo Hồi ở bờ sông Hậu, có thánh đường, nhà sàn và nghề dệt thổ cẩm. Phụ nữ dệt khăn, sarong trên khung gỗ trước hiên.": "坐落在后江畔的穆斯林占族村落，保留着清真寺、高脚木屋与传统织锦工艺。村里的妇女常在自家廊前的木织机上织围巾和纱笼。",

@@ -89,6 +89,35 @@ for (const fest of ['noel', 'tet']) {
   }, { viewport: DESKTOP });
 }
 
+for (const height of [650, 768]) {
+  test(`Trang địa danh: laptop cao ${height}, cuộn đọc bài thì thanh phụ không che bản đồ nhỏ`, async (page) => {
+    await open(page, 'dia-danh.html?id=ho-hoan-kiem', '.detail-aside .leaflet-control-zoom-in');
+    await page.waitForTimeout(600);
+    const box = await page.evaluate(async () => {
+      const aside = document.querySelector('.detail-aside');
+      document.documentElement.style.scrollBehavior = 'auto';
+      window.scrollTo(0, aside.getBoundingClientRect().top + window.scrollY + aside.offsetHeight - window.innerHeight / 2);
+      await new Promise((r) => setTimeout(r, 300));
+      const at = (sel) => document.querySelector(sel).getBoundingClientRect();
+      return { bar: at('.detail-bar').bottom, map: at('.detail-aside .mini-map').top };
+    });
+    assert.ok(box.map >= box.bar, `mép trên bản đồ ở ${Math.round(box.map)}, mép dưới thanh phụ ở ${Math.round(box.bar)}`);
+  }, { viewport: { width: 1366, height } });
+}
+
+test('Tên trên thẻ trình duyệt đổi theo ngôn ngữ, tải lại vẫn giữ', async (page) => {
+  for (const file of ['index', 'kham-pha', 'ban-do', 'chuyen-di', 'yeu-thich', 'lienhe', 'ghi-cong']) {
+    await open(page, `${file}.html?lang=vi`, '.lang-select');
+    await page.waitForFunction(() => document.title.includes('Dạo Việt'));
+    const vi = await page.title();
+    await page.locator('.lang-select').first().selectOption('en');
+    await page.waitForFunction((t) => document.title !== t, vi);
+    const en = await page.title();
+    await open(page, `${file}.html`, '.lang-select');
+    await page.waitForFunction((t) => document.title === t, en);
+  }
+});
+
 test('Trang chủ: tên vùng nằm trong đúng lớp ảnh của vùng đó', async (page) => {
   await open(page, 'index.html', '.journey__layer');
   const rows = await page.locator('.journey__layer').evaluateAll((els) => els.map((e) => ({

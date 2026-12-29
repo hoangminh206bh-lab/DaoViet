@@ -2732,14 +2732,14 @@ export default {
 "Hòn Bà và ngôi miếu trên đảo.": "혼바 섬과 섬 위의 사당.",
 "Hòn Bà ngoài khơi nhìn từ trên cao, phía dưới là đường ven biển và bãi đá": "위에서 내려다본 바다 위의 혼바 섬, 아래로 이어지는 해안 도로와 바위 해변",
 "Hòn Bà nhìn từ trên cao.": "위에서 내려다본 혼바 섬.",
-// Chợ Xóm Lưới = Xóm Lưới 시장
-"Ở góc Nguyễn Công Trứ và Phan Bội Châu gần Bãi Trước, Chợ Xóm Lưới là nơi mua hải sản tươi ngay trong phố. Có thể chọn hải sản tại quầy rồi hỏi sạp…": "프런트비치(바이쯔옥) 인근 응우옌 꽁 쯔 거리와 판보이쩌우 거리 모퉁이에 자리한 Xóm Lưới 시장은 시내 한복판에서 신선한 해산물을 살 수 있는 곳이에요. 가판대에서 직접 해산물을 고른 뒤 가게에 부탁해…",
+// Chợ Xóm Lưới = 쏨르어이 시장
+"Ở góc Nguyễn Công Trứ và Phan Bội Châu gần Bãi Trước, Chợ Xóm Lưới là nơi mua hải sản tươi ngay trong phố. Có thể chọn hải sản tại quầy rồi hỏi sạp…": "프런트비치(바이쯔옥) 인근 응우옌 꽁 쯔 거리와 판보이쩌우 거리 모퉁이에 자리한 쏨르어이 시장은 시내 한복판에서 신선한 해산물을 살 수 있는 곳이에요. 가판대에서 직접 해산물을 고른 뒤 가게에 부탁해…",
 "Khoảng 5:00–21:00 hằng ngày": "매일 약 5:00~21:00",
 "Vịnh Bãi Trước nhìn từ Núi Lớn, Vũng Tàu.": "누이런 산에서 본 프런트비치 만, 붕따우.",
-"Ghe cá neo ở Bãi Trước. Chợ Xóm Lưới nằm trong khu phố ngay gần bãi này.": "프런트비치 앞바다에 정박한 고깃배들. Xóm Lưới 시장은 바로 근처 거리에 있어요.",
-"Khay mực, tôm, ghẹ và ốc bày kín lối đi ở Chợ Xóm Lưới": "Xóm Lưới 시장 통로를 가득 채운 오징어, 새우, 게, 고둥 상자",
-"Hải sản tươi ở Chợ Xóm Lưới.": "Xóm Lưới 시장의 신선한 해산물.",
-"Sạp hải sản mở ra vỉa hè ở Chợ Xóm Lưới, khách đứng chọn hàng": "Xóm Lưới 시장의 길가 해산물 가게와 물건을 고르는 손님",
+"Ghe cá neo ở Bãi Trước. Chợ Xóm Lưới nằm trong khu phố ngay gần bãi này.": "프런트비치 앞바다에 정박한 고깃배들. 쏨르어이 시장은 바로 근처 거리에 있어요.",
+"Khay mực, tôm, ghẹ và ốc bày kín lối đi ở Chợ Xóm Lưới": "쏨르어이 시장 통로를 가득 채운 오징어, 새우, 게, 고둥 상자",
+"Hải sản tươi ở Chợ Xóm Lưới.": "쏨르어이 시장의 신선한 해산물.",
+"Sạp hải sản mở ra vỉa hè ở Chợ Xóm Lưới, khách đứng chọn hàng": "쏨르어이 시장의 길가 해산물 가게와 물건을 고르는 손님",
 "Sạp chợ mở ngay ra vỉa hè.": "인도 바로 옆에 열린 가게들.",
 // Sun World Vũng Tàu Aqua Adventure = Sun World 붕따우 아쿠아 어드벤처
 "Aqua Adventure là công viên nước ven biển trong khu Blanca City, trên đường 3 Tháng 2.": "Aqua Adventure는 3월 2일로의 Blanca City 안에 있는 해안 워터파크입니다.",

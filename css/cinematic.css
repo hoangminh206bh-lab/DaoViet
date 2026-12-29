@@ -946,6 +946,9 @@ html[lang="ko"] body { word-break: keep-all; overflow-wrap: break-word; }
 /* Điện thoại, máy tính bảng: giờ mở cửa, giá vé lên ngay dưới ảnh; bản đồ và nơi gần đó nằm sau bài viết */
 @media (max-width: 1023px) { .detail-aside { display: contents; } .detail-quick { order: -1; } }
 @media (min-width: 1024px) { .detail-aside { position: sticky; top: min(132px, var(--fit, 132px)); align-self: start; } }
+.detail-aside .mini-map { aspect-ratio: 4 / 3; }
+/* Laptop màn hình thấp: bản đồ lùn bớt để danh sách nơi gần đây còn chỗ hiện */
+@media (min-width: 1024px) and (max-height: 800px) { .detail-aside .mini-map { aspect-ratio: 17 / 10; } }
 
 .lightbox {
   position: fixed; inset: 0; z-index: 1300;

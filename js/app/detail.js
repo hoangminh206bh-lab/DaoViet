@@ -116,7 +116,7 @@ function renderPage() {
 
           ${hasCoords(p) ? `
             <div>
-              <div id="dt-minimap" class="mini-map" style="aspect-ratio:4/3;"></div>
+              <div id="dt-minimap" class="mini-map"></div>
               <p class="map-hint">${esc(t("map.wheel.one"))}</p>
               <p style="margin-top:8px;display:flex;gap:14px;font-size:.86rem;">
                 <a href="${esc(mapsUrl(p.lat, p.lng))}" target="_blank" rel="noreferrer">OpenStreetMap ↗</a>
@@ -176,6 +176,8 @@ function renderPage() {
     const L = window.L;
     const from = p.cs === "area_reference" ? 12 : 14;
     miniMap = L.map(document.getElementById("dt-minimap"), { minZoom: 5, maxZoom: 17 }).setView([p.lat, p.lng], from);
+    // Hạ ghim xuống một chút để bảng tên nằm dưới dây trang trí ở mép trên
+    miniMap.panBy([0, -28], { animate: false });
     addBaseMap(miniMap, lang);
     const others = L.layerGroup(PLACES.filter((x) => x.id !== p.id && hasCoords(x)).map((x) =>
       L.circleMarker([x.lat, x.lng], { radius: 7, color: "#fff", weight: 2, fillColor: regionById(x.r).theme[0], fillOpacity: 1 })
@@ -195,9 +197,14 @@ function renderPage() {
     }, { passive: true });
   }
 
-  // Cột phải dài hơn màn hình: cho cuộn hết cột rồi mới giữ lại, để bản đồ nhỏ không bị khuất tới cuối bài
+  // Cột phải dài hơn màn hình: cho cuộn hết cột rồi mới giữ lại, để bản đồ nhỏ không bị khuất tới cuối bài.
+  // Màn hình thấp thì dừng sớm hơn, lúc mép trên bản đồ vừa chạm thanh phụ, để nút phóng to không bị che.
   const aside = root.querySelector(".detail-aside");
-  const fitAside = () => aside.style.setProperty("--fit", `${window.innerHeight - aside.offsetHeight - 20}px`);
+  const fitAside = () => {
+    const map = aside.querySelector(".mini-map");
+    const mapTop = map ? map.getBoundingClientRect().top - aside.getBoundingClientRect().top : Infinity;
+    aside.style.setProperty("--fit", `${Math.round(Math.max(window.innerHeight - aside.offsetHeight - 20, 132 - mapTop))}px`);
+  };
   new ResizeObserver(fitAside).observe(aside);
   window.onresize = fitAside;
 
