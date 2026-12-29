@@ -1,11 +1,17 @@
 // Dạo Việt — Nền bản đồ dùng chung cho trang Bản đồ, trang địa danh và lịch trình.
-// Nhìn xa: nền địa hình không chữ + tên vùng và nhãn biển đảo của Việt Nam do trang tự đặt.
-// Nhìn gần (từ mức 10): nền đường phố có tên đường, hồ, phường bằng tiếng Việt.
+// Nhìn xa: nền địa hình không chữ trong img/ban-do/ (cắt từ Natural Earth, phạm vi công cộng, đã tô lại màu)
+// + tên vùng và nhãn biển đảo của Việt Nam do trang tự đặt.
+// Nhìn gần (từ mức 10): nền đường phố có tên đường, hồ, phường bằng tiếng Việt, xem duong-pho.js.
 import { REGIONS, esc, regionById, regionName } from "./data.js";
 import { t } from "./shell.js";
 import { DAO, LANG_GIENG, VIET_NAM } from "./bien-gioi.js";
 
-const ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services";
+/* Ô ảnh có sẵn trong img/ban-do/{z}/{x}/{y}.webp: mức 5 phủ rộng để lót nền, mức 6 và 7 chỉ quanh Việt Nam. [[nam, tây], [bắc, đông]] */
+const TERRAIN = [
+  { minNativeZoom: 5, maxNativeZoom: 5, bounds: [[-31.9, 45.1], [61.5, 179.9]] },
+  { minZoom: 6, minNativeZoom: 6, maxNativeZoom: 6, maxZoom: 6, bounds: [[-11.1, 84.4], [40.9, 134.9]] },
+  { minZoom: 7, minNativeZoom: 7, maxNativeZoom: 7, bounds: [[2.9, 95.7], [29.5, 126.5]] },
+];
 const STREET_FROM = 10;
 /* Nền đường phố chỉ phủ đất liền và các đảo gần bờ có trong trang. */
 const STREET_BOUNDS = [[8.2, 102], [23.7, 109.8]];
@@ -130,13 +136,15 @@ export function addBaseMap(map, lang, { regionsFrom = 0 } = {}) {
   }
   map.on("popupopen", (e) => e.popup.getElement()?.querySelector(".leaflet-popup-close-button")?.setAttribute("aria-label", t("close")));
   map.attributionControl?.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noreferrer">Leaflet</a>');
-  L.tileLayer(`${ESRI}/World_Terrain_Base/MapServer/tile/{z}/{y}/{x}`, {
-    attribution: "Tiles © Esri", maxNativeZoom: 9, maxZoom: 17, className: "map-terrain",
-  }).addTo(map);
-  L.tileLayer(`${ESRI}/World_Street_Map/MapServer/tile/{z}/{y}/{x}`, {
-    attribution: "HERE, Garmin, © OpenStreetMap", minZoom: STREET_FROM, maxNativeZoom: 17, maxZoom: 17,
-    bounds: STREET_BOUNDS, className: "map-street",
-  }).addTo(map);
+  TERRAIN.forEach((o, i) => L.tileLayer("./img/ban-do/{z}/{x}/{y}.webp", { maxZoom: 17, zIndex: i + 1, ...o }).addTo(map));
+  let streets = null;
+  const near = () => {
+    if (map.getZoom() < STREET_FROM || streets) return;
+    streets = import("./duong-pho.js").then((m) => m.addStreets(map, { minZoom: STREET_FROM, maxZoom: 17, bounds: STREET_BOUNDS }))
+      .then((ok) => { if (!ok) streets = null; });
+  };
+  map.on("zoomend", near);
+  map.whenReady(near);
 
   highlight(map);
 

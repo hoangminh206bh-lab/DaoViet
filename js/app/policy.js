@@ -98,7 +98,7 @@ const PARTS = [
 const SERVICES = [
   ["GitHub Pages", ["nơi đặt trang web", "hosts this website", "网站托管", "웹사이트 호스팅", "サイトの公開場所"], "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"],
   ["Google Fonts", ["phông chữ", "fonts", "字体", "글꼴", "フォント"], "https://developers.google.com/fonts/faq/privacy"],
-  ["Esri", ["hình nền bản đồ", "map images", "地图底图", "지도 이미지", "地図の画像"], "https://www.esri.com/en-us/privacy/overview"],
+  ["OpenFreeMap", ["đường phố trên bản đồ khi phóng gần", "map streets when you zoom in", "放大地图时的街道", "지도를 확대할 때 보이는 거리", "地図を拡大したときの道路"], "https://openfreemap.org/privacy/"],
   ["EmailJS", ["chuyển thư từ form liên hệ", "delivers the contact form", "转发联系表单", "문의 양식 전달", "お問い合わせの送信"], "https://www.emailjs.com/legal/privacy-policy/"],
 ];
 
