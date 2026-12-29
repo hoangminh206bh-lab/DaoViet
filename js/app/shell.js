@@ -532,7 +532,6 @@ export function initShell(opts = {}) {
           <p class="font-display site-footer__name">Dạo Việt<span class="text-seal">.</span></p>
           <p class="site-footer__tag">${esc(t("foot.tag"))}</p>
           <p class="site-footer__stats"><strong>${pCount}</strong> ${esc(t("foot.places"))}<strong>${rCount}</strong> ${esc(t("foot.regions"))}</p>
-          <button type="button" class="site-footer__search" data-dv-search aria-haspopup="dialog">${icon("search", 18)} ${esc(t("search.pill"))}</button>
         </div>
         ${col(t("foot.nav"), [["./kham-pha.html", t("nav.explore")], ["./ban-do.html", t("nav.map")], ["./chuyen-di.html", t("nav.trip")], ["./yeu-thich.html", t("nav.fav")], ["./lienhe.html", t("nav.contact")], ["./ghi-cong.html", t("nav.credits")]])}
         ${MACROS.filter((m) => FOOT_REGIONS[m.id]).map((m) => col(t(m.key), regionLinks("vung-dat", FOOT_REGIONS[m.id]))).join("")}
