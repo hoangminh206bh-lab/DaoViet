@@ -602,8 +602,8 @@ function syncHead() {
   document.head.append(link);
 }
 
-/** Bài viết về chi phí của một vùng. Bài chỉ có tiếng Việt nên chỉ hiện link khi đang xem tiếng Việt. */
-const COST_ARTICLES = { "da-lat": ["./da-lat-2-ngay-1-dem.html", "Đà Lạt 2 ngày 1 đêm hết bao nhiêu"] };
+/** Trang tự chọn chuyến đi và tính tiền của một vùng. Trang chỉ có tiếng Việt nên chỉ hiện link khi đang xem tiếng Việt. */
+const COST_ARTICLES = { "da-lat": ["./da-lat-2-ngay-1-dem.html", "Tự chọn và tính tiền chuyến Đà Lạt"] };
 export function costLinkHtml(rid, lang, cls) {
   const a = lang === "vi" && COST_ARTICLES[rid];
   return a ? `<a class="${cls}" href="${a[0]}">${esc(a[1])}</a>` : "";

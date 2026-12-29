@@ -5,7 +5,7 @@ Cập nhật 29/12/2026. Làm xong việc nào thì xoá dòng đó.
 ## Nên làm trước khi nộp đơn affiliate
 
 1. **Xem 54 ảnh cần xem lại.** Danh sách và lý do nằm ở đầu `docs/BANG-GIAY-PHEP.md`: 45 ảnh chụp cận công trình hoặc tượng, 7 ảnh có người nhận ra mặt, 1 ảnh có dấu tên người chụp, 1 ảnh minh hoạ không chụp đúng nơi đó. Ảnh có giấy phép mở của người chụp, nhưng công trình và người trong ảnh có thể có quyền riêng. Lý do phải để ý: luật Việt Nam từ 01/01/2023 cho chụp công trình, tượng đặt nơi công cộng để giới thiệu, *không nhằm mục đích thương mại* (Luật 07/2022/QH15, điều 25; xem [bản tóm tắt của Wikimedia Commons](https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/Vietnam)). Nơi nào có sẵn ảnh thay thì bảng đã ghi.
-2. **Mở lại trang vé Phương Trang** ([futabus.vn](https://futabus.vn/)), xem giá TP.HCM – Đà Lạt có đúng 320.000 đồng một người không. Trang này chặn trình duyệt tự động, nên giá lấy từ bản lưu trên máy tìm kiếm của trang đặt vé, chuyến 17/12/2026. Sai thì sửa trong `js/app/bai-da-lat.js`.
+2. **Mở lại trang vé Phương Trang** ([futabus.vn](https://futabus.vn/)), xem giá TP.HCM – Đà Lạt có đúng 320.000 đồng một người không. Trang này chặn trình duyệt tự động, nên giá lấy từ bản lưu trên máy tìm kiếm của trang đặt vé, chuyến 17/12/2026. Sai thì sửa trong `js/app/gia-da-lat.js`.
 3. **Chạy kiểm tra link ra ngoài** trên máy của mình: `node scripts/kiem-link.mjs --ngoai`. Khoảng 1.000 link nguồn và ghi công chưa được kiểm tra, vì máy dựng web không mở được phần lớn các trang đó.
 4. **Đọc điều khoản của chương trình định nộp.** Có nơi đòi tên miền riêng, lượng khách tối thiểu, hoặc cách ghi câu hoa hồng khác với câu đang có ở chân trang.
 
@@ -33,7 +33,13 @@ Trang gốc ghi là phạm vi công cộng, nhưng chưa tra được đúng lo�
 
 ## Giá chưa có hoặc chưa chắc
 
-Bài Đà Lạt để trống ba khoản: xe chiều về (các nơi ghi từ 290.000 đến 470.000 đồng), tiền xăng, cà phê và quà.
+Trang "Đà Lạt 2 ngày 1 đêm" còn thiếu:
+
+- Vé xe chiều về: các nơi ghi từ 290.000 đến 470.000 đồng, chưa có giá của nhà xe. Trang để ô cho khách tự nhập.
+- Giờ nhận phòng và phụ thu vào sớm của Pine Hill: trang của họ không ghi. Gọi 0981 393 039 hỏi rồi điền vào `STAYS` trong `js/app/gia-da-lat.js`.
+- Vé Hồ Than Thở, Bảo tàng Lâm Đồng, Thung lũng Vàng, Bảo tàng Trà Long Đỉnh, và vé trẻ em ở Thác Prenn (đang tính như người lớn).
+- Tiền xăng, cà phê và quà không cộng vì mỗi người mỗi khác.
+- Giá xe máy, ô tô, món ăn và vài vé tham quan lấy từ cẩm nang của khách sạn MerPerle (họ ghi kiểm tra tháng 10/2026), không phải do nơi bán đăng.
 
 85 địa danh còn nhãn "chưa xác minh" ở giá vé:
 

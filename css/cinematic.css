@@ -1912,7 +1912,7 @@ body.is-themed {
   .it-stop__img { aspect-ratio: 1; }
 }
 
-/* ---------- Trang chữ: chính sách, bài viết ---------- */
+/* ---------- Trang chữ: chính sách ---------- */
 .doc { padding-top: 34px; font-size: 1.02rem; line-height: 1.72; color: var(--ink-2); }
 .doc > * { max-width: 720px; }
 .doc h2 { margin: 34px 0 10px; font: 400 1.6rem/1.25 var(--font-display); color: var(--ink); }
@@ -1921,30 +1921,6 @@ body.is-themed {
 .doc ul { margin-top: 10px; padding-left: 20px; list-style: disc; }
 .doc li + li { margin-top: 6px; }
 .doc a { overflow-wrap: anywhere; }
-.doc h3 { margin: 22px 0 6px; font: 500 1.14rem/1.35 var(--font-sans); color: var(--ink); }
-.doc__answer { padding: 14px 18px; border-left: 4px solid var(--sun, #ffc233); border-radius: 0 10px 10px 0; background: rgba(255,194,51,.13); font-size: 1.14rem; color: var(--ink); }
-.doc__photo { width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; border-radius: 12px; margin-block: 14px; }
-.doc__credit { margin-top: 30px !important; font-size: .84rem; opacity: .8; }
-.doc > .cost { max-width: 940px; }
-.cost { width: 100%; margin-top: 14px; border-collapse: collapse; font-size: .95rem; line-height: 1.5; }
-.cost caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.doc__total strong { white-space: nowrap; }
-.cost th, .cost td { padding: 10px 12px 10px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); font-weight: 400; }
-.cost thead th { font-size: .8rem; }
-.cost tbody th, .cost tfoot th { color: var(--ink); }
-.cost__sum { white-space: nowrap; color: var(--ink); font-weight: 600 !important; }
-.cost__src { font-size: .86rem; }
-.cost tfoot th, .cost tfoot td { border-bottom: 0; font-weight: 600; }
-@media (max-width: 720px) {
-  .cost thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .cost, .cost tbody, .cost tfoot { display: block; }
-  .cost tr { display: grid; grid-template-columns: 1fr auto; gap: 2px 14px; padding: 12px 0; border-bottom: 1px solid var(--line); }
-  .cost th, .cost td { padding: 0; border: 0; }
-  .cost tr > :nth-child(1) { grid-area: 1 / 1; font-weight: 600; }
-  .cost tr > :nth-child(3) { grid-area: 1 / 2; }
-  .cost tr > :nth-child(2) { grid-area: 2 / 1 / auto / span 2; }
-  .cost tr > :nth-child(4) { grid-area: 3 / 1 / auto / span 2; }
-}
 
 /* ---------- Điện thoại: nút cao ít nhất 44px cho dễ bấm (máy tính giữ nguyên) ---------- */
 @media screen and (max-width: 767px) {

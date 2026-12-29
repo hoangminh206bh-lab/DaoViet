@@ -44,11 +44,14 @@ git checkout -b sua-gia-da-lat      # đặt tên nhánh theo việc đang làm
 
 Sửa cả `text` lẫn `amount` cho khớp nhau, rồi thêm trang đã xem vào mục `sources` ở cùng tệp. Nếu câu trong `text` là câu mới thì làm tiếp phần 6.
 
-**Giá trong bài "Đà Lạt 2 ngày 1 đêm".** Mở `js/app/bai-da-lat.js`:
+**Giá trong trang "Đà Lạt 2 ngày 1 đêm".** Mở `js/app/gia-da-lat.js`, trang tự cộng lại nên không phải tính tay:
 
-- `ITEMS`: từng khoản tiền. Tổng tự cộng, không phải tính tay.
-- `SRC`: link nguồn của từng khoản.
-- `CHECKED`: ngày xem giá. Xem lại giá thì đổi ngày này.
+- `PLACES`: vé người lớn (`adult`), vé trẻ em (`kid`), giờ mở cửa. Bỏ `adult` đi thì trang ghi "Chưa rõ giá" và không cộng vào tổng.
+- `STAYS`: khách sạn, giá từng loại phòng, giờ nhận và trả phòng, phụ thu vào sớm (`early`, ví dụ `.5` là nửa tiền phòng; không biết thì để `null`).
+- `BUS`, `RIDES`, `FOODS`: xe khách, xe trong phố, món ăn.
+- `SRC`: tên và link nơi lấy giá. `CHECKED`: ngày xem giá, xem lại thì đổi ngày này.
+
+Giờ mở cửa viết kiểu `[H(7, 30), H(17)]` nghĩa là 7:30 đến 17:00. Cách trang xếp nơi vào từng buổi nằm ở `js/app/xep-ngay.js`, bình thường không cần đụng tới.
 
 ## 4. Đổi ảnh
 

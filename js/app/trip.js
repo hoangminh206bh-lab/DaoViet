@@ -256,6 +256,7 @@ function regionTop(r, days, lang) {
           <p class="it-top__way"><strong>${esc(t("it.arrive"))}.</strong> ${esc((regionText(r, lang) || r).transport)}</p>
           <div class="it-top__btns no-print">
             <a class="btn btn-solid" href="./vung-dat.html?r=${encodeURIComponent(r.id)}">${esc(t("it.region", { r: name }))} ${icon("arrow", 16)}</a>
+            ${costLinkHtml(r.id, lang, "btn")}
             <button type="button" class="btn" id="it-print">${icon("print", 16)} ${esc(t("print"))}</button>
           </div>
         </div>
@@ -317,7 +318,6 @@ function render() {
       <div class="it-grid">
         <div class="it-days">
           <p class="it-note">${esc(t("it.note"))}</p>
-          ${route ? "" : costLinkHtml(r.id, lang, "btn btn-sm no-print")}
           ${days.map((d, i) => dayHtml(d, clocks[i], i, lang, !!route, i === days.length - 1, tips)).join("")}
         </div>
         <aside class="it-aside">

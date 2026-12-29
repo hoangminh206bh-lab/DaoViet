@@ -30,7 +30,7 @@ const PAGES = ["index", "kham-pha", "vung-dat", "dia-danh", "ban-do", "chuyen-di
   "ghi-cong", "lienhe", "chinh-sach", "da-lat-2-ngay-1-dem"];
 
 /* Mã nguồn và dữ liệu */
-["css/cinematic.css", "css/festive.css", "js/app", "js/lienhe.js", "libs", "data/index.json", "data/regions.json", "data/regions-en.json",
+["css/cinematic.css", "css/tu-chon.css", "css/festive.css", "js/app", "js/lienhe.js", "libs", "data/index.json", "data/regions.json", "data/regions-en.json",
   "data/legacy-groups.json", "data/credits.json", "data/places"].forEach(copy);
 
 /* Trang: thay thẻ module bằng khoi-dong.js, tách đoạn mã nằm trong lienhe.html ra tệp riêng */
@@ -84,7 +84,7 @@ write("js/mo-truc-tiep/du-lieu.js", `/* Dữ liệu trong thư mục data/, gộ
 `);
 
 /* Ảnh: đúng những tệp có mặt trên trang */
-const code = ["css/cinematic.css", "css/festive.css", "js/lienhe.js", ...readdirSync(join(ROOT, "js/app")).map((f) => `js/app/${f}`), ...PAGES.map((p) => `${p}.html`)].map(read).join("\n");
+const code = ["css/cinematic.css", "css/tu-chon.css", "css/festive.css", "js/lienhe.js", ...readdirSync(join(ROOT, "js/app")).map((f) => `js/app/${f}`), ...PAGES.map((p) => `${p}.html`)].map(read).join("\n");
 const images = new Set(code.match(/(?:images|img)\/[A-Za-z0-9_./-]+\.(?:webp|avif|svg|png|jpe?g)/g));
 readdirSync(join(ROOT, "img/fest")).forEach((f) => images.add(`img/fest/${f}`));
 readdirSync(join(ROOT, "img/ban-do"), { recursive: true }).filter((f) => f.endsWith(".webp")).forEach((f) => images.add(`img/ban-do/${f}`));
@@ -120,7 +120,7 @@ chuyen-di.html            Lịch trình từng vùng: đi đâu, ăn gì, đi b�
 yeu-thich.html            Nơi đã lưu
 ghi-cong.html             Nguồn ảnh và giấy phép
 chinh-sach.html           Chính sách bảo mật
-da-lat-2-ngay-1-dem.html  Bài viết chi phí Đà Lạt
+da-lat-2-ngay-1-dem.html  Tự chọn chuyến Đà Lạt và tính tiền
 
 CÁC THƯ MỤC
 css/                 Giao diện chung và trang trí Noel, Tết

@@ -261,23 +261,73 @@ test('Chân trang có câu hoa hồng và chính sách bảo mật; trang Liên 
   assert.ok(await page.locator('main a[href="mailto:hoangminh206bh@gmail.com"]:visible').count() >= 2);
 });
 
-test('Bài Đà Lạt 2 ngày 1 đêm: khoản nào có giá cũng có nguồn và ngày xem, tổng cộng đúng, mở được từ trang Đà Lạt', async (page) => {
-  await open(page, 'da-lat-2-ngay-1-dem.html?lang=vi', '.cost tbody tr');
-  const rows = await page.locator('.cost tbody tr').evaluateAll((els) => els.map((e) => ({ sum: e.querySelector('.cost__sum').textContent, src: e.querySelector('.cost__src a')?.href, at: e.querySelector('.cost__src').textContent })));
-  let lo = 0, hi = 0;
-  for (const r of rows) {
-    assert.match(r.src || '', /^https:/); assert.match(r.at, /\d{2}\/\d{2}\/\d{4}$/);
-    const n = r.sum.replace('đ', '').split('–').map((x) => Number(x.replaceAll('.', '')));
-    lo += n[0]; hi += n[n.length - 1];
-  }
-  const fmt = (n) => n.toLocaleString('vi-VN');
-  assert.ok(rows.length >= 12 && (await page.locator('.doc').innerText()).includes(`${fmt(lo)}–${fmt(hi)}đ`), `${rows.length} ${lo} ${hi}`);
+/** Trang Đà Lạt: các khoản tiền đang hiện và tổng cộng lại từ từng dòng */
+const readBill = (page) => page.evaluate(() => {
+  const num = (s) => { const n = s.replace('đ', '').split('–').map((x) => Number(x.replaceAll('.', ''))); return [n[0], n[n.length - 1]]; };
+  const rows = [...document.querySelectorAll('.tc-line li')].map((li) => ({ name: li.querySelector('span').firstChild.textContent, sum: num(li.querySelector('b').textContent), src: li.querySelector('a')?.href, text: li.querySelector('small').textContent }));
+  const mil = (v) => (Math.round(v / 1e5) / 10).toLocaleString('vi-VN');
+  const [lo, hi] = rows.reduce((a, r) => [a[0] + r.sum[0], a[1] + r.sum[1]], [0, 0]);
+  return { rows, lo, hi, want: mil(lo) === mil(hi) ? mil(lo) : `${mil(lo)}–${mil(hi)}`, shown: document.getElementById('tc-sum').textContent };
+});
+
+test('Trang Đà Lạt tự tính tiền: đổi số người, chỗ ngủ, nơi ghé thì tổng đổi theo và luôn bằng tổng các dòng; dòng nào có giá cũng có nguồn', async (page) => {
+  await open(page, 'da-lat-2-ngay-1-dem.html?lang=vi', '.tc-day');
+  const seen = [];
+  const check = async (what) => {
+    const b = await readBill(page);
+    assert.equal(b.shown, b.want, what);
+    b.rows.filter((r) => !/bạn nhập/.test(r.text)).forEach((r) => { assert.match(r.src || '', /^https:/, r.name); assert.match(r.text, /\d{2}\/\d{2}\/\d{4}$/, r.name); });
+    seen.push(b);
+    return b;
+  };
+  const first = await check('mặc định');
+  assert.ok(first.rows.length >= 12);
+  await page.click('[data-step="n"][data-by="1"]');
+  await page.click('[data-step="k"][data-by="1"]');
+  assert.ok((await check('thêm người')).lo > first.lo);
+  const names = (b) => b.rows.map((r) => r.name).join();
+  const pick = (name, value) => page.locator(`[name="${name}"][value="${value}"]`);
+  await pick('p', 'datanla').check({ force: true });
+  assert.match(names(await check('thêm Datanla')), /Datanla/);
+  await pick('p', 'langbiang').uncheck({ force: true });
+  assert.doesNotMatch(names(await check('bỏ Langbiang')), /Langbiang|Radar/);
+  await pick('s', 'som').check({ force: true });
+  assert.match(names(await check('vào phòng sớm')), /Vào phòng sớm/);
+  await pick('o', 'khac').check({ force: true });
+  await page.fill('#tc-gp', '900000');
+  await page.fill('#tc-ve', '300000');
+  assert.ok((await check('tự nhập giá')).rows.some((r) => r.sum[0] === 900000));
+  await pick('x', 'rieng').check({ force: true });
+  assert.doesNotMatch(names(await check('đi xe nhà')), /Xe khách|xe máy/);
+  // Gửi link cho bạn đi cùng: mở lại vẫn đúng các lựa chọn
+  const last = seen.at(-1);
+  await page.reload();
+  await page.waitForSelector('.tc-day');
+  assert.equal((await readBill(page)).lo, last.lo);
   for (const from of ['vung-dat.html?r=da-lat&lang=vi', 'chuyen-di.html?r=da-lat&lang=vi']) {
     await open(page, from, 'a[href="./da-lat-2-ngay-1-dem.html"]');
   }
   await open(page, 'chuyen-di.html?r=da-lat&lang=en', '.it-days');
   assert.equal(await page.locator('a[href="./da-lat-2-ngay-1-dem.html"]').count(), 0);
 });
+
+test('Lịch Đà Lạt tự xếp: không nhận phòng trước giờ khách sạn mở, giờ đi tới, nơi không kịp thì báo và không cộng vé', async (page) => {
+  const all = ['xuanhuong', 'lamvien', 'nhathotho', 'cap-treo-da-lat', 'truclam', 'langbiang', 'datanla', 'thunglungtinhyeu', 'thac-prenn', 'caudat', 'chodem'];
+  for (const q of ['x=dem&o=larita', 'x=dem&o=pine', 'x=sang&o=larita', 'x=rieng&o=pine0', `x=dem&o=larita&p=${all.join('.')}`]) {
+    await open(page, `da-lat-2-ngay-1-dem.html?lang=vi&${q}`, '.tc-day');
+    const { days, left } = await page.evaluate(() => ({
+      days: [...document.querySelectorAll('.tc-day')].map((d) => [...d.querySelectorAll('li')].map((li) => { const [h, m] = li.querySelector('time').textContent.split(':').map(Number); return { t: h * 60 + m, text: li.querySelector('strong').textContent }; })),
+      left: [...document.querySelectorAll('[data-drop]')].map((e) => e.textContent.trim()),
+    }));
+    assert.equal(days.length, 2);
+    days.forEach((d) => d.forEach((e, i) => assert.ok(!i || e.t > d[i - 1].t, `${q}: ${e.text}`)));
+    const room = days[0].find((e) => e.text.startsWith('Nhận phòng'));
+    assert.ok(room.t >= (q.includes('larita') ? 780 : 840), `${q}: ${room.t}`);
+    const bill = (await readBill(page)).rows.map((r) => r.name);
+    left.forEach((name) => assert.ok(!bill.includes(name) && !days.flat().some((e) => e.text === name), name));
+    if (q.includes('caudat')) assert.ok(left.length >= 2);
+  }
+}, { viewport: { width: 390, height: 844 } });
 
 test('Tên trên thẻ trình duyệt đổi theo ngôn ngữ, tải lại vẫn giữ', async (page) => {
   for (const file of ['index', 'kham-pha', 'ban-do', 'chuyen-di', 'yeu-thich', 'lienhe', 'ghi-cong', 'chinh-sach']) {
