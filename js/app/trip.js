@@ -43,7 +43,7 @@ const HOME = '<path d="M3.6 11.4 12 4.4l8.4 7M6 9.8V19h12V9.8M10 19v-5h4v5"/>';
 const clock = (min) => `${Math.floor(min / 60) % 24}:${String(min % 60).padStart(2, "0")}`;
 const at = (e) => `<time class="it-at">${clock(e.from)}</time>`;
 const range = (e) => `${clock(e.from)} – ${clock(e.to)}`;
-const goHtml = (e) => `<p class="it-go">${at(e)}${svg(GO[e.by], 19)}<span>${esc(t(`it.by.${e.by}`))}${e.min ? ` · ${esc(t("it.about", { x: span(e.min) }))}` : ""}</span></p>`;
+const goHtml = (e) => `<p class="it-go">${at(e)}${svg(GO[e.by], 19)}<span>${esc(t(`it.by.${e.by}`))}${e.min ? ` · ${esc(t("it.about", { x: span(e.min) }))}` : ""}${e.wait ? esc(t(e.by === "y" ? "it.wait.y" : "pfr".includes(e.by) ? "it.wait.f" : "it.wait.c")) : ""}</span></p>`;
 
 /** Tên nơi ngủ: trung tâm vùng, hoặc một chỗ dọc đường */
 const nightName = (id, lang) => NGU_DOC_DUONG[id]?.n[LANG_AT[lang]] || regionName(regionById(id), lang);

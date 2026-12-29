@@ -94,14 +94,14 @@ export function clockOf(days, info) {
 
     const add = (kind, min, more = {}) => { out.push({ from: t, to: t + min, kind, ...more }); t += min; };
     const rest = (what, until) => { if (until - t >= 15) add("rest", until - t, { what }); busy = 0; };
-    const go = (x) => { const m = legMinutes(x); if (!m) return; add("go", m, { by: x.by, min: x.min }); busy += m; lastLeg = x; };
+    const go = (x) => { const m = legMinutes(x); if (!m) return; add("go", m, { by: x.by, min: x.min, wait: m - x.min >= 20 }); busy += m; lastLeg = x; };
     const goHome = () => {
       if (onSite) { last = null; return; }
       // Ngủ lại ngay nơi vừa tới thì không tính quãng quay về
       const oneLeg = !(night in NGU_DOC_DUONG) && day.filter((x) => x.id).length === 1 && day.filter((x) => x.by).length === 1;
       let w = raw.home || wayHome(last, lastLeg, spot(night), oneLeg);
       if (night !== before && w.by === "w") w = { by: "m", min: 10 }; // còn hành lý
-      add("home", legMinutes(w), { ...w, night, moved: night !== before });
+      add("home", legMinutes(w), { ...w, night, moved: night !== before && !out.some((e) => e.kind === "home") });
       last = null;
     };
     const lunch = (x) => {

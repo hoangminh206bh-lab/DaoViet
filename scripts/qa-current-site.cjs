@@ -63,6 +63,7 @@ test('Lịch trình: ngày nào cũng có ăn sáng, ăn trưa, nghỉ ngơi, gi
         const l = meal('noon');
         if (!l) say('không có bữa trưa'); else if (l.from < 660 || l.from > 810) say(`ăn trưa lúc ${l.from / 60}`);
       }
+      if (rows.filter((e) => e.kind === 'home' && e.moved).length > 1) say('nhận phòng hai lần');
       const d = meal('eve');
       if (!d && i < days.length - 1) say('không có bữa tối');
       if (d && d.from > 20 * 60) say('ăn tối quá muộn');
