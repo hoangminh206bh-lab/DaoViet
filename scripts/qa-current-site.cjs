@@ -43,23 +43,57 @@ test('Lịch trình: đủ 35 vùng, vùng nào cũng có nơi ghé, bữa ăn v
   }
 });
 
-test('Lịch trình: ngày nào cũng đi kịp, không quá 11 tiếng cả ăn uống và đi lại', async (page) => {
+test('Lịch trình: ngày nào cũng có ăn sáng, ăn trưa, nghỉ ngơi, giờ giấc nối nhau và về chỗ ở trước 22 giờ', async (page) => {
   await open(page, 'chuyen-di.html', TRIP);
-  const long = await page.evaluate(async () => {
+  const bad = await page.evaluate(async () => {
     const { plansOf, routes } = await import('./js/app/lich-trinh.js');
-    const { REGIONS, placeById } = await import('./js/app/data.js');
+    const { clockOf, NGU_DOC_DUONG } = await import('./js/app/gio-di.js');
+    const { REGIONS, hasCoords, placeById } = await import('./js/app/data.js');
+    const info = (id) => { const p = placeById(id); return { r: p.r, d: p.d, at: hasCoords(p) ? [p.lat, p.lng] : null }; };
     const out = [];
-    const check = (tag, days) => days.forEach((day, i) => {
-      const min = day.reduce((n, x) => n + (x.min || 0) + (x.eat ? 45 : x.stay || Math.min(placeById(x.id)?.d || 0, 480)), 0);
-      const trek = day.some((x) => placeById(x.id)?.d >= 960); // Hang Én: đi bộ và ngủ lại trong hang
-      if (min > 660 && !trek) out.push(`${tag} ngày ${i + 1}: ${(min / 60).toFixed(1)} giờ`);
+    const check = (tag, days) => clockOf(days, info).forEach((rows, i) => {
+      const say = (x) => out.push(`${tag} ngày ${i + 1}: ${x}`);
+      const meal = (k) => rows.find((e) => (e.kind === 'eat' && e.x.slot === k) || (e.kind === 'meal' && e.what === k));
+      const main = rows.filter((e) => !e.inside);
+      if (main.some((e) => !(e.from >= 0 && e.to >= e.from))) say('giờ bị lỗi');
+      if (main.some((e, n) => n && e.from < main[n - 1].to)) say('hai việc chồng giờ');
+      if (rows.at(-1).to > 22 * 60) say('về quá muộn');
+      if (rows[0].from < 9 * 60 && !meal('am')) say('không có bữa sáng');
+      if (rows[0].from < 13 * 60) {
+        const l = meal('noon');
+        if (!l) say('không có bữa trưa'); else if (l.from < 660 || l.from > 810) say(`ăn trưa lúc ${l.from / 60}`);
+      }
+      const d = meal('eve');
+      if (!d && i < days.length - 1) say('không có bữa tối');
+      if (d && d.from > 20 * 60) say('ăn tối quá muộn');
+      // Mọi nơi ghé trong dữ liệu đều có mặt, và thời gian đi với chơi chừa đủ chỗ nghỉ
+      days[i].forEach((x) => { if (x.id && !rows.some((e) => e.x === x)) say(`thiếu ${x.id}`); });
+      const busy = rows.reduce((n, e) => n + (['go', 'home'].includes(e.kind) ? e.to - e.from : e.kind === 'stop' ? e.stay : 0), 0);
+      if (busy > 660) say(`đi và chơi ${(busy / 60).toFixed(1)} giờ`);
+      // Đi đường dài từ sáng thì phải ăn sáng xong mới lên xe
+      const ride = rows.find((e) => e.kind === 'go');
+      if (ride?.min >= 90 && rows[0].from >= 360 && ride.from < meal('am').to) say('chưa ăn sáng đã lên xe');
+      rows.forEach((e) => { if (e.night && !NGU_DOC_DUONG[e.night] && !REGIONS.some((r) => r.id === e.night)) say(`nơi ngủ lạ ${e.night}`); });
     });
     REGIONS.forEach((r) => plansOf(r.id).forEach((p, i) => check(`${r.id}#${i}`, p.days)));
     routes().forEach((c) => check(c.id, c.days));
     return out;
   });
-  assert.deepEqual(long, []);
+  assert.deepEqual(bad, []);
+  await open(page, 'chuyen-di.html?c=ha-noi-ninh-binh-ha-long', TRIP);
   assert.equal(await page.locator('.it-day__total').count(), await page.locator('.it .it-day').count());
+  // Ngày sang Ninh Bình: ăn sáng ở Hà Nội rồi mới lên xe, xe chạy khoảng 2 giờ
+  const day2 = await page.locator('#d2').innerText();
+  assert.match(day2, /Ăn ở Hà Nội, trả phòng rồi mới lên đường[\s\S]*Ô tô · khoảng 2 giờ[\s\S]*Tràng An[\s\S]*Nghỉ trưa[\s\S]*Tới Ninh Bình, nhận phòng/);
+});
+
+test('Đoạn tóm tắt ở thẻ địa danh không dừng giữa chừng', async (page) => {
+  await open(page, 'chuyen-di.html', TRIP);
+  const bad = await page.evaluate(async () => {
+    const { PLACES, placeShort } = await import('./js/app/data.js');
+    return PLACES.map((p) => placeShort(p, 'vi')).filter((s) => !/[.!?…]["”’)]?$/.test(s));
+  });
+  assert.deepEqual(bad, []);
 });
 
 for (const fest of ['noel', 'tet']) {

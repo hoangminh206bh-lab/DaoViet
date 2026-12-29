@@ -6,7 +6,8 @@ import {
 import { langStore } from "./store.js";
 import { addBaseMap, fitPins } from "./basemap.js";
 import { planCount, plansOf, routes } from "./lich-trinh.js";
-import { hydrateImages, icon, imgHtml, initShell, showLoadError, span, stayText, t } from "./shell.js";
+import { NGU_DOC_DUONG, clockOf } from "./gio-di.js";
+import { hydrateImages, icon, imgHtml, initShell, showLoadError, span, t } from "./shell.js";
 
 const DAY_COLORS = ["#b3261e", "#0f766e", "#1d4ed8", "#a15c07", "#7c3aed", "#be185d", "#3f6212", "#0e7490"];
 const dayColor = (i) => DAY_COLORS[i % DAY_COLORS.length];
@@ -36,39 +37,63 @@ let routeId = "";     // có giá trị khi đang xem cung nối nhiều vùng
 let tab = "region";
 let compact = false;  // đã chọn sẵn vùng hoặc cung thì ô chọn thu gọn, lịch trình hiện ngay màn đầu
 
-/** Cả ngày hết chừng mấy tiếng: đi lại, tham quan và 45 phút mỗi bữa; làm tròn nửa tiếng. */
-export const dayMinutes = (day) => day.reduce((n, x) => n + (x.min || 0) + (x.eat ? 45 : x.stay || Math.min(placeById(x.id)?.d || 0, 480)), 0);
-const halfHour = (min) => Math.max(30, Math.round(min / 30) * 30);
-const goHtml = ({ by, min }) => (by
-  ? `<p class="it-go">${svg(GO[by], 19)}<span>${esc(t(`it.by.${by}`))}${min ? ` · ${esc(t("it.about", { x: span(min) }))}` : ""}</span></p>` : "");
+const REST = '<path d="M4 18v-7.4M4 15h16v3M20 15v-1.6c0-1.6-1-2.8-2.6-2.8H9.4V15M4 11.6h5.4M6.7 8.6h.01M14.4 3.6h4l-4 4h4"/>';
+const HOME = '<path d="M3.6 11.4 12 4.4l8.4 7M6 9.8V19h12V9.8M10 19v-5h4v5"/>';
+
+const clock = (min) => `${Math.floor(min / 60) % 24}:${String(min % 60).padStart(2, "0")}`;
+const at = (e) => `<time class="it-at">${clock(e.from)}</time>`;
+const range = (e) => `${clock(e.from)} – ${clock(e.to)}`;
+const goHtml = (e) => `<p class="it-go">${at(e)}${svg(GO[e.by], 19)}<span>${esc(t(`it.by.${e.by}`))}${e.min ? ` · ${esc(t("it.about", { x: span(e.min) }))}` : ""}</span></p>`;
+
+/** Tên nơi ngủ: trung tâm vùng, hoặc một chỗ dọc đường */
+const nightName = (id, lang) => NGU_DOC_DUONG[id]?.n[LANG_AT[lang]] || regionName(regionById(id), lang);
+const placeInfo = (id) => { const p = placeById(id); return { r: p.r, d: p.d, at: hasCoords(p) ? [p.lat, p.lng] : null }; };
 
 const placeUrl = (id) => `./dia-danh.html?id=${encodeURIComponent(id)}`;
 
-function stopHtml(x, n, lang) {
-  if (x.eat) {
-    return `<div class="it-eat">${svg(EAT, 24)}<p><strong>${esc(t(`it.eat.${x.slot}`))}</strong> ${esc(x.eat[LANG_AT[lang]])}</p></div>`;
+const eatHtml = (e, slot, text) => `<div class="it-eat">${svg(EAT, 24)}<p>${at(e)} <strong>${esc(t(`it.eat.${slot}`))}</strong> ${esc(text)}</p></div>`;
+const calmHtml = (e, art, text) => `<p class="it-calm">${at(e)}${svg(art, 19)}<span>${esc(text)}</span></p>`;
+
+/** Một dòng trong ngày. e do clockOf xếp giờ, n là số thứ tự nơi ghé */
+function rowHtml(e, n, lang, isLast) {
+  const { x } = e;
+  if (e.kind === "go") return goHtml(e);
+  if (e.kind === "eat") return eatHtml(e, x.slot, x.eat[LANG_AT[lang]]);
+  if (e.kind === "meal") {
+    const key = e.what === "noon" ? (e.inside ? "noon.in" : "noon") : e.what === "eve" ? "eve" : e.late ? "am.late" : e.moved ? "am.go" : "am";
+    return eatHtml(e, e.what, t(`it.auto.${key}`, { r: e.night ? nightName(e.night, lang) : "" }));
   }
-  if (x.note) return `${goHtml(x)}<div class="it-stop it-stop--note"><p>${esc(x.note[LANG_AT[lang]])}</p></div>`;
+  if (e.kind === "rest") return calmHtml(e, REST, `${t(`it.rest.${e.what}`)} · ${t("it.about", { x: span(e.to - e.from) })}`);
+  if (e.kind === "home") {
+    if (e.late) return calmHtml(e, HOME, t(isLast ? "it.home" : "it.home.late"));
+    return calmHtml(e, HOME, `${e.moved ? t("it.home.new", { r: nightName(e.night, lang) }) : t("it.home")} · ${t(`it.by.${e.by}`)}, ${t("it.about", { x: span(e.min) })}`);
+  }
+  if (e.kind === "note") return `<div class="it-stop it-stop--note"><p>${e.to > e.from ? `<time class="it-at">${range(e)}</time> ` : x.by ? `${at(e)} ` : ""}${esc(x.note[LANG_AT[lang]])}</p></div>`;
   const p = placeById(x.id);
-  return `${goHtml(x)}
+  return `
     <article class="it-stop">
       <a class="it-stop__img" href="${placeUrl(p.id)}" tabindex="-1" aria-hidden="true">${imgHtml(p.img ? thumb(p.id) : null, "", { tint: regionById(p.r).theme[0], style: "width:100%;height:100%;" })}</a>
       <div class="it-stop__text">
+        <p class="it-stop__time"><time class="it-at">${range(e)}</time> ${esc(t("it.stay", { x: span(e.stay) }))}</p>
         <h4 class="font-display"><span class="it-num">${n}</span><a href="${placeUrl(p.id)}">${esc(placeName(p, lang))}</a></h4>
         <p>${esc(placeShort(p, lang))}</p>
-        ${p.d ? `<p class="it-stop__time">${esc((x.stay || p.d) >= 480 ? stayText(x.stay || p.d) : t("it.stay", { x: span(x.stay || p.d) }))}</p>` : ""}
       </div>
     </article>`;
 }
 
+/** Sáng tới 11 giờ, trưa tới 13 giờ 30, chiều tới 17 giờ 30; bữa tối trở đi là buổi tối */
+const slotAt = (e) => (e.kind === "eat" && e.x.slot === "eve" ? "eve" : e.from < 660 ? "am" : e.from < 810 ? "noon" : e.from < 1050 ? "pm" : "eve");
+const minutesOf = (rows, kinds) => rows.reduce((n, e) => n + (kinds.includes(e.kind) ? (e.kind === "stop" ? e.stay : e.to - e.from) : 0), 0);
+
 const regionsOfDay = (day) => [...new Set(day.filter((x) => x.id).map((x) => placeById(x.id).r))];
 
-function dayHtml(day, di, lang, isRoute) {
+function dayHtml(day, rows, di, lang, isRoute, isLast) {
   const slots = [];
-  let n = 0;
-  day.forEach((x) => {
-    if (slots.at(-1)?.slot !== x.slot) slots.push({ slot: x.slot, html: "" });
-    slots.at(-1).html += stopHtml(x, x.id ? ++n : 0, lang);
+  rows.forEach((e) => {
+    // Ăn trưa ngay tại chỗ thì nằm chung buổi với nơi đang chơi
+    const slot = e.inside ? slots.at(-1).slot : slotAt(e);
+    if (slots.at(-1)?.slot !== slot) slots.push({ slot, html: "" });
+    slots.at(-1).html += rowHtml(e, day.filter((x) => x.id).indexOf(e.x) + 1, lang, isLast);
   });
   const stops = day.filter((x) => x.id).map((x) => placeById(x.id));
   // Google Maps vẽ đường ô tô; ngày có tàu, thuyền, cáp treo, máy bay hay đi bộ đường rừng thì ghi rõ
@@ -77,7 +102,7 @@ function dayHtml(day, di, lang, isRoute) {
   return `
     <section class="it-day" id="d${di + 1}" style="--day:${dayColor(di)};">
       <header class="it-day__head">
-        <h3 class="font-display">${esc(t("plan.day", { n: di + 1 }))}${where ? `<small>${esc(where)}</small>` : ""}<small class="it-day__total">${esc(t("it.total", { x: span(halfHour(dayMinutes(day))) }))}</small></h3>
+        <h3 class="font-display">${esc(t("plan.day", { n: di + 1 }))}${where ? `<small>${esc(where)}</small>` : ""}<small class="it-day__total">${esc(t("it.total", { a: clock(rows[0].from), b: clock(rows.at(-1).to), m: span(minutesOf(rows, ["go", "home"])), v: span(minutesOf(rows, ["stop", "note"])) }))}</small></h3>
         ${stops.length ? `<a class="btn btn-sm no-print" href="${esc(googleMapsDirUrl(stops))}" target="_blank" rel="noreferrer">${icon("pin", 14)} ${esc(t("plan.gmaps"))}${offRoad ? ` (${esc(t("it.byroad"))})` : ""}</a>` : ""}
       </header>
       ${slots.map((s) => `<div class="it-slot"><p class="it-slot__name">${esc(t(`it.${s.slot}`))}</p><div class="it-slot__body">${s.html}</div></div>`).join("")}
@@ -222,6 +247,7 @@ function render() {
   if (!route) regionId = r.id;
   if (!plansOf(regionId)[planAt]) planAt = 0;
   const days = route ? route.days : plansOf(r.id)[planAt].days;
+  const clocks = clockOf(days, placeInfo);
   const tr = regionText(r, lang) || r;
   const used = new Set(days.flat().map((x) => x.id));
   const more = route ? [] : placesOfRegion(r.id).filter((p) => !used.has(p.id));
@@ -245,7 +271,7 @@ function render() {
       ${route ? routeTop(route, lang) : regionTop(r, days, lang)}
       <div class="it-grid">
         <div class="it-days">
-          ${days.map((d, i) => dayHtml(d, i, lang, !!route)).join("")}
+          ${days.map((d, i) => dayHtml(d, clocks[i], i, lang, !!route, i === days.length - 1)).join("")}
           <p class="it-note">${esc(t("it.note"))}</p>
         </div>
         <aside class="it-aside">

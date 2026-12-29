@@ -206,10 +206,11 @@ function tidySnippet(s) {
 
 /** Đoạn tóm tắt bị cắt dở thì lùi về câu trọn vẹn cuối cùng; không có câu nào đủ dài thì giữ nguyên dấu ba chấm. */
 function wholeSentences(s) {
-  if (!s.endsWith("…")) return s;
+  if (!s || /[.!?。！？]["”’」』)）]?$/.test(s)) return s;
   const cuts = [...s.matchAll(/[.!?](?=\s)|[。！？]/g)];
   const end = cuts.length ? cuts.at(-1).index + 1 : 0;
-  return end >= (/[。！？]/.test(s) ? 16 : 45) ? s.slice(0, end) : s;
+  if (end >= (/[。！？]/.test(s) ? 16 : 45)) return s.slice(0, end);
+  return s.endsWith("…") ? s : `${s}…`;
 }
 
 export function placeShort(p, lang) {
