@@ -27,7 +27,7 @@ const write = (p, s) => { mkdirSync(dirname(join(OUT, p)), { recursive: true });
 const copy = (p) => { mkdirSync(dirname(join(OUT, p)), { recursive: true }); cpSync(join(ROOT, p), join(OUT, p), { recursive: true }); };
 
 const PAGES = ["index", "kham-pha", "vung-dat", "dia-danh", "ban-do", "chuyen-di", "yeu-thich",
-  "ghi-cong", "lienhe", "chinh-sach"];
+  "ghi-cong", "lienhe", "chinh-sach", "da-lat-2-ngay-1-dem"];
 
 /* Mã nguồn và dữ liệu */
 ["css/cinematic.css", "css/festive.css", "js/app", "js/lienhe.js", "libs", "data/index.json", "data/regions.json", "data/regions-en.json",
@@ -37,7 +37,7 @@ const PAGES = ["index", "kham-pha", "vung-dat", "dia-danh", "ban-do", "chuyen-di
 const modules = {};
 for (const page of PAGES) {
   let html = read(`${page}.html`).replace(/\s*<link rel="(?:manifest|modulepreload|preload)"[^>]*>/g, "");
-  html = html.replace(/<script type="module"(?: src="\.\/js\/app\/([a-z]+)\.js")?>([\s\S]*?)<\/script>/, (_, src, inline) => {
+  html = html.replace(/<script type="module"(?: src="\.\/js\/app\/([a-z-]+)\.js")?>([\s\S]*?)<\/script>/, (_, src, inline) => {
     const name = src || "contact";
     if (!src) write("js/app/contact.js", `// Trang Liên hệ\n${inline.replace(/^ {4}/gm, "").replaceAll("./js/app/", "./").trim()}\n`);
     modules[name] = true;
@@ -119,6 +119,7 @@ chuyen-di.html            Lịch trình từng vùng: đi đâu, ăn gì, đi b�
 yeu-thich.html            Nơi đã lưu
 ghi-cong.html             Nguồn ảnh và giấy phép
 chinh-sach.html           Chính sách bảo mật
+da-lat-2-ngay-1-dem.html  Bài viết chi phí Đà Lạt
 
 CÁC THƯ MỤC
 css/                 Giao diện chung và trang trí Noel, Tết
