@@ -355,6 +355,8 @@ select.field { padding-right: 2.1rem; }
 .site-footer__bottom-inner {
   display: flex; flex-direction: column; gap: 8px;
 }
+.site-footer__aff { margin-bottom: 12px; line-height: 1.55; }
+.site-footer__bottom-inner a { color: inherit; text-underline-offset: 3px; }
 @media (min-width: 640px) {
   .site-footer__bottom-inner { flex-direction: row; justify-content: space-between; }
 }
@@ -1912,6 +1914,16 @@ body.is-themed {
   .it-stop h4 { font-size: 1.14rem; }
   .it-stop__img { aspect-ratio: 1; }
 }
+
+/* ---------- Trang chữ: chính sách, bài viết ---------- */
+.doc { padding-top: 34px; font-size: 1.02rem; line-height: 1.72; color: var(--ink-2); }
+.doc > * { max-width: 720px; }
+.doc h2 { margin: 34px 0 10px; font: 400 1.6rem/1.25 var(--font-display); color: var(--ink); }
+.doc h2:first-child { margin-top: 0; }
+.doc p + p, .doc ul + p { margin-top: 12px; }
+.doc ul { margin-top: 10px; padding-left: 20px; list-style: disc; }
+.doc li + li { margin-top: 6px; }
+.doc a { overflow-wrap: anywhere; }
 
 /* ---------- Điện thoại: nút cao ít nhất 44px cho dễ bấm (máy tính giữ nguyên) ---------- */
 @media screen and (max-width: 767px) {

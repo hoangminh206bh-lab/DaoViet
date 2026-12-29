@@ -27,7 +27,7 @@ const write = (p, s) => { mkdirSync(dirname(join(OUT, p)), { recursive: true });
 const copy = (p) => { mkdirSync(dirname(join(OUT, p)), { recursive: true }); cpSync(join(ROOT, p), join(OUT, p), { recursive: true }); };
 
 const PAGES = ["index", "kham-pha", "vung-dat", "dia-danh", "ban-do", "chuyen-di", "yeu-thich",
-  "ghi-cong", "lienhe"];
+  "ghi-cong", "lienhe", "chinh-sach"];
 
 /* Mã nguồn và dữ liệu */
 ["css/cinematic.css", "css/festive.css", "js/app", "js/lienhe.js", "libs", "data/index.json", "data/regions.json", "data/regions-en.json",
@@ -118,6 +118,7 @@ ban-do.html               Bản đồ
 chuyen-di.html            Lịch trình từng vùng: đi đâu, ăn gì, đi bằng gì
 yeu-thich.html            Nơi đã lưu
 ghi-cong.html             Nguồn ảnh và giấy phép
+chinh-sach.html           Chính sách bảo mật
 
 CÁC THƯ MỤC
 css/                 Giao diện chung và trang trí Noel, Tết

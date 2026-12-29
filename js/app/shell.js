@@ -539,8 +539,10 @@ export function initShell(opts = {}) {
         ${col(t("foot.trips"), regionLinks("chuyen-di", ["ha-giang", "da-nang", "da-lat", "phu-quoc", "can-tho"]))}
       </div>
       <div class="site-footer__bottom">
+        <p class="wrap-wide site-footer__aff">${esc(t("foot.aff"))}</p>
         <div class="wrap-wide site-footer__bottom-inner">
           <span>© Dạo Việt — Hoàng Văn Minh.</span>
+          <a href="./chinh-sach.html">${esc(t("nav.policy"))}</a>
           <span>${esc(t("foot.photos"))}</span>
         </div>
       </div>`;
