@@ -28,7 +28,7 @@ jobs:
 
       - name: Verify pure vanilla JS syntax & required HTML pages
         run: |
-          for page in index.html lienhe.html kham-pha.html vung-dat.html dia-danh.html ban-do.html chuyen-di.html yeu-thich.html nhat-ky.html ghi-cong.html hanh-trinh-ven-bien.html international.html 404.html; do
+          for page in index.html lienhe.html kham-pha.html vung-dat.html dia-danh.html ban-do.html chuyen-di.html yeu-thich.html nhat-ky.html ghi-cong.html chinh-sach.html da-lat-2-ngay-1-dem.html hanh-trinh-ven-bien.html international.html 404.html; do
             test -s "$page" || { echo "Missing required page: $page"; exit 1; }
           done
           test -f .nojekyll || { echo "Missing .nojekyll"; exit 1; }
@@ -39,7 +39,14 @@ jobs:
 
       # Chỉ xóa trong máy build; repo vẫn giữ. Site không dùng các tệp này khi chạy.
       - name: Leave internal files out of the public site
-        run: rm -rf docs scripts README.md metadata.json package.json
+        run: rm -rf docs scripts README.md HUONG-DAN.md VIEC-CON-LAI.md metadata.json package.json
+
+      # Ảnh của bản web cũ: không trang nào dùng nữa nên không đưa lên web.
+      # Ảnh đang dùng nằm trong img/ và images/brand/, có ghi công ở data/credits.json.
+      - name: Leave unused old photos out of the public site
+        run: |
+          find images -mindepth 1 -maxdepth 1 ! -name brand -exec rm -rf {} +
+          rm -rf assets prototype-trip-planner/qa prototype-vung-tau-photo-map/assets
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

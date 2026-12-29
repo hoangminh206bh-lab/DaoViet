@@ -539,8 +539,10 @@ export function initShell(opts = {}) {
         ${col(t("foot.trips"), regionLinks("chuyen-di", ["ha-giang", "da-nang", "da-lat", "phu-quoc", "can-tho"]))}
       </div>
       <div class="site-footer__bottom">
+        <p class="wrap-wide site-footer__aff">${esc(t("foot.aff"))}</p>
         <div class="wrap-wide site-footer__bottom-inner">
           <span>© Dạo Việt — Hoàng Văn Minh.</span>
+          <a href="./chinh-sach.html">${esc(t("nav.policy"))}</a>
           <span>${esc(t("foot.photos"))}</span>
         </div>
       </div>`;
@@ -598,6 +600,13 @@ function syncHead() {
   link.rel = "canonical";
   link.href = `https://hoangminh206bh-lab.github.io/DaoViet/${own[1]}.html?${key}=${encodeURIComponent(id)}`;
   document.head.append(link);
+}
+
+/** Bài viết về chi phí của một vùng. Bài chỉ có tiếng Việt nên chỉ hiện link khi đang xem tiếng Việt. */
+const COST_ARTICLES = { "da-lat": ["./da-lat-2-ngay-1-dem.html", "Đà Lạt 2 ngày 1 đêm hết bao nhiêu"] };
+export function costLinkHtml(rid, lang, cls) {
+  const a = lang === "vi" && COST_ARTICLES[rid];
+  return a ? `<a class="${cls}" href="${a[0]}">${esc(a[1])}</a>` : "";
 }
 
 /** Số phút thành chữ: "45 phút", "1 giờ 30 phút" */

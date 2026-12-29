@@ -97,7 +97,7 @@
       offline: 'Thiết bị đang mất kết nối mạng. Nội dung vẫn được giữ. Hãy kết nối lại rồi thử gửi.',
       rate: 'Bạn vừa gửi hoặc thử gửi quá nhanh. Vui lòng chờ vài giây rồi thử lại; nội dung vẫn được giữ.',
       blocked: 'Không thể gửi từ trình duyệt này. Hãy mở trang bằng trình duyệt thông thường; nội dung vẫn được giữ.',
-      c4xx: 'Hộp thư đang gặp trục trặc nên chưa gửi được. Nội dung bạn viết vẫn còn đây; hãy sao chép rồi gửi qua GitHub, hoặc thử lại sau.',
+      c4xx: 'Hộp thư đang gặp trục trặc nên chưa gửi được. Nội dung bạn viết vẫn còn đây; hãy bấm "Gửi bằng email" bên dưới, hoặc thử lại sau.',
       c5xx: 'Tạm thời không thể gửi phản hồi. Nội dung vẫn được giữ. Vui lòng thử lại sau.',
       unknown: 'Chưa thể xác nhận phản hồi đã được gửi. Nội dung vẫn được giữ. Hãy chờ một lúc trước khi thử lại để tránh gửi trùng.',
       invalid: 'Vui lòng kiểm tra lại họ tên, email, loại liên hệ và nội dung.',
@@ -114,7 +114,7 @@
       offline: 'You appear to be offline. Your message is kept safely — reconnect and try sending again.',
       rate: 'You sent a message too recently. Please wait a few seconds and try again; your message is preserved.',
       blocked: 'Could not send from this browser context. Please open the page in a standard browser.',
-      c4xx: 'The mailbox has a problem, so your message was not sent. Your text is still here: copy it and post it on GitHub, or try again later.',
+      c4xx: 'The mailbox has a problem, so your message was not sent. Your text is still here: use "Send by email" below, or try again later.',
       c5xx: 'The mail service is temporarily unavailable. Your text is preserved — please try again later.',
       unknown: 'Could not confirm delivery. Your text is preserved — please wait a moment before retrying.',
       invalid: 'Please check your name, email, topic, and message.',
@@ -131,7 +131,7 @@
       offline: '您似乎已断网。内容已保留，请重新连接后再试。',
       rate: '发送过于频繁，请稍等几秒再试；内容已保留。',
       blocked: '无法从此浏览器发送，请用普通浏览器打开本页；内容已保留。',
-      c4xx: '邮箱出现问题，尚未发送。您写的内容仍在此处：可复制后通过 GitHub 提交，或稍后再试。',
+      c4xx: '邮箱出现问题，尚未发送。您写的内容仍在此处：可点击下方“用邮件发送”，或稍后再试。',
       c5xx: '暂时无法发送，内容已保留，请稍后再试。',
       unknown: '无法确认是否已发送。内容已保留，请稍等再试，以免重复发送。',
       invalid: '请检查姓名、邮箱、主题和内容。',
@@ -148,7 +148,7 @@
       offline: '인터넷 연결이 끊긴 것 같습니다. 내용은 그대로 있으니 다시 연결한 뒤 보내 주세요.',
       rate: '너무 빨리 다시 보냈습니다. 몇 초 뒤 다시 시도해 주세요. 내용은 그대로 있습니다.',
       blocked: '이 브라우저에서는 보낼 수 없습니다. 일반 브라우저로 열어 주세요. 내용은 그대로 있습니다.',
-      c4xx: '메일함에 문제가 있어 보내지 못했습니다. 작성한 내용은 그대로 있으니 복사해 GitHub에 올리거나 나중에 다시 시도해 주세요.',
+      c4xx: '메일함에 문제가 있어 보내지 못했습니다. 작성한 내용은 그대로 있으니 아래 \'이메일로 보내기\'를 누르거나 나중에 다시 시도해 주세요.',
       c5xx: '지금은 보낼 수 없습니다. 내용은 그대로 있으니 나중에 다시 시도해 주세요.',
       unknown: '전송 여부를 확인할 수 없습니다. 중복 전송을 피하려면 잠시 뒤 다시 시도해 주세요.',
       invalid: '이름, 이메일, 주제, 내용을 확인해 주세요.',
@@ -165,7 +165,7 @@
       offline: 'オフラインのようです。内容は残っていますので、再接続してから送信してください。',
       rate: '送信の間隔が短すぎます。数秒待ってからもう一度お試しください。内容は残っています。',
       blocked: 'このブラウザからは送信できません。通常のブラウザで開いてください。内容は残っています。',
-      c4xx: 'メールボックスに問題があり、送信できませんでした。内容は残っています。コピーして GitHub に投稿するか、後でもう一度お試しください。',
+      c4xx: 'メールボックスに問題があり、送信できませんでした。内容は残っています。下の「メールで送る」を押すか、後でもう一度お試しください。',
       c5xx: '現在送信できません。内容は残っていますので、後でもう一度お試しください。',
       unknown: '送信できたか確認できません。重複を避けるため、少し待ってからお試しください。',
       invalid: 'お名前、メール、件名、内容をご確認ください。',
@@ -275,6 +275,12 @@
       const fb = document.getElementById('contact-fallback');
       if (fb) {
         fb.style.display = 'flex';
+        // Cách gửi dự phòng: mở ứng dụng thư với nội dung khách vừa viết
+        const mail = document.getElementById('contact-mailto');
+        if (mail) {
+          mail.href = mail.href.split('?')[0] + '?subject=' + encodeURIComponent('[Dạo Việt] ' + titleField.value)
+            + '&body=' + encodeURIComponent(messageField.value.slice(0, 1500));
+        }
         const copyBtn = document.getElementById('contact-copy');
         if (copyBtn) {
           copyBtn.onclick = () => {

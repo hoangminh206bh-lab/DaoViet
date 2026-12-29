@@ -7,7 +7,7 @@ import {
   thumb, tx,
 } from "./data.js";
 import { isReducedMotion, journeyPos, langStore, toggleIn, visitedStore } from "./store.js";
-import { creditsBlockHtml, escHere, favBtnHtml, icon, imgHtml, initShell, keepFocus, noPhotoArt, observeReveals, scrollHint, setTheme, showLoadError, stayText, t, thumbBehind, ticketHoursHtml, tripBtnHtml, wireCreditsBlock, wirePanoramas } from "./shell.js";
+import { costLinkHtml, creditsBlockHtml, escHere, favBtnHtml, icon, imgHtml, initShell, keepFocus, noPhotoArt, observeReveals, scrollHint, setTheme, showLoadError, stayText, t, thumbBehind, ticketHoursHtml, tripBtnHtml, wireCreditsBlock, wirePanoramas } from "./shell.js";
 
 const clipText = (s, n) => {
   if (!s || s.length <= n) return s || "";
@@ -153,7 +153,7 @@ function renderPage() {
           <div><dt class="eyebrow pop">${esc(t("food"))}</dt><dd style="margin-top:8px;font-size:.95rem;">${esc(rFood)}</dd></div>
           <div><dt class="eyebrow pop">${esc(t("tips"))}</dt><dd style="margin-top:8px;font-size:.95rem;"><ul style="list-style:disc;padding-left:18px;display:flex;flex-direction:column;gap:4px;">${rTips.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></dd></div>
         </dl>
-        <p style="margin-top:22px;">${tripBtnHtml(r, "btn btn-solid")}</p>
+        <p style="margin-top:22px;display:flex;flex-wrap:wrap;gap:12px;">${tripBtnHtml(r, "btn btn-solid")}${costLinkHtml(r.id, lang, "btn")}</p>
       </section>
 
       <!-- 3. ALL PLACES IN THIS REGION -->

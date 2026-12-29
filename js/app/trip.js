@@ -8,7 +8,7 @@ import { addBaseMap, fitPins } from "./basemap.js";
 import { planCount, plansOf, routes } from "./lich-trinh.js";
 import { NGU_DOC_DUONG, clockOf, nightRegion } from "./gio-di.js";
 import { dishesFor, giftsOf, seasonOf } from "./mon-an.js";
-import { hydrateImages, icon, imgHtml, initShell, showLoadError, span, t } from "./shell.js";
+import { costLinkHtml, hydrateImages, icon, imgHtml, initShell, showLoadError, span, t } from "./shell.js";
 
 const DAY_COLORS = ["#b3261e", "#0f766e", "#1d4ed8", "#a15c07", "#7c3aed", "#be185d", "#3f6212", "#0e7490"];
 const dayColor = (i) => DAY_COLORS[i % DAY_COLORS.length];
@@ -317,6 +317,7 @@ function render() {
       <div class="it-grid">
         <div class="it-days">
           <p class="it-note">${esc(t("it.note"))}</p>
+          ${route ? "" : costLinkHtml(r.id, lang, "btn btn-sm no-print")}
           ${days.map((d, i) => dayHtml(d, clocks[i], i, lang, !!route, i === days.length - 1, tips)).join("")}
         </div>
         <aside class="it-aside">

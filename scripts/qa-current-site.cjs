@@ -212,7 +212,7 @@ test('Mục lục vùng: rê chuột nhanh lúc mạng chậm thì ảnh vẫn l
 }, { viewport: { width: 1366, height: 768 } });
 
 test('Gửi link lên Zalo, Facebook có tên, mô tả và ảnh xem trước', async (page) => {
-  for (const name of ['index', 'kham-pha', 'ban-do', 'chuyen-di', 'dia-danh', 'vung-dat', 'yeu-thich', 'lienhe', 'ghi-cong']) {
+  for (const name of ['index', 'kham-pha', 'ban-do', 'chuyen-di', 'dia-danh', 'vung-dat', 'yeu-thich', 'lienhe', 'ghi-cong', 'chinh-sach', 'da-lat-2-ngay-1-dem']) {
     const html = await (await page.request.get(new URL(`${name}.html`, BASE).href)).text();
     for (const tag of ['og:title', 'og:description', 'og:image']) assert.match(html, new RegExp(`property="${tag}" content="[^"]{8,}"`), `${name}: ${tag}`);
   }
@@ -246,8 +246,41 @@ test('Địa danh Đà Lạt giữ dòng giới thiệu dưới tên khi đổi 
   assert.ok(cut.length <= 1, cut.join('\n'));
 });
 
+test('Chân trang có câu hoa hồng và chính sách bảo mật; trang Liên hệ có email bấm được, 5 ngôn ngữ', async (page) => {
+  const seen = new Set();
+  for (const lang of ['vi', 'en', 'zh', 'ko', 'ja']) {
+    await open(page, `chinh-sach.html?lang=${lang}`, '.doc h2');
+    assert.equal(await page.locator('.doc h2').count(), 6);
+    assert.equal(await page.locator('.site-footer a[href="./chinh-sach.html"]').count(), 1);
+    seen.add(await page.locator('.site-footer__aff').innerText());
+    seen.add(await page.locator('.doc').innerText());
+  }
+  assert.equal(seen.size, 10);
+  assert.ok(seen.has('Dạo Việt có thể nhận hoa hồng khi bạn đặt dịch vụ qua liên kết tiếp thị trên trang.'));
+  await open(page, 'lienhe.html?lang=vi', '.contact-card');
+  assert.ok(await page.locator('main a[href="mailto:hoangminh206bh@gmail.com"]:visible').count() >= 2);
+});
+
+test('Bài Đà Lạt 2 ngày 1 đêm: khoản nào có giá cũng có nguồn và ngày xem, tổng cộng đúng, mở được từ trang Đà Lạt', async (page) => {
+  await open(page, 'da-lat-2-ngay-1-dem.html?lang=vi', '.cost tbody tr');
+  const rows = await page.locator('.cost tbody tr').evaluateAll((els) => els.map((e) => ({ sum: e.querySelector('.cost__sum').textContent, src: e.querySelector('.cost__src a')?.href, at: e.querySelector('.cost__src').textContent })));
+  let lo = 0, hi = 0;
+  for (const r of rows) {
+    assert.match(r.src || '', /^https:/); assert.match(r.at, /\d{2}\/\d{2}\/\d{4}$/);
+    const n = r.sum.replace('đ', '').split('–').map((x) => Number(x.replaceAll('.', '')));
+    lo += n[0]; hi += n[n.length - 1];
+  }
+  const fmt = (n) => n.toLocaleString('vi-VN');
+  assert.ok(rows.length >= 12 && (await page.locator('.doc').innerText()).includes(`${fmt(lo)}–${fmt(hi)}đ`), `${rows.length} ${lo} ${hi}`);
+  for (const from of ['vung-dat.html?r=da-lat&lang=vi', 'chuyen-di.html?r=da-lat&lang=vi']) {
+    await open(page, from, 'a[href="./da-lat-2-ngay-1-dem.html"]');
+  }
+  await open(page, 'chuyen-di.html?r=da-lat&lang=en', '.it-days');
+  assert.equal(await page.locator('a[href="./da-lat-2-ngay-1-dem.html"]').count(), 0);
+});
+
 test('Tên trên thẻ trình duyệt đổi theo ngôn ngữ, tải lại vẫn giữ', async (page) => {
-  for (const file of ['index', 'kham-pha', 'ban-do', 'chuyen-di', 'yeu-thich', 'lienhe', 'ghi-cong']) {
+  for (const file of ['index', 'kham-pha', 'ban-do', 'chuyen-di', 'yeu-thich', 'lienhe', 'ghi-cong', 'chinh-sach']) {
     await open(page, `${file}.html?lang=vi`, '.lang-select');
     await page.waitForFunction(() => document.title.includes('Dạo Việt'));
     const vi = await page.title();
