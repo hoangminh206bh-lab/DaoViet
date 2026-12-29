@@ -109,16 +109,18 @@ for (const fest of ['noel', 'tet']) {
     await page.waitForTimeout(2500);
     const { onText, free } = await page.evaluate(async () => {
       const c = document.querySelector('.fest-fall'), g = c.getContext('2d'), k = c.width / c.clientWidth;
-      const boxes = ['.hero__title', '.hero__lead', '.hero-search input', '.nav-desktop'].map((s) => document.querySelector(s).getBoundingClientRect());
+      const texts = ['.hero__title', '.hero__lead', '.hero-search input', '.nav-desktop'].map((s) => document.querySelector(s));
       const ink = (b) => {
         const d = g.getImageData(b.left * k, b.top * k, Math.max(1, b.width * k), Math.max(1, b.height * k)).data;
         let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 60) n++;
         return n / (d.length / 4);
       };
       let onText = 0, free = 0;
-      // Đo 9 giây: đo ngắn hơn thì vài cánh hoa bay ngang đúng lúc cũng đủ làm lệch kết quả.
-      for (let i = 0; i < 45; i++) {
+      // Đo 16 giây: đo ngắn hơn thì vài bông tuyết bay ngang đúng lúc cũng đủ làm lệch kết quả.
+      // Lấy lại vị trí chữ mỗi lần đo, vì trên máy chậm phông chữ tới muộn làm chữ dời chỗ.
+      for (let i = 0; i < 80; i++) {
         await new Promise((r) => setTimeout(r, 200));
+        const boxes = texts.map((el) => el.getBoundingClientRect());
         onText += boxes.reduce((n, b) => n + ink(b), 0) / boxes.length;
         free += ink({ left: innerWidth * .5, top: innerHeight * .2, width: innerWidth * .3, height: innerHeight * .75 });
       }
