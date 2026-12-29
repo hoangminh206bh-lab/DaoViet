@@ -2071,9 +2071,8 @@ export default {
 "Ở thôn Phát Chi, xã Trạm Hành, Bảo tàng Trà Long Đỉnh trưng bày dụng cụ, máy móc và tư liệu về nghề trà, kèm vườn trà mẫu và khu thưởng trà. Tùy gói,": "짬한면 팟찌 마을의 롱딘 차 박물관은 제다 도구와 기계, 차 산업 자료를 전시하고 시범 차밭과 시음 공간도 갖추고 있어요. 패키지 구성에 따라…",
 "Khoảng 8:00–16:30 hằng ngày": "매일 약 8:00~16:30",
 "Khoảng 99.000 đến 150.000 đồng một người; giá có thể đổi": "1인 약 99,000~150,000동, 가격은 바뀔 수 있음",
-"Ảnh đầu trang là đồi chè Cầu Đất, cùng vùng chè với bảo tàng.": "페이지 상단 사진은 박물관과 같은 차밭 지대에 있는 꺼우덧 차 언덕입니다.",
 "Vùng chè Cầu Đất lúc trời ửng hồng, hai tua-bin gió đứng trên đồi, mây trôi dưới thung lũng": "하늘이 붉게 물든 꺼우덧 차밭 지대, 언덕 위 두 대의 풍력 발전기와 계곡 아래 흐르는 구름",
-"Đồi chè Cầu Đất, cùng vùng chè với bảo tàng.": "박물관과 같은 차밭 지대에 자리한 꺼우덧 차 언덕.",
+"Đồi chè Cầu Đất lúc trời ửng hồng, trên đồi có hai tua-bin gió. Bảo tàng nằm cùng vùng chè này.": "하늘이 붉게 물들 무렵의 꺼우덧 차 언덕, 언덕 위에 풍력발전기 두 기가 서 있습니다. 박물관도 이 차밭 지대에 있습니다.",
 
 // ========== Buôn Ma Thuột = 부온마투옷 ==========
 "Thủ phủ cà phê và miền voi Tây Nguyên": "베트남 커피의 수도이자 중부 고원 코끼리의 고향",

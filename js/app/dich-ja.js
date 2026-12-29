@@ -2071,9 +2071,8 @@ export default {
 "Ở thôn Phát Chi, xã Trạm Hành, Bảo tàng Trà Long Đỉnh trưng bày dụng cụ, máy móc và tư liệu về nghề trà, kèm vườn trà mẫu và khu thưởng trà. Tùy gói,": "チャムハン地区ファットチー村にあるロンディン茶博物館では、製茶の道具や機械、資料を展示しているほか、見本茶園や試飲エリアも併設しています。プランによって…",
 "Khoảng 8:00–16:30 hằng ngày": "毎日8:00〜16:30ごろ",
 "Khoảng 99.000 đến 150.000 đồng một người; giá có thể đổi": "1人約99,000〜150,000ドン。料金は変わる場合あり",
-"Ảnh đầu trang là đồi chè Cầu Đất, cùng vùng chè với bảo tàng.": "ページ冒頭の写真は、博物館と同じ茶畑エリアにあるカウダット茶畑です。",
 "Vùng chè Cầu Đất lúc trời ửng hồng, hai tua-bin gió đứng trên đồi, mây trôi dưới thung lũng": "空が淡く紅に染まるカウダット茶畑。丘に立つ二基の風車と、谷間に漂う雲海",
-"Đồi chè Cầu Đất, cùng vùng chè với bảo tàng.": "博物館と同じ茶畑エリアに広がるカウダット茶畑。",
+"Đồi chè Cầu Đất lúc trời ửng hồng, trên đồi có hai tua-bin gió. Bảo tàng nằm cùng vùng chè này.": "空が赤らむころのカウダット茶畑。丘の上に風力発電機が2基立っています。博物館も同じ茶畑エリアにあります。",
 
 // ========== Buôn Ma Thuột = バンメトート ==========
 "Thủ phủ cà phê và miền voi Tây Nguyên": "コーヒーの都と中部高原・象のふるさと",

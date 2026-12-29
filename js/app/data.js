@@ -204,10 +204,18 @@ function tidySnippet(s) {
   return s;
 }
 
+/** Đoạn tóm tắt bị cắt dở thì lùi về câu trọn vẹn cuối cùng; không có câu nào đủ dài thì giữ nguyên dấu ba chấm. */
+function wholeSentences(s) {
+  if (!s.endsWith("…")) return s;
+  const cuts = [...s.matchAll(/[.!?](?=\s)|[。！？]/g)];
+  const end = cuts.length ? cuts.at(-1).index + 1 : 0;
+  return end >= (/[。！？]/.test(s) ? 16 : 45) ? s.slice(0, end) : s;
+}
+
 export function placeShort(p, lang) {
   if (!p) return "";
   const s = tidySnippet(p.s);
-  return lang === "vi" ? s : trText(s, lang) || p.se || s;
+  return wholeSentences(lang === "vi" ? s : trText(s, lang) || p.se || s);
 }
 
 export const shortIsOriginal = (p, lang) => {

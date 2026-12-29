@@ -58,8 +58,8 @@ export function favBtnHtml(id, { light = false, label = false } = {}) {
 }
 
 /** Nút mở lịch trình có sẵn của một vùng. */
-export const tripBtnHtml = (r, cls = "btn btn-sm") =>
-  `<a href="./chuyen-di.html?r=${encodeURIComponent(r.id)}" class="${cls}">${icon("route", 16)} ${esc(t("it.of", { r: regionName(r, langStore.get()) }))}</a>`;
+export const tripBtnHtml = (r, cls = "btn btn-sm", days = 0) =>
+  `<a href="./chuyen-di.html?r=${encodeURIComponent(r.id)}${days ? `&d=${days}` : ""}" class="${cls}">${icon("route", 16)} ${esc(t("it.of", { r: regionName(r, langStore.get()) }))}</a>`;
 
 /** Tranh nền cho nơi chưa có ảnh riêng: trời, nắng, núi và mặt nước theo màu của vùng. Không ghi chữ lên khung ảnh. */
 export function noPhotoArt() {
@@ -247,7 +247,7 @@ export function observeReveals(root = document) {
           }
         });
       },
-      { rootMargin: "0px 0px 6% 0px", threshold: 0 }
+      { rootMargin: "0px 0px 30% 0px", threshold: 0 }
     );
   }
   els.forEach((el) => revealObserver.observe(el));

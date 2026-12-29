@@ -34,6 +34,7 @@ let regionId = "ha-noi";
 let planAt = 0;       // kiểu đi đang xem trong vùng
 let routeId = "";     // có giá trị khi đang xem cung nối nhiều vùng
 let tab = "region";
+let compact = false;  // đã chọn sẵn vùng hoặc cung thì ô chọn thu gọn, lịch trình hiện ngay màn đầu
 
 /** Cả ngày hết chừng mấy tiếng: đi lại, tham quan và 45 phút mỗi bữa; làm tròn nửa tiếng. */
 export const dayMinutes = (day) => day.reduce((n, x) => n + (x.min || 0) + (x.eat ? 45 : x.stay || Math.min(placeById(x.id)?.d || 0, 480)), 0);
@@ -70,12 +71,14 @@ function dayHtml(day, di, lang, isRoute) {
     slots.at(-1).html += stopHtml(x, x.id ? ++n : 0, lang);
   });
   const stops = day.filter((x) => x.id).map((x) => placeById(x.id));
+  // Google Maps vẽ đường ô tô; ngày có tàu, thuyền, cáp treo, máy bay hay đi bộ đường rừng thì ghi rõ
+  const offRoad = day.some((x) => "pfkryh".includes(x.by || " "));
   const where = isRoute ? regionsOfDay(day).map((id) => regionName(regionById(id), lang)).join(" → ") : "";
   return `
     <section class="it-day" id="d${di + 1}" style="--day:${dayColor(di)};">
       <header class="it-day__head">
         <h3 class="font-display">${esc(t("plan.day", { n: di + 1 }))}${where ? `<small>${esc(where)}</small>` : ""}<small class="it-day__total">${esc(t("it.total", { x: span(halfHour(dayMinutes(day))) }))}</small></h3>
-        ${stops.length > 1 ? `<a class="btn btn-sm no-print" href="${esc(googleMapsDirUrl(stops))}" target="_blank" rel="noreferrer">${icon("pin", 14)} ${esc(t("plan.gmaps"))}</a>` : ""}
+        ${stops.length ? `<a class="btn btn-sm no-print" href="${esc(googleMapsDirUrl(stops))}" target="_blank" rel="noreferrer">${icon("pin", 14)} ${esc(t("plan.gmaps"))}${offRoad ? ` (${esc(t("it.byroad"))})` : ""}</a>` : ""}
       </header>
       ${slots.map((s) => `<div class="it-slot"><p class="it-slot__name">${esc(t(`it.${s.slot}`))}</p><div class="it-slot__body">${s.html}</div></div>`).join("")}
     </section>`;
@@ -152,12 +155,13 @@ function pickerHtml(lang) {
         ${lengths.map(({ a, b, list }) => `<div class="it-pick__row"><span class="it-pick__macro">${esc(nDays(`${a}–${b}`))}</span><div>${list.map((c) => `<a class="chip" href="${routeUrl(c.id)}" data-it-route="${c.id}"${c.id === routeId ? ' aria-current="true"' : ""}>${esc(c.name[L])} <small>${esc(nDays(c.days.length))}</small></a>`).join("")}</div></div>`).join("")}
       </div>`;
   return `
-    <div class="it-pick no-print">
+    <div class="it-pick no-print${compact ? " is-compact" : ""}">
       <div class="it-tabs">
         <button type="button" data-it-tab="region" aria-pressed="${on}">${esc(t("it.tab.region"))}</button>
         <button type="button" data-it-tab="route" aria-pressed="${!on}">${esc(t("it.tab.route"))}</button>
       </div>
       ${pickers}
+      ${compact ? `<button type="button" class="it-pick__all" id="it-pick-all">${esc(t("it.pick.all"))}</button>` : ""}
     </div>`;
 }
 
@@ -228,7 +232,7 @@ function render() {
 
   const root = document.getElementById("trip-root");
   root.innerHTML = `
-    <section class="page-head">
+    <section class="page-head${compact ? " page-head--slim it-head" : ""}">
       <div class="wrap">
         <p class="eyebrow text-seal">${esc(t("nav.trip"))}</p>
         <h1 class="page-title">${esc(t("it.title"))}</h1>
@@ -266,6 +270,7 @@ function render() {
   const show = (next, target = "it-top") => {
     ({ regionId = regionId, planAt = 0, routeId = "" } = next);
     tab = routeId ? "route" : "region";
+    compact = true;
     history.replaceState(null, "", routeId ? routeUrl(routeId) : regionUrl(regionId, planAt));
     render();
     document.getElementById(target)?.scrollIntoView({ block: "start", behavior: "smooth" });
@@ -282,8 +287,14 @@ function render() {
   onPick("data-it-plan", (i) => show({ planAt: Number(i) }, "it-plans"));
   onPick("data-it-tab", (id) => {
     tab = id;
+    compact = false;
     render();
     root.querySelector(`[data-it-tab="${id}"]`).focus({ preventScroll: true });
+  });
+  root.querySelector("#it-pick-all")?.addEventListener("click", () => {
+    compact = false;
+    render();
+    root.querySelector(`[data-it-tab="${tab}"]`).focus({ preventScroll: true });
   });
   root.querySelector("#it-print").addEventListener("click", () => window.print());
   drawMap(days, lang, !!route);
@@ -294,6 +305,14 @@ loadCoreData().then(() => {
   routeId = routes().find((c) => c.id === qs.get("c"))?.id || "";
   regionId = regionById(qs.get("r"))?.id || "ha-noi";
   planAt = Number(qs.get("v")) || 0;
+  // Từ La bàn sang thì mở kiểu đi vừa với số ngày khách đã chọn
+  const want = Number(qs.get("d"));
+  if (want && !qs.has("v")) {
+    const sizes = plansOf(regionId).map((p) => p.days.length);
+    const fit = sizes.filter((n) => n <= want);
+    planAt = sizes.indexOf(fit.length ? Math.max(...fit) : Math.min(...sizes));
+  }
+  compact = qs.has("r") || Boolean(routeId);
   tab = routeId ? "route" : "region";
   initShell({ active: "trip", onLangChange: render });
   render();

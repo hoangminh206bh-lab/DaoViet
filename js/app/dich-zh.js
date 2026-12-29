@@ -2071,9 +2071,8 @@ export default {
 "Ở thôn Phát Chi, xã Trạm Hành, Bảo tàng Trà Long Đỉnh trưng bày dụng cụ, máy móc và tư liệu về nghề trà, kèm vườn trà mẫu và khu thưởng trà. Tùy gói,": "位于站行社发芝村的Long Dinh茶博物馆，展示了制茶器具、机械和历史文献，并配有示范茶园与品茶区。根据所选套餐…",
 "Khoảng 8:00–16:30 hằng ngày": "每天约8:00–16:30",
 "Khoảng 99.000 đến 150.000 đồng một người; giá có thể đổi": "每人约99,000至150,000越南盾；价格可能有变",
-"Ảnh đầu trang là đồi chè Cầu Đất, cùng vùng chè với bảo tàng.": "页首图片为球地茶山，与茶博物馆同属一片茶区。",
 "Vùng chè Cầu Đất lúc trời ửng hồng, hai tua-bin gió đứng trên đồi, mây trôi dưới thung lũng": "朝霞微红时的球地茶区，两座风力发电机矗立山脊，云海在山谷间缓缓流动",
-"Đồi chè Cầu Đất, cùng vùng chè với bảo tàng.": "球地茶山，与茶博物馆同属一片茶区。",
+"Đồi chè Cầu Đất lúc trời ửng hồng, trên đồi có hai tua-bin gió. Bảo tàng nằm cùng vùng chè này.": "天边泛红时的球地茶山，山坡上立着两座风力发电机。茶博物馆就在这片茶区。",
 
 // ========== Buôn Ma Thuột = 邦美蜀 ==========
 "Thủ phủ cà phê và miền voi Tây Nguyên": "越南咖啡之都与西原象乡",
@@ -2732,14 +2731,14 @@ export default {
 "Hòn Bà và ngôi miếu trên đảo.": "婆岛与岛上古庙。",
 "Hòn Bà ngoài khơi nhìn từ trên cao, phía dưới là đường ven biển và bãi đá": "高空俯瞰离岸的婆岛，下方是滨海公路与礁石滩",
 "Hòn Bà nhìn từ trên cao.": "高空俯瞰婆岛。",
-// Chợ Xóm Lưới = Xóm Lưới 市场
-"Ở góc Nguyễn Công Trứ và Phan Bội Châu gần Bãi Trước, Chợ Xóm Lưới là nơi mua hải sản tươi ngay trong phố. Có thể chọn hải sản tại quầy rồi hỏi sạp…": "Xóm Lưới 市场就在前滩附近 Nguyễn Công Trứ 与 Phan Bội Châu 街口，是在市区买鲜活海产的宝藏去处。在摊位挑好海鲜后，还可以问问旁边的铺子…",
+// Chợ Xóm Lưới = 渔网村市场（Xóm Lưới）
+"Ở góc Nguyễn Công Trứ và Phan Bội Châu gần Bãi Trước, Chợ Xóm Lưới là nơi mua hải sản tươi ngay trong phố. Có thể chọn hải sản tại quầy rồi hỏi sạp…": "渔网村市场就在前滩附近 Nguyễn Công Trứ 与 Phan Bội Châu 街口，是在市区买鲜活海产的宝藏去处。在摊位挑好海鲜后，还可以问问旁边的铺子…",
 "Khoảng 5:00–21:00 hằng ngày": "每天约5:00–21:00",
 "Vịnh Bãi Trước nhìn từ Núi Lớn, Vũng Tàu.": "从大山俯瞰前滩海湾，头顿。",
-"Ghe cá neo ở Bãi Trước. Chợ Xóm Lưới nằm trong khu phố ngay gần bãi này.": "渔船停泊在前滩海面。Xóm Lưới 市场就在这片海滩旁的街区里。",
-"Khay mực, tôm, ghẹ và ốc bày kín lối đi ở Chợ Xóm Lưới": "Xóm Lưới 市场里摆满过道的鱿鱼、虾、螃蟹和螺",
-"Hải sản tươi ở Chợ Xóm Lưới.": "Xóm Lưới 市场的新鲜海产。",
-"Sạp hải sản mở ra vỉa hè ở Chợ Xóm Lưới, khách đứng chọn hàng": "Xóm Lưới 市场临街的海鲜摊，顾客正在挑选",
+"Ghe cá neo ở Bãi Trước. Chợ Xóm Lưới nằm trong khu phố ngay gần bãi này.": "渔船停泊在前滩海面。渔网村市场就在这片海滩旁的街区里。",
+"Khay mực, tôm, ghẹ và ốc bày kín lối đi ở Chợ Xóm Lưới": "渔网村市场里摆满过道的鱿鱼、虾、螃蟹和螺",
+"Hải sản tươi ở Chợ Xóm Lưới.": "渔网村市场的新鲜海产。",
+"Sạp hải sản mở ra vỉa hè ở Chợ Xóm Lưới, khách đứng chọn hàng": "渔网村市场临街的海鲜摊，顾客正在挑选",
 "Sạp chợ mở ngay ra vỉa hè.": "摊位直接开在人行道边。",
 // Sun World Vũng Tàu Aqua Adventure = 头顿太阳世界Aqua Adventure水上乐园
 "Aqua Adventure là công viên nước ven biển trong khu Blanca City, trên đường 3 Tháng 2.": "Aqua Adventure 是位于 3 月 2 日路 Blanca City 内的海滨水上乐园。",

@@ -211,7 +211,8 @@ function renderPage() {
   // Load full place JSON
   loadPlace(p.id).then((full) => {
     if (full.kicker && lang === "vi") document.getElementById("dt-kicker").textContent = full.kicker;
-    if (full.subtitle && lang === "vi") document.getElementById("dt-sub").textContent = full.subtitle;
+    const sub = tx(full.subtitle, full, lang);
+    if (sub && (lang === "vi" || sub !== full.subtitle)) document.getElementById("dt-sub").textContent = sub;
     document.getElementById("dt-quick").innerHTML = `
       <dt class="text-mute">${esc(t("region"))}</dt>
       <dd><a href="./vung-dat.html?r=${encodeURIComponent(r.id)}">${esc(regionName(r, lang))}</a></dd>
@@ -238,7 +239,7 @@ function renderPage() {
         <section style="margin-top:42px;">
           <h2 class="eyebrow" style="border-bottom:1px solid var(--ink);padding-bottom:8px;">${esc(t("detail.exp"))}</h2>
           <ol style="margin-top:18px;display:flex;flex-direction:column;gap:16px;">
-            ${full.experiences.map((e, i) => `<li class="reveal" style="display:grid;grid-template-columns:2.4rem 1fr;gap:12px;"><span class="font-display num-pop num-pop--sm">${i + 1}</span><span style="font-size:1.04rem;">${esc(tx(e, full, lang))}</span></li>`).join("")}
+            ${full.experiences.map((e, i) => `<li style="display:grid;grid-template-columns:2.4rem 1fr;gap:12px;"><span class="font-display num-pop num-pop--sm">${i + 1}</span><span style="font-size:1.04rem;">${esc(tx(e, full, lang))}</span></li>`).join("")}
           </ol>
         </section>` : ""}
 
@@ -265,7 +266,7 @@ function renderPage() {
         <h2 class="eyebrow" style="border-bottom:1px solid var(--ink);padding-bottom:8px;">${esc(t("detail.notes"))}</h2>
         <ul style="margin-top:14px;list-style:disc;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:.95rem;">
           ${(full.notes || []).map((n) => `<li>${esc(tx(n, full, lang))}</li>`).join("")}
-          ${full.image?.nearby ? `<li>${esc(t("detail.heroPhoto"))}: ${esc(tx(full.image.caption, full, lang))}</li>` : ""}
+          ${full.image?.nearby && !(full.notes || []).some((n) => n.startsWith("Ảnh đầu trang")) ? `<li>${esc(t("detail.heroPhoto"))}: ${esc(tx(full.image.caption, full, lang))}</li>` : ""}
           <li>${esc(t("detail.generic.note"))}</li>
         </ul>
       </section>

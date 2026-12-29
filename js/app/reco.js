@@ -19,7 +19,7 @@ export function regionScore(r, p) {
     score += 2;
     reasons.push({ k: "why.days", v: { x: dayRange(r.days) } });
   } else if (p.days < r.days[0]) {
-    score -= 0.5;
+    score -= 1.5 * (r.days[0] - p.days);
   }
   if (p.pace === "slow" && r.effort <= 1) { score += 1.5; reasons.push({ k: "why.slow" }); }
   else if (p.pace === "fast" && r.effort >= 2) { score += 1; reasons.push({ k: "why.fast" }); }
@@ -38,10 +38,15 @@ export function regionScore(r, p) {
   const a = p.from && centerOf(p.from), b = a && centerOf(r.id);
   if (a && b && p.from !== r.id) {
     const km = haversineKm([a.lat, a.lng], [b.lat, b.lng]);
-    const room = p.days <= 2 ? 220 : p.days === 3 ? 450 : p.days <= 5 ? 900 : 2000;
-    score += km <= room ? 1.5 : -Math.min(3, (km - room) / 220);
+    // Đi 1–2 ngày thì xa thêm vài chục km đã mất cả buổi trên đường, nên trừ mạnh hơn chuyến dài
+    const short = p.days <= 2;
+    const room = (p.days <= 1 ? 90 : short ? 180 : p.days === 3 ? 450 : p.days <= 5 ? 900 : 2000) * (short && p.pace === "slow" ? 0.8 : 1);
+    score += km <= room ? 1.5 : -(short ? (km - room) / (p.days <= 1 ? 8 : 30) : Math.min(3, (km - room) / 220));
     reasons.push({ k: "why.km", v: { x: p.from, n: Math.round(km / 10) * 10 } });
-  } else if (p.from === r.id) score -= 6;
+  } else if (p.from === r.id) {
+    // Rảnh đúng một ngày thì chơi ngay trong vùng cũng hay; đi dài hơn thì khách muốn tới nơi khác
+    if (p.days <= 1) { score += 1.5; reasons.push({ k: "why.home" }); } else score -= 6;
+  }
 
   if (p.interests.length) {
     const ps = PLACES.filter((x) => x.r === r.id);

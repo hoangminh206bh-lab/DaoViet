@@ -328,7 +328,7 @@ ao Lẩu cá đuối ở đường Trương Công Định. | Stingray hotpot on 
 s bai-sau
 s thap-quang-truong-tam-thang w10
 s cho-xom-luoi m8
-at Mua hải sản ở chợ Xóm Lưới rồi nhờ mấy quán cạnh chợ làm luôn. | Buy seafood at Xom Luoi market and have the stalls next door cook it. | 在 Xóm Lưới 市场买海鲜，请旁边的店代加工。 | 쏨르어이 시장에서 해산물을 사서 옆 가게에 조리를 부탁하세요. | ソムルオイ市場で海鮮を買い、隣の店で調理してもらう。
+at Mua hải sản ở chợ Xóm Lưới rồi nhờ mấy quán cạnh chợ làm luôn. | Buy seafood at Xom Luoi market and have the stalls next door cook it. | 在渔网村市场（Xóm Lưới）买海鲜，请旁边的店代加工。 | 쏨르어이 시장에서 해산물을 사서 옆 가게에 조리를 부탁하세요. | ソムルオイ市場で海鮮を買い、隣の店で調理してもらう。
 c nha-lon-long-son c35
 c xom-chai-long-son m10
 ao Hàu, cá bớp trên nhà bè Long Sơn. | Oysters and cobia on the floating houses of Long Son. | 龙山渔排上的牡蛎和军曹鱼。 | 롱선 수상 식당에서 굴과 날새기. | ロンソンの水上いかだで牡蠣とスギ。`,

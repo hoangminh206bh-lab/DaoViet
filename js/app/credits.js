@@ -5,6 +5,10 @@ import { initShell, showLoadError, t } from "./shell.js";
 
 let allCredits = [];
 let filterQ = "";
+const PAGE = 60;
+let shown = PAGE;
+const SITES = [["Wikimedia Commons", "https://commons.wikimedia.org/"], ["Pexels", "https://www.pexels.com/"], ["Flickr", "https://www.flickr.com/"], ["YouTube", "https://www.youtube.com/"], ["Unsplash", "https://unsplash.com/"]];
+const sameSource = (a, b) => ["id", "author", "license", "sourceUrl"].every((k) => a[k] === b[k]);
 
 function renderList() {
   const lang = langStore.get();
@@ -25,13 +29,22 @@ function renderList() {
   if (countEl) countEl.textContent = `(${rows.length} / ${allCredits.length})`;
   if (!listEl) return;
 
-  listEl.innerHTML = rows.map((c) => {
+  // Nhiều ảnh lấy từ cùng một nguồn thì gộp một dòng, ghi số ảnh
+  const lines = [];
+  rows.forEach((c) => {
+    const same = lines.find((x) => sameSource(x.c, c));
+    if (same) same.n += 1; else lines.push({ c, n: 1 });
+  });
+  const moreEl = document.getElementById("cr-more");
+  moreEl.hidden = lines.length <= shown;
+  moreEl.textContent = t("more.n", { n: lines.length - shown });
+  listEl.innerHTML = lines.slice(0, shown).map(({ c, n }) => {
     const r = regionById(c.region);
     return `
       <li style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.88rem;">
         <div>
           <a href="./dia-danh.html?id=${encodeURIComponent(c.id)}" style="font-weight:500;">${esc(labelOf(c))}</a>
-          ${r ? ` <span class="text-mute">(${esc(regionName(r, lang))})</span>` : ""}
+          ${r ? ` <span class="text-mute">(${esc(regionName(r, lang))})</span>` : ""}${n > 1 ? ` <span class="text-mute">×${n}</span>` : ""}
         </div>
         <div class="text-mute" style="font-size:.82rem;">
           ${esc(c.author || "—")} · ${c.licenseUrl ? `<a href="${esc(c.licenseUrl)}" target="_blank" rel="noreferrer">${esc(c.license)}</a>` : esc(c.license || "—")}
@@ -58,7 +71,7 @@ function renderPage() {
         <ul style="list-style:disc;padding-left:20px;display:flex;flex-direction:column;gap:10px;font-size:.95rem;color:var(--ink-2);">
           <li>${esc(t("cr.d1"))} <strong>Dạo Việt</strong>.</li>
           <li>${esc(t("cr.d2", { p: PLACES.length }))}</li>
-          <li>${esc(t("cr.d3"))} <a href="https://commons.wikimedia.org/" target="_blank" rel="noreferrer">Wikimedia Commons</a>.</li>
+          <li>${esc(t("cr.d3"))} ${SITES.map(([name, url]) => `<a href="${url}" target="_blank" rel="noreferrer">${name}</a>`).join(", ")}.</li>
           <li>${esc(t("cr.d4"))} <a href="https://www.esri.com/" target="_blank" rel="noreferrer">Esri</a> (World Terrain / World Street Map) + <a href="https://leafletjs.com/" target="_blank" rel="noreferrer">Leaflet</a>.</li>
           <li>${esc(t("cr.d5"))}</li>
           <li><strong>${esc(t("cr.coords"))}:</strong> ${esc(t("cr.coords.d"))}</li>
@@ -71,11 +84,13 @@ function renderPage() {
           <input id="cr-q" type="search" class="field" style="max-width:300px;" value="${esc(filterQ)}" placeholder="${esc(t("search"))}">
         </div>
         <ul id="cr-list"></ul>
+        <button type="button" id="cr-more" class="btn" style="margin-top:18px;" hidden></button>
       </div>
     </section>
   `;
 
-  root.querySelector("#cr-q").addEventListener("input", (e) => { filterQ = e.target.value; renderList(); });
+  root.querySelector("#cr-q").addEventListener("input", (e) => { filterQ = e.target.value; shown = PAGE; renderList(); });
+  root.querySelector("#cr-more").addEventListener("click", () => { shown = Infinity; renderList(); });
   renderList();
 }
 

@@ -105,6 +105,64 @@ for (const height of [650, 768]) {
   }, { viewport: { width: 1366, height } });
 }
 
+test('Trang vùng: nơi thuộc hai nhóm hiện ở cả hai khi lọc', async (page) => {
+  await open(page, 'vung-dat.html?r=da-lat', '[data-grp="urban"]');
+  await page.locator('[data-grp="urban"]').click();
+  const links = await page.locator('#st-grid [data-in]:not([hidden]) .place-card__title').evaluateAll((els) => els.map((x) => new URL(x.href).searchParams.get('id')));
+  assert.deepEqual(links.sort(), ['ho-than-tho', 'lamvien', 'xuanhuong']);
+  assert.match(await page.locator('[data-grp="urban"]').innerText(), / 3$/);
+});
+
+test('La bàn: đi 1 ngày thì chỉ gợi ý nơi gần, nút lịch trình mở kiểu đi vừa số ngày', async (page) => {
+  await open(page, 'index.html', '#cp-from');
+  await page.locator('#cp-from').selectOption('dong-nai');
+  await page.locator('#cp-days').selectOption('1');
+  await page.locator('[data-cp-pace="slow"]').click();
+  const text = (await page.locator('.compass__reg-item').allInnerTexts()).join(' ');
+  const far = [...text.matchAll(/khoảng (\d+) km/g)].map((m) => Number(m[1])).filter((km) => km > 130);
+  assert.deepEqual(far, [], text);
+  const worst = await page.evaluate(async () => {
+    const [{ topRegions }, { REGIONS }] = await Promise.all([import('./js/app/reco.js'), import('./js/app/data.js')]);
+    // Nơi đứng đầu cho chuyến 1 ngày, xuất phát từ bất kỳ vùng nào trên đất liền, phải là chỗ gần
+    return REGIONS.map((r) => [r.id, topRegions({ from: r.id, days: 1, pace: 'mid', interests: [], month: 12, budget: 'any' }, 1)[0]])
+      .filter(([, x]) => (x.reasons.find((y) => y.k === 'why.km')?.v.n || 0) > 130).map(([id, x]) => `${id} → ${x.r.id}`);
+  });
+  assert.deepEqual(worst, []);
+  const href = await page.locator('.compass__results a[href*="chuyen-di.html"]').first().getAttribute('href');
+  await open(page, href.replace('./', ''), '.it .it-day');
+  assert.equal(await page.locator('.it-day').count(), 1);
+});
+
+test('Lịch trình trên laptop: tới từ liên kết có sẵn vùng thì thấy lịch trình ngay màn đầu, vẫn mở lại được danh sách vùng', async (page) => {
+  await open(page, 'chuyen-di.html?r=da-lat', TRIP);
+  const top = await page.locator('#it-top h2').boundingBox();
+  assert.ok(top.y + top.height < 768, `tên lịch trình ở ${Math.round(top.y)}`);
+  assert.equal(await page.locator('.it-pick__chips').isVisible(), false);
+  await page.locator('#it-pick-all').click();
+  assert.equal(await page.locator('.it-pick__chips').isVisible(), true);
+}, { viewport: { width: 1366, height: 768 } });
+
+test('Bản đồ trên điện thoại: nút phóng to và định vị không đè lên cụm ghim hay tên vùng', async (page) => {
+  await open(page, 'ban-do.html', '.map-bubble');
+  await page.waitForTimeout(600);
+  const hit = await page.evaluate(() => {
+    const box = (e) => e.getBoundingClientRect();
+    const btns = [...document.querySelectorAll('.map-canvas .leaflet-bar')].map(box);
+    return [...document.querySelectorAll('.map-bubble__n, .map-bubble__name')].filter((e) => btns.some((b) => { const q = box(e); return q.left < b.right && b.left < q.right && q.top < b.bottom && b.top < q.bottom; })).map((e) => e.textContent);
+  });
+  assert.deepEqual(hit, []);
+}, { viewport: { width: 390, height: 844 } });
+
+test('Địa danh Đà Lạt giữ dòng giới thiệu dưới tên khi đổi ngôn ngữ; tóm tắt trên thẻ là câu trọn vẹn', async (page) => {
+  for (const lang of ['en', 'zh', 'ko', 'ja']) {
+    await open(page, `dia-danh.html?id=xuanhuong&lang=${lang}`, '#dt-sub');
+    await page.waitForFunction(() => document.getElementById('dt-sub').textContent.length > 5);
+  }
+  await open(page, 'kham-pha.html?r=da-lat&lang=vi', '.place-card');
+  const cut = (await page.locator('.place-card').allInnerTexts()).filter((x) => x.trim().endsWith('…'));
+  assert.ok(cut.length <= 1, cut.join('\n'));
+});
+
 test('Tên trên thẻ trình duyệt đổi theo ngôn ngữ, tải lại vẫn giữ', async (page) => {
   for (const file of ['index', 'kham-pha', 'ban-do', 'chuyen-di', 'yeu-thich', 'lienhe', 'ghi-cong']) {
     await open(page, `${file}.html?lang=vi`, '.lang-select');
@@ -128,7 +186,8 @@ test('Trang chủ: tên vùng nằm trong đúng lớp ảnh của vùng đó', 
   for (const r of rows) {
     const [, hero, name] = regions.find(([id]) => r.link.endsWith('r=' + id));
     assert.equal(name, r.name);
-    assert.ok(r.img.endsWith(`/${hero}.webp`), `${r.name}: ${r.img}`);
+    // Chặng Đà Lạt dùng ảnh hồ Tuyền Lâm vì ảnh đại diện vùng đã mở đầu trang chủ
+    assert.ok(r.img.endsWith(`/${name === 'Đà Lạt' ? 'tuyenlam' : hero}.webp`), `${r.name}: ${r.img}`);
   }
 }, { locale: 'vi-VN' });
 
@@ -256,6 +315,7 @@ test('Lịch trình: đổi kiểu đi, đổi sang cung nhiều vùng, link m�
   const ids = await page.locator('.it-pick__chips [data-it-route]').evaluateAll((els) => els.map((e) => e.dataset.itRoute));
   assert.ok(ids.length >= 20, ids.join());
   for (const id of ids) {
+    if (await page.locator('#it-pick-all').count()) await page.locator('#it-pick-all').click(); // chọn xong thì danh sách thu gọn
     await page.locator(`.it-pick__chips [data-it-route="${id}"]`).click();
     await page.waitForFunction((x) => new URLSearchParams(location.search).get('c') === x, id);
     assert.ok(await days() >= 2, id);

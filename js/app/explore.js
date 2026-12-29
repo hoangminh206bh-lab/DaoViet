@@ -204,7 +204,7 @@ function renderResults() {
   grid.innerHTML = shown.map((p) => {
     const r = regionById(p.r);
     return `
-      <article class="place-card reveal">
+      <article class="place-card">
         <div class="place-card__media">
           <a href="./dia-danh.html?id=${encodeURIComponent(p.id)}" style="display:block;width:100%;height:100%;">
             ${imgHtml(p.img ? thumb(p.id) : null, placeName(p, lang), { tint: r?.theme?.[0] || "#2e3b36", style: "width:100%;height:100%;" })}

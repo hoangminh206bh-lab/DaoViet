@@ -262,6 +262,9 @@ select.field { padding-right: 2.1rem; }
 @media (min-width: 1240px) {
   .search-btn { width: auto; height: 38px; gap: 8px; padding: 0 16px 0 12px; font-size: .82rem; border: 1px solid rgba(255,255,255,.4); background: rgba(255,255,255,.1); }
   .search-btn span { display: inline; white-space: nowrap; }
+  /* Trang chủ đã có ô tìm lớn ở giữa ảnh, nên trên thanh đầu trang chỉ giữ hình kính lúp cho đỡ chật */
+  body:has(#home-root) .search-btn { width: 38px; padding: 0; }
+  body:has(#home-root) .search-btn span { display: none; }
 }
 
 .site-search {
@@ -389,7 +392,7 @@ main { animation: pageIn .55s var(--ease) both; }
 /* ---------- Scroll Reveal Choreography ---------- */
 .reveal {
   opacity: 0; transform: translateY(24px);
-  transition: opacity .6s var(--ease), transform .6s var(--ease);
+  transition: opacity .45s var(--ease), transform .6s var(--ease);
 }
 .reveal.is-in { opacity: 1; transform: translateY(0); }
 .mask-reveal {
@@ -996,6 +999,12 @@ html[lang="ko"] body { word-break: keep-all; overflow-wrap: break-word; }
 .mp-loose a { display: inline-block; padding: 5px 0; }
 .map-me button { display: grid; place-items: center; width: 30px; height: 30px; background: #fff; color: #17382f; border-radius: 4px; cursor: pointer; }
 .map-me button:hover { background: #f4f4f4; }
+/* Điện thoại: ba nút của bản đồ nằm ngang sát đáy, không che Phú Quốc và Côn Đảo */
+.map-canvas .leaflet-bottom.leaflet-left { display: flex; align-items: flex-end; gap: 8px; margin-bottom: 14px; }
+.map-canvas .leaflet-bottom.leaflet-left .leaflet-control { margin-right: 0; }
+.map-canvas .leaflet-bottom.leaflet-left .leaflet-control + .leaflet-control { margin-left: 0; }
+.map-canvas .leaflet-bottom.leaflet-left .leaflet-control-zoom { display: flex; }
+.map-canvas .leaflet-bottom.leaflet-left .leaflet-control-zoom-in { border-bottom: 0; border-right: 1px solid #ccc; }
 .leaflet-touch .map-me button { width: 34px; height: 34px; }
 .map-filter-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
 .map-filter-row select { min-width: 0; width: 100%; }
@@ -1553,7 +1562,7 @@ main:has(.photo-credits) ~ .site-footer { margin-top: 0; }
   .detail-bar__actions .icon-btn { padding: 0 8px; }
   .detail-bar__actions .btn { white-space: nowrap; }
   .map-layout { display: flex; flex-direction: column-reverse; }
-  .map-canvas { height: 52svh; min-height: 320px; }
+  .map-canvas { height: 58svh; min-height: 340px; }
   .detail-hero { height: 64svh; min-height: 380px; }
   .detail-hero.is-contain { min-height: 64svh; }
   .detail-grid { padding-block: 28px; gap: 32px; }
@@ -1772,6 +1781,18 @@ body.is-themed {
 @media (min-width: 900px) {
   .it-pick__select { display: none; }
   .it-pick__chips { display: grid; gap: 10px; }
+}
+.it-pick__all { display: none; }
+/* Khách tới từ một liên kết đã chọn sẵn vùng: ô chọn gọn một hàng để thấy ngay lịch trình */
+.it-head .wrap > p:not(.eyebrow) { display: none; }
+@media (min-width: 900px) {
+  .it-pick.is-compact { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .it-pick.is-compact .it-tabs { margin: 0; }
+  .it-pick.is-compact .it-pick__chips { display: none; }
+  .it-pick.is-compact .it-pick__select { display: block; min-width: 260px; }
+  .it-pick.is-compact .it-pick__select .eyebrow { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .it-pick.is-compact .it-pick__select .field { margin: 0; }
+  .it-pick.is-compact .it-pick__all { display: inline-flex; padding: 10px 4px; background: none; border: 0; color: var(--c-deep); font: 600 .92rem/1.2 var(--font-sans); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 }
 .it-pick__row { display: grid; grid-template-columns: 108px 1fr; gap: 12px; align-items: baseline; }
 .it-pick__row > div { display: flex; flex-wrap: wrap; gap: 7px; }

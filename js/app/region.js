@@ -38,8 +38,8 @@ function renderPage() {
   if (selectedPlaceId && !places.some((p) => p.id === selectedPlaceId)) selectedPlaceId = null;
   const order = [null, ...places.map((p) => p.id)];
   // Vùng nhiều địa danh thì cho lọc nhanh theo nhóm
-  const placeGroups = places.length < 9 ? [] : [...new Set(places.map((p) => p.g))]
-    .map((id) => ({ id, name: groupName(r.id, id, lang), n: places.filter((p) => p.g === id).length })).filter((g) => g.name);
+  const placeGroups = places.length < 9 ? [] : [...new Set(places.flatMap((p) => p.gs))]
+    .map((id) => ({ id, name: groupName(r.id, id, lang), n: places.filter((p) => p.gs.includes(id)).length })).filter((g) => g.name);
 
   document.title = `${regionName(r, lang)} — Dạo Việt`;
 
@@ -107,8 +107,8 @@ function renderPage() {
       <section class="wrap" style="padding-block:clamp(60px,8vw,108px);">
         <div style="display:grid;gap:40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:center;">
           <div>
-            <p class="eyebrow" style="opacity:.8;">${esc(t("region.story"))}</p>
-            <h2 class="font-display balance reveal" style="margin-top:10px;font-weight:300;font-size:clamp(1.9rem,4.4vw,3.4rem);line-height:1.08;">${esc(regionTagline(r, lang))}</h2>
+            <p class="eyebrow" style="opacity:.8;">${esc(t("macro." + r.macro))}</p>
+            <h2 class="font-display balance reveal" style="margin-top:10px;font-weight:300;font-size:clamp(1.9rem,4.4vw,3.4rem);line-height:1.08;">${esc(t("region.story", { r: regionName(r, lang) }))}</h2>
             <p class="drop-cap pretty reveal" style="margin-top:24px;font-size:1.08rem;line-height:1.7;">${esc(rIntro)}</p>
             ${showViOnly ? `<p style="margin-top:10px;font-size:.78rem;opacity:.7;">${esc(t("region.vi.only"))}</p>` : ""}
           </div>
@@ -172,7 +172,7 @@ function renderPage() {
         </div>` : ""}
         <div class="place-grid" id="st-grid">
           ${places.map((p) => `
-            <article class="place-card reveal" data-in="${esc(p.g)}" style="color:var(--ink);">
+            <article class="place-card reveal" data-in="${esc(p.gs.join(" "))}" style="color:var(--ink);">
               <div class="place-card__media">
                 <a href="./dia-danh.html?id=${encodeURIComponent(p.id)}" style="display:block;width:100%;height:100%;">
                   ${imgHtml(p.img ? thumb(p.id) : null, placeName(p, lang), { tint: r.theme[0], style: "width:100%;height:100%;" })}
@@ -360,7 +360,7 @@ function renderPage() {
 
   const showGroup = () => {
     root.querySelectorAll("[data-grp]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.grp === pickedGroup)));
-    root.querySelectorAll("#st-grid [data-in]").forEach((c) => { c.hidden = Boolean(pickedGroup) && c.dataset.in !== pickedGroup; });
+    root.querySelectorAll("#st-grid [data-in]").forEach((c) => { c.hidden = Boolean(pickedGroup) && !c.dataset.in.split(" ").includes(pickedGroup); });
   };
   root.querySelectorAll("[data-grp]").forEach((btn) => btn.addEventListener("click", () => { pickedGroup = btn.dataset.grp; showGroup(); }));
   if (pickedGroup) showGroup(); // đổi ngôn ngữ thì trang vẽ lại, giữ nhóm khách đang chọn

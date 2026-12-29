@@ -40,6 +40,9 @@ function getFiltered() {
 
 const hits = (b, list, gap = 2) => list.some((a) => b.x1 < a.x2 + gap && b.x2 + gap > a.x1 && b.y1 < a.y2 + gap && b.y2 + gap > a.y1);
 
+/** Tên gọn của vùng tên dài, dùng khi quanh chấm không đủ chỗ cho tên đầy đủ. */
+const SHORT_NAME = { "tp-ho-chi-minh": { vi: "TP.HCM", en: "HCMC" } };
+
 /** Vẽ một chấm cho mỗi vùng; vùng nào nằm sát nhau ở mức phóng này thì gộp chung. */
 function drawRegionBubbles(lang) {
   const L = window.L;
@@ -71,21 +74,25 @@ function drawRegionBubbles(lang) {
   groups.forEach((g, i) => {
     const names = g.ids.map((id) => regionName(regionById(id), lang));
     const text = names.length > 1 ? `${names[0]} +${names.length - 1}` : names[0];
-    const w = labelW(text, 180) + 8;
     const { x, y } = g.pt;
     const others = dots.filter((_, k) => k !== i);
-    const spot = [
-      ["left", { x1: x - 24 - w, x2: x - 24, y1: y - 10, y2: y + 10 }],
-      ["right", { x1: x + 24, x2: x + 24 + w, y1: y - 10, y2: y + 10 }],
-      ["below", { x1: x - w / 2, x2: x + w / 2, y1: y + 19, y2: y + 38 }],
-    ].find(([, box]) => box.x1 >= edgeX1 && box.x2 <= edgeX2 && !hits(box, others, 0) && !hits(box, taken));
+    // Tên kèm số vùng gộp không vừa thì thử tên riêng, rồi tới tên gọn
+    const spots = [text, names[0], g.ids.map((id) => SHORT_NAME[id]?.[lang]).find(Boolean)].filter(Boolean).flatMap((s) => {
+      const w = labelW(s, 180) + 8;
+      return [
+        ["left", { x1: x - 24 - w, x2: x - 24, y1: y - 10, y2: y + 10 }, s],
+        ["right", { x1: x + 24, x2: x + 24 + w, y1: y - 10, y2: y + 10 }, s],
+        ["below", { x1: x - w / 2, x2: x + w / 2, y1: y + 19, y2: y + 38 }, s],
+      ];
+    });
+    const spot = spots.find(([, box]) => box.x1 >= edgeX1 && box.x2 <= edgeX2 && !hits(box, others, 0) && !hits(box, taken));
     if (spot) taken.push(spot[1]);
     const full = `${names.join(", ")}: ${t("count.places", { n: g.places.length })}`;
     L.marker(g.latlng, {
       title: full, alt: full, riseOnHover: true,
       icon: L.divIcon({
         className: "map-bubble", iconSize: [36, 36], iconAnchor: [18, 18],
-        html: `<span class="map-bubble__n">${g.places.length}</span>${spot ? `<span class="map-bubble__name map-bubble__name--${spot[0]}">${esc(text)}</span>` : ""}`,
+        html: `<span class="map-bubble__n">${g.places.length}</span>${spot ? `<span class="map-bubble__name map-bubble__name--${spot[0]}">${esc(spot[2])}</span>` : ""}`,
       }),
     }).on("click", () => {
       const b = L.latLngBounds(g.places.map((p) => [p.lat, p.lng]));

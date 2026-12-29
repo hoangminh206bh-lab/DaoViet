@@ -51,6 +51,8 @@ function monthPicks(month) {
   return [...first, ...pool.filter((r) => !first.includes(r))].slice(0, 4);
 }
 
+// Ảnh vùng Đà Lạt đã mở đầu trang chủ, nên chặng Đà Lạt trong hành trình dùng cảnh khác
+const JOURNEY_PHOTO = { "da-lat": "tuyenlam" };
 // Ảnh đại diện vùng đang chụp lúc công trình quây giàn giáo thì dùng ảnh khác cho thẻ này
 const MONTH_PHOTO = { "tp-ho-chi-minh": "buu-dien-trung-tam-sai-gon" };
 
@@ -199,7 +201,7 @@ function renderHome() {
         ${journeyRegs.map((r, i) => `
           <div class="journey__layer" data-j-layer="${i}"${i ? " inert" : ""} style="--c-deep:${esc(r.theme[0])};--c-pop:${esc(r.theme[1])};z-index:${i};${i === 0 ? "clip-path:inset(0 0 0 0)" : "clip-path:inset(0 100% 0 0)"}">
             <div class="journey__layer-inner">
-              <img data-pano src="${esc(regionHero(r))}" alt="" loading="lazy">
+              <img data-pano src="${esc(JOURNEY_PHOTO[r.id] ? hero(JOURNEY_PHOTO[r.id]) : regionHero(r))}" alt="" loading="lazy">
             </div>
             <div class="journey__scrim"></div>
             <div class="journey__bottom">
@@ -308,7 +310,7 @@ function renderHome() {
   wirePanoramas(root);
   renderFest();
   mountCorner(document.getElementById("dv-hero"));
-  wireCreditsBlock(root, REGIONS.map((r) => r.hero).filter(Boolean));
+  wireCreditsBlock(root, [...REGIONS.map((r) => r.hero).filter(Boolean), ...Object.values(JOURNEY_PHOTO)]);
 
   // Ảnh đang mở tải trước một mình; xong rồi mới tới các cảnh còn lại, để không giành đường truyền
   const slideImgs = [...document.querySelectorAll(".hero__slide img")];
@@ -565,7 +567,7 @@ function renderCompass() {
           </li>`).join("")}
         <li style="list-style:none;padding-top:22px;">
           <p class="text-ink-2" style="font-size:.92rem;max-width:46ch;">${esc(t("home.compass.make.d"))}</p>
-          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;">${regs.map(({ r }, i) => tripBtnHtml(r, i ? "btn" : "btn btn-seal")).join("")}</div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;">${regs.map(({ r }, i) => tripBtnHtml(r, i ? "btn" : "btn btn-seal", prefs.days)).join("")}</div>
         </li>
       </ol>
       <div>
