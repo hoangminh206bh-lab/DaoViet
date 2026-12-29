@@ -1,0 +1,283 @@
+# Hướng dẫn sửa web Dạo Việt
+
+Dành cho người mới. Web chỉ có HTML, CSS và JavaScript, không phải cài gì để chạy ngoài một máy chủ nhỏ có sẵn trong Python.
+
+Cần có sẵn trên máy: [Git](https://git-scm.com/), [VS Code](https://code.visualstudio.com/), [Python 3](https://www.python.org/), [Node.js](https://nodejs.org/) (dùng để chạy mấy lệnh kiểm tra).
+
+Hai điều nhớ trước:
+
+- Các tệp trong `data/` là JSON: chữ nằm trong ngoặc kép, các mục cách nhau bằng dấu phẩy, **mục cuối không có dấu phẩy**. Thiếu một dấu là cả trang không hiện. Mở tệp trong VS Code, bấm chuột phải chọn *Format Document* cho dễ đọc; chỗ sai sẽ gạch đỏ.
+- Giá, giờ mở cửa, ảnh nào cũng phải có nguồn. Không chắc thì để trống.
+
+## 1. Chạy thử trên máy
+
+```bash
+cd DaoViet
+python3 -m http.server 8080
+```
+
+Mở <http://localhost:8080/>. Sửa xong lưu tệp rồi tải lại trang bằng `Ctrl + Shift + R`. Dừng thì bấm `Ctrl + C`. Trên Windows, nếu máy không nhận `python3` thì gõ `python`.
+
+Đừng bấm đúp vào `index.html` để mở, web sẽ không đọc được dữ liệu.
+
+## 2. Bắt đầu sửa cho an toàn
+
+Không sửa thẳng trên `main`, vì đẩy lên `main` là web thật đổi theo.
+
+```bash
+git checkout main
+git pull
+git checkout -b sua-gia-da-lat      # đặt tên nhánh theo việc đang làm
+```
+
+## 3. Sửa giá
+
+**Giá vé của một địa danh.** Mở `data/places/<mã>.json`, ví dụ `data/places/cap-treo-da-lat.json`. Mã là phần sau `id=` trên thanh địa chỉ. Tìm mục `ticket`:
+
+```json
+"ticket": { "amount": 150000, "text": "150.000 đồng người lớn, 120.000 đồng trẻ em; vé khứ hồi", "unverified": false }
+```
+
+- `amount`: số tiền chính, viết liền, không dấu chấm. Không biết thì ghi `null`.
+- `text`: câu khách đọc được.
+- `unverified`: đã xem tận nơi bán vé thì `false`, chưa chắc thì `true` (trang sẽ hiện nhãn báo chưa xác minh).
+
+Sửa cả `text` lẫn `amount` cho khớp nhau, rồi thêm trang đã xem vào mục `sources` ở cùng tệp. Nếu câu trong `text` là câu mới thì làm tiếp phần 6.
+
+**Giá trong bài "Đà Lạt 2 ngày 1 đêm".** Mở `js/app/bai-da-lat.js`:
+
+- `ITEMS`: từng khoản tiền. Tổng tự cộng, không phải tính tay.
+- `SRC`: link nguồn của từng khoản.
+- `CHECKED`: ngày xem giá. Xem lại giá thì đổi ngày này.
+
+## 4. Đổi ảnh
+
+Chỉ dùng ảnh được phép dùng thương mại: CC0, phạm vi công cộng, CC BY, CC BY-SA, hoặc Pexels, Unsplash. Giấy phép có chữ **NC** hay **ND** thì không dùng. Ảnh lấy từ Facebook, TikTok, Google Hình ảnh cũng không dùng.
+
+Mỗi địa danh có:
+
+| Tệp | Dùng ở đâu | Cỡ |
+|---|---|---|
+| `img/h/<mã>.webp` | ảnh lớn | cạnh dài tối đa 1600 px |
+| `img/t/<mã>.webp` | ảnh nhỏ trên thẻ | rộng 640 px |
+| `img/g/<mã>-1.webp`, `-2`… | ảnh thêm, có thể không có | cạnh dài tối đa 1600 px |
+
+Đổi ảnh sang WebP và thu nhỏ bằng Python (cài một lần: `pip install pillow`). Lưu đoạn này thành `doi-anh.py` ở ngoài thư mục web, sửa hai dòng đầu rồi chạy từ thư mục `DaoViet`:
+
+```python
+ANH_GOC = "anh-moi.jpg"
+MA = "cap-treo-da-lat"
+
+from PIL import Image, ImageOps
+im = ImageOps.exif_transpose(Image.open(ANH_GOC)).convert("RGB")
+for thu_muc, rong, cao in (("h", 1600, 1600), ("t", 640, 640)):
+    a = im.copy()
+    a.thumbnail((rong, cao))
+    a.save(f"img/{thu_muc}/{MA}.webp", quality=82)
+    print(thu_muc, a.size)
+```
+
+Xong ảnh thì sửa thông tin ở **ba chỗ**, không thì phần ghi công sẽ sai người:
+
+1. `data/places/<mã>.json`, mục `image`: `w`, `h` (kích thước in ra ở dòng `h`), `alt` (tả ảnh), `caption`, `author`, `sourceUrl`, `license`, `licenseUrl`, `modification`.
+2. `data/credits.json`: tìm dòng có `"file": "h/<mã>.webp"`, sửa giống hệt mục trên.
+3. `data/index.json`: tìm địa danh đó, sửa `iw`, `ih` bằng `w`, `h`.
+
+Trên điện thoại ảnh bị cắt hai bên. Nếu cắt mất phần chính thì thêm mã vào `PHOTO_FOCUS` trong `js/app/data.js`: `0` là mép trái, `.5` là giữa, `1` là mép phải.
+
+Chạy lại bảng giấy phép, lệnh sẽ báo nếu ảnh nào thiếu nguồn:
+
+```bash
+node scripts/bang-giay-phep.mjs
+```
+
+## 5. Thêm một địa danh
+
+Ví dụ thêm nơi có mã `noi-moi` vào vùng Đà Lạt. Mã viết thường, không dấu, nối bằng gạch ngang và không trùng mã nào có sẵn.
+
+**Bước 1.** Làm ảnh như phần 4, có `img/h/noi-moi.webp` và `img/t/noi-moi.webp`.
+
+**Bước 2.** Tạo `data/places/noi-moi.json` theo mẫu này. Ô nào chưa có thì để `null` hoặc `[]`, đừng xoá tên ô.
+
+<!-- mẫu: places -->
+```json
+{
+  "id": "noi-moi",
+  "region": "da-lat",
+  "name": "Nơi mới",
+  "aka": [],
+  "group": "nature",
+  "groups": ["nature"],
+  "interests": ["thien-nhien", "chup-anh"],
+  "tags": [],
+  "kicker": null,
+  "subtitle": null,
+  "intro": "Một hai câu nói đây là nơi nào.",
+  "special": null,
+  "experiences": ["Việc nên làm ở đây."],
+  "facts": [],
+  "sections": [],
+  "notes": ["Điều cần lưu ý."],
+  "durationMin": 60,
+  "durationEst": true,
+  "durationText": null,
+  "ticket": { "amount": null, "text": "Tham quan miễn phí", "unverified": false },
+  "hours": null,
+  "coords": { "lat": 11.94, "lng": 108.44, "type": "attraction", "status": "source-backed" },
+  "mapsQuery": "Nơi mới, Đà Lạt, Việt Nam",
+  "image": {
+    "file": "h/noi-moi.webp", "w": 1600, "h": 1067,
+    "alt": "Tả ảnh cho người không nhìn thấy ảnh",
+    "caption": "Chú thích ngắn.",
+    "author": "Tên người chụp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ten_anh.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "modification": "Đã thu nhỏ, chuyển sang WebP; không cắt.",
+    "rights": "approved"
+  },
+  "gallery": [],
+  "sources": [{ "label": "Tên trang", "publisher": "Nơi đăng", "url": "https://..." }],
+  "pick": "Vài câu gợi ý của Dạo Việt.",
+  "legacy": false,
+  "nm": { "en": "New Place", "zh-Hans": "新地点", "ko": "새 장소", "ja": "新しい場所" },
+  "sl": { "en": "One short English sentence." },
+  "trMap": { "en": {} }
+}
+```
+
+- `region`, `group`: phải có thật trong `data/regions.json`. Mở vùng đó, xem mục `groups`.
+- `interests`: chọn trong danh sách `INTERESTS` ở đầu `js/app/data.js`.
+- `coords`: bấm chuột phải lên đúng chỗ trong Google Maps để lấy hai số, số đầu là `lat`.
+- `trMap.en`: bản tiếng Anh, viết dạng `"câu tiếng Việt": "English sentence"`, vế trái chép y nguyên câu ở trên.
+
+**Bước 3.** Thêm một mục vào cuối `data/index.json`, ngay trước dấu `]` cuối cùng, nhớ dấu phẩy sau mục đứng trước nó:
+
+<!-- mẫu: index -->
+```json
+{
+  "id": "noi-moi", "r": "da-lat", "n": "Nơi mới",
+  "nm": { "en": "New Place", "zh-Hans": "新地点", "ko": "새 장소", "ja": "新しい場所" },
+  "g": "nature", "gs": ["nature"], "i": ["thien-nhien", "chup-anh"], "t": [],
+  "lat": 11.94, "lng": 108.44, "img": 1, "d": 60, "de": 1, "tk": null,
+  "s": "Một câu ngắn hiện trên thẻ.", "iw": 1600, "ih": 1067,
+  "aka": [], "se": "One short English sentence.", "lg": 0, "cs": "attraction"
+}
+```
+
+**Bước 4.** Thêm một mục vào cuối `data/credits.json` để ghi công ảnh. Nội dung lấy từ mục `image` ở bước 2:
+
+<!-- mẫu: credits -->
+```json
+{
+  "id": "noi-moi", "name": "Nơi mới", "region": "da-lat",
+  "file": "h/noi-moi.webp", "w": 1600, "h": 1067,
+  "alt": "Tả ảnh cho người không nhìn thấy ảnh", "caption": "Chú thích ngắn.",
+  "author": "Tên người chụp",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ten_anh.jpg",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "modification": "Đã thu nhỏ, chuyển sang WebP; không cắt.",
+  "rights": "approved"
+}
+```
+
+**Bước 5.** Thêm dòng vào `sitemap.xml`, cạnh các dòng `dia-danh.html` khác:
+
+```xml
+<url><loc>https://hoangminh206bh-lab.github.io/DaoViet/dia-danh.html?id=noi-moi</loc></url>
+```
+
+**Bước 6.** Số địa danh trong trang tự đếm, nhưng câu mô tả viết sẵn ở `index.html`, `kham-pha.html` và `lienhe.html` thì phải sửa tay: tìm `260 địa danh`, tăng thêm 1.
+
+**Bước 7.** Làm phần 6, rồi mở `http://localhost:8080/dia-danh.html?id=noi-moi` xem thử. Nơi mới sẽ tự có mặt trong Khám phá, Bản đồ và trang vùng, nhưng chưa có trong lịch trình. Muốn thêm vào lịch trình thì sửa `js/app/lich-trinh.js`, cách viết ghi ở đầu tệp.
+
+## 6. Dịch câu mới
+
+Tiếng Anh nằm trong `trMap.en` của từng địa danh. Tiếng Trung, Hàn, Nhật thì chạy:
+
+```bash
+node scripts/dich.mjs
+```
+
+Lệnh sẽ thêm các câu còn thiếu vào `js/app/dich-zh.js`, `dich-ko.js`, `dich-ja.js` với vế phải để trống. Điền vế phải, giữ nguyên vế trái, rồi chạy lại tới khi báo đủ.
+
+## 7. Kiểm tra trước khi đăng
+
+```bash
+node scripts/dich.mjs                # còn câu nào chưa dịch không
+node scripts/bang-giay-phep.mjs      # ảnh nào thiếu nguồn không
+node scripts/kiem-link.mjs           # link trong web có hỏng không
+node scripts/kiem-link.mjs --ngoai   # link ra ngoài, lâu hơn, ghi vào ket-qua-link.txt
+```
+
+Rồi tự mở trang vừa sửa:
+
+- Bấm `F12`, chọn thẻ *Console*: không có dòng đỏ.
+- Trong `F12`, bấm `Ctrl + Shift + M` để xem cỡ điện thoại: không phải kéo ngang, chữ không đè nhau.
+- Đổi thử sang tiếng Anh.
+
+## 8. Đưa lên web
+
+```bash
+git status                           # xem đã sửa những tệp nào
+git add -A
+git commit -m "Sửa giá vé cáp treo Đà Lạt"
+git push -u origin sua-gia-da-lat
+
+git checkout main
+git pull
+git merge sua-gia-da-lat
+git push origin main
+```
+
+Chờ khoảng 2–4 phút, xem tab **Actions** trên GitHub. Dòng *Deploy Dạo Việt to GitHub Pages* có dấu xanh là web đã đổi. Mở <https://hoangminh206bh-lab.github.io/DaoViet/> và tải lại bằng `Ctrl + Shift + R`. Dấu đỏ thì web vẫn giữ bản cũ, bấm vào dòng đó để đọc lỗi.
+
+Không dùng `git push --force`.
+
+## 9. Quay về bản cũ
+
+**Chưa commit, muốn bỏ phần vừa sửa ở một tệp** (phần sửa mất hẳn):
+
+```bash
+git restore data/places/cap-treo-da-lat.json
+```
+
+**Đã đẩy lên main, muốn bỏ lần sửa cuối:**
+
+```bash
+git checkout main
+git pull
+git log --oneline -5                 # chép mã 7 ký tự ở đầu dòng muốn bỏ
+git revert <mã>
+git push origin main
+```
+
+Nếu dòng đó là một lần gộp nhánh (`Merge`, `Gộp`) thì dùng `git revert -m 1 <mã>`.
+
+**Đưa cả web về đúng bản trước khi chuẩn bị nộp đơn affiliate** (mã `111b10f`, ngày 29/12/2026):
+
+```bash
+git checkout main
+git pull
+git rm -rq .
+git checkout 111b10f -- .
+git commit -m "Quay về bản 111b10f"
+git push origin main
+```
+
+Cách này tạo thêm một lần sửa mới, lịch sử vẫn còn nguyên nên đổi ý vẫn lấy lại được.
+
+## Tệp nào để làm gì
+
+| Muốn sửa | Mở tệp |
+|---|---|
+| Nội dung một địa danh | `data/places/<mã>.json` |
+| Giới thiệu một vùng | `data/regions.json` |
+| Lịch trình | `js/app/lich-trinh.js`, `js/app/lich-trinh-them.js` |
+| Chữ trên nút, menu, chân trang (5 thứ tiếng) | `js/app/dict.js` |
+| Màu sắc, khoảng cách | `css/cinematic.css` |
+| Bản đồ | `js/app/basemap.js` (nhìn xa), `js/app/duong-pho.js` (đường phố) |
+| Bài Đà Lạt | `js/app/bai-da-lat.js` |
+| Chính sách bảo mật | `js/app/policy.js` |
+| Việc còn dở, rủi ro | `VIEC-CON-LAI.md` |

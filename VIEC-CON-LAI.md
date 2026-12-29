@@ -1,0 +1,92 @@
+# Việc còn lại của Dạo Việt
+
+Cập nhật 29/12/2026. Làm xong việc nào thì xoá dòng đó.
+
+## Nên làm trước khi nộp đơn affiliate
+
+1. **Xem 54 ảnh cần xem lại.** Danh sách và lý do nằm ở đầu `docs/BANG-GIAY-PHEP.md`: 45 ảnh chụp cận công trình hoặc tượng, 7 ảnh có người nhận ra mặt, 1 ảnh có dấu tên người chụp, 1 ảnh minh hoạ không chụp đúng nơi đó. Ảnh có giấy phép mở của người chụp, nhưng công trình và người trong ảnh có thể có quyền riêng. Lý do phải để ý: luật Việt Nam từ 01/01/2023 cho chụp công trình, tượng đặt nơi công cộng để giới thiệu, *không nhằm mục đích thương mại* (Luật 07/2022/QH15, điều 25; xem [bản tóm tắt của Wikimedia Commons](https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/Vietnam)). Nơi nào có sẵn ảnh thay thì bảng đã ghi.
+2. **Mở lại trang vé Phương Trang** ([futabus.vn](https://futabus.vn/)), xem giá TP.HCM – Đà Lạt có đúng 320.000 đồng một người không. Trang này chặn trình duyệt tự động, nên giá lấy từ bản lưu trên máy tìm kiếm của trang đặt vé, chuyến 17/12/2026. Sai thì sửa trong `js/app/bai-da-lat.js`.
+3. **Chạy kiểm tra link ra ngoài** trên máy của mình: `node scripts/kiem-link.mjs --ngoai`. Khoảng 1.000 link nguồn và ghi công chưa được kiểm tra, vì máy dựng web không mở được phần lớn các trang đó.
+4. **Đọc điều khoản của chương trình định nộp.** Có nơi đòi tên miền riêng, lượng khách tối thiểu, hoặc cách ghi câu hoa hồng khác với câu đang có ở chân trang.
+
+## Rủi ro cần biết
+
+- **GitHub Pages.** [Điều khoản](https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features) không cho dùng Pages để chạy một việc kinh doanh trên mạng hay trang bán hàng, và không nói gì về link tiếp thị. Web hiện chỉ giới thiệu, chưa có link nào. Khi được duyệt và gắn link thật thì nên tính chuyện chuyển nơi đặt web.
+- **Bản đồ đường phố** dùng OpenFreeMap: cho dùng thương mại, không cần khoá, không cookie, nhưng có thể dừng mà không báo trước. Lúc đó bản đồ vẫn hiện nền xa, địa danh và đường đi, chỉ mất tên đường. Điều khoản yêu cầu người gắn bản đồ đủ 18 tuổi và phải giữ dòng ghi nguồn ở góc bản đồ.
+- **Ảnh Pexels, Unsplash** (63 ảnh) dùng thương mại được nhưng không phải "nguồn mở" đúng nghĩa. Chân trang đang viết "nguồn mở"; muốn chính xác thì đổi thành "được phép sử dụng" (khoá `foot.photos` trong `js/app/dict.js`).
+- **Lịch sử Git vẫn còn 3 ảnh đã xoá** và ảnh của bản web cũ. Kho mã đang để công khai nên người khác vẫn xem được. Muốn mất hẳn thì phải viết lại lịch sử, việc này cần làm riêng và cẩn thận.
+
+## Ảnh chưa có link giấy phép (8 ảnh)
+
+Trang gốc ghi là phạm vi công cộng, nhưng chưa tra được đúng loại vì Wikimedia Commons giới hạn số lần hỏi. Mở trang gốc, xem khung giấy phép, rồi điền `licenseUrl` ở `data/credits.json` và `data/places/<mã>.json` (ví dụ `https://commons.wikimedia.org/wiki/Template:PD-self`).
+
+| Địa danh | Tệp | Xem ở |
+|---|---|---|
+| [Làng chài Hàm Ninh](https://hoangminh206bh-lab.github.io/DaoViet/dia-danh.html?id=lang-chai-ham-ninh) | `img/h/lang-chai-ham-ninh.webp` | [trang gốc](https://commons.wikimedia.org/wiki/File:Fishignet.jpg) |
+| [Miếu bà Phi Yến](https://hoangminh206bh-lab.github.io/DaoViet/dia-danh.html?id=mieu-ba-phi-yen) | `img/h/mieu-ba-phi-yen.webp` | [trang gốc](https://commons.wikimedia.org/wiki/File:An_S%C6%A1n_Mi%E1%BA%BFu_%E1%BB%9F_C%C3%B4n_%C4%90%E1%BA%A3o_n%C6%A1i_th%E1%BB%9D_b%C3%A0_Phi_Y%E1%BA%BFn.jpg) |
+| [Hồ Dầu Tiếng](https://hoangminh206bh-lab.github.io/DaoViet/dia-danh.html?id=ho-dau-tieng) | `img/h/ho-dau-tieng.webp` | [trang gốc](https://commons.wikimedia.org/wiki/File:Dau_Tieng_Lake_-_50766650163.png) |
+| [Viện Hải dương học Nha Trang](https://hoangminh206bh-lab.github.io/DaoViet/dia-danh.html?id=vien-hai-duong-hoc) | `img/h/vien-hai-duong-hoc.webp` | [trang gốc](https://commons.wikimedia.org/wiki/File:Vi%E1%BB%87n_H%E1%BA%A3i_d%C6%B0%C6%A1ng_h%E1%BB%8Dc_-_B%E1%BA%A3o_t%C3%A0ng_H%E1%BA%A3i_d%C6%B0%C6%A1ng_h%E1%BB%8Dc.jpg) |
+| [Núi Phja Oắc – Phja Đén](https://hoangminh206bh-lab.github.io/DaoViet/dia-danh.html?id=phja-oac) | `img/g/phja-oac-2.webp` | [trang gốc](https://commons.wikimedia.org/wiki/File:Rung_suong_mu_Phia_Oac.JPG) |
+| [Vườn quốc gia Bạch Mã](https://hoangminh206bh-lab.github.io/DaoViet/dia-danh.html?id=vuon-quoc-gia-bach-ma) | `img/g/vuon-quoc-gia-bach-ma-1.webp` | [trang gốc](https://commons.wikimedia.org/wiki/File:Thacdoquyen.jpg) |
+| [Lăng Thoại Ngọc Hầu](https://hoangminh206bh-lab.github.io/DaoViet/dia-danh.html?id=lang-thoai-ngoc-hau) | `img/h/lang-thoai-ngoc-hau.webp` | [trang gốc](https://commons.wikimedia.org/wiki/File:Tr%C6%B0%E1%BB%9Bc_l%C4%83ng_Th%E1%BA%A1i_Ng%E1%BB%8Dc_H%E1%BA%A7u.jpg) |
+| [Nhà cổ Bình Thủy](https://hoangminh206bh-lab.github.io/DaoViet/dia-danh.html?id=nha-co-binh-thuy) | `img/h/nha-co-binh-thuy.webp` | [trang gốc](https://commons.wikimedia.org/wiki/File:Nha_co_Binh_Thuy_1.jpg) |
+
+## Giá chưa có hoặc chưa chắc
+
+Bài Đà Lạt để trống ba khoản: xe chiều về (các nơi ghi từ 290.000 đến 470.000 đồng), tiền xăng, cà phê và quà.
+
+85 địa danh còn nhãn "chưa xác minh" ở giá vé:
+
+- Đà Lạt: Dinh Bảo Đại (Dinh III), Thung lũng Tình Yêu, Bảo tàng Lâm Đồng, Thác Prenn, Thung lũng Vàng, Hồ Than Thở, Bảo tàng Trà Long Đỉnh
+- Vũng Tàu: Hồ Mây Park, Sun World Vũng Tàu Aqua Adventure
+- Hà Giang: Sông Nho Quế và Hẻm Tu Sản, Bãi đá Mặt Trăng Đồng Văn
+- Mũi Né: Bàu Trắng, Suối Tiên Mũi Né
+- Phan Thiết: Tháp Pô Sah Inư, Hải đăng Kê Gà, Dinh Vạn Thủy Tú, Chùa Núi Tà Cú
+- Hà Nội: Chùa Trấn Quốc và Hồ Tây, Nhà hát Lớn Hà Nội, Chùa Một Cột
+- Sa Pa: Đỉnh Fansipan, Thung lũng Mường Hoa, Bản Cát Cát, Thác Bạc
+- Cao Bằng: Thác Bản Giốc, Động Ngườm Ngao, Hồ Thang Hen, Núi Phja Oắc – Phja Đén
+- Mộc Châu: Thác Dải Yếm, Rừng thông Bản Áng, Cầu kính Bạch Long
+- Mai Châu: Bản Lác, Pù Luông
+- Cát Bà: Pháo đài Thần Công
+- Đà Nẵng: Bà Nà Hills và Cầu Vàng
+- Hội An: Rừng dừa Bảy Mẫu, Làng gốm Thanh Hà, Làng rau Trà Quế
+- Phong Nha – Kẻ Bàng: Hang Sơn Đoòng, Hang Én
+- Quy Nhơn: Eo Gió, Kỳ Co, Tháp Đôi, Tháp Bánh Ít, Hòn Khô
+- Phú Yên: Gành Đá Đĩa, Mũi Điện, Bãi Xép
+- Nha Trang: Hòn Mun và vịnh Nha Trang
+- Buôn Ma Thuột: Bảo tàng Thế giới Cà phê, Buôn Đôn, Biệt điện Bảo Đại, Bảo tàng Đắk Lắk, Di tích Nhà đày Buôn Ma Thuột
+- Thành phố Hồ Chí Minh: Rừng ngập mặn Cần Giờ, Landmark 81
+- Cần Thơ: Nhà cổ Bình Thủy, Vườn cò Bằng Lăng
+- Bến Tre: Cồn Phụng, Bảo tàng Bến Tre, Sân chim Vàm Hồ
+- Châu Đốc: Rừng tràm Trà Sư, Đồi Tức Dụp, Núi Sam
+- Phú Quốc: Vườn quốc gia Phú Quốc, Suối Tranh, Cáp treo Hòn Thơm
+- Tây Ninh: Núi Bà Đen, Vườn quốc gia Lò Gò – Xa Mát
+- Đồng Nai: Khu du lịch Bửu Long, Núi Chứa Chan
+- Mù Cang Chải: La Pán Tẩn
+- Huế: Vườn quốc gia Bạch Mã
+- Lý Sơn: Đảo Lý Sơn (đảo Lớn), Cổng Tò Vò
+- Côn Đảo: Hòn Bảy Cạnh
+- Sa Đéc – Đồng Tháp: Nhà cổ Huỳnh Thủy Lê, Vườn quốc gia Tràm Chim
+- Cà Mau: Mũi Cà Mau, Vườn quốc gia U Minh Hạ, Hòn Đá Bạc
+- Hà Tiên: Thạch Động, Biển Mũi Nai
+- Sóc Trăng – Bạc Liêu: Cánh đồng điện gió Bạc Liêu, Nhà Công tử Bạc Liêu
+
+## Chưa kiểm tra
+
+- Chưa thử trên điện thoại thật, mới giả lập iPhone và màn hình 390 px.
+- Chưa thử lúc EmailJS hỏng trên web thật. Đã giả lập trên máy: trang báo lỗi và hiện nút gửi bằng email.
+- Bản dịch Anh, Trung, Hàn, Nhật chưa có người bản xứ đọc lại.
+- Chưa mở xem 12 đoạn quay màn hình trong `docs/handover/media/`, và ảnh ghép `docs/handover/anh-de-duyet/previews/ContactSheet-9-Dia-Danh.png` có thể còn hình nhỏ của ảnh không rõ nguồn. Cả hai không được đưa lên web, nhưng vẫn nằm trong kho mã công khai.
+
+## Việc nhỏ
+
+- **Tag dự phòng chưa lên GitHub.** Máy dựng web không có quyền đẩy tag. Bản cũ vẫn an toàn trong lịch sử của `main`, mã `111b10f`. Muốn có tag thì chạy trên máy mình:
+
+  ```bash
+  git fetch origin
+  git tag -a backup-truoc-affiliate-20261229 111b10f -m "Bản web trước khi chuẩn bị nộp affiliate"
+  git push origin backup-truoc-affiliate-20261229
+  ```
+
+- Trang trí Tết tự hiện từ 1/1 tới rằm tháng Giêng, ngày rằm đang ghi cho năm 2027. Sang năm phải sửa trong `js/app/store.js`, dòng dưới chữ "Trang trí theo mùa".
+- `README.md` còn ghi 224 địa danh có toạ độ, số đúng hiện nay là 259.
