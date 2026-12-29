@@ -6,7 +6,7 @@ import {
 import { langStore } from "./store.js";
 import { addBaseMap, fitPins } from "./basemap.js";
 import { planCount, plansOf, routes } from "./lich-trinh.js";
-import { NGU_DOC_DUONG, clockOf } from "./gio-di.js";
+import { NGU_DOC_DUONG, clockOf, nightRegion } from "./gio-di.js";
 import { hydrateImages, icon, imgHtml, initShell, showLoadError, span, t } from "./shell.js";
 
 const DAY_COLORS = ["#b3261e", "#0f766e", "#1d4ed8", "#a15c07", "#7c3aed", "#be185d", "#3f6212", "#0e7490"];
@@ -43,7 +43,7 @@ const HOME = '<path d="M3.6 11.4 12 4.4l8.4 7M6 9.8V19h12V9.8M10 19v-5h4v5"/>';
 const clock = (min) => `${Math.floor(min / 60) % 24}:${String(min % 60).padStart(2, "0")}`;
 const at = (e) => `<time class="it-at">${clock(e.from)}</time>`;
 const range = (e) => `${clock(e.from)} – ${clock(e.to)}`;
-const goHtml = (e) => `<p class="it-go">${at(e)}${svg(GO[e.by], 19)}<span>${esc(t(`it.by.${e.by}`))}${e.min ? ` · ${esc(t("it.about", { x: span(e.min) }))}` : ""}${e.wait ? esc(t(e.by === "y" ? "it.wait.y" : "pfr".includes(e.by) ? "it.wait.f" : "it.wait.c")) : ""}</span></p>`;
+const goHtml = (e, lang) => `<p class="it-go">${at(e)}${svg(GO[e.by], 19)}<span>${esc(e.dest ? t("it.go.to", { by: t(`it.by.${e.by}`), r: nightName(e.dest, lang) }) : t(`it.by.${e.by}`))}${e.min ? ` · ${esc(t("it.about", { x: span(e.min) }))}` : ""}${e.wait ? esc(t(e.by === "y" ? "it.wait.y" : "pfr".includes(e.by) ? "it.wait.f" : "it.wait.c")) : ""}</span></p>`;
 
 /** Tên nơi ngủ: trung tâm vùng, hoặc một chỗ dọc đường */
 const nightName = (id, lang) => NGU_DOC_DUONG[id]?.n[LANG_AT[lang]] || regionName(regionById(id), lang);
@@ -57,10 +57,10 @@ const calmHtml = (e, art, text) => `<p class="it-calm">${at(e)}${svg(art, 19)}<s
 /** Một dòng trong ngày. e do clockOf xếp giờ, n là số thứ tự nơi ghé */
 function rowHtml(e, n, lang, isLast) {
   const { x } = e;
-  if (e.kind === "go") return goHtml(e);
+  if (e.kind === "go") return goHtml(e, lang);
   if (e.kind === "eat") return eatHtml(e, x.slot, x.eat[LANG_AT[lang]]);
   if (e.kind === "meal") {
-    const key = e.what === "noon" ? (e.inside ? "noon.in" : "noon") : e.what === "eve" ? "eve" : e.late ? "am.late" : e.moved ? "am.go" : "am";
+    const key = e.what === "noon" ? (e.inside ? "noon.in" : "noon") : e.what === "eve" ? "eve" : e.late ? "am.late" : e.moved ? (e.near ? "am.pack" : "am.go") : "am";
     return eatHtml(e, e.what, t(`it.auto.${key}`, { r: e.night ? nightName(e.night, lang) : "" }));
   }
   if (e.kind === "rest") return calmHtml(e, REST, `${t(`it.rest.${e.what}`)} · ${t("it.about", { x: span(e.to - e.from) })}`);
@@ -98,11 +98,19 @@ function dayHtml(day, rows, di, lang, isRoute, isLast) {
   const stops = day.filter((x) => x.id).map((x) => placeById(x.id));
   // Google Maps vẽ đường ô tô; ngày có tàu, thuyền, cáp treo, máy bay hay đi bộ đường rừng thì ghi rõ
   const offRoad = day.some((x) => "pfkryh".includes(x.by || " "));
-  const where = isRoute ? regionsOfDay(day).map((id) => regionName(regionById(id), lang)).join(" → ") : "";
+  // Sáng thức dậy ở đâu, đi qua vùng nào, tối ngủ ở đâu
+  const { before, night } = rows;
+  const moved = before !== night;
+  const ends = [nightRegion(before), nightRegion(night)];
+  const path = [before, ...regionsOfDay(day).filter((id) => !ends.includes(id)), night].filter((id, i, all) => id !== all[i - 1]);
+  const where = isRoute || moved ? path.map((id) => nightName(id, lang)).join(" → ") : "";
+  const far = rows.filter((e) => e.kind === "go" || e.kind === "home").reduce((a, e) => (e.min > (a?.min || 0) ? e : a), null);
+  const sleep = moved ? t(`it.move${isLast ? ".last" : di ? "" : ".first"}`, { a: nightName(before, lang), b: nightName(night, lang) }) : "";
+  const farText = far && (moved || far.min >= 90) ? t("it.far", { x: span(far.min), h: clock(far.from) }) : "";
   return `
     <section class="it-day" id="d${di + 1}" style="--day:${dayColor(di)};">
       <header class="it-day__head">
-        <h3 class="font-display">${esc(t("plan.day", { n: di + 1 }))}${where ? `<small>${esc(where)}</small>` : ""}<small class="it-day__total">${esc(t("it.total", { a: clock(rows[0].from), b: clock(rows.at(-1).to), m: span(minutesOf(rows, ["go", "home"])), v: span(minutesOf(rows, ["stop", "note"])) }))}</small></h3>
+        <h3 class="font-display">${esc(t("plan.day", { n: di + 1 }))}${where ? `<small>${esc(where)}</small>` : ""}<small class="it-day__total">${esc(t("it.total", { a: clock(rows[0].from), b: clock(rows.at(-1).to), m: span(minutesOf(rows, ["go", "home"])), v: span(minutesOf(rows, ["stop", "note"])) }))}</small>${sleep || farText ? `<small class="it-day__move">${esc([sleep, farText].filter(Boolean).join(LANG_AT[lang] === 2 || LANG_AT[lang] === 4 ? "" : " "))}</small>` : ""}</h3>
         ${stops.length ? `<a class="btn btn-sm no-print" href="${esc(googleMapsDirUrl(stops))}" target="_blank" rel="noreferrer">${icon("pin", 14)} ${esc(t("plan.gmaps"))}${offRoad ? ` (${esc(t("it.byroad"))})` : ""}</a>` : ""}
       </header>
       ${slots.map((s) => `<div class="it-slot"><p class="it-slot__name">${esc(t(`it.${s.slot}`))}</p><div class="it-slot__body">${s.html}</div></div>`).join("")}

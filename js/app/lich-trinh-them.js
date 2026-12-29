@@ -105,12 +105,12 @@ at @0
 c nha-tho-da-sa-pa m10`]],
 "ninh-binh": [
 [TRONG_NGAY, `
-s trang-an
+s trang-an m15
 at @0
 c hang-mua m20
 ao @1`],
 ["Rừng già và đầm nước | Old forest and wetlands | 老林与湿地 | 오래된 숲과 습지 | 古い森と湿地", `
-s van-long-ninh-binh
+s van-long-ninh-binh m35
 at @0
 c co-do-hoa-lu c35
 ao @1
@@ -118,7 +118,7 @@ ao @1
 s vuon-quoc-gia-cuc-phuong c70`]],
 "ha-long": [
 [TRONG_NGAY, `
-s hang-dau-go p30
+s hang-dau-go p40
 s vinh-ha-long p20 180
 at @0
 c dao-ti-top p30
@@ -156,7 +156,7 @@ xc c130 Quay về thành phố Cao Bằng. | Head back to Cao Bang city. | 返�
 ao @0`]],
 "moc-chau": [
 [TRONG_NGAY, `
-s doi-che-moc-chau
+s doi-che-moc-chau m10
 at @0
 c thac-dai-yem m30
 c rung-thong-ban-ang m20
@@ -404,14 +404,14 @@ s ho-lak c80
 at @3`]],
 "phan-thiet": [
 [TRONG_NGAY, `
-s thap-po-sah-inu
+s thap-po-sah-inu m15
 s bai-da-ong-dia m10
 at @0
 c dinh-van-thuy-tu m20
 c truong-duc-thanh w10
 ao @1`],
 ["Hai ngày ven biển | Two days by the sea | 海边两天 | 바닷가 이틀 | 海辺で2日", `
-s bai-da-ong-dia
+s bai-da-ong-dia m20
 at @0
 c thap-po-sah-inu m10
 o toan-canh-phan-thiet m20 60
@@ -421,7 +421,7 @@ s hai-dang-ke-ga c50
 at @2`]],
 "mui-ne": [
 [TRONG_NGAY, `
-s doi-cat-bay m15
+s doi-cat-bay m25
 at @0
 c suoi-tien-mui-ne m12
 c lang-chai-mui-ne m10
@@ -463,7 +463,7 @@ c bach-dinh m10
 c bao-tang-ba-ria-vung-tau w5
 ao @1`],
 [CA_NHA, `
-s aqua-adventure
+s aqua-adventure m20
 at @2
 c bai-sau m10
 ao @1
@@ -494,12 +494,14 @@ c vuon-co-bang-lang c50`]],
 "ben-tre": [
 [TRONG_NGAY, `
 g 6:30
+xs m25 Ra bến thuyền gần cầu Rạch Miễu. | Ride to the boat landing near Rach Mieu Bridge. | 前往沥妙大桥附近的码头。 | 락미에우 다리 근처 선착장으로 가요. | ラックミエウ橋近くの船着き場へ。
 s con-phung p15
 at @0
 c san-chim-vam-ho c80
 ao @1`],
 ["Ngủ một đêm trên cồn | A night on the river island | 在江心洲住一晚 | 강 섬에서 하룻밤 | 中州で一泊", `
 n con-tan-phong
+xs c75 Chạy lên bến thuyền sang cồn Tân Phong, khoảng 50 km. | Drive to the landing for Tan Phong Islet, about 50 km. | 前往新丰洲的码头，约50公里。 | 떤퐁섬으로 건너가는 선착장까지 약 50km. | タンフォン中州へ渡る船着き場まで約50km。
 s con-tan-phong p20
 at @2
 xo - Ngủ lại nhà vườn trên cồn. Hỏi trước chủ nhà về bữa tối, tiện thì mượn xe đạp chạy một vòng. | Stay at an orchard house on the island. Ask your host about dinner, and borrow a bicycle for a loop. | 住在江心洲的果园人家。提前和主人说好晚饭，还可以借辆自行车转一圈。 | 섬의 과수원 집에서 묵어요. 저녁은 미리 주인에게 묻고, 자전거를 빌려 한 바퀴. | 中州の果樹園の家に泊まる。夕食は前もって相談を。自転車を借りて一回りするのもいい。
@@ -668,7 +670,7 @@ at @ninh-binh.2
 xc c210 Sang Hạ Long, nhận phòng rồi ra bờ biển Bãi Cháy đi dạo. | On to Ha Long; check in, then stroll the Bai Chay seafront. | 前往下龙，办好入住后到拜斋（Bãi Cháy）海边走走。 | 하롱으로 이동해 체크인하고 바이짜이 해변을 산책해요. | ハロンへ移動。宿に荷物を置いてバイチャイの海辺を散歩。
 ao @ha-long.1
 -
-s vinh-ha-long p30 180
+s vinh-ha-long p45 180
 at @ha-long.0
 c hang-sung-sot p40
 c dao-ti-top p20
@@ -781,6 +783,8 @@ c bao-tang-chung-tich-chien-tranh w15
 c cho-ben-thanh w18
 ao @tp-ho-chi-minh.3
 -
+n tp-ho-chi-minh
+v c110
 g 6:15
 s con-phung c110
 s lang-nghe-keo-dua p15
@@ -807,11 +811,12 @@ at @ninh-binh.2
 xc c210 Sang Hạ Long, nhận phòng rồi ra bờ biển Bãi Cháy đi dạo. | On to Ha Long; check in, then stroll the Bai Chay seafront. | 前往下龙，办好入住后到拜斋（Bãi Cháy）海边走走。 | 하롱으로 이동해 체크인하고 바이짜이 해변을 산책해요. | ハロンへ移動。宿に荷物を置いてバイチャイの海辺を散歩。
 ao @ha-long.1
 -
-s vinh-ha-long p30 180
+s vinh-ha-long p45 180
 at @ha-long.0
 c hang-sung-sot p40
 c dao-ti-top p20
 -
+n ha-noi
 as @ha-long.2
 s yen-tu c60 300
 at @ha-long.3
@@ -820,7 +825,7 @@ xc c140 Từ Yên Tử về lại Hà Nội. | From Yen Tu back to Hanoi. | 从�
 "Hạ Long – Cát Bà | Ha Long – Cat Ba | 下龙湾－吉婆岛 | 하롱베이 – 깟바 | ハロン湾・カットバー",
 "Hai vịnh nằm sát nhau. Ngắm Hạ Long trước, rồi qua phà sang Cát Bà, nơi vịnh vắng hơn và có rừng để leo. | Two bays side by side. See Ha Long first, then take the ferry to Cat Ba, where the bay is quieter and there is a forest to climb. | 两个相邻的海湾。先看下龙湾，再坐渡轮去吉婆岛，那边更安静，还有山林可爬。 | 나란히 붙은 두 만. 하롱베이를 먼저 보고 페리로 깟바로 건너가면 더 한적하고 오를 숲도 있어요. | 隣り合う2つの湾。まずハロン湾、それからフェリーでカットバーへ。湾は静かで、登れる森もある。",
 `
-s hang-dau-go p30
+s hang-dau-go p40
 s vinh-ha-long p20 180
 at @ha-long.0
 c dao-ti-top p30
@@ -904,6 +909,7 @@ at @sa-pa.3`],
 "Mai Châu – Mộc Châu | Mai Chau – Moc Chau | 梅州－木州 | 마이쩌우 – 목쩌우 | マイチャウ・モクチャウ",
 "Ngủ nhà sàn một đêm trong thung lũng lúa, hôm sau lên cao nguyên chè. Vừa cho một dịp nghỉ ba ngày. | One night in a stilt house among the rice fields, then up to the tea plateau. Just right for a three-day break. | 先在稻田谷地的高脚屋住一晚，第二天上茶叶高原。正好三天小长假。 | 논이 펼쳐진 골짜기 고상가옥에서 하룻밤, 다음 날은 차밭 고원으로. 사흘 연휴에 딱 맞아요. | 田んぼの谷の高床の家で一泊、翌日は茶畑の高原へ。3連休にちょうどいい。",
 `
+b ha-noi
 xs c180 Rời Hà Nội lên hướng Hòa Bình, dừng ở đỉnh đèo Thung Khe. | Leave Hanoi through Hoa Binh and stop at the top of Thung Khe Pass. | 从河内出发，经和平省，在石溪山口停车。 | 하노이에서 호아빈 쪽으로 올라가 퉁케 고개 정상에서 쉬어 가요. | ハノイからホアビン方面へ。トゥンケー峠の頂上でひと休み。
 s deo-thung-khe
 at @mai-chau.0
@@ -917,7 +923,7 @@ at @moc-chau.0
 c doi-che-moc-chau m25
 ao @moc-chau.1
 -
-s rung-thong-ban-ang w10
+s rung-thong-ban-ang m8
 at @moc-chau.2`],
 ["hue-da-nang-hoi-an",
 "Huế – Đà Nẵng – Hội An | Hue – Da Nang – Hoi An | 顺化－岘港－会安 | 후에 – 다낭 – 호이안 | フエ・ダナン・ホイアン",
@@ -1067,7 +1073,7 @@ at @nha-trang.1`],
 "Sáng còn đi chân trần trên đồi cát, tối đã phải mặc áo khoác. Hai nơi cách nhau khoảng 160 km. | Barefoot on the dunes in the morning, in a jacket by night. The two are about 160 km apart. | 早上还光脚走在沙丘上，晚上就得穿外套。两地相距约 160 公里。 | 아침엔 맨발로 모래언덕을, 밤엔 겉옷을 입어요. 두 곳은 160km쯤 떨어져 있어요. | 朝は砂丘を裸足で、夜は上着が要る。2つの町は約160km。",
 `
 g 14:00
-c suoi-tien-mui-ne
+c suoi-tien-mui-ne m15
 c lang-chai-mui-ne m10
 ao @mui-ne.1
 -
@@ -1165,6 +1171,7 @@ c chua-go-ken m25`],
 "Một vòng miền Tây | Around the Mekong Delta | 湄公河三角洲一圈 | 메콩 델타 한 바퀴 | メコンデルタひと回り",
 "Bến Tre, Cần Thơ, Châu Đốc, Sa Đéc rồi về: chợ nổi, rừng tràm, làng hoa, bữa nào cũng có cá. | Ben Tre, Can Tho, Chau Doc, Sa Dec and home: floating markets, a cajuput forest, a flower village, and fish at every meal. | 槟椥、芹苴、朱笃、沙沥再回来：水上市场、白千层林、花村，顿顿有鱼。 | 벤째, 껀터, 쩌우독, 사덱을 돌아 집으로: 수상시장, 멜라루카 숲, 꽃 마을, 끼니마다 생선. | ベンチェ、カントー、チャウドック、サデックを回って戻る。水上市場、メラルーカの森、花の村、毎食の魚。",
 `
+xs m25 Ra bến thuyền gần cầu Rạch Miễu. | Ride to the boat landing near Rach Mieu Bridge. | 前往沥妙大桥附近的码头。 | 락미에우 다리 근처 선착장으로 가요. | ラックミエウ橋近くの船着き場へ。
 s con-phung p15
 s lang-nghe-keo-dua p15
 at @ben-tre.0

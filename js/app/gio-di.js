@@ -11,24 +11,28 @@ const NGU = {
   "sa-dec": [10.2930, 105.7560], "ca-mau": [9.1770, 105.1520], "ha-tien": [10.3830, 104.4870], "soc-trang-bac-lieu": [9.6030, 105.9800], "phu-quoc": [10.2170, 103.9590],
   "con-dao": [8.6830, 106.6070], "tay-ninh": [11.3100, 106.0980], "dong-nai": [10.9470, 106.8240], "mu-cang-chai": [21.8500, 104.0890], "ly-son": [15.3780, 109.1170],
 };
-/* Nơi ngủ dọc đường, không trùng trung tâm vùng: tọa độ và tên bằng năm thứ tiếng (Việt, Anh, Trung, Hàn, Nhật). here: ngủ ngay tại nơi đang chơi */
+/* Nơi ngủ dọc đường, không trùng trung tâm vùng: tọa độ và tên bằng năm thứ tiếng (Việt, Anh, Trung, Hàn, Nhật). r: thuộc vùng nào; here: ngủ ngay tại nơi đang chơi */
 export const NGU_DOC_DUONG = {
-  "dong-van": { at: [23.2790, 105.3620], n: ["Đồng Văn", "Dong Van", "同文", "동반", "ドンヴァン"] },
-  "meo-vac": { at: [23.1620, 105.4100], n: ["Mèo Vạc", "Meo Vac", "苗旺", "메오박", "メオヴァック"] },
-  "du-gia": { at: [22.9070, 105.2380], n: ["Du Già", "Du Gia", "游家", "주지아", "ズーザー"] },
-  "hoang-su-phi": { at: [22.7450, 104.6800], n: ["Hoàng Su Phì", "Hoang Su Phi", "黄树皮", "황수피", "ホアンスーフィー"] },
-  "bao-lac": { at: [22.9500, 105.6700], n: ["Bảo Lạc", "Bao Lac", "保乐", "바오락", "バオラック"] },
-  "ban-gioc": { at: [22.8500, 106.7100], n: ["Bản Giốc", "Ban Gioc", "板约", "반족", "バンゾック"] },
-  "du-thuyen": { here: true, at: [20.8450, 107.0900], n: ["du thuyền trên vịnh", "the cruise boat on the bay", "海湾游船", "만 위의 크루즈", "湾のクルーズ船"] },
-  "lang-co": { at: [16.2330, 108.0800], n: ["Lăng Cô", "Lang Co", "陵姑", "랑꼬", "ランコー"] },
-  "bac-lieu": { at: [9.2850, 105.7240], n: ["Bạc Liêu", "Bac Lieu", "薄辽", "박리에우", "バクリエウ"] },
-  "nam-cat-tien": { at: [11.4200, 107.4300], n: ["Nam Cát Tiên", "Nam Cat Tien", "南吉仙", "남깟띠엔", "ナムカットティエン"] },
-  "hang-en": { here: true, at: [17.4900, 106.2900], n: ["lều trong hang Én", "the camp inside Hang En", "燕洞内的营地", "항엔 동굴 안 캠프", "ハンエン洞内のテント"] },
-  "pu-luong": { at: [20.4600, 105.2300], n: ["Pù Luông", "Pu Luong", "普龙", "푸루옹", "プールオン"] },
-  "nam-can": { at: [8.7560, 104.9930], n: ["Năm Căn", "Nam Can", "南根", "남깐", "ナムカン"] },
-  "ba-lua": { here: true, at: [10.2350, 104.5700], n: ["đảo Ba Lụa", "the Ba Lua Islands", "巴鲁群岛", "바루아 군도", "バールア諸島"] },
-  "con-tan-phong": { here: true, at: [10.2900, 106.0700], n: ["cồn Tân Phong", "Tan Phong Islet", "新丰洲", "떤퐁섬", "タンフォン中州"] },
+  "dong-van": { r: "ha-giang", at: [23.2790, 105.3620], n: ["Đồng Văn", "Dong Van", "同文", "동반", "ドンヴァン"] },
+  "meo-vac": { r: "ha-giang", at: [23.1620, 105.4100], n: ["Mèo Vạc", "Meo Vac", "苗旺", "메오박", "メオヴァック"] },
+  "du-gia": { r: "ha-giang", at: [22.9070, 105.2380], n: ["Du Già", "Du Gia", "游家", "주지아", "ズーザー"] },
+  "hoang-su-phi": { r: "ha-giang", at: [22.7450, 104.6800], n: ["Hoàng Su Phì", "Hoang Su Phi", "黄树皮", "황수피", "ホアンスーフィー"] },
+  "bao-lac": { r: "cao-bang", at: [22.9500, 105.6700], n: ["Bảo Lạc", "Bao Lac", "保乐", "바오락", "バオラック"] },
+  "ban-gioc": { r: "cao-bang", at: [22.8500, 106.7100], n: ["Bản Giốc", "Ban Gioc", "板约", "반족", "バンゾック"] },
+  "du-thuyen": { r: "ha-long", here: true, at: [20.8450, 107.0900], n: ["du thuyền trên vịnh", "the cruise boat on the bay", "海湾游船", "만 위의 크루즈", "湾のクルーズ船"] },
+  "lang-co": { r: "hue", at: [16.2330, 108.0800], n: ["Lăng Cô", "Lang Co", "陵姑", "랑꼬", "ランコー"] },
+  "bac-lieu": { r: "soc-trang-bac-lieu", at: [9.2850, 105.7240], n: ["Bạc Liêu", "Bac Lieu", "薄辽", "박리에우", "バクリエウ"] },
+  "nam-cat-tien": { r: "dong-nai", at: [11.4200, 107.4300], n: ["Nam Cát Tiên", "Nam Cat Tien", "南吉仙", "남깟띠엔", "ナムカットティエン"] },
+  "hang-en": { r: "phong-nha", here: true, at: [17.4900, 106.2900], n: ["lều trong hang Én", "the camp inside Hang En", "燕洞内的营地", "항엔 동굴 안 캠프", "ハンエン洞内のテント"] },
+  "pu-luong": { r: "mai-chau", at: [20.4600, 105.2300], n: ["Pù Luông", "Pu Luong", "普龙", "푸루옹", "プールオン"] },
+  "nam-can": { r: "ca-mau", at: [8.7560, 104.9930], n: ["Năm Căn", "Nam Can", "南根", "남깐", "ナムカン"] },
+  "ba-lua": { r: "ha-tien", here: true, at: [10.2350, 104.5700], n: ["đảo Ba Lụa", "the Ba Lua Islands", "巴鲁群岛", "바루아 군도", "バールア諸島"] },
+  "con-tan-phong": { r: "ben-tre", here: true, at: [10.2900, 106.0700], n: ["cồn Tân Phong", "Tan Phong Islet", "新丰洲", "떤퐁섬", "タンフォン中州"] },
 };
+
+/** Tọa độ nơi ngủ và vùng chứa nơi đó */
+export const nightSpot = (n) => NGU[n] || NGU_DOC_DUONG[n]?.at;
+export const nightRegion = (n) => NGU_DOC_DUONG[n]?.r || n;
 
 const H = (h, m = 0) => h * 60 + m;
 const up5 = (n) => Math.ceil(n / 5) * 5;
@@ -59,6 +63,7 @@ function wayHome(last, lastLeg, home, out) {
 /**
  * Giờ giấc của cả lịch: mỗi ngày một danh sách { from, to, kind, x?, by?, min?, place?, inside? }.
  * kind: go (đi đường), stop, note, eat (có món), meal (bữa tự xếp: am | noon | eve), rest (noon | pause | free | nap | room), home
+ * Mỗi danh sách kèm before (sáng thức dậy ở đâu) và night (tối ngủ ở đâu).
  * info(id) trả về { r, d, at: [lat, lng] | null }.
  */
 export function clockOf(days, info) {
@@ -71,7 +76,6 @@ export function clockOf(days, info) {
     return id ? info(id).r : null;
   });
   nights.forEach((n, i) => { if (!n) nights[i] = nights[i - 1] || nights.find(Boolean); });
-  const spot = (n) => NGU[n] || NGU_DOC_DUONG[n]?.at;
 
   return days.map((raw, di) => {
     // Buổi tối: tới nơi, ăn tối, rồi mới dạo phố hay ngắm đèn
@@ -80,9 +84,13 @@ export function clockOf(days, info) {
     const start = raw.start || H(7);
     const isLast = di === days.length - 1;
     const night = nights[di];
-    // Sáng ngày đầu còn ở trung tâm vùng, dù tối ngủ dọc đường
+    // Sáng ngày đầu còn ở vùng của nơi ghé đầu tiên, dù tối ngủ nơi khác
     const first = day.find((x) => x.id);
-    const before = nights[di - 1] || (night in NGU_DOC_DUONG && first ? info(first.id).r : night);
+    const before = nights[di - 1] || raw.from || (first ? info(first.id).r : night);
+    // Chặng tự do cuối cùng đưa thẳng tới chỗ ngủ (trừ khi còn phải lên tàu, lên thuyền) thì ghi rõ tới đâu
+    const ride = day.findLastIndex((x) => x.note && x.by);
+    const toNight = (night !== before || !isLast) && ride >= 0
+      && day.slice(ride + 1).every((x) => !x.id || (info(x.id).r === nightRegion(night) && !"pf".includes(x.by || " "))) ? day[ride] : null;
     const onSite = NGU_DOC_DUONG[night]?.here;
     const out = [];
     let t = start;
@@ -94,12 +102,12 @@ export function clockOf(days, info) {
 
     const add = (kind, min, more = {}) => { out.push({ from: t, to: t + min, kind, ...more }); t += min; };
     const rest = (what, until) => { if (until - t >= 15) add("rest", until - t, { what }); busy = 0; };
-    const go = (x) => { const m = legMinutes(x); if (!m) return; add("go", m, { by: x.by, min: x.min, wait: m - x.min >= 20 }); busy += m; lastLeg = x; };
+    const go = (x) => { const m = legMinutes(x); if (!m) return; add("go", m, { by: x.by, min: x.min, wait: m - x.min >= 20, ...(x === toNight && { dest: night }) }); busy += m; lastLeg = x; };
     const goHome = () => {
       if (onSite) { last = null; return; }
       // Ngủ lại ngay nơi vừa tới thì không tính quãng quay về
       const oneLeg = !(night in NGU_DOC_DUONG) && day.filter((x) => x.id).length === 1 && day.filter((x) => x.by).length === 1;
-      let w = raw.home || wayHome(last, lastLeg, spot(night), oneLeg);
+      let w = raw.home || wayHome(last, lastLeg, nightSpot(night), oneLeg);
       if (night !== before && w.by === "w") w = { by: "m", min: 10 }; // còn hành lý
       add("home", legMinutes(w), { ...w, night, moved: night !== before && !out.some((e) => e.kind === "home") });
       last = null;
@@ -142,7 +150,8 @@ export function clockOf(days, info) {
     };
 
     if (!ateAm && start >= H(6) && !day.some((x) => x.eat && x.slot === "am")) {
-      add("meal", 45, { what: "am", night: before, moved: night !== before });
+      const near = legMinutes(day.find((x) => x.by) || {}) < 60;
+      add("meal", 45, { what: "am", night: before, moved: night !== before, near });
       ateAm = true;
     }
 
@@ -194,6 +203,7 @@ export function clockOf(days, info) {
       if (last && last !== "moved") goHome();
       if (!isLast) { phase = "eve"; rest("room", Math.max(H(18, 30), t + 30)); add("meal", 75, { what: "eve" }); }
     } else if (last && last !== "moved") goHome();
+    Object.assign(out, { before, night });
     if (onSite) return out;
     if (phase === "eve" || (phase === "ate" && !out.some((e, i) => e.kind === "home" && i > out.findLastIndex((y) => y.kind === "eat" || y.kind === "meal")))) add("home", 15, { by: "w", min: 10, night, late: true });
     return out;

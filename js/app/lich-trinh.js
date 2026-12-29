@@ -5,7 +5,7 @@ import { CUNG, KIEU_DI } from "./lich-trinh-them.js";
 //   s / t / c / o   = sáng, trưa, chiều, tối; theo sau là mã địa danh rồi cách đi và số phút ước chừng
 //   as / at / ac / ao = bữa ăn; năm thứ tiếng cách nhau bằng dấu |  (Việt | Anh | Trung | Hàn | Nhật)
 //   xs / xt / xc / xo = chặng chưa có trang riêng: cách đi, rồi lời gợi ý bằng năm thứ tiếng
-//   n / v / g       = nơi ngủ đêm đó (mã trong gio-di.js), đường về cuối ngày, giờ bắt đầu ngày; chỉ ghi khi khác thường
+//   n / v / g / b   = nơi ngủ đêm đó (mã trong gio-di.js), đường về cuối ngày, giờ bắt đầu ngày, nơi xuất phát ngày đầu; chỉ ghi khi khác thường
 // Giờ giấc từng ngày do gio-di.js xếp: ăn sáng, đi đường, nghỉ trưa, về chỗ ở, ăn tối.
 // Cách đi: w đi bộ, b xe đạp, m xe máy hoặc taxi, c ô tô, p thuyền, f ca nô hoặc tàu cao tốc, k cáp treo, j xe jeep, r tàu hỏa, h đi bộ đường rừng, y máy bay
 const RAW = {
@@ -76,7 +76,7 @@ c nha-tho-da-sa-pa m10
 s thung-lung-muong-hoa m30
 at Gà đồi nướng, cơm lam ở homestay bản Tả Van. | Grilled hill chicken and bamboo rice at a homestay in Ta Van village. | 塔万村民宿的烤走地鸡和竹筒饭。 | 따반 마을 홈스테이에서 토종닭 구이와 대나무통밥. | タヴァン村のホームステイで地鶏の炭火焼きと竹筒ご飯。`,
 "ninh-binh": `
-s trang-an
+s trang-an m15
 at Thịt dê núi và cơm cháy ở khu Tràng An, Trường Yên. | Mountain goat and crispy rice around Trang An and Truong Yen. | 长安、长安乡一带的山羊肉和锅巴。 | 짱안·쯔엉옌 일대에서 염소고기와 누룽지. | チャンアン周辺でヤギ肉とおこげご飯。
 c co-do-hoa-lu m20
 c chua-bai-dinh m25
@@ -88,7 +88,7 @@ at Dê tái chanh ở Tam Cốc; mùa hè có thêm ốc núi. | Goat with lime 
 c nha-tho-da-phat-diem c50
 av Gỏi cá nhệch ở Kim Sơn, gần nhà thờ Phát Diệm. | Rice-paddy eel salad in Kim Son, near Phat Diem Cathedral. | 金山的生拌鳗鱼片，就在发艳教堂附近。 | 팟지엠 성당 근처 낌선에서 넥 생선회 무침. | ファットジエム教会近く、キムソンでニェック（ウナギに似た魚）の刺身。`,
 "ha-long": `
-s vinh-ha-long p30 180
+s vinh-ha-long p45 180
 at Ăn trưa hải sản ngay trên tàu, thường có sẵn trong vé tour. | Seafood lunch on the boat, usually included in the tour. | 在船上吃海鲜午餐，一般包含在行程里。 | 배 위에서 해산물 점심, 보통 투어에 포함돼 있어요. | 船の上で海鮮ランチ。たいていツアー代に含まれる。
 c hang-sung-sot p40
 c dao-ti-top p20
@@ -113,13 +113,13 @@ g 6:30
 s phja-oac c150 240
 at Ăn trưa ở Nguyên Bình, mua thêm miến dong Phja Đén về làm quà. | Lunch in Nguyen Binh, and pick up some Phja Den canna noodles to take home. | 在元平吃午饭，顺便买些 Phja Đén 蕉芋粉丝带回家。 | 응우옌빈에서 점심, 피아덴 당면은 선물로 사 가세요. | グエンビンで昼食。ピアデン春雨をお土産に。`,
 "moc-chau": `
-s thac-dai-yem
+s thac-dai-yem m15
 s cau-kinh-bach-long m12
 at Bê chao và cá suối ở trung tâm Mộc Châu. | Flash-fried veal and stream fish in central Moc Chau. | 木州中心的炸小牛肉和溪鱼。 | 목쩌우 시내에서 송아지 튀김(베짜오)과 민물고기. | モクチャウ中心部で子牛の素揚げと川魚。
 c doi-che-moc-chau m25
 ao Xôi, cá nướng, rau cải mèo trong nhà sàn bản Áng. | Sticky rice, grilled fish and mountain greens in a stilt house in Ang village. | 在 Áng 村的吊脚楼吃糯米饭、烤鱼和高山芥菜。 | 앙 마을 고상가옥에서 찹쌀밥, 생선구이, 산갓나물. | アーン村の高床式の家でおこわ、焼き魚、からし菜。
 -
-s rung-thong-ban-ang w10
+s rung-thong-ban-ang m8
 at Sữa tươi, sữa chua, bánh sữa ở các cửa hàng nông trường dọc quốc lộ 6. | Fresh milk, yoghurt and milk cakes at farm shops along Highway 6. | 6号国道沿线农场店的鲜奶、酸奶和奶糕。 | 6번 국도변 목장 가게에서 우유, 요구르트, 우유과자. | 国道6号沿いの牧場直営店で牛乳、ヨーグルト、ミルク菓子。`,
 "mai-chau": `
 s deo-thung-khe m25
@@ -190,7 +190,7 @@ at Bê thui Cầu Mống ở Điện Bàn, nằm trên đường về. | Roast v
 c rung-dua-bay-mau c60
 ao Cơm gà xé trộn hành tây, rau răm trong phố cổ. | Shredded chicken rice with onion and herbs in the Old Town. | 古城里的手撕鸡饭，拌洋葱和香菜。 | 올드타운에서 양파와 향채를 버무린 닭고기밥. | 旧市街で、玉ねぎと香草を和えたほぐし鶏のせご飯。
 -
-s cu-lao-cham f20
+s cu-lao-cham f45
 at Hải sản và rau rừng ở Bãi Ông hoặc Bãi Làng. | Seafood and wild greens at Ong Beach or Lang Beach. | Ông 滩或 Làng 滩的海鲜和野菜。 | 옹 해변이나 랑 해변에서 해산물과 산나물. | オン浜かラン浜で海鮮と山菜。
 c lang-gom-thanh-ha f45`,
 "phong-nha": `
@@ -312,7 +312,7 @@ c hon-rom m20
 ao Lẩu thả, gỏi cá mai ở các quán đường Nguyễn Đình Chiểu. | Lau tha hotpot and raw anchovy salad on Nguyen Dinh Chieu street. | Nguyễn Đình Chiểu 街的 lẩu thả 鱼火锅和生拌小银鱼。 | 응우옌딘찌에우 거리에서 러우타와 멸치회무침. | グエンディンチエウ通りでラウター鍋と小魚の刺身和え。
 -
 g 6:00
-s lang-chai-mui-ne m10
+s lang-chai-mui-ne m20
 as Mua cá, ghẹ ngay lúc thuyền thúng vừa vào bờ rồi nhờ quán gần đó luộc. | Buy fish and crab as the basket boats land, then have a nearby stall cook them. | 趁圆箩船刚靠岸买鱼和蟹，请旁边的店代煮。 | 바구니배가 막 들어올 때 생선과 게를 사서 근처 가게에 맡겨 익혀 드세요. | かご船が着いたところで魚や蟹を買い、近くの店で茹でてもらう。
 s mui-ne w10`,
 "tp-ho-chi-minh": `
@@ -351,7 +351,7 @@ c nha-lon-long-son c35
 c xom-chai-long-son m10
 ao Hàu, cá bớp trên nhà bè Long Sơn. | Oysters and cobia on the floating houses of Long Son. | 龙山渔排上的牡蛎和军曹鱼。 | 롱선 수상 식당에서 굴과 날새기. | ロンソンの水上いかだで牡蠣とスギ。`,
 "can-tho": `
-s nha-co-binh-thuy
+s nha-co-binh-thuy m20
 at Bánh xèo miền Tây, ăn với cả rổ lá vườn. | Mekong-style sizzling pancake with a basket of garden leaves. | 湄公河式大煎饼，配一篮子园中鲜叶。 | 텃밭 잎채소 한 바구니와 먹는 메콩식 반쎄오. | かご盛りの葉野菜と食べるメコン風バインセオ。
 c thien-vien-truc-lam-phuong-nam m35
 o ben-ninh-kieu w10
@@ -363,17 +363,21 @@ as Hủ tiếu, bún riêu và cà phê gọi từ ghe, ăn luôn trên thuyền
 at m30 Trái cây tại vườn ở Phong Điền; muốn ăn cá lóc nướng trui thì đặt trước. | Fruit straight from the gardens of Phong Dien; order ahead if you want straw-grilled snakehead fish. | Phong Điền 果园现摘水果，想吃稻草烤黑鱼要提前预订。 | 퐁디엔 과수원에서 갓 딴 과일. 짚불 가물치구이는 미리 주문하세요. | フォンディエンの果樹園でもぎたての果物。ライギョのわら焼きは予約を。
 c vuon-co-bang-lang c60`,
 "ben-tre": `
+xs m25 Ra bến thuyền gần cầu Rạch Miễu. | Ride to the boat landing near Rach Mieu Bridge. | 前往沥妙大桥附近的码头。 | 락미에우 다리 근처 선착장으로 가요. | ラックミエウ橋近くの船着き場へ。
 s con-phung p15
 s lang-nghe-keo-dua p15
 at Cá tai tượng chiên xù cuốn bánh tráng, xôi chiên phồng ở cồn Phụng. | Crispy elephant ear fish rolled in rice paper and puffed sticky rice on Phung Islet. | 凤岛的脆炸象耳鱼卷米纸和炸糯米球。 | 풍섬에서 바삭한 코끼리귀 생선 쌈과 부풀린 찹쌀 튀김. | フン島でエレファントフィッシュの丸揚げと揚げおこわ。
-c bao-tang-ben-tre c35
 ao Bánh canh bột xắt nấu vịt, chuối đập nước cốt dừa ở trung tâm Bến Tre. | Hand-cut noodles with duck, and pressed grilled banana in coconut milk, in Ben Tre town. | 槟椥市中心的手切米粉鸭汤和椰浆烤香蕉。 | 벤쩨 시내에서 오리 칼국수와 코코넛밀크 바나나구이. | ベンチェ中心部で手切り麺の鴨スープと、焼きバナナのココナツミルクがけ。
 -
+xs c75 Chạy lên bến thuyền sang cồn Tân Phong, khoảng 50 km. | Drive to the landing for Tan Phong Islet, about 50 km. | 前往新丰洲的码头，约50公里。 | 떤퐁섬으로 건너가는 선착장까지 약 50km. | タンフォン中州へ渡る船着き場まで約50km。
 s con-tan-phong p20
+v c95
 at Cá lóc nướng trui, trái cây tại vườn trên cồn. | Straw-grilled snakehead fish and fruit straight from the islet gardens. | 岛上果园的稻草烤黑鱼和现摘水果。 | 섬 과수원에서 짚불 가물치구이와 갓 딴 과일. | 中州の果樹園でライギョのわら焼きともぎたての果物。
-c san-chim-vam-ho c70`,
+-
+s bao-tang-ben-tre m10
+c san-chim-vam-ho c50`,
 "chau-doc": `
-s ba-chua-xu-nui-sam
+s ba-chua-xu-nui-sam m15
 s chua-tay-an w5
 s lang-thoai-ngoc-hau w5
 at Bún cá nghệ vàng ở chợ Châu Đốc, tiện ghé dãy hàng mắm. | Turmeric fish noodles at Chau Doc market, next to the rows of fermented fish. | 朱笃市场的姜黄鱼米粉，顺便逛鱼酱摊。 | 쩌우독 시장에서 강황 생선국수, 젓갈 골목도 구경. | チャウドック市場でウコン色の魚のブン。発酵魚の売り場ものぞける。
@@ -457,7 +461,7 @@ at Cá mú, mực tươi ăn theo tour đảo hoặc khi về lại thị trấn
 -
 s vuon-quoc-gia-con-dao m10`,
 "tay-ninh": `
-s nui-ba-den k15
+s nui-ba-den m25
 at Cơm chay quanh Tòa Thánh, nhiều quán và rẻ. | Vegetarian meals around the Holy See, plentiful and cheap. | 圣座周围的素食馆，又多又便宜。 | 까오다이 성전 주변의 채식당, 많고 저렴해요. | 聖座のまわりの精進料理。店が多くて安い。
 c toa-thanh-cao-dai m25
 c chua-go-ken m15
@@ -517,6 +521,7 @@ function parse(raw, home) {
     for (const line of lines.split("\n")) {
       const [, key, text] = /^(\S+) (.+)$/.exec(line);
       if (key === "n") day.night = text;
+      else if (key === "b") day.from = text;
       else if (key === "v") day.home = byMin(text);
       else if (key === "g") day.start = text.split(":").reduce((h, m) => h * 60 + Number(m), 0);
       else day.push(parseLine(key, text, home));

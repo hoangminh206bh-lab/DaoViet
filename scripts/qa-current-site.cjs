@@ -86,6 +86,10 @@ test('Lịch trình: ngày nào cũng có ăn sáng, ăn trưa, nghỉ ngơi, gi
   // Ngày sang Ninh Bình: ăn sáng ở Hà Nội rồi mới lên xe, xe chạy khoảng 2 giờ
   const day2 = await page.locator('#d2').innerText();
   assert.match(day2, /Ăn ở Hà Nội, trả phòng rồi mới lên đường[\s\S]*Ô tô · khoảng 2 giờ[\s\S]*Tràng An[\s\S]*Nghỉ trưa[\s\S]*Tới Ninh Bình, nhận phòng/);
+  // Ngày đổi chỗ ngủ phải nói rõ sáng ở đâu, tối ngủ đâu, chặng xa đi lúc nào
+  const day3 = await page.locator('#d3').innerText();
+  assert.match(day3, /Ninh Bình → Vịnh Hạ Long[\s\S]*cộng lại 4 giờ 30 phút[\s\S]*Sáng thức dậy ở Ninh Bình, tối ngủ ở Vịnh Hạ Long\. Chặng xa nhất khoảng 3 giờ 30 phút, đi lúc 12:20/);
+  assert.match(day3, /Tam Cốc[\s\S]*Ăn trưa[\s\S]*Ô tô tới Vịnh Hạ Long/);
 });
 
 test('Đoạn tóm tắt ở thẻ địa danh không dừng giữa chừng', async (page) => {
