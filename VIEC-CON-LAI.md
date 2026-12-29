@@ -88,5 +88,6 @@ Bài Đà Lạt để trống ba khoản: xe chiều về (các nơi ghi từ 29
   git push origin backup-truoc-affiliate-20261229
   ```
 
+- **Bài kiểm tra "Tuyết và cánh hoa né chữ" thỉnh thoảng báo hỏng** trên GitHub (3 lần trong 30 lần chạy gần nhất), vì tuyết và hoa rơi ngẫu nhiên. Web vẫn đăng bình thường. Thấy dấu đỏ ở *Browser i18n QA* thì bấm vào đọc: nếu chỉ hỏng đúng bài này thì chạy lại, hỏng bài khác thì phải sửa.
 - Trang trí Tết tự hiện từ 1/1 tới rằm tháng Giêng, ngày rằm đang ghi cho năm 2027. Sang năm phải sửa trong `js/app/store.js`, dòng dưới chữ "Trang trí theo mùa".
 - `README.md` còn ghi 224 địa danh có toạ độ, số đúng hiện nay là 259.

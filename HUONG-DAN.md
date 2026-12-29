@@ -231,7 +231,7 @@ git merge sua-gia-da-lat
 git push origin main
 ```
 
-Chờ khoảng 2–4 phút, xem tab **Actions** trên GitHub. Dòng *Deploy Dạo Việt to GitHub Pages* có dấu xanh là web đã đổi. Mở <https://hoangminh206bh-lab.github.io/DaoViet/> và tải lại bằng `Ctrl + Shift + R`. Dấu đỏ thì web vẫn giữ bản cũ, bấm vào dòng đó để đọc lỗi.
+Chờ khoảng 2–4 phút, xem tab **Actions** trên GitHub. Dòng *Deploy Dạo Việt to GitHub Pages* có dấu xanh là web đã đổi. Mở <https://hoangminh206bh-lab.github.io/DaoViet/> và tải lại bằng `Ctrl + Shift + R`. Dấu đỏ thì web vẫn giữ bản cũ, bấm vào dòng đó để đọc lỗi. Dòng *Browser i18n QA* là bộ kiểm tra, chạy riêng: đỏ thì web vẫn đổi, nhưng cần đọc xem hỏng gì.
 
 Không dùng `git push --force`.
 
