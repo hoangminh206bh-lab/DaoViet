@@ -706,7 +706,7 @@ html.reduce-motion .journey__dots { display: none; }
 .region-row__name {
   font-family: var(--font-display); font-weight: 300;
   font-size: clamp(1.65rem, 3.6vw, 2.75rem); line-height: 1.05;
-  transition: transform .45s var(--ease), color .25s;
+  transition: transform .25s var(--ease), color .1s;
 }
 .region-row:hover .region-row__name { transform: translateX(12px); color: var(--seal); }
 .region-row__tag {
@@ -723,8 +723,9 @@ html.reduce-motion .journey__dots { display: none; }
 }
 .region-preview__frame img {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-  transition: opacity .5s var(--ease), transform .7s var(--ease);
+  animation: preview-in .25s var(--ease);
 }
+@keyframes preview-in { from { opacity: 0; } }
 
 /* ---------- HOME: Tools Strip ---------- */
 .tool-row {
@@ -1696,7 +1697,7 @@ body.is-themed {
 .bento-card { background: var(--c-deep); }
 .bento-card__title { color: var(--c-pop); }
 .bento-card__num { background: var(--c-pop); color: var(--c-deep); -webkit-backdrop-filter: none; backdrop-filter: none; font-style: normal; }
-.region-row { padding-inline: 16px; border-radius: 8px; transition: background-color .25s, color .25s; }
+.region-row { padding-inline: 16px; border-radius: 8px; transition: background-color .1s, color .1s; }
 .region-row::before {
   content: ""; align-self: center; width: 16px; height: 16px; border-radius: 50%; flex-shrink: 0;
   background: linear-gradient(90deg, var(--c-deep) 50%, var(--c-pop) 50%);

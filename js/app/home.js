@@ -53,6 +53,8 @@ function monthPicks(month) {
 
 // Ảnh vùng Đà Lạt đã mở đầu trang chủ, nên chặng Đà Lạt trong hành trình dùng cảnh khác
 const JOURNEY_PHOTO = { "da-lat": "tuyenlam" };
+const rowThumbs = new Map();  // giữ ảnh nhỏ của mục lục vùng trong bộ nhớ
+let rowWatch = null;
 // Ảnh đại diện vùng đang chụp lúc công trình quây giàn giáo thì dùng ảnh khác cho thẻ này
 const MONTH_PHOTO = { "tp-ho-chi-minh": "buu-dien-trung-tam-sai-gon" };
 
@@ -278,12 +280,8 @@ function renderHome() {
             </div>`).join("")}
         </div>
         <aside class="region-preview" aria-hidden="true">
-          <div class="region-preview__frame" id="r-preview-frame">
-            <img id="r-preview-img" src="${esc(regionHero(REGIONS[0]))}" alt="" style="${focusStyle(regionHero(REGIONS[0]))}">
-          </div>
-          <p id="r-preview-cap" class="text-mute" style="margin-top:10px;font-size:.86rem;">
-            ${esc(regionName(REGIONS[0], lang))} — ${esc(regionBest(REGIONS[0], lang))}
-          </p>
+          <div class="region-preview__frame" id="r-preview-frame"></div>
+          <p id="r-preview-cap" class="text-mute" style="margin-top:10px;font-size:.86rem;"></p>
         </aside>
       </div>
     </section>
@@ -323,7 +321,9 @@ function renderHome() {
     return img;
   };
   const loadRest = () => slideImgs.reduce((wait, _, i) => wait.then(() => loadSlide(i)?.decode().catch(() => {})), Promise.resolve());
-  loadSlide(activeHero).decode().catch(() => {}).then(() => setTimeout(loadRest, 400));
+  const first = loadSlide(activeHero).decode().catch(() => {});
+  // Điện thoại chỉ tải ảnh lớn của cảnh khách chọn (ảnh nhỏ đã nằm sẵn phía sau), đỡ hơn 2 MB lúc mới mở trang
+  if (matchMedia("(min-width: 768px)").matches) first.then(() => setTimeout(loadRest, 400));
 
   // Wire Hero Orbital Switcher
   const setHeroScene = (idx) => {
@@ -352,19 +352,45 @@ function renderHome() {
   centerOrbital(false);
 
   // Wire Region Index Hover Preview
-  const prevImg = document.getElementById("r-preview-img");
+  // Rê nhanh tới đâu thì ảnh nhỏ của đúng nơi đó hiện ngay tới đấy; chuột dừng một nhịp mới tải ảnh nét chồng lên.
+  // Không đổi src trên một thẻ img chung: lúc ảnh mới đang tải, trình duyệt vẫn giữ ảnh của nơi trước.
+  const prevFrame = document.getElementById("r-preview-frame");
   const prevCap = document.getElementById("r-preview-cap");
+  let previewAt = "", settle = 0;
+  const showPreview = (id, sharp = true) => {
+    if (id === previewAt && prevFrame.firstChild) return; // đang có ảnh nét của đúng nơi này
+    previewAt = id;
+    const r = regionById(id), src = regionHero(r);
+    prevFrame.replaceChildren();
+    prevFrame.style.background = `${r.theme[0]} url("${thumb(r.hero)}") ${Math.round(photoFocus(src) * 100)}% 50% / cover no-repeat`;
+    prevCap.textContent = `${regionName(r, lang)} — ${regionBest(r, lang)}`;
+    clearTimeout(settle);
+    if (sharp) settle = setTimeout(() => {
+      const img = new Image();
+      img.alt = "";
+      img.style.cssText = focusStyle(src);
+      img.src = src;
+      img.decode().then(() => { if (previewAt === id) prevFrame.replaceChildren(img); }).catch(() => {});
+    }, 160);
+  };
+  showPreview(REGIONS[0].id, false);
   document.querySelectorAll("[data-preview-r]").forEach((a) => {
-    const showPreview = () => {
-      const r = regionById(a.dataset.previewR);
-      if (!r || !prevImg) return;
-      const src = regionHero(r);
-      if (src) { prevImg.src = src; prevImg.style.objectPosition = `${photoFocus(src) * 100}% 50%`; }
-      if (prevCap) prevCap.textContent = `${regionName(r, lang)} — ${regionBest(r, lang)}`;
-    };
-    a.addEventListener("mouseenter", showPreview);
-    a.addEventListener("focus", showPreview);
+    a.addEventListener("mouseenter", () => showPreview(a.dataset.previewR));
+    a.addEventListener("focus", () => showPreview(a.dataset.previewR));
   });
+
+  // Hàng nào sắp vào màn hình thì tải sẵn ảnh nhỏ của vùng đó, dùng chung cho khung ảnh trên laptop và ô mở ra trên điện thoại
+  rowWatch?.disconnect();
+  rowWatch = navigator.connection?.saveData ? null : new IntersectionObserver((entries) => entries.forEach((en) => {
+    if (!en.isIntersecting) return;
+    rowWatch.unobserve(en.target);
+    const { hero: id } = regionById(en.target.querySelector("[data-preview-r]").dataset.previewR);
+    if (rowThumbs.has(id)) return;
+    const img = new Image();
+    img.src = thumb(id);
+    rowThumbs.set(id, img);
+  }), { rootMargin: "500px 0px" });
+  document.querySelectorAll(".region-item").forEach((li) => rowWatch?.observe(li));
 
   // Mục lục trên điện thoại: chạm tên vùng thì ảnh mở ra ngay bên dưới, mỗi lần một vùng
   const openBtns = [...document.querySelectorAll("[data-open-r]")];

@@ -271,8 +271,12 @@ export function openLightbox(src, caption = "") {
     lbEl.addEventListener("click", (e) => { if (e.target === lbEl) closeLightbox(); });
     lbEl.addEventListener("close", () => { lbEl.classList.remove("is-open"); document.body.style.overflow = ""; });
   }
-  lbEl.querySelector(".lightbox__img").src = src;
-  lbEl.querySelector(".lightbox__img").alt = caption;
+  // Thẻ ảnh mới mỗi lần mở: đổi src trên thẻ cũ thì ảnh trước còn hiện tới khi ảnh sau tải xong
+  const img = new Image();
+  img.className = "lightbox__img";
+  img.alt = caption;
+  img.src = src;
+  lbEl.querySelector(".lightbox__img").replaceWith(img);
   lbEl.querySelector(".lightbox__close").setAttribute("aria-label", t("close"));
   lbEl.querySelector(".lightbox__cap").textContent = caption;
   lbEl.setAttribute("aria-label", caption || t("lightbox.open"));

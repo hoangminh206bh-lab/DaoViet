@@ -142,6 +142,31 @@ test('Lịch trình trên laptop: tới từ liên kết có sẵn vùng thì th
   assert.equal(await page.locator('.it-pick__chips').isVisible(), true);
 }, { viewport: { width: 1366, height: 768 } });
 
+test('Mục lục vùng: rê chuột nhanh lúc mạng chậm thì ảnh vẫn là của đúng nơi đang chỉ', async (page) => {
+  await page.route('**/img/h/**', async (route) => { await new Promise((done) => setTimeout(done, 900)); await route.continue().catch(() => {}); });
+  await open(page, 'index.html', '#r-preview-frame');
+  await page.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; document.querySelector('.region-index').scrollIntoView(); });
+  await page.waitForTimeout(1200);
+  const rows = await page.evaluate(() => [...document.querySelectorAll('[data-preview-r]')].map((a) => [a.dataset.previewR, a.getBoundingClientRect()])
+    .filter(([, q]) => q.top > 90 && q.bottom < innerHeight).map(([id, q]) => [id, q.left + 200, q.top + q.height / 2]));
+  assert.ok(rows.length >= 3);
+  const heroes = await page.evaluate(async () => Object.fromEntries((await (await fetch('./data/regions.json')).json()).map((r) => [r.id, r.hero])));
+  for (const [id, x, y] of [...rows, ...rows.toReversed()]) {
+    await page.mouse.move(x, y);
+    const now = await page.evaluate(() => { const f = document.getElementById('r-preview-frame'); return [f.style.background, ...[...f.querySelectorAll('img')].map((i) => i.src)]; });
+    assert.ok(now.every((s) => s.includes(`/${heroes[id]}.webp`)), `${id}: ${now}`);
+  }
+  await page.waitForSelector('#r-preview-frame img');
+}, { viewport: { width: 1366, height: 768 } });
+
+test('Gửi link lên Zalo, Facebook có tên, mô tả và ảnh xem trước', async (page) => {
+  for (const name of ['index', 'kham-pha', 'ban-do', 'chuyen-di', 'dia-danh', 'vung-dat', 'yeu-thich', 'lienhe', 'ghi-cong']) {
+    const html = await (await page.request.get(new URL(`${name}.html`, BASE).href)).text();
+    for (const tag of ['og:title', 'og:description', 'og:image']) assert.match(html, new RegExp(`property="${tag}" content="[^"]{8,}"`), `${name}: ${tag}`);
+  }
+  assert.equal((await page.request.get(new URL('images/brand/chia-se.jpg', BASE).href)).status(), 200);
+});
+
 test('Bản đồ trên điện thoại: nút phóng to và định vị không đè lên cụm ghim hay tên vùng', async (page) => {
   await open(page, 'ban-do.html', '.map-bubble');
   await page.waitForTimeout(600);
