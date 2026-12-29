@@ -7,7 +7,7 @@ import { langStore } from "./store.js";
 import { addBaseMap, fitPins } from "./basemap.js";
 import { planCount, plansOf, routes } from "./lich-trinh.js";
 import { NGU_DOC_DUONG, clockOf, nightRegion } from "./gio-di.js";
-import { dishesFor, seasonOf } from "./mon-an.js";
+import { dishesFor, giftsOf, seasonOf } from "./mon-an.js";
 import { hydrateImages, icon, imgHtml, initShell, showLoadError, span, t } from "./shell.js";
 
 const DAY_COLORS = ["#b3261e", "#0f766e", "#1d4ed8", "#a15c07", "#7c3aed", "#be185d", "#3f6212", "#0e7490"];
@@ -52,14 +52,26 @@ const placeInfo = (id) => { const p = placeById(id); return { r: p.r, d: p.d, at
 
 const placeUrl = (id) => `./dia-danh.html?id=${encodeURIComponent(id)}`;
 
-/** Bữa ăn: giờ và lời nhắc ở dòng đầu, món gợi ý và đặc sản của vùng ở các dòng dưới */
+const dishName = (d, lang) => { const season = seasonOf(d, lang); return `${d[LANG_AT[lang]]}${season ? ` (${season})` : ""}`; };
+/** Quà mang về: lịch một vùng thì mỗi món một dòng kèm câu tả, lịch nhiều vùng thì mỗi vùng một dòng */
+function giftsHtml(ids, lang) {
+  const seen = new Set();
+  const fresh = (d) => !seen.has(d) && seen.add(d);
+  const rows = ids.length === 1
+    ? giftsOf(ids[0]).map((d) => [dishName(d, lang), d.about?.[LANG_AT[lang]]])
+    : ids.map((id) => [regionName(regionById(id), lang), giftsOf(id).filter(fresh).map((d) => dishName(d, lang)).join(", ")]).filter(([, x]) => x);
+  if (!rows.length) return "";
+  return `<h3 class="font-display">${esc(t("it.gifts"))}</h3><ul>${rows.map(([name, x]) => `<li><b>${esc(name)}</b>${x ? `: ${esc(x)}` : ""}</li>`).join("")}</ul>`;
+}
+
+/** Bữa ăn: giờ và lời nhắc ở dòng đầu, món gợi ý và món thử thêm ở các dòng dưới */
 function eatHtml(e, slot, { text = "", dish = "" }, tip, lang) {
   const names = tip ? tip.dishes.map((d) => {
     const season = seasonOf(d, lang), about = tip.fresh.includes(d) && d.about[LANG_AT[lang]];
     const chip = `<span class="it-chip">${esc(d[LANG_AT[lang]])}${season ? ` <small>(${esc(season)})</small>` : ""}</span>`;
     return about ? `<span class="it-known">${chip} ${esc(about)}</span>` : chip;
   }).join(" ") : "";
-  const label = tip && (tip.kind === "ds" ? t("it.tip.ds", { r: regionName(regionById(tip.r), lang) }) : t(`it.tip.${tip.kind}`));
+  const label = tip && t(`it.tip.${tip.kind}`);
   return `<div class="it-eat">${svg(EAT, 24)}<div>
     <p>${at(e)} <strong>${esc(text ? t(`it.eat.${slot}`) : t(`it.eat.${slot}`).replace(/[.：:]$/, ""))}</strong>${text ? ` ${esc(text)}` : ""}</p>
     ${dish ? `<p class="it-dish"><b>${esc(t("it.tip.dish"))}</b> ${esc(dish)}</p>` : ""}
@@ -311,10 +323,10 @@ function render() {
           <div class="deep-panel on-dark">
             <h3 class="font-display">${esc(t("it.through"))}</h3>
             <ul class="it-legs">${legsOf(route).map((x) => `<li><a href="#d${x.from}">${esc(t("plan.day", { n: x.from === x.to ? x.from : `${x.from}–${x.to}` }))}</a><span><a href="${regionUrl(x.id)}" data-it-region="${x.id}">${esc(regionName(regionById(x.id), lang))}</a>${esc(t("best"))}: ${esc(regionBest(regionById(x.id), lang))}</span></li>`).join("")}</ul>
+            ${giftsHtml([...new Set(legsOf(route).map((x) => x.id))], lang)}
           </div>` : `
           <div class="deep-panel on-dark">
-            <h3 class="font-display">${esc(t("it.dishes"))}</h3>
-            <p>${esc(tr.food)}</p>
+            ${giftsHtml([r.id], lang) || `<h3 class="font-display">${esc(t("it.dishes"))}</h3><p>${esc(tr.food)}</p>`}
             ${tr.tips?.length ? `<h3 class="font-display">${esc(t("tips"))}</h3><ul>${tr.tips.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
           </div>`}
           ${more.length ? `<div class="it-more no-print"><h3 class="font-display">${esc(t("it.more"))}</h3><div>${more.map((p) => `<a class="chip" href="${placeUrl(p.id)}">${esc(placeName(p, lang))}</a>`).join("")}</div></div>` : ""}

@@ -233,7 +233,7 @@ cua-mat-trang | Cua mặt trăng | Moon crab | 月亮蟹 | 달무늬 게 | 月�
 men-men | ngô xay đồ hai lần cho tơi, người Mông ăn thay cơm | ground corn steamed twice, eaten by the Hmong instead of rice | 玉米磨碎蒸两遍，苗族人当米饭吃 | 간 옥수수를 두 번 쪄서 몽족이 밥 대신 먹어요 | 挽いたトウモロコシを二度蒸し、モン族がご飯代わりに食べる
 thang-co | thịt và lòng ngựa hoặc bò, hầm lâu với thảo quả | horse or beef, meat and offal, simmered with black cardamom | 马肉或牛肉连同内脏，加草果慢炖 | 말고기나 소고기와 내장을 초과와 함께 푹 끓여요 | 馬か牛の肉と内臓を、香辛料の草果と煮込む
 con-sui | phở hoặc mì trộn sốt sệt, thịt bò, khoai chiên giòn | noodles in thick sauce with beef and crisp fried potato | 河粉或面拌浓汁，加牛肉和炸薯丝 | 걸쭉한 소스에 비빈 면에 소고기와 감자튀김을 올려요 | とろみのあるたれの麺に、牛肉と揚げ芋をのせる
-oc-nui | ốc sống trên núi đá vôi, hấp sả, chấm mắm gừng | snails from the limestone hills, steamed with lemongrass | 生活在石灰岩山上的螺，加香茅蒸 | 석회암 산에 사는 달팽이, 레몬그라스로 쪄요 | 石灰岩の山にすむ巻き貝、レモングラスで蒸す
+oc-nui | sống trên núi đá vôi, hấp sả, chấm mắm gừng | snails from the limestone hills, steamed with lemongrass | 生活在石灰岩山上的螺，加香茅蒸 | 석회암 산에 사는 달팽이, 레몬그라스로 쪄요 | 石灰岩の山にすむ巻き貝、レモングラスで蒸す
 nem-yen-mac | thịt lợn nạc trộn bì, gói lá cho lên men chua | lean pork and shredded skin, wrapped in leaves to ferment | 瘦猪肉拌猪皮丝，用叶子包着发酵 | 돼지고기와 껍질을 잎에 싸서 새콤하게 삭혀요 | 豚肉と皮の細切りを葉で包み、発酵させたもの
 ngan | con giống ngao nhưng to hơn, nướng với mỡ hành | like a clam but bigger, grilled with scallion oil | 像蛤蜊但个头更大，配葱油烤 | 바지락보다 큰 조개, 파기름을 올려 구워요 | アサリに似た大きめの貝、ネギ油で焼く
 sa-sung | con giun biển sống dưới cát, phơi khô rồi rang giòn | a sea worm from the sand, dried and roasted until crisp | 生活在沙里的海虫，晒干后炒脆 | 모래 속에 사는 갯지렁이를 말려 바삭하게 볶아요 | 砂の中にすむ海の虫を干して、カリッと炒る
@@ -360,21 +360,22 @@ const VUNG = {
   "ban-gioc": ["xoi mi-trung banh-chuoi"], "nam-cat-tien": ["mi-trung banh-mi hu-tieu"],
 };
 const MANG_THEO = "banh-mi xoi trai-cay";
-/* Đồ uống, trái cây, quà mang về: ngon nhưng không thay được một bữa */
-const QUA = new Set(`com-vong ca-phe-trung mat-ong-bac-ha che-shan ruou-tao-meo ruou-kim-son sua-chua-tc hat-de mien-dong sua-chua man-hau ruou-can
-mam-cat-hai me-xung che-hue kho-me cha-bo che-bap khoai-deo nem-cho-huyen it-la-gai bau-da yen-sao atiso dau-tay sua-dau ca-phe-bmt bo-dak-lak thanh-long
-mam-phan-thiet ca-phe-sua-da che bong-lan tet-la-cam keo-dua my-long son-doc mam-chau-doc bo-thot-not duong-thot-not nem-lai-vung quyt-hong phong-tom
-mat-ong-tram tom-kho ba-khia lap-vung-thom banh-pia nhan-bac-lieu nem-buoi ruou-sim tieu-phu-quoc mam-phu-quoc mam-hau mut-hat-bang phoi-suong muoi-tom mang-cau
-buoi long-khanh com-tu-le toi-ly-son nem-yen-mac`.split(/\s+/).map((id) => MON.get(id)));
+/* Quà mang về: không xếp vào bữa ăn, gom ở khung "Mua về làm quà" bên cạnh lịch */
+const QUA = new Set(`com-vong mat-ong-bac-ha che-shan ruou-tao-meo nem-yen-mac ruou-kim-son hat-de mien-dong man-hau mam-cat-hai me-xung kho-me cha-bo
+khoai-deo nem-cho-huyen it-la-gai bau-da yen-sao atiso dau-tay ca-phe-bmt bo-dak-lak thanh-long mam-phan-thiet bong-lan tet-la-cam keo-dua my-long son-doc
+mam-chau-doc bo-thot-not duong-thot-not nem-lai-vung quyt-hong phong-tom mat-ong-tram tom-kho ba-khia lap-vung-thom banh-pia nhan-bac-lieu ruou-sim
+tieu-phu-quoc mam-phu-quoc mam-hau mut-hat-bang muoi-tom mang-cau buoi long-khanh com-tu-le toi-ly-son`.split(/\s+/).map((id) => MON.get(id)));
+/* Đồ uống, món vặt: thử thêm thì được, không thay được một bữa */
+const VAT = new Set("ca-phe-trung sua-chua-tc sua-chua ruou-can che-hue che-bap sua-dau ca-phe-sua-da che phoi-suong nem-buoi".split(" ").map((id) => MON.get(id)));
 
 const list = (ids) => ids.split(" ").map((id) => MON.get(id));
 /* Tên ngắn để nhận ra món đã có sẵn trong câu, ví dụ "Dê tái chanh" cũng là thịt dê */
-Object.entries({ "de-nui": "dê ", "cha-muc": "chả mực", "cua-ca-mau": "cua ", "ca-trich": "cá trích", "ga-com-lam": "gà nướng", "ga-muoi-cheo": "gà nướng", "ca-phe-bmt": "cà phê", "nhum": "nhum" })
+Object.entries({ "de-nui": "dê ", "cha-muc": "chả mực", "cua-ca-mau": "cua ", "ca-trich": "cá trích", "ga-com-lam": "gà nướng", "ga-muoi-cheo": "gà nướng", "ca-phe-bmt": "cà phê", "nhum": "nhum", "nem-cai-rang": "nem nướng", "nem-ninh-hoa": "nem nướng" })
   .forEach(([id, key]) => { MON.get(id).key = key; });
 const said = (text, dish) => text.includes(dish.key || dish[0].toLowerCase());
 
 /**
- * Gợi ý cho từng bữa của cả lịch. Trả về Map: dòng bữa ăn → { kind: am | ds | bring, r?, dishes: [tên năm thứ tiếng], fresh: [món cần kèm câu tả] }.
+ * Gợi ý cho từng bữa của cả lịch. Trả về Map: dòng bữa ăn → { kind: am (gợi ý món) | more (thử thêm) | bring (mang theo), dishes: [tên năm thứ tiếng], fresh: [món cần kèm câu tả] }.
  */
 export function dishesFor(clocks, regionOf) {
   const tips = new Map();
@@ -404,23 +405,32 @@ export function dishesFor(clocks, regionOf) {
     if (!wait.has(r)) wait.set(r, []);
     wait.get(r).push(e);
   }));
-  // Mỗi bữa hai đặc sản: ưu tiên món chưa nhắc lần nào trong cả lịch, và không lặp lại trong cùng một ngày
+  // Món thử thêm: mỗi món chỉ nhắc một lần trong cả lịch, hết món thì bữa đó thôi không nhắc nữa.
+  // Bữa chưa có món nào chọn sẵn được xếp trước và luôn có gợi ý.
+  const early = [...tips.values()].flatMap((tip) => tip.dishes.map((d) => d[0].toLowerCase())).join(" | ");
+  const used = new Set(); // hai vùng gần nhau có thể chung món
   wait.forEach((meals, r) => {
-    const all = list(VUNG[r][1]);
-    const shown = new Map(all.map((d) => [d, said(written, d) ? 1 : 0]));
-    meals.forEach((e) => {
+    const all = list(VUNG[r][1]).filter((d) => !QUA.has(d));
+    const left = all.filter((d) => !said(written, d) && !said(early, d) && !used.has(d));
+    const take = (e, pick) => {
+      if (!pick) return;
+      left.splice(left.indexOf(pick), 1);
+      used.add(pick);
+      if (tips.get(e)) tips.get(e).dishes.push(pick);
+      else tips.set(e, { kind: e.kind === "eat" ? "more" : "am", dishes: [pick] });
+    };
+    const bare = meals.filter((e) => e.kind === "meal"), rest = meals.filter((e) => e.kind === "eat");
+    bare.forEach((e) => take(e, left.find((d) => !VAT.has(d))));
+    rest.forEach((e) => take(e, left[0]));
+    [...bare, ...rest].forEach((e) => { if (tips.get(e)) take(e, left[0]); });
+    // Hết món mới thì bữa còn trống nhắc lại món của vùng, tránh món đã có trong ngày
+    bare.filter((e) => !tips.get(e)).forEach((e) => {
       const rows = clocks.find((day) => day.includes(e));
       const today = rows.flatMap((x) => [x.kind === "eat" ? x.x.eat[0].toLowerCase() : "", ...(tips.get(x)?.dishes || []).map((d) => d[0].toLowerCase())]).join(" | ");
-      // Bữa chưa có món nào chọn trước thì gợi ý món ăn no, không gợi ý trà, rượu hay quà
-      const able = all.filter((d) => e.kind === "eat" || !QUA.has(d));
-      const fresh = able.filter((d) => !said(today, d));
-      const fit = fresh.length || e.kind === "eat" ? fresh : able;
-      const order = fit.map((d, n) => [d, shown.get(d), n]).sort((a, b) => a[1] - b[1] || a[2] - b[2]).map(([d]) => d);
-      // Món ăn đứng trước, trà rượu hay quà mang về đứng sau
-      const first = order.find((d) => !QUA.has(d));
-      const dishes = (first ? [first, ...order.filter((d) => d !== first)] : order).slice(0, 2);
-      dishes.forEach((d) => shown.set(d, shown.get(d) + 1));
-      if (dishes.length) tips.set(e, { kind: "ds", r, dishes });
+      const meal = [...all, ...list(VUNG[r][0])].filter((d) => !VAT.has(d));
+      const offered = [...tips.values()].flatMap((tip) => tip.dishes);
+      const pool = [meal.filter((d) => !said(today, d) && !offered.includes(d)), meal.filter((d) => !said(today, d)), meal].find((x) => x.length);
+      tips.set(e, { kind: "am", dishes: pool.slice(0, 2) });
     });
   });
   // Câu tả chỉ hiện ở lần đầu món đó được gợi ý
@@ -433,3 +443,6 @@ export function dishesFor(clocks, regionOf) {
   });
   return tips;
 }
+
+/** Quà nên mua ở một vùng. */
+export const giftsOf = (regionId) => list(VUNG[regionId][1]).filter((d) => QUA.has(d));

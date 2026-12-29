@@ -3,6 +3,7 @@
 // Nhìn gần (từ mức 10): nền đường phố có tên đường, hồ, phường bằng tiếng Việt.
 import { REGIONS, esc, regionById, regionName } from "./data.js";
 import { t } from "./shell.js";
+import { DAO, LANG_GIENG, VIET_NAM } from "./bien-gioi.js";
 
 const ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services";
 const STREET_FROM = 10;
@@ -41,6 +42,31 @@ function cull(layer, showRegions) {
     el.style.visibility = hit ? "hidden" : "";
     if (!hit) placed.push(b);
   });
+}
+
+/** Tô nổi Việt Nam: đất liền và các đảo màu vàng nắng có viền xanh đậm, các nước quanh đó phủ mờ. Tới mức có nền đường phố thì cất đi. */
+function highlight(map) {
+  const L = window.L;
+  const pane = map.createPane("nuoc");
+  pane.style.zIndex = 220;
+  pane.style.pointerEvents = "none";
+  const base = { renderer: L.svg({ pane: "nuoc", padding: .4 }), pane: "nuoc", interactive: false };
+  const land = L.polygon(VIET_NAM, { ...base, color: "#0f4a3a", weight: 1.8, fillColor: "#ffc233", fillOpacity: .52, lineJoin: "round" });
+  const layer = L.layerGroup([
+    L.polygon(LANG_GIENG, { ...base, stroke: false, fillColor: "#ece7da", fillOpacity: .8 }),
+    L.polygon(VIET_NAM, { ...base, color: "#fffdf5", weight: 6, opacity: .75, fill: false, lineJoin: "round" }),
+    land,
+    ...DAO.map((at) => L.circleMarker(at, { ...base, radius: 2.6, color: "#0f4a3a", weight: 1.3, fillColor: "#ffc233", fillOpacity: 1 })),
+  ]);
+  // Càng phóng gần thì càng nhạt, vì lúc đó cả khung đã là Việt Nam
+  const sync = () => {
+    const z = map.getZoom();
+    if (z >= STREET_FROM) { layer.remove(); return; }
+    layer.addTo(map);
+    land.setStyle({ fillOpacity: z <= 6 ? .52 : z === 7 ? .36 : .24 });
+  };
+  map.on("zoomend", sync);
+  map.whenReady(sync);
 }
 
 /* Hình vẽ trên biển, chỉ thấy khi nhìn xa; đặt tránh nhãn Hoàng Sa, Trường Sa và tên vùng. [vĩ độ, kinh độ, hình] */
@@ -112,6 +138,8 @@ export function addBaseMap(map, lang, { regionsFrom = 0 } = {}) {
     attribution: "HERE, Garmin, © OpenStreetMap", minZoom: STREET_FROM, maxNativeZoom: 17, maxZoom: 17,
     bounds: STREET_BOUNDS, className: "map-street",
   }).addTo(map);
+
+  highlight(map);
 
   const s = SOVEREIGNTY[lang] || SOVEREIGNTY.vi;
   const labels = L.layerGroup();

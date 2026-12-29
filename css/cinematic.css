@@ -1054,6 +1054,8 @@ html[lang="ko"] body { word-break: keep-all; overflow-wrap: break-word; }
 /* Nền địa hình vốn xám: thêm chút nắng cho đất liền, biển vẫn xanh */
 .map-terrain { filter: sepia(.24) saturate(1.5) hue-rotate(12deg); }
 .map-street { filter: saturate(.6) brightness(1.06); }
+/* Lớp tô nổi Việt Nam nằm trong khung rộng 0 của Leaflet, nên bỏ giới hạn chiều rộng chung của svg */
+.leaflet-nuoc-pane svg { max-width: none !important; max-height: none !important; }
 .map-bubble { display: grid; place-items: center; cursor: pointer; }
 .map-bubble__n {
   display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%;
@@ -1883,12 +1885,12 @@ body.is-themed {
 .it-stop__text > p { margin-top: 5px; font-size: .94rem; line-height: 1.55; color: var(--ink-2); }
 .it-stop__text > .it-stop__time { margin: 0 0 3px; font-size: .86rem; color: var(--mute); }
 .it-stop--note { display: block; padding: 12px 16px; border-radius: 10px; background: var(--c-soft); }
-.it-eat { display: flex; gap: 12px; padding: 12px 16px; border-radius: 10px; background: color-mix(in srgb, var(--c-pop) 20%, var(--paper-card)); line-height: 1.55; }
-.it-eat svg { flex-shrink: 0; margin-top: 1px; color: #a3480f; }
+.it-eat { display: flex; gap: 12px; padding: 12px 16px; border-radius: 10px; background: color-mix(in srgb, var(--c-pop) 8%, var(--paper-card)); border: 1px solid color-mix(in srgb, var(--c-pop) 26%, var(--paper-card)); line-height: 1.55; }
+.it-eat svg { flex-shrink: 0; margin-top: 1px; color: #9a7440; }
 .it-dish { margin-top: 5px; }
-.it-dish b { font-weight: 600; color: #8f3d0b; }
+.it-dish b { font-weight: 600; color: #74552a; }
 .it-dish--list { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; margin-top: 7px; }
-.it-chip { display: inline-block; padding: 2px 11px; border-radius: 999px; background: var(--paper-card); font-size: .92rem; }
+.it-chip { display: inline-block; padding: 2px 11px; border-radius: 999px; background: color-mix(in srgb, var(--c-pop) 17%, var(--paper-card)); font-size: .92rem; }
 .it-chip small { font-size: .86em; }
 .it-known { flex: 1 1 100%; font-size: .92rem; }
 .it-known .it-chip { margin-right: 4px; font-size: inherit; }

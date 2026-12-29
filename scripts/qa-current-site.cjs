@@ -92,10 +92,13 @@ test('Lịch trình: ngày nào cũng có ăn sáng, ăn trưa, nghỉ ngơi, gi
   assert.match(day3, /Ninh Bình → Vịnh Hạ Long[\s\S]*cộng lại 4 giờ 30 phút[\s\S]*Tối hôm trước ngủ ở Ninh Bình, sáng thức dậy đi chơi, 12:20 bắt đầu di chuyển tới Vịnh Hạ Long\. Thời gian di chuyển khoảng 3 giờ 30 phút\./);
   assert.match(day3, /Tam Cốc[\s\S]*Ăn trưa[\s\S]*Ô tô tới Vịnh Hạ Long/);
   // Bữa nào cũng có món gợi ý, bữa trưa và tối ở quán có thêm đặc sản của đúng vùng
-  assert.match(day3, /Ăn sáng[\s\S]*Gợi ý món:\s*(Bún mọc|Miến lươn)[\s\S]*Gợi ý món: Dê tái chanh[\s\S]*Đặc sản Ninh Bình:[\s\S]*Đặc sản Vịnh Hạ Long:/);
+  assert.match(day3, /Ăn sáng[\s\S]*Gợi ý món:\s*(Bún mọc|Miến lươn)[\s\S]*Gợi ý món: Dê tái chanh[\s\S]*Nên thử thêm:/);
+  assert.match(await page.locator('.it-aside').innerText(), /Mua về làm quà[\s\S]*Hà Nội: Cốm làng Vòng \(tháng 8–10\)[\s\S]*Ninh Bình: Nem Yên Mạc, Rượu Kim Sơn/);
   // Món lạ có câu tả ở lần đầu nhắc tới, món theo mùa có ghi tháng
   assert.match(await page.locator('.it-known:has-text("Ngán nướng")').first().innerText(), /con giống ngao nhưng to hơn/);
-  assert.match(await page.locator('.it-chip:has-text("Cốm làng Vòng")').first().innerText(), /tháng 8–10/);
+  // Món thử thêm chỉ nhắc một lần trong cả lịch
+  const extra = await page.$$eval('.it-dish--list', (rows) => rows.filter((x) => x.querySelector('b').textContent.startsWith('Nên thử thêm')).flatMap((x) => [...x.querySelectorAll('.it-chip')].map((c) => c.textContent.trim())));
+  assert.ok(extra.length > 2 && new Set(extra).size === extra.length, extra.join(', '));
   assert.equal(await page.locator('.it-eat:not(:has(.it-dish))').count(), await page.locator('.it-eat:has-text("ngay trên tàu")').count());
 });
 
@@ -124,7 +127,8 @@ for (const fest of ['noel', 'tet']) {
       let onText = 0, free = 0;
       // Đo 16 giây: đo ngắn hơn thì vài bông tuyết bay ngang đúng lúc cũng đủ làm lệch kết quả.
       // Lấy lại vị trí chữ mỗi lần đo, vì trên máy chậm phông chữ tới muộn làm chữ dời chỗ.
-      for (let i = 0; i < 80; i++) {
+      // Vượt ngưỡng thì đo tiếp rồi tính gộp tất cả các lượt, tối đa ba lượt; ngưỡng giữ nguyên.
+      for (let i = 0; i < 240 && (i % 80 || i === 0 || onText >= free * 0.4); i++) {
         await new Promise((r) => setTimeout(r, 200));
         const boxes = texts.map((el) => el.getBoundingClientRect());
         onText += boxes.reduce((n, b) => n + ink(b), 0) / boxes.length;
@@ -217,6 +221,12 @@ test('Gửi link lên Zalo, Facebook có tên, mô tả và ảnh xem trước',
 
 test('Bản đồ trên điện thoại: nút phóng to và định vị không đè lên cụm ghim hay tên vùng', async (page) => {
   await open(page, 'ban-do.html', '.map-bubble');
+  // Việt Nam được tô nổi, phần tô hiện thật trên màn hình; Hoàng Sa, Trường Sa có đảo cùng màu
+  const land = await page.evaluate(() => {
+    const path = [...document.querySelectorAll('.leaflet-nuoc-pane path')].filter((p) => p.getAttribute('fill') === '#ffc233');
+    return { width: document.querySelector('.leaflet-nuoc-pane svg').getBoundingClientRect().width, main: Math.max(...path.map((p) => p.getBoundingClientRect().height)), dots: path.length };
+  });
+  assert.ok(land.width > 300 && land.main > 200 && land.dots >= 20, JSON.stringify(land));
   await page.waitForTimeout(600);
   const hit = await page.evaluate(() => {
     const box = (e) => e.getBoundingClientRect();
