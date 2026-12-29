@@ -20,6 +20,7 @@ export const NGU_DOC_DUONG = {
   "bao-lac": { r: "cao-bang", at: [22.9500, 105.6700], n: ["Bảo Lạc", "Bao Lac", "保乐", "바오락", "バオラック"] },
   "ban-gioc": { r: "cao-bang", at: [22.8500, 106.7100], n: ["Bản Giốc", "Ban Gioc", "板约", "반족", "バンゾック"] },
   "du-thuyen": { r: "ha-long", here: true, at: [20.8450, 107.0900], n: ["du thuyền trên vịnh", "the cruise boat on the bay", "海湾游船", "만 위의 크루즈", "湾のクルーズ船"] },
+  "ben-ha-long": { r: "ha-long", at: [20.9560, 107.0450], n: ["bến tàu Hạ Long", "the Ha Long pier", "下龙码头", "하롱 선착장", "ハロン湾の船着き場"] },
   "lang-co": { r: "hue", at: [16.2330, 108.0800], n: ["Lăng Cô", "Lang Co", "陵姑", "랑꼬", "ランコー"] },
   "bac-lieu": { r: "soc-trang-bac-lieu", at: [9.2850, 105.7240], n: ["Bạc Liêu", "Bac Lieu", "薄辽", "박리에우", "バクリエウ"] },
   "nam-cat-tien": { r: "dong-nai", at: [11.4200, 107.4300], n: ["Nam Cát Tiên", "Nam Cat Tien", "南吉仙", "남깟띠엔", "ナムカットティエン"] },
@@ -61,9 +62,50 @@ function wayHome(last, lastLeg, home, out) {
 }
 
 /**
+ * Chuyến chuyển chỗ ngủ trong ngày: lên đường lúc nào, bao nhiêu phút trên đường, có ghé chơi dọc đường không.
+ * Tính từ chặng đầu tiên rời hẳn nơi ngủ cũ về phía nơi ngủ mới, tới khi đã ở gần đó.
+ */
+function moveOf(rows, before, night, info) {
+  const a = nightSpot(before), b = nightSpot(night);
+  if (before === night || !a || !b) return null;
+  const far = km(a, b);
+  // Các chặng nối nhau không ghé đâu (xe ra bến rồi lên tàu, xe ra sân bay rồi bay) gộp làm một
+  const trips = [];
+  let open = null, ate = false;
+  rows.forEach((e, i) => {
+    if (e.kind === "stop") { if (open) open.at = info(e.x.id).at; open = null; }
+    else if (e.kind === "eat" || e.kind === "meal") ate = true;
+    else if (e.kind === "go" || e.kind === "home") {
+      const min = e.by === "y" ? e.to - e.from : e.min;
+      if (open && (!ate || "yf".includes(e.by))) { open.min += min; open.end = i; }
+      else { open = { from: e.from, i, end: i, min }; trips.push(open); }
+      ate = false;
+      if (e.by === "y") open.fly = true;
+      if (e.dest || e.kind === "home") { open.at = b; open = null; }
+    }
+  });
+  // Chặng tới quán ăn không có tọa độ: đi lâu thì lấy nơi ghé kế tiếp làm mốc, đi ngắn thì bỏ qua
+  trips.forEach((x, n) => { if (!x.at) x.at = x.min >= 40 ? trips.slice(n + 1).find((y) => y.at)?.at || b : a; });
+  // Đêm trên thuyền, trong hang, ngoài đảo: chặng đầu tiên đã là đường tới đó
+  const here = NGU_DOC_DUONG[night]?.here;
+  const away = far * (nightRegion(before) === nightRegion(night) ? .15 : .3);
+  const first = here ? 0 : trips.findIndex(({ at }) => km(at, b) <= far * .7 || (km(a, at) >= away && far - km(at, b) >= far * .12));
+  if (first < 0 || !trips.length) return null;
+  const last = here ? 0 : first + trips.slice(first).findIndex(({ at }) => km(at, b) <= Math.max(12, far * .15));
+  const way = trips.slice(first, Math.max(first, last) + 1);
+  return {
+    from: way[0].from,
+    min: up5(way.reduce((n, x) => n + x.min, 0)),
+    via: rows.slice(way[0].i, way.at(-1).end).some((e) => e.kind === "stop"),
+    later: rows.slice(0, way[0].i).some((e) => e.kind === "stop"),
+    fly: way.some((x) => x.fly),
+  };
+}
+
+/**
  * Giờ giấc của cả lịch: mỗi ngày một danh sách { from, to, kind, x?, by?, min?, place?, inside? }.
  * kind: go (đi đường), stop, note, eat (có món), meal (bữa tự xếp: am | noon | eve), rest (noon | pause | free | nap | room), home
- * Mỗi danh sách kèm before (sáng thức dậy ở đâu) và night (tối ngủ ở đâu).
+ * Mỗi danh sách kèm before (đêm trước ngủ ở đâu), night (tối nay ngủ ở đâu) và move (chuyến đi giữa hai nơi đó, nếu có).
  * info(id) trả về { r, d, at: [lat, lng] | null }.
  */
 export function clockOf(days, info) {
@@ -203,7 +245,7 @@ export function clockOf(days, info) {
       if (last && last !== "moved") goHome();
       if (!isLast) { phase = "eve"; rest("room", Math.max(H(18, 30), t + 30)); add("meal", 75, { what: "eve" }); }
     } else if (last && last !== "moved") goHome();
-    Object.assign(out, { before, night });
+    Object.assign(out, { before, night, move: moveOf(out, before, night, info) });
     if (onSite) return out;
     if (phase === "eve" || (phase === "ate" && !out.some((e, i) => e.kind === "home" && i > out.findLastIndex((y) => y.kind === "eat" || y.kind === "meal")))) add("home", 15, { by: "w", min: 10, night, late: true });
     return out;

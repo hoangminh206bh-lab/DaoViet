@@ -60,13 +60,13 @@ function rowHtml(e, n, lang, isLast) {
   if (e.kind === "go") return goHtml(e, lang);
   if (e.kind === "eat") return eatHtml(e, x.slot, x.eat[LANG_AT[lang]]);
   if (e.kind === "meal") {
-    const key = e.what === "noon" ? (e.inside ? "noon.in" : "noon") : e.what === "eve" ? "eve" : e.late ? "am.late" : e.moved ? (e.near ? "am.pack" : "am.go") : "am";
+    const key = e.what === "noon" ? (e.inside ? "noon.in" : "noon") : e.what === "eve" ? "eve" : e.late ? "am.late" : NGU_DOC_DUONG[e.night]?.here ? "am.here" : e.moved ? (e.near ? "am.pack" : "am.go") : "am";
     return eatHtml(e, e.what, t(`it.auto.${key}`, { r: e.night ? nightName(e.night, lang) : "" }));
   }
   if (e.kind === "rest") return calmHtml(e, REST, `${t(`it.rest.${e.what}`)} · ${t("it.about", { x: span(e.to - e.from) })}`);
   if (e.kind === "home") {
     if (e.late) return calmHtml(e, HOME, t(isLast ? "it.home" : "it.home.late"));
-    return calmHtml(e, HOME, `${e.moved ? t("it.home.new", { r: nightName(e.night, lang) }) : t("it.home")} · ${t(`it.by.${e.by}`)}, ${t("it.about", { x: span(e.min) })}`);
+    return calmHtml(e, HOME, `${e.moved ? t(isLast ? "it.home.last" : "it.home.new", { r: nightName(e.night, lang) }) : t("it.home")} · ${t(`it.by.${e.by}`)}, ${t("it.about", { x: span(e.min) })}`);
   }
   if (e.kind === "note") return `<div class="it-stop it-stop--note"><p>${e.to > e.from ? `<time class="it-at">${range(e)}</time> ` : x.by ? `${at(e)} ` : ""}${esc(x.note[LANG_AT[lang]])}</p></div>`;
   const p = placeById(x.id);
@@ -103,14 +103,18 @@ function dayHtml(day, rows, di, lang, isRoute, isLast) {
   const moved = before !== night;
   const ends = [nightRegion(before), nightRegion(night)];
   const path = [before, ...regionsOfDay(day).filter((id) => !ends.includes(id)), night].filter((id, i, all) => id !== all[i - 1]);
-  const where = isRoute || moved ? path.map((id) => nightName(id, lang)).join(" → ") : "";
+  const where = isRoute || moved ? path.map((id) => nightName(id, lang)).join(" → ").replace(/^./u, (c) => c.toUpperCase()) : "";
   const far = rows.filter((e) => e.kind === "go" || e.kind === "home").reduce((a, e) => (e.min > (a?.min || 0) ? e : a), null);
-  const sleep = moved ? t(`it.move${isLast ? ".last" : di ? "" : ".first"}`, { a: nightName(before, lang), b: nightName(night, lang) }) : "";
-  const farText = far && (moved || far.min >= 90) ? t("it.far", { x: span(far.min), h: clock(far.from) }) : "";
+  // Ngày đổi chỗ ngủ: đêm trước ở đâu, mấy giờ lên đường, đi bao lâu. Ngày ở yên một nơi thì chỉ nhắc khi có chặng xa.
+  const go = rows.move;
+  const moveText = go
+    ? [t(`it.move.${di ? "next" : "first"}${go.later ? ".late" : ""}`, { a: nightName(before, lang), b: nightName(night, lang), h: clock(go.from) }),
+      t(`it.move.time${go.fly ? ".fly" : go.via ? ".via" : ""}`, { x: span(go.min) })].join(LANG_AT[lang] === 2 || LANG_AT[lang] === 4 ? "" : " ")
+    : far?.min >= 90 ? t("it.far", { x: span(far.min), h: clock(far.from) }) : "";
   return `
     <section class="it-day" id="d${di + 1}" style="--day:${dayColor(di)};">
       <header class="it-day__head">
-        <h3 class="font-display">${esc(t("plan.day", { n: di + 1 }))}${where ? `<small>${esc(where)}</small>` : ""}<small class="it-day__total">${esc(t("it.total", { a: clock(rows[0].from), b: clock(rows.at(-1).to), m: span(minutesOf(rows, ["go", "home"])), v: span(minutesOf(rows, ["stop", "note"])) }))}</small>${sleep || farText ? `<small class="it-day__move">${esc([sleep, farText].filter(Boolean).join(LANG_AT[lang] === 2 || LANG_AT[lang] === 4 ? "" : " "))}</small>` : ""}</h3>
+        <h3 class="font-display">${esc(t("plan.day", { n: di + 1 }))}${where ? `<small>${esc(where)}</small>` : ""}<small class="it-day__total">${esc(t("it.total", { a: clock(rows[0].from), b: clock(rows.at(-1).to), m: span(minutesOf(rows, ["go", "home"])), v: span(minutesOf(rows, ["stop", "note"])) }))}</small>${moveText ? `<small class="it-day__move">${esc(moveText)}</small>` : ""}</h3>
         ${stops.length ? `<a class="btn btn-sm no-print" href="${esc(googleMapsDirUrl(stops))}" target="_blank" rel="noreferrer">${icon("pin", 14)} ${esc(t("plan.gmaps"))}${offRoad ? ` (${esc(t("it.byroad"))})` : ""}</a>` : ""}
       </header>
       ${slots.map((s) => `<div class="it-slot"><p class="it-slot__name">${esc(t(`it.${s.slot}`))}</p><div class="it-slot__body">${s.html}</div></div>`).join("")}

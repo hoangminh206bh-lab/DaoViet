@@ -124,6 +124,7 @@ at @0
 c dao-ti-top p30
 ao @1`],
 ["Ngủ một đêm trên vịnh | A night on the bay | 在海湾上住一晚 | 만 위에서 하룻밤 | 湾の上で一泊", `
+b ben-ha-long
 n du-thuyen
 g 11:00
 at p30 @0
@@ -131,7 +132,7 @@ c vinh-ha-long p10 120
 c hang-sung-sot p30
 ao Ăn tối trên du thuyền; khuya, nhiều tàu cho khách thả mồi câu mực bên mạn. | Dinner on board; late at night many boats let guests fish for squid over the side. | 在游船上吃晚饭；夜里很多船让客人在船边钓鱿鱼。 | 크루즈에서 저녁 식사. 밤에는 뱃전에서 오징어 낚시를 하게 해 주는 배가 많아요. | 船で夕食。夜は船べりでイカ釣りをさせてくれる船も多い。
 -
-n ha-long
+n ben-ha-long
 s dao-ti-top p20
 s lang-chai-cua-van p45
 at Ăn bữa trưa sớm trên tàu trong lúc quay về cảng. | An early lunch on board while the boat heads back to port. | 回港途中在船上吃一顿早午饭。 | 항구로 돌아오는 배에서 이른 점심. | 港へ戻る船の上で早めの昼食。`]],
