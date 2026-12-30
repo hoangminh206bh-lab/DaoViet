@@ -48,7 +48,7 @@ Sửa cả `text` lẫn `amount` cho khớp nhau, rồi thêm trang đã xem và
 
 - `PLACES`: vé người lớn (`adult`), vé trẻ em (`kid`), giờ mở cửa. Bỏ `adult` đi thì trang ghi "Chưa rõ giá" và không cộng vào tổng.
 - `STAYS`: khách sạn, giá từng loại phòng, giờ nhận và trả phòng, phụ thu vào sớm (`early`, ví dụ `.5` là nửa tiền phòng; không biết thì để `null`).
-- `BUS`, `AIRPORT`, `RIDES`, `CARS`, `FOODS`: xe khách, xe buýt sân bay, xe trong phố, ô tô theo số chỗ, món ăn. `CARS` có `day: null` là chưa có giá, khách tự nhập; tìm được giá thì điền kiểu `day: [900000, 1200000], src: "tên nguồn"`.
+- `BUS`, `AIRPORT`, `RIDES`, `CARS`, `FOODS`: xe khách, xe buýt sân bay, xe trong phố, ô tô theo số chỗ, món ăn. Trong `CARS`, `day: [900000, 1100000]` là giá một ngày đi trong thành phố và đi ra ngoại thành, `src` là tên nguồn trong `SRC`; để `day: null` thì khách tự nhập. Xe 29 và 45 chỗ nằm ở `COACHES` trong `js/app/group.js`.
 - `BUS.price` là vé TP.HCM đi Đà Lạt, `BUS.back` là vé Đà Lạt về TP.HCM. `back: 0` nghĩa là chưa có giá, trang ghi "chưa có giá" và để khách tự nhập.
 - `BUS.usual`: khoảng giá vé thường gặp. Khách nhập lệch xa khoảng này thì trang nhắc xem lại, không cấm.
 - `SRC`: tên và link nơi lấy giá. `CHECKED`: ngày xem giá, xem lại thì đổi ngày này.
@@ -349,6 +349,9 @@ Thường mất vài ngày tới vài tuần mới thấy trên Google, và khô
 | Bản đồ | `js/app/basemap.js` (nhìn xa), `js/app/duong-pho.js` (đường phố) |
 | Trang lập lịch & dự toán Đà Lạt | `js/app/bai-da-lat.js`, `js/app/gia-da-lat.js`, `js/app/tinh-chuyen.js`, `js/app/xep-ngay.js`, `js/app/ho-so-booking.js` |
 | Bộ test thuật toán booking | `scripts/test-booking-planner.mjs` |
+| Trang Đi đông người (phiếu hỏi giá) | `js/app/group.js`, `css/doan.css` |
+| Trang Về Dạo Việt | `js/app/about.js`, `css/doan.css` |
 | Chính sách bảo mật | `js/app/policy.js` |
 | Đổi địa chỉ web khi có tên miền | `scripts/doi-ten-mien.mjs`, cách làm ở phần 10 |
 | Việc còn dở, rủi ro | `VIEC-CON-LAI.md` |
+| Bảng việc và báo cáo của các AI | nhánh [`bao-cao`](https://github.com/hoangminh206bh-lab/DaoViet/tree/bao-cao), đẩy lên đó không làm web đăng lại |

@@ -28,7 +28,7 @@ jobs:
 
       - name: Verify pure vanilla JS syntax & required HTML pages
         run: |
-          for page in index.html lienhe.html kham-pha.html vung-dat.html dia-danh.html ban-do.html chuyen-di.html yeu-thich.html nhat-ky.html ghi-cong.html chinh-sach.html da-lat-2-ngay-1-dem.html hanh-trinh-ven-bien.html international.html 404.html; do
+          for page in index.html lienhe.html kham-pha.html vung-dat.html dia-danh.html ban-do.html chuyen-di.html yeu-thich.html nhat-ky.html ghi-cong.html chinh-sach.html ve-dao-viet.html di-doan.html da-lat-2-ngay-1-dem.html hanh-trinh-ven-bien.html international.html 404.html; do
             test -s "$page" || { echo "Missing required page: $page"; exit 1; }
           done
           test -f .nojekyll || { echo "Missing .nojekyll"; exit 1; }

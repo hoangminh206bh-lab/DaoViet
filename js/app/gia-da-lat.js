@@ -15,6 +15,7 @@ export const SRC = {
   cap: ["Dalattourist, trang cáp treo", "https://dalattourist.com.vn/hoat-dong/cap-treo-da-lat", "official"],
   ve: ["Dalattourist, trang đặt vé", "https://dalattourist.com.vn/dat-ve/buoc1", "official"],
   xe: ["MerPerle, bài tổng hợp thuê xe máy", `${MP}thue-xe-may-da-lat`, "secondary"],
+  oto: ["Lâm Đồng Tours, bảng giá xe có tài xế, cập nhật 3/6/2026", "https://lamdongtours.com/thue-o-to-da-lat/", "official"],
   tlty: ["MerPerle, bài tham khảo Thung lũng Tình Yêu", `${MP}thung-lung-tinh-yeu-da-lat`, "secondary"],
   dinh: ["MerPerle, bài tham khảo Dinh Bảo Đại", `${MP}dinh-bao-dai-da-lat`, "secondary"],
   ga: ["MerPerle, bài tham khảo ga Đà Lạt", `${MP}ga-da-lat`, "secondary"],
@@ -235,11 +236,11 @@ export const RIDES = {
 };
 /* Ô tô có tài xế: totalSeats là tổng số ghế kể cả tài xế, passengers là số khách tối đa.
    "Xe 4 chỗ" là cách gọi theo số khách: xe có 5 ghế, chở được 4 khách. Xe 7 và 16 chỗ thì gọi theo tổng số ghế.
-   day để null là chưa có giá tham khảo chắc chắn, khách tự nhập. */
+   day: giá một ngày [nội thành, ngoại thành], đã gồm tài xế và xăng, chạy 7 giờ 30 tới 17 giờ 30. */
 export const CARS = {
-  4: { totalSeats: 5, passengers: 4, seats: 4, day: [500000, 850000], src: "tlty" },
-  7: { totalSeats: 7, passengers: 6, seats: 6, day: null },
-  16: { totalSeats: 16, passengers: 15, seats: 15, day: null },
+  4: { totalSeats: 5, passengers: 4, seats: 4, day: [900000, 1100000], src: "oto" },
+  7: { totalSeats: 7, passengers: 6, seats: 6, day: [1000000, 1200000], src: "oto" },
+  16: { totalSeats: 16, passengers: 15, seats: 15, day: [1500000, 1700000], src: "oto" },
 };
 
 /* Bữa ăn mẫu Đà Lạt có nguồn giá: part là bữa nào (chuyến nhiều ngày xoay vòng hợp lý). per: mấy người một phần. */

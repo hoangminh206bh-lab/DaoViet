@@ -187,6 +187,7 @@ function drawMap(days, lang, isRoute) {
 
 const nDays = (n) => t("it.days", { n });
 const regionUrl = (id, v = 0) => `./chuyen-di.html?r=${encodeURIComponent(id)}${v ? `&v=${v}` : ""}`;
+const groupLink = (ids) => `<p class="it-top__group no-print"><a href="./di-doan.html?v=${ids.map(encodeURIComponent).join(".")}">${esc(t("it.group"))}</a></p>`;
 const routeUrl = (id) => `./chuyen-di.html?c=${encodeURIComponent(id)}`;
 /** Các vùng một cung đi qua, theo thứ tự, kèm những ngày ở đó */
 function legsOf(route) {
@@ -259,6 +260,7 @@ function regionTop(r, days, lang) {
             ${costLinkHtml(r.id, lang, "btn")}
             <button type="button" class="btn" id="it-print">${icon("print", 16)} ${esc(t("print"))}</button>
           </div>
+          ${groupLink([r.id])}
         </div>
       </section>
       ${list.length > 1 ? `
@@ -281,6 +283,7 @@ function routeTop(c, lang) {
           <div class="it-top__btns no-print">
             <button type="button" class="btn btn-solid" id="it-print">${icon("print", 16)} ${esc(t("print"))}</button>
           </div>
+          ${groupLink(legs.map((x) => x.id))}
         </div>
       </section>`;
 }

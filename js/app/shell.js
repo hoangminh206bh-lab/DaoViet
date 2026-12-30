@@ -489,6 +489,8 @@ export function initShell(opts = {}) {
 
     const allMobileLinks = [
       ...links,
+      { id: "group", href: "./di-doan.html", label: t("nav.group") },
+      { id: "about", href: "./ve-dao-viet.html", label: t("nav.about") },
       { id: "credits", href: "./ghi-cong.html", label: t("nav.credits") },
     ];
     drawerEl.setAttribute("aria-label", t("nav.menu"));
@@ -534,7 +536,7 @@ export function initShell(opts = {}) {
           <p class="site-footer__tag">${esc(t("foot.tag"))}</p>
           <p class="site-footer__stats"><strong>${pCount}</strong> ${esc(t("foot.places"))}<strong>${rCount}</strong> ${esc(t("foot.regions"))}</p>
         </div>
-        ${col(t("foot.nav"), [["./kham-pha.html", t("nav.explore")], ["./ban-do.html", t("nav.map")], ["./chuyen-di.html", t("nav.trip")], ["./yeu-thich.html", t("nav.fav")], ["./lienhe.html", t("nav.contact")], ["./ghi-cong.html", t("nav.credits")]])}
+        ${col(t("foot.nav"), [["./kham-pha.html", t("nav.explore")], ["./ban-do.html", t("nav.map")], ["./chuyen-di.html", t("nav.trip")], ["./di-doan.html", t("nav.group")], ["./yeu-thich.html", t("nav.fav")], ["./lienhe.html", t("nav.contact")], ["./ghi-cong.html", t("nav.credits")]])}
         ${MACROS.filter((m) => FOOT_REGIONS[m.id]).map((m) => col(t(m.key), regionLinks("vung-dat", FOOT_REGIONS[m.id]))).join("")}
         ${col(t("foot.trips"), regionLinks("chuyen-di", ["ha-giang", "da-nang", "da-lat", "phu-quoc", "can-tho"]))}
       </div>
@@ -542,6 +544,7 @@ export function initShell(opts = {}) {
         <p class="wrap-wide site-footer__aff">${esc(t("foot.aff"))}</p>
         <div class="wrap-wide site-footer__bottom-inner">
           <span>© Dạo Việt — Hoàng Văn Minh.</span>
+          <a href="./ve-dao-viet.html">${esc(t("nav.about"))}</a>
           <a href="./chinh-sach.html">${esc(t("nav.policy"))}</a>
           <span>${esc(t("foot.photos"))}</span>
         </div>
@@ -598,8 +601,26 @@ function syncHead() {
   if (!id || document.querySelector('link[rel="canonical"]')) return;
   const link = document.createElement("link");
   link.rel = "canonical";
-  link.href = `https://hoangminh206bh-lab.github.io/DaoViet/${own[1]}.html?${key}=${encodeURIComponent(id)}`;
+  link.href = `${SITE}${own[1]}.html?${key}=${encodeURIComponent(id)}`;
   document.head.append(link);
+}
+const SITE = "https://hoangminh206bh-lab.github.io/DaoViet/";
+
+/** Ghi cho Google biết trang này nói về nơi nào: tên, ảnh, toạ độ. path là phần sau địa chỉ web, img là đường dẫn ảnh trong trang. */
+export function describePage({ type, name, text, path, img, at, within }) {
+  let el = document.getElementById("dv-ld");
+  if (!el) {
+    el = document.createElement("script");
+    el.id = "dv-ld";
+    el.type = "application/ld+json";
+    document.head.append(el);
+  }
+  el.textContent = JSON.stringify({
+    "@context": "https://schema.org", "@type": type, name, description: text, url: SITE + path,
+    ...(img && { image: SITE + img.replace(/^\.\//, "") }),
+    ...(at && { geo: { "@type": "GeoCoordinates", latitude: at[0], longitude: at[1] } }),
+    containedInPlace: { "@type": "Place", name: within },
+  });
 }
 
 /** Trang tự chọn chuyến đi và tính tiền của một vùng. Trang chỉ có tiếng Việt nên chỉ hiện link khi đang xem tiếng Việt. */

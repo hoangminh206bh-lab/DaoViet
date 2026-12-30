@@ -6,7 +6,7 @@ import {
 } from "./data.js";
 import { isReducedMotion, langStore, toggleIn, visitedStore } from "./store.js";
 import { addBaseMap, namedPin } from "./basemap.js";
-import { creditsBlockHtml, favBtnHtml, icon, imgHtml, initShell, noPhotoArt, showLoadError, observeReveals, setTheme, t, thumbBehind, wireCreditsBlock, wirePanDrag, wirePanoramas, stayText, ticketHoursHtml } from "./shell.js";
+import { creditsBlockHtml, describePage, favBtnHtml, icon, imgHtml, initShell, noPhotoArt, showLoadError, observeReveals, setTheme, t, thumbBehind, wireCreditsBlock, wirePanDrag, wirePanoramas, stayText, ticketHoursHtml } from "./shell.js";
 
 const params = new URLSearchParams(location.search);
 const placeId = currentId(params.get("id") || "deo-ma-pi-leng");
@@ -49,6 +49,10 @@ function renderPage() {
 
   const r = regionById(p.r);
   document.title = `${placeName(p, lang)} — Dạo Việt`;
+  describePage({
+    type: "TouristAttraction", name: placeName(p, lang), text: placeShort(p, lang), path: `dia-danh.html?id=${encodeURIComponent(p.id)}`,
+    img: p.img && hero(p.id), at: hasCoords(p) && [p.lat, p.lng], within: regionName(r, lang),
+  });
 
   const idxIn = PLACES.filter((x) => x.r === p.r);
   const k = idxIn.findIndex((x) => x.id === p.id);

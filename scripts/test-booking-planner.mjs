@@ -191,7 +191,7 @@ test("7. CARS separates totalSeats vs passengers (4->4, 7->6, 16->15) and groups
   assert.deepEqual(tc.recommendedCar(4), { size: 4, count: 1, maxPerCar: 4, needMultiple: false });
   const st4 = tc.fromQuery(new URLSearchParams("g=cuoi&n=4&d=oto&c=4"));
   const ride4 = tc.bill(st4, tc.schedule(st4)).groups.find((g) => g.key === "ride");
-  assert.deepEqual(ride4.sum, [1000000, 1700000]);
+  assert.deepEqual(ride4.sum, [1800000, 2200000]);
   assert.deepEqual(tc.recommendedCar(5), { size: 7, count: 1, maxPerCar: 6, needMultiple: false });
   assert.deepEqual(tc.recommendedCar(7), { size: 16, count: 1, maxPerCar: 15, needMultiple: false });
 
@@ -207,8 +207,10 @@ test("7. CARS separates totalSeats vs passengers (4->4, 7->6, 16->15) and groups
   st17.d = "oto";
   st17.c = 16;
   const b17 = tc.bill(st17, tc.schedule(st17));
-  const blankCar = b17.blanks.find((x) => x.key === "xe");
-  assert.ok(blankCar.text.includes("Thuê 2 xe 16 chỗ"), `Expected 2 xe 16 chỗ, got ${blankCar.text}`);
+  const ride17 = b17.groups.find((g) => g.key === "ride");
+  assert.match(ride17.rows[0].how, /× 2 xe \(tối đa 15 khách\/xe\) × 2 ngày/);
+  assert.deepEqual(ride17.sum, [6000000, 6800000]);
+  assert.ok(!b17.blanks.some((x) => x.key === "xe"), "Xe 16 chỗ đã có giá thì không nằm ở khoản chưa cộng");
   assert.ok(b17.warnings.some((w) => w.kind === "car_multi"), "Should emit car_multi note for >15 guests");
 });
 
@@ -302,11 +304,14 @@ test("11. Child ticket policy follows each attraction's own height and age rule"
 
 /* ---------- Khoản lớn chưa có giá phải nói ngay cạnh tổng ---------- */
 test("21. Bill names the big items still missing; weekday cable car stops at 11:45 for lunch", () => {
-  const lacks = (q) => { const st = tc.fromQuery(new URLSearchParams(q)); return tc.bill(st, tc.schedule(st)).lacks; };
+  const lacks = (q, cfg = gia.DALAT_CONFIG) => { const st = tc.fromQuery(new URLSearchParams(q)); return tc.bill(st, tc.schedule(st, cfg), cfg).lacks; };
   assert.deepEqual(lacks("g=cuoi"), ["vé xe khách chiều về"]);
   assert.deepEqual(lacks("g=cuoi&n=10&o=villa"), ["tiền phòng", "vé xe khách chiều về"]);
   assert.deepEqual(lacks("g=cuoi&n=10&o=villa&gp=3000000&ve=300000"), []);
-  assert.deepEqual(lacks("g=cuoi&n=5&d=oto&c=7&o=homestay&ve=300000"), ["tiền phòng", "thuê ô tô"]);
+  assert.deepEqual(lacks("g=cuoi&n=5&d=oto&c=7&o=homestay&ve=300000"), ["tiền phòng"]);
+  // Vùng nào chưa có giá xe thì vẫn phải nhắc
+  const noCar = { ...gia.DALAT_CONFIG, cars: { ...gia.CARS, 7: { ...gia.CARS[7], day: null } } };
+  assert.deepEqual(lacks("g=cuoi&n=5&d=oto&c=7&o=homestay&ve=300000", noCar), ["tiền phòng", "thuê ô tô"]);
   assert.deepEqual(lacks("g=cuoi&n=5&d=oto&c=7&them=xe:2400000&ve=300000"), []);
   assert.deepEqual(lacks("g=cuoi&x=bay&vd=900000"), ["vé máy bay chiều về"]);
   assert.deepEqual(lacks("g=cuoi&tu=dn"), ["vé xe khách"]);

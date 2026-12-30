@@ -135,6 +135,7 @@ function pageHtml(lang) {
             </fieldset>
             <p class="tc-tip tc-hide" id="tc-daytype-note" role="status"></p>
             <div class="tc-steps">${stepper("n", "Người lớn", "từ 12 tuổi")}${stepper("k", "Trẻ em", "dưới 12 tuổi")}</div>
+            <p class="tc-tip" id="tc-group" hidden>Đoàn đông hơn nữa thì hỏi giá công ty du lịch, trang <a id="tc-group-link">Đi đông người</a> soạn sẵn phiếu cho bạn.</p>
             <div class="tc-kids tc-hide" data-when="be">
               <div class="tc-kids__head">
                 <strong>Chiều cao, tuổi của bé</strong>
@@ -773,6 +774,9 @@ function drawForm(n, s) {
     const v = state[el.dataset.step] + Number(el.dataset.by);
     el.disabled = el.dataset.step === "n" ? v < 1 || v > MAX_ADULTS : v < 0 || v > MAX_CHILDREN;
   });
+  // Trang này tính tối đa 12 người lớn; đông hơn thì chỉ sang trang soạn phiếu hỏi giá
+  $("tc-group").hidden = state.n < MAX_ADULTS;
+  $("tc-group-link").href = `./di-doan.html?v=da-lat&n=${state.n}&k=${state.k}${state.ngay ? `&ngay=${state.ngay}` : ""}${state.ngayve ? `&ve=${state.ngayve}` : ""}`;
   drawKids();
 
   const days = tripDays(state), nights = tripNights(state);

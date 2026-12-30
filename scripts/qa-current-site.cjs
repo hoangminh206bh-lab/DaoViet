@@ -212,7 +212,7 @@ test('Mục lục vùng: rê chuột nhanh lúc mạng chậm thì ảnh vẫn l
 }, { viewport: { width: 1366, height: 768 } });
 
 test('Gửi link lên Zalo, Facebook có tên, mô tả và ảnh xem trước', async (page) => {
-  for (const name of ['index', 'kham-pha', 'ban-do', 'chuyen-di', 'dia-danh', 'vung-dat', 'yeu-thich', 'lienhe', 'ghi-cong', 'chinh-sach', 'da-lat-2-ngay-1-dem']) {
+  for (const name of ['index', 'kham-pha', 'ban-do', 'chuyen-di', 'dia-danh', 'vung-dat', 'yeu-thich', 'lienhe', 'ghi-cong', 'chinh-sach', 've-dao-viet', 'di-doan', 'da-lat-2-ngay-1-dem']) {
     const html = await (await page.request.get(new URL(`${name}.html`, BASE).href)).text();
     for (const tag of ['og:title', 'og:description', 'og:image']) assert.match(html, new RegExp(`property="${tag}" content="[^"]{8,}"`), `${name}: ${tag}`);
   }
@@ -342,16 +342,17 @@ test('Trang Đà Lạt tự tính tiền: đổi số người, chỗ ngủ, nơ
   assert.match(await page.locator('#tc-ns-say').innerText(), /Vượt 1/);
   await pick('x', 'rieng').check({ force: true });
   assert.doesNotMatch(names(await check('đi xe nhà')), /xe khách|xe máy/i);
-  // Ô tô: chọn cỡ xe thì số xe đổi theo, cỡ nào chưa có giá thì nằm ở "Chưa cộng"
+  // Ô tô: chọn cỡ xe thì số xe và tiền đổi theo
   await pick('x', 'san').check({ force: true });
   await pick('d', 'oto').check({ force: true });
   await page.click('[data-step="n"][data-by="1"]');
   await page.click('[data-step="n"][data-by="1"]');
   assert.match((await check('xe 4 chỗ')).rows.find((r) => /4 chỗ/.test(r.name)).text, /× 2 xe/);
   await pick('c', '7').check({ force: true });
-  assert.doesNotMatch(names(await check('xe 7 chỗ')), /chỗ có tài xế/);
-  assert.match(await page.locator('#tc-blank').innerText(), /Thuê 1 xe 7 chỗ/);
-  await page.fill('#tc-them-xe', '2400000');
+  const car7 = (await check('xe 7 chỗ')).rows.find((r) => /7 chỗ/.test(r.name));
+  assert.match(car7.text, /× 1 xe/);
+  assert.deepEqual(car7.sum, [2000000, 2400000]);
+  assert.doesNotMatch(await page.locator('#tc-blank').innerText(), /Thuê .* xe/);
   await pick('x', 'bay').evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
   await pick('x', 'bay').check({ force: true });
   assert.match(names(await check('đi máy bay')), /Xe buýt sân bay/);
@@ -551,8 +552,98 @@ test('Lịch Đà Lạt trên điện thoại: bấm gợi ý là vào đúng bu
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 }, { viewport: { width: 390, height: 844 } });
 
+test('Đi đông người: chọn xong thì phiếu đổi theo, link mở lại đúng, ghi thêm không nằm trong link, chép được cả bản tiếng Việt', async (page) => {
+  await page.addInitScript(() => { window.__copied = ''; navigator.clipboard.writeText = async (s) => { window.__copied = s; }; });
+  await open(page, 'di-doan.html?lang=vi', '#gr-rows dd');
+  const sheet = () => page.locator('.gr-sheet').innerText();
+  assert.match(await sheet(), /Đi\s+chưa chọn/);
+  await page.locator('[name="d"][value="cty"]').check({ force: true });
+  await page.fill('#gr-n', '60');
+  await page.click('[data-step="k"][data-by="1"]');
+  assert.match(await sheet(), /Công ty, 60 người lớn, 1 trẻ em/);
+  assert.match(await page.locator('#gr-cars').innerText(), /^Vừa đoàn: 1 xe 45 chỗ, 1 xe 29 chỗ\.$/);
+  // Vùng xếp theo thứ tự bấm; từ hai vùng thì có lời nhắc và thêm một câu hỏi
+  assert.equal(await page.isVisible('#gr-one'), false);
+  await page.locator('[name="v"][value="vung-tau"]').check({ force: true });
+  await page.locator('[name="v"][value="da-lat"]').check({ force: true });
+  await page.selectOption('#gr-more', 'mui-ne');
+  assert.match(await sheet(), /Vũng Tàu → Đà Lạt → Mũi Né/);
+  assert.equal(await page.isVisible('#gr-one'), true);
+  assert.equal(await page.locator('#gr-asks li').count(), 6);
+  assert.match(await page.locator('#gr-cars').innerText(), /Đà Lạt thuê có tài xế khoảng 6,2 – 6,6 triệu/);
+  await page.fill('#gr-ngay', '2027-03-15');
+  await page.fill('#gr-ve', '2027-03-12');
+  assert.match(await page.locator('#gr-date-bad').innerText(), /trước ngày đi/);
+  await page.fill('#gr-ve', '2027-03-18');
+  assert.equal(await page.locator('#gr-date-bad').innerText(), '');
+  assert.match(await sheet(), /4 ngày 3 đêm/);
+  await page.fill('#gr-ns', '3500000');
+  await page.fill('#gr-them', 'Có 3 người ăn chay <b>thử</b>');
+  assert.match(await sheet(), /3\.500\.000đ một người/);
+  assert.match(await sheet(), /ăn chay <b>thử<\/b>/);
+  await page.click('[data-copy="vi"]');
+  await page.waitForFunction(() => /Đã chép/.test(document.querySelector('#gr-said').textContent));
+  const text = await page.evaluate(() => window.__copied);
+  assert.match(text, /^PHIẾU HỎI GIÁ\nĐoàn: Công ty, 60 người lớn/);
+  assert.match(text, /ăn chay/);
+  const link = text.match(/https?:\S+$/)[0];
+  assert.doesNotMatch(decodeURIComponent(link), /chay/, 'phần ghi thêm lọt vào link');
+  assert.doesNotMatch(decodeURIComponent(page.url()), /chay/);
+  // Mở lại từ link trong phiếu, đổi sang tiếng Anh thì có thêm nút chép bản tiếng Việt
+  await page.goto(link);
+  await page.waitForSelector('#gr-rows dd');
+  assert.match(await sheet(), /60 người lớn[\s\S]*Vũng Tàu → Đà Lạt → Mũi Né[\s\S]*4 ngày 3 đêm/);
+  await page.selectOption('.lang-select', 'en');
+  await page.waitForFunction(() => /Quote request/i.test(document.querySelector('.gr-sheet').innerText));
+  assert.match(await sheet(), /60 adults, 1 child/);
+  await page.click('[data-copy="vi"]');
+  await page.waitForFunction(() => /PHIẾU HỎI GIÁ/.test(window.__copied));
+  // Bấm quá số vùng tối đa thì các thẻ còn lại khóa, có lời nhắc
+  await open(page, 'di-doan.html?lang=vi&v=da-lat.vung-tau.ha-giang.phu-quoc.da-nang.nha-trang.khong-co', '#gr-rows dd');
+  assert.equal(await page.locator('[name="v"]:checked').count(), 6);
+  assert.equal(await page.locator('#gr-more').isDisabled(), true);
+  assert.match(await page.locator('#gr-full').innerText(), /Đã đủ 6 vùng/);
+}, { viewport: PHONE });
+
+test('Đi đông người mở được từ lịch trình, trang Đà Lạt, chân trang; trang Về Dạo Việt dẫn đúng chỗ, 5 ngôn ngữ', async (page) => {
+  await open(page, 'chuyen-di.html?r=ha-giang&lang=vi', '.it-top__group a');
+  assert.equal(await page.getAttribute('.it-top__group a', 'href'), './di-doan.html?v=ha-giang');
+  await open(page, 'da-lat-2-ngay-1-dem.html?lang=vi&n=11', '.tc-day');
+  assert.equal(await page.isVisible('#tc-group'), false);
+  await page.click('[data-step="n"][data-by="1"]');
+  assert.equal(await page.isVisible('#tc-group'), true);
+  await page.click('#tc-group-link');
+  await page.waitForSelector('#gr-rows dd');
+  assert.match(await page.locator('.gr-sheet').innerText(), /12 người lớn[\s\S]*Đà Lạt/);
+  for (const lang of ['vi', 'en', 'zh', 'ko', 'ja']) {
+    await open(page, `ve-dao-viet.html?lang=${lang}`, '.ab-firm');
+    assert.equal(await page.locator('.ab-card').count(), 4, lang);
+    assert.doesNotMatch(await page.locator('main').innerText(), /undefined|NaN|\{[a-z]+\}/, lang);
+    assert.equal(await page.locator('.site-footer a[href="./ve-dao-viet.html"], .site-footer a[href="./di-doan.html"]').count(), 2);
+    await open(page, `di-doan.html?lang=${lang}&v=da-lat.vung-tau&n=1&k=1&ngay=2027-03-12&ve=2027-03-13&ns=1000000`, '#gr-rows dd');
+    assert.doesNotMatch(await page.locator('main').innerText(), /undefined|NaN|Invalid|\{[a-z]+\}/, lang);
+    if (lang !== 'vi') assert.doesNotMatch((await page.locator('#gr-form').innerText()).replace('Lâm Đồng Tours', ''), /[ăơưạảấầẩẫậắằẳẵặẹẻẽềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/i, `${lang} còn chữ Việt`);
+  }
+  await open(page, 'lienhe.html?type=partner&lang=vi', '#contact-type');
+  assert.equal(await page.inputValue('#contact-type'), 'Công ty du lịch');
+});
+
+test('Trang địa danh, trang vùng và trang chủ có dữ liệu tên, ảnh, toạ độ cho máy tìm kiếm', async (page) => {
+  const read = (sel) => page.evaluate((s) => JSON.parse(document.querySelector(s).textContent), sel);
+  await open(page, 'index.html?lang=vi', 'head script[type="application/ld+json"]');
+  assert.equal((await read('script[type="application/ld+json"]')).name, 'Dạo Việt');
+  await open(page, 'dia-danh.html?id=tuyenlam&lang=vi', '#dv-ld');
+  const place = await read('#dv-ld');
+  assert.equal(place['@type'], 'TouristAttraction');
+  assert.ok(place.geo.latitude > 11 && place.geo.latitude < 13 && place.url.endsWith('dia-danh.html?id=tuyenlam') && place.image.endsWith('img/h/tuyenlam.webp'));
+  await open(page, 'vung-dat.html?r=ha-giang&lang=vi', '#dv-ld');
+  const region = await read('#dv-ld');
+  assert.equal(region.name, 'Hà Giang');
+  assert.match(region.image, /\/DaoViet\/img\/h\/[\w-]+\.webp$|^https:\/\/[^/]+\/img\/h\/[\w-]+\.webp$/);
+});
+
 test('Tên trên thẻ trình duyệt đổi theo ngôn ngữ, tải lại vẫn giữ', async (page) => {
-  for (const file of ['index', 'kham-pha', 'ban-do', 'chuyen-di', 'yeu-thich', 'lienhe', 'ghi-cong', 'chinh-sach']) {
+  for (const file of ['index', 'kham-pha', 'ban-do', 'chuyen-di', 'yeu-thich', 'lienhe', 'ghi-cong', 'chinh-sach', 've-dao-viet', 'di-doan']) {
     await open(page, `${file}.html?lang=vi`, '.lang-select');
     await page.waitForFunction(() => document.title.includes('Dạo Việt'));
     const vi = await page.title();
@@ -846,7 +937,7 @@ test('Phím mũi tên không kéo trang vùng về đầu', async (page) => {
   await page.waitForURL(/[?&]p=/);
 });
 
-for (const [name, path, root] of [['Trang chủ', 'index.html', 'home'], ['Khám phá', 'kham-pha.html', 'explore'], ['Bản đồ', 'ban-do.html', 'map'], ['Lịch trình', 'chuyen-di.html', 'trip'], ['Vùng', 'vung-dat.html?r=hue', 'region'], ['Chi tiết', 'dia-danh.html?id=ga', 'detail']]) {
+for (const [name, path, root] of [['Trang chủ', 'index.html', 'home'], ['Khám phá', 'kham-pha.html', 'explore'], ['Bản đồ', 'ban-do.html', 'map'], ['Lịch trình', 'chuyen-di.html', 'trip'], ['Vùng', 'vung-dat.html?r=hue', 'region'], ['Chi tiết', 'dia-danh.html?id=ga', 'detail'], ['Về Dạo Việt', 've-dao-viet.html', 'about'], ['Đi đông người', 'di-doan.html', 'group']]) {
   test(`${name}: mất dữ liệu thì báo lỗi, không trắng trang`, async (page) => {
     await page.route('**/data/index.json', (r) => r.abort());
     await open(page, path, `#${root}-root [role="alert"]`);
@@ -979,7 +1070,7 @@ test('Ghi công ảnh nằm cuối trang, không đè lên ảnh, đủ tác gi�
 // Tách theo khổ màn hình và ngôn ngữ để chạy song song
 for (const viewport of [PHONE, DESKTOP]) for (const lang of ['vi', 'en', 'zh', 'ko', 'ja']) {
   test(`Không tràn ngang, không lỗi JS ở ${viewport.width}px (${lang})`, async (page) => {
-    for (const path of ['index.html', 'kham-pha.html', 'ban-do.html', 'chuyen-di.html', 'yeu-thich.html', 'dia-danh.html?id=ga', 'vung-dat.html?r=hue']) {
+    for (const path of ['index.html', 'kham-pha.html', 'ban-do.html', 'chuyen-di.html', 'yeu-thich.html', 'dia-danh.html?id=ga', 'vung-dat.html?r=hue', 've-dao-viet.html', 'di-doan.html?v=da-lat.vung-tau&n=60']) {
       await open(page, `${path}${path.includes('?') ? '&' : '?'}lang=${lang}`, '#dv-footer .site-footer__grid');
       await page.waitForTimeout(80);
       const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);

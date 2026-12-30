@@ -27,10 +27,10 @@ const write = (p, s) => { mkdirSync(dirname(join(OUT, p)), { recursive: true });
 const copy = (p) => { mkdirSync(dirname(join(OUT, p)), { recursive: true }); cpSync(join(ROOT, p), join(OUT, p), { recursive: true }); };
 
 const PAGES = ["index", "kham-pha", "vung-dat", "dia-danh", "ban-do", "chuyen-di", "yeu-thich",
-  "ghi-cong", "lienhe", "chinh-sach", "da-lat-2-ngay-1-dem"];
+  "ghi-cong", "lienhe", "chinh-sach", "ve-dao-viet", "di-doan", "da-lat-2-ngay-1-dem"];
 
 /* Mã nguồn và dữ liệu */
-["css/cinematic.css", "css/tu-chon.css", "css/festive.css", "js/app", "js/lienhe.js", "libs", "data/index.json", "data/regions.json", "data/regions-en.json",
+["css/cinematic.css", "css/tu-chon.css", "css/doan.css", "css/festive.css", "js/app", "js/lienhe.js", "libs", "data/index.json", "data/regions.json", "data/regions-en.json",
   "data/legacy-groups.json", "data/credits.json", "data/places"].forEach(copy);
 
 /* Trang: thay thẻ module bằng khoi-dong.js, tách đoạn mã nằm trong lienhe.html ra tệp riêng */
@@ -120,6 +120,8 @@ chuyen-di.html            Lịch trình từng vùng: đi đâu, ăn gì, đi b�
 yeu-thich.html            Nơi đã lưu
 ghi-cong.html             Nguồn ảnh và giấy phép
 chinh-sach.html           Chính sách bảo mật
+ve-dao-viet.html          Ai làm trang, số liệu lấy ở đâu, công ty du lịch gửi gì
+di-doan.html              Đi đông người, soạn phiếu hỏi giá
 da-lat-2-ngay-1-dem.html  Tự chọn chuyến Đà Lạt và tính tiền
 
 CÁC THƯ MỤC

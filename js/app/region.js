@@ -7,7 +7,7 @@ import {
   thumb, tx,
 } from "./data.js";
 import { isReducedMotion, journeyPos, langStore, toggleIn, visitedStore } from "./store.js";
-import { costLinkHtml, creditsBlockHtml, escHere, favBtnHtml, icon, imgHtml, initShell, keepFocus, noPhotoArt, observeReveals, scrollHint, setTheme, showLoadError, stayText, t, thumbBehind, ticketHoursHtml, tripBtnHtml, wireCreditsBlock, wirePanoramas } from "./shell.js";
+import { costLinkHtml, creditsBlockHtml, describePage, escHere, favBtnHtml, icon, imgHtml, initShell, keepFocus, noPhotoArt, observeReveals, scrollHint, setTheme, showLoadError, stayText, t, thumbBehind, ticketHoursHtml, tripBtnHtml, wireCreditsBlock, wirePanoramas } from "./shell.js";
 
 const clipText = (s, n) => {
   if (!s || s.length <= n) return s || "";
@@ -42,6 +42,10 @@ function renderPage() {
     .map((id) => ({ id, name: groupName(r.id, id, lang), n: places.filter((p) => p.gs.includes(id)).length })).filter((g) => g.name);
 
   document.title = `${regionName(r, lang)} — Dạo Việt`;
+  describePage({
+    type: "TouristDestination", name: regionName(r, lang), text: regionTagline(r, lang), path: `vung-dat.html?r=${encodeURIComponent(r.id)}`,
+    img: regionHero(r), within: "Việt Nam",
+  });
 
   const idx = regionIndex(r.id);
   const prevR = REGIONS[(idx - 1 + REGIONS.length) % REGIONS.length];

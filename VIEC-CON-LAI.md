@@ -4,7 +4,7 @@ Cập nhật 30/12/2026. Làm xong việc nào thì xoá dòng đó.
 
 ## Nên làm trước khi nộp đơn affiliate
 
-1. **Xem 55 ảnh cần xem lại.** Danh sách và lý do nằm ở đầu `docs/BANG-GIAY-PHEP.md`: 46 ảnh chụp cận công trình hoặc tượng, 7 ảnh có người nhận ra mặt, 1 ảnh có dấu tên người chụp, 1 ảnh minh hoạ không chụp đúng nơi đó. Ảnh có giấy phép mở của người chụp, nhưng công trình và người trong ảnh có thể có quyền riêng. Lý do phải để ý: luật Việt Nam từ 01/01/2023 cho chụp công trình, tượng đặt nơi công cộng để giới thiệu, *không nhằm mục đích thương mại* (Luật 07/2022/QH15, điều 25; xem [bản tóm tắt của Wikimedia Commons](https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/Vietnam)). Nơi nào có sẵn ảnh thay thì bảng đã ghi.
+1. **Xem 57 ảnh cần xem lại.** Danh sách và lý do nằm ở đầu `docs/BANG-GIAY-PHEP.md`: 48 ảnh chụp cận công trình hoặc tượng, 7 ảnh có người nhận ra mặt, 1 ảnh có dấu tên người chụp, 1 ảnh minh hoạ không chụp đúng nơi đó. Ảnh có giấy phép mở của người chụp, nhưng công trình và người trong ảnh có thể có quyền riêng. Lý do phải để ý: luật Việt Nam từ 01/01/2023 cho chụp công trình, tượng đặt nơi công cộng để giới thiệu, *không nhằm mục đích thương mại* (Luật 07/2022/QH15, điều 25; xem [bản tóm tắt của Wikimedia Commons](https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/Vietnam)). Nơi nào có sẵn ảnh thay thì bảng đã ghi.
 2. **Mở lại trang vé Phương Trang** ([futabus.vn](https://futabus.vn/)), xem giá TP.HCM – Đà Lạt có đúng 320.000 đồng một người không. Trang này chặn trình duyệt tự động, nên giá lấy từ bản lưu trên máy tìm kiếm của trang đặt vé, chuyến 17/12/2026. Sai thì sửa trong `js/app/gia-da-lat.js`.
 3. **Chạy kiểm tra link ra ngoài** trên máy của mình: `node scripts/kiem-link.mjs --ngoai`. Khoảng 1.000 link nguồn và ghi công chưa được kiểm tra, vì máy dựng web không mở được phần lớn các trang đó.
 4. **Đọc điều khoản của chương trình định nộp.** Có nơi đòi tên miền riêng, lượng khách tối thiểu, hoặc cách ghi câu hoa hồng khác với câu đang có ở chân trang.
@@ -13,7 +13,6 @@ Cập nhật 30/12/2026. Làm xong việc nào thì xoá dòng đó.
 
 - **GitHub Pages.** [Điều khoản](https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features) không cho dùng Pages để chạy một việc kinh doanh trên mạng hay trang bán hàng, và không nói gì về link tiếp thị. Web hiện chỉ giới thiệu, chưa có link nào. Khi được duyệt và gắn link thật thì nên tính chuyện chuyển nơi đặt web.
 - **Bản đồ đường phố** dùng OpenFreeMap: cho dùng thương mại, không cần khoá, không cookie, nhưng có thể dừng mà không báo trước. Lúc đó bản đồ vẫn hiện nền xa, địa danh và đường đi, chỉ mất tên đường. Điều khoản yêu cầu người gắn bản đồ đủ 18 tuổi và phải giữ dòng ghi nguồn ở góc bản đồ.
-- **Ảnh Pexels, Unsplash** (63 ảnh) dùng thương mại được nhưng không phải "nguồn mở" đúng nghĩa. Chân trang đang viết "nguồn mở"; muốn chính xác thì đổi thành "được phép sử dụng" (khoá `foot.photos` trong `js/app/dict.js`).
 - **Lịch sử Git vẫn còn 3 ảnh đã xoá** và ảnh của bản web cũ. Kho mã đang để công khai nên người khác vẫn xem được. Muốn mất hẳn thì phải viết lại lịch sử, việc này cần làm riêng và cẩn thận.
 
 ## Ảnh chưa có link giấy phép (8 ảnh)
@@ -33,7 +32,7 @@ Trang gốc ghi là phạm vi công cộng, nhưng chưa tra được đúng lo�
 
 ## Địa danh Đà Lạt còn thiếu
 
-Web có 30 nơi ở Đà Lạt, gồm cả Samten Hills, Thác Pongour, Làng Cù Lần, Thác Voi (kèm chùa Linh Ẩn) và Thiền viện Vạn Hạnh. Ngày 30/12/2026 đã thêm Chợ Đà Lạt ban ngày và Thác Bảo Đại. So với hai tour đang bán của Hoa Dalat Travel ([nội thành](https://hoadalattravel.vn/tour-da-lat/tour-noi-thanh-da-lat/), [TP.HCM – Đà Lạt 3 ngày 2 đêm](https://hoadalattravel.vn/tour-da-lat/tour-sai-gon-da-lat-3-ngay-2-dem/), xem ngày 30/12/2026), web có 13 trong 19 điểm.
+Web có 30 nơi ở Đà Lạt, gồm cả Samten Hills, Thác Pongour, Làng Cù Lần, Thác Voi (kèm chùa Linh Ẩn) và Thiền viện Vạn Hạnh. Ngày 30/12/2026 đã thêm Chợ Đà Lạt ban ngày và Thác Bảo Đại. So với hai tour đang bán của Hoa Dalat Travel ([nội thành](https://hoadalattravel.vn/tour-da-lat/tour-noi-thanh-da-lat/), [TP.HCM – Đà Lạt 3 ngày 2 đêm](https://hoadalattravel.vn/tour-da-lat/tour-sai-gon-da-lat-3-ngay-2-dem/), xem ngày 30/12/2026), web có 14 trong 19 điểm. Còn thiếu Rừng hoa, đồi cẩm tú cầu, Puppy Farm, Dapa Hill và xưởng mứt BerryLand.
 
 Mỗi nơi dưới đây chỉ còn thiếu ảnh giấy phép mở. Có ảnh thì làm theo phần 5 trong `HUONG-DAN.md`. Toạ độ lấy từ OpenStreetMap, trừ chỗ ghi khác.
 
@@ -59,14 +58,14 @@ Trang lập lịch & dự toán Đà Lạt (`da-lat-2-ngay-1-dem.html`) hiện m
 - Vé xe chiều về: các nơi ghi từ 290.000 đến 470.000 đồng, chưa có giá của nhà xe. Trang ghi "chưa có giá" và để ô cho khách tự nhập. Xem được giá Phương Trang chiều Đà Lạt – TP.HCM thì điền vào `BUS.back` trong `js/app/gia-da-lat.js`.
 - Đi theo tour của đối tác: chưa làm, đợi có đối tác thật gửi lịch dừng, giá và quy định. Không dựng tour mẫu.
 - Vé máy bay, vé xe từ nơi khác TP.HCM và giá phòng homestay / villa / resort: khách tự nhập (khi chưa nhập tiền phòng, tổng tiền và thanh điện thoại ghi rõ "chưa gồm tiền phòng").
-- Giá thuê xe 7 chỗ và 16 chỗ có tài xế: chưa tìm được nơi nào đăng giá đi trong Đà Lạt. Giá 500.000 đến 850.000 đồng một ngày đang dùng cho xe 4 chỗ, bài gốc chỉ ghi "ô tô có tài xế", không ghi mấy chỗ. Hỏi được thì điền vào `CARS` trong `js/app/gia-da-lat.js`.
+- Giá thuê ô tô có tài xế lấy từ [bảng giá Lâm Đồng Tours](https://lamdongtours.com/thue-o-to-da-lat/) cập nhật 3/6/2026, có ghi số chỗ. Nơi khác ghi khác: [Hoa Dalat Travel](https://hoadalattravel.vn/thue-o-to-da-lat/) từ 1,2 triệu xe 4 chỗ, 1,4 triệu xe 7 chỗ, 1,8 triệu xe 16 chỗ; MerPerle 500.000 đến 850.000 đồng nhưng không ghi mấy chỗ. Có đối tác xe thì sửa `CARS` trong `js/app/gia-da-lat.js`, xe 29 và 45 chỗ ở `COACHES` trong `js/app/group.js`.
 - Lịch nghỉ lễ 2027 (`HOLIDAYS`) tính theo ngày lễ trong luật và tin báo tra qua máy tìm kiếm, chưa mở được văn bản gốc. Xem lại Tết (4/2 đến 10/2) và Quốc khánh (2/9 đến 5/9).
 - Giờ nhận phòng và phụ thu vào sớm của Pine Hill: trang của họ không ghi. Gọi 0981 393 039 hỏi rồi điền vào `STAYS` trong `js/app/gia-da-lat.js`.
 - Vé Hồ Than Thở, Bảo tàng Lâm Đồng, Thung lũng Vàng, Bảo tàng Trà Long Đỉnh, và vé trẻ em ở Thác Prenn (đang tính như người lớn).
 - Tiền xăng, cà phê, quà, bữa trưa dọc đường không cộng sẵn vì mỗi người mỗi khác, trang có ô để khách tự điền; các dòng đã tính cũng sửa trực tiếp từng dòng được.
 - Thời gian kẹt xe và xếp hàng ngày cuối tuần, lễ Tết là ước tính, chưa có nơi nào đo. Chỉ có cáp treo là có chỗ dựa: cẩm nang MerPerle ghi cuối tuần và ngày lễ hàng chờ có thể lâu hơn cả thời gian ngồi cáp (12 phút). Sửa ở `wait` và `WHEN` trong `js/app/gia-da-lat.js`.
 - Giá ngày lễ mới có của xe máy, Thác Prenn và Thung lũng Tình Yêu. Phòng, xe khách và các vé khác vẫn tính giá thường.
-- Giá xe máy, ô tô, món ăn và vài vé tham quan lấy từ cẩm nang của khách sạn MerPerle (họ ghi kiểm tra tháng 10/2026), không phải do nơi bán đăng.
+- Giá xe máy, món ăn và vài vé tham quan lấy từ cẩm nang của khách sạn MerPerle (họ ghi kiểm tra tháng 10/2026), không phải do nơi bán đăng.
 - Trang booking hiện chỉ hỗ trợ tiếng Việt; chưa dịch sang Anh, Trung, Hàn, Nhật và chưa nhân rộng sang 34 vùng còn lại.
 
 85 địa danh còn nhãn "chưa xác minh" ở giá vé:
@@ -104,6 +103,12 @@ Trang lập lịch & dự toán Đà Lạt (`da-lat-2-ngay-1-dem.html`) hiện m
 - Cà Mau: Mũi Cà Mau, Vườn quốc gia U Minh Hạ, Hòn Đá Bạc
 - Hà Tiên: Thạch Động, Biển Mũi Nai
 - Sóc Trăng – Bạc Liêu: Cánh đồng điện gió Bạc Liêu, Nhà Công tử Bạc Liêu
+
+## Hai trang thêm ngày 30/12/2026
+
+- `di-doan.html` (Đi đông người) chỉ soạn phiếu để khách tự gửi, không gửi đi đâu và không lưu. Có đối tác nhận khách đoàn thì mới thêm nút gửi thẳng cho họ.
+- `ve-dao-viet.html` (Về Dạo Việt) đang ghi "chưa hợp tác với công ty nào và chưa gắn link nhận hoa hồng". **Ngày gắn link hoa hồng đầu tiên phải sửa câu này** ở mục "Có ai trả tiền cho Dạo Việt không" trong `js/app/about.js`, đủ 5 thứ tiếng.
+- Vũng Tàu, Hà Giang và 32 vùng còn lại chưa có trang tính tiền như Đà Lạt.
 
 ## Chưa kiểm tra
 

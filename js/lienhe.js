@@ -71,6 +71,7 @@
         place: 'Thông tin địa danh',
         image: 'Hình ảnh và bản quyền',
         copyright: 'Hình ảnh và bản quyền',
+        partner: 'Công ty du lịch',
         other: 'Khác'
       };
       const candidate = typeMap[rawType.toLowerCase()] || rawType;

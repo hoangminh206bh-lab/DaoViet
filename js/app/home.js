@@ -291,12 +291,13 @@ function renderHome() {
       <div class="tool-grid">${[
         { href: "./ban-do.html", k: "tools.map", c: regionById("ha-long").theme },
         { href: "./chuyen-di.html", k: "tools.trip", c: regionById("hoi-an").theme },
+        { href: "./di-doan.html", k: "tools.group", c: regionById("vung-tau").theme },
         { href: "./yeu-thich.html", k: "tools.fav", c: regionById("ha-giang").theme },
       ].map((it, i) => `
         <a href="${it.href}" class="tool-row reveal" style="--c-deep:${esc(it.c[0])};--c-pop:${esc(it.c[1])}">
           <span class="font-display pop" style="font-size:1.35rem;">0${i + 1}</span>
           <span>
-            <span class="font-display" style="display:block;font-weight:300;font-size:clamp(1.7rem,4vw,3.1rem);line-height:1.05;">${esc(t(it.k))}</span>
+            <span class="font-display tool-row__name">${esc(t(it.k))}</span>
             <span style="display:block;margin-top:6px;max-width:540px;color:rgba(255,255,255,.84);font-size:.9rem;">${esc(t(it.k + ".d"))}</span>
           </span>
           <span class="tool-row__arrow">${icon("arrow", 26)}</span>
