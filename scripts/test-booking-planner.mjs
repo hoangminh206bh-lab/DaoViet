@@ -313,6 +313,20 @@ test("21. Bill names the big items still missing; weekday cable car stops at 11:
   assert.deepEqual(gia.PLACES["cap-treo-da-lat"].open[0], [7 * 60 + 30, 11 * 60 + 45]);
 });
 
+test("Cu Lan Village keeps its place in a shared plan and shows the child fare assumption", () => {
+  const id = "lang-cu-lan";
+  const st = tc.fromQuery(new URLSearchParams(`p=${id}&n=2&k=1&g=cuoi`));
+  assert.deepEqual(tc.fromQuery(tc.toQuery(st)).p, [id]);
+  const [amount, note] = tc.ticket(st, tc.priceOf(st, id));
+  assert.deepEqual(amount, [600000, 600000]);
+  assert.match(note, /chưa xác minh giá trẻ em/);
+  assert.equal(gia.SRC[gia.PLACES[id].src][2], "official");
+  assert.deepEqual(gia.PLACES[id].open, [[450, 1020]]);
+  assert.deepEqual(gia.PLACES[id].weekend, [[450, 1050]]);
+  assert.deepEqual(gia.PLACES[id].holidayOpen, [[450, 1050]]);
+  assert.ok(tc.schedule(st).lists.flat().includes(id));
+});
+
 /* ---------- 11. Xuất phát ngoài TP.HCM & lưu trú không bịa giá ---------- */
 test("12. Non-TP.HCM origins never auto-add HCM bus fare; homestay/villa/resort never fabricate prices", () => {
   for (const tu of ["hn", "dn", "nt", "ct", "khac"]) {

@@ -783,6 +783,11 @@ export function suggestPlaces(st, presetKey = "auto", cfg = DALAT_CONFIG) {
 }
 
 /* ---------- Giờ giấc & thuật toán xếp lịch ---------- */
+function openingHours(place, dayType) {
+  if (dayType === "le" && place.holidayOpen) return place.holidayOpen;
+  return dayType === "cuoi" && place.weekend ? place.weekend : place.open;
+}
+
 export const at = (id) => { const p = placeById(id); return [p.lat, p.lng]; };
 const middle = ([lo, hi]) => Math.ceil((lo + hi) / 10) * 5;
 
@@ -874,7 +879,7 @@ export function schedule(st, tries, cfg = DALAT_CONFIG) {
     const v = visit(st, id, cfg), both = cable && id === "cap-treo-da-lat", play = both ? visit(st, "truclam", cfg).play + RIDE : v.play;
     return {
       id, both, ...v, play, at: at(id), min: play + v.wait,
-      open: (dayG === "cuoi" && cfg.places[id].weekend) || cfg.places[id].open,
+      open: openingHours(cfg.places[id], dayG),
       early: cfg.places[id].early,
       sector: cfg.places[id].sector || "center",
       must: st.m.includes(id) || (both && st.m.includes("truclam")),
@@ -975,7 +980,7 @@ export function schedule(st, tries, cfg = DALAT_CONFIG) {
       const leg = legOf(base, pt);
       const v = visit(st, id, cfg);
       const min = v.play + v.wait;
-      const openList = (dayG === "cuoi" && p.weekend) || p.open || [[H(5), H(22)]];
+      const openList = openingHours(p, dayG) || [[H(5), H(22)]];
       const arrivalAt = slot.from + leg;
       const open = openList.find(([a, b]) => Math.max(arrivalAt, a) + min <= b);
       if (!open || open[0] - arrivalAt > 30) return null;
@@ -1277,7 +1282,7 @@ export function explain(st, plan, id, cfg = DALAT_CONFIG) {
   const seen = plan.lists.flat().filter((x) => !st.m.includes(x));
   const swap = alone && [...seen].sort((a, b) => visit(st, b, cfg).play - visit(st, a, cfg).play).slice(0, 5).map((x) => [x, { p: st.p.filter((y) => y !== x) }]).find(([, change]) => better(change));
   const u = visit(st, id, cfg), need = (with2 ? visit(st, "truclam", cfg).play + RIDE : u.play) + u.wait + 2 * legRange(stayBase(st, cfg), at(id), cfg.when[dayG].jam)[1];
-  const open = (dayG === "cuoi" && cfg.places[id].weekend) || cfg.places[id].open;
+  const open = openingHours(cfg.places[id], dayG);
   const days = tripDays(st);
   const why = alone
     ? `${days === 2 ? "Hai" : days} ngày đã kín giờ${st.m.length ? " (ưu tiên giữ các nơi gắn sao)" : ""}.`

@@ -1029,11 +1029,18 @@ function wire(root) {
 
   /** Vẽ lại lịch mà chỗ vừa bấm vẫn đứng yên trên màn hình, khách khỏi kéo đi tìm */
   const redraw = (sel, act) => {
-    const top = () => root.querySelector(sel)?.getBoundingClientRect().top;
-    const before = top();
+    const before = root.querySelector(sel)?.getBoundingClientRect().top;
     act();
-    const after = top();
-    if (before !== undefined && after !== undefined && Math.abs(after - before) > 1) window.scrollBy({ top: after - before, behavior: "instant" });
+    const anchor = root.querySelector(sel);
+    if (before === undefined || !anchor) return;
+    const align = () => {
+      if (!anchor.isConnected) return;
+      const dy = anchor.getBoundingClientRect().top - before;
+      if (Math.abs(dy) > 1) window.scrollBy({ top: dy, behavior: "instant" });
+    };
+    align();
+    // Lượt cuộn cũ có thể còn dịch trang ở khung hình kế tiếp sau khi đổi buổi.
+    requestAnimationFrame(align);
   };
 
   root.addEventListener("click", (e) => {

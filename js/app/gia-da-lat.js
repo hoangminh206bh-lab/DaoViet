@@ -2,7 +2,7 @@
 // Kiến trúc cấu hình theo điểm đến (DALAT_CONFIG) để tái sử dụng khi nhân rộng sang các vùng khác.
 // Muốn sửa giá: đổi số ở đây rồi cập nhật CHECKED. Giá chưa có nguồn xác minh thì để null, không đoán.
 
-export const CHECKED = "29/12/2026";
+export const CHECKED = "30/12/2026";
 
 const MP = "https://merperle.vn/vi/properties/merperle-dalat-hotel/articles/";
 /* Nơi lấy giá: [tên hiện trên trang, link, mức nguồn: "official" (đơn vị vận hành công bố trực tiếp) | "secondary" (bài tổng hợp tham khảo)] */
@@ -25,6 +25,7 @@ export const SRC = {
   cho: ["MerPerle, bài tham khảo chợ đêm", `${MP}cho-dem-da-lat`, "secondary"],
   xekhach: ["MerPerle, bài tham khảo xe đi Đà Lạt", `${MP}xe-di-da-lat`, "secondary"],
   sanbay: ["MerPerle, bài tham khảo sân bay Liên Khương", `${MP}san-bay-lien-khuong-di-da-lat`, "secondary"],
+  culan: ["Làng Cù Lần, vé tham quan và giờ đón khách", "https://langculan.vn/activity/hoat-dong-hang-ngay/ve-tham-quan", "official"],
   tre: ["MerPerle, bài tổng hợp chiều cao miễn vé", `${MP}bo-tui-nhung-kinh-nghiem-du-lich-da-lat-co-tre-em`, "secondary"],
 };
 
@@ -131,6 +132,11 @@ export const PLACES = {
   "thung-lung-vang": { open: [[H(7), H(16, 30)]], go: [120, 180], sector: "north" },
   "bao-tang-tra-long-dinh": { open: [[H(8), H(16, 30)]], go: [45, 75], sector: "east" },
   "cho-da-lat": { free: true, open: [[H(6), H(18)]], go: [40, 75], wait: [0, 0, 10], sector: "center" },
+  "lang-cu-lan": {
+    adult: 200000, kid: null, kidRule: KID_UNKNOWN, src: "culan", how: "vé tham quan, chưa gồm xe Jeep",
+    open: [[H(7, 30), H(17)]], weekend: [[H(7, 30), H(17, 30)]], holidayOpen: [[H(7, 30), H(17, 30)]],
+    go: [60, 90], sector: "north",
+  },
 };
 
 /* Chơi thêm ở nơi đã chọn, go và wait thay cho số của nơi đó */
