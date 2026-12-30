@@ -4,7 +4,7 @@
 
 import { CHILD_AGES, CHILD_HEIGHTS, DALAT_CONFIG, STAY_AREAS, STAY_TYPES } from "./gia-da-lat.js";
 import {
-  MODES, about, carsFor, childProfiles, clock, dateName, effectiveDayType, hasOwn, hours, missingDates, nameOf,
+  MODES, about, bikesFit, bikesFor, carsFor, childProfiles, clock, dateName, effectiveDayType, hasOwn, hours, missingDates, nameOf,
   originName, people, priceOf, range, roomOf, stayOf, toQuery, travelDays, tripDays, tripNights, tripSpanLabel, vnd,
 } from "./tinh-chuyen.js";
 
@@ -99,7 +99,7 @@ export function buildBookingDossier(st, plan, billData, cfg = DALAT_CONFIG) {
 
   const carNeeded = st.x !== "rieng" && st.d === "oto" ? carsFor(st, st.c, cfg) : 0;
   const carPassengersPerUnit = st.x !== "rieng" && st.d === "oto" ? (cfg.cars[st.c]?.passengers ?? cfg.cars[st.c]?.seats ?? null) : null;
-  const bikeNeeded = st.x !== "rieng" && st.d === "may" ? Math.ceil(totalGuests / cfg.rides.may.seats) : 0;
+  const bikeNeeded = st.x !== "rieng" && st.d === "may" ? bikesFor(st, cfg) : 0;
 
   const stayCostRange = isInvalid ? [0, 0] : groupRangeOf(billData, ["bed"]);
   const transportCostRange = isInvalid ? [0, 0] : groupRangeOf(billData, ["way", "ride"]);
@@ -144,12 +144,13 @@ export function buildBookingDossier(st, plan, billData, cfg = DALAT_CONFIG) {
     statusNote: "Chưa giữ vé hay đặt xe.",
     intercityMode: st.x,
     intercityLabel: MODES[st.x].name,
-    originName: originName(st, cfg),
+    originName: st.x === "san" ? cfg.name : originName(st, cfg),
     localMode: st.x === "rieng" ? "rieng" : st.d,
     localLabel: st.x === "rieng" ? "Dùng xe nhà" : cfg.rides[st.d].name,
     vehicleSize: st.x !== "rieng" && st.d === "oto" ? st.c : null,
     passengersPerVehicle: carPassengersPerUnit,
     vehicleCount: st.x !== "rieng" ? (st.d === "oto" ? carNeeded : st.d === "may" ? bikeNeeded : 0) : 1,
+    underCapacity: bikeNeeded > 0 && !bikesFit(st),
     // Hai chiều là hai vé riêng; chưa có giá thì để null, không đoán
     legs: isInvalid || st.x === "san" || st.x === "rieng" ? [] : [["way-vd", "outbound", trips.go], ["way-ve", "return", trips.back]].map(([id, direction, day]) => {
       const row = (billData?.groups || []).flatMap((g) => g.rows).find((x) => x.id === id);
@@ -196,8 +197,8 @@ export function buildBookingDossier(st, plan, billData, cfg = DALAT_CONFIG) {
     trip: {
       destinationId: cfg.regionId,
       destinationName: cfg.name,
-      originCode: st.tu,
-      originName: originName(st, cfg),
+      originCode: st.x === "san" ? null : st.tu,
+      originName: st.x === "san" ? cfg.name : originName(st, cfg),
       startDate: st.ngay || null,
       endDate: st.ngayve || null,
       days,
@@ -303,7 +304,7 @@ export function dossierToText(d) {
     `---`,
     `1. THÔNG TIN CHUYẾN ĐI`,
     `- Điểm đến: ${d.trip.destinationName}`,
-    `- Xuất phát: ${d.trip.originName} (${d.transport.intercityLabel})`,
+    d.transport.intercityMode === "san" ? `- Bắt đầu: đang ở ${d.trip.destinationName}` : `- Xuất phát: ${d.trip.originName} (${d.transport.intercityLabel})`,
     `- Thời gian: ${d.trip.startDate ? `${d.trip.startDate}${d.trip.endDate ? ` → ${d.trip.endDate}` : ""} (${d.trip.spanLabel})` : d.trip.spanLabel} · ${dayTypeText}`,
     timeLine,
     `- Nhịp độ: ${d.trip.paceLabel}`,
@@ -318,8 +319,8 @@ export function dossierToText(d) {
       : `- Lưu trú: ${d.accommodation.note}`,
     ``,
     `4. XE & DI CHUYỂN [Trạng thái: ${d.transport.statusLabel}]`,
-    `- Hai chiều: ${d.transport.intercityLabel} (từ ${d.transport.originName})`,
-    ...d.transport.legs.map((x) => `- ${x.label}: ${x.dateLabel}, ${x.totalRange ? range(x.totalRange) : "chưa có giá"}`),
+    ...(d.transport.intercityMode === "san" ? [] : [`- Hai chiều: ${d.transport.intercityLabel} (từ ${d.transport.originName})`]),
+    ...d.transport.legs.map((x) => `- ${x.label}: ${x.dateLabel || "chưa chốt ngày lên xe"}, ${x.totalRange ? range(x.totalRange) : "chưa có giá"}`),
     `- Nội thành: ${d.transport.localLabel}${d.transport.vehicleSize ? ` (${d.transport.vehicleCount} xe ${d.transport.vehicleSize} chỗ, tối đa ${d.transport.passengersPerVehicle} khách/xe)` : d.transport.localMode === "may" ? ` (${d.transport.vehicleCount} xe máy)` : ""}${moveRangeText}`,
     ``,
     `5. VÉ THAM QUAN [Trạng thái: ${d.tickets.statusLabel}] (${d.tickets.scheduledCount} nơi trong lịch${d.tickets.excludedCount ? `, ${d.tickets.excludedCount} nơi chưa kịp` : ""}${ticketRangeText})`,

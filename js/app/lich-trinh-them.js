@@ -483,7 +483,7 @@ c ben-ninh-kieu m15
 ao @1`],
 ["Hai ngày về vườn | Two days in the orchards | 果园两日 | 과수원에서 이틀 | 果樹園で2日", `
 g 4:45
-s cho-noi-phong-dien m30
+s cho-noi-phong-dien m30 100
 at @3
 c thien-vien-truc-lam-phuong-nam m15
 o ben-ninh-kieu w10

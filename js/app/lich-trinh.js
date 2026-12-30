@@ -253,7 +253,7 @@ c domainemarie m10
 o chodem m8
 ao Bánh tráng nướng và sữa đậu nành nóng ở chợ đêm. | Grilled rice paper and hot soy milk at the night market. | 夜市的烤米纸和热豆浆。 | 야시장에서 구운 라이스페이퍼와 따끈한 두유. | 夜市で焼きライスペーパーと温かい豆乳。
 -
-g 5:30
+g 5:00
 s caudat m50
 s linhphuoc m35
 s ga r30
@@ -444,6 +444,7 @@ at Ăn trưa trên Hòn Thơm hoặc quay về thị trấn An Thới. | Lunch o
 c chua-ho-quoc m30
 ao Bún quậy, tự pha nước chấm, ở trung tâm Dương Đông. | Bun quay noodles, where you mix your own dipping sauce, in central Duong Dong. | 阳东中心的搅拌米粉（bún quậy），蘸料自己调。 | 즈엉동 중심가에서 소스를 직접 만드는 분꿔이. | ズオンドン中心部でブンクアイ。たれは自分で混ぜる。
 -
+g 7:30
 s vuon-quoc-gia-phu-quoc m50
 at m50 Ghẹ Hàm Ninh luộc, ăn trên nhà bè ở làng chài. | Boiled Ham Ninh crab on the floating houses in the fishing village. | 渔村渔排上的水煮咸宁花蟹。 | 어촌의 수상 식당에서 삶은 함닌 꽃게. | 漁村の水上いかだでハムニンの茹で蟹。
 c lang-chai-ham-ninh w5

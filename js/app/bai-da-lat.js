@@ -5,16 +5,16 @@ import { creditsBlockHtml, hydrateImages, icon, imgHtml, initShell, setTheme, sh
 import { langStore, tripStore } from "./store.js";
 import { addBaseMap, fitPins } from "./basemap.js";
 import {
-  BASE, CARS, CHECKED, CHILD_AGES, CHILD_HEIGHTS, DALAT_CONFIG, EXTRAS, ORIGINS,
+  BASE, BUS, CARS, CHECKED, CHILD_AGES, CHILD_HEIGHTS, DALAT_CONFIG, EXTRAS, ORIGINS,
   PACES, PLACES, PRESETS, RIDES, SRC, STAY_AREAS, STAYS, WHEN,
 } from "./gia-da-lat.js";
 import {
   ARRIVE, CHECKIN_HOURS, CHECKOUT_HOURS, LEAVE, MAX_ADULTS, MAX_CHILDREN, MAX_NIGHTS,
   MAX_ROOM_CAP, MAX_ROOMS, MODES, MONEY_MAX, about, asksArrival, at, bill, carsFor, childProfiles, clock,
   dateName, dropped, effectiveDayType, explain, freshState, fromQuery, hasChoices, hasOwn, hours,
-  isValidIsoDate, kindOf, lasts, maxEndDate, missingDates, nameOf, oddMoney, originName, paired, people,
+  isValidIsoDate, kindOf, lasts, maxEndDate, missingDates, nameOf, oddGroup, oddMoney, originName, paired, people,
   priceOf, putInto, range, recommendedCar, rideDay, roomOf, schedule, short, slotChoices, stayBase, stayOf,
-  suggestPlaces, syncKids, toQuery, travelDays, tripDays, tripNights, tripSpanLabel, vnd,
+  suggestPlaces, syncKids, toQuery, travelDays, tripDays, tripNights, tripSpanLabel, vnd, wayHint,
 } from "./tinh-chuyen.js";
 import {
   buildBookingDossier, deleteDraft, dossierToText, loadDrafts, loadPrivateNote, saveDraft, savePrivateNote,
@@ -395,7 +395,7 @@ const lineHtml = (g) => `
   <details class="tc-line${g.own ? " is-own" : ""}${rowEdit.has(g.key) || g.rows.some((r) => r.own) ? " is-editing" : ""}" data-line="${g.key}"${openLines.has(g.key) ? " open" : ""}>
     <summary>${pic(LINE_ICON[g.key]())}<span>${g.name}</span><b>${lineSum(g)}</b></summary>
     <div class="tc-line__body">
-      <div class="tc-own no-print"><label for="tc-own-${g.key}">Sửa cả mục</label>${moneyBox(`sua.${g.key}`, `tc-own-${g.key}`)}<p class="tc-odd" role="status">${esc(oddMoney(state, g.was, g.own))}</p></div>
+      <div class="tc-own no-print"><label for="tc-own-${g.key}">Sửa cả mục</label>${moneyBox(`sua.${g.key}`, `tc-own-${g.key}`)}<p class="tc-odd" role="status">${esc(oddGroup(state, g))}</p></div>
       <ul>${g.rows.map((r) => `<li data-row="${esc(r.id || "")}"${r.own ? ' class="is-row-own"' : ""}><span>${esc(r.name)}<small>${rowMetaHtml(r)}</small></span><b${r.none ? ' class="is-none"' : ""}>${rowSum(r)}</b>${r.none ? `<a class="tc-row-fill no-print" href="#tc-${r.field}" data-jump="tc-${r.field}">Nhập giá</a>` : r.id ? `<span class="tc-row-edit no-print">${moneyBox(`dong.${r.id}`, `tc-dong-${r.id}`, `Sửa ${r.name}`, "sửa giá")}</span>` : ""}</li>`).join("")}</ul>
       <button type="button" class="link-btn tc-edit-rows no-print" data-edit-rows="${g.key}">Sửa từng dòng</button>
     </div>
@@ -424,7 +424,7 @@ function drawBill(b) {
     if (el && el.contains(busy) && busy.matches("input")) {
       el.classList.toggle("is-own", !!g.own);
       el.querySelector("summary b").innerHTML = lineSum(g);
-      el.querySelector(".tc-odd").textContent = oddMoney(state, g.was, g.own);
+      el.querySelector(".tc-odd").textContent = oddGroup(state, g);
       g.rows.forEach((r) => {
         if (!r.id) return;
         const li = el.querySelector(`li[data-row="${r.id}"]`);
@@ -448,11 +448,12 @@ function drawBill(b) {
 
   const warnBox = $("tc-warnings");
   if (warnBox) {
-    const shown = b.warnings.filter((w) => w.kind === "car_size" || w.kind === "car_multi" || w.kind === "stay_capacity" || w.kind === "odd_price");
+    const shown = b.warnings.filter((w) => w.kind === "car_size" || w.kind === "bike_short" || w.kind === "car_multi" || w.kind === "stay_capacity" || w.kind === "odd_price");
     const extraReview = gpRoomReview ? [`<p>${esc(gpRoomReview)} <a href="#tc-gp" data-jump="tc-gp">Kiểm tra giá</a></p>`] : [];
     warnBox.innerHTML = [
       ...shown.map((w) => {
         if (w.kind === "car_size") return `<p>${esc(w.text)} <button type="button" class="link-btn" data-fix-car="${w.fixCar}">Đổi sang ${w.fixCount || 1} xe ${w.fixCar} chỗ</button></p>`;
+        if (w.kind === "bike_short") return `<p>${esc(w.text)} <button type="button" class="link-btn" data-fix-car="${w.fixCar}">Đổi sang ô tô ${w.fixCar} chỗ</button></p>`;
         if (w.kind === "stay_capacity") return `<p>${esc(w.text)} <button type="button" class="link-btn" data-fix-rooms="${w.fixRooms}">Tăng lên ${w.fixRooms} phòng</button></p>`;
         return `<p>${esc(w.text)}</p>`;
       }),
@@ -534,7 +535,7 @@ const LOOSE = {
 };
 const NOTE = {
   thuong: "", cuoi: "Cuối tuần phòng có thể cao hơn.",
-  le: "Ngày lễ mới có giá riêng cho xe máy, Thác Prenn, Thung lũng Tình Yêu.",
+  le: "Ngày lễ mới có giá riêng cho xe máy, Thác Prenn, Thung lũng Tình Yêu. Phòng, xe khách, ô tô có thể cao hơn.",
 };
 
 function renderTripErrors(errors) {
@@ -672,7 +673,7 @@ function drawDossier(b) {
   const moves = !fares
     ? [row("transport", "Đi lại", `${esc(way.intercityLabel)}, ${esc(city)}`, way.costRange, "#muc-di-chuyen")]
     : [
-      ...(fares.own ? [row("transport", `${fares.name}, hai chiều`, `${esc(dayOf["way-vd"])} và ${esc(dayOf["way-ve"])}`, fares.sum, "#muc-di-chuyen")]
+      ...(fares.own ? [row("transport", `${fares.name}, hai chiều`, esc([dayOf["way-vd"], dayOf["way-ve"]].filter(Boolean).join(" và ")), fares.sum, "#muc-di-chuyen")]
         : fares.rows.map((r) => row("transport", esc(r.name), esc(dayOf[r.id] || r.how), r.none ? NO_PRICE : r.sum, "#muc-di-chuyen"))),
       row("transport", "Xe trong phố", esc(city), rideSum, "#muc-di-chuyen"),
     ];
@@ -868,14 +869,17 @@ function drawForm(n, s) {
   const flyNote = $("tc-fly-note");
   if (flyNote) {
     flyNote.hidden = here;
-    if (!fly) flyNote.textContent = here ? "" : `Thường tới Đà Lạt cỡ ${state.x === "dem" ? `${WHEN[state.g].bus} sáng` : about(hrs.auto[0])}.`;
+    if (!fly) {
+      const hint = wayHint(state);
+      flyNote.innerHTML = here ? "" : `${hint?.x === "bay" ? "" : `Thường tới Đà Lạt cỡ ${state.x === "dem" ? `${WHEN[state.g].bus} sáng` : about(hrs.auto[0])}. `}${hint ? `${esc(hint.text)}${hint.x ? ` <button type="button" class="chip" data-way="${hint.x}">Đổi sang ${MODES[hint.x].name.toLowerCase()}</button>` : ""}` : ""}`;
+    }
     else {
       flyNote.textContent = `Về phố cỡ ${about(hrs.cityArrive)} (+${lasts(hrs.landBuf)}); ngày về rời phố cỡ ${about(hrs.cityLeave)} (chừa ${lasts(hrs.depBuf)}).`;
     }
   }
   document.querySelector('select[name="tu"]').value = state.tu;
   const hcm = state.tu === "hcm" && state.x !== "bay";
-  $("tc-vd").placeholder = hcm ? vnd(320000) : "chưa có";
+  $("tc-vd").placeholder = hcm ? vnd(BUS.price) : "chưa có";
   set("tc-fare", state.x === "bay"
     ? `Nhập vé máy bay từ ${esc(originName(state))}.`
     : hcm
@@ -969,7 +973,7 @@ function wire(root) {
       state.osuc = Math.min(MAX_ROOM_CAP, Math.max(0, parseInt(el.value, 10) || 0));
       syncForm(form);
     } else if (el.type === "radio" || el.tagName === "SELECT") {
-      const val = /^\d+$/.test(el.value) ? Number(el.value) : el.value;
+      const val = /^\d+$/.test(el.value) ? Number(el.value) : el.value, oldFare = fareOf();
       state[el.name] = val;
       if (el.name === "g") {
         if (isValidIsoDate(state.ngay)) {
@@ -979,7 +983,7 @@ function wire(root) {
           state.gm = 0;
         }
       }
-      if (el.name === "x") { state.den = 0; state.di = 0; }
+      if (el.name === "x" || el.name === "tu") newWay(oldFare);
       if (el.name === "d" && val === "oto" && people(state) >= 5 && state.c === 4) {
         state.c = recommendedCar(people(state)).size;
         syncForm(form);
@@ -1047,10 +1051,21 @@ function wire(root) {
     requestAnimationFrame(align);
   };
 
+  /** Vé đang tính là vé gì, từ đâu */
+  const fareOf = () => `${state.x === "bay" ? "bay" : "xe"}-${state.tu}`;
+  /** Đổi cách đi hay nơi xuất phát thì giờ tới, giờ về tính lại; khác loại vé thì bỏ giá đã nhập, vì đó là giá của chuyến cũ */
+  function newWay(oldFare) {
+    state.den = 0; state.di = 0;
+    if (fareOf() === oldFare) return;
+    state.vd = 0; state.ve = 0;
+    delete state.sua.way;
+    ["way-vd", "way-ve", "way-sb"].forEach((id) => delete state.dong[id]);
+  }
+
   root.addEventListener("click", (e) => {
     const hit = (sel) => e.target.closest(sel);
     const step = hit("[data-step]"), drop = hit("[data-drop]"), fix = hit("[data-fix]"), star = hit("[data-star]"), jump = hit("[data-jump]");
-    const presetBtn = hit("[data-preset]"), fixCarBtn = hit("[data-fix-car]"), fixRoomsBtn = hit("[data-fix-rooms]"), fixTripBtn = hit("[data-fix-trip]");
+    const presetBtn = hit("[data-preset]"), fixCarBtn = hit("[data-fix-car]"), fixRoomsBtn = hit("[data-fix-rooms]"), fixTripBtn = hit("[data-fix-trip]"), wayBtn = hit("[data-way]");
     const openDraftBtn = hit("[data-open-draft]"), delDraftBtn = hit("[data-del-draft]"), addPlaceBtn = hit("[data-add-place]");
     const anchorHit = hit('a[href^="#"]');
 
@@ -1097,9 +1112,18 @@ function wire(root) {
       say("Đã cập nhật gợi ý địa danh.");
     }
     if (fixCarBtn) {
+      state.d = "oto";
       state.c = Number(fixCarBtn.dataset.fixCar);
       syncForm(form);
       changed();
+    }
+    if (wayBtn) {
+      const oldFare = fareOf();
+      state.x = wayBtn.dataset.way;
+      newWay(oldFare);
+      syncForm(form);
+      changed();
+      root.querySelector('input[name="x"]:checked')?.focus({ preventScroll: true });
     }
     if (fixRoomsBtn) {
       applyRoomCountChange(Number(fixRoomsBtn.dataset.fixRooms));

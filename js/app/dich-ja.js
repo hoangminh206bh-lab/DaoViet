@@ -1996,6 +1996,7 @@ export default {
 "Nhìn từ Langbiang về phía Đà Lạt.": "ランビアン山からダラット方面を望む。",
 // Đồi chè Cầu Đất = カウダット茶畑
 "Đồi chè Cầu Đất thuộc phường Xuân Trường – Đà Lạt, cách trung tâm Đà Lạt khoảng 20 km về phía đông nam.": "カウダットの茶園はスアンチュオン坊にあり、ダラット中心部から南東へ約20kmです。",
+"Khoảng 7:30–17:00 hằng ngày; muốn săn mây thì tới khoảng 5:30–6:00 sáng": "毎日7:30〜17:00ごろ。雲海を見るなら朝5:30〜6:00ごろに",
 // Ga Đà Lạt = ダラット駅
 "Ga Đà Lạt được người Pháp xây từ 1932 đến 1938, là nhà ga đầu mối của tuyến đường sắt Tháp Chàm – Đà Lạt. Mặt tiền ba chóp nhọn được cách điệu theo…": "ダラット駅は1932年〜1938年にフランス人によって建てられた、タップチャム〜ダラット間の始発駅です。3つの尖った屋根が印象的な正面デザインは…",
 "50.000 đồng/người/lượt, áp dụng từ 01/10/2024 (thông báo của Chi nhánh Khai thác Đường sắt Sài Gòn – Tổng công ty Đường sắt Việt Nam; miễn phí cho trẻ dưới 6 tuổi/dưới 1,32 m, người khuyết tật đặc biệt nặng và người từ 80 tuổi trở lên). Vé tàu chạy tuyến Đà Lạt – Trại Mát tính riêng.": "1人1回50,000ドン、2024年10月01日より適用（ベトナム鉄道総公社サイゴン鉄道運行支社の案内による。6歳未満または身長1.32m未満のお子様、重度障がいのある方、80歳以上の方は無料）。ダラット〜チャイマット間の列車乗車券は別料金です。",
@@ -2927,7 +2928,7 @@ export default {
 "Chợ nổi Phong Điền từng là nơi thương hồ gom trái cây của vùng vườn Cần Thơ. Nay chợ chỉ còn ít thuyền và chủ yếu phục vụ khách tham quan, nên hợp nhất khi ghép với một buổi đi vườn trái cây quanh đó.": "フォンディエン水上マーケットは、かつてカントーの果樹園地帯のフルーツが集まる水上商人の取引の場でした。現在は船の数も少なく観光向けが中心となっているため、周辺の果樹園巡りとセットで楽しむのが一番おすすめです。",
 "Còn vài chiếc xuồng thôi, bà bán bánh, ông bán trái cây, ai cũng quen mặt nhau. Buồn một chút, nhưng nghe họ kể thời ghe đậu kín khúc sông thì thương nơi này hơn. Rồi đi tiếp vào vườn, tháng 5 đến tháng 8 chôm chôm, măng cụt, dâu Hạ Châu chín, hái tại cây ăn tại gốc là hết buồn ngay.": "残っているのはほんの数艘の小舟だけ。お菓子を売るおばあちゃんも、果物を売るおじいちゃんも、みんな顔なじみです。少し寂しさも感じますが、かつて川一面を船が埋め尽くしていたころの思い出話を聞くと、この場所がいっそう愛おしくなりますよ。その足で果樹園へ向かい、5月〜8月の旬ならランブータンやマンゴスチン、ハーチャウを木からもいでその場で頬張れば、寂しさもあっという間に吹き飛びます。",
 "Khoảng 4:30–7:00 hằng ngày": "毎日4:30〜7:00ごろ",
-"Đi thật sớm, khoảng 5:30–7:30, khi còn thuyền bán.": "まだ売り手の舟が出ている朝5:30〜7:30ごろに、なるべく早めに出かけましょう。",
+"Đi thật sớm, khoảng 5:00–6:30, khi còn thuyền bán.": "まだ売り手の舟が出ている朝5:00〜6:30ごろに、なるべく早めに出かけましょう。",
 "Ghép với vườn trái cây ở Phong Điền, chọn đúng mùa để hái và ăn tại vườn.": "フォンディエンの果樹園とセットで計画して、旬の時期にフルーツ狩りとその場での食べ比べを楽しんでみてください。",
 "Hỏi chủ thuyền sáng đó chợ còn họp không trước khi trả tiền; nếu chỉ chọn một chợ nổi, Cái Răng còn nhiều thuyền hơn.": "料金を払う前に、その朝マーケットが開いているか船頭さんに確認しましょう。どちらか1つだけ選ぶなら、カイラン水上マーケットの方が船が多くにぎやかです。",
 "Ghe thuyền chở trái cây tụ lại trên sông ở chợ nổi Phong Điền, người bán đội nón lá": "フォンディエン水上マーケットの川に集まる果物を積んだ舟、菅笠をかぶった売り手",

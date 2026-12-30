@@ -1996,6 +1996,7 @@ export default {
 "Nhìn từ Langbiang về phía Đà Lạt.": "从浪平山远眺大叻。",
 // Đồi chè Cầu Đất = 求地茶山
 "Đồi chè Cầu Đất thuộc phường Xuân Trường – Đà Lạt, cách trung tâm Đà Lạt khoảng 20 km về phía đông nam.": "茶美（Cầu Đất）茶园位于春长坊，距大叻市中心东南约20公里。",
+"Khoảng 7:30–17:00 hằng ngày; muốn săn mây thì tới khoảng 5:30–6:00 sáng": "每天约7:30–17:00；想看云海请在清晨5:30–6:00左右到",
 // Ga Đà Lạt = 大叻火车站
 "Ga Đà Lạt được người Pháp xây từ 1932 đến 1938, là nhà ga đầu mối của tuyến đường sắt Tháp Chàm – Đà Lạt. Mặt tiền ba chóp nhọn được cách điệu theo…": "大叻火车站由法国人于1932至1938年间修建，曾是塔占—大叻铁路线的终点站。正门三座尖顶的设计灵感源自…",
 "50.000 đồng/người/lượt, áp dụng từ 01/10/2024 (thông báo của Chi nhánh Khai thác Đường sắt Sài Gòn – Tổng công ty Đường sắt Việt Nam; miễn phí cho trẻ dưới 6 tuổi/dưới 1,32 m, người khuyết tật đặc biệt nặng và người từ 80 tuổi trở lên). Vé tàu chạy tuyến Đà Lạt – Trại Mát tính riêng.": "50,000越南盾/人/次，自01/10/2024起执行（依据越南铁路总公司西贡铁路运营分公司公告；6岁以下或身高1.32米以下儿童、特重度残障人士及80岁以上老人免票）。大叻—寨马观光列车车票需另行购买。",
@@ -2927,7 +2928,7 @@ export default {
 "Chợ nổi Phong Điền từng là nơi thương hồ gom trái cây của vùng vườn Cần Thơ. Nay chợ chỉ còn ít thuyền và chủ yếu phục vụ khách tham quan, nên hợp nhất khi ghép với một buổi đi vườn trái cây quanh đó.": "丰田水上市场曾是商船收购芹苴周边果园鲜果的热闹据点。如今河面上只剩零星几条小船，主要接待观光客，最适合跟附近的果园采摘顺道安排在一起。",
 "Còn vài chiếc xuồng thôi, bà bán bánh, ông bán trái cây, ai cũng quen mặt nhau. Buồn một chút, nhưng nghe họ kể thời ghe đậu kín khúc sông thì thương nơi này hơn. Rồi đi tiếp vào vườn, tháng 5 đến tháng 8 chôm chôm, măng cụt, dâu Hạ Châu chín, hái tại cây ăn tại gốc là hết buồn ngay.": "如今江面上只剩下三五条小木船，卖糕点的阿婆、卖水果的大叔彼此都是老熟人。看着难免有点淡淡的惆怅，但听他们聊起当年商船塞满河段的盛景，反倒对这片水乡多了几分疼惜。逛完继续拐进果园，5月到8月正是红毛丹、山竹和下洲果熟透的季节，站在树下现摘现吃，心情瞬间又甜了起来。",
 "Khoảng 4:30–7:00 hằng ngày": "每天约4:30–7:00",
-"Đi thật sớm, khoảng 5:30–7:30, khi còn thuyền bán.": "一定要赶早，大约5:30–7:30之间河上还有商船出摊。",
+"Đi thật sớm, khoảng 5:00–6:30, khi còn thuyền bán.": "一定要赶早，大约5:00–6:30之间河上还有商船出摊。",
 "Ghép với vườn trái cây ở Phong Điền, chọn đúng mùa để hái và ăn tại vườn.": "和丰田果园打包成半日游，挑准果熟时节进园现摘现吃才过瘾。",
 "Hỏi chủ thuyền sáng đó chợ còn họp không trước khi trả tiền; nếu chỉ chọn một chợ nổi, Cái Răng còn nhiều thuyền hơn.": "付船费前先向船家打听清当天早上有没有船开市；如果行程只够选一个水上市场，丐冷的船只更丰富。",
 "Ghe thuyền chở trái cây tụ lại trên sông ở chợ nổi Phong Điền, người bán đội nón lá": "丰田水上市场的河面上聚着装满水果的小船，卖货人戴着斗笠",

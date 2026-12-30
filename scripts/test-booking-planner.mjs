@@ -808,5 +808,129 @@ test("29. The trip file needs both dates; early arrival is a reminder, not a cos
   assert.equal(tc.schedule(tc.fromQuery(new URLSearchParams("x=san"))).days[0][0].heed, undefined);
 });
 
+/* ---------- Rà lỗi 31/12/2026: đường xa, tới khuya, xe máy, giá nhập tay ---------- */
+const tripOf = (o) => { const st = { ...tc.freshState(), ngay: "2027-03-08", ngayve: "2027-03-09", ...o }; tc.syncKids(st); const plan = tc.schedule(st); return { st, plan, b: tc.bill(st, plan) }; };
+const rowsOf = (b) => b.groups.flatMap((g) => g.rows);
+const textOf = (parts) => parts.map((p) => `[${p.name}|${p.when || ""}] ${p.rows.map((r) => `${r.id ? tc.nameOf(r.id) : r.text} (${r.note || ""})`).join(" + ")}`).join(" / ");
+
+test("30. Morning coach and own car arrive and leave according to the length of the road from each origin", () => {
+  const at = (o) => tc.hours({ ...tc.freshState(), ngay: "2027-03-08", ngayve: "2027-03-09", ...o });
+  assert.deepEqual([at({ x: "sang" }).arrive, at({ x: "rieng" }).leave], [13 * 60 + 30, 12 * 60 + 45], "TP.HCM giữ nguyên mốc cũ");
+  for (const x of ["sang", "rieng"]) {
+    for (const [tu, o] of Object.entries(gia.ORIGINS)) {
+      if (!o.roadHours) continue;
+      const road = at({ x, tu }).arrive - 6 * 60;
+      assert.ok(road >= o.roadHours * 60 && road <= o.roadHours * 60 * 1.2, `${tu}: ngày thường tới sau ${road} phút`);
+    }
+  }
+  for (const tu of Object.keys(gia.ORIGINS)) for (const [g, ngay] of [["thuong", "2027-03-08"], ["cuoi", "2027-03-13"], ["le", "2027-04-30"]]) for (const x of ["sang", "rieng"]) {
+    const { arrive } = at({ x, tu, g, ngay, ngayve: ngay });
+    assert.ok(arrive >= 9 * 60 && arrive <= 23 * 60 + 30, `${tu} ${g} ${x}: tới lúc ${arrive} phút`);
+  }
+  assert.ok(at({ x: "sang", tu: "nt" }).arrive < at({ x: "sang", tu: "hcm" }).arrive && at({ x: "sang", tu: "hcm" }).arrive < at({ x: "sang", tu: "dn" }).arrive);
+  for (const [tu, o] of Object.entries(gia.ORIGINS)) {
+    const { leave } = at({ x: "rieng", tu });
+    assert.ok(leave >= 7 * 60 && leave <= 15 * 60, `${tu}: xe nhà rời lúc ${leave}`);
+    if (o.roadHours) assert.ok(leave + o.roadHours * 60 <= 20 * 60 + 15, `${tu}: về tới nhà quá khuya`);
+  }
+});
+
+test("31. Arriving late at night: dinner on the road, no bike that evening, night market moves to the second evening or is left out with a reason", () => {
+  const far = tripOf({ x: "sang", tu: "dn", ngayve: "2027-03-10" });
+  assert.ok(!far.plan.meals.has("toi1") && far.plan.dinnerOnRoad && far.plan.rideDays === 2);
+  assert.doesNotMatch(textOf(far.plan.days[0]), /Chợ đêm|Lẩu gà|xe máy/);
+  assert.match(textOf(far.plan.days[1]), /Nhận xe máy.*Chợ đêm/s);
+  assert.ok(far.b.blanks.some((x) => x.text === "Ăn trưa, ăn tối dọc đường"));
+  assert.match(rowsOf(far.b).find((r) => r.id === "ride-may").how, /× 2 ngày/);
+  const own = tripOf({ x: "rieng", tu: "dn" });
+  assert.ok(own.plan.left.includes("chodem") && !own.plan.meals.has("cho"));
+  assert.match(tc.explain(own.st, own.plan, "chodem").why, /tới nơi đã khuya/);
+  assert.doesNotMatch(textOf(own.plan.days[1]), /sân bay/);
+});
+
+test("32. Every bike has an adult rider and carries at most two children under 12; beyond that the page offers a car", () => {
+  for (let n = 1; n <= tc.MAX_ADULTS; n++) {
+    for (let k = 0; k <= tc.MAX_CHILDREN; k++) {
+      const { st, b } = tripOf({ n, k }), bikes = tc.bikesFor(st), warn = b.warnings.find((w) => w.kind === "bike_short");
+      assert.ok(bikes >= 1 && bikes <= n, `${n} lớn ${k} trẻ: ${bikes} xe`);
+      assert.equal(Boolean(warn), n + k > bikes * 3, `${n} lớn ${k} trẻ`);
+      assert.match(rowsOf(b).find((r) => r.id === "ride-may").how, new RegExp(`× ${bikes} xe máy ×`));
+      if (warn) assert.equal(warn.fixCar, tc.recommendedCar(n + k).size);
+    }
+  }
+  const { st, plan, b } = tripOf({ n: 1, k: 3 }), d = hs.buildBookingDossier(st, plan, b);
+  assert.deepEqual([d.transport.vehicleCount, d.transport.underCapacity], [1, true]);
+});
+
+test("33. Same-day trip starting at noon eats first; night market parking follows the market, not the number of nights", () => {
+  const { plan } = tripOf({ x: "san", ngayve: "2027-03-08", den: 720 });
+  const names = plan.days[0].map((p) => p.name);
+  assert.ok(names.indexOf("Trưa") < names.indexOf("Buổi chiều"), names.join(", "));
+  const day = tripOf({ ngayve: "2027-03-08" });
+  assert.ok(day.plan.meals.has("cho") && rowsOf(day.b).some((r) => r.id === "f-guicho"));
+  const early = tripOf({ x: "san", ngayve: "2027-03-08", di: 960 });
+  assert.ok(early.plan.left.includes("chodem") && !rowsOf(early.b).some((r) => r.id === "f-guicho"));
+});
+
+test("34. Weekend opening hours only apply when the whole trip falls on that kind of day", () => {
+  const openAt = (o) => { const { st, plan } = tripOf({ p: ["cap-treo-da-lat"], ...o }); return [st, plan]; };
+  const why = (o) => { const { st, plan } = tripOf({ x: "san", p: ["lang-cu-lan"], den: 1080, di: 1260, ...o }); return tc.explain(st, plan, "lang-cu-lan").why; };
+  assert.match(why({ ngay: "2027-03-13", ngayve: "2027-03-13" }), /7:30 đến 17:30/);
+  assert.match(why({ ngay: "2027-03-12", ngayve: "2027-03-12" }), /7:30 đến 17:00/);
+  assert.match(why({ ngay: "2027-03-12", ngayve: "2027-03-13", den: 1080, di: 600 }), /7:30 đến 17:00/);
+  assert.equal(openAt({})[1].invalid, false);
+});
+
+test("35. Transport hints: far roads point to a flight, a short road points to the morning coach, and the change really clears the hint", () => {
+  const hint = (o) => tc.wayHint({ ...tc.freshState(), ...o });
+  assert.equal(hint({}), null);
+  assert.equal(hint({ tu: "nt" }).x, "sang");
+  for (const x of ["dem", "sang", "rieng"]) for (const tu of ["hn", "dn"]) { assert.equal(hint({ x, tu }).x, "bay"); assert.equal(hint({ x: "bay", tu }), null); }
+  assert.equal(hint({ x: "san", tu: "hn" }), null);
+  const hn = tripOf({ tu: "hn" });
+  assert.equal(tc.travelDays(hn.st).go, null);
+  assert.equal(hs.buildBookingDossier(hn.st, hn.plan, hn.b).transport.legs[0].date, null);
+  assert.doesNotMatch(hs.dossierToText(hs.buildBookingDossier(hn.st, hn.plan, hn.b)), /undefined|null/);
+  const san = tripOf({ x: "san" });
+  assert.doesNotMatch(hs.dossierToText(hs.buildBookingDossier(san.st, san.plan, san.b)), /TP\.HCM/);
+});
+
+test("36. Own car names the uncounted fuel next to the total; a whole-group price is not called odd while one leg is still unknown", () => {
+  assert.deepEqual(tripOf({ x: "rieng" }).b.lacks, ["xăng, phí đường bộ"]);
+  assert.deepEqual(tripOf({ x: "rieng", them: { xang: 900000 } }).b.lacks, []);
+  const odd = (o) => tripOf(o).b.warnings.filter((w) => w.kind === "odd_price").length;
+  assert.equal(odd({ sua: { way: 2400000 } }), 0);
+  assert.equal(odd({ tu: "nt", sua: { way: 900000 } }), 0);
+  assert.equal(odd({ sua: { way: 900 } }), 1);
+  assert.equal(odd({ ve: 320000, sua: { way: 9000000 } }), 1);
+});
+
+test("37. 1,200 mixed trips: places appear once, days run in order, sums match rows, market and meals agree with the schedule", () => {
+  let seed = 7;
+  const rnd = (n) => { seed = (seed * 1103515245 + 12345) % 2147483648; return Math.floor((seed / 2147483648) * n); }, pick = (a) => a[rnd(a.length)];
+  const RANK = { "Sáng sớm": 0, "Bắt đầu": 1, Sáng: 1, "Buổi sáng": 2, "Đi cả ngày": 2, "Buổi đi chơi": 2, "Trước trưa": 3, "Ăn trưa": 3, Trưa: 3, Chiều: 4, "Buổi chiều": 5, "Cuối chiều": 5, "Chiều tối": 6, Tối: 7 };
+  const ids = Object.keys(gia.PLACES);
+  let good = 0;
+  for (let i = 0; i < 1200; i++) {
+    const x = pick(Object.keys(tc.MODES)), nights = rnd(5), start = pick(["2027-03-08", "2027-03-12", "2027-04-30", "2027-05-15", "2027-09-01"]);
+    const o = { n: 1 + rnd(12), k: rnd(9), x, tu: pick(Object.keys(gia.ORIGINS)), d: pick(["may", "oto", "khong"]), c: pick([4, 7, 16]), nd: pick(["cham", "vua", "nhieu"]), o: pick([...Object.keys(gia.STAYS), "khac"]),
+      ngay: start, ngayve: new Date(Date.parse(start) + nights * 864e5).toISOString().slice(0, 10), p: ids.filter(() => rnd(3) === 0), den: x === "bay" || x === "san" ? pick([0, ...tc.ARRIVE]) : 0, di: pick([0, 0, ...tc.LEAVE]) };
+    const { st, plan, b } = tripOf(o), tag = JSON.stringify(o);
+    if (plan.invalid) { assert.ok(plan.errors.length, tag); continue; }
+    good++;
+    const shown = plan.days.flat().flatMap((p) => p.rows.filter((r) => r.id).map((r) => r.id));
+    assert.deepEqual([...shown, ...plan.left].sort(), [...st.p].sort(), tag);
+    plan.days.forEach((d) => d.reduce((last, p) => { assert.ok(p.name in RANK, `${p.name} ${tag}`); assert.ok(RANK[p.name] >= last, `${d.map((y) => y.name).join(", ")} ${tag}`); return RANK[p.name]; }, 0));
+    b.groups.forEach((g) => assert.deepEqual(g.sum, g.rows.reduce((a, r) => [a[0] + r.sum[0], a[1] + r.sum[1]], [0, 0]), tag));
+    assert.deepEqual(b.sum, b.groups.reduce((a, g) => [a[0] + g.sum[0], a[1] + g.sum[1]], [0, 0]), tag);
+    assert.equal(plan.meals.has("cho"), shown.includes("chodem"), tag);
+    const meals = plan.days.flat().flatMap((p) => p.rows).filter((r) => r.k === "eat").length, paid = rowsOf(b).filter((r) => /^f-(sang|trua|toi)/.test(r.id)).length;
+    assert.equal(meals, paid, `số bữa trong lịch ${meals}, trong bảng tiền ${paid}: ${tag}`);
+    assert.doesNotMatch(plan.days.map(textOf).join(), /undefined|NaN|null/, tag);
+  }
+  assert.ok(good > 700, `chỉ ${good} chuyến hợp lệ`);
+  console.log(`  Mixed trips checked: ${good} valid.`);
+});
+
 console.log(`\nBOOKING PLANNER TEST RESULT: ${passed} passed, ${failed} failed.`);
 if (failed > 0) process.exit(1);

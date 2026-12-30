@@ -1996,6 +1996,7 @@ export default {
 "Nhìn từ Langbiang về phía Đà Lạt.": "랑비앙 산에서 달랏 쪽을 바라본 풍경.",
 // Đồi chè Cầu Đất = 꺼우덧 차밭
 "Đồi chè Cầu Đất thuộc phường Xuân Trường – Đà Lạt, cách trung tâm Đà Lạt khoảng 20 km về phía đông nam.": "까우닷 차밭은 쑤언쯔엉 방에 있으며 달랏 중심가에서 남동쪽으로 약 20km 떨어져 있습니다.",
+"Khoảng 7:30–17:00 hằng ngày; muốn săn mây thì tới khoảng 5:30–6:00 sáng": "매일 약 7:30~17:00, 운해를 보려면 새벽 5:30~6:00쯤 도착하세요",
 // Ga Đà Lạt = 달랏 기차역
 "Ga Đà Lạt được người Pháp xây từ 1932 đến 1938, là nhà ga đầu mối của tuyến đường sắt Tháp Chàm – Đà Lạt. Mặt tiền ba chóp nhọn được cách điệu theo…": "달랏 기차역은 1932년부터 1938년까지 프랑스가 건설한 탑참–달랏 철도의 시발역이에요. 세 개의 뾰족한 지붕이 인상적인 외관은…",
 "50.000 đồng/người/lượt, áp dụng từ 01/10/2024 (thông báo của Chi nhánh Khai thác Đường sắt Sài Gòn – Tổng công ty Đường sắt Việt Nam; miễn phí cho trẻ dưới 6 tuổi/dưới 1,32 m, người khuyết tật đặc biệt nặng và người từ 80 tuổi trở lên). Vé tàu chạy tuyến Đà Lạt – Trại Mát tính riêng.": "1인 1회 50,000동이며 2024년 10월 01일부터 적용돼요 (베트남 철도공사 사이공 철도운영지부 공지 기준; 만 6세 미만 또는 키 1.32m 미만 어린이, 중증 장애인, 만 80세 이상 어르신은 무료). 달랏–짜이맛 구간 열차표는 별도 구매예요.",
@@ -2927,7 +2928,7 @@ export default {
 "Chợ nổi Phong Điền từng là nơi thương hồ gom trái cây của vùng vườn Cần Thơ. Nay chợ chỉ còn ít thuyền và chủ yếu phục vụ khách tham quan, nên hợp nhất khi ghép với một buổi đi vườn trái cây quanh đó.": "퐁디엔 수상시장은 한때 수상 상인들이 껀터 과수원의 과일을 모아 거래하던 곳이었어요. 지금은 배가 몇 척 남지 않아 주로 여행객을 맞이하고 있으니, 주변 과수원 투어와 함께 묶어 들르는 게 가장 알맞아요.",
 "Còn vài chiếc xuồng thôi, bà bán bánh, ông bán trái cây, ai cũng quen mặt nhau. Buồn một chút, nhưng nghe họ kể thời ghe đậu kín khúc sông thì thương nơi này hơn. Rồi đi tiếp vào vườn, tháng 5 đến tháng 8 chôm chôm, măng cụt, dâu Hạ Châu chín, hái tại cây ăn tại gốc là hết buồn ngay.": "이제는 떡을 파는 할머니와 과일을 파는 할아버지 등 서로 얼굴을 아는 몇 척의 배만 남아 있어요. 조금 쓸쓸하기도 하지만, 강을 가득 메웠던 옛날 이야기를 듣다 보면 이곳에 더 정이 가요. 이어서 과수원으로 들어가 보세요. 5월부터 8월 사이 람부탄, 망고스틴, 하쩌우 열매가 익을 때 나무에서 바로 따서 먹으면 금세 기분이 환해질 거예요.",
 "Khoảng 4:30–7:00 hằng ngày": "매일 약 4:30~7:00",
-"Đi thật sớm, khoảng 5:30–7:30, khi còn thuyền bán.": "상인 배가 남아 있는 5:30~7:30 사이에 최대한 일찍 방문해 보세요.",
+"Đi thật sớm, khoảng 5:00–6:30, khi còn thuyền bán.": "상인 배가 남아 있는 5:00~6:30 사이에 최대한 일찍 방문해 보세요.",
 "Ghép với vườn trái cây ở Phong Điền, chọn đúng mùa để hái và ăn tại vườn.": "퐁디엔 과수원 방문과 함께 묶어 보세요. 과일 제철에 맞추면 직접 따서 맛보는 즐거움까지 누릴 수 있어요.",
 "Hỏi chủ thuyền sáng đó chợ còn họp không trước khi trả tiền; nếu chỉ chọn một chợ nổi, Cái Răng còn nhiều thuyền hơn.": "배 값을 내기 전에 그날 아침 시장이 열리는지 뱃사공에게 미리 물어보세요. 수상시장을 딱 한 곳만 가신다면 배가 더 많은 까이랑을 추천해요.",
 "Ghe thuyền chở trái cây tụ lại trên sông ở chợ nổi Phong Điền, người bán đội nón lá": "퐁디엔 수상시장 강 위에 모인 과일 실은 배들, 논라를 쓴 상인",

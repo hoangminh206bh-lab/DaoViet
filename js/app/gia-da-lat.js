@@ -31,13 +31,15 @@ export const SRC = {
 };
 
 /* Nơi xuất phát phổ biến: không mặc định mọi khách đi từ TP.HCM.
-   roadHours: thời gian chạy đường bộ cỡ chừng (giờ), dùng để gợi ý lời nhắc chặng đường chứ không áp giá đoán. */
+   roadHours: ngồi xe một chiều cỡ mấy tiếng vào ngày thường. Giờ tới, giờ về của xe sáng và xe nhà tính từ số này; null là chưa rõ.
+   TP.HCM, Nha Trang, Đà Nẵng theo nguồn xekhach (cập nhật 08/12/2026); Cần Thơ theo vietnamtourism.com (10/12/2026: 9 giờ 15 đến 12 giờ 10).
+   overDay: đường bộ mất hơn một ngày, xe đêm hay xe sáng đều không tới kịp như lịch. preferFly: quá xa, nhắc đổi sang máy bay. */
 export const ORIGINS = {
-  hcm: { name: "TP.HCM", roadHours: 7, hasBusRef: true },
-  hn: { name: "Hà Nội", roadHours: null, preferFly: true },
-  dn: { name: "Đà Nẵng", roadHours: 12, preferFly: true },
-  nt: { name: "Nha Trang", roadHours: 3.5 },
-  ct: { name: "Cần Thơ", roadHours: 9 },
+  hcm: { name: "TP.HCM", roadHours: 7 },
+  hn: { name: "Hà Nội", roadHours: null, overDay: true, preferFly: true },
+  dn: { name: "Đà Nẵng", roadHours: 13, preferFly: true },
+  nt: { name: "Nha Trang", roadHours: 4 },
+  ct: { name: "Cần Thơ", roadHours: 10 },
   khac: { name: "Tỉnh, thành khác", roadHours: null },
 };
 
@@ -55,7 +57,7 @@ export const CHILD_AGES = {
   a6_11: { name: "6 – 11 tuổi", slow: 0, seatOwn: true },
 };
 
-/* Đi ngày nào. jam: phần kẹt xe [ít, nhiều] cộng vào mỗi chặng; bus: xe đêm tới nơi cỡ mấy giờ; day: xe sáng và xe nhà tới nơi cỡ mấy giờ (phút).
+/* Đi ngày nào. jam: phần kẹt xe [ít, nhiều] cộng vào mỗi chặng; bus: xe đêm tới nơi cỡ mấy giờ; day: xe sáng, xe nhà rời TP.HCM lúc 6 giờ thì tới nơi cỡ mấy giờ (phút), nơi khác co giãn theo roadHours.
    Chưa có nơi nào đo kẹt xe hay xếp hàng ở Đà Lạt, nên jam ở đây và wait ở PLACES là ước tính của Dạo Việt. */
 export const WHEN = {
   thuong: { name: "Ngày thường", jam: [0, 0.3], bus: "5–7 giờ", late: 0, day: 13 * 60 + 30 },
@@ -301,6 +303,7 @@ export const DALAT_CONFIG = {
   defaultExtras: ["radar"],
   defaultStay: "larita",
   origins: ORIGINS,
+  roadBase: ORIGINS.hcm.roadHours, // WHEN.day tính cho chặng dài mấy tiếng
   when: WHEN,
   holidays: HOLIDAYS,
   paces: PACES,
