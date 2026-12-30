@@ -358,7 +358,7 @@ Chưa có đối tác thì **không làm, không hiện gì cả**. Có đối t
 
 Làm trong **cùng một đợt**, theo thứ tự:
 
-1. Đọc điều khoản chương trình được duyệt. Để ý ba chỗ: có cấm nhắc tới bên khác không (có chương trình cấm cả link thẳng tới khách sạn, mà trang Đà Lạt đang link ba khách sạn làm nguồn giá), có cấm đặt giùm rồi thu tiền khách không, có đòi tên miền riêng không.
+1. Đọc điều khoản chương trình được duyệt. Để ý ba chỗ: có cấm nhắc tới bên khác không (có chương trình cấm cả link thẳng tới khách sạn, mà trang Đà Lạt đang link LaRita, Pine Hill, Minh Chiến làm nguồn giá phòng và quy định nhận phòng), có cấm đặt giùm rồi thu tiền khách không, có đòi tên miền riêng không.
 2. Chuyển từ GitHub Pages sang Cloudflare Pages **[Chốt]**, vì GitHub không cho dùng Pages để chạy việc kinh doanh. Mốc chuyển là có đối tác đầu tiên, hoặc ngay trước link tiếp thị đầu tiên, cái nào tới trước. Đọc lại điều khoản gói miễn phí của Cloudflare trước. Phần xoá tệp nội bộ trong `.github/workflows/deploy-pages.yml` phải làm lại bên đó. Đặt **Preview branch = None**, để chỉ `main` tính lượt dựng (500 lượt một tháng). Thử trên địa chỉ tạm trước, chủ web nhắn "ok" mới đổi DNS. Hỏng thì trả lại 5 dòng DNS cũ.
 3. Sửa câu chữ ở cả 5 thứ tiếng, cùng lần đẩy với link đầu tiên: mục "Có ai trả tiền cho Dạo Việt không" trong `js/app/about.js`, mục "Liên kết tiếp thị" trong `js/app/policy.js`. Câu ở chân trang đã có sẵn.
 4. Gắn link. Danh sách nằm ở một tệp dữ liệu, mỗi dòng ghi loại (phòng, vé, xe, tour), vùng hoặc địa danh, địa chỉ, ngày kiểm. Không có link thì không hiện nút.
