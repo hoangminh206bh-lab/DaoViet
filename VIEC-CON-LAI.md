@@ -50,7 +50,7 @@ Chưa có thông tin lẫn ảnh: xưởng mứt BerryLand, ZooDoo, Mongo Land, 
 
 Crazy House (Biệt thự Hằng Nga) từng có rồi được thay bằng Thung lũng Tình Yêu, vì chưa rõ quyền đối với công trình. Muốn đưa lại thì xem kỹ chỗ này trước.
 
-Trang lập lịch có Chợ Đà Lạt, Làng Cù Lần và Thiền viện Vạn Hạnh. Thác Bảo Đại, Thác Pongour, Thác Voi và Samten Hills ở xa nên để ngoài lịch. Chưa xác nhận giờ mở cửa Thác Pongour và giá vé trẻ em ở Làng Cù Lần. Giá vé Thác Voi (20.000đ) lấy từ một bài cũ, trên web ghi "Tham khảo". Giờ Thiền viện Vạn Hạnh (7:00–19:00) theo trang Hoa Dalat Travel cập nhật 26/10/2026, giờ Thác Voi (8:00–17:00) theo trang Lâm Đồng Tours cập nhật 23/06/2026.
+Trang lập lịch có Chợ Đà Lạt, Làng Cù Lần và Thiền viện Vạn Hạnh. Thác Bảo Đại, Thác Pongour, Thác Voi và Samten Hills ở xa nên để ngoài lịch. Chưa xác nhận giá vé trẻ em ở Làng Cù Lần. Giờ Thác Pongour (7:00–17:30) theo trang Nam Thiên Travel cập nhật 27/01/2026. Giá vé Thác Voi (20.000đ) lấy từ một bài cũ, trên web ghi "Tham khảo". Giờ Thiền viện Vạn Hạnh (7:00–19:00) theo trang Hoa Dalat Travel cập nhật 26/10/2026, giờ Thác Voi (8:00–17:00) theo trang Lâm Đồng Tours cập nhật 23/06/2026; cổng du lịch tỉnh ghi thác đóng lúc 16:00 nhưng không có ngày cập nhật, nên trên web có dặn tới trước 16:00.
 
 ## Giá chưa có hoặc chưa chắc
 

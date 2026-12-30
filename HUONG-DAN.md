@@ -291,7 +291,14 @@ Làm một lần, sau khi đã có tên miền. Ví dụ dưới đây dùng `da
 
 **Đăng ký.** Từ 01/01/2027 đến 31/12/2030, công dân từ đủ 18 đến đủ 23 tuổi được miễn phí một tên miền `.id.vn` đăng ký mới trong 3 năm (Thông tư 149/2026/TT-BTC). Đăng ký từ ngày 01/01/2027 trở đi; đăng ký sớm hơn thì chỉ được miễn 2 năm. Từ năm thứ tư phải trả phí duy trì.
 
-Đăng ký ở một nhà đăng ký `.vn`, chọn một nơi: [iNET](https://developers.inet.vn/docs/oneportal/dang-ky-id-vn-mien-phi), [Tino](https://tino.vn/blog/dang-ky-ten-mien-id-vn-mien-phi/) hoặc [Mắt Bão](https://www.matbao.net/ten-mien/ten-mien-mien-phi). Cần căn cước và quét khuôn mặt để xác thực. Mỗi người chỉ được một tên miễn phí, nên gõ kỹ. Nếu trang vẫn tính tiền hoặc vẫn ghi 2 năm thì đừng trả, hỏi họ về Thông tư 149.
+Đăng ký ở iNET, làm trên điện thoại được:
+
+1. Mở <https://edu.inet.vn>, gõ tên muốn lấy để xem còn trống không, bấm **Đăng ký ngay**, tạo tài khoản.
+2. Chụp hai mặt căn cước và quét khuôn mặt. Tên miền đứng tên người trong căn cước, mỗi người chỉ được một tên miễn phí.
+3. Tìm lại tên, kiểm tra kỹ chính tả rồi bấm đăng ký.
+4. Phần quà (OneSite, hosting WordPress) thì bỏ qua, vì web đã nằm trên GitHub. Bật lên là tên miền trỏ sang chỗ khác.
+
+Các bước này lấy từ [trang của iNET](https://developers.inet.vn/docs/oneportal/dang-ky-id-vn-mien-phi), bản 16/10/2026 còn ghi miễn phí 2 năm. Trang vẫn ghi 2 năm hoặc đòi trả tiền thì nhắn hỏi họ về Thông tư 149 trước khi bấm. Chỗ khác cũng có: [Tino](https://tino.vn/blog/dang-ky-ten-mien-id-vn-mien-phi/), [Mắt Bão](https://www.matbao.net/ten-mien/ten-mien-mien-phi).
 
 Đổi tên miền không làm mất quyền sửa web: mã nguồn vẫn ở repo cũ, vẫn đẩy lên nhánh `main` như phần 8.
 
