@@ -43,14 +43,14 @@ Antigravity đã tìm video YouTube giấy phép mở cho các nơi này ngày 3
 |---|---|---|---|---|
 | Puppy Farm | 11.96266, 108.38907 | 120.000đ, bé 90–130 cm 70.000đ; 7:30–17:30 | [Lâm Đồng Tours](https://lamdongtours.com/dia-diem-du-lich-da-lat/check-in/nong-trai-cho-puppy-farm-da-lat/) | Chưa có |
 | Dapa Hill | chưa có | 100.000đ, xem lại | [Lâm Đồng Tours](https://lamdongtours.com/dia-diem-du-lich-da-lat/check-in/dapa-hill-da-lat/) | Chưa có |
-| Vườn cẩm tú cầu | tuỳ vườn | chưa có | [Lâm Đồng Tours](https://lamdongtours.com/dia-diem-du-lich-da-lat/thien-nhien/vuon-hoa-cam-tu-cau-da-lat/) | Chưa có ảnh toàn cảnh |
+| Vườn cẩm tú cầu | tuỳ vườn | chưa có | [Lâm Đồng Tours](https://lamdongtours.com/dia-diem-du-lich-da-lat/thien-nhien/vuon-hoa-cam-tu-cau-da-lat/) | Pexels có ảnh cô gái váy hồng giữa vườn cẩm tú cầu Đà Lạt, nằm trong [trang tìm kiếm này](https://www.pexels.com/search/dalat%20flower%20garden/); cần mở bằng trình duyệt để lấy link ảnh |
 | Rừng hoa Đà Lạt | chưa có | chưa có | [Lâm Đồng Tours](https://lamdongtours.com/dia-diem-du-lich-da-lat/check-in/rung-hoa-da-lat/) | Chưa có |
 
 Chưa có thông tin lẫn ảnh: xưởng mứt BerryLand, ZooDoo, Mongo Land, Dalat Wonderland, làng hoa Vạn Thành.
 
 Crazy House (Biệt thự Hằng Nga) từng có rồi được thay bằng Thung lũng Tình Yêu, vì chưa rõ quyền đối với công trình. Muốn đưa lại thì xem kỹ chỗ này trước.
 
-Trang lập lịch có Chợ Đà Lạt, Làng Cù Lần và Thiền viện Vạn Hạnh. Thác Bảo Đại, Thác Pongour, Thác Voi và Samten Hills ở xa nên để ngoài lịch. Chưa xác nhận giờ mở cửa Thác Pongour và giá vé trẻ em ở Làng Cù Lần. Giá vé Thác Voi (20.000đ) lấy từ một bài cũ, trên web ghi "Tham khảo". Thiền viện Vạn Hạnh có hai nguồn ghi giờ khác nhau: đóng 17:00 và 19:00; trang lập lịch tính tới 17:00.
+Trang lập lịch có Chợ Đà Lạt, Làng Cù Lần và Thiền viện Vạn Hạnh. Thác Bảo Đại, Thác Pongour, Thác Voi và Samten Hills ở xa nên để ngoài lịch. Chưa xác nhận giờ mở cửa Thác Pongour và giá vé trẻ em ở Làng Cù Lần. Giá vé Thác Voi (20.000đ) lấy từ một bài cũ, trên web ghi "Tham khảo". Giờ Thiền viện Vạn Hạnh (7:00–19:00) theo trang Hoa Dalat Travel cập nhật 26/10/2026, giờ Thác Voi (8:00–17:00) theo trang Lâm Đồng Tours cập nhật 23/06/2026.
 
 ## Giá chưa có hoặc chưa chắc
 

@@ -289,7 +289,11 @@ Cách này tạo thêm một lần sửa mới, lịch sử vẫn còn nguyên n
 
 Làm một lần, sau khi đã có tên miền. Ví dụ dưới đây dùng `daoviet.id.vn`.
 
-**Đăng ký.** Từ 01/01/2027 đến 31/12/2030, công dân từ đủ 18 đến đủ 23 tuổi được miễn phí một tên miền `.id.vn` đăng ký mới trong 3 năm (Thông tư 149/2026/TT-BTC). Đăng ký ở một nhà đăng ký `.vn`, hỏi rõ mã ưu đãi trước khi trả tiền. Từ năm thứ tư phải trả phí duy trì.
+**Đăng ký.** Từ 01/01/2027 đến 31/12/2030, công dân từ đủ 18 đến đủ 23 tuổi được miễn phí một tên miền `.id.vn` đăng ký mới trong 3 năm (Thông tư 149/2026/TT-BTC). Đăng ký từ ngày 01/01/2027 trở đi; đăng ký sớm hơn thì chỉ được miễn 2 năm. Từ năm thứ tư phải trả phí duy trì.
+
+Đăng ký ở một nhà đăng ký `.vn`, chọn một nơi: [iNET](https://developers.inet.vn/docs/oneportal/dang-ky-id-vn-mien-phi), [Tino](https://tino.vn/blog/dang-ky-ten-mien-id-vn-mien-phi/) hoặc [Mắt Bão](https://www.matbao.net/ten-mien/ten-mien-mien-phi). Cần căn cước và quét khuôn mặt để xác thực. Mỗi người chỉ được một tên miễn phí, nên gõ kỹ. Nếu trang vẫn tính tiền hoặc vẫn ghi 2 năm thì đừng trả, hỏi họ về Thông tư 149.
+
+Đổi tên miền không làm mất quyền sửa web: mã nguồn vẫn ở repo cũ, vẫn đẩy lên nhánh `main` như phần 8.
 
 **Bước 1.** Trên GitHub, vào repo → **Settings → Pages → Custom domain**, gõ `daoviet.id.vn`, bấm **Save**. Từ lúc này địa chỉ cũ tự chuyển sang địa chỉ mới, nên làm bước 2 ngay, vì web chưa mở được cho tới khi bước 2 có hiệu lực.
 
