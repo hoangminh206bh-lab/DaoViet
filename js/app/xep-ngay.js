@@ -21,6 +21,7 @@ const FAR = 6; // km: xa hơn mức này thì tránh xếp ngay sau một đêm 
 /* Chuyến ngắn: chia đều các buổi, vì ép gom sẽ bỏ rơi nơi vẫn kịp ghé.
    Chuyến 3–5 ngày: nơi cách nhau dưới 1,6 km (Hồ Xuân Hương, Quảng trường Lâm Viên) vào cùng buổi, buổi trống để gợi ý thêm. */
 const SHORT = { empty: 35, near: 0 }, LONG = { empty: 0, near: 1.6 };
+const ruleFor = (count) => (count >= 5 ? LONG : SHORT);
 
 /** Phạt đi vòng giữa hai hướng ngược nhau và thưởng gom các điểm sát nhau hoặc cùng một trục đường */
 function routePenalty(prevUnit, nextUnit, near) {
@@ -96,6 +97,21 @@ function optimizeSlot(slot, list, res, base, legOf, rule) {
   return { list: curList, res: curRes };
 }
 
+const orders = (list) => (list.length < 2 ? [list] : list.flatMap((u, i) => orders([...list.slice(0, i), ...list.slice(i + 1)]).map((x) => [u, ...x])));
+
+/** Một buổi có nhận thêm được nơi này không. Ưu tiên giữ thứ tự sẵn có rồi chen vào chỗ ít đi đường nhất, không được mới xếp lại cả buổi. Không kịp thì null. */
+export function fitIn(slot, list, unit, base, legOf, slotCount) {
+  const rule = ruleFor(slotCount);
+  let best = null;
+  const attempt = (order) => {
+    const res = run(slot, order, base, legOf, false, rule);
+    if (res && (!best || res.cost < best.cost)) best = { order, cost: res.cost };
+  };
+  for (let i = 0; i <= list.length; i++) attempt([...list.slice(0, i), unit, ...list.slice(i)]);
+  if (!best && list.length < 5) orders([...list, unit]).forEach(attempt);
+  return best;
+}
+
 /** Phạt nếu cùng một hướng xa hoặc hai điểm sát nhau (<= 1,6 km) bị tách ra nhiều buổi khác nhau gây đi lặp khu vực */
 function splitCorridorPenalty(slotResults, near) {
   const seen = new Map();
@@ -133,7 +149,7 @@ function splitCorridorPenalty(slotResults, near) {
 export function arrange(all, slots, base, legOf = legMin, { start = null, tries = 90 } = {}) {
   const locked = start ? new Set(start.flat()) : null;
   const units = locked ? all.filter((u) => !locked.has(u)) : all;
-  const rule = slots.length >= 5 ? LONG : SHORT;
+  const rule = ruleFor(slots.length);
   let seed = 7;
   const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 
@@ -142,7 +158,7 @@ export function arrange(all, slots, base, legOf = legMin, { start = null, tries 
   const tightWindow = (u) => u.open.reduce((n, [a, b]) => n + (b - a), 0);
   const sectorKey = (u) => `${u.sector || "z"}_${String(Math.round(km(base, u.at))).padStart(3, "0")}`;
 
-  const orders = [
+  const attempts = [
     mustFirst((a, b) => b.min - a.min),
     mustFirst((a, b) => km(base, b.at) - km(base, a.at)),
     mustFirst((a, b) => tightWindow(a) - tightWindow(b)),
@@ -153,19 +169,19 @@ export function arrange(all, slots, base, legOf = legMin, { start = null, tries 
 
   const mustList = units.filter((u) => u.must);
   const optList = units.filter((u) => !u.must);
-  while (units.length > 1 && orders.length < tries) {
+  while (units.length > 1 && attempts.length < tries) {
     // 2/3 lượt giữ các nơi bắt buộc lên đầu, xáo ngẫu nhiên trong từng nhóm để tìm phương án ít đi vòng nhất
-    if (mustList.length && orders.length % 3 !== 0) {
+    if (mustList.length && attempts.length % 3 !== 0) {
       const mShuf = mustList.map((u) => [rand(), u]).sort((a, b) => a[0] - b[0]).map(([, u]) => u);
       const oShuf = optList.map((u) => [rand(), u]).sort((a, b) => a[0] - b[0]).map(([, u]) => u);
-      orders.push([...mShuf, ...oShuf]);
+      attempts.push([...mShuf, ...oShuf]);
     } else {
-      orders.push(units.map((u) => [rand(), u]).sort((a, b) => a[0] - b[0]).map(([, u]) => u));
+      attempts.push(units.map((u) => [rand(), u]).sort((a, b) => a[0] - b[0]).map(([, u]) => u));
     }
   }
 
   let best = null;
-  for (const order of orders) {
+  for (const order of attempts) {
     const lists = slots.map((_, i) => [...(start?.[i] || [])]);
     const now = slots.map((slot, i) => run(slot, lists[i], base, legOf, true, rule));
     const left = [];

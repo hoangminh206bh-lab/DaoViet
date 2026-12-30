@@ -12,8 +12,8 @@ import {
   ARRIVE, CHECKIN_HOURS, CHECKOUT_HOURS, LEAVE, MAX_ADULTS, MAX_CHILDREN, MAX_NIGHTS,
   MAX_ROOM_CAP, MAX_ROOMS, MODES, MONEY_MAX, about, asksArrival, at, bill, carsFor, childProfiles, clock,
   dateName, dropped, effectiveDayType, explain, freshState, fromQuery, hasChoices, hasOwn, hours,
-  isValidIsoDate, kindOf, lasts, maxEndDate, missingDates, moved, nameOf, oddMoney, originName, paired, people,
-  priceOf, putInto, range, recommendedCar, rideDay, roomOf, schedule, short, stayBase, stayOf,
+  isValidIsoDate, kindOf, lasts, maxEndDate, missingDates, nameOf, oddMoney, originName, paired, people,
+  priceOf, putInto, range, recommendedCar, rideDay, roomOf, schedule, short, slotChoices, stayBase, stayOf,
   suggestPlaces, syncKids, toQuery, travelDays, tripDays, tripNights, tripSpanLabel, vnd,
 } from "./tinh-chuyen.js";
 import {
@@ -47,7 +47,6 @@ const srcHtml = (key, name) => (hasOwn(SRC, key) ? `<a href="${esc(SRC[key][1])}
 /* ---------- Trạng thái trang ---------- */
 let state = freshState();
 let resumed = false;
-let openMove = ""; // nơi nào trong lịch đang mở hàng nút dời, bỏ
 let expandedPlaces = false;
 let placeFilterGroup = "all";
 let placeFilterPrice = "all";
@@ -326,6 +325,7 @@ function pageHtml(lang) {
       </section>
     </div>
     ${creditsBlockHtml()}
+    <dialog class="tc-sheet no-print" id="tc-sheet" aria-labelledby="tc-sheet-name"></dialog>
   </article>`;
 }
 
@@ -479,21 +479,33 @@ function fillMoney() {
 
 /* ---------- Lịch trình các ngày ---------- */
 const slotName = (i) => { const { day, name } = plan.slotInfo[i]; return `Ngày ${day + 1}, ${name.toLowerCase()}`; };
-function swapHtml(e, slot) {
-  const name = esc(nameOf(e.id)), drop = `<button type="button" data-out="${e.id}" aria-label="Bỏ ${name} khỏi lịch">Bỏ</button>`;
-  if (!e.move) return `<div class="tc-swap no-print">${drop}</div>`;
-  const arrow = (by, text, say) => `<button type="button" data-move="${e.id}" data-by="${by}" aria-label="${text}: dời ${name} ${say}"${moved(plan, e.id, by) ? "" : " disabled"}>${by < 0 ? "↑" : "↓"} ${text}</button>`;
-  const others = plan.slotInfo.map((x, i) => i).filter((i) => i !== slot && !plan.slotInfo[i].tight);
-  return `<div class="tc-swap no-print">${arrow(-1, "Lên", "lên trước")}${arrow(1, "Xuống", "ra sau")}${drop}
-    ${others.length ? `<select data-to-slot="${e.id}" aria-label="Chuyển ${name} sang buổi khác"><option value="">Chuyển sang buổi khác</option>${others.map((i) => `<option value="${i}">${slotName(i)}</option>`).join("")}</select>` : ""}</div>`;
+const PART = { "Buổi sáng": "Sáng", "Buổi chiều": "Chiều", "Đi cả ngày": "Cả ngày" };
+/** Bảng "Đổi": một câu hỏi, mỗi buổi một nút to, bấm là xong */
+function sheetHtml(id) {
+  // Cáp treo và Trúc Lâm đi chung một vòng nên đổi buổi cùng nhau
+  const both = paired(state.p) && (id === "cap-treo-da-lat" || id === "truclam"), key = both ? "cap-treo-da-lat" : id;
+  const picks = slotChoices(plan, key), free = picks.some((x) => x.xep);
+  const say = (x) => (x.state === "here" ? "đang ở đây" : x.state === "swap" ? `đổi chỗ với ${esc(nameOf(x.other))}` : x.state === "full" ? "không kịp giờ" : x.empty ? "đang trống" : "còn chỗ");
+  const days = [...new Set(picks.map((x) => x.day))];
+  return `<div class="tc-sheet__top">${imgHtml(thumb(id), "", { style: "width:56px;height:56px;" })}
+      <h3 id="tc-sheet-name">${esc(nameOf(id))}</h3>
+      <button type="button" class="tc-sheet__close" data-sheet-close aria-label="Đóng">${icon("close", 20)}</button></div>
+    ${picks.length > 1 ? `<p class="tc-sheet__ask">Bạn muốn đi buổi nào?</p>
+    ${both ? '<p class="tc-sheet__note">Cáp treo và Trúc Lâm đi chung một vòng nên đổi cùng nhau.</p>' : ""}
+    ${days.map((d) => `<div class="tc-sheet__day"><p><strong>Ngày ${d + 1}</strong>${state.ngay ? ` ${dateName(state, d)}` : ""}</p><div>${picks.filter((x) => x.day === d).map((x) => `
+      <button type="button" class="is-${x.state}" ${x.xep ? `data-pick="${x.slot}"` : "disabled"}><strong>${PART[x.name] || x.name}</strong><small>${say(x)}</small></button>`).join("")}</div></div>`).join("")}
+    ${free ? "" : '<p class="tc-sheet__note">Các buổi khác đã kín. Bỏ bớt một nơi rồi đổi lại nhé.</p>'}` : ""}
+    <button type="button" class="tc-sheet__out" data-out="${id}">Bỏ nơi này</button>`;
 }
-function rowHtml(e, n, slot) {
+function rowHtml(e, n) {
   if (!e.id) return `<li class="tc-do">${pic(e.k, 20)}<p><strong>${esc(e.text)}</strong>${e.note ? `<small>${esc(e.note)}</small>` : ""}</p></li>`;
-  const opened = openMove === e.id;
+  // Chợ đêm chỉ có buổi tối nên không có buổi nào để đổi, chỉ bỏ được
+  const name = esc(nameOf(e.id)), button = PLACES[e.id].night
+    ? `<button type="button" class="tc-swap-btn no-print" data-out="${e.id}" aria-label="Bỏ ${name}">Bỏ</button>`
+    : `<button type="button" class="tc-swap-btn no-print" data-swap="${e.id}" aria-haspopup="dialog" aria-label="Đổi ${name}">Đổi</button>`;
   return `<li class="tc-go" data-at="${e.id}"><a href="./dia-danh.html?id=${e.id}">${imgHtml(thumb(e.id), "", { style: "width:100%;height:100%;" })}<b>${n}</b></a>
     <p><strong><a href="./dia-danh.html?id=${e.id}">${esc(nameOf(e.id))}</a>${e.must ? ` <span class="tc-must" title="Bắt buộc phải ghé">${pic("star", 14)}</span>` : ""}</strong><small>${esc(e.note)}</small></p>
-    <button type="button" class="tc-swap-btn no-print" data-swap="${e.id}" aria-expanded="${opened}" aria-label="${opened ? "Xong" : "Đổi"} ${esc(nameOf(e.id))}">${opened ? "Xong" : "Đổi"}</button>
-    ${opened ? swapHtml(e, slot) : ""}</li>`;
+    ${button}</li>`;
 }
 /** Tới sớm, tới trễ: chưa đi chưa biết nên chỉ nhắc, không bắt chọn trước */
 function heedHtml({ early, late }) {
@@ -503,7 +515,7 @@ function heedHtml({ early, late }) {
       ? `Muốn vào phòng từ 6 giờ sáng thì báo trước, ${srcHtml(s.rule, s.name)} thu thêm ${vnd(cost * s.early)}đ.`
       : `Muốn vào phòng sớm thì hỏi trước${s.ask ? `, số ${esc(s.ask)}` : ""}, có thể phải trả thêm.`);
   }
-  if (late) say.push(`Tới trễ thì dời bớt nơi ở ${late} sang buổi khác.`);
+  if (late) say.push(`Tới trễ thì bấm Đổi để dời bớt nơi ở ${late} sang buổi khác.`);
   return `<p class="tc-heed"><strong>Lưu ý:</strong> ${say.join(" ")}</p>`;
 }
 
@@ -560,7 +572,7 @@ function drawPlan() {
     const ids = d.flatMap((part) => part.rows).filter((e) => e.id && !(e.id === "truclam" && paired(state.p))).map((e) => e.id);
     return `<section class="tc-day" data-day="${di}" style="--day:${color};"><h3 class="font-display">Ngày ${di + 1}${state.ngay ? ` <small>${dateName(state, di)}</small>` : ""}</h3>
       ${ids.length ? `<a class="tc-gmap no-print" href="${esc(googleMapsDirUrl(ids.map(placeById)))}" target="_blank" rel="noreferrer">${pic("pin", 15)} Chỉ đường Google Maps</a>` : ""}
-      ${d.map((part) => `<div class="tc-part"${part.slot === undefined ? "" : ` data-slot="${part.slot}"`}><h4>${part.name}${part.when ? ` <small>${part.when}</small>` : ""}</h4>${part.load ? loadHtml(part.load, part.over) : ""}<ol>${part.rows.map((e) => rowHtml(e, e.id ? ++i : 0, part.slot)).join("")}</ol>${part.heed ? heedHtml(part.heed) : ""}${part.suggestions?.length ? `<div class="tc-slot-suggest no-print"><span>Thêm nhanh:</span>${part.suggestions.map((sg) => `<button type="button" class="chip" data-add-place="${sg.id}" data-to="${part.slot}">+ ${esc(sg.name)}</button>`).join("")}</div>` : ""}</div>`).join("")}</section>`;
+      ${d.map((part) => `<div class="tc-part"${part.slot === undefined ? "" : ` data-slot="${part.slot}"`}><h4>${part.name}${part.when ? ` <small>${part.when}</small>` : ""}</h4>${part.load ? loadHtml(part.load, part.over) : ""}<ol>${part.rows.map((e) => rowHtml(e, e.id ? ++i : 0)).join("")}</ol>${part.heed ? heedHtml(part.heed) : ""}${part.suggestions?.length ? `<div class="tc-slot-suggest no-print"><span>Thêm nhanh:</span>${part.suggestions.map((sg) => `<button type="button" class="chip" data-add-place="${sg.id}" data-to="${part.slot}">+ ${esc(sg.name)}</button>`).join("")}</div>` : ""}</div>`).join("")}</section>`;
   }).join(""));
   hydrateImages($("tc-days"));
   set("tc-mine", mine ? '<p class="tc-mine">Đang theo thứ tự bạn xếp. <button type="button" class="link-btn" data-auto>Để trang xếp lại</button></p>' : "");
@@ -902,7 +914,31 @@ function applyRoomCountChange(nextCount) {
 
 function wire(root) {
   const form = root.querySelector("#tc-form");
-  const changed = (opts) => { update(opts); keepChoices(); $("tc-again")?.remove(); };
+  const sheet = root.querySelector("#tc-sheet"), toast = document.createElement("p");
+  // Để ngoài <main>: main có hiệu ứng chuyển trang nên thanh bám đáy đặt bên trong sẽ bị trôi
+  $("tc-toast")?.remove();
+  Object.assign(toast, { id: "tc-toast", className: "tc-toast no-print", lang: "vi" });
+  toast.setAttribute("role", "status");
+  document.body.append(toast);
+  // Đổi lịch xong thì báo ngay đáy màn hình kèm nút hoàn tác, bấm nhầm khỏi phải làm lại
+  let undo = null, toastEnd = 0;
+  const kept = () => ({ p: [...state.p], m: [...state.m], xep: state.xep });
+  const hush = () => { undo = null; toast.classList.remove("is-on"); };
+  const notice = (text, before = null) => {
+    undo = before;
+    toast.innerHTML = `<span>${esc(text)}</span>${before ? '<button type="button" data-undo>Hoàn tác</button>' : ""}`;
+    toast.classList.add("is-on");
+    clearTimeout(toastEnd);
+    toastEnd = setTimeout(hush, before ? 9000 : 3000);
+  };
+  toast.addEventListener("click", (e) => {
+    if (!e.target.closest("[data-undo]") || !undo) return;
+    Object.assign(state, undo);
+    syncForm(form);
+    changed();
+    notice("Đã trả lại như cũ.");
+  });
+  const changed = (opts) => { hush(); update(opts); keepChoices(); $("tc-again")?.remove(); };
   form.addEventListener("submit", (e) => e.preventDefault());
 
   form.addEventListener("change", ({ target: el }) => {
@@ -1000,18 +1036,9 @@ function wire(root) {
     if (before !== undefined && after !== undefined && Math.abs(after - before) > 1) window.scrollBy({ top: after - before, behavior: "instant" });
   };
 
-  root.addEventListener("change", ({ target: el }) => {
-    const id = el.dataset.toSlot, next = id && el.value !== "" && putInto(state, plan, id, Number(el.value));
-    if (!next) return;
-    const slot = Number(el.value);
-    redraw(`[data-at="${id}"]`, () => { Object.assign(state, next); changed(); });
-    root.querySelector(`[data-to-slot="${id}"]`)?.focus({ preventScroll: true });
-    say(`Đã chuyển ${nameOf(id)} sang ${slotName(slot)}.`);
-  });
-
   root.addEventListener("click", (e) => {
     const hit = (sel) => e.target.closest(sel);
-    const step = hit("[data-step]"), drop = hit("[data-drop]"), fix = hit("[data-fix]"), star = hit("[data-star]"), move = hit("[data-move]"), jump = hit("[data-jump]");
+    const step = hit("[data-step]"), drop = hit("[data-drop]"), fix = hit("[data-fix]"), star = hit("[data-star]"), jump = hit("[data-jump]");
     const presetBtn = hit("[data-preset]"), fixCarBtn = hit("[data-fix-car]"), fixRoomsBtn = hit("[data-fix-rooms]"), fixTripBtn = hit("[data-fix-trip]");
     const openDraftBtn = hit("[data-open-draft]"), delDraftBtn = hit("[data-del-draft]"), addPlaceBtn = hit("[data-add-place]");
     const anchorHit = hit('a[href^="#"]');
@@ -1026,9 +1053,10 @@ function wire(root) {
     if (addPlaceBtn) {
       const id = addPlaceBtn.dataset.addPlace, slot = Number(addPlaceBtn.dataset.to), next = hasOwn(PLACES, id) && putInto(state, plan, id, slot);
       if (next) {
+        const before = kept();
         redraw(`[data-slot="${slot}"]`, () => { Object.assign(state, next); syncForm(form); changed(); });
         root.querySelector(`[data-swap="${id}"]`)?.focus({ preventScroll: true });
-        say(`Đã thêm ${nameOf(id)} vào ${slotName(slot)}.`);
+        notice(`Đã thêm ${nameOf(id)}.`, before);
       }
     }
     if (step) {
@@ -1090,24 +1118,33 @@ function wire(root) {
       changed();
       (root.querySelector("[data-drop]") || root.querySelector("#tc-days a"))?.focus({ preventScroll: true });
     }
-    if (move) {
-      const { move: id, by } = move.dataset;
-      redraw(`[data-move="${id}"][data-by="${by}"]`, () => { state.xep = moved(plan, id, Number(by)) || state.xep; changed(); });
-      const same = [...root.querySelectorAll(`[data-move="${id}"]`)];
-      (same.find((el) => el.dataset.by === by && !el.disabled) || same.find((el) => !el.disabled))?.focus({ preventScroll: true });
-    }
-    const swap = hit("[data-swap]"), out = hit("[data-out]");
+    const swap = hit("[data-swap]"), pick = hit("[data-pick]"), out = hit("[data-out]");
     if (swap) {
-      const id = swap.dataset.swap;
-      redraw(`[data-swap="${id}"]`, () => { openMove = openMove === id ? "" : id; drawPlan(); });
-      root.querySelector(`[data-swap="${id}"]`)?.focus({ preventScroll: true });
+      sheet.dataset.id = swap.dataset.swap;
+      sheet.innerHTML = sheetHtml(swap.dataset.swap);
+      hydrateImages(sheet);
+      sheet.showModal();
+    }
+    if (pick) {
+      const id = sheet.dataset.id, key = id === "truclam" && paired(state.p) ? "cap-treo-da-lat" : id;
+      const { slot, other, xep } = slotChoices(plan, key).find((x) => x.slot === Number(pick.dataset.pick)), before = kept();
+      sheet.close();
+      state.xep = xep;
+      changed();
+      const row = root.querySelector(`[data-at="${id}"]`);
+      row?.classList.add("is-new");
+      row?.scrollIntoView({ block: "center" });
+      row?.querySelector("button")?.focus({ preventScroll: true });
+      notice(other ? `Đã đổi chỗ với ${nameOf(other)}.` : `Đã chuyển sang ${slotName(slot)}.`, before);
     }
     if (out) {
-      const id = out.dataset.out, day = `[data-day="${out.closest(".tc-day").dataset.day}"]`;
-      redraw(day, () => { openMove = ""; Object.assign(state, dropped(state, plan, id)); syncForm(form); changed(); });
+      const id = out.dataset.out, before = kept(), day = `[data-day="${root.querySelector(`[data-at="${id}"]`).closest(".tc-day").dataset.day}"]`;
+      if (sheet.open) sheet.close();
+      redraw(day, () => { Object.assign(state, dropped(state, plan, id)); syncForm(form); changed(); });
       root.querySelector(`${day} [data-swap], ${day} [data-add-place]`)?.focus({ preventScroll: true });
-      say(`Đã bỏ ${nameOf(id)}.`);
+      notice(`Đã bỏ ${nameOf(id)}.`, before);
     }
+    if (hit("[data-sheet-close]") || e.target === sheet) sheet.close();
     const rowsBtn = hit("[data-edit-rows]");
     if (rowsBtn) {
       rowEdit.add(rowsBtn.dataset.editRows);
@@ -1161,7 +1198,6 @@ function wire(root) {
         state = fromQuery(new URLSearchParams(found.query));
         state.yc = savePrivateNote(found.privateNotes || "");
         gpRoomReview = "";
-        openMove = "";
         syncForm(form);
         changed();
         say(`Đã mở "${found.title}".`, "tc-dossier-said");
@@ -1176,7 +1212,6 @@ function wire(root) {
       state = freshState();
       state.yc = savePrivateNote("");
       gpRoomReview = "";
-      openMove = "";
       placeFilterGroup = "all";
       placeFilterPrice = "all";
       placeSearch = "";

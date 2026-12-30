@@ -2,7 +2,7 @@
 // Đọc/ghi trạng thái URL, tính số ngày/đêm, chính sách giá trẻ em theo từng dịch vụ, cộng tiền minh bạch, xếp lịch nhiều ngày.
 // Thiết kế nhận cấu hình điểm đến (mặc định DALAT_CONFIG) để dễ nhân rộng sang các vùng khác.
 import { placeById, placeName } from "./data.js";
-import { arrange, km, legRange } from "./xep-ngay.js";
+import { arrange, fitIn, km, legRange } from "./xep-ngay.js";
 import {
   AIRPORT, BASE, BUS, CARS, CHILD_AGES, CHILD_HEIGHTS, DALAT_CONFIG, EXTRA_DAY_MEALS,
   EXTRAS, FOODS, HOLIDAYS, ORIGINS, PACES, PARKING, PLACES, PRESETS, RIDES, STAY_AREAS, STAYS, WHEN,
@@ -932,9 +932,10 @@ export function schedule(st, tries, cfg = DALAT_CONFIG) {
   const wholeSlots = wholeLast ? [...daySlots.slice(0, lastIdx).flat(), wholeLast] : null;
 
   const legOf = (a, b) => legRange(a, b, day.jam)[1], rest = cfg.paces[st.nd].rest;
+  const usable = (slotArr) => slotArr.map((x) => ({ ...x, to: Math.max(x.from, x.to - rest - (x.meal ? 30 : 0)) }));
   const fit = (slotArr, start) => arrange(
     units,
-    slotArr.map((x) => ({ ...x, to: Math.max(x.from, x.to - rest - (x.meal ? 30 : 0)) })),
+    usable(slotArr),
     base,
     legOf,
     { start, tries }
@@ -1207,41 +1208,47 @@ export function schedule(st, tries, cfg = DALAT_CONFIG) {
     hours: hrs,
     lists: plan.slots.map((x) => x.rows.map((r) => r.unit.id)),
     slotInfo: slots.map((x, i) => {
-      const { rows, back, over, shut } = plan.slots[i];
-      return { day: x.dayIdx, name: x.name, tight: x.to - x.from < 60, over, shut: shut.length, go: rows.reduce((n, r) => n + r.leg, back) };
+      const { over, shut } = plan.slots[i];
+      return { day: x.dayIdx, name: x.name, tight: x.to - x.from < 60, over, shut: shut.length };
     }),
+    fitIn: (slot, ids, id) => {
+      const unit = (x) => units.find((u) => u.id === x), res = fitIn(usable(slots)[slot], ids.map(unit), unit(id), base, legOf, slots.length);
+      return res && { ids: res.order.map((u) => u.id), cost: res.cost };
+    },
   };
 }
 
 /* ---------- Khách tự đổi lịch: đụng tới nơi nào thì chỉ nơi đó đổi chỗ, các nơi khác giữ nguyên ---------- */
 const packed = (plan, lists) => `${plan.long ? 1 : 0}:${lists.map((x) => x.join(".")).join("_")}`;
 
-/** Dời một nơi lên hoặc xuống một bậc, hết buổi thì sang buổi kế còn đủ giờ. Trả về chuỗi để ghi vào xep, hoặc null khi đã ở đầu hay cuối. */
-export function moved(plan, id, by) {
-  const lists = plan.lists.map((x) => [...x]), s = lists.findIndex((x) => x.includes(id));
-  if (s < 0) return null;
-  const i = lists[s].indexOf(id), to = i + by;
-  if (to >= 0 && to < lists[s].length) {
-    [lists[s][i], lists[s][to]] = [lists[s][to], lists[s][i]];
-    return packed(plan, lists);
-  }
-  let next = s + by;
-  while (lists[next] && plan.slotInfo[next].tight) next += by;
-  if (!lists[next]) return null;
-  lists[s].splice(i, 1);
-  lists[next][by < 0 ? "push" : "unshift"](id);
-  return packed(plan, lists);
+/** Thêm một nơi vào đúng buổi khách bấm. Trả về { p, xep }. */
+export function putInto(st, plan, id, slot) {
+  if (!plan.lists[slot]) return null;
+  return { p: [...new Set([...st.p, id])], xep: packed(plan, plan.lists.map((x, i) => (i === slot ? [...x, id] : x))) };
 }
 
-/** Đưa một nơi (đã chọn hoặc mới thêm) vào đúng buổi khách bấm, đứng ở chỗ ít quá giờ rồi ít đi đường nhất. Trả về { p, xep }. */
-export function putInto(st, plan, id, slot, cfg = DALAT_CONFIG) {
-  if (!plan.lists[slot]) return null;
-  const p = st.p.includes(id) ? st.p : [...st.p, id];
+/**
+ * Muốn đổi buổi cho một nơi thì được những buổi nào. state: here (đang ở đây), ok (còn chỗ), swap (buổi đã kín, đổi chỗ với nơi `other` thì cả hai đều kịp), full (không kịp).
+ * Chọn được thì kèm xep để ghi vào trạng thái. Thứ tự trong buổi do trang tự xếp cho ít đi đường nhất.
+ */
+export function slotChoices(plan, id) {
+  const from = plan.lists.findIndex((x) => x.includes(id));
+  if (from < 0) return [];
   const rest = plan.lists.map((x) => x.filter((y) => y !== id));
-  const tries = Array.from({ length: rest[slot].length + 1 }, (_, i) => packed(plan, rest.map((x, k) => (k === slot ? [...x.slice(0, i), id, ...x.slice(i)] : x))));
-  const cost = (xep) => { const x = schedule({ ...st, p, xep }, 6, cfg).slotInfo[slot]; return x.shut * 1e4 + x.over * 10 + x.go; };
-  const xep = tries.length < 2 ? tries[0] : tries.map((t) => [cost(t), t]).sort((a, b) => a[0] - b[0])[0][1];
-  return { p, xep };
+  const xepOf = (next) => packed(plan, rest.map((x, i) => next[i] || x));
+  return plan.slotInfo.map((info, slot) => {
+    const it = { slot, day: info.day, name: info.name, empty: !rest[slot].length };
+    if (slot === from) return { ...it, state: "here" };
+    if (info.tight) return null;
+    const room = plan.fitIn(slot, rest[slot], id);
+    if (room) return { ...it, state: "ok", xep: xepOf({ [slot]: room.ids }) };
+    let best = null;
+    for (const other of rest[slot]) {
+      const a = plan.fitIn(slot, rest[slot].filter((x) => x !== other), id), b = a && plan.fitIn(from, rest[from], other);
+      if (b && (!best || a.cost + b.cost < best.cost)) best = { other, cost: a.cost + b.cost, xep: xepOf({ [slot]: a.ids, [from]: b.ids }) };
+    }
+    return best ? { ...it, state: "swap", other: best.other, xep: best.xep } : { ...it, state: "full" };
+  }).filter(Boolean);
 }
 
 /** Bỏ một nơi mà không xáo các nơi còn lại. Bỏ cáp treo thì Trúc Lâm vẫn đứng ở buổi đó. */

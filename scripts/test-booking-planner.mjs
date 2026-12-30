@@ -718,35 +718,37 @@ test("26. A quick suggestion lands in the half-day that was tapped, keeps every 
   console.log(`  Tapped ${tapped} suggestions.`);
 });
 
-test("27. Moving or removing one place never shuffles the others; arrows skip half-days that are too short", () => {
-  let n = 0;
+test("27. The half-day picker: every offered half-day really fits, nothing else changes half-day, and removing one place leaves the rest alone", () => {
+  const seen = { here: 0, ok: 0, swap: 0, full: 0 };
   for (const st of editCases.filter((_, i) => i % 3 === 0)) {
     const plan = tc.schedule(st), ids = plan.lists.flat();
     ids.forEach((id, k) => {
-      const from = plan.lists.findIndex((x) => x.includes(id));
-      plan.slotInfo.forEach((info, slot) => {
-        if (slot === from || info.tight || (slot + k) % 2) return;
-        const after = tc.schedule({ ...st, ...tc.putInto(st, plan, id, slot) });
-        assert.ok(after.lists[slot].includes(id));
-        without(plan.lists, id).forEach((list, i) => assert.deepEqual(after.lists[i].filter((x) => list.includes(x)), list));
-        n++;
+      const from = plan.lists.findIndex((x) => x.includes(id)), picks = tc.slotChoices(plan, id);
+      assert.equal(picks.filter((x) => x.state === "here").length, 1);
+      picks.forEach((pick) => {
+        const { slot, state, other, xep } = pick;
+        seen[state]++;
+        assert.equal(!!xep, state === "ok" || state === "swap");
+        if (!xep || (slot + k) % 2) return;
+        const after = tc.schedule({ ...st, xep }), say = `${st.ngayve}/${st.x}/${st.nd}/${id} -> ${slot} (${state})`;
+        const want = plan.lists.map((x, i) => [...x.filter((y) => y !== id && y !== other), ...(i === slot ? [id] : []), ...(i === from && other ? [other] : [])].sort());
+        assert.deepEqual(after.lists.map((x) => [...x].sort()), want, say);
+        for (const i of other ? [slot, from] : [slot]) {
+          assert.ok(after.slotInfo[i].over <= 10 && !after.slotInfo[i].shut, `${say}: over ${after.slotInfo[i].over}, shut ${after.slotInfo[i].shut}`);
+          assert.ok(!plan.slotInfo[i].tight || i === from, say);
+        }
       });
       const cut = tc.dropped(st, plan, id), after = tc.schedule({ ...st, ...cut });
       assert.ok(!cut.p.includes(id) && !after.lists.flat().includes(id));
       without(plan.lists, id).forEach((list, i) => assert.deepEqual(after.lists[i].filter((x) => list.includes(x)), list));
-      for (const by of [-1, 1]) {
-        const xep = tc.moved(plan, id, by);
-        if (!xep) continue;
-        const after2 = tc.schedule({ ...st, xep }), to = after2.lists.findIndex((x) => x.includes(id));
-        assert.ok(to === from || !plan.slotInfo[to].tight, `${id} pushed into a short half-day`);
-      }
     });
   }
+  console.log(`  Half-day picker: ${JSON.stringify(seen)}`);
+  assert.ok(seen.ok > 300 && seen.swap > 100 && seen.full > 0, JSON.stringify(seen));
   // Bỏ cáp treo thì thiền viện Trúc Lâm vẫn ở buổi đó
   const st = { ...tc.freshState(), ngay: "2027-03-08", ngayve: "2027-03-09" }, plan = tc.schedule(st);
   const slot = plan.lists.findIndex((x) => x.includes("cap-treo-da-lat"));
   assert.ok(tc.schedule({ ...st, ...tc.dropped(st, plan, "cap-treo-da-lat") }).lists[slot].includes("truclam"));
-  assert.ok(n > 500, `only ${n}`);
 });
 
 /* ---------- 26. Hai vé riêng, ngày lên xe, bắt buộc đủ hai ngày ---------- */

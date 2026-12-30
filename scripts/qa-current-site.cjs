@@ -461,11 +461,11 @@ test('Lịch Đà Lạt: chọn ngày thì tự biết cuối tuần hay lễ, g
   // Đánh sao một nơi đang bị loại rồi bỏ sao
   await page.locator('[data-star="xuanhuong"]').click();
   assert.match(page.url(), /[?&.=]xuanhuong/);
-  // Đổi ngay tại từng nơi, giữ nguyên sau khi tải lại, rồi trả về cho trang xếp
+  // Bấm Đổi rồi chọn buổi khác, giữ nguyên sau khi tải lại, rồi trả về cho trang xếp
   await open(page, 'da-lat-2-ngay-1-dem.html?lang=vi&g=cuoi', '.tc-day');
   const auto = await names();
   await page.locator('[data-swap]').first().click();
-  await page.locator('[data-move][data-by="1"]').click();
+  await page.locator('#tc-sheet [data-pick]').first().click();
   const mine = await names();
   assert.notDeepEqual(mine, auto);
   assert.deepEqual([...mine].sort(), [...auto].sort());
@@ -473,12 +473,13 @@ test('Lịch Đà Lạt: chọn ngày thì tự biết cuối tuần hay lễ, g
   await page.waitForSelector('.tc-mine');
   assert.deepEqual(await names(), mine);
   // Dồn hết vào buổi đầu thì trang báo quá giờ chứ không tự bỏ nơi nào
-  for (let i = 1; i < auto.length && !(await page.locator('.tc-over').count()); i++) {
-    const last = page.locator('.tc-part[data-slot]:not([data-slot="0"]) [data-swap]').first();
-    await last.click();
-    await page.locator('[data-to-slot]').selectOption('0');
-    await page.locator('[data-swap][aria-expanded="true"]').click();
-  }
+  const crammed = await page.evaluate(() => {
+    const u = new URL(location.href), [head, body] = u.searchParams.get('xep').split(':'), lists = body.split('_');
+    u.searchParams.set('xep', `${head}:${[lists.flatMap((x) => x.split('.')).filter(Boolean).join('.'), ...lists.slice(1).map(() => '')].join('_')}`);
+    return u.href;
+  });
+  await page.goto(crammed);
+  await page.waitForSelector('.tc-over');
   assert.match(await page.locator('.tc-over').first().innerText(), /Quá giờ chừng/);
   assert.equal((await names()).length, auto.length);
   await page.click('[data-auto]');
@@ -486,7 +487,7 @@ test('Lịch Đà Lạt: chọn ngày thì tự biết cuối tuần hay lễ, g
   assert.match(await page.locator('.tc-gmap').first().getAttribute('href'), /^https:\/\/www\.google\.com\/maps\/dir\//);
 });
 
-test('Lịch Đà Lạt trên điện thoại: bấm gợi ý là vào đúng buổi đó và giữ thứ tự đã xếp; đổi, bỏ ngay tại từng nơi mà màn hình không nhảy; phải đủ hai ngày mới lưu hồ sơ', async (page) => {
+test('Lịch Đà Lạt trên điện thoại: bấm gợi ý là vào đúng buổi đó và giữ thứ tự đã xếp; bấm Đổi thì chọn buổi, bỏ và hoàn tác được; phải đủ hai ngày mới lưu hồ sơ', async (page) => {
   const slots = () => page.evaluate(() => Object.fromEntries([...document.querySelectorAll('.tc-part[data-slot]')].map((el) => [el.dataset.slot, [...el.querySelectorAll('[data-at]')].map((x) => x.dataset.at)])));
   // Đo từ đúng lúc bấm: công cụ có thể tự cuộn cho nút ra khỏi thanh đầu trang rồi mới bấm, đoạn cuộn đó không phải do web
   const jumped = (sel) => page.evaluate((q) => Math.abs(document.querySelector(q).getBoundingClientRect().top - window.pressedAt[q]), sel);
@@ -504,9 +505,9 @@ test('Lịch Đà Lạt trên điện thoại: bấm gợi ý là vào đúng bu
   await page.fill('#tc-ngay-ve', '2027-03-11');
   assert.equal(await page.locator('.tc-date.is-need').count(), 0);
   assert.equal(await page.locator('#tc-save-draft').evaluate((el) => el.disabled), false);
-  // Dời một nơi, rồi bấm lần lượt gợi ý ở mọi buổi trống
+  // Đổi buổi một nơi, rồi bấm lần lượt gợi ý ở mọi buổi trống
   await page.locator('[data-swap]').first().click();
-  await page.locator('[data-move][data-by="1"]').click();
+  await page.locator('#tc-sheet [data-pick]').last().click();
   let now = await slots();
   for (let i = 0; i < 6 && await page.locator('[data-add-place]').count(); i++) {
     const chip = page.locator('[data-add-place]').first(), { addPlace: id, to } = await chip.evaluate((el) => ({ ...el.dataset }));
@@ -518,17 +519,35 @@ test('Lịch Đà Lạt trên điện thoại: bấm gợi ý là vào đúng bu
     assert.deepEqual(next, { ...now, [to]: [id] });
     now = next;
   }
-  // Chuyển sang buổi khác, rồi bỏ
-  const id = now[Object.keys(now).at(-1)][0];
+  // Bảng Đổi: nằm gọn trong màn hình, nút đủ to, chọn xong tự đóng và cuộn tới nơi vừa đổi
+  const sheet = page.locator('#tc-sheet'), toast = page.locator('#tc-toast'), id = now[Object.keys(now).at(-1)][0];
+  const inView = (loc) => loc.evaluate((el) => { const r = el.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight && r.height > 0; });
   await page.locator(`[data-swap="${id}"]`).click();
-  await watch(`[data-at="${id}"]`);
-  await page.locator(`[data-to-slot="${id}"]`).selectOption('1');
-  assert.ok((await slots())[1].includes(id));
-  const off = await jumped(`[data-at="${id}"]`);
-  assert.ok(off < 3, `chuyển ${id}: màn hình nhảy ${off}px`);
-  await page.locator(`[data-out="${id}"]`).click();
+  await sheet.evaluate((el) => Promise.all(el.getAnimations().map((x) => x.finished)));
+  const small = await sheet.locator('button').evaluateAll((els) => els.filter((el) => el.offsetHeight < 44 || el.offsetWidth < 44).length);
+  assert.equal(small, 0, 'nút trong bảng quá nhỏ');
+  assert.ok(await sheet.evaluate((el) => el.getBoundingClientRect().bottom <= innerHeight + 1 && el.scrollWidth <= el.clientWidth));
+  await page.keyboard.press('Escape');
+  assert.equal(await sheet.evaluate((el) => el.open), false);
+  assert.deepEqual(await slots(), now);
+  await page.locator(`[data-swap="${id}"]`).click();
+  const pick = sheet.locator('[data-pick]').first(), to = await pick.getAttribute('data-pick');
+  await pick.click();
+  assert.equal(await sheet.evaluate((el) => el.open), false);
+  assert.ok((await slots())[to].includes(id));
+  await page.waitForFunction((x) => { const r = document.querySelector(`[data-at="${x}"]`).getBoundingClientRect(); return r.top > 60 && r.bottom < innerHeight - 60; }, id);
+  await page.waitForFunction(() => { const r = document.querySelector('#tc-toast.is-on')?.getBoundingClientRect(); return r && r.bottom < innerHeight && r.top > innerHeight / 2; });
+  assert.ok(await inView(toast));
+  // Hoàn tác, rồi bỏ, rồi hoàn tác
+  await toast.locator('[data-undo]').click();
+  assert.deepEqual(await slots(), now);
+  await page.locator(`[data-swap="${id}"]`).click();
+  await sheet.locator('[data-out]').click();
   assert.ok(!Object.values(await slots()).flat().includes(id));
   assert.equal(await page.locator(`[name="p"][value="${id}"]`).isChecked(), false);
+  await toast.locator('[data-undo]').click();
+  assert.deepEqual(await slots(), now);
+  assert.equal(await page.locator(`[name="p"][value="${id}"]`).isChecked(), true);
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 }, { viewport: { width: 390, height: 844 } });
 
