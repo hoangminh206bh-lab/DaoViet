@@ -179,16 +179,19 @@ test("6. roomOf() warns when 6 guests choose 1 homestay room (cap 2) and support
 });
 
 /* ---------- 6. [Review #5] Số hành khách ô tô trừ ghế tài xế & đoàn > 15 người ---------- */
-test("7. CARS separates totalSeats vs passengers (4->3, 7->6, 16->15) and groups >15 recommend multiple vehicles", () => {
-  assert.equal(gia.CARS[4].totalSeats, 4);
-  assert.equal(gia.CARS[4].passengers, 3);
+test("7. CARS separates totalSeats vs passengers (4->4, 7->6, 16->15) and groups >15 recommend multiple vehicles", () => {
+  assert.equal(gia.CARS[4].totalSeats, 5);
+  assert.equal(gia.CARS[4].passengers, 4);
   assert.equal(gia.CARS[7].totalSeats, 7);
   assert.equal(gia.CARS[7].passengers, 6);
   assert.equal(gia.CARS[16].totalSeats, 16);
   assert.equal(gia.CARS[16].passengers, 15);
 
-  // 4 người vượt 1 xe 4 chỗ (3 khách) -> gợi ý 1 xe 7 chỗ
-  assert.deepEqual(tc.recommendedCar(4), { size: 7, count: 1, maxPerCar: 6, needMultiple: false });
+  // 4 người vừa 1 xe 4 chỗ, 5 người mới cần xe 7 chỗ
+  assert.deepEqual(tc.recommendedCar(4), { size: 4, count: 1, maxPerCar: 4, needMultiple: false });
+  const st4 = tc.fromQuery(new URLSearchParams("g=cuoi&n=4&d=oto&c=4"));
+  const ride4 = tc.bill(st4, tc.schedule(st4)).groups.find((g) => g.key === "ride");
+  assert.deepEqual(ride4.sum, [1000000, 1700000]);
   assert.deepEqual(tc.recommendedCar(5), { size: 7, count: 1, maxPerCar: 6, needMultiple: false });
   assert.deepEqual(tc.recommendedCar(7), { size: 16, count: 1, maxPerCar: 15, needMultiple: false });
 
@@ -266,17 +269,21 @@ test("10. Provenance distinguishes official provider sources vs secondary articl
 });
 
 /* ---------- 10. Chính sách giá trẻ em theo từng dịch vụ ---------- */
-test("11. Child height policy differentiates <1m, 1m-1m2, and 1m2-1m4 per attraction", () => {
+test("11. Child ticket policy follows each attraction's own height and age rule", () => {
   const st = tc.freshState();
   st.n = 2;
   st.k = 3;
   st.be = [
-    { h: "u100", a: "a0_5" },
+    { h: "u100", a: "u2" },
     { h: "h100_120", a: "a6_11" },
-    { h: "h120_140", a: "a6_11" },
+    { h: "h132_140", a: "a6_11" },
   ];
   const [capSum, capHow] = tc.ticket(st, tc.priceOf(st, "cap-treo-da-lat"));
-  assert.deepEqual(capSum, [3 * 150000 + 120000, 3 * 150000 + 120000]);
+  assert.deepEqual(capSum, [2 * 150000 + 2 * 120000, 2 * 150000 + 2 * 120000]);
+  assert.deepEqual(tc.ticket(st, tc.priceOf(st, "datanla"))[0], [2 * 80000 + 2 * 50000, 2 * 80000 + 2 * 50000]);
+  assert.deepEqual(tc.ticket(st, tc.priceOf(st, "langbiang"))[0], [2 * 50000 + 2 * 25000, 2 * 50000 + 2 * 25000]);
+  // Dinh III: nguồn chỉ ghi giá trẻ em dưới 1m2, không ghi miễn vé
+  assert.deepEqual(tc.ticket(st, tc.priceOf(st, "dinh"))[0], [3 * 60000 + 2 * 40000, 3 * 60000 + 2 * 40000]);
   assert.ok(capHow.includes("dưới 1m"));
 
   const [tltySum] = tc.ticket(st, tc.priceOf(st, "thunglungtinhyeu"));
@@ -284,6 +291,26 @@ test("11. Child height policy differentiates <1m, 1m-1m2, and 1m2-1m4 per attrac
 
   const [gaSum] = tc.ticket(st, tc.priceOf(st, "ga"));
   assert.deepEqual(gaSum, [3 * 50000, 3 * 50000]);
+  const kid = (h, a) => tc.ticket({ ...st, k: 1, be: [{ h, a }] }, tc.priceOf(st, "ga"));
+  assert.deepEqual(kid("h120_132", "a6_11")[0], [100000, 100000]);
+  assert.match(kid("h120_132", "a6_11")[1], /dưới 6 tuổi hoặc dưới 1m32/);
+  assert.deepEqual(kid("h132_140", "a2_5")[0], [100000, 100000]);
+  assert.match(kid("h132_140", "a6_11")[1], /trẻ từ 1m32/);
+  // Link cũ còn mức "1m2 – dưới 1m4" vẫn mở được, lấy nửa cao hơn
+  assert.equal(tc.fromQuery(new URLSearchParams("k=1&be=h120_140:a6_11")).be[0].h, "h132_140");
+});
+
+/* ---------- Khoản lớn chưa có giá phải nói ngay cạnh tổng ---------- */
+test("21. Bill names the big items still missing; weekday cable car stops at 11:45 for lunch", () => {
+  const lacks = (q) => { const st = tc.fromQuery(new URLSearchParams(q)); return tc.bill(st, tc.schedule(st)).lacks; };
+  assert.deepEqual(lacks("g=cuoi"), []);
+  assert.deepEqual(lacks("g=cuoi&n=10&o=villa"), ["tiền phòng"]);
+  assert.deepEqual(lacks("g=cuoi&n=10&o=villa&gp=3000000"), []);
+  assert.deepEqual(lacks("g=cuoi&n=5&d=oto&c=7&o=homestay"), ["tiền phòng", "thuê ô tô"]);
+  assert.deepEqual(lacks("g=cuoi&n=5&d=oto&c=7&them=xe:2400000"), []);
+  assert.deepEqual(lacks("g=cuoi&x=bay&vd=900000"), ["vé máy bay"]);
+  assert.deepEqual(lacks("g=cuoi&tu=dn"), ["vé xe khách"]);
+  assert.deepEqual(gia.PLACES["cap-treo-da-lat"].open[0], [7 * 60 + 30, 11 * 60 + 45]);
 });
 
 /* ---------- 11. Xuất phát ngoài TP.HCM & lưu trú không bịa giá ---------- */

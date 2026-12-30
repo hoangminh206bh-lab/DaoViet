@@ -23,6 +23,8 @@ export const CHECKIN_HOURS = [H(12), H(13), H(14), H(15)];
 export const CHECKOUT_HOURS = [H(10), H(11), H(12), H(13)];
 
 export const DEFAULT_CHILD = { h: "h100_120", a: "a6_11" };
+/* Mức "1m2 – dưới 1m4" cũ nay tách đôi ở mốc 1m32; link và bản nháp cũ lấy nửa cao hơn để không báo thiếu tiền */
+const heightKey = (h) => (h === "h120_140" ? "h132_140" : hasOwn(CHILD_HEIGHTS, h) ? h : DEFAULT_CHILD.h);
 
 export const MAX_ADULTS = 12;
 export const MAX_CHILDREN = 8;
@@ -76,7 +78,7 @@ export function syncKids(st) {
   for (let i = 0; i < st.k; i++) {
     const cur = list[i] || {};
     next.push({
-      h: hasOwn(CHILD_HEIGHTS, cur.h) ? cur.h : DEFAULT_CHILD.h,
+      h: heightKey(cur.h),
       a: hasOwn(CHILD_AGES, cur.a) ? cur.a : DEFAULT_CHILD.a,
     });
   }
@@ -91,7 +93,7 @@ function parseKids(raw, count) {
   for (let i = 0; i < count; i++) {
     const [h, a] = (parts[i] || "").split(":");
     out.push({
-      h: hasOwn(CHILD_HEIGHTS, h) ? h : DEFAULT_CHILD.h,
+      h: heightKey(h),
       a: hasOwn(CHILD_AGES, a) ? a : DEFAULT_CHILD.a,
     });
   }
@@ -455,7 +457,7 @@ export const priceOf = (st, id, cfg = DALAT_CONFIG) => {
 export const rideDay = (st, r, cfg = DALAT_CONFIG) => (effectiveDayType(st, cfg).g === "le" && r.le ? r.day.map((v, i) => Math.round(v * r.le[i])) : r.day);
 export const carsFor = (st, size, cfg = DALAT_CONFIG) => Math.ceil(people(st) / (cfg.cars[size].passengers ?? cfg.cars[size].seats));
 
-/** Đề xuất cỡ xe ô tô hợp lý theo số hành khách (đã trừ ghế tài xế: 4 chỗ -> 3 khách, 7 chỗ -> 6 khách, 16 chỗ -> 15 khách) */
+/** Đề xuất cỡ xe ô tô hợp lý theo số hành khách (4 chỗ -> 4 khách, 7 chỗ -> 6 khách, 16 chỗ -> 15 khách) */
 export function recommendedCar(n, cfg = DALAT_CONFIG) {
   const sizes = Object.keys(cfg.cars).map(Number).sort((a, b) => a - b);
   const capOf = (sz) => cfg.cars[sz].passengers ?? cfg.cars[sz].seats;
@@ -484,17 +486,17 @@ export function ticket(st, x) {
   let freeK = 0, kidK = 0, adultK = 0;
   for (const c of kids) {
     const cm = CHILD_HEIGHTS[c.h]?.cm ?? 110;
-    if (cm < rule.freeUnder) freeK++;
+    if (cm < rule.freeUnder || rule.freeAges?.includes(c.a)) freeK++;
     else if (cm < rule.kidUnder) kidK++;
     else adultK++;
   }
   let total = times(x.adult, st.n + adultK);
   if (kidK) total = plus(total, times(x.kid ?? x.adult, kidK));
   const parts = [`${say(x.adult)} × ${st.n} người lớn`];
-  const fmtH = (cm) => (cm % 100 === 0 ? `${cm / 100}m` : `${Math.floor(cm / 100)}m${Math.round((cm % 100) / 10)}`);
+  const fmtH = (cm) => (cm % 100 === 0 ? `${cm / 100}m` : `${Math.floor(cm / 100)}m${cm % 10 ? cm % 100 : (cm % 100) / 10}`);
   if (adultK) parts.push(`${say(x.adult)} × ${adultK} trẻ từ ${fmtH(rule.kidUnder)}`);
   if (kidK) parts.push(`${say(x.kid)} × ${kidK} trẻ em`);
-  if (freeK) parts.push(`miễn phí × ${freeK} bé dưới ${fmtH(rule.freeUnder)}`);
+  if (freeK) parts.push(`miễn phí × ${freeK} ${rule.freeText || `bé dưới ${fmtH(rule.freeUnder)}`}`);
   return [total, parts.join(", ")];
 }
 
@@ -504,6 +506,7 @@ export function bill(st, plan, cfg = DALAT_CONFIG) {
     return {
       invalid: true,
       errors: plan.errors || [],
+      lacks: [],
       groups: [],
       blanks: [],
       sum: [0, 0],
@@ -685,7 +688,14 @@ export function bill(st, plan, cfg = DALAT_CONFIG) {
   const officialRows = allRows.filter((r) => r.src && cfg.src[r.src]?.[2] === "official").length;
   const secondaryRows = allRows.filter((r) => r.src && cfg.src[r.src]?.[2] === "secondary").length;
   const missing = blanks.filter((b) => !b.own && b.key !== "phong" && b.key !== "gui").length;
-  return { invalid: false, errors: [], groups, blanks, sum, perPerson, missing, warnings, verifiedRows, officialRows, secondaryRows, days, nights };
+  // Khoản lớn chưa có số: phải nói ngay cạnh tổng tiền, đừng để khách tưởng tổng đã đủ
+  const open = (key) => blanks.some((b) => (b.key || b.field) === key && !b.own);
+  const lacks = [
+    open("gp") && "tiền phòng",
+    open("xe") && "thuê ô tô",
+    (open("vd") || (st.x === "bay" && open("ve"))) && (st.x === "bay" ? "vé máy bay" : "vé xe khách"),
+  ].filter(Boolean);
+  return { invalid: false, errors: [], lacks, groups, blanks, sum, perPerson, missing, warnings, verifiedRows, officialRows, secondaryRows, days, nights };
 }
 
 /** Số khách nhập có gì lạ không: trả về câu nhắc, không cấm nhập. what: vd, ve, gp, hoặc khoảng tiền trang đã tính để so. */

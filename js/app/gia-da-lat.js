@@ -43,7 +43,8 @@ export const ORIGINS = {
 export const CHILD_HEIGHTS = {
   u100: { name: "Dưới 1m", cm: 95 },
   h100_120: { name: "1m – dưới 1m2", cm: 110 },
-  h120_140: { name: "1m2 – dưới 1m4", cm: 130 },
+  h120_132: { name: "1m2 – dưới 1m32", cm: 125 },
+  h132_140: { name: "1m32 – dưới 1m4", cm: 135 },
   o140: { name: "Từ 1m4 trở lên", cm: 145 },
 };
 export const CHILD_AGES = {
@@ -93,10 +94,13 @@ const H = (h, m = 0) => h * 60 + m;
 const ALL_DAY = [[H(5), H(22)]];
 
 /* Chính sách chiều cao theo từng điểm (tham khảo bảng chiều cao miễn vé và trang bán vé Dalattourist/MerPerle).
-   freeUnder: dưới mức cm này miễn vé; kidUnder: dưới mức cm này tính giá trẻ em; null = chưa xác minh ngưỡng. */
+   freeUnder: dưới mức cm này miễn vé; kidUnder: dưới mức cm này tính giá trẻ em; null = chưa xác minh ngưỡng.
+   freeAges: nhóm tuổi được miễn vé dù cao bao nhiêu; freeText: câu ghi trên bảng tiền.
+   Trang đặt vé Dalattourist (Datanla, Langbiang, cáp treo) ghi: dưới 1m miễn vé, từ 1m đến dưới 1m4 giá trẻ em. */
 const KID_120 = { freeUnder: 100, kidUnder: 120, note: "dưới 1m miễn vé, 1m–dưới 1m2 giá trẻ em, từ 1m2 giá người lớn" };
 const KID_140 = { freeUnder: 100, kidUnder: 140, note: "dưới 1m miễn vé, 1m–dưới 1m4 giá trẻ em, từ 1m4 giá người lớn" };
-const KID_GA = { freeUnder: 120, kidUnder: 120, note: "trẻ dưới 1m2 miễn vé vào ga" };
+const KID_DINH = { freeUnder: 0, kidUnder: 120, note: "dưới 1m2 giá trẻ em, từ 1m2 giá người lớn" };
+const KID_GA = { freeUnder: 132, kidUnder: 132, freeAges: ["u2", "a2_5"], freeText: "bé dưới 6 tuổi hoặc dưới 1m32", note: "dưới 6 tuổi hoặc dưới 1m32 miễn vé vào ga" };
 const KID_UNKNOWN = { freeUnder: null, kidUnder: null, note: "chưa xác minh giá trẻ em, tạm tính như người lớn" };
 
 /* Vé một người: adult và kid là số tiền, hoặc [thấp, cao]. free: không bán vé. Không có adult lẫn free nghĩa là chưa rõ giá.
@@ -106,14 +110,14 @@ export const PLACES = {
   xuanhuong: { free: true, open: ALL_DAY, go: [45, 90], sector: "center" },
   lamvien: { free: true, open: ALL_DAY, go: [30, 45], sector: "center" },
   nhathotho: { free: true, open: [[H(6), H(18)]], go: [20, 40], sector: "center" },
-  "cap-treo-da-lat": { adult: 150000, kid: 120000, kidRule: KID_120, src: "cap", how: "vé khứ hồi", open: [[H(7, 30), H(12)], [H(13), H(16, 45)]], weekend: [[H(7, 30), H(16, 45)]], go: [40, 60], wait: [5, 25, 60], sector: "south" },
+  "cap-treo-da-lat": { adult: 150000, kid: 120000, kidRule: KID_140, src: "cap", how: "vé khứ hồi", open: [[H(7, 30), H(11, 45)], [H(13), H(16, 45)]], weekend: [[H(7, 30), H(16, 45)]], go: [40, 60], wait: [5, 25, 60], sector: "south" },
   truclam: { free: true, open: [[H(7), H(17)]], go: [60, 90], sector: "south" },
-  langbiang: { adult: 50000, kid: 25000, kidRule: KID_120, src: "ve", open: [[H(7, 30), H(17)]], early: true, go: [60, 120], wait: [0, 10, 20], sector: "north" },
+  langbiang: { adult: 50000, kid: 25000, kidRule: KID_140, src: "ve", open: [[H(7, 30), H(17)]], early: true, go: [60, 120], wait: [0, 10, 20], sector: "north" },
   linhphuoc: { free: true, open: [[H(7), H(17)]], go: [60, 90], wait: [0, 0, 15], sector: "east" },
   chodem: { free: true, night: true, go: [60, 120], sector: "center" },
-  datanla: { adult: 80000, kid: 50000, kidRule: KID_120, src: "ve", how: "thác 1", open: [[H(7, 30), H(16, 30)]], go: [60, 90], wait: [0, 10, 20], sector: "south" },
+  datanla: { adult: 80000, kid: 50000, kidRule: KID_140, src: "ve", how: "thác 1", open: [[H(7, 30), H(16, 30)]], go: [60, 90], wait: [0, 10, 20], sector: "south" },
   vuonhoa: { adult: 100000, kid: 50000, kidRule: KID_120, src: "hoa", open: [[H(6, 30), H(18)]], go: [60, 90], wait: [0, 10, 20], sector: "center" },
-  dinh: { adult: 60000, kid: 40000, kidRule: KID_120, src: "dinh", open: [[H(7), H(17, 30)]], go: [60, 90], wait: [0, 10, 20], sector: "center" },
+  dinh: { adult: 60000, kid: 40000, kidRule: KID_DINH, src: "dinh", open: [[H(7), H(17, 30)]], go: [60, 90], wait: [0, 10, 20], sector: "center" },
   thunglungtinhyeu: { adult: 250000, kid: [125000, 150000], kidRule: KID_140, le: { adult: 270000 }, src: "tlty", how: "gồm xe điện, đạp vịt", open: [[H(7), H(17)]], go: [150, 240], wait: [0, 10, 25], sector: "north" },
   tuyenlam: { free: true, open: [[H(6), H(17, 30)]], go: [60, 120], sector: "south" },
   ga: { adult: 50000, kid: 0, kidRule: KID_GA, src: "ga", how: "vào ga, chưa gồm vé tàu", open: [[H(7), H(17)]], go: [30, 60], wait: [0, 10, 20], sector: "center" },
@@ -139,7 +143,7 @@ export const EXTRAS = {
   truot: {
     at: "datanla", name: "Xe trượt máng thác 1", note: "khứ hồi",
     adult: 130000, kid: 90000,
-    kidRule: KID_120,
+    kidRule: KID_140,
     src: "datanla", go: [90, 120], wait: [5, 20, 45],
   },
 };
@@ -221,10 +225,11 @@ export const RIDES = {
   oto: { name: "Ô tô có tài xế" },
   khong: { name: "Taxi, hoặc có xe sẵn", line: "Không tính tiền thuê xe" },
 };
-/* Ô tô có tài xế: phân biệt rõ tổng số ghế (totalSeats) và số hành khách tối đa sau khi trừ 1 ghế tài xế (passengers / seats).
+/* Ô tô có tài xế: totalSeats là tổng số ghế kể cả tài xế, passengers là số khách tối đa.
+   "Xe 4 chỗ" là cách gọi theo số khách: xe có 5 ghế, chở được 4 khách. Xe 7 và 16 chỗ thì gọi theo tổng số ghế.
    day để null là chưa có giá tham khảo chắc chắn, khách tự nhập. */
 export const CARS = {
-  4: { totalSeats: 4, passengers: 3, seats: 3, day: [500000, 850000], src: "tlty" },
+  4: { totalSeats: 5, passengers: 4, seats: 4, day: [500000, 850000], src: "tlty" },
   7: { totalSeats: 7, passengers: 6, seats: 6, day: null },
   16: { totalSeats: 16, passengers: 15, seats: 15, day: null },
 };

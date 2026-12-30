@@ -140,7 +140,7 @@ function pageHtml(lang) {
           <div class="tc-kids tc-hide" data-when="be">
             <div class="tc-kids__head">
               <strong>Chiều cao &amp; độ tuổi từng trẻ em</strong>
-              <small>Ngưỡng chiều cao tham khảo theo từng điểm (Cáp treo/Datanla dưới 1m2, Thung lũng Tình Yêu dưới 1m4, Ga Đà Lạt miễn dưới 1m2 — nên kiểm tra lại tại quầy): ${srcHtml("tre")}.</small>
+              <small>Giá trẻ em tới dưới 1m4 ở cáp treo, Datanla, Langbiang, Thung lũng Tình Yêu; tới dưới 1m2 ở vườn hoa, Dinh III. Ga Đà Lạt miễn vé dưới 6 tuổi hoặc dưới 1m32. Nguồn: ${srcHtml("ve")}; ${srcHtml("tre")}.</small>
             </div>
             <div class="tc-kids__list" id="tc-kids-list"></div>
           </div>
@@ -796,15 +796,15 @@ function update({ money = false } = {}) {
     set("tc-bar-each", "Cần chỉnh lại thời gian");
   } else {
     set("tc-who", `${n} người · ${spanText} · ${isValidIsoDate(state.ngay) ? dateName(state) : state.g === "le" ? "lễ Tết" : WHEN[state.g].name.toLowerCase()} · ${MODES[state.x].name.toLowerCase().replace("đà lạt", "Đà Lạt")}${nights > 0 ? ` · ${esc(s.name)}` : ""}`);
-    const least = state.g === "le" ? "ít nhất " : "";
+    const lacks = b.lacks.length ? `Chưa gồm ${b.lacks.join(", ")}` : "", least = state.g === "le" || lacks ? "ít nhất " : "";
     const each = `${short(b.sum.map((v) => v / n))} triệu một người (${range(b.perPerson)})`;
     set("tc-sum", short(b.sum));
     set("tc-exact-vnd", `Chi tiết: ${least}${range(b.sum)}`);
     set("tc-min", least);
     set("tc-each", each);
-    set("tc-state", b.missing ? `Tạm tính, còn ${b.missing} khoản chưa cộng` : "Tạm tính, các khoản chính đã có số");
+    set("tc-state", `${lacks ? `<strong class="tc-lack">${lacks}</strong>` : ""}${b.missing ? `Tạm tính, còn ${b.missing} khoản chưa cộng` : "Tạm tính, các khoản chính đã có số"}`);
     set("tc-bar-sum", `<span class="tc-min">${least}</span><i>${short(b.sum)} triệu</i>`);
-    set("tc-bar-each", `${short(b.sum.map((v) => v / n))} triệu / người`);
+    set("tc-bar-each", lacks || `${short(b.sum.map((v) => v / n))} triệu / người`);
   }
   set("tc-odd-ve", esc(oddMoney(state, "vd", state.vd) || oddMoney(state, "ve", state.ve)));
   set("tc-odd-gp", esc(oddMoney(state, "gp", state.gp)));

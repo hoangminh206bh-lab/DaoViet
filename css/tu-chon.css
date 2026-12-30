@@ -207,6 +207,7 @@
 
 .tc-min { font: 500 .95rem/1 var(--font-sans); white-space: pre-wrap; }
 #tc-sum, #tc-bar-sum i { font-style: normal; white-space: nowrap; }
+.tc-lack { display: block; color: var(--c-pop); }
 
 /* Nhãn phân biệt xác minh & ước tính */
 .tc-legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
