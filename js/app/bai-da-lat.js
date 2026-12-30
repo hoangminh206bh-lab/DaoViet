@@ -9,13 +9,15 @@ import {
   PACES, PLACES, PRESETS, RIDES, SRC, STAY_AREAS, STAY_TYPES, STAYS, WHEN,
 } from "./gia-da-lat.js";
 import {
-  ARRIVE, CHECKIN_HOURS, CHECKOUT_HOURS, LEAVE, MODES, MONEY_MAX, about, at, bill, carsFor,
+  ARRIVE, CHECKIN_HOURS, CHECKOUT_HOURS, LEAVE, MAX_DAYS, MAX_NIGHTS, MODES, MONEY_MAX, about, at, bill, carsFor,
   childProfiles, clock, dateName, explain, freshState, fromQuery, hasChoices, hours, kindOf,
-  lasts, moved, nameOf, oddMoney, originName, paired, people, priceOf, range, recommendedCar,
+  lasts, maxEndDate, moved, nameOf, oddMoney, originName, paired, people, priceOf, range, recommendedCar,
   rideDay, roomOf, schedule, short, stayBase, stayOf, suggestPlaces, syncKids, toQuery,
   tripDays, tripNights, tripSpanLabel, vnd,
 } from "./tinh-chuyen.js";
-import { buildBookingDossier, deleteDraft, dossierToText, loadDrafts, saveDraft } from "./ho-so-booking.js";
+import {
+  buildBookingDossier, deleteDraft, dossierToText, loadDrafts, loadPrivateNote, saveDraft, savePrivateNote,
+} from "./ho-so-booking.js";
 
 const DAY_COLORS = ["#b3261e", "#0f766e", "#9a5b13", "#3b5998", "#6d3b7d"];
 const FIRST_SHOWN = 12;
@@ -24,7 +26,7 @@ const PIC = {
   bus: '<path d="M6.4 4h11.2c.8 0 1.4.6 1.4 1.4V17H5V5.4C5 4.6 5.6 4 6.4 4ZM5 11h14M7.6 17v2.6M16.4 17v2.6M8.4 14h.01M15.6 14h.01"/>',
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/>',
   moon: '<path d="M20 14.2A8.2 8.2 0 0 1 9.8 4 8.2 8.2 0 1 0 20 14.2Z"/>',
-  car: '<path d="M3 16v-3.6l2.2-1L7.4 7h8l3 4.2 2.6 1V16h-2M8.6 16h6.2M3 16h1.4M7 11.2h10.6"/><circle cx="6.5" cy="16.4" r="2"/><circle cx="17" cy="16.4" r="2"/>',
+  car: '<path d="M3 16v-3.6l2.2-1L7.4 7h8l3 4.2 2.6 1V16h-2M8.6 16h6.2M3 16h1.4M7.1 11.2h10.6"/><circle cx="6.5" cy="16.4" r="2"/><circle cx="17" cy="16.4" r="2"/>',
   bike: '<circle cx="5.6" cy="17" r="3"/><circle cx="18.4" cy="17" r="3"/><path d="M8.6 17h5.2l2.6-6.4-1.6-3.8h2.6M2.8 11.6h6.4l1.4 2.4h3.6M16.4 10.6l2 3.4"/>',
   bed: '<path d="M4 18v-7.4M4 15h16v3M20 15v-1.6c0-1.6-1-2.8-2.6-2.8H9.4V15M4 11.6h5.4"/>',
   bag: '<path d="M6 8h12l1 12H5L6 8ZM9 8V6a3 3 0 0 1 6 0v2"/>',
@@ -53,14 +55,20 @@ let placeSearch = "";
 let plan = null;
 let lastBill = null;
 let lastDossier = null;
+const tripFixes = new Map();
 
 function readChoices() {
   const q = new URLSearchParams(location.search);
-  resumed = !hasChoices(q) && !!tripStore.get();
+  const hadUrlChoices = hasChoices(q);
+  resumed = !hadUrlChoices && !!tripStore.get();
   state = fromQuery(resumed ? new URLSearchParams(tripStore.get()) : q);
+  // Chỉ nạp ghi chú riêng tư từ localStorage khi đang quay lại phiên của chính người dùng (không nạp khi mở link chia sẻ mới)
+  if (!hadUrlChoices) state.yc = loadPrivateNote();
 }
 function keepChoices() {
-  history.replaceState(null, "", `?${toQuery(state, new URLSearchParams(location.search))}`);
+  const q = toQuery(state, new URLSearchParams(location.search));
+  q.delete("yc");
+  history.replaceState(null, "", `?${q}`);
   tripStore.set(String(toQuery(state)));
 }
 
@@ -119,8 +127,9 @@ function pageHtml(lang) {
           <h2 class="font-display">1. Đi ngày nào, mấy người</h2>
           <div class="tc-dates">
             <div class="tc-date"><label for="tc-ngay"><strong>Ngày khởi hành</strong><small id="tc-ngay-note"></small></label><input type="date" id="tc-ngay" name="ngay" min="${today()}" value="${state.ngay}"></div>
-            <div class="tc-date"><label for="tc-ngay-ve"><strong>Ngày kết thúc</strong><small id="tc-ngayve-note">Để trống sẽ tính 2 ngày 1 đêm</small></label><input type="date" id="tc-ngay-ve" name="ngayve" min="${state.ngay || today()}" value="${state.ngayve}"></div>
+            <div class="tc-date"><label for="tc-ngay-ve"><strong>Ngày kết thúc</strong><small id="tc-ngayve-note">Tối đa ${MAX_DAYS} ngày ${MAX_NIGHTS} đêm (để trống tính 2N1Đ)</small></label><input type="date" id="tc-ngay-ve" name="ngayve" min="${state.ngay || today()}"${state.ngay ? ` max="${maxEndDate(state.ngay)}"` : ""} value="${state.ngayve}"></div>
           </div>
+          <div class="tc-alert tc-alert--err tc-hide" id="tc-trip-err" role="alert"></div>
           <fieldset><legend class="sr-only">Ngày thường, cuối tuần hay lễ Tết</legend>
             <div class="tc-row tc-row--3 tc-row--when">${Object.entries(WHEN).map(([k, w]) => option("g", k, `<strong>${w.name}</strong><small>${w.line}</small>`)).join("")}</div>
           </fieldset>
@@ -128,7 +137,7 @@ function pageHtml(lang) {
           <div class="tc-kids tc-hide" data-when="be">
             <div class="tc-kids__head">
               <strong>Chiều cao &amp; độ tuổi từng trẻ em</strong>
-              <small>Mỗi điểm tham quan có ngưỡng chiều cao riêng (vd: Cáp treo/Datanla tính trẻ em dưới 1m2, Thung lũng Tình Yêu dưới 1m4, Ga Đà Lạt miễn dưới 1m2): ${srcHtml("tre")}.</small>
+              <small>Ngưỡng chiều cao tham khảo theo từng điểm (Cáp treo/Datanla dưới 1m2, Thung lũng Tình Yêu dưới 1m4, Ga Đà Lạt miễn dưới 1m2 — nên kiểm tra lại tại quầy): ${srcHtml("tre")}.</small>
             </div>
             <div class="tc-kids__list" id="tc-kids-list"></div>
           </div>
@@ -147,6 +156,7 @@ function pageHtml(lang) {
             <label><span id="tc-den-name"></span><select name="den"></select></label>
             <label><span id="tc-di-name"></span><select name="di"></select></label>
           </div>
+          <p class="tc-tip tc-hide" id="tc-fly-note"></p>
           <div class="tc-hide" data-when="ve"><div class="tc-fill">
             <p><strong>Giá vé một người</strong><small id="tc-fare"></small></p>
             <label class="tc-fare">Đi ${moneyBox("vd", "tc-vd")}</label>
@@ -155,7 +165,7 @@ function pageHtml(lang) {
           </div></div>
           <fieldset class="tc-hide" data-when="pho"><legend>Phương tiện di chuyển tại Đà Lạt</legend>
             <div class="tc-row tc-row--3 tc-row--slim">${Object.entries(RIDES).map(([k, r]) => option("d", k, `${pic({ may: "bike", oto: "car", khong: "key" }[k], 22)}<strong>${r.name}</strong><small data-ride="${k}"></small>`)).join("")}</div>
-            <div class="tc-row tc-row--3 tc-row--slim tc-hide" data-when="oto">${Object.keys(CARS).map((k) => option("c", k, `<strong>Xe ${k} chỗ</strong><small data-car="${k}"></small>`, "tc-opt--plain")).join("")}</div>
+            <div class="tc-row tc-row--3 tc-row--slim tc-hide" data-when="oto">${Object.entries(CARS).map(([k, c]) => option("c", k, `<strong>Xe ${k} chỗ (${c.passengers} khách)</strong><small data-car="${k}"></small>`, "tc-opt--plain")).join("")}</div>
             <div class="tc-alert tc-hide" id="tc-car-warn" role="status"></div>
           </fieldset>
         </section>
@@ -177,9 +187,10 @@ function pageHtml(lang) {
                     <i>${s.sourceType === "recommended" ? "Dạo Việt đề xuất" : "Nhập giá thực tế"}</i>
                     ${s.early === null && s.ask ? `<i>Giờ nhận phòng: gọi ${esc(s.ask)}</i>` : [...rule(s), s.bag].filter(Boolean).map((x) => `<i>${esc(x)}</i>`).join("")}
                   </span>`, "tc-opt--stay", `data-stay-kind="${s.type}"`)).join("")}
-                ${option("o", "khac", `<span class="tc-stay"><strong>Chỗ nghỉ bạn tự chọn</strong><b data-room="khac"></b></span><small>Khách sạn, homestay, villa, resort hoặc nhà người quen bạn đã ngắm sẵn</small><span class="tc-tags"><i>Tự nhập tên, khu vực &amp; giá</i></span>`, "tc-opt--stay", `data-stay-kind="custom"`)}
+                ${option("o", "khac", `<span class="tc-stay"><strong>Chỗ nghỉ bạn tự chọn</strong><b data-room="khac"></b></span><small>Khách sạn, homestay, villa, resort hoặc nhà người quen bạn đã ngắm sẵn</small><span class="tc-tags"><i>Tự nhập tên, khu vực, sức chứa &amp; giá</i></span>`, "tc-opt--stay", `data-stay-kind="custom"`)}
               </div>
             </fieldset>
+            <div class="tc-alert tc-hide" id="tc-stay-warn" role="status"></div>
             <div class="tc-hide" data-when="khac"><div class="tc-fill tc-fill--col">
               <div class="tc-fill__row">
                 <p><label for="tc-gp"><strong id="tc-gp-label">Tiền phòng một đêm, cả nhóm</strong></label><small id="tc-gp-note">Nhập giá 1 đêm cả đoàn; trang sẽ tự nhân theo số đêm.</small></p>
@@ -188,10 +199,11 @@ function pageHtml(lang) {
               <p class="tc-odd" id="tc-odd-gp" role="status"></p>
               <div class="tc-stay-custom">
                 <label><span>Tên chỗ nghỉ (tùy chọn)</span><input type="text" id="tc-oten" name="oten" maxlength="80" placeholder="Ví dụ: Ana Mandara, Dalat Wonder..." value="${esc(state.oten)}"></label>
-                <label><span>Khu vực (tính quãng đường)</span>
+                <label><span>Khu vực (tính quãng đường ước tính)</span>
                   <select name="okhu">${Object.entries(STAY_AREAS).map(([k, a]) => `<option value="${k}">${esc(a.name)}</option>`).join("")}</select>
                 </label>
                 <label><span>Số phòng / căn</span><input type="number" id="tc-oph" name="oph" min="0" max="10" placeholder="Tự tính" value="${state.oph || ""}"></label>
+                <label><span>Sức chứa / phòng (khách)</span><input type="number" id="tc-osuc" name="osuc" min="0" max="20" placeholder="Mặc định" value="${state.osuc || ""}"></label>
                 <label><span>Giờ nhận phòng</span><select name="ci"><option value="0">Mặc định (14:00)</option>${CHECKIN_HOURS.map((m) => `<option value="${m}">${clock(m)}</option>`).join("")}</select></label>
                 <label><span>Giờ trả phòng</span><select name="co"><option value="0">Mặc định (12:00)</option>${CHECKOUT_HOURS.map((m) => `<option value="${m}">${clock(m)}</option>`).join("")}</select></label>
               </div>
@@ -228,7 +240,7 @@ function pageHtml(lang) {
             <select id="tc-pprice" aria-label="Lọc theo giá vé">
               <option value="all">Mọi mức vé</option>
               <option value="free">Miễn phí</option>
-              <option value="paid">Có vé (đã có nguồn)</option>
+              <option value="paid">Có giá tham khảo</option>
               <option value="unverified">Chưa xác minh giá</option>
             </select>
           </div>
@@ -272,7 +284,7 @@ function pageHtml(lang) {
           <ul id="tc-blank"></ul>
         </div>
         <div class="tc-budget"><label for="tc-ns"><strong>Ngân sách dự kiến cả đoàn</strong></label>${moneyBox("ns", "tc-ns")}<p id="tc-ns-say" role="status"></p></div>
-        <p class="tc-bill__note">Giá có nguồn xem ngày ${CHECKED}. <span id="tc-note"></span></p>
+        <p class="tc-bill__note">Dữ liệu giá xem ngày ${CHECKED} (tách nguồn đơn vị vận hành và bài tham khảo). <span id="tc-note"></span></p>
       </aside>
 
       <section class="tc-plan" id="lich-trinh">
@@ -280,8 +292,8 @@ function pageHtml(lang) {
         <p class="tc-tip" id="tc-loose"></p>
         <p class="tc-tip tc-pace-note" id="tc-pace-note"></p>
         <div class="tc-legend">
-          <span class="tc-badge-ok">Đã xác minh: giờ mở cửa &amp; giá vé có nguồn (${CHECKED})</span>
-          <span class="tc-badge-est">Ước tính: thời gian đi lại, xếp hàng &amp; tham quan</span>
+          <span class="tc-badge-ok">Giá &amp; giờ mở cửa: nguồn đơn vị vận hành hoặc bài tham khảo (${CHECKED})</span>
+          <span class="tc-badge-est">Ước tính: quãng đường chim bay ×1,35, kẹt xe &amp; thời gian ghé</span>
         </div>
         <div class="tc-tools no-print">
           <button type="button" class="btn btn-sm" id="tc-edit" aria-pressed="false">Đổi thứ tự</button>
@@ -301,13 +313,13 @@ function pageHtml(lang) {
               <p class="tc-dossier__eyebrow">Hồ sơ chuyến đi tổng hợp</p>
               <h2 class="font-display" id="tc-dossier-title">Bản tổng hợp yêu cầu chuyến đi</h2>
             </div>
-            <span class="tc-dossier__status">Bản nháp cục bộ · Chưa gửi đối tác</span>
+            <span class="tc-dossier__status">Bản nháp riêng tư · Chưa gửi đối tác</span>
           </div>
-          <p class="tc-dossier__disclaimer">Đây là bản tổng hợp có cấu trúc phục vụ tự chuẩn bị chuyến đi và sẵn sàng kết nối đối tác dịch vụ trong tương lai. Ở giai đoạn hiện tại, bản nháp chỉ lưu trên trình duyệt của bạn — hệ thống <strong>chưa gửi yêu cầu thật</strong>, <strong>chưa giữ phòng</strong> và <strong>chưa đặt vé</strong>.</p>
+          <p class="tc-dossier__disclaimer">Bản nháp lưu cục bộ trên trình duyệt của bạn, chưa gửi yêu cầu thật, chưa kiểm tra phòng trống và chưa đặt dịch vụ. Liên kết chia sẻ công khai chỉ mang cấu hình chuyến đi, <strong>không gắn nội dung yêu cầu bổ sung</strong>.</p>
 
           <div class="tc-dossier__notes no-print">
-            <label for="tc-yc"><strong>Yêu cầu bổ sung (tùy chọn)</strong><small>Ví dụ: cần phòng gần nhau, ăn chay, ghế trẻ em trên xe, đón tại sân bay...</small></label>
-            <textarea id="tc-yc" name="yc" rows="2" maxlength="400" placeholder="Ghi chú riêng cho chuyến đi của bạn...">${esc(state.yc)}</textarea>
+            <label for="tc-yc"><strong>Yêu cầu bổ sung riêng tư (tùy chọn)</strong><small>Chỉ lưu trên máy bạn và khi tải/chép hồ sơ — không đưa vào URL chia sẻ. Tránh nhập mật khẩu hay thông tin thẻ.</small></label>
+            <textarea id="tc-yc" name="yc" rows="2" maxlength="400" placeholder="Ví dụ: cần phòng tầng trệt, ăn chay, ghế trẻ em...">${esc(state.yc)}</textarea>
           </div>
 
           <div class="tc-dossier__grid" id="tc-dossier-grid"></div>
@@ -316,7 +328,7 @@ function pageHtml(lang) {
             <button type="button" class="btn btn-sm is-primary" id="tc-save-draft">Lưu bản nháp trên máy</button>
             <button type="button" class="btn btn-sm" id="tc-copy-summary">Sao chép tóm tắt</button>
             <button type="button" class="btn btn-sm" id="tc-export-json">Tải hồ sơ JSON</button>
-            <button type="button" class="btn btn-sm" id="tc-dossier-share">Chép link chia sẻ</button>
+            <button type="button" class="btn btn-sm" id="tc-dossier-share">Chép link chia sẻ công khai</button>
             <button type="button" class="btn btn-sm" id="tc-dossier-print">${icon("print", 15)} In / Lưu PDF</button>
             <span id="tc-dossier-said" role="status"></span>
           </div>
@@ -398,12 +410,25 @@ const lineSum = (g) => (g.own ? `${range(g.sum)}<small>bạn nhập</small>` : b
 const lineHtml = (g) => `
   <details class="tc-line${g.own ? " is-own" : ""}" data-line="${g.key}"${openLines.has(g.key) ? " open" : ""}>
     <summary>${pic(LINE_ICON[g.key]())}<span>${g.name}</span><b>${lineSum(g)}</b></summary>
-    <ul>${g.rows.map((r) => `<li><span>${esc(r.name)}<small>${esc(r.how)}${r.src ? `<br>${srcHtml(r.src)}, ${CHECKED}` : ""}</small></span><b>${range(r.sum)}</b></li>`).join("")}</ul>
+    <ul>${g.rows.map((r) => `<li><span>${esc(r.name)}<small>${esc(r.how)}${r.src ? `<br>${srcHtml(r.src)}${SRC[r.src]?.[2] === "secondary" ? " (tham khảo)" : ""}, ${CHECKED}` : ""}</small></span><b>${range(r.sum)}</b></li>`).join("")}</ul>
     <div class="tc-own no-print"><label for="tc-own-${g.key}">Bạn trả khác? Nhập cả mục</label>${moneyBox(`sua.${g.key}`, `tc-own-${g.key}`)}<p class="tc-odd" role="status">${esc(oddMoney(state, g.was, g.own))}</p></div>
   </details>`;
 
 function drawBill(b) {
   const box = $("tc-lines"), busy = document.activeElement;
+  if (b.invalid) {
+    box.innerHTML = "";
+    const warnBox = $("tc-warnings");
+    if (warnBox) {
+      warnBox.innerHTML = b.errors.map((err) => `<p>${esc(err.text)}</p>`).join("");
+      warnBox.hidden = !b.errors.length;
+    }
+    const list = $("tc-blank");
+    if (list) { list.dataset.sig = ""; list.innerHTML = ""; }
+    set("tc-ns-say", "");
+    return;
+  }
+
   const keys = b.groups.map((g) => g.key);
   [...box.children].forEach((el) => { if (!keys.includes(el.dataset.line)) el.remove(); });
   let next = box.firstElementChild;
@@ -426,10 +451,12 @@ function drawBill(b) {
 
   const warnBox = $("tc-warnings");
   if (warnBox) {
-    const shown = b.warnings.filter((w) => w.kind === "car_size" || w.kind === "odd_price");
-    warnBox.innerHTML = shown.map((w) => (w.kind === "car_size"
-      ? `<p>${esc(w.text)} <button type="button" class="link-btn" data-fix-car="${w.fixCar}">Đổi sang xe ${w.fixCar} chỗ</button></p>`
-      : `<p>${esc(w.text)}</p>`)).join("");
+    const shown = b.warnings.filter((w) => w.kind === "car_size" || w.kind === "car_multi" || w.kind === "stay_capacity" || w.kind === "odd_price");
+    warnBox.innerHTML = shown.map((w) => {
+      if (w.kind === "car_size") return `<p>${esc(w.text)} <button type="button" class="link-btn" data-fix-car="${w.fixCar}">Đổi sang ${w.fixCount || 1} xe ${w.fixCar} chỗ</button></p>`;
+      if (w.kind === "stay_capacity") return `<p>${esc(w.text)} <button type="button" class="link-btn" data-fix-rooms="${w.fixRooms}">Tăng lên ${w.fixRooms} phòng/căn</button></p>`;
+      return `<p>${esc(w.text)}</p>`;
+    }).join("");
     warnBox.hidden = !shown.length;
   }
 
@@ -467,16 +494,40 @@ function loadHtml(load, over) {
     ${over ? `<p class="tc-over">Quá giờ chừng ${lasts(over)}, dời hoặc bỏ bớt một nơi.</p>` : ""}</div>`;
 }
 const LOOSE = {
-  thuong: "Giờ chỉ là cỡ chừng. Đi lại đã tính lúc lấy xe, gửi xe và gom các điểm cùng hướng.",
-  cuoi: "Giờ chỉ là cỡ chừng, đã cộng thêm kẹt xe và xếp hàng cuối tuần. Phần cộng thêm là ước tính của Dạo Việt.",
-  le: "Ngày lễ khó nói trước. Lịch đã nới nhiều cho kẹt xe và xếp hàng, theo ước tính của Dạo Việt, mà vẫn có thể trễ hơn.",
+  thuong: "Thời gian đi lại ước tính từ tọa độ đường chim bay nhân hệ số đường đèo (×1,35), không phải tuyến đường đo thực tế; bấm Chỉ đường Google Maps để xem lộ trình thật.",
+  cuoi: "Thời gian đi lại ước tính từ tọa độ đường chim bay ×1,35 cộng thêm kẹt xe và xếp hàng cuối tuần (ước tính của Dạo Việt, không phải lộ trình đo thực tế).",
+  le: "Ngày lễ khó nói trước. Lịch tính theo đường chim bay ×1,35 và đã nới nhiều cho kẹt xe, xếp hàng (ước tính của Dạo Việt), thực tế vẫn có thể trễ hơn.",
 };
 const NOTE = {
   thuong: "", cuoi: "Cuối tuần phòng có thể cao hơn.",
   le: "Ngày lễ mới có giá riêng của xe máy, Thác Prenn và Thung lũng Tình Yêu, nên thực tế sẽ cao hơn tổng này.",
 };
 
+function renderTripErrors(errors) {
+  tripFixes.clear();
+  return errors.map((err, idx) => {
+    const key = `tf-${idx}`;
+    if (err.fix) tripFixes.set(key, err.fix.change);
+    return `<div class="tc-err-item"><p>${esc(err.text)}</p>${err.fix ? `<button type="button" class="chip" data-fix-trip="${key}">${esc(err.fix.text)}</button>` : ""}</div>`;
+  }).join("");
+}
+
 function drawPlan() {
+  const errBanner = $("tc-trip-err");
+  if (plan.invalid) {
+    const html = renderTripErrors(plan.errors);
+    if (errBanner) { errBanner.innerHTML = html; errBanner.hidden = false; }
+    set("tc-plan-title", "Chưa tạo được lịch trình");
+    const paceEl = $("tc-pace-note");
+    if (paceEl) { paceEl.textContent = ""; paceEl.hidden = true; }
+    set("tc-mine", "");
+    set("tc-left", "");
+    set("tc-days", `<div class="tc-invalid-box"><strong>Cần điều chỉnh thời gian chuyến đi trước khi lập lịch trình:</strong>${html}</div>`);
+    $("tc-edit").hidden = true;
+    return;
+  }
+  if (errBanner) { errBanner.innerHTML = ""; errBanner.hidden = true; }
+
   const { days, left, mine, lists, paceNote } = plan;
   const order = lists.flat();
   const ends = [order[0], order.at(-1)];
@@ -544,7 +595,6 @@ function drawMap(days) {
   drawn = sig;
   layer.clearLayers();
 
-  // Ghim khu vực chỗ nghỉ làm điểm xuất phát
   L.circleMarker(basePt, { radius: 7, color: "#1c1a16", weight: 2, fillColor: "#ffc233", fillOpacity: 1 })
     .bindPopup(`<strong>Điểm xuất phát / Chỗ nghỉ</strong><br>${esc(stayOf(state).name)}`)
     .addTo(layer);
@@ -569,16 +619,36 @@ function drawDossier(b) {
   const grid = $("tc-dossier-grid");
   if (!grid) return;
 
+  const isInvalid = d.status === "invalid_trip_inputs";
+  ["tc-save-draft", "tc-copy-summary", "tc-export-json"].forEach((id) => {
+    const btn = $(id);
+    if (btn) btn.disabled = isInvalid;
+  });
+
+  if (isInvalid) {
+    grid.innerHTML = `<div class="tc-dcard tc-dcard--wide">
+      <div class="tc-dcard__top"><h3>Chưa thể tạo hồ sơ chuyến đi</h3>${editLink("#muc-thoi-gian")}</div>
+      ${d.validationErrors.map((e) => `<p class="tc-dcard__warn">${esc(e.text)}</p>`).join("")}
+    </div>`;
+    drawDrafts();
+    return;
+  }
+
   const kidsText = d.guests.childDetails.length
     ? `<ul class="tc-dossier__sub">${d.guests.childDetails.map((c) => `<li>Bé ${c.index}: ${esc(c.heightLabel)}, ${esc(c.ageLabel)}</li>`).join("")}</ul>`
     : "";
+
+  const timeSummary = d.trip.flightBuffersMin
+    ? `Đáp Liên Khương cỡ ${esc(d.trip.arriveWindow)} (tới phố cỡ ${esc(d.trip.cityArriveWindow)}) · Rời phố cỡ ${esc(d.trip.cityLeaveWindow)} (bay về cỡ ${esc(d.trip.leaveWindow)})`
+    : `Tới cỡ ${esc(d.trip.arriveWindow)}, rời cỡ ${esc(d.trip.leaveWindow)}`;
 
   grid.innerHTML = `
     <div class="tc-dcard">
       <div class="tc-dcard__top"><h3>Thông tin chuyến đi</h3>${editLink("#muc-thoi-gian")}</div>
       <p><strong>${esc(d.trip.destinationName)}</strong> · ${esc(d.trip.spanLabel)}</p>
-      <p>Xuất phát: ${esc(d.trip.originName)} · ${esc(d.trip.dayTypeLabel)}${d.trip.holidayName ? ` (${esc(d.trip.holidayName)})` : ""}</p>
-      <p>${d.trip.startDate ? `Ngày: ${esc(d.trip.startDate)}${d.trip.endDate ? ` → ${esc(d.trip.endDate)}` : ""}` : "Chưa chốt ngày cụ thể"} · Tới cỡ ${esc(d.trip.arriveWindow)}, rời cỡ ${esc(d.trip.leaveWindow)}</p>
+      <p>Xuất phát: ${esc(d.trip.originName)} · ${esc(d.trip.dayTypeLabel)}${d.trip.holidayName ? ` (${esc(d.trip.holidayName)} — dự kiến tham khảo)` : ""}</p>
+      <p>${d.trip.startDate ? `Ngày: ${esc(d.trip.startDate)}${d.trip.endDate ? ` → ${esc(d.trip.endDate)}` : ""}` : "Chưa chốt ngày cụ thể"}</p>
+      <p>${timeSummary}</p>
       <p>Nhịp độ: ${esc(d.trip.paceLabel)}</p>
     </div>
 
@@ -594,6 +664,7 @@ function drawDossier(b) {
         <p><strong>${esc(d.accommodation.name)}</strong> (${esc(d.accommodation.typeLabel)})</p>
         <p>Khu vực: ${esc(d.accommodation.areaLabel)}</p>
         <p>${esc(d.accommodation.roomsSummary)} · ${d.accommodation.nights} đêm (nhận ${esc(d.accommodation.checkIn)}, trả ${esc(d.accommodation.checkOut)}${d.accommodation.earlyCheckInRequested ? ", yêu cầu nhận sớm" : ""})</p>
+        ${d.accommodation.underCapacity ? `<p class="tc-dcard__warn">Cảnh báo thiếu sức chứa: đang chọn ${d.accommodation.capacity} chỗ cho ${d.guests.total} khách (nên chọn từ ${d.accommodation.recommendedMinRooms} phòng/căn hoặc nhập đúng sức chứa).</p>` : ""}
         <p class="tc-dcard__warn">Chưa kiểm tra phòng trống · Chưa đặt phòng</p>
       ` : `<p>${esc(d.accommodation.note)}</p>`}
     </div>
@@ -601,20 +672,20 @@ function drawDossier(b) {
     <div class="tc-dcard">
       <div class="tc-dcard__top"><h3>Nhu cầu phương tiện</h3>${editLink("#muc-di-chuyen")}</div>
       <p>Hai chiều: <strong>${esc(d.transport.intercityLabel)}</strong> (từ ${esc(d.transport.originName)})</p>
-      <p>Nội thành: <strong>${esc(d.transport.localLabel)}</strong>${d.transport.vehicleSize ? ` · ${d.transport.vehicleCount} xe ${d.transport.vehicleSize} chỗ` : d.transport.localMode === "may" ? ` · ${d.transport.vehicleCount} xe máy` : ""}</p>
+      <p>Nội thành: <strong>${esc(d.transport.localLabel)}</strong>${d.transport.vehicleSize ? ` · ${d.transport.vehicleCount} xe ${d.transport.vehicleSize} chỗ (tối đa ${d.transport.passengersPerVehicle} khách/xe)` : d.transport.localMode === "may" ? ` · ${d.transport.vehicleCount} xe máy` : ""}</p>
     </div>
 
     <div class="tc-dcard tc-dcard--wide">
       <div class="tc-dcard__top"><h3>Danh sách địa danh (${d.places.scheduled.length} trong lịch)</h3>${editLink("#muc-dia-danh")}</div>
       <div class="tc-dtags">
-        ${d.places.scheduled.map((p) => `<span class="tc-dtag is-${p.ticketStatus === "free" ? "free" : p.ticketStatus === "verified_paid" ? "paid" : "unverified"}">${p.mustVisit ? "★ " : ""}${esc(p.name)} <small>${p.ticketStatus === "free" ? "Miễn phí" : p.ticketStatus === "verified_paid" ? `${vnd(p.adultPrice)}đ` : "Chưa rõ giá"}</small></span>`).join("") || "<span class=\"text-mute\">Chưa chọn địa danh nào.</span>"}
+        ${d.places.scheduled.map((p) => `<span class="tc-dtag is-${p.ticketStatus === "free" ? "free" : p.adultPrice ? "paid" : "unverified"}">${p.mustVisit ? "★ " : ""}${esc(p.name)} <small>${p.ticketStatus === "free" ? "Miễn phí" : p.adultPrice ? `${vnd(p.adultPrice)}đ` : "Chưa rõ giá"}</small></span>`).join("") || "<span class=\"text-mute\">Chưa chọn địa danh nào.</span>"}
       </div>
       ${d.places.extras.length ? `<p style="margin-top:8px;">Trải nghiệm thêm: ${esc(d.places.extras.map((e) => e.name).join(", "))}</p>` : ""}
       ${d.places.excluded.length ? `<p class="tc-dcard__warn" style="margin-top:8px;">Chưa kịp xếp (${d.places.excluded.length}): ${esc(d.places.excluded.map((p) => p.name).join(", "))}</p>` : ""}
     </div>
 
     <div class="tc-dcard tc-dcard--wide">
-      <div class="tc-dcard__top"><h3>Tóm tắt chi phí &amp; ngân sách</h3>${editLink("#tong-tien")}</div>
+      <div class="tc-dcard__top"><h3>Tóm tắt chi phí &amp; nguồn dữ liệu</h3>${editLink("#tong-tien")}</div>
       <ul class="tc-dossier__costs">
         ${d.pricing.groups.map((g) => `<li><span>${esc(g.name)}${g.userOverride ? " (bạn nhập)" : ""}</span><strong>${esc(range(g.totalRange))}</strong></li>`).join("")}
         ${d.pricing.unpricedItems.filter((x) => x.userEntered).map((x) => `<li><span>${esc(x.label)} (bạn nhập)</span><strong>${vnd(x.userEntered)}đ</strong></li>`).join("")}
@@ -623,7 +694,8 @@ function drawDossier(b) {
         ${d.trip.budgetTarget ? `<li><span>Ngân sách dự kiến</span><strong>${vnd(d.trip.budgetTarget)}đ</strong></li>` : ""}
       </ul>
       ${d.pricing.unpricedItems.some((x) => !x.userEntered) ? `<p class="text-mute" style="margin-top:6px;">Khoản chưa tính: ${esc(d.pricing.unpricedItems.filter((x) => !x.userEntered).map((x) => x.label).join(", "))}.</p>` : ""}
-      <p class="text-mute" style="margin-top:4px;">Nguồn giá cập nhật ngày ${esc(d.pricing.priceCheckedAt)}${d.notes ? ` · Yêu cầu bổ sung: "${esc(d.notes)}"` : ""}</p>
+      <p class="text-mute" style="margin-top:4px;">Kiểm tra ngày ${esc(d.pricing.priceCheckedAt)}: ${d.pricing.officialRows} khoản nguồn đơn vị vận hành · ${d.pricing.secondaryRows} khoản bài tham khảo tổng hợp. Khoảng cách là ước tính chim bay ×1,35.</p>
+      ${d.privateNotes ? `<p class="text-mute" style="margin-top:4px;">Yêu cầu bổ sung riêng tư: "${esc(d.privateNotes)}"</p>` : ""}
     </div>
   `;
   drawDrafts();
@@ -634,14 +706,14 @@ function drawDrafts() {
   if (!box) return;
   const list = loadDrafts();
   if (!list.length) {
-    box.innerHTML = `<p class="text-mute">Chưa có bản nháp nào được lưu trên trình duyệt này.</p>`;
+    box.innerHTML = `<p class="text-mute">Chưa có bản nháp riêng tư nào được lưu trên trình duyệt này.</p>`;
     return;
   }
   box.innerHTML = `
-    <p class="tc-drafts__title"><strong>Bản nháp đã lưu cục bộ (${list.length})</strong></p>
+    <p class="tc-drafts__title"><strong>Bản nháp riêng tư đã lưu cục bộ (${list.length})</strong></p>
     <ul>${list.map((d) => `
       <li>
-        <span><strong>${esc(d.title)}</strong><small>${esc(d.summary)}</small></span>
+        <span><strong>${esc(d.title)}</strong><small>${esc(d.summary)}${d.privateNotes ? " · có ghi chú riêng tư" : ""}</small></span>
         <span>
           <button type="button" class="chip" data-open-draft="${esc(d.id)}">Mở lại</button>
           <button type="button" class="chip" data-del-draft="${esc(d.id)}" aria-label="Xóa bản nháp ${esc(d.title)}">Xóa</button>
@@ -670,7 +742,7 @@ function update({ money = false } = {}) {
     oto: state.x !== "rieng" && state.d === "oto",
     overnight: nights > 0,
     daytrip: nights === 0,
-    som: plan.early && far && nights > 0,
+    som: !plan.invalid && plan.early && far && nights > 0,
     khac: isCustomOrCatStay && nights > 0,
     ...Object.fromEntries(Object.entries(EXTRAS).map(([k, x]) => [k, state.p.includes(x.at)])),
   };
@@ -679,16 +751,27 @@ function update({ money = false } = {}) {
 
   const spanText = tripSpanLabel(state);
   set("tc-title-span", esc(spanText));
-  set("tc-who", `${n} người · ${spanText} · ${state.ngay ? dateName(state) : state.g === "le" ? "lễ Tết" : WHEN[state.g].name.toLowerCase()} · ${MODES[state.x].name.toLowerCase().replace("đà lạt", "Đà Lạt")}${nights > 0 ? ` · ${esc(s.name)}` : ""}`);
-  const least = state.g === "le" ? "ít nhất " : "";
-  const each = `${short(b.sum.map((v) => v / n))} triệu một người (${range(b.perPerson)})`;
-  set("tc-sum", short(b.sum));
-  set("tc-exact-vnd", `Chi tiết: ${least}${range(b.sum)}`);
-  set("tc-min", least);
-  set("tc-each", each);
-  set("tc-state", b.missing ? `Tạm tính, còn ${b.missing} khoản chưa cộng` : "Tạm tính, các khoản chính đã có số");
-  set("tc-bar-sum", `<span class="tc-min">${least}</span><i>${short(b.sum)} triệu</i>`);
-  set("tc-bar-each", `${short(b.sum.map((v) => v / n))} triệu / người`);
+  if (b.invalid) {
+    set("tc-who", `${n} người · ${esc(spanText)} · cần sửa thời gian`);
+    set("tc-sum", "—");
+    set("tc-exact-vnd", "Chưa tính do khoảng ngày hoặc giờ đến–rời chưa hợp lệ.");
+    set("tc-min", "");
+    set("tc-each", "");
+    set("tc-state", "Hãy chỉnh lại ngày hoặc giờ ở bước 1–2.");
+    set("tc-bar-sum", `<i>Chưa hợp lệ</i>`);
+    set("tc-bar-each", "Cần chỉnh lại thời gian");
+  } else {
+    set("tc-who", `${n} người · ${spanText} · ${state.ngay ? dateName(state) : state.g === "le" ? "lễ Tết" : WHEN[state.g].name.toLowerCase()} · ${MODES[state.x].name.toLowerCase().replace("đà lạt", "Đà Lạt")}${nights > 0 ? ` · ${esc(s.name)}` : ""}`);
+    const least = state.g === "le" ? "ít nhất " : "";
+    const each = `${short(b.sum.map((v) => v / n))} triệu một người (${range(b.perPerson)})`;
+    set("tc-sum", short(b.sum));
+    set("tc-exact-vnd", `Chi tiết: ${least}${range(b.sum)}`);
+    set("tc-min", least);
+    set("tc-each", each);
+    set("tc-state", b.missing ? `Tạm tính, còn ${b.missing} khoản chưa cộng` : "Tạm tính, các khoản chính đã có số");
+    set("tc-bar-sum", `<span class="tc-min">${least}</span><i>${short(b.sum)} triệu</i>`);
+    set("tc-bar-each", `${short(b.sum.map((v) => v / n))} triệu / người`);
+  }
   set("tc-odd-ve", esc(oddMoney(state, "vd", state.vd) || oddMoney(state, "ve", state.ve)));
   set("tc-odd-gp", esc(oddMoney(state, "gp", state.gp)));
 
@@ -706,13 +789,19 @@ function drawForm(n, s) {
   drawKids();
 
   const days = tripDays(state), nights = tripNights(state);
-  const holiday = state.ngay && kindOf(state.ngay, state.ngayve).why;
+  const holiday = state.ngay && nights >= 0 && nights <= MAX_NIGHTS && kindOf(state.ngay, state.ngayve).why;
   set("tc-ngay-note", state.ngay
-    ? `${dateName(state)}${days > 1 ? ` đến ${dateName(state, days - 1)}` : ""} (${tripSpanLabel(state)})${holiday ? `, dịp ${holiday}` : ""}`
+    ? `${dateName(state)}${days > 1 && nights <= MAX_NIGHTS ? ` đến ${dateName(state, days - 1)}` : ""} (${tripSpanLabel(state)})${holiday ? `, dịp ${holiday} (dự kiến tham khảo)` : ""}`
     : "Chưa chốt thì chọn loại ngày ở dưới");
   const ngayVeInput = $("tc-ngay-ve");
-  if (ngayVeInput) ngayVeInput.min = state.ngay || today();
-  set("tc-ngayve-note", state.ngayve ? `Tự tính ${tripSpanLabel(state)}` : "Để trống sẽ tính 2 ngày 1 đêm");
+  if (ngayVeInput) {
+    ngayVeInput.min = state.ngay || today();
+    if (state.ngay) ngayVeInput.max = maxEndDate(state.ngay);
+    else ngayVeInput.removeAttribute("max");
+  }
+  set("tc-ngayve-note", state.ngay
+    ? `Tối đa ${MAX_DAYS} ngày ${MAX_NIGHTS} đêm (đến ${maxEndDate(state.ngay)})`
+    : `Tối đa ${MAX_DAYS} ngày ${MAX_NIGHTS} đêm (để trống tính 2N1Đ)`);
 
   Object.keys(STAYS).forEach((k) => {
     const r = roomOf(state, k);
@@ -721,13 +810,24 @@ function drawForm(n, s) {
     if (roomEl) roomEl.textContent = r.verified ? `${vnd(r.cost)}đ/đêm` : "Nhập giá";
     if (roomsEl) roomsEl.textContent = r.verified
       ? `${r.text} cho ${n} người (${nights} đêm: ${vnd(r.cost * nights)}đ)`
-      : `Gợi ý ${r.roomsCount} ${STAYS[k].unitName} (sức chứa ~${r.capacity} người), ${nights} đêm`;
+      : `Gợi ý ${r.roomsCount} ${STAYS[k].unitName} (sức chứa ${r.capacity} khách), ${nights} đêm`;
   });
   const khacRoom = document.querySelector('[data-room="khac"]');
   if (khacRoom) khacRoom.textContent = state.o === "khac" && state.gp ? `${vnd(state.gp)}đ/đêm` : "";
 
+  const curRoom = roomOf(state);
+  const stayWarn = $("tc-stay-warn");
+  if (stayWarn) {
+    const showCapWarn = nights > 0 && curRoom.underCapacity;
+    stayWarn.hidden = !showCapWarn;
+    if (showCapWarn) {
+      const unitLabel = curRoom.unitName || "phòng";
+      stayWarn.innerHTML = `Đoàn ${n} người nhưng đang chọn <strong>${curRoom.roomsCount} ${unitLabel}</strong> (sức chứa ${curRoom.capacity} khách, thiếu ${n - curRoom.capacity} chỗ). <button type="button" class="chip" data-fix-rooms="${curRoom.minRooms}">Tăng lên ${curRoom.minRooms} ${unitLabel}</button>`;
+    }
+  }
+
   const gpLabel = $("tc-gp-label");
-  if (gpLabel) gpLabel.textContent = `Tiền phòng một đêm cả nhóm (${nights} đêm sẽ nhân ×${nights})`;
+  if (gpLabel) gpLabel.textContent = `Tiền phòng một đêm cả nhóm (${nights > 0 ? `${nights} đêm sẽ nhân ×${nights}` : "0 đêm"})`;
   const gpNote = $("tc-gp-note");
   if (gpNote) gpNote.textContent = STAYS[state.o]?.priceNote || "Nhập giá 1 đêm cả đoàn; trang tự nhân theo số đêm.";
   const okhuSel = document.querySelector('select[name="okhu"]');
@@ -736,27 +836,35 @@ function drawForm(n, s) {
   if (ciSel) ciSel.value = String(state.ci);
   const coSel = document.querySelector('select[name="co"]');
   if (coSel) coSel.value = String(state.co);
+  const osucInput = $("tc-osuc");
+  if (osucInput) osucInput.placeholder = `Mặc định (${STAYS[state.o]?.unitCap || 2} khách)`;
 
   applyStayFilter();
 
   const carRec = recommendedCar(n);
   const perDay = (c) => {
-    const count = carsFor(state, c), day = CARS[c].day;
-    return `Cần ${count} xe, ${day ? `${brief(day.map((v) => v * count))} một ngày` : "chưa có giá chắc chắn"}`;
+    const count = carsFor(state, c), day = CARS[c].day, cap = CARS[c].passengers;
+    return `Cần ${count} xe (${cap} khách/xe), ${day ? `${brief(day.map((v) => v * count))} một ngày` : "chưa có giá chắc chắn"}`;
   };
   document.querySelector('[data-ride="may"]').textContent = `${range(rideDay(state, RIDES.may))} một ngày, ${RIDES.may.need}`;
   document.querySelector('[data-ride="oto"]').textContent = carRec.size === 4
-    ? `${range(CARS[4].day)} một ngày, xe 4 chỗ`
-    : `Đoàn ${n} người gợi ý 1 xe ${carRec.size} chỗ`;
+    ? `${range(CARS[4].day)} một ngày, xe 4 chỗ (${CARS[4].passengers} khách)`
+    : carRec.needMultiple
+      ? `Đoàn ${n} người cần ${carRec.count} xe ${carRec.size} chỗ (${carRec.maxPerCar} khách/xe)`
+      : `Đoàn ${n} người gợi ý 1 xe ${carRec.size} chỗ (${carRec.maxPerCar} khách/xe)`;
   document.querySelector('[data-ride="khong"]').textContent = RIDES.khong.line;
   document.querySelectorAll("[data-car]").forEach((el) => { el.textContent = perDay(el.dataset.car); });
 
   const carWarn = $("tc-car-warn");
   if (carWarn) {
-    const needWarn = state.x !== "rieng" && state.d === "oto" && state.c < carRec.size && carsFor(state, state.c) > carRec.count;
-    carWarn.hidden = !needWarn;
-    if (needWarn) {
-      carWarn.innerHTML = `Nhóm ${n} người đang chọn <strong>${carsFor(state, state.c)} xe ${state.c} chỗ</strong>. <button type="button" class="chip" data-fix-car="${carRec.size}">Chuyển sang ${carRec.count} xe ${carRec.size} chỗ</button>`;
+    const curCount = carsFor(state, state.c);
+    const needSwitch = state.x !== "rieng" && state.d === "oto" && state.c < carRec.size && curCount > carRec.count;
+    const needMulti = state.x !== "rieng" && state.d === "oto" && !needSwitch && carRec.needMultiple && state.c === carRec.size;
+    carWarn.hidden = !needSwitch && !needMulti;
+    if (needSwitch) {
+      carWarn.innerHTML = `Nhóm ${n} người đang chọn <strong>${curCount} xe ${state.c} chỗ</strong> (tối đa ${CARS[state.c].passengers} khách/xe). <button type="button" class="chip" data-fix-car="${carRec.size}">Chuyển sang ${carRec.count} xe ${carRec.size} chỗ</button>`;
+    } else if (needMulti) {
+      carWarn.innerHTML = `Đoàn ${n} người vượt sức chứa 1 xe ${carRec.size} chỗ (${carRec.maxPerCar} khách, đã trừ ghế tài xế), hiện tính <strong>${carRec.count} xe ${carRec.size} chỗ</strong> (hoặc cân nhắc xe 29 chỗ riêng).`;
     }
   }
 
@@ -771,15 +879,22 @@ function drawForm(n, s) {
   });
   applyPlaceFilters();
 
-  const { auto } = hours(state), here = state.x === "san";
-  set("tc-den-name", here ? "Bắt đầu" : "Tới Đà Lạt");
-  set("tc-di-name", here ? "Kết thúc" : "Rời Đà Lạt");
-  [["den", ARRIVE, state.x === "dem" ? WHEN[state.g].bus : about(auto[0])], ["di", LEAVE, about(auto[1])]].forEach(([key, all, say]) => {
+  const hrs = hours(state), here = state.x === "san", fly = state.x === "bay";
+  set("tc-den-name", here ? "Bắt đầu" : fly ? "Giờ đáp Liên Khương" : "Tới Đà Lạt");
+  set("tc-di-name", here ? "Kết thúc" : fly ? "Giờ bay rời Liên Khương" : "Rời Đà Lạt");
+  [["den", ARRIVE, state.x === "dem" ? WHEN[state.g].bus : about(hrs.auto[0])], ["di", LEAVE, about(hrs.auto[1])]].forEach(([key, all, say]) => {
     const el = document.querySelector(`select[name="${key}"]`);
-    el.innerHTML = `<option value="0">Cỡ ${say}</option>${all.filter((v) => v !== auto[key === "den" ? 0 : 1]).map((v) => `<option value="${v}">Cỡ ${about(v)}</option>`).join("")}`;
+    el.innerHTML = `<option value="0">Cỡ ${say}</option>${all.filter((v) => v !== hrs.auto[key === "den" ? 0 : 1]).map((v) => `<option value="${v}">Cỡ ${about(v)}</option>`).join("")}`;
     el.value = String(state[key]);
     if (el.selectedIndex < 0) el.value = "0";
   });
+  const flyNote = $("tc-fly-note");
+  if (flyNote) {
+    flyNote.hidden = !fly;
+    if (fly) {
+      flyNote.textContent = `Ước tính về tới trung tâm cỡ ${about(hrs.cityArrive)} (+${lasts(hrs.landBuf)} lấy hành lý & 28 km); ngày về cần rời trung tâm cỡ ${about(hrs.cityLeave)} (chừa ${lasts(hrs.depBuf)} di chuyển & làm thủ tục trước giờ bay).`;
+    }
+  }
   document.querySelector('select[name="tu"]').value = state.tu;
   const hcm = state.tu === "hcm" && state.x !== "bay";
   $("tc-vd").placeholder = hcm ? vnd(320000) : "chưa có";
@@ -802,6 +917,7 @@ function syncForm(form) {
   if (form.elements.tuten) form.elements.tuten.value = state.tuten;
   if (form.elements.oten) form.elements.oten.value = state.oten;
   if (form.elements.oph) form.elements.oph.value = state.oph || "";
+  if (form.elements.osuc) form.elements.osuc.value = state.osuc || "";
   const yc = $("tc-yc");
   if (yc && yc !== document.activeElement) yc.value = state.yc;
 }
@@ -823,12 +939,14 @@ function wire(root) {
     if (el.id === "tc-pprice") { placeFilterPrice = el.value; applyPlaceFilters(); return; }
     if (el.name === "ngay" || el.name === "ngayve") {
       state[el.name] = el.value;
-      if (state.ngay && state.ngayve && Date.parse(state.ngayve) < Date.parse(state.ngay)) state.ngayve = "";
-      if (state.ngay) state.g = kindOf(state.ngay, state.ngayve).g;
+      const rn = state.ngay && state.ngayve ? Math.round((Date.parse(state.ngayve) - Date.parse(state.ngay)) / 864e5) : null;
+      if (state.ngay && (rn === null || (rn >= 0 && rn <= MAX_NIGHTS))) state.g = kindOf(state.ngay, state.ngayve).g;
       state.xep = "";
       syncForm(form);
     } else if (el.name === "oph") {
       state.oph = Math.min(10, Math.max(0, parseInt(el.value, 10) || 0));
+    } else if (el.name === "osuc") {
+      state.osuc = Math.min(20, Math.max(0, parseInt(el.value, 10) || 0));
     } else if (el.type === "radio" || el.tagName === "SELECT") {
       const val = /^\d+$/.test(el.value) ? Number(el.value) : el.value;
       state[el.name] = val;
@@ -853,7 +971,14 @@ function wire(root) {
     if (el.id === "tc-psearch") { placeSearch = el.value; applyPlaceFilters(); return; }
     if (el.name === "tuten") { state.tuten = el.value.slice(0, 60); changed({ money: true }); return; }
     if (el.name === "oten") { state.oten = el.value.slice(0, 80); changed({ money: true }); return; }
-    if (el.id === "tc-yc") { state.yc = el.value.slice(0, 400); changed({ money: true }); return; }
+    if (el.name === "oph") { state.oph = Math.min(10, Math.max(0, parseInt(el.value, 10) || 0)); changed(); return; }
+    if (el.name === "osuc") { state.osuc = Math.min(20, Math.max(0, parseInt(el.value, 10) || 0)); changed(); return; }
+    if (el.id === "tc-yc") {
+      state.yc = savePrivateNote(el.value.slice(0, 400));
+      // Chỉ cập nhật hồ sơ & lưu riêng tư cục bộ — KHÔNG đẩy yc lên URL
+      drawDossier(lastBill || bill(state, plan));
+      return;
+    }
     if (!el.dataset.money) return;
     const v = Math.min(MONEY_MAX, Number(el.value.replace(/\D/g, "").slice(0, 10))), [a, b] = el.dataset.money.split(".");
     if (b) state[a][b] = v; else state[a] = v;
@@ -870,7 +995,7 @@ function wire(root) {
   root.addEventListener("click", (e) => {
     const hit = (sel) => e.target.closest(sel);
     const step = hit("[data-step]"), drop = hit("[data-drop]"), fix = hit("[data-fix]"), star = hit("[data-star]"), move = hit("[data-move]"), jump = hit("[data-jump]");
-    const stayTypeBtn = hit("[data-stay-type]"), presetBtn = hit("[data-preset]"), fixCarBtn = hit("[data-fix-car]");
+    const stayTypeBtn = hit("[data-stay-type]"), presetBtn = hit("[data-preset]"), fixCarBtn = hit("[data-fix-car]"), fixRoomsBtn = hit("[data-fix-rooms]"), fixTripBtn = hit("[data-fix-trip]");
     const openDraftBtn = hit("[data-open-draft]"), delDraftBtn = hit("[data-del-draft]");
 
     if (step) {
@@ -892,6 +1017,20 @@ function wire(root) {
       state.c = Number(fixCarBtn.dataset.fixCar);
       syncForm(form);
       changed();
+    }
+    if (fixRoomsBtn) {
+      state.oph = Number(fixRoomsBtn.dataset.fixRooms);
+      syncForm(form);
+      changed();
+    }
+    if (fixTripBtn) {
+      const ch = tripFixes.get(fixTripBtn.dataset.fixTrip);
+      if (ch) {
+        Object.assign(state, ch);
+        if (state.ngay) state.g = kindOf(state.ngay, state.ngayve).g;
+        syncForm(form);
+        changed();
+      }
     }
     if (star) {
       const id = star.dataset.star;
@@ -916,24 +1055,25 @@ function wire(root) {
     if (hit("[data-auto]")) { state.xep = ""; changed(); $("tc-edit").focus({ preventScroll: true }); }
     if (hit("#tc-edit")) { editing = !editing; drawPlan(); }
     if (jump) { e.preventDefault(); const el = $(jump.dataset.jump); el?.scrollIntoView({ block: "center" }); el?.focus({ preventScroll: true }); }
-    if (hit("#tc-add-buffer")) {
-      const baseSum = lastBill ? Math.round(((lastBill.sum[0] + lastBill.sum[1]) / 2 - (state.them.phong || 0)) * 0.1 / 10000) * 10000 : 0;
+    if (hit("#tc-add-buffer") && lastBill && !lastBill.invalid) {
+      const baseSum = Math.round(((lastBill.sum[0] + lastBill.sum[1]) / 2 - (state.them.phong || 0)) * 0.1 / 10000) * 10000;
       state.them.phong = Math.max(100000, baseSum);
       changed({ money: true });
     }
     if (hit("#tc-print") || hit("#tc-dossier-print")) window.print();
     if (hit("#tc-share") || hit("#tc-dossier-share")) {
       const tid = hit("#tc-dossier-share") ? "tc-dossier-said" : "tc-said";
-      if (navigator.share && matchMedia("(pointer: coarse)").matches) navigator.share({ title: document.title, url: location.href }).catch(() => {});
-      else if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(() => say("Đã chép link, dán vào tin nhắn là gửi được.", tid), () => say("Chưa chép được, bạn chép link trên thanh địa chỉ nhé.", tid));
+      const shareUrl = `${location.origin}${location.pathname}?${toQuery(state)}`;
+      if (navigator.share && matchMedia("(pointer: coarse)").matches) navigator.share({ title: document.title, url: shareUrl }).catch(() => {});
+      else if (navigator.clipboard) navigator.clipboard.writeText(shareUrl).then(() => say("Đã chép liên kết chia sẻ công khai (không chứa yêu cầu bổ sung riêng tư).", tid), () => say("Chưa chép được, bạn chép link trên thanh địa chỉ nhé.", tid));
       else say("Bạn chép link trên thanh địa chỉ rồi gửi nhé.", tid);
     }
-    if (hit("#tc-copy-summary") && lastDossier) {
+    if (hit("#tc-copy-summary") && lastDossier && lastDossier.status !== "invalid_trip_inputs") {
       const text = dossierToText(lastDossier);
       if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => say("Đã chép bản tóm tắt hồ sơ chuyến đi.", "tc-dossier-said"), () => say("Không chép được tự động, hãy dùng nút In hoặc Tải JSON.", "tc-dossier-said"));
       else say("Trình duyệt không hỗ trợ chép tự động.", "tc-dossier-said");
     }
-    if (hit("#tc-export-json") && lastDossier) {
+    if (hit("#tc-export-json") && lastDossier && lastDossier.status !== "invalid_trip_inputs") {
       const blob = new Blob([JSON.stringify(lastDossier, null, 2)], { type: "application/json;charset=utf-8" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
@@ -942,15 +1082,16 @@ function wire(root) {
       setTimeout(() => URL.revokeObjectURL(a.href), 1500);
       say("Đã tải tệp hồ sơ JSON có cấu trúc (bản nháp cục bộ).", "tc-dossier-said");
     }
-    if (hit("#tc-save-draft") && lastDossier) {
+    if (hit("#tc-save-draft") && lastDossier && lastDossier.status !== "invalid_trip_inputs") {
       const res = saveDraft("", lastDossier);
       drawDrafts();
-      say(res.ok ? "Đã lưu bản nháp vào trình duyệt của bạn (chưa gửi tới đối tác)." : "Trình duyệt đang chặn lưu cục bộ.", "tc-dossier-said");
+      say(res.ok ? "Đã lưu bản nháp riêng tư vào trình duyệt của bạn (chưa gửi tới đối tác)." : "Trình duyệt đang chặn lưu cục bộ.", "tc-dossier-said");
     }
     if (openDraftBtn) {
       const found = loadDrafts().find((d) => d.id === openDraftBtn.dataset.openDraft);
       if (found) {
         state = fromQuery(new URLSearchParams(found.query));
+        state.yc = savePrivateNote(found.privateNotes || "");
         editing = false;
         syncForm(form);
         changed();
@@ -964,6 +1105,7 @@ function wire(root) {
     }
     if (hit("[data-reset]")) {
       state = freshState();
+      state.yc = savePrivateNote("");
       editing = false;
       stayFilter = "all";
       placeFilterGroup = "all";

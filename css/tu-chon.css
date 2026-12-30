@@ -91,9 +91,13 @@
 .tc-tip { margin-top: 12px; font-size: .88rem; line-height: 1.55; color: var(--ink-2); }
 .tc-honest { padding: 10px 14px; border-left: 3px solid var(--c-deep); background: rgba(28, 26, 22, .04); border-radius: 0 10px 10px 0; }
 
-/* Cảnh báo chọn xe / lưu trú */
-.tc-alert { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 12px; padding: 10px 14px; border-radius: 12px; background: rgba(168, 65, 42, .11); color: #7c2d12; font-size: .88rem; }
-.tc-alert .chip { background: var(--paper-card); border-color: rgba(168, 65, 42, .35); color: #7c2d12; font-weight: 600; }
+/* Cảnh báo chọn xe / lưu trú / lỗi xác thực thời gian */
+.tc-alert { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 12px; padding: 11px 14px; border-radius: 12px; background: rgba(168, 65, 42, .11); color: #7c2d12; font-size: .88rem; line-height: 1.45; }
+.tc-alert--err { display: grid; gap: 10px; border: 1px solid rgba(168, 65, 42, .35); background: rgba(168, 65, 42, .14); }
+.tc-err-item { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
+.tc-err-item p { margin: 0; flex: 1 1 240px; }
+.tc-alert .chip, .tc-invalid-box .chip { background: var(--paper-card); border-color: rgba(168, 65, 42, .35); color: #7c2d12; font-weight: 600; }
+.tc-invalid-box { grid-column: 1 / -1; display: grid; gap: 10px; padding: 16px 18px; border: 1px solid rgba(168, 65, 42, .38); border-radius: 14px; background: rgba(168, 65, 42, .09); color: #7c2d12; font-size: .92rem; line-height: 1.5; }
 
 /* Chips lọc loại hình lưu trú & gợi ý địa danh */
 .tc-chips, .tc-presets { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
@@ -164,7 +168,7 @@
 .tc-bill__sum { margin: 6px 0 2px; font-size: 1.35rem; line-height: 1.1; color: var(--c-pop); }
 .tc-bill__sum b { font-weight: 400; font-size: 3rem; letter-spacing: -.02em; }
 .tc-bill__exact { font-size: .84rem; opacity: .92; margin-bottom: 2px; }
-.tc-warnings { padding: 10px 18px; background: rgba(168, 65, 42, .12); border-bottom: 1px solid var(--line); font-size: .85rem; color: #7c2d12; }
+.tc-warnings { display: grid; gap: 8px; padding: 11px 18px; background: rgba(168, 65, 42, .12); border-bottom: 1px solid var(--line); font-size: .85rem; color: #7c2d12; }
 .tc-warnings p { margin: 0; line-height: 1.45; }
 .tc-line { border-bottom: 1px solid var(--line); }
 .tc-line summary { display: flex; align-items: center; gap: 11px; min-height: 48px; padding: 9px 20px; font-size: .95rem; cursor: pointer; list-style: none; }
@@ -300,7 +304,14 @@
 .tc-drafts li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; border-radius: 10px; background: var(--paper); border: 1px solid var(--line); }
 .tc-drafts li > span:last-child { display: flex; gap: 6px; }
 
-@media (max-width: 599px) { .tc-dossier { padding: 16px; } }
+@media (max-width: 599px) {
+  .tc { gap: 28px; padding-top: 22px; }
+  .tc-main { gap: 28px; }
+  .tc-date input { width: 100%; }
+  .tc-dossier { padding: 16px; }
+  .tc-dossier__actions .btn { flex: 1 1 140px; justify-content: center; }
+  .tc-bill__sum b { font-size: 2.5rem; }
+}
 
 /* Thanh tổng tiền dưới đáy màn hình điện thoại */
 .tc-bar { position: fixed; inset: auto 0 0; z-index: 1100; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 9px 20px calc(9px + env(safe-area-inset-bottom)); background: var(--c-deep); color: #fff; text-decoration: none; box-shadow: 0 -6px 22px rgba(0, 0, 0, .2); transition: transform .3s var(--ease); }

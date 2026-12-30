@@ -5,27 +5,27 @@
 export const CHECKED = "29/12/2026";
 
 const MP = "https://merperle.vn/vi/properties/merperle-dalat-hotel/articles/";
-/* Nơi lấy giá: [tên hiện trên trang, link] */
+/* Nơi lấy giá: [tên hiện trên trang, link, mức nguồn: "official" (đơn vị vận hành công bố trực tiếp) | "secondary" (bài tổng hợp tham khảo)] */
 export const SRC = {
-  futa: ["Phương Trang, chuyến ngày 17/12/2026", "https://futabus.vn/"],
-  larita: ["LaRita Dalat, trang đặt phòng", "https://laritadalat.com/dat-phong/"],
-  laritaRule: ["LaRita Dalat, điều khoản", "https://laritadalat.com/chinh-sach/dieu-khoan/"],
-  pine: ["Pine Hill, trang phòng", "https://pinehillhoteldalat.com.vn/phong/"],
-  minhchien: ["Minh Chiến Hotel, quy định lưu trú", "https://minhchienhotel.com/quy-dinh-chinh-sach-dat-phong-bid41.html"],
-  cap: ["Dalattourist, trang cáp treo", "https://dalattourist.com.vn/hoat-dong/cap-treo-da-lat"],
-  ve: ["Dalattourist, trang đặt vé", "https://dalattourist.com.vn/dat-ve/buoc1"],
-  xe: ["MerPerle, bài thuê xe máy", `${MP}thue-xe-may-da-lat`],
-  tlty: ["MerPerle, bài Thung lũng Tình Yêu", `${MP}thung-lung-tinh-yeu-da-lat`],
-  dinh: ["MerPerle, bài Dinh Bảo Đại", `${MP}dinh-bao-dai-da-lat`],
-  ga: ["MerPerle, bài ga Đà Lạt", `${MP}ga-da-lat`],
-  hoa: ["MerPerle, bài vườn hoa", `${MP}vuon-hoa-thanh-pho-da-lat`],
-  prenn: ["MerPerle, bài đèo Prenn", `${MP}deo-prenn-da-lat`],
-  datanla: ["MerPerle, bài thác Datanla", `${MP}thac-datanla-da-lat`],
-  mon: ["MerPerle, bài đặc sản", `${MP}dac-san-da-lat`],
-  cho: ["MerPerle, bài chợ đêm", `${MP}cho-dem-da-lat`],
-  xekhach: ["MerPerle, bài xe đi Đà Lạt", `${MP}xe-di-da-lat`],
-  sanbay: ["MerPerle, bài sân bay Liên Khương", `${MP}san-bay-lien-khuong-di-da-lat`],
-  tre: ["MerPerle, bảng chiều cao miễn vé", `${MP}bo-tui-nhung-kinh-nghiem-du-lich-da-lat-co-tre-em`],
+  futa: ["Phương Trang, chuyến ngày 17/12/2026", "https://futabus.vn/", "official"],
+  larita: ["LaRita Dalat, trang đặt phòng", "https://laritadalat.com/dat-phong/", "official"],
+  laritaRule: ["LaRita Dalat, điều khoản", "https://laritadalat.com/chinh-sach/dieu-khoan/", "official"],
+  pine: ["Pine Hill, trang phòng", "https://pinehillhoteldalat.com.vn/phong/", "official"],
+  minhchien: ["Minh Chiến Hotel, quy định lưu trú", "https://minhchienhotel.com/quy-dinh-chinh-sach-dat-phong-bid41.html", "official"],
+  cap: ["Dalattourist, trang cáp treo", "https://dalattourist.com.vn/hoat-dong/cap-treo-da-lat", "official"],
+  ve: ["Dalattourist, trang đặt vé", "https://dalattourist.com.vn/dat-ve/buoc1", "official"],
+  xe: ["MerPerle, bài tổng hợp thuê xe máy", `${MP}thue-xe-may-da-lat`, "secondary"],
+  tlty: ["MerPerle, bài tham khảo Thung lũng Tình Yêu", `${MP}thung-lung-tinh-yeu-da-lat`, "secondary"],
+  dinh: ["MerPerle, bài tham khảo Dinh Bảo Đại", `${MP}dinh-bao-dai-da-lat`, "secondary"],
+  ga: ["MerPerle, bài tham khảo ga Đà Lạt", `${MP}ga-da-lat`, "secondary"],
+  hoa: ["MerPerle, bài tham khảo vườn hoa", `${MP}vuon-hoa-thanh-pho-da-lat`, "secondary"],
+  prenn: ["MerPerle, bài tham khảo đèo Prenn", `${MP}deo-prenn-da-lat`, "secondary"],
+  datanla: ["MerPerle, bài tham khảo thác Datanla", `${MP}thac-datanla-da-lat`, "secondary"],
+  mon: ["MerPerle, bài tham khảo đặc sản", `${MP}dac-san-da-lat`, "secondary"],
+  cho: ["MerPerle, bài tham khảo chợ đêm", `${MP}cho-dem-da-lat`, "secondary"],
+  xekhach: ["MerPerle, bài tham khảo xe đi Đà Lạt", `${MP}xe-di-da-lat`, "secondary"],
+  sanbay: ["MerPerle, bài tham khảo sân bay Liên Khương", `${MP}san-bay-lien-khuong-di-da-lat`, "secondary"],
+  tre: ["MerPerle, bài tổng hợp chiều cao miễn vé", `${MP}bo-tui-nhung-kinh-nghiem-du-lich-da-lat-co-tre-em`, "secondary"],
 };
 
 /* Nơi xuất phát phổ biến: không mặc định mọi khách đi từ TP.HCM.
@@ -211,17 +211,22 @@ export const STAYS = {
 export const BUS = { price: 320000, src: "futa", usual: [200000, 550000], usualSrc: "xekhach" };
 /* Xe buýt sân bay Liên Khương về phố, một người một lượt */
 export const AIRPORT = { price: 50000, src: "sanbay" };
+/* Khoảng đệm ước tính khi đi máy bay qua sân bay Liên Khương (28 km):
+   landToCityMin: ~30 phút nhận hành lý + 45–60 phút đi xe về trung tâm.
+   cityToFlightMin: ~45–60 phút ra sân bay + 75–90 phút làm thủ tục, ký gửi và an ninh trước giờ cất cánh. */
+export const FLIGHT_BUFFERS = { landToCityMin: 90, cityToFlightMin: 135, holidayAddMin: 15 };
 /* Đi lại trong phố, giá một ngày. le: ngày lễ nhân thêm [ít, nhiều] */
 export const RIDES = {
   may: { name: "Thuê xe máy", unit: "xe máy", seats: 2, day: [120000, 150000], le: [1.3, 1.5], src: "xe", need: "phải có bằng lái" },
   oto: { name: "Ô tô có tài xế" },
   khong: { name: "Taxi, hoặc có xe sẵn", line: "Không tính tiền thuê xe" },
 };
-/* Ô tô theo số chỗ, đã trừ ghế tài xế. day để null là chưa có giá chắc chắn, khách tự nhập. */
+/* Ô tô có tài xế: phân biệt rõ tổng số ghế (totalSeats) và số hành khách tối đa sau khi trừ 1 ghế tài xế (passengers / seats).
+   day để null là chưa có giá tham khảo chắc chắn, khách tự nhập. */
 export const CARS = {
-  4: { seats: 4, day: [500000, 850000], src: "tlty" },
-  7: { seats: 6, day: null },
-  16: { seats: 15, day: null },
+  4: { totalSeats: 4, passengers: 3, seats: 3, day: [500000, 850000], src: "tlty" },
+  7: { totalSeats: 7, passengers: 6, seats: 6, day: null },
+  16: { totalSeats: 16, passengers: 15, seats: 15, day: null },
 };
 
 /* Bữa ăn mẫu Đà Lạt có nguồn giá: part là bữa nào (chuyến nhiều ngày xoay vòng hợp lý). per: mấy người một phần. */
@@ -297,6 +302,7 @@ export const DALAT_CONFIG = {
   extras: EXTRAS,
   bus: BUS,
   airport: AIRPORT,
+  flightBuffers: FLIGHT_BUFFERS,
   rides: RIDES,
   cars: CARS,
   foods: FOODS,
