@@ -33,13 +33,27 @@ Trang gốc ghi là phạm vi công cộng, nhưng chưa tra được đúng lo�
 
 ## Địa danh Đà Lạt còn thiếu
 
-Web có 23 nơi ở Đà Lạt. So với hai tour đang bán của Hoa Dalat Travel ([nội thành](https://hoadalattravel.vn/tour-da-lat/tour-noi-thanh-da-lat/), [TP.HCM – Đà Lạt 3 ngày 2 đêm](https://hoadalattravel.vn/tour-da-lat/tour-sai-gon-da-lat-3-ngay-2-dem/), xem ngày 30/12/2026), web có 12 trong 19 điểm dừng.
+Web có 25 nơi ở Đà Lạt. Ngày 30/12/2026 đã thêm Chợ Đà Lạt ban ngày và Thác Bảo Đại. So với hai tour đang bán của Hoa Dalat Travel ([nội thành](https://hoadalattravel.vn/tour-da-lat/tour-noi-thanh-da-lat/), [TP.HCM – Đà Lạt 3 ngày 2 đêm](https://hoadalattravel.vn/tour-da-lat/tour-sai-gon-da-lat-3-ngay-2-dem/), xem ngày 30/12/2026), web có 13 trong 19 điểm.
 
-- Thiếu so với hai tour đó: Puppy Farm, Dapa Hill, vườn cẩm tú cầu, Rừng hoa Đà Lạt, Thiền viện Vạn Hạnh, Chợ Đà Lạt ban ngày (mới có chợ đêm), xưởng mứt BerryLand.
-- Hay có trong các danh sách nơi vui chơi năm 2026: Làng Cù Lần, ZooDoo, Mongo Land, Dalat Wonderland.
-- Crazy House (Biệt thự Hằng Nga) từng có rồi được thay bằng Thung lũng Tình Yêu, vì chưa rõ quyền đối với công trình. Muốn đưa lại thì xem kỹ chỗ này trước.
+Mỗi nơi dưới đây chỉ còn thiếu ảnh giấy phép mở. Có ảnh thì làm theo phần 5 trong `HUONG-DAN.md`. Toạ độ lấy từ OpenStreetMap, trừ chỗ ghi khác.
 
-Chưa tra được nơi nào có ảnh giấy phép mở, vì Wikimedia Commons và Openverse giới hạn số lần hỏi. Không có ảnh mở thì dùng ảnh tự chụp. Cách thêm: phần 5 trong `HUONG-DAN.md`.
+| Nơi | Toạ độ | Giá, giờ (tháng 12/2026) | Nguồn | Ảnh |
+|---|---|---|---|---|
+| Thác Voi + chùa Linh Ẩn | 11.82351, 108.33490 | 20.000đ, đóng 17:00 | [Lâm Đồng Tours](https://lamdongtours.com/dia-diem-du-lich-da-lat/thien-nhien/thac-voi-da-lat/) | Có: Commons `File:Thác Voi.jpg`, CC BY-SA 4.0, Tuong Lam Photos, 03/10/2020; chưa tải được |
+| Thác Pongour | 11.68929, 108.26549 | 40.000đ, trẻ em 20.000đ, xe điện 15.000đ/lượt | [Hoa Dalat Travel](https://hoadalattravel.vn/tin-hoa-dalat-travel/hoa-dalat-travel-khao-sat-thuc-te-thac-pongour-thang-3-2026/) | Chưa có |
+| Samten Hills | 11.69287, 108.42392 | 275.000đ; 190.000đ cho bé 1m–1m4 và khách trên 65 tuổi; 6:00–20:00, nhận khách tới 18:00 | [Lâm Đồng Tours](https://lamdongtours.com/dia-diem-du-lich-da-lat/cong-trinh-ton-giao/samten-hills-da-lat/) | Pexels có, chưa rõ mã ảnh |
+| Thiền viện Vạn Hạnh | 11.96400, 108.44361 | Miễn phí, khoảng 7:00–19:00 | [Hoa Dalat Travel](https://hoadalattravel.vn/dia-diem-du-lich/thien-vien-van-hanh-da-lat/) | Chưa có |
+| Làng Cù Lần | 12.02602, 108.36112 (bản đồ nhúng, xem lại) | 200.000đ; 7:30–17:00, cuối tuần tới 17:30 | [Lâm Đồng Tours](https://lamdongtours.com/dia-diem-du-lich-da-lat/du-lich-van-hoa/lang-cu-lan/) | Chưa có |
+| Puppy Farm | 11.96266, 108.38907 | 120.000đ, bé 90–130 cm 70.000đ; 7:30–17:30 | [Lâm Đồng Tours](https://lamdongtours.com/dia-diem-du-lich-da-lat/check-in/nong-trai-cho-puppy-farm-da-lat/) | Chưa có |
+| Dapa Hill | chưa có | 100.000đ, xem lại | [Lâm Đồng Tours](https://lamdongtours.com/dia-diem-du-lich-da-lat/check-in/dapa-hill-da-lat/) | Chưa có |
+| Vườn cẩm tú cầu | tuỳ vườn | chưa có | [Lâm Đồng Tours](https://lamdongtours.com/dia-diem-du-lich-da-lat/thien-nhien/vuon-hoa-cam-tu-cau-da-lat/) | Pexels, Unsplash có thể có |
+| Rừng hoa Đà Lạt | chưa có | chưa có | [Lâm Đồng Tours](https://lamdongtours.com/dia-diem-du-lich-da-lat/check-in/rung-hoa-da-lat/) | Chưa có |
+
+Chưa có thông tin lẫn ảnh: xưởng mứt BerryLand, ZooDoo, Mongo Land, Dalat Wonderland, làng hoa Vạn Thành.
+
+Crazy House (Biệt thự Hằng Nga) từng có rồi được thay bằng Thung lũng Tình Yêu, vì chưa rõ quyền đối với công trình. Muốn đưa lại thì xem kỹ chỗ này trước.
+
+Thác Bảo Đại chưa có trong trang lập lịch Đà Lạt vì xa trung tâm 60–70 km, đi mất nửa ngày. Chợ Đà Lạt thì có.
 
 ## Giá chưa có hoặc chưa chắc
 

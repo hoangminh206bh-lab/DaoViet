@@ -5,7 +5,7 @@ Tệp này do `scripts/bang-giay-phep.mjs` tạo ra từ `data/credits.json`. Đ
 
 ## Tóm tắt
 
-- Ảnh địa danh đang dùng: **359** ảnh, ảnh nào cũng có tác giả, trang nguồn và tên giấy phép.
+- Ảnh địa danh đang dùng: **361** ảnh, ảnh nào cũng có tác giả, trang nguồn và tên giấy phép.
 - Ảnh có giấy phép cấm dùng thương mại (NC) hoặc cấm sửa (ND): **0**.
 - Video và nhạc trên web: **không có**.
 - Ảnh cần tự xem lại trước khi nộp đơn: **54** (cột "Cần xem").
@@ -17,7 +17,7 @@ Tệp này do `scripts/bang-giay-phep.mjs` tạo ra từ `data/credits.json`. Đ
 | CC BY | 91 | Được, phải ghi tên tác giả, giấy phép và phần đã sửa |
 | CC0 | 26 | Được, không bắt buộc ghi công |
 | Phạm vi công cộng | 25 | Được |
-| Pexels | 53 | Được, không bán lại nguyên ảnh |
+| Pexels | 55 | Được, không bán lại nguyên ảnh |
 | Unsplash | 10 | Được, không bán lại nguyên ảnh |
 
 ## Vì sao có ảnh "cần xem"
@@ -148,6 +148,7 @@ Cột cuối: ảnh khác của cùng nơi đó đang có sẵn trên web và kh
 | `h/ca-phe-tung.webp` | Cà phê Tùng | Diane Selwyn | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | [mở](https://commons.wikimedia.org/wiki/File:Cafe_T%C3%B9ng_4.jpg) |  |  |
 | `h/cap-treo-da-lat.webp` | Đồi Robin và Cáp treo Đà Lạt | Anastasia Zhebyuk | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | [mở](https://commons.wikimedia.org/wiki/File:Cable_car%2C_Da_Lat.jpg) |  |  |
 | `h/caudat.webp` | Đồi chè Cầu Đất | Hmoong | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [mở](https://commons.wikimedia.org/wiki/File:Doi_che_Cau_Dat.jpg) |  |  |
+| `h/cho-da-lat.webp` | Chợ Đà Lạt | Phan Cuong | [Pexels License](https://www.pexels.com/license/) | [mở](https://www.pexels.com/photo/entrance-to-the-da-lat-market-da-lat-vietnam-25566344/) |  |  |
 | `h/chodem.webp` | Chợ đêm Đà Lạt | King Panther | [Pexels License](https://www.pexels.com/license/) | [mở](https://www.pexels.com/photo/cho-da-lat-in-da-lat-city-in-vietnam-at-night-20411011/) |  |  |
 | `h/chua-linh-son.webp` | Chùa Linh Sơn | Bùi Thụy Đào Nguyên | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | [mở](https://commons.wikimedia.org/wiki/File:Ch%C3%B9a_Linh_S%C6%A1n_1.jpg) |  |  |
 | `h/datanla.webp` | Thác Datanla | thalling55 | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [mở](https://commons.wikimedia.org/wiki/File:Datanla_Waterfall_2.jpg) |  |  |
@@ -159,6 +160,7 @@ Cột cuối: ảnh khác của cùng nơi đó đang có sẵn trên web và kh
 | `h/langbiang.webp` | Núi Langbiang | Tường Chopper | [Pexels License](https://www.pexels.com/license/) | [mở](https://www.pexels.com/photo/37715411/) |  |  |
 | `h/linhphuoc.webp` | Chùa Linh Phước | Diane Selwyn | [Public Domain](https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/Vietnam) | [mở](https://commons.wikimedia.org/wiki/File:Linh_Phuoc_Pagoda_08.jpg) | Chụp cận công trình hoặc tượng thời nay | chưa có |
 | `h/nhathotho.webp` | Nhà thờ Chính tòa Đà Lạt | Quang Minh | [Pexels License](https://www.pexels.com/license/) | [mở](https://www.pexels.com/photo/cathedral-of-da-lat-diocese-11510641/) |  |  |
+| `h/thac-bao-dai.webp` | Thác Bảo Đại | Serg Alesenko | [Pexels License](https://www.pexels.com/license/) | [mở](https://www.pexels.com/photo/waterfall-bao-dai-lam-dong-vietnam-15388103/) |  |  |
 | `h/thac-prenn.webp` | Thác Prenn | Prenn | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [mở](https://commons.wikimedia.org/wiki/File:Th%C3%A1c_Prenn%2C_062015.jpg) |  |  |
 | `h/thung-lung-vang.webp` | Thung lũng Vàng | Nhà khoa học (Wikipedia tiếng Việt) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | [mở](https://commons.wikimedia.org/wiki/File:Thung_l%C5%A9ng_v%C3%A0ng.jpg) |  |  |
 | `h/thunglungtinhyeu.webp` | Thung lũng Tình Yêu | Banhtrung1 | [Public Domain](https://commons.wikimedia.org/wiki/Template:PD-self) | [mở](https://commons.wikimedia.org/wiki/File:Thung_l%C5%A9ng_t%C3%ACnh_y%C3%AAu.JPG) |  |  |

@@ -130,6 +130,7 @@ export const PLACES = {
   "bao-tang-lam-dong": { open: [[H(7, 30), H(11, 30)], [H(13, 30), H(17)]], go: [45, 75], sector: "center" },
   "thung-lung-vang": { open: [[H(7), H(16, 30)]], go: [120, 180], sector: "north" },
   "bao-tang-tra-long-dinh": { open: [[H(8), H(16, 30)]], go: [45, 75], sector: "east" },
+  "cho-da-lat": { free: true, open: [[H(6), H(18)]], go: [40, 75], wait: [0, 0, 10], sector: "center" },
 };
 
 /* Chơi thêm ở nơi đã chọn, go và wait thay cho số của nơi đó */

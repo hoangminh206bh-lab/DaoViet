@@ -161,8 +161,8 @@ test('Trang vùng: nơi thuộc hai nhóm hiện ở cả hai khi lọc', async 
   await open(page, 'vung-dat.html?r=da-lat', '[data-grp="urban"]');
   await page.locator('[data-grp="urban"]').click();
   const links = await page.locator('#st-grid [data-in]:not([hidden]) .place-card__title').evaluateAll((els) => els.map((x) => new URL(x.href).searchParams.get('id')));
-  assert.deepEqual(links.sort(), ['ho-than-tho', 'lamvien', 'xuanhuong']);
-  assert.match(await page.locator('[data-grp="urban"]').innerText(), / 3$/);
+  assert.deepEqual(links.sort(), ['cho-da-lat', 'ho-than-tho', 'lamvien', 'xuanhuong']);
+  assert.match(await page.locator('[data-grp="urban"]').innerText(), / 4$/);
 });
 
 test('La bàn: đi 1 ngày thì chỉ gợi ý nơi gần, nút lịch trình mở kiểu đi vừa số ngày', async (page) => {
