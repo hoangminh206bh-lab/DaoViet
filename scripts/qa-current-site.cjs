@@ -488,7 +488,12 @@ test('Lịch Đà Lạt: chọn ngày thì tự biết cuối tuần hay lễ, g
 
 test('Lịch Đà Lạt trên điện thoại: bấm gợi ý là vào đúng buổi đó và giữ thứ tự đã xếp; đổi, bỏ ngay tại từng nơi mà màn hình không nhảy; phải đủ hai ngày mới lưu hồ sơ', async (page) => {
   const slots = () => page.evaluate(() => Object.fromEntries([...document.querySelectorAll('.tc-part[data-slot]')].map((el) => [el.dataset.slot, [...el.querySelectorAll('[data-at]')].map((x) => x.dataset.at)])));
-  const topOf = (sel) => page.locator(sel).first().evaluate((el) => el.getBoundingClientRect().top);
+  // Đo từ đúng lúc bấm: công cụ có thể tự cuộn cho nút ra khỏi thanh đầu trang rồi mới bấm, đoạn cuộn đó không phải do web
+  const jumped = (sel) => page.evaluate((q) => Math.abs(document.querySelector(q).getBoundingClientRect().top - window.pressedAt[q]), sel);
+  const watch = (sel) => page.evaluate((q) => {
+    window.pressedAt = {};
+    for (const type of ['click', 'change']) addEventListener(type, () => { window.pressedAt[q] = document.querySelector(q).getBoundingClientRect().top; }, { capture: true, once: true });
+  }, sel);
   await open(page, 'da-lat-2-ngay-1-dem.html?lang=vi', '.tc-day');
   assert.match(await page.locator('#tc-state').innerText(), /Chưa chọn ngày tới, ngày rời/);
   assert.equal(await page.locator('.tc-date.is-need').count(), 2);
@@ -505,10 +510,10 @@ test('Lịch Đà Lạt trên điện thoại: bấm gợi ý là vào đúng bu
   let now = await slots();
   for (let i = 0; i < 6 && await page.locator('[data-add-place]').count(); i++) {
     const chip = page.locator('[data-add-place]').first(), { addPlace: id, to } = await chip.evaluate((el) => ({ ...el.dataset }));
-    await chip.scrollIntoViewIfNeeded();
-    const at = await topOf(`[data-slot="${to}"]`);
+    await watch(`[data-slot="${to}"]`);
     await chip.click();
-    assert.ok(Math.abs(await topOf(`[data-slot="${to}"]`) - at) < 3, 'màn hình nhảy');
+    const off = await jumped(`[data-slot="${to}"]`);
+    assert.ok(off < 3, `thêm ${id}: màn hình nhảy ${off}px`);
     const next = await slots();
     assert.deepEqual(next, { ...now, [to]: [id] });
     now = next;
@@ -516,10 +521,11 @@ test('Lịch Đà Lạt trên điện thoại: bấm gợi ý là vào đúng bu
   // Chuyển sang buổi khác, rồi bỏ
   const id = now[Object.keys(now).at(-1)][0];
   await page.locator(`[data-swap="${id}"]`).click();
-  const seen = await topOf(`[data-at="${id}"]`);
+  await watch(`[data-at="${id}"]`);
   await page.locator(`[data-to-slot="${id}"]`).selectOption('1');
   assert.ok((await slots())[1].includes(id));
-  assert.ok(Math.abs(await topOf(`[data-at="${id}"]`) - seen) < 3, 'màn hình nhảy');
+  const off = await jumped(`[data-at="${id}"]`);
+  assert.ok(off < 3, `chuyển ${id}: màn hình nhảy ${off}px`);
   await page.locator(`[data-out="${id}"]`).click();
   assert.ok(!Object.values(await slots()).flat().includes(id));
   assert.equal(await page.locator(`[name="p"][value="${id}"]`).isChecked(), false);
