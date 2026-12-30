@@ -101,21 +101,21 @@ export function buildBookingDossier(st, plan, billData, cfg = DALAT_CONFIG) {
   const bikeNeeded = st.x !== "rieng" && st.d === "may" ? Math.ceil(totalGuests / cfg.rides.may.seats) : 0;
 
   const stayCostRange = isInvalid ? [0, 0] : groupRangeOf(billData, ["bed"]);
-  const transportCostRange = isInvalid ? [0, 0] : groupRangeOf(billData, ["way", "move"]);
-  const ticketCostRange = isInvalid ? [0, 0] : groupRangeOf(billData, ["play"]);
+  const transportCostRange = isInvalid ? [0, 0] : groupRangeOf(billData, ["way", "ride"]);
+  const ticketCostRange = isInvalid ? [0, 0] : groupRangeOf(billData, ["ticket"]);
 
   const accommodation = nights <= 0 ? {
     needed: false,
     status: PART_STATUS_PLANNED.code,
     statusLabel: PART_STATUS_PLANNED.label,
-    statusNote: nights === 0 ? "Chuyến đi về trong ngày, không cần đặt lưu trú qua đêm." : "Khoảng ngày chưa hợp lệ.",
+    statusNote: nights === 0 ? "Đi về trong ngày, không cần phòng." : "Khoảng ngày chưa hợp lệ.",
     costRange: [0, 0],
-    note: nights === 0 ? "Chuyến đi về trong ngày, không cần lưu trú qua đêm." : "Khoảng ngày chưa hợp lệ.",
+    note: nights === 0 ? "Đi về trong ngày, không cần phòng." : "Khoảng ngày chưa hợp lệ.",
   } : {
     needed: true,
     status: PART_STATUS_PLANNED.code,
     statusLabel: PART_STATUS_PLANNED.label,
-    statusNote: "Chưa kiểm tra phòng trống, chưa đặt phòng với chỗ nghỉ.",
+    statusNote: "Chưa kiểm tra phòng trống, chưa đặt phòng.",
     id: st.o,
     type: s.type || "khac",
     typeLabel: STAY_TYPES[s.type] || "Tự chọn",
@@ -141,7 +141,7 @@ export function buildBookingDossier(st, plan, billData, cfg = DALAT_CONFIG) {
   const transport = {
     status: PART_STATUS_PLANNED.code,
     statusLabel: PART_STATUS_PLANNED.label,
-    statusNote: "Ước tính phương tiện theo lựa chọn, chưa giữ vé hay đặt xe với nhà cung cấp.",
+    statusNote: "Chưa giữ vé hay đặt xe.",
     intercityMode: st.x,
     intercityLabel: MODES[st.x].name,
     originName: originName(st, cfg),
@@ -156,7 +156,7 @@ export function buildBookingDossier(st, plan, billData, cfg = DALAT_CONFIG) {
   const tickets = {
     status: PART_STATUS_PLANNED.code,
     statusLabel: PART_STATUS_PLANNED.label,
-    statusNote: "Giá vé tham khảo theo từng địa danh, chưa đặt vé trực tuyến.",
+    statusNote: "Chưa đặt vé trực tuyến.",
     scheduledCount: placesScheduled.length,
     paidCount: placesScheduled.filter((p) => p.adultPrice > 0).length,
     freeCount: placesScheduled.filter((p) => p.ticketStatus === "free").length,
@@ -180,11 +180,11 @@ export function buildBookingDossier(st, plan, billData, cfg = DALAT_CONFIG) {
       priceCheckedAt: cfg.checked,
       currency: "VND",
       shareLinkExcludesPrivateNotes: true,
-      notice: "Bản nháp riêng tư chỉ lưu cục bộ trên trình duyệt của bạn. Liên kết chia sẻ công khai KHÔNG chứa nội dung yêu cầu bổ sung (yc). Chưa kiểm tra phòng trống và chưa gửi yêu cầu đặt dịch vụ đến nhà cung cấp.",
+      notice: "Bản nháp lưu cục bộ trên máy bạn, chưa gửi đối tác. Link chia sẻ không chứa ghi chú riêng tư (yc).",
       dataDisclaimers: [
-        `Giá từ nguồn đơn vị vận hành (Phương Trang, LaRita, Pine Hill, Dalattourist) được tách riêng với bài tổng hợp tham khảo (MerPerle); mọi mức giá kiểm tra ngày ${cfg.checked} và cần đối chiếu lại trước khi đặt.`,
-        "Giờ mở cửa, chính sách chiều cao trẻ em và lịch nghỉ lễ 2027 là dữ liệu tham khảo tổng hợp (chưa có văn bản chính thức cho toàn bộ năm 2027).",
-        "Khoảng cách và thời gian di chuyển giữa các địa danh được ước tính từ đường chim bay nhân hệ số đường đèo (×1,35) cộng mức kẹt xe giả định — KHÔNG phải tuyến đường hay thời gian đo thực tế từ hệ thống dẫn đường.",
+        `Giá kiểm tra ngày ${cfg.checked} (tách nguồn đơn vị vận hành và bài tham khảo).`,
+        "Giờ mở cửa, chiều cao trẻ em và lịch nghỉ lễ 2027 là dữ liệu tham khảo.",
+        "Quãng đường ước tính theo đường chim bay ×1,35, không phải lộ trình đo thực tế.",
       ],
     },
     trip: {

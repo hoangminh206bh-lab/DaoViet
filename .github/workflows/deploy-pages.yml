@@ -37,6 +37,9 @@ jobs:
           done
           echo "All pure vanilla HTML pages and ES modules verified."
 
+      - name: Run booking planner algorithm tests
+        run: node scripts/test-booking-planner.mjs
+
       # Chỉ xóa trong máy build; repo vẫn giữ. Site không dùng các tệp này khi chạy.
       - name: Leave internal files out of the public site
         run: rm -rf docs scripts README.md HUONG-DAN.md VIEC-CON-LAI.md metadata.json package.json

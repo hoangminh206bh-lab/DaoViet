@@ -16,22 +16,24 @@ export function legRange(a, b, jam) {
   return [Math.round((min + town * jam[0]) / 5) * 5, Math.ceil((min + town * jam[1]) / 5) * 5];
 }
 
-const EMPTY = 35; // buổi bỏ trống bị trừ điểm vừa phải để chia đều ngày, nhưng không ép tách đôi cùng hướng tuyến xa
+const EMPTY = 35; // buổi bỏ trống bị trừ điểm vừa phải ở chuyến ngắn, nhưng không ép tách đôi điểm gần nhau ở chuyến 3–5 ngày
 const NOON = 11 * 60 + 30;
 const FAR = 6; // km: xa hơn mức này thì tránh xếp ngay sau một đêm ngủ trên xe
+const NEARBY = 1.6; // km: các nơi sát nhau (vd: Hồ Xuân Hương & Quảng trường Lâm Viên) ưu tiên gom vào cùng một buổi
 
-/** Phạt đi vòng giữa hai hướng ngược nhau và thưởng gom các điểm nằm trên cùng một trục đường */
-function routePenalty(prevUnit, nextUnit, base) {
+/** Phạt đi vòng giữa hai hướng ngược nhau và thưởng gom các điểm sát nhau hoặc cùng một trục đường */
+function routePenalty(prevUnit, nextUnit) {
   if (!prevUnit) return 0;
+  const d = km(prevUnit.at, nextUnit.at);
+  if (d <= NEARBY) return -36; // sát nhau (đi bộ / 5 phút xe): luôn ưu tiên đi liền trong cùng buổi
   const s1 = prevUnit.sector, s2 = nextUnit.sector;
   if (!s1 || !s2 || s1 === "center" || s2 === "center") return 0;
   if (s1 === s2) return -24; // cùng một hướng tuyến (vd: Linh Phước + Cầu Đất, Datanla + Thác Prenn)
-  const d = km(prevUnit.at, nextUnit.at);
   return d > FAR ? 38 : 14; // tránh nhảy từ hướng Bắc sang hẳn Đông Nam trong cùng một buổi
 }
 
 /** Chạy thử một buổi theo đúng thứ tự; không kịp giờ thì trả về null. loose: khách tự xếp thì vẫn nhận, chỉ ghi lại phần quá giờ (over) và nơi đã đóng cửa (shut). */
-function run(slot, list, base, legOf, loose) {
+function run(slot, list, base, legOf, loose, emptyCost = EMPTY) {
   let t = slot.from, pos = base, cost = 0, meal = slot.meal || 0;
   let prev = null;
   const shut = [];
@@ -49,7 +51,7 @@ function run(slot, list, base, legOf, loose) {
     rows.push({ unit: u, from: t, to: t + u.min, leg, waitOpen: wait });
     t += u.min;
     lunch();
-    cost += leg + wait + routePenalty(prev, u, base)
+    cost += leg + wait + routePenalty(prev, u)
       + (slot.tired && km(base, u.at) > FAR ? 100 : 0)
       + (u.early && slot.from > 720 ? 22 : 0);
     pos = u.at;
@@ -64,7 +66,7 @@ function run(slot, list, base, legOf, loose) {
   return {
     rows,
     back: list.length ? back : 0,
-    cost: list.length ? cost + back + 40 * load * load : EMPTY,
+    cost: list.length ? cost + back + 40 * load * load : emptyCost,
     over,
     shut,
     farSectors,
@@ -72,7 +74,7 @@ function run(slot, list, base, legOf, loose) {
 }
 
 /** Tối ưu cục bộ thứ tự bên trong một buổi (đổi chỗ từng cặp nếu giảm quãng đường và vẫn hợp giờ mở cửa) */
-function optimizeSlot(slot, list, res, base, legOf) {
+function optimizeSlot(slot, list, res, base, legOf, emptyCost) {
   if (list.length < 2) return { list, res };
   let curList = list, curRes = res, improved = true;
   while (improved) {
@@ -81,7 +83,7 @@ function optimizeSlot(slot, list, res, base, legOf) {
       for (let j = i + 1; j < curList.length; j++) {
         const next = [...curList];
         [next[i], next[j]] = [next[j], next[i]];
-        const cand = run(slot, next, base, legOf, false);
+        const cand = run(slot, next, base, legOf, false, emptyCost);
         if (cand && cand.cost < curRes.cost - 1) {
           curList = next;
           curRes = cand;
@@ -93,7 +95,7 @@ function optimizeSlot(slot, list, res, base, legOf) {
   return { list: curList, res: curRes };
 }
 
-/** Phạt nếu cùng một hướng xa (vd: Cầu Đất + Linh Phước) bị tách ra nhiều buổi khác nhau gây quay lại khu vực cũ */
+/** Phạt nếu cùng một hướng xa hoặc hai điểm sát nhau (<= 1,6 km) bị tách ra nhiều buổi khác nhau gây đi lặp khu vực */
 function splitCorridorPenalty(slotResults) {
   const seen = new Map();
   let pen = 0;
@@ -102,6 +104,18 @@ function splitCorridorPenalty(slotResults) {
     for (const sec of s.farSectors) {
       if (seen.has(sec)) pen += 68;
       else seen.set(sec, true);
+    }
+  }
+  // Phạt tách hai điểm sát nhau (vd: Quảng trường Lâm Viên & Hồ Xuân Hương) sang hai buổi khác nhau
+  for (let i = 0; i < slotResults.length; i++) {
+    const aUnits = slotResults[i].rows.map((r) => r.unit);
+    for (let j = i + 1; j < slotResults.length; j++) {
+      const bUnits = slotResults[j].rows.map((r) => r.unit);
+      for (const u of aUnits) {
+        for (const v of bUnits) {
+          if (km(u.at, v.at) <= NEARBY) pen += 60;
+        }
+      }
     }
   }
   return pen;
@@ -118,6 +132,7 @@ function splitCorridorPenalty(slotResults) {
 export function arrange(all, slots, base, legOf = legMin, { start = null, tries = 90 } = {}) {
   const locked = start ? new Set(start.flat()) : null;
   const units = locked ? all.filter((u) => !locked.has(u)) : all;
+  const emptyCost = slots.length >= 5 ? 0 : EMPTY; // chuyến 3–5 ngày: ưu tiên gom điểm gần nhau vào cùng buổi, chừa buổi trống gợi ý thêm
   let seed = 7;
   const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 
@@ -151,7 +166,7 @@ export function arrange(all, slots, base, legOf = legMin, { start = null, tries 
   let best = null;
   for (const order of orders) {
     const lists = slots.map((_, i) => [...(start?.[i] || [])]);
-    const now = slots.map((slot, i) => run(slot, lists[i], base, legOf, true));
+    const now = slots.map((slot, i) => run(slot, lists[i], base, legOf, true, emptyCost));
     const left = [];
     for (const u of order) {
       let pick = null;
@@ -159,11 +174,13 @@ export function arrange(all, slots, base, legOf = legMin, { start = null, tries 
       slots.forEach((slot, s) => {
         const otherHasSec = uFarSec ? now.some((ns, idx) => idx !== s && ns.farSectors?.has(uFarSec)) : false;
         const splitAdd = otherHasSec && !now[s].farSectors?.has(uFarSec) ? 68 : 0;
+        const nearInOther = now.reduce((cnt, ns, idx) => cnt + (idx !== s ? ns.rows.filter((r) => km(r.unit.at, u.at) <= NEARBY).length : 0), 0);
+        const nearPenalty = nearInOther * 60;
         for (let i = 0; i <= lists[s].length; i++) {
           const list = [...lists[s].slice(0, i), u, ...lists[s].slice(i)];
-          const res = run(slot, list, base, legOf, false);
+          const res = run(slot, list, base, legOf, false, emptyCost);
           if (res) {
-            const delta = res.cost - now[s].cost + splitAdd;
+            const delta = res.cost - now[s].cost + splitAdd + nearPenalty;
             if (!pick || delta < pick.add) pick = { s, list, res, add: delta };
           }
         }
@@ -174,7 +191,7 @@ export function arrange(all, slots, base, legOf = legMin, { start = null, tries 
     // Tối ưu 2-opt trong từng buổi khi không bị khóa thứ tự bởi người dùng
     if (!start) {
       for (let s = 0; s < slots.length; s++) {
-        const opt = optimizeSlot(slots[s], lists[s], now[s], base, legOf);
+        const opt = optimizeSlot(slots[s], lists[s], now[s], base, legOf, emptyCost);
         lists[s] = opt.list;
         now[s] = opt.res;
       }
