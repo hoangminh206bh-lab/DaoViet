@@ -56,9 +56,9 @@ export const CHILD_AGES = {
 /* Đi ngày nào. jam: phần kẹt xe [ít, nhiều] cộng vào mỗi chặng; bus: xe đêm tới nơi cỡ mấy giờ; day: xe sáng và xe nhà tới nơi cỡ mấy giờ (phút).
    Chưa có nơi nào đo kẹt xe hay xếp hàng ở Đà Lạt, nên jam ở đây và wait ở PLACES là ước tính của Dạo Việt. */
 export const WHEN = {
-  thuong: { name: "Ngày thường", line: "Đường thoáng, ít xếp hàng", jam: [0, 0.3], bus: "5–7 giờ", late: 0, day: 13 * 60 + 30 },
-  cuoi: { name: "Cuối tuần", line: "Đông, chờ cáp treo lâu", jam: [0.2, 0.8], bus: "5–7 giờ", late: 15, day: 14 * 60 + 30 },
-  le: { name: "Lễ, Tết", line: "Kẹt xe, việc gì cũng chậm", jam: [0.5, 1.6], bus: "5–9 giờ", late: 30, day: 16 * 60 },
+  thuong: { name: "Ngày thường", jam: [0, 0.3], bus: "5–7 giờ", late: 0, day: 13 * 60 + 30 },
+  cuoi: { name: "Cuối tuần", jam: [0.2, 0.8], bus: "5–7 giờ", late: 15, day: 14 * 60 + 30 },
+  le: { name: "Lễ, Tết", jam: [0.5, 1.6], bus: "5–9 giờ", late: 30, day: 16 * 60 },
 };
 
 /* Ngày nghỉ lễ, để chọn ngày đi là trang biết ngày thường hay ngày lễ. Mỗi năm thêm lịch mới vào đây.
@@ -74,9 +74,9 @@ export const HOLIDAYS = [
 
 /* Đi kiểu nào: thư thả thì ở mỗi nơi lâu nhất và mỗi buổi chừa nửa tiếng nghỉ, đi nhiều thì ghé nhanh nhất */
 export const PACES = {
-  cham: { name: "Thư thả", line: "Ở lâu, có lúc ngồi nghỉ", rest: 30 },
-  vua: { name: "Cân bằng", line: "Không vội, không trống", rest: 0 },
-  nhieu: { name: "Khám phá nhiều", line: "Ghé nhanh, kín ngày", rest: 0 },
+  cham: { name: "Thư thả", rest: 30 },
+  vua: { name: "Cân bằng", rest: 0 },
+  nhieu: { name: "Khám phá nhiều", rest: 0 },
 };
 
 /** Khu chợ và hồ Xuân Hương, điểm mốc mặc định ở trung tâm Đà Lạt */
@@ -183,7 +183,7 @@ export const STAYS = {
     kidPolicy: "Hỏi trực tiếp số 0981 393 039 về phụ thu trẻ em.",
   },
   homestay: {
-    name: "Homestay (tự nhập giá)", type: "homestay", sourceType: "category", area: "trung-tam",
+    name: "Homestay", type: "homestay", sourceType: "category", area: "trung-tam",
     where: "",
     rooms: null, unitCap: 2, unitName: "phòng homestay",
     inAt: H(14), outAt: H(12), early: null,
@@ -192,7 +192,7 @@ export const STAYS = {
     priceNote: "",
   },
   villa: {
-    name: "Villa nguyên căn (tự nhập giá)", type: "villa", sourceType: "category", area: "bac",
+    name: "Villa nguyên căn", type: "villa", sourceType: "category", area: "bac",
     where: "",
     rooms: null, unitCap: 8, unitName: "căn villa",
     inAt: H(14), outAt: H(12), early: null,
@@ -201,7 +201,7 @@ export const STAYS = {
     priceNote: "",
   },
   resort: {
-    name: "Resort (tự nhập giá)", type: "resort", sourceType: "category", area: "tuyen-lam",
+    name: "Resort", type: "resort", sourceType: "category", area: "tuyen-lam",
     where: "",
     rooms: null, unitCap: 2, unitName: "phòng resort",
     inAt: H(14), outAt: H(12), early: null,
@@ -256,28 +256,23 @@ export const PARKING = { price: [10000, 20000], src: "cho" };
 /* Gói gợi ý điểm đến theo sở thích, ngân sách và đối tượng khách */
 export const PRESETS = {
   tieuchuan: {
-    name: "Cân bằng lần đầu",
-    desc: "Điểm tiêu biểu, dễ đi",
+    name: "Lần đầu",
     ids: ["xuanhuong", "lamvien", "nhathotho", "cap-treo-da-lat", "truclam", "chodem", "langbiang", "linhphuoc"],
   },
   tietkiem: {
-    name: "Tiết kiệm (ưu tiên miễn phí)",
-    desc: "Toàn bộ miễn phí vé vào cổng",
+    name: "Miễn phí vé",
     ids: ["xuanhuong", "lamvien", "nhathotho", "truclam", "tuyenlam", "linhphuoc", "caudat", "domainemarie", "chodem"],
   },
   giadinh: {
-    name: "Gia đình có trẻ em",
-    desc: "Đi gần, nhẹ nhàng, không dốc gắt",
+    name: "Có trẻ em",
     ids: ["xuanhuong", "lamvien", "vuonhoa", "ga", "cap-treo-da-lat", "truclam", "thunglungtinhyeu", "chodem"],
   },
   thiennhien: {
-    name: "Cảnh đẹp & thiên nhiên",
-    desc: "Đồi chè, hồ, thác và núi cao",
+    name: "Thiên nhiên",
     ids: ["caudat", "linhphuoc", "tuyenlam", "datanla", "langbiang", "xuanhuong", "chodem"],
   },
   vanhoa: {
-    name: "Kiến trúc & hoài cổ",
-    desc: "Ga cổ, dinh thự, nhà thờ, cà phê xưa",
+    name: "Nhà cổ, kiến trúc",
     ids: ["ga", "dinh", "nhathotho", "domainemarie", "bao-tang-lam-dong", "ca-phe-tung", "xuanhuong", "chodem"],
   },
 };

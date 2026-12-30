@@ -10,11 +10,11 @@ import {
 
 const H = (h, m = 0) => h * 60 + m;
 export const MODES = {
-  dem: { name: "Xe đêm", line: "Ngủ trên xe, sáng sớm tới nơi" },
-  sang: { name: "Xe sáng", line: "Chiều tới, vào phòng luôn" },
-  rieng: { name: "Xe nhà", line: "Chủ động giờ đi và về" },
-  bay: { name: "Máy bay", line: "Đáp Liên Khương, cách phố 28 km" },
-  san: { name: "Đang ở Đà Lạt", line: "Chỉ tính các ngày đi chơi" },
+  dem: { name: "Xe đêm" },
+  sang: { name: "Xe sáng" },
+  rieng: { name: "Xe nhà" },
+  bay: { name: "Máy bay" },
+  san: { name: "Đang ở Đà Lạt" },
 };
 /** Giờ tới, giờ rời Đà Lạt khách chọn được (phút) */
 export const ARRIVE = [H(6), H(8), H(10), H(12), H(14), H(16), H(18)];
@@ -661,7 +661,7 @@ export function bill(st, plan, cfg = DALAT_CONFIG) {
   if (unknown.length) blank("veno", `Vé ${unknown.join(", ")} (chưa xác minh giá)`);
 
   // 5. Ăn uống & gửi xe
-  const eat = cfg.foods.filter((f) => plan.meals.has(f.part)).map((f, idx) => {
+  const eat = cfg.foods.map((f, idx) => [f, idx]).filter(([f]) => plan.meals.has(f.part)).map(([f, idx]) => {
     const q = Math.ceil(n / (f.per || 1));
     return { id: `f-${f.part}-${idx}`, name: f.name, how: `${f.meal}, ${range(f.price)} × ${q}${f.unit ? ` ${f.unit}` : ""}`, sum: times(f.price, q), src: f.src };
   });
@@ -986,13 +986,13 @@ export function schedule(st, tries, cfg = DALAT_CONFIG) {
         ...part,
         empty: true,
         suggestions,
-        rows: [{ k: "cup", text: "Buổi trống", note: suggestions.length ? "Bấm gợi ý bên dưới để thêm nhanh vào lịch" : to - from < 90 ? "Còn ít giờ, dạo quanh chỗ ở" : "Ngồi cà phê hoặc chọn thêm ở mục 4" }],
+        rows: [{ k: "cup", text: "Buổi trống", note: suggestions.length ? "" : to - from < 90 ? "Còn ít giờ, dạo quanh chỗ ở" : "Ngồi cà phê hoặc chọn thêm ở mục 4" }],
       };
     }
     let pos = base;
     const total = { go: back, wait: 0, play: 0, meal };
     const out = rows.flatMap(({ unit: u, leg }) => {
-      const way = `đi ước tính ${span(legRange(pos, u.at, day.jam))}`, queue = u.wait >= 10 ? `, xếp hàng có khi ${u.wait} phút` : "", closed = shut.includes(u.id) ? ". Tới lúc này đã đóng cửa" : "";
+      const way = `đi ${span(legRange(pos, u.at, day.jam))}`, queue = u.wait >= 10 ? `, xếp hàng có khi ${u.wait} phút` : "", closed = shut.includes(u.id) ? ". Tới lúc này đã đóng cửa" : "";
       pos = u.at;
       total.go += leg; total.wait += u.wait; total.play += u.play;
       if (!u.both) return [{ id: u.id, move: true, must: u.must, note: `${way}, ghé ${span(u.show)}${queue}${closed}` }];
@@ -1012,12 +1012,12 @@ export function schedule(st, tries, cfg = DALAT_CONFIG) {
   const roadHrs = cfg.origins[st.tu]?.roadHours;
   const arrival = here ? [] : bus
     ? [{ k: "bus", text: "Xuống xe ở bến Đà Lạt", note: st.x === "dem" && hcm ? `Đi chuyến rời TP.HCM lúc 22 đến 24 giờ${late ? ", ngày lễ có thể trễ vài tiếng" : ""}` : st.x === "dem" ? `Đi chuyến đêm từ ${originText}${late ? ", ngày lễ có thể trễ hơn" : ""}` : `Từ ${originText} tới bến Đà Lạt` }]
-    : fly ? [{ k: "plane", text: "Đáp sân bay Liên Khương, nhận hành lý và về phố", note: `Đáp cỡ ${about(hrs.arrive)}, về tới trung tâm cỡ ${about(hrs.cityArrive)} (ước tính ~${lasts(hrs.landBuf)} lấy hành lý & đi ${cfg.airportDistKm} km)` }]
+    : fly ? [{ k: "plane", text: "Đáp Liên Khương, về phố", note: `Cách ${cfg.airportDistKm} km, chừng ${lasts(hrs.landBuf)} cả lấy hành lý` }]
       : [{ k: "car", text: "Tới Đà Lạt", note: st.tu !== "hcm" ? `Xuất phát từ ${originText}` : "" }];
 
   const inNote = `Phòng nhận khách từ ${clock(s.inAt)}`;
   const bags = { k: "bag", text: bike ? "Gửi đồ, nhận xe máy" : "Gửi đồ ở chỗ nghỉ", note: s.bag || "Phòng chưa có đâu, hỏi trước lễ tân có giữ đồ không" };
-  const breakfast1 = { k: "eat", text: "Bánh mì xíu mại", note: nap && bike ? "Ăn xong nhận xe máy" : here && bike ? "Rồi đi nhận xe máy" : nap || here ? "" : "Ngồi cho ấm người" };
+  const breakfast1 = { k: "eat", text: "Bánh mì xíu mại", note: nap && bike ? "Ăn xong nhận xe máy" : here && bike ? "Rồi đi nhận xe máy" : nap || here ? "" : "" };
   const settle = here ? (bike ? [{ k: "bike", text: "Nhận xe máy", note: "" }] : []) : nights > 0 ? [...arrival, bags] : arrival;
   const came = here ? "" : fly
     ? `đáp Liên Khương cỡ ${about(hrs.arrive)} · tới phố cỡ ${about(hrs.cityArrive)}`
@@ -1027,10 +1027,10 @@ export function schedule(st, tries, cfg = DALAT_CONFIG) {
   const nightLeave = leave >= H(19);
   const home = here ? [] : own
     ? [{ k: "car", text: `Lên đường về ${originText}`, note: dayG === "thuong" ? "Qua đèo lúc trời còn sáng" : "Cuối kỳ nghỉ đèo hay kẹt, về sớm được thì đỡ" }]
-    : fly ? [{ k: "plane", text: "Ra sân bay Liên Khương làm thủ tục bay về", note: `Rời trung tâm cỡ ${about(hrs.cityLeave)} để kịp chuyến bay cỡ ${about(hrs.leave)} (chừa ~${lasts(hrs.depBuf)} di chuyển ${cfg.airportDistKm} km, ký gửi hành lý & an ninh)` }]
+    : fly ? [{ k: "plane", text: "Ra sân bay Liên Khương", note: `Chừa ${lasts(hrs.depBuf)} đi đường và làm thủ tục` }]
       : [{
         k: "bus", text: nightLeave ? "Lên xe đêm về" : "Lên xe về",
-        note: !hcm ? `Về ${originText}` : late ? `${nightLeave ? "Chọn chuyến 21 đến 23 giờ. " : ""}Có thể về trễ, đừng hẹn việc ngay sau đó` : nightLeave ? "Chọn chuyến 21 đến 23 giờ, sáng sớm tới TP.HCM" : "Đường chừng 7 tiếng",
+        note: !hcm ? `Về ${originText}` : late ? `Có thể về trễ, đừng hẹn việc ngay sau đó` : nightLeave ? "Sáng sớm tới TP.HCM" : "Đường chừng 7 tiếng",
       }];
   const gone = here ? "" : fly
     ? `rời phố cỡ ${about(hrs.cityLeave)} · bay lúc ${about(hrs.leave)}`
@@ -1127,7 +1127,7 @@ export function schedule(st, tries, cfg = DALAT_CONFIG) {
         name: "Sáng sớm",
         rows: [
           ...(leave >= H(8, 30) ? [{ k: "eat", text: dLastNum === 2 ? "Bánh căn" : cfg.extraDayMeals.sang.name, note: "" }] : []),
-          ...(here ? [] : [{ k: "bag", text: leave < H(8, 30) ? "Trả phòng sớm, chuẩn bị ra sân bay" : "Trả phòng, gửi lại đồ", note: `Hạn trả phòng ${clock(s.outAt)}, đi chơi về mới trả là trễ` }]),
+          ...(here ? [] : [{ k: "bag", text: leave < H(8, 30) ? "Trả phòng sớm, chuẩn bị ra sân bay" : "Trả phòng, gửi lại đồ", note: `Hạn trả phòng ${clock(s.outAt)}` }]),
         ],
       },
       ...(lastSlots.length ? [outing(lastSlots[0])] : []),

@@ -282,10 +282,11 @@ test('Trang Đà Lạt tự tính tiền: đổi số người, chỗ ngủ, nơ
   const check = async (what) => {
     const b = await readBill(page);
     assert.equal(b.shown, b.want, what);
-    b.rows.filter((r) => !/bạn nhập/.test(r.text)).forEach((r) => { assert.match(r.src || '', /^https:/, r.name); assert.match(r.text, /\d{2}\/\d{2}\/\d{4}$/, r.name); });
+    b.rows.filter((r) => !/bạn nhập/.test(r.text)).forEach((r) => { assert.match(r.src || '', /^https:/, r.name); });
     seen.push(b);
     return b;
   };
+  assert.match(await page.locator('.tc-bill__note').innerText(), /Giá xem ngày \d{2}\/\d{2}\/\d{4}/);
   const first = await check('mặc định');
   assert.ok(first.rows.length >= 12);
   await page.click('[data-step="n"][data-by="1"]');
@@ -342,6 +343,7 @@ test('Trang Đà Lạt tự tính tiền: đổi số người, chỗ ngủ, nơ
   assert.doesNotMatch(names(await check('xe 7 chỗ')), /chỗ có tài xế/);
   assert.match(await page.locator('#tc-blank').innerText(), /Thuê 1 xe 7 chỗ/);
   await page.fill('#tc-them-xe', '2400000');
+  await pick('x', 'bay').evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
   await pick('x', 'bay').check({ force: true });
   assert.match(names(await check('đi máy bay')), /Xe buýt sân bay/);
   // Gửi link cho bạn đi cùng: mở lại vẫn đúng các lựa chọn
@@ -393,6 +395,26 @@ test('Lịch Đà Lạt chia theo buổi, không ghi giờ từng phút; ngày c
   assert.ok(a.go < b.go && b.go < c.go && a.wait < b.wait && b.wait < c.wait, [a, b, c].map((x) => `${x.go}/${x.wait}`).join());
   assert.equal(a.left.length + b.left.length + c.left.length, 0);
   assert.deepEqual([a.prenn, c.prenn], ['220.000đ', '255.000đ']);
+}, { viewport: { width: 390, height: 844 } });
+
+test('Trang Đà Lạt trên điện thoại: chỉ mở bước 1, các bước sau ghi sẵn lựa chọn và bấm là mở; kéo hai màn hình là tới lịch; ô sửa từng dòng chỉ hiện khi bấm', async (page) => {
+  await open(page, 'da-lat-2-ngay-1-dem.html?lang=vi', '.tc-day');
+  const folds = () => page.locator('.tc-fold').evaluateAll((els) => els.map((el) => el.open));
+  assert.deepEqual(await folds(), [true, false, false, false]);
+  assert.match(await page.locator('#muc-di-chuyen summary').innerText(), /Xe đêm/);
+  assert.match(await page.locator('#muc-luu-tru summary').first().innerText(), /LaRita/);
+  assert.ok(await page.evaluate(() => document.querySelector('#lich-trinh').getBoundingClientRect().top + scrollY) < 844 * 2.2, 'lịch nằm quá sâu');
+  await page.locator('#muc-luu-tru > summary').click();
+  await page.locator('[name="o"][value="homestay"]').check({ force: true });
+  assert.match(await page.locator('#tc-state').innerText(), /Chưa gồm tiền phòng/);
+  assert.ok(await page.locator('#tc-gp').isVisible());
+  await page.locator('[data-line="eat"] summary').click();
+  const box = page.locator('[data-line="eat"] .tc-row-edit input').first();
+  assert.equal(await box.isVisible(), false);
+  await page.locator('[data-line="eat"] [data-edit-rows]').click();
+  await box.fill('200000');
+  assert.match(await page.locator('[data-line="eat"] li').first().locator('> b').innerText(), /200\.000đ/);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 }, { viewport: { width: 390, height: 844 } });
 
 test('Lịch Đà Lạt: chọn ngày thì tự biết cuối tuần hay lễ, giờ tới và giờ về đổi được, nơi nhất định ghé được giữ, có lý do khi không kịp, đổi được thứ tự', async (page) => {
