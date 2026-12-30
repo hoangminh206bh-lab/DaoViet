@@ -285,6 +285,47 @@ git push origin main
 
 Cách này tạo thêm một lần sửa mới, lịch sử vẫn còn nguyên nên đổi ý vẫn lấy lại được.
 
+## 10. Đổi sang tên miền riêng
+
+Làm một lần, sau khi đã có tên miền. Ví dụ dưới đây dùng `daoviet.id.vn`.
+
+**Đăng ký.** Từ 01/01/2027 đến 31/12/2030, công dân từ đủ 18 đến đủ 23 tuổi được miễn phí một tên miền `.id.vn` đăng ký mới trong 3 năm (Thông tư 149/2026/TT-BTC). Đăng ký ở một nhà đăng ký `.vn`, hỏi rõ mã ưu đãi trước khi trả tiền. Từ năm thứ tư phải trả phí duy trì.
+
+**Bước 1.** Trên GitHub, vào repo → **Settings → Pages → Custom domain**, gõ `daoviet.id.vn`, bấm **Save**. Từ lúc này địa chỉ cũ tự chuyển sang địa chỉ mới, nên làm bước 2 ngay, vì web chưa mở được cho tới khi bước 2 có hiệu lực.
+
+**Bước 2.** Ở trang quản lý tên miền của nhà đăng ký, thêm 5 bản ghi:
+
+| Loại | Tên | Giá trị |
+|---|---|---|
+| A | `@` | `185.199.108.153` |
+| A | `@` | `185.199.109.153` |
+| A | `@` | `185.199.110.153` |
+| A | `@` | `185.199.111.153` |
+| CNAME | `www` | `hoangminh206bh-lab.github.io` |
+
+Xoá các bản ghi khác đang trỏ `@` hoặc `www` đi nơi khác. Chờ từ vài phút tới một ngày. Khi trang Pages báo kiểm tra xong thì tích **Enforce HTTPS**. Bốn số trên lấy từ [hướng dẫn của GitHub](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site), xem lại ở đó nếu không chạy.
+
+**Bước 3.** Đổi địa chỉ trong mã nguồn:
+
+```bash
+node scripts/doi-ten-mien.mjs daoviet.id.vn --thu   # chỉ đếm, chưa sửa
+node scripts/doi-ten-mien.mjs daoviet.id.vn         # sửa thật
+node scripts/kiem-link.mjs                          # phải báo 0 link hỏng
+```
+
+Rồi làm phần 8 để đưa lên web. Muốn quay lại thì chạy `node scripts/doi-ten-mien.mjs hoangminh206bh-lab.github.io/DaoViet` và xoá ô Custom domain.
+
+**Bước 4.** Gửi thử một tin ở trang Liên hệ. Không nhận được thì vào EmailJS, xem phần giới hạn tên miền có đang chặn địa chỉ mới không.
+
+**Bước 5.** Báo cho Google biết có web, vì Google chưa biết thì tra tên không ra:
+
+1. Mở <https://search.google.com/search-console>, thêm tài sản loại **Miền**, gõ `daoviet.id.vn`.
+2. Google đưa một dòng TXT, chép vào chỗ quản lý tên miền như bước 2, rồi bấm **Xác minh**.
+3. Vào **Sơ đồ trang web**, gõ `https://daoviet.id.vn/sitemap.xml`, bấm **Gửi**.
+4. Vào **Kiểm tra URL**, dán địa chỉ trang chủ, bấm **Yêu cầu lập chỉ mục**. Làm thêm một lần cho trang Đà Lạt.
+
+Thường mất vài ngày tới vài tuần mới thấy trên Google, và không ai hứa được thứ hạng.
+
 ## Tệp nào để làm gì
 
 | Muốn sửa | Mở tệp |
@@ -298,4 +339,5 @@ Cách này tạo thêm một lần sửa mới, lịch sử vẫn còn nguyên n
 | Trang lập lịch & dự toán Đà Lạt | `js/app/bai-da-lat.js`, `js/app/gia-da-lat.js`, `js/app/tinh-chuyen.js`, `js/app/xep-ngay.js`, `js/app/ho-so-booking.js` |
 | Bộ test thuật toán booking | `scripts/test-booking-planner.mjs` |
 | Chính sách bảo mật | `js/app/policy.js` |
+| Đổi địa chỉ web khi có tên miền | `scripts/doi-ten-mien.mjs`, cách làm ở phần 10 |
 | Việc còn dở, rủi ro | `VIEC-CON-LAI.md` |

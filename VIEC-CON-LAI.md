@@ -31,6 +31,16 @@ Trang gốc ghi là phạm vi công cộng, nhưng chưa tra được đúng lo�
 | [Lăng Thoại Ngọc Hầu](https://hoangminh206bh-lab.github.io/DaoViet/dia-danh.html?id=lang-thoai-ngoc-hau) | `img/h/lang-thoai-ngoc-hau.webp` | [trang gốc](https://commons.wikimedia.org/wiki/File:Tr%C6%B0%E1%BB%9Bc_l%C4%83ng_Th%E1%BA%A1i_Ng%E1%BB%8Dc_H%E1%BA%A7u.jpg) |
 | [Nhà cổ Bình Thủy](https://hoangminh206bh-lab.github.io/DaoViet/dia-danh.html?id=nha-co-binh-thuy) | `img/h/nha-co-binh-thuy.webp` | [trang gốc](https://commons.wikimedia.org/wiki/File:Nha_co_Binh_Thuy_1.jpg) |
 
+## Địa danh Đà Lạt còn thiếu
+
+Web có 23 nơi ở Đà Lạt. So với hai tour đang bán của Hoa Dalat Travel ([nội thành](https://hoadalattravel.vn/tour-da-lat/tour-noi-thanh-da-lat/), [TP.HCM – Đà Lạt 3 ngày 2 đêm](https://hoadalattravel.vn/tour-da-lat/tour-sai-gon-da-lat-3-ngay-2-dem/), xem ngày 30/12/2026), web có 12 trong 19 điểm dừng.
+
+- Thiếu so với hai tour đó: Puppy Farm, Dapa Hill, vườn cẩm tú cầu, Rừng hoa Đà Lạt, Thiền viện Vạn Hạnh, Chợ Đà Lạt ban ngày (mới có chợ đêm), xưởng mứt BerryLand.
+- Hay có trong các danh sách nơi vui chơi năm 2026: Làng Cù Lần, ZooDoo, Mongo Land, Dalat Wonderland.
+- Crazy House (Biệt thự Hằng Nga) từng có rồi được thay bằng Thung lũng Tình Yêu, vì chưa rõ quyền đối với công trình. Muốn đưa lại thì xem kỹ chỗ này trước.
+
+Chưa tra được nơi nào có ảnh giấy phép mở, vì Wikimedia Commons và Openverse giới hạn số lần hỏi. Không có ảnh mở thì dùng ảnh tự chụp. Cách thêm: phần 5 trong `HUONG-DAN.md`.
+
 ## Giá chưa có hoặc chưa chắc
 
 Trang lập lịch & dự toán Đà Lạt (`da-lat-2-ngay-1-dem.html`) hiện mới lưu nháp cục bộ trên máy khách (gồm ghi chú riêng tư, bản nháp, tuổi và chiều cao trẻ em — đã khai báo trong `js/app/policy.js`); hồ sơ tách 3 phần Lưu trú / Xe / Vé tham quan đều ở trạng thái **Dự kiến**, chưa có đăng nhập, trang đối tác hay thanh toán. Các khoản giá còn thiếu hoặc cần kiểm tra thêm:
