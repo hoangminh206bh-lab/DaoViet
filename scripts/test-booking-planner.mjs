@@ -257,7 +257,7 @@ test("10. Provenance distinguishes official provider sources vs secondary articl
   assert.equal(gia.SRC.mon[2], "secondary");
   assert.equal(gia.SRC.tlty[2], "secondary");
 
-  const st = tc.freshState();
+  const st = { ...tc.freshState(), ngay: "2027-03-08", ngayve: "2027-03-09" };
   const plan = tc.schedule(st);
   const b = tc.bill(st, plan);
   assert.ok(b.officialRows > 0 && b.secondaryRows > 0);
@@ -303,12 +303,12 @@ test("11. Child ticket policy follows each attraction's own height and age rule"
 /* ---------- Khoản lớn chưa có giá phải nói ngay cạnh tổng ---------- */
 test("21. Bill names the big items still missing; weekday cable car stops at 11:45 for lunch", () => {
   const lacks = (q) => { const st = tc.fromQuery(new URLSearchParams(q)); return tc.bill(st, tc.schedule(st)).lacks; };
-  assert.deepEqual(lacks("g=cuoi"), []);
-  assert.deepEqual(lacks("g=cuoi&n=10&o=villa"), ["tiền phòng"]);
-  assert.deepEqual(lacks("g=cuoi&n=10&o=villa&gp=3000000"), []);
-  assert.deepEqual(lacks("g=cuoi&n=5&d=oto&c=7&o=homestay"), ["tiền phòng", "thuê ô tô"]);
-  assert.deepEqual(lacks("g=cuoi&n=5&d=oto&c=7&them=xe:2400000"), []);
-  assert.deepEqual(lacks("g=cuoi&x=bay&vd=900000"), ["vé máy bay"]);
+  assert.deepEqual(lacks("g=cuoi"), ["vé xe khách chiều về"]);
+  assert.deepEqual(lacks("g=cuoi&n=10&o=villa"), ["tiền phòng", "vé xe khách chiều về"]);
+  assert.deepEqual(lacks("g=cuoi&n=10&o=villa&gp=3000000&ve=300000"), []);
+  assert.deepEqual(lacks("g=cuoi&n=5&d=oto&c=7&o=homestay&ve=300000"), ["tiền phòng", "thuê ô tô"]);
+  assert.deepEqual(lacks("g=cuoi&n=5&d=oto&c=7&them=xe:2400000&ve=300000"), []);
+  assert.deepEqual(lacks("g=cuoi&x=bay&vd=900000"), ["vé máy bay chiều về"]);
   assert.deepEqual(lacks("g=cuoi&tu=dn"), ["vé xe khách"]);
   assert.deepEqual(gia.PLACES["cap-treo-da-lat"].open[0], [7 * 60 + 30, 11 * 60 + 45]);
 });
@@ -322,7 +322,9 @@ test("12. Non-TP.HCM origins never auto-add HCM bus fare; homestay/villa/resort 
     if (tu === "khac") st.tuten = "Quy Nhơn";
     const plan = tc.schedule(st);
     const b = tc.bill(st, plan);
-    assert.equal(b.groups.find((g) => g.key === "way"), undefined);
+    const way = b.groups.find((g) => g.key === "way");
+    assert.deepEqual(way.sum, [0, 0]);
+    assert.deepEqual(way.rows.map((r) => [r.id, r.none]), [["way-vd", true], ["way-ve", true]]);
     const allText = plan.days.flat().flatMap((p) => p.rows.map((r) => `${r.text || ""} ${r.note || ""}`)).join(" ");
     assert.ok(!allText.includes("TP.HCM"));
   }
@@ -409,7 +411,7 @@ test("14. Exhaustive 2,160-combo matrix: valid combos have zero NaN/undefined/HH
                 for (const r of gr.rows) {
                   const isUser = String(r.how || "").includes("bạn nhập");
                   const hasValidSrc = Boolean(r.src && gia.SRC[r.src] && gia.SRC[r.src][1].startsWith("https://"));
-                  assert.ok(isUser || hasValidSrc, `Missing source: ${JSON.stringify(r)}`);
+                  assert.ok(isUser || hasValidSrc || (r.none && r.sum[1] === 0), `Missing source: ${JSON.stringify(r)}`);
                 }
               }
             }
@@ -437,7 +439,7 @@ test("15. Prototype keys in URL (p=constructor, p=__proto__, t=toString, o=value
     const d = hs.buildBookingDossier(st, plan, b);
     assert.equal(plan.invalid, false);
     assert.equal(b.invalid, false);
-    assert.equal(d.status, "local_draft_ready");
+    assert.equal(d.status, "missing_dates");
   }
   // Defense-in-depth nếu gọi trực tiếp với ID prototype
   const direct = tc.freshState();
@@ -549,7 +551,7 @@ test("19. Room-count limit (MAX_ROOMS=20) stays synchronized for 20 guests acros
 
 /* ---------- 19. [Mục 7] Tách hồ sơ chuyến đi thành 3 phần riêng với trạng thái độc lập "Dự kiến" ---------- */
 test("20. Booking dossier splits accommodation, transport, and tickets with independent 'Dự kiến' status", () => {
-  const st = tc.freshState();
+  const st = { ...tc.freshState(), ngay: "2027-03-08", ngayve: "2027-03-09" };
   const plan = tc.schedule(st);
   const b = tc.bill(st, plan);
   const d = hs.buildBookingDossier(st, plan, b);
@@ -683,6 +685,106 @@ test("25. Per-row price override (st.dong) updates row/group/total sums, round-t
   assert.equal(restored.dong[row0.id], 150000);
   assert.equal(tc.hasOwn(restored.dong, "constructor"), false);
   assert.equal(tc.hasOwn(restored.dong, "__proto__"), false);
+});
+
+/* ---------- 25. Thêm nhanh, chuyển buổi, bỏ: chỉ nơi đó đổi, các nơi khác đứng yên ---------- */
+const editCases = [];
+for (const [ngay, ngayve] of [["2027-03-08", "2027-03-09"], ["2027-03-08", "2027-03-10"], ["2027-03-06", "2027-03-09"], ["2027-03-08", "2027-03-12"]]) {
+  for (const x of Object.keys(tc.MODES)) for (const nd of Object.keys(gia.PACES)) for (const preset of ["", ...Object.keys(gia.PRESETS)]) {
+    const st = { ...tc.freshState(), ngay, ngayve, x, nd };
+    st.g = tc.effectiveDayType(st).g;
+    if (preset) st.p = tc.suggestPlaces(st, preset);
+    editCases.push(st);
+  }
+}
+const without = (lists, id) => lists.map((x) => x.filter((y) => y !== id));
+
+test("26. A quick suggestion lands in the half-day that was tapped, keeps every other place where it was, and does not overrun", () => {
+  let tapped = 0;
+  for (const st of editCases.filter((_, i) => i % 3 !== 1)) {
+    const plan = tc.schedule(st);
+    for (const part of plan.days.flat()) for (const sg of part.suggestions || []) {
+      const next = { ...st, ...tc.putInto(st, plan, sg.id, part.slot) }, after = tc.schedule(next);
+      const say = `${st.ngayve}/${st.x}/${st.nd}/${sg.id} -> ${part.slot}`;
+      assert.ok(after.mine, say);
+      assert.deepEqual(after.lists[part.slot], [sg.id], say);
+      assert.equal(after.slotInfo[part.slot].over > 10, false, say);
+      assert.equal(after.slotInfo[part.slot].shut, 0, say);
+      plan.lists.forEach((list, i) => list.forEach((id) => assert.ok(after.lists[i].includes(id), `${say}: ${id} moved`)));
+      tapped++;
+    }
+  }
+  assert.ok(tapped > 300, `only ${tapped}`);
+  console.log(`  Tapped ${tapped} suggestions.`);
+});
+
+test("27. Moving or removing one place never shuffles the others; arrows skip half-days that are too short", () => {
+  let n = 0;
+  for (const st of editCases.filter((_, i) => i % 3 === 0)) {
+    const plan = tc.schedule(st), ids = plan.lists.flat();
+    ids.forEach((id, k) => {
+      const from = plan.lists.findIndex((x) => x.includes(id));
+      plan.slotInfo.forEach((info, slot) => {
+        if (slot === from || info.tight || (slot + k) % 2) return;
+        const after = tc.schedule({ ...st, ...tc.putInto(st, plan, id, slot) });
+        assert.ok(after.lists[slot].includes(id));
+        without(plan.lists, id).forEach((list, i) => assert.deepEqual(after.lists[i].filter((x) => list.includes(x)), list));
+        n++;
+      });
+      const cut = tc.dropped(st, plan, id), after = tc.schedule({ ...st, ...cut });
+      assert.ok(!cut.p.includes(id) && !after.lists.flat().includes(id));
+      without(plan.lists, id).forEach((list, i) => assert.deepEqual(after.lists[i].filter((x) => list.includes(x)), list));
+      for (const by of [-1, 1]) {
+        const xep = tc.moved(plan, id, by);
+        if (!xep) continue;
+        const after2 = tc.schedule({ ...st, xep }), to = after2.lists.findIndex((x) => x.includes(id));
+        assert.ok(to === from || !plan.slotInfo[to].tight, `${id} pushed into a short half-day`);
+      }
+    });
+  }
+  // Bỏ cáp treo thì thiền viện Trúc Lâm vẫn ở buổi đó
+  const st = { ...tc.freshState(), ngay: "2027-03-08", ngayve: "2027-03-09" }, plan = tc.schedule(st);
+  const slot = plan.lists.findIndex((x) => x.includes("cap-treo-da-lat"));
+  assert.ok(tc.schedule({ ...st, ...tc.dropped(st, plan, "cap-treo-da-lat") }).lists[slot].includes("truclam"));
+  assert.ok(n > 500, `only ${n}`);
+});
+
+/* ---------- 26. Hai vé riêng, ngày lên xe, bắt buộc đủ hai ngày ---------- */
+test("28. Outbound and return tickets are always two rows with their own day; a missing price stays blank, never guessed", () => {
+  const make = (q) => { const st = tc.fromQuery(new URLSearchParams(q)), plan = tc.schedule(st); return { st, plan, b: tc.bill(st, plan) }; };
+  const rows = ({ b }) => b.groups.find((g) => g.key === "way").rows.filter((r) => /^way-v/.test(r.id));
+  const day = "ngay=2027-03-08&ngayve=2027-03-10";
+  const bus = make(day);
+  assert.deepEqual(rows(bus).map((r) => [r.id, r.sum[0], !!r.none]), [["way-vd", 640000, false], ["way-ve", 0, true]]);
+  // Xe đêm tới sáng Thứ Hai 8/3 thì phải lên xe từ tối Chủ Nhật 7/3
+  assert.match(rows(bus)[0].how, /tối Chủ Nhật 7\/3/);
+  assert.match(rows(bus)[1].how, /tối Thứ Tư 10\/3/);
+  assert.match(rows(make(`${day}&x=sang&di=720`))[0].how, /sáng Thứ Hai 8\/3/);
+  assert.equal(tc.travelDays(tc.fromQuery(new URLSearchParams("ngay=2027-01-01&ngayve=2027-01-02"))).go.iso, "2026-12-31");
+  // Nhập giá về thì hết thiếu; nhập cả mục cũng vậy
+  assert.ok(!make(`${day}&ve=300000`).b.blanks.some((x) => x.field === "ve"));
+  assert.ok(!make(`${day}&sua=way:1200000`).b.lacks.length);
+  assert.deepEqual(rows(make(`${day}&x=bay`)).map((r) => !!r.none), [true, true]);
+  // Sửa dòng "chưa có giá" qua link cũng không lén cộng tiền
+  assert.equal(rows(make(`${day}&dong=way-ve:999000`))[1].sum[1], 0);
+  const d = hs.buildBookingDossier(bus.st, bus.plan, bus.b);
+  assert.deepEqual(d.transport.legs.map((x) => [x.direction, x.date, x.totalRange]), [["outbound", "2027-03-07", [640000, 640000]], ["return", "2027-03-10", null]]);
+  assert.match(hs.dossierToText(d), /Vé xe khách chiều về: tối Thứ Tư 10\/3, chưa có giá/);
+});
+
+test("29. The trip file needs both dates; early arrival is a reminder, not a cost or a choice", () => {
+  const file = (q) => { const st = tc.fromQuery(new URLSearchParams(q)), plan = tc.schedule(st); return hs.buildBookingDossier(st, plan, tc.bill(st, plan)); };
+  assert.deepEqual(file("").missingDates, ["ngày tới", "ngày rời"]);
+  assert.equal(file("ngay=2027-03-08").status, "missing_dates");
+  assert.match(hs.dossierToText(file("ngay=2027-03-08")), /Chưa chọn ngày rời/);
+  assert.equal(file("ngay=2027-03-08&ngayve=2027-03-09").status, "local_draft_ready");
+  // Link cũ có "vào phòng sớm" và giờ xe đêm tới: mở được, tính như gửi đồ miễn phí
+  const old = tc.fromQuery(new URLSearchParams("s=som&den=600&ngay=2027-03-08&ngayve=2027-03-09")), now = tc.fromQuery(new URLSearchParams("ngay=2027-03-08&ngayve=2027-03-09"));
+  assert.deepEqual(tc.bill(old, tc.schedule(old)).sum, tc.bill(now, tc.schedule(now)).sum);
+  assert.equal(tc.toQuery(old, new URLSearchParams("s=som")).has("s"), false);
+  assert.equal(tc.fromQuery(new URLSearchParams("x=bay&den=600")).den, 600);
+  assert.deepEqual(tc.schedule(now).days[0][0].heed, { early: true, late: "buổi sáng" });
+  assert.equal(tc.schedule(tc.fromQuery(new URLSearchParams("x=san"))).days[0][0].heed, undefined);
 });
 
 console.log(`\nBOOKING PLANNER TEST RESULT: ${passed} passed, ${failed} failed.`);

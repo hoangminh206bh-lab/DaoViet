@@ -35,7 +35,8 @@ Trang gốc ghi là phạm vi công cộng, nhưng chưa tra được đúng lo�
 
 Trang lập lịch & dự toán Đà Lạt (`da-lat-2-ngay-1-dem.html`) hiện mới lưu nháp cục bộ trên máy khách (gồm ghi chú riêng tư, bản nháp, tuổi và chiều cao trẻ em — đã khai báo trong `js/app/policy.js`); hồ sơ tách 3 phần Lưu trú / Xe / Vé tham quan đều ở trạng thái **Dự kiến**, chưa có đăng nhập, trang đối tác hay thanh toán. Các khoản giá còn thiếu hoặc cần kiểm tra thêm:
 
-- Vé xe chiều về: các nơi ghi từ 290.000 đến 470.000 đồng, chưa có giá của nhà xe. Trang để ô cho khách tự nhập.
+- Vé xe chiều về: các nơi ghi từ 290.000 đến 470.000 đồng, chưa có giá của nhà xe. Trang ghi "chưa có giá" và để ô cho khách tự nhập. Xem được giá Phương Trang chiều Đà Lạt – TP.HCM thì điền vào `BUS.back` trong `js/app/gia-da-lat.js`.
+- Đi theo tour của đối tác: chưa làm, đợi có đối tác thật gửi lịch dừng, giá và quy định. Không dựng tour mẫu.
 - Vé máy bay, vé xe từ nơi khác TP.HCM và giá phòng homestay / villa / resort: khách tự nhập (khi chưa nhập tiền phòng, tổng tiền và thanh điện thoại ghi rõ "chưa gồm tiền phòng").
 - Giá thuê xe 7 chỗ và 16 chỗ có tài xế: chưa tìm được nơi nào đăng giá đi trong Đà Lạt. Giá 500.000 đến 850.000 đồng một ngày đang dùng cho xe 4 chỗ, bài gốc chỉ ghi "ô tô có tài xế", không ghi mấy chỗ. Hỏi được thì điền vào `CARS` trong `js/app/gia-da-lat.js`.
 - Lịch nghỉ lễ 2027 (`HOLIDAYS`) tính theo ngày lễ trong luật và tin báo tra qua máy tìm kiếm, chưa mở được văn bản gốc. Xem lại Tết (4/2 đến 10/2) và Quốc khánh (2/9 đến 5/9).

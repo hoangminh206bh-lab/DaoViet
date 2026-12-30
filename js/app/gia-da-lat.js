@@ -211,8 +211,8 @@ export const STAYS = {
   },
 };
 
-/* price: vé TP.HCM đi Đà Lạt. usual: giá các nhà xe, khách nhập lệch xa thì trang nhắc xem lại */
-export const BUS = { price: 320000, src: "futa", usual: [200000, 550000], usualSrc: "xekhach" };
+/* price: vé TP.HCM đi Đà Lạt. back: vé Đà Lạt về TP.HCM, chưa xem được giá thì để 0 (trang ghi "chưa có giá"). usual: giá các nhà xe, khách nhập lệch xa thì trang nhắc xem lại */
+export const BUS = { price: 320000, back: 0, src: "futa", usual: [200000, 550000], usualSrc: "xekhach" };
 /* Xe buýt sân bay Liên Khương về phố, một người một lượt */
 export const AIRPORT = { price: 50000, src: "sanbay" };
 /* Khoảng đệm ước tính khi đi máy bay qua sân bay Liên Khương (28 km):

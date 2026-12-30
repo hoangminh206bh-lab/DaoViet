@@ -4,8 +4,8 @@
 
 import { CHILD_AGES, CHILD_HEIGHTS, DALAT_CONFIG, STAY_AREAS, STAY_TYPES } from "./gia-da-lat.js";
 import {
-  MODES, about, carsFor, childProfiles, clock, dateName, effectiveDayType, hasOwn, hours, nameOf,
-  originName, people, priceOf, range, roomOf, stayOf, toQuery, tripDays, tripNights, tripSpanLabel, vnd,
+  MODES, about, carsFor, childProfiles, clock, dateName, effectiveDayType, hasOwn, hours, missingDates, nameOf,
+  originName, people, priceOf, range, roomOf, stayOf, toQuery, travelDays, tripDays, tripNights, tripSpanLabel, vnd,
 } from "./tinh-chuyen.js";
 
 const DRAFTS_KEY = "daoviet.v2.bookingDrafts";
@@ -57,6 +57,7 @@ export function buildBookingDossier(st, plan, billData, cfg = DALAT_CONFIG) {
   const s = stayOf(st, cfg), room = roomOf(st, st.o, cfg), hrs = hours(st, cfg);
   const kids = childProfiles(st);
   const dt = effectiveDayType(st, cfg);
+  const missing = missingDates(st), trips = travelDays(st, cfg);
   const going = isInvalid ? [] : st.p.filter((id) => hasOwn(cfg.places, id) && !plan.left.includes(id));
 
   const placesScheduled = going.map((id) => {
@@ -132,7 +133,6 @@ export function buildBookingDossier(st, plan, billData, cfg = DALAT_CONFIG) {
     nights,
     checkIn: clock(s.inAt),
     checkOut: clock(s.outAt),
-    earlyCheckInRequested: Boolean(plan?.nap),
     availabilityStatus: "unverified_local_draft",
     kidPolicy: s.kidPolicy || "",
     costRange: stayCostRange,
@@ -150,6 +150,11 @@ export function buildBookingDossier(st, plan, billData, cfg = DALAT_CONFIG) {
     vehicleSize: st.x !== "rieng" && st.d === "oto" ? st.c : null,
     passengersPerVehicle: carPassengersPerUnit,
     vehicleCount: st.x !== "rieng" ? (st.d === "oto" ? carNeeded : st.d === "may" ? bikeNeeded : 0) : 1,
+    // Hai chiều là hai vé riêng; chưa có giá thì để null, không đoán
+    legs: isInvalid || st.x === "san" || st.x === "rieng" ? [] : [["way-vd", "outbound", trips.go], ["way-ve", "return", trips.back]].map(([id, direction, day]) => {
+      const row = (billData?.groups || []).flatMap((g) => g.rows).find((x) => x.id === id);
+      return { direction, label: row?.name || "", date: day?.iso || null, dateLabel: day?.text || "", totalRange: row && !row.none ? row.sum : null };
+    }),
     costRange: transportCostRange,
   };
 
@@ -170,7 +175,8 @@ export function buildBookingDossier(st, plan, billData, cfg = DALAT_CONFIG) {
 
   return {
     schemaVersion: "daoviet.booking.v1",
-    status: isInvalid ? "invalid_trip_inputs" : "local_draft_ready",
+    status: isInvalid ? "invalid_trip_inputs" : missing.length ? "missing_dates" : "local_draft_ready",
+    missingDates: missing,
     validationErrors: isInvalid ? (plan?.errors || billData?.errors || []).map((e) => ({ code: e.code, field: e.field, text: e.text })) : [],
     meta: {
       generatedAt: new Date().toISOString(),
@@ -245,11 +251,11 @@ export function buildBookingDossier(st, plan, billData, cfg = DALAT_CONFIG) {
         key: g.key,
         name: g.name,
         userOverride: g.own || null,
-        totalRange: g.sum,
+        totalRange: g.own || g.rows.some((r) => !r.none) ? g.sum : null,
         items: g.rows.map((r) => ({
           name: r.name,
           detail: r.how,
-          range: r.sum,
+          range: r.none ? null : r.sum,
           source: srcMeta(r.src, cfg),
         })),
       })),
@@ -284,6 +290,7 @@ export function dossierToText(d) {
   const dayTypeText = d.trip.dayTypeManualOverride
     ? `${d.trip.dayTypeLabel} (chọn thủ công; lịch thực tế là ${d.trip.autoDayTypeLabel}${d.trip.holidayName ? `, ${d.trip.holidayName}` : ""})`
     : `${d.trip.dayTypeLabel}${d.trip.dayTypeMode === "auto_from_dates" ? " (tự động theo ngày)" : ""}${d.trip.holidayName ? ` (${d.trip.holidayName})` : ""}`;
+  if (d.status === "missing_dates") return `HỒ SƠ CHUYẾN ĐI DẠO VIỆT — ${d.trip.destinationName.toUpperCase()}\n- Chưa chọn ${d.missingDates.join(" và ")}.`;
   const timeLine = d.trip.flightBuffersMin
     ? `- Giờ bay: đáp Liên Khương cỡ ${d.trip.arriveWindow} (về phố cỡ ${d.trip.cityArriveWindow}) · bay về cỡ ${d.trip.leaveWindow} (rời phố cỡ ${d.trip.cityLeaveWindow})`
     : `- Giờ tới / rời: cỡ ${d.trip.arriveWindow} / cỡ ${d.trip.leaveWindow}`;
@@ -312,6 +319,7 @@ export function dossierToText(d) {
     ``,
     `4. XE & DI CHUYỂN [Trạng thái: ${d.transport.statusLabel}]`,
     `- Hai chiều: ${d.transport.intercityLabel} (từ ${d.transport.originName})`,
+    ...d.transport.legs.map((x) => `- ${x.label}: ${x.dateLabel}, ${x.totalRange ? range(x.totalRange) : "chưa có giá"}`),
     `- Nội thành: ${d.transport.localLabel}${d.transport.vehicleSize ? ` (${d.transport.vehicleCount} xe ${d.transport.vehicleSize} chỗ, tối đa ${d.transport.passengersPerVehicle} khách/xe)` : d.transport.localMode === "may" ? ` (${d.transport.vehicleCount} xe máy)` : ""}${moveRangeText}`,
     ``,
     `5. VÉ THAM QUAN [Trạng thái: ${d.tickets.statusLabel}] (${d.tickets.scheduledCount} nơi trong lịch${d.tickets.excludedCount ? `, ${d.tickets.excludedCount} nơi chưa kịp` : ""}${ticketRangeText})`,
@@ -326,7 +334,7 @@ export function dossierToText(d) {
     ]),
     ``,
     `7. CHI PHÍ TẠM TÍNH (kiểm tra ngày ${d.pricing.priceCheckedAt}; gồm ${d.pricing.officialRows} khoản nguồn đơn vị vận hành, ${d.pricing.secondaryRows} khoản bài tham khảo)`,
-    ...d.pricing.groups.map((g) => `- ${g.name}: ${range(g.totalRange)}${g.userOverride ? " (bạn nhập)" : ""}`),
+    ...d.pricing.groups.map((g) => `- ${g.name}: ${g.totalRange ? range(g.totalRange) : "chưa có giá"}${g.userOverride ? " (bạn nhập)" : ""}`),
     ...(d.pricing.unpricedItems.length ? [`- Khoản chưa cộng / nhập riêng: ${d.pricing.unpricedItems.map((b) => (b.userEntered ? `${b.label}: ${vnd(b.userEntered)}đ` : b.label)).join("; ")}`] : []),
     `- Tổng tạm tính cả đoàn: ${d.pricing.isLowerBound ? "ít nhất " : ""}${range(d.pricing.totalRange)} (bình quân ${range(d.pricing.perPersonRange)}/người)`,
     ...(d.trip.budgetTarget ? [`- Ngân sách dự kiến: ${vnd(d.trip.budgetTarget)}đ`] : []),

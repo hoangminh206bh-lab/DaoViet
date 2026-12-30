@@ -49,6 +49,7 @@ Sửa cả `text` lẫn `amount` cho khớp nhau, rồi thêm trang đã xem và
 - `PLACES`: vé người lớn (`adult`), vé trẻ em (`kid`), giờ mở cửa. Bỏ `adult` đi thì trang ghi "Chưa rõ giá" và không cộng vào tổng.
 - `STAYS`: khách sạn, giá từng loại phòng, giờ nhận và trả phòng, phụ thu vào sớm (`early`, ví dụ `.5` là nửa tiền phòng; không biết thì để `null`).
 - `BUS`, `AIRPORT`, `RIDES`, `CARS`, `FOODS`: xe khách, xe buýt sân bay, xe trong phố, ô tô theo số chỗ, món ăn. `CARS` có `day: null` là chưa có giá, khách tự nhập; tìm được giá thì điền kiểu `day: [900000, 1200000], src: "tên nguồn"`.
+- `BUS.price` là vé TP.HCM đi Đà Lạt, `BUS.back` là vé Đà Lạt về TP.HCM. `back: 0` nghĩa là chưa có giá, trang ghi "chưa có giá" và để khách tự nhập.
 - `BUS.usual`: khoảng giá vé thường gặp. Khách nhập lệch xa khoảng này thì trang nhắc xem lại, không cấm.
 - `SRC`: tên và link nơi lấy giá. `CHECKED`: ngày xem giá, xem lại thì đổi ngày này.
 

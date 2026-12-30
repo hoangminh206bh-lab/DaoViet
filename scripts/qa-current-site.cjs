@@ -263,7 +263,7 @@ test('Chân trang có câu hoa hồng và chính sách bảo mật; trang Liên 
 
 /** Trang Đà Lạt: các khoản tiền đang hiện và tổng cộng lại từ từng dòng */
 const readBill = (page) => page.evaluate(() => {
-  const num = (s) => { const n = s.replace('đ', '').split('–').map((x) => Number(x.replaceAll('.', ''))); return [n[0], n[n.length - 1]]; };
+  const num = (s) => { if (s === 'chưa có giá') return [0, 0]; const n = s.replace('đ', '').split('–').map((x) => Number(x.replaceAll('.', ''))); return [n[0], n[n.length - 1]]; };
   const rows = [...document.querySelectorAll('.tc-line li')].map((li) => ({ name: li.querySelector('span').firstChild.textContent, sum: num(li.querySelector('b').textContent), src: li.querySelector('a')?.href, text: li.querySelector('small').textContent }));
   const mil = (v) => (Math.round(v / 1e5) / 10).toLocaleString('vi-VN');
   // Khoản khách tự điền ở "Chưa cộng", và mục khách nhập cả mục thì thay cho các dòng bên trong
@@ -282,7 +282,7 @@ test('Trang Đà Lạt tự tính tiền: đổi số người, chỗ ngủ, nơ
   const check = async (what) => {
     const b = await readBill(page);
     assert.equal(b.shown, b.want, what);
-    b.rows.filter((r) => !/bạn nhập/.test(r.text)).forEach((r) => { assert.match(r.src || '', /^https:/, r.name); });
+    b.rows.filter((r) => !/bạn nhập/.test(r.text) && r.sum[1]).forEach((r) => { assert.match(r.src || '', /^https:/, r.name); });
     seen.push(b);
     return b;
   };
@@ -306,8 +306,17 @@ test('Trang Đà Lạt tự tính tiền: đổi số người, chỗ ngủ, nơ
   assert.deepEqual(bikeOf(await check('ngày lễ')), [usual[0] * 1.3, usual[1] * 1.5]);
   assert.equal(await page.locator('#tc-min').textContent(), 'ít nhất ');
   await pick('g', 'thuong').check({ force: true });
-  await pick('s', 'som').check({ force: true });
-  assert.match(names(await check('vào phòng sớm')), /Vào phòng sớm/);
+  // Vé đi, vé về là hai dòng riêng; chưa có giá thì nói rõ, bấm là tới ô nhập
+  const back = page.locator('[data-line="way"] li').nth(1);
+  assert.match(await page.locator('#tc-state').innerText(), /Chưa gồm vé xe khách chiều về/);
+  await page.click('[data-line="way"] summary');
+  assert.match(await back.innerText(), /chiều về[\s\S]*chưa có giá/);
+  await back.locator('[data-jump="tc-ve"]').click();
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'tc-ve');
+  // Tới sớm, tới trễ chỉ là lời nhắc trong lịch, không phải thứ phải chọn trước
+  assert.equal(await page.locator('[name="s"]').count(), 0);
+  assert.equal(await page.locator('select[name="den"]').isVisible(), false);
+  assert.match(await page.locator('.tc-heed').innerText(), /LaRita Dalat thu thêm 575\.000đ[\s\S]*Tới trễ/);
   await pick('o', 'khac').check({ force: true });
   await page.fill('#tc-gp', '900000');
   await page.fill('#tc-ve', '20000');
@@ -385,7 +394,7 @@ test('Lịch Đà Lạt chia theo buổi, không ghi giờ từng phút; ngày c
     const sum = (key) => r.parts.reduce((n, x) => n + (x.load[key] || 0), 0);
     return { ...r, seen, go: sum('is-go'), wait: sum('is-wait') };
   };
-  for (const way of ['x=dem&o=larita', 'x=dem&o=pine&s=som', 'x=sang&o=larita', 'x=rieng&o=pine0']) {
+  for (const way of ['x=dem&o=larita', 'x=dem&o=pine', 'x=sang&o=larita', 'x=rieng&o=pine0']) {
     const [easy, busy, peak] = [await read(`g=thuong&${way}&p=${all.join('.')}`), await read(`g=cuoi&${way}&p=${all.join('.')}`), await read(`g=le&${way}&p=${all.join('.')}`)];
     assert.ok(easy.left.length < peak.left.length && busy.left.length <= peak.left.length, `${way}: ${[easy, busy, peak].map((x) => x.left.length)}`);
     [easy, busy, peak].forEach((x) => assert.equal(x.seen.length + x.left.length, all.length, way));
@@ -432,7 +441,7 @@ test('Lịch Đà Lạt: chọn ngày thì tự biết cuối tuần hay lễ, g
     const T = await import('./js/app/tinh-chuyen.js'), G = await import('./js/app/gia-da-lat.js'), out = [];
     let i = 0;
     for (const x of Object.keys(T.MODES)) for (const g of Object.keys(G.WHEN)) for (const den of [0, ...T.ARRIVE]) for (const di of [0, ...T.LEAVE]) {
-      const st = { ...T.freshState(), x, g, den, di, nd: Object.keys(G.PACES)[i % 3], s: i % 2 ? 'gui' : 'som', d: ['may', 'oto', 'khong'][i % 3], tu: i % 5 ? 'hcm' : 'khac' };
+      const st = { ...T.freshState(), x, g, den, di, nd: Object.keys(G.PACES)[i % 3], d: ['may', 'oto', 'khong'][i % 3], tu: i % 5 ? 'hcm' : 'khac' };
       i++;
       const plan = T.schedule(st, 6), seen = plan.days.flat().flatMap((d) => d.rows).filter((r) => r.id).map((r) => r.id);
       const ok = new Set(seen).size === seen.length && seen.length + plan.left.length === st.p.length && !plan.days.flat().some((d) => d.over);
@@ -452,11 +461,11 @@ test('Lịch Đà Lạt: chọn ngày thì tự biết cuối tuần hay lễ, g
   // Đánh sao một nơi đang bị loại rồi bỏ sao
   await page.locator('[data-star="xuanhuong"]').click();
   assert.match(page.url(), /[?&.=]xuanhuong/);
-  // Đổi thứ tự bằng nút, giữ nguyên sau khi tải lại, rồi trả về cho trang xếp
+  // Đổi ngay tại từng nơi, giữ nguyên sau khi tải lại, rồi trả về cho trang xếp
   await open(page, 'da-lat-2-ngay-1-dem.html?lang=vi&g=cuoi', '.tc-day');
   const auto = await names();
-  await page.click('#tc-edit');
-  await page.locator('[data-move][data-by="1"]').first().click();
+  await page.locator('[data-swap]').first().click();
+  await page.locator('[data-move][data-by="1"]').click();
   const mine = await names();
   assert.notDeepEqual(mine, auto);
   assert.deepEqual([...mine].sort(), [...auto].sort());
@@ -464,14 +473,58 @@ test('Lịch Đà Lạt: chọn ngày thì tự biết cuối tuần hay lễ, g
   await page.waitForSelector('.tc-mine');
   assert.deepEqual(await names(), mine);
   // Dồn hết vào buổi đầu thì trang báo quá giờ chứ không tự bỏ nơi nào
-  await page.click('#tc-edit');
-  for (let i = 0; i < 12 && !(await page.locator('.tc-over').count()); i++) await page.locator('[data-move][data-by="-1"]:not([disabled])').last().click();
+  for (let i = 1; i < auto.length && !(await page.locator('.tc-over').count()); i++) {
+    const last = page.locator('.tc-part[data-slot]:not([data-slot="0"]) [data-swap]').first();
+    await last.click();
+    await page.locator('[data-to-slot]').selectOption('0');
+    await page.locator('[data-swap][aria-expanded="true"]').click();
+  }
   assert.match(await page.locator('.tc-over').first().innerText(), /Quá giờ chừng/);
   assert.equal((await names()).length, auto.length);
   await page.click('[data-auto]');
   assert.deepEqual(await names(), auto);
   assert.match(await page.locator('.tc-gmap').first().getAttribute('href'), /^https:\/\/www\.google\.com\/maps\/dir\//);
 });
+
+test('Lịch Đà Lạt trên điện thoại: bấm gợi ý là vào đúng buổi đó và giữ thứ tự đã xếp; đổi, bỏ ngay tại từng nơi mà màn hình không nhảy; phải đủ hai ngày mới lưu hồ sơ', async (page) => {
+  const slots = () => page.evaluate(() => Object.fromEntries([...document.querySelectorAll('.tc-part[data-slot]')].map((el) => [el.dataset.slot, [...el.querySelectorAll('[data-at]')].map((x) => x.dataset.at)])));
+  const topOf = (sel) => page.locator(sel).first().evaluate((el) => el.getBoundingClientRect().top);
+  await open(page, 'da-lat-2-ngay-1-dem.html?lang=vi', '.tc-day');
+  assert.match(await page.locator('#tc-state').innerText(), /Chưa chọn ngày tới, ngày rời/);
+  assert.equal(await page.locator('.tc-date.is-need').count(), 2);
+  assert.ok(await page.locator('#tc-save-draft').evaluate((el) => el.disabled));
+  await page.fill('#tc-ngay', '2027-03-08');
+  assert.match(await page.locator('#tc-ngay-note').innerText(), /Thứ Hai 8\/3, lên xe tối Chủ Nhật 7\/3/);
+  assert.ok(await page.locator('#tc-save-draft').evaluate((el) => el.disabled), 'còn thiếu ngày rời');
+  await page.fill('#tc-ngay-ve', '2027-03-11');
+  assert.equal(await page.locator('.tc-date.is-need').count(), 0);
+  assert.equal(await page.locator('#tc-save-draft').evaluate((el) => el.disabled), false);
+  // Dời một nơi, rồi bấm lần lượt gợi ý ở mọi buổi trống
+  await page.locator('[data-swap]').first().click();
+  await page.locator('[data-move][data-by="1"]').click();
+  let now = await slots();
+  for (let i = 0; i < 6 && await page.locator('[data-add-place]').count(); i++) {
+    const chip = page.locator('[data-add-place]').first(), { addPlace: id, to } = await chip.evaluate((el) => ({ ...el.dataset }));
+    await chip.scrollIntoViewIfNeeded();
+    const at = await topOf(`[data-slot="${to}"]`);
+    await chip.click();
+    assert.ok(Math.abs(await topOf(`[data-slot="${to}"]`) - at) < 3, 'màn hình nhảy');
+    const next = await slots();
+    assert.deepEqual(next, { ...now, [to]: [id] });
+    now = next;
+  }
+  // Chuyển sang buổi khác, rồi bỏ
+  const id = now[Object.keys(now).at(-1)][0];
+  await page.locator(`[data-swap="${id}"]`).click();
+  const seen = await topOf(`[data-at="${id}"]`);
+  await page.locator(`[data-to-slot="${id}"]`).selectOption('1');
+  assert.ok((await slots())[1].includes(id));
+  assert.ok(Math.abs(await topOf(`[data-at="${id}"]`) - seen) < 3, 'màn hình nhảy');
+  await page.locator(`[data-out="${id}"]`).click();
+  assert.ok(!Object.values(await slots()).flat().includes(id));
+  assert.equal(await page.locator(`[name="p"][value="${id}"]`).isChecked(), false);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+}, { viewport: { width: 390, height: 844 } });
 
 test('Tên trên thẻ trình duyệt đổi theo ngôn ngữ, tải lại vẫn giữ', async (page) => {
   for (const file of ['index', 'kham-pha', 'ban-do', 'chuyen-di', 'yeu-thich', 'lienhe', 'ghi-cong', 'chinh-sach']) {
