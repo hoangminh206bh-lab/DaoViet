@@ -39,7 +39,7 @@ export const DEFAULTS = {
   o: "larita", oten: "", okhu: "trung-tam", oph: 0, osuc: 0, ci: 0, co: 0, s: "gui", gp: 0,
   nd: "vua",
   p: ["xuanhuong", "lamvien", "nhathotho", "cap-treo-da-lat", "truclam", "chodem", "langbiang", "linhphuoc"],
-  m: [], t: ["radar"], xep: "", them: {}, sua: {}, ns: 0, yc: "",
+  m: [], t: ["radar"], xep: "", them: {}, sua: {}, dong: {}, ns: 0, yc: "",
 };
 export const freshState = () => structuredClone(DEFAULTS);
 
@@ -56,6 +56,8 @@ const clamp = (v, lo, hi, or) => (Number.isFinite(v) ? Math.min(hi, Math.max(lo,
 export const MONEY_MAX = 1e8;
 const EXTRA_KEYS = ["xang", "trua", "som", "xe", "taxi", "veno", "cafe", "phong", "gui"];
 const GROUP_KEYS = ["way", "bed", "ride", "ticket", "eat"];
+const ROW_KEY_RE = /^[a-z0-9-]+$/;
+const BLOCKED_KEYS = new Set(["constructor", "__proto__", "prototype", "toString", "valueOf"]);
 const ISO_RE = /^\d{4}-\d\d-\d\d$/;
 
 /** Xác thực ngày lịch thực tế theo UTC (loại bỏ 31/02, 29/02 năm không nhuận, 31/04, tháng 13...) */
@@ -170,6 +172,10 @@ export function fromQuery(q, cfg = DALAT_CONFIG) {
   many("m", (id) => st.p.includes(id));
   money("them", EXTRA_KEYS);
   money("sua", GROUP_KEYS);
+  (q.get("dong") || "").split(".").forEach((x) => {
+    const [k, v] = x.split(":");
+    if (k && ROW_KEY_RE.test(k) && !BLOCKED_KEYS.has(k) && Number(v) > 0) st.dong[k] = clamp(Number(v), 0, MONEY_MAX, 0);
+  });
   if (isValidIsoDate(q.get("ngay"))) st.ngay = q.get("ngay");
   if (isValidIsoDate(q.get("ngayve"))) st.ngayve = q.get("ngayve");
   if (q.has("tuten")) st.tuten = String(q.get("tuten")).trim().slice(0, 60);
@@ -512,6 +518,7 @@ export function bill(st, plan, cfg = DALAT_CONFIG) {
       sum: [0, 0],
       perPerson: [0, 0],
       missing: 0,
+      missingRoom: false,
       warnings: [],
       verifiedRows: 0,
       officialRows: 0,
@@ -524,8 +531,21 @@ export function bill(st, plan, cfg = DALAT_CONFIG) {
   const n = people(st), days = tripDays(st), nights = tripNights(st);
   const kids = childProfiles(st);
   const groups = [], blanks = [], warnings = [];
-  const group = (key, name, rows) => {
-    if (!rows.length) return;
+  const dong = st.dong && typeof st.dong === "object" ? st.dong : {};
+  const group = (key, name, rawRows) => {
+    if (!rawRows.length) return;
+    const rows = rawRows.map((r) => {
+      const rowOwn = r.id && hasOwn(dong, r.id) && Number(dong[r.id]) > 0 ? Number(dong[r.id]) : 0;
+      if (!rowOwn) return { ...r, was: r.sum, own: 0 };
+      return {
+        ...r,
+        was: r.sum,
+        own: rowOwn,
+        sum: [rowOwn, rowOwn],
+        how: `bạn nhập (mức tham khảo ${range(r.sum)})`,
+        src: undefined,
+      };
+    });
     const sum = rows.reduce((a, r) => plus(a, r.sum), [0, 0]), own = st.sua[key] || 0;
     groups.push({ key, name, rows, was: sum, own, sum: own ? [own, own] : sum });
   };
@@ -539,16 +559,16 @@ export function bill(st, plan, cfg = DALAT_CONFIG) {
     const infantCount = kids.filter((c) => c.a === "u2").length;
     const fareSeats = st.x === "bay" ? n : Math.max(st.n, n - infantCount); // xe khách bé <2 tuổi thường ngồi chung lòng (nhưng vẫn ghi rõ)
     const seatNote = infantCount && byBus(st) ? ` (${infantCount} bé <2 tuổi ngồi cùng người lớn; hỏi nhà xe nếu cần ghế riêng)` : infantCount && st.x === "bay" ? ` (gồm ${infantCount} bé <2 tuổi, hãng bay có mức vé riêng)` : "";
-    const fare = (name, own, known, field) => {
-      if (own) way.push({ name, how: `${vnd(own)}đ × ${fareSeats} người, giá bạn nhập${seatNote}`, sum: times(own, fareSeats) });
-      else if (known) way.push({ name, how: `${vnd(known.price)}đ × ${fareSeats} người${seatNote}`, sum: times(known.price, fareSeats), src: known.src });
+    const fare = (id, name, own, known, field) => {
+      if (own) way.push({ id, name, how: `${vnd(own)}đ × ${fareSeats} người, giá bạn nhập${seatNote}`, sum: times(own, fareSeats) });
+      else if (known) way.push({ id, name, how: `${vnd(known.price)}đ × ${fareSeats} người${seatNote}`, sum: times(known.price, fareSeats), src: known.src });
       else blanks.push({ text: name, field });
     };
     const isHcmBus = byBus(st) && st.tu === "hcm";
-    fare(`${what} chiều đi`, st.vd, isHcmBus && cfg.bus, "vd");
-    fare(`${what} chiều về`, st.ve, null, "ve");
+    fare("way-vd", `${what} chiều đi`, st.vd, isHcmBus && cfg.bus, "vd");
+    fare("way-ve", `${what} chiều về`, st.ve, null, "ve");
     if (st.x === "bay") {
-      way.push({ name: "Xe buýt sân bay", how: `${vnd(cfg.airport.price)}đ × ${n} người × 2 lượt`, sum: times(cfg.airport.price, n * 2), src: cfg.airport.src });
+      way.push({ id: "way-sb", name: "Xe buýt sân bay", how: `${vnd(cfg.airport.price)}đ × ${n} người × 2 lượt`, sum: times(cfg.airport.price, n * 2), src: cfg.airport.src });
     }
   }
   if (st.x === "rieng") blank("xang", "Xăng, phí đường bộ hai chiều");
@@ -556,12 +576,13 @@ export function bill(st, plan, cfg = DALAT_CONFIG) {
 
   // 2. Lưu trú (theo số đêm)
   const room = roomOf(st, st.o, cfg), s = stayOf(st, cfg), sleep = [];
+  const missingRoom = nights > 0 && !room.cost;
   if (nights > 0) {
     if (room.cost) {
       const nightText = `${room.text}, ${nights} đêm`;
-      sleep.push({ name: s.name, how: nightText, sum: times(room.cost, nights), src: room.verified ? s.src : undefined });
+      sleep.push({ id: "bed-phong", name: s.name, how: nightText, sum: times(room.cost, nights), src: room.verified ? s.src : undefined });
       if (plan.nap && s.early) {
-        sleep.push({ name: "Vào phòng sớm từ 6 giờ sáng", how: `thêm ${s.early * 100}% tiền 1 đêm phòng`, sum: pair(room.cost * s.early), src: s.rule });
+        sleep.push({ id: "bed-som", name: "Vào phòng sớm từ 6 giờ sáng", how: `thêm ${s.early * 100}% tiền 1 đêm phòng`, sum: pair(room.cost * s.early), src: s.rule });
       }
     } else {
       blanks.push({ text: `Tiền phòng (${nights} đêm)`, field: "gp" });
@@ -573,7 +594,7 @@ export function bill(st, plan, cfg = DALAT_CONFIG) {
       warnings.push({
         kind: "stay_capacity",
         fixRooms: room.minRooms,
-        text: `Đoàn ${n} người nhưng đang chọn ${room.roomsCount} ${unitLabel} (tổng sức chứa ${room.capacity} khách, thiếu chỗ cho ${n - room.capacity} người). Cần ít nhất ${room.minRooms} ${unitLabel} hoặc nhập đúng sức chứa mỗi phòng/căn.`,
+        text: `Đoàn ${n} người nhưng đang chọn ${room.roomsCount} ${unitLabel} (sức chứa ${room.capacity} khách, thiếu ${n - room.capacity} chỗ).`,
       });
     }
   }
@@ -583,6 +604,7 @@ export function bill(st, plan, cfg = DALAT_CONFIG) {
   if (bike) {
     const r = cfg.rides.may, day = rideDay(st, r, cfg);
     group("ride", "Xe trong phố", [{
+      id: "ride-may",
       name: r.name,
       how: `${range(day)} × ${bikes} ${r.unit} × ${days} ngày${dayG === "le" ? ", đã cộng 30–50% ngày lễ" : ""}`,
       sum: times(day, bikes * days),
@@ -593,6 +615,7 @@ export function bill(st, plan, cfg = DALAT_CONFIG) {
     const car = cfg.cars[st.c], count = carsFor(st, st.c, cfg), cap = car.passengers ?? car.seats;
     if (car.day) {
       group("ride", "Xe trong phố", [{
+        id: "ride-oto",
         name: `Ô tô ${st.c} chỗ có tài xế`,
         how: `${range(car.day)} × ${count} xe (tối đa ${cap} khách/xe) × ${days} ngày`,
         sum: times(car.day, count * days),
@@ -612,7 +635,7 @@ export function bill(st, plan, cfg = DALAT_CONFIG) {
     } else if (rec.needMultiple && st.c === rec.size) {
       warnings.push({
         kind: "car_multi",
-        text: `Đoàn ${n} người vượt sức chứa 1 xe ${rec.size} chỗ (${rec.maxPerCar} khách, đã trừ tài xế), hiện tính ${rec.count} xe ${rec.size} chỗ (hoặc cân nhắc thuê riêng xe 29 chỗ).`,
+        text: `Đoàn ${n} người vượt sức chứa 1 xe ${rec.size} chỗ (${rec.maxPerCar} khách/xe), hiện tính ${rec.count} xe ${rec.size} chỗ.`,
       });
     }
   } else if (st.x !== "rieng") {
@@ -625,41 +648,41 @@ export function bill(st, plan, cfg = DALAT_CONFIG) {
     const x = priceOf(st, id, cfg), notes = [x.how, dayG === "le" && x.le && "giá ngày lễ"].filter(Boolean);
     if (x.adult) {
       const [sum, how] = ticket(st, x);
-      seen.push({ name: nameOf(id), how: [how, ...notes].join(", "), sum, src: x.src });
+      seen.push({ id: `p-${id}`, name: nameOf(id), how: [how, ...notes].join(", "), sum, src: x.src });
     } else if (!x.free) {
       unknown.push(nameOf(id));
     }
   });
   st.t.filter((id) => hasOwn(cfg.extras, id) && going.includes(cfg.extras[id].at)).forEach((id) => {
     const x = cfg.extras[id], [sum, how] = ticket(st, x);
-    seen.push({ name: x.name, how: `${how}, ${x.note}`, sum, src: x.src });
+    seen.push({ id: `e-${id}`, name: x.name, how: `${how}, ${x.note}`, sum, src: x.src });
   });
   group("ticket", "Vé tham quan", seen);
   if (unknown.length) blank("veno", `Vé ${unknown.join(", ")} (chưa xác minh giá)`);
 
   // 5. Ăn uống & gửi xe
-  const eat = cfg.foods.filter((f) => plan.meals.has(f.part)).map((f) => {
+  const eat = cfg.foods.filter((f) => plan.meals.has(f.part)).map((f, idx) => {
     const q = Math.ceil(n / (f.per || 1));
-    return { name: f.name, how: `${f.meal}, ${range(f.price)} × ${q}${f.unit ? ` ${f.unit}` : ""}`, sum: times(f.price, q), src: f.src };
+    return { id: `f-${f.part}-${idx}`, name: f.name, how: `${f.meal}, ${range(f.price)} × ${q}${f.unit ? ` ${f.unit}` : ""}`, sum: times(f.price, q), src: f.src };
   });
   // Bữa ăn các ngày ở giữa nếu chuyến đi >= 3 ngày (tái dùng bảng giá đã có nguồn)
   for (let di = 2; di < days; di++) {
     const dNum = di + 1;
     if (plan.meals.has(`sang${dNum}`)) {
       const m = cfg.extraDayMeals.sang;
-      eat.push({ name: m.name, how: `sáng ngày ${dNum}, ${range(m.price)} × ${n}`, sum: times(m.price, n), src: m.src });
+      eat.push({ id: `f-sang${dNum}`, name: m.name, how: `sáng ngày ${dNum}, ${range(m.price)} × ${n}`, sum: times(m.price, n), src: m.src });
     }
     if (plan.meals.has(`trua${dNum}`)) {
       const m = cfg.extraDayMeals.trua;
-      eat.push({ name: m.name, how: `trưa ngày ${dNum}, ${range(m.price)} × ${n}`, sum: times(m.price, n), src: m.src });
+      eat.push({ id: `f-trua${dNum}`, name: m.name, how: `trưa ngày ${dNum}, ${range(m.price)} × ${n}`, sum: times(m.price, n), src: m.src });
     }
     if (plan.meals.has(`toi${dNum}`)) {
       const m = cfg.extraDayMeals.toi;
-      eat.push({ name: m.name, how: `tối ngày ${dNum}, ${range(m.price)} × ${n}`, sum: times(m.price, n), src: m.src });
+      eat.push({ id: `f-toi${dNum}`, name: m.name, how: `tối ngày ${dNum}, ${range(m.price)} × ${n}`, sum: times(m.price, n), src: m.src });
     }
   }
   if (bike && st.p.includes(cfg.nightId) && nights > 0) {
-    eat.push({ name: "Gửi xe máy ở chợ đêm", how: `${range(cfg.parking.price)} × ${bikes}`, sum: times(cfg.parking.price, bikes), src: cfg.parking.src });
+    eat.push({ id: "f-guicho", name: "Gửi xe máy ở chợ đêm", how: `${range(cfg.parking.price)} × ${bikes}`, sum: times(cfg.parking.price, bikes), src: cfg.parking.src });
   }
   group("eat", "Ăn uống", eat);
   if (plan.lunchOnRoad) blank("trua", "Ăn trưa dọc đường");
@@ -675,6 +698,7 @@ export function bill(st, plan, cfg = DALAT_CONFIG) {
     oddMoney(st, "ve", st.ve, cfg),
     oddMoney(st, "gp", st.gp, cfg),
     ...groups.filter((g) => g.own).map((g) => oddMoney(st, g.was, g.own, cfg)),
+    ...groups.flatMap((g) => g.rows.filter((r) => r.own).map((r) => oddMoney(st, r.was, r.own, cfg))),
   ].filter(Boolean);
   oddChecks.forEach((msg) => warnings.push({ kind: "odd_price", text: msg }));
   if (dayG === "le") {
@@ -695,7 +719,7 @@ export function bill(st, plan, cfg = DALAT_CONFIG) {
     open("xe") && "thuê ô tô",
     (open("vd") || (st.x === "bay" && open("ve"))) && (st.x === "bay" ? "vé máy bay" : "vé xe khách"),
   ].filter(Boolean);
-  return { invalid: false, errors: [], lacks, groups, blanks, sum, perPerson, missing, warnings, verifiedRows, officialRows, secondaryRows, days, nights };
+  return { invalid: false, errors: [], lacks, groups, blanks, sum, perPerson, missing, missingRoom, warnings, verifiedRows, officialRows, secondaryRows, days, nights };
 }
 
 /** Số khách nhập có gì lạ không: trả về câu nhắc, không cấm nhập. what: vd, ve, gp, hoặc khoảng tiền trang đã tính để so. */
@@ -915,11 +939,56 @@ export function schedule(st, tries, cfg = DALAT_CONFIG) {
   }
   const slots = long ? wholeSlots : baseSlots;
 
+  /** Gợi ý 2–3 địa danh chưa chọn còn vừa giờ mở cửa & quỹ thời gian của buổi trống */
+  const suggestedSoFar = new Set();
+  const suggestForEmptySlot = (slot) => {
+    const effTo = Math.max(slot.from, slot.to - rest - (slot.meal ? 30 : 0));
+    if (effTo - slot.from < 55) return [];
+    const lowBudget = st.ns > 0 && st.ns / people(st) <= 1800000;
+    const isMorning = slot.from < H(12);
+    const fits = (id) => {
+      const p = cfg.places[id];
+      if (!p || p.night || st.p.includes(id)) return null;
+      const pt = at(id);
+      const leg = legOf(base, pt);
+      const v = visit(st, id, cfg);
+      const min = v.play + v.wait;
+      const openList = (dayG === "cuoi" && p.weekend) || p.open || [[H(5), H(22)]];
+      const arrivalAt = slot.from + leg;
+      const open = openList.find(([a, b]) => Math.max(arrivalAt, a) + min <= b);
+      if (!open || open[0] - arrivalAt > 30) return null;
+      const endAt = Math.max(arrivalAt, open[0]) + min + legOf(pt, base);
+      if (endAt > effTo + 10) return null;
+      const dist = km(base, pt);
+      const pr = priceOf(st, id, cfg);
+      // Ưu tiên điểm gần nếu mới xuống xe, ưu tiên điểm sớm cho buổi sáng, điểm đã rõ giá/miễn phí trước
+      const score = (slot.tired && dist > 6 ? 120 : 0)
+        + (p.early && !isMorning ? 30 : p.early && isMorning ? -18 : 0)
+        + (lowBudget && !pr.free ? 40 : 0)
+        + (!pr.free && !pr.adult ? 25 : 0)
+        + dist * 1.5;
+      return { id, name: nameOf(id), free: Boolean(pr.free), adult: pr.adult || 0, score };
+    };
+    const allCand = Object.keys(cfg.places).map(fits).filter(Boolean).sort((a, b) => a.score - b.score);
+    const fresh = allCand.filter((c) => !suggestedSoFar.has(c.id));
+    const picked = (fresh.length >= 2 ? fresh : [...fresh, ...allCand.filter((c) => suggestedSoFar.has(c.id))]).slice(0, 3);
+    picked.forEach((c) => suggestedSoFar.add(c.id));
+    return picked.map(({ id, name, free, adult }) => ({ id, name, free, adult }));
+  };
+
   /** Một buổi đi chơi: các nơi ghé và thời gian chia vào đâu */
   const outing = (i) => {
     const { name, from, to, meal = 0 } = slots[i], { rows, back, over, shut } = plan.slots[i];
     const part = { name, slot: i, when: to - from >= 60 ? `${about(from)} đến ${about(to)}` : "" };
-    if (!rows.length) return { ...part, rows: [{ k: "cup", text: "Để trống", note: to - from < 90 ? "Còn ít giờ, dạo quanh chỗ ở thôi" : "Ngồi cà phê hoặc chọn thêm một nơi" }] };
+    if (!rows.length) {
+      const suggestions = suggestForEmptySlot(slots[i]);
+      return {
+        ...part,
+        empty: true,
+        suggestions,
+        rows: [{ k: "cup", text: "Buổi trống", note: suggestions.length ? "Bấm gợi ý bên dưới để thêm nhanh vào lịch" : to - from < 90 ? "Còn ít giờ, dạo quanh chỗ ở" : "Ngồi cà phê hoặc chọn thêm ở mục 4" }],
+      };
+    }
     let pos = base;
     const total = { go: back, wait: 0, play: 0, meal };
     const out = rows.flatMap(({ unit: u, leg }) => {
@@ -928,7 +997,7 @@ export function schedule(st, tries, cfg = DALAT_CONFIG) {
       total.go += leg; total.wait += u.wait; total.play += u.play;
       if (!u.both) return [{ id: u.id, move: true, must: u.must, note: `${way}, ghé ${span(u.show)}${queue}${closed}` }];
       return [
-        { id: u.id, move: true, must: u.must, note: `${way}, ngồi cáp 12 phút${queue}${u.wait >= 20 ? ". Nên đặt vé trước một ngày" : ""}${closed}` },
+        { id: u.id, move: true, must: u.must, note: `${way}, ngồi cáp 12 phút${queue}${u.wait >= 20 ? ". Nên đặt vé trước" : ""}${closed}` },
         { id: "truclam", note: `ghé ${span(visit(st, "truclam", cfg).show)} rồi ngồi cáp về` },
       ];
     });

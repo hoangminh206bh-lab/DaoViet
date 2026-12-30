@@ -587,6 +587,102 @@ test("20. Booking dossier splits accommodation, transport, and tickets with inde
   assert.equal(dDay.accommodation.statusLabel, "Dự kiến");
   assert.equal(dDay.transport.statusLabel, "Dự kiến");
   assert.equal(dDay.tickets.statusLabel, "Dự kiến");
+  assert.ok(d.transport.costRange[1] > 0, "Dossier transport.costRange must reflect actual way+ride bill");
+  assert.ok(d.tickets.costRange[1] > 0, "Dossier tickets.costRange must reflect actual ticket bill");
+});
+
+/* ---------- 21. Kiểm tra missingRoom khớp với lacks ---------- */
+test("22. bill().missingRoom flags overnight trips without room price and clears once gp is entered or on day trips", () => {
+  for (const stay of ["homestay", "villa", "resort", "khac"]) {
+    const st = tc.freshState();
+    st.o = stay;
+    st.gp = 0;
+    const b = tc.bill(st, tc.schedule(st));
+    assert.equal(b.missingRoom, true, `${stay} with gp=0 must flag missingRoom`);
+    assert.ok(b.lacks.includes("tiền phòng"));
+    st.gp = 1200000;
+    const bPaid = tc.bill(st, tc.schedule(st));
+    assert.equal(bPaid.missingRoom, false, `${stay} with gp>0 must clear missingRoom`);
+    assert.ok(!bPaid.lacks.includes("tiền phòng"));
+  }
+  const stDefault = tc.freshState(); // larita has verified room price
+  assert.equal(tc.bill(stDefault, tc.schedule(stDefault)).missingRoom, false);
+  const stDay = tc.freshState();
+  stDay.ngay = "2027-04-10";
+  stDay.ngayve = "2027-04-10";
+  stDay.o = "homestay";
+  assert.equal(tc.bill(stDay, tc.schedule(stDay)).missingRoom, false, "0-night day trip never misses room");
+});
+
+/* ---------- 22. [Mục 1] Chuyến 3–5 ngày: gom nơi gần nhau cùng buổi & gợi ý 2–3 nơi ở buổi trống ---------- */
+test("23. 3-to-5-day trips group nearby spots (Lam Vien & Xuan Huong) in the same session and suggest 2-3 places for empty slots", () => {
+  for (const [ngay, ngayve, wantDays] of [
+    ["2027-03-08", "2027-03-10", 3],
+    ["2027-03-08", "2027-03-11", 4],
+    ["2027-03-08", "2027-03-12", 5],
+  ]) {
+    const st = tc.freshState();
+    st.ngay = ngay;
+    st.ngayve = ngayve;
+    const plan = tc.schedule(st);
+    assert.equal(plan.invalid, false);
+    assert.equal(plan.days.length, wantDays);
+
+    const slotOf = (id) => plan.lists.findIndex((arr) => arr.includes(id));
+    assert.ok(slotOf("xuanhuong") >= 0 && slotOf("lamvien") >= 0);
+    assert.equal(slotOf("xuanhuong"), slotOf("lamvien"), `${wantDays}-day trip must group xuanhuong & lamvien in the same session`);
+
+    const emptyParts = plan.days.flat().filter((part) => part.empty);
+    assert.ok(emptyParts.length > 0, `${wantDays}-day trip with default 8 places should have empty sessions`);
+    for (const ep of emptyParts) {
+      assert.ok(ep.suggestions.length >= 2 && ep.suggestions.length <= 3, `Empty slot should suggest 2–3 places, got ${ep.suggestions.length}`);
+      for (const sg of ep.suggestions) {
+        assert.ok(!st.p.includes(sg.id), `Suggestion ${sg.id} must not already be picked`);
+        assert.ok(!gia.PLACES[sg.id].night, `Daytime suggestion ${sg.id} must not be night-only`);
+      }
+    }
+  }
+});
+
+/* ---------- 23. [Mục 2] Không giữ mô tả không nguồn ở homestay, villa, resort ---------- */
+test("24. Category stays (homestay, villa, resort) contain no unsourced descriptions", () => {
+  for (const key of ["homestay", "villa", "resort"]) {
+    assert.equal(gia.STAYS[key].where, "");
+    assert.equal(gia.STAYS[key].bag, "");
+    assert.equal(gia.STAYS[key].kidPolicy, "");
+    assert.equal(gia.STAYS[key].priceNote, "");
+  }
+});
+
+/* ---------- 24. [Mục 3] Sửa từng dòng tiền (st.dong), đồng bộ tổng & URL, chặn khóa prototype ---------- */
+test("25. Per-row price override (st.dong) updates row/group/total sums, round-trips via URL, and blocks prototype keys", () => {
+  const st = tc.freshState();
+  const plan = tc.schedule(st);
+  const baseBill = tc.bill(st, plan);
+  const eatBefore = baseBill.groups.find((g) => g.key === "eat");
+  const row0 = eatBefore.rows[0];
+  assert.ok(row0.id, "Every bill row must have a stable id");
+
+  st.dong[row0.id] = 150000;
+  const editedBill = tc.bill(st, plan);
+  const eatAfter = editedBill.groups.find((g) => g.key === "eat");
+  const editedRow = eatAfter.rows.find((r) => r.id === row0.id);
+  assert.deepEqual(editedRow.sum, [150000, 150000]);
+  assert.equal(editedRow.own, 150000);
+  assert.ok(editedRow.how.includes("bạn nhập"));
+  assert.equal(editedRow.src, undefined);
+
+  const recomputedLo = editedBill.groups.reduce((s, g) => s + g.sum[0], 0);
+  const recomputedHi = editedBill.groups.reduce((s, g) => s + g.sum[1], 0);
+  assert.deepEqual(editedBill.sum, [recomputedLo, recomputedHi]);
+
+  // Round-trip URL & chống prototype key
+  const q = tc.toQuery(st);
+  assert.equal(q.get("dong"), `${row0.id}:150000`);
+  const restored = tc.fromQuery(new URLSearchParams(`dong=${row0.id}:150000.constructor:999999.__proto__:888888`));
+  assert.equal(restored.dong[row0.id], 150000);
+  assert.equal(tc.hasOwn(restored.dong, "constructor"), false);
+  assert.equal(tc.hasOwn(restored.dong, "__proto__"), false);
 });
 
 console.log(`\nBOOKING PLANNER TEST RESULT: ${passed} passed, ${failed} failed.`);

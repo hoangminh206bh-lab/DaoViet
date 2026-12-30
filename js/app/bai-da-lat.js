@@ -82,7 +82,7 @@ const priceMeta = (id) => {
   return { text: "Chưa rõ giá", kind: "unverified" };
 };
 const option = (name, value, body, cls = "", attrs = "") => `<label class="tc-opt ${cls}"${attrs ? ` ${attrs}` : ""}><input type="radio" name="${name}" value="${value}"${String(state[name]) === String(value) ? " checked" : ""}><span class="tc-opt__box">${body}</span></label>`;
-const moneyBox = (key, id, label = "") => `<span class="tc-money"><input id="${id}" data-money="${key}" inputmode="numeric" placeholder="chưa có"${label ? ` aria-label="${esc(label)}"` : ""}> đ</span>`;
+const moneyBox = (key, id, label = "", ph = "chưa có") => `<span class="tc-money"><input id="${id}" data-money="${key}" inputmode="numeric" placeholder="${esc(ph)}"${label ? ` aria-label="${esc(label)}"` : ""}> đ</span>`;
 const stepper = (key, name, sub) => `
   <div class="tc-step" role="group" aria-label="${name}">
     <span><strong>${name}</strong><small>${sub}</small></span>
@@ -92,24 +92,24 @@ const stepper = (key, name, sub) => `
   </div>`;
 
 const ONLY_VI = {
-  en: "This trip planner & booking dossier is currently available in Vietnamese only.",
-  zh: "本行程规划与预算页面目前仅提供越南语版本。",
-  ko: "이 일정·예산 플래너는 현재 베트남어로만 제공됩니다.",
-  ja: "この旅程・予算プランナーは現在ベトナム語のみ対応しています。",
+  en: "This trip planner is currently available in Vietnamese only.",
+  zh: "本行程与预算页面目前仅提供越南语版本。",
+  ko: "이 일정·예산 페이지는 현재 베트남어만 지원합니다.",
+  ja: "この旅程・予算ページは現在ベトナム語のみ対応しています。",
 };
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 
 function pageHtml(lang) {
-  const rule = (s) => [`Nhận phòng ${clock(s.inAt)}`, `Trả phòng ${clock(s.outAt)}`];
+  const rule = (s) => [`Nhận ${clock(s.inAt)}`, `Trả ${clock(s.outAt)}`];
   const regGroups = regionById("da-lat")?.groups || [];
   return `
   <article lang="vi">
     <section class="page-head tc-head on-dark">
       ${imgHtml(hero("tuyenlam"), "", { cls: "tc-head__pic", eager: true })}
       <div class="wrap">
-        <p class="tc-head__eyebrow">Lập lịch trình cá nhân hóa &amp; hồ sơ booking (Bản thử nghiệm Đà Lạt)</p>
+        <p class="tc-head__eyebrow">Lập lịch trình &amp; dự toán Đà Lạt</p>
         <h1 class="page-title">Đà Lạt <span id="tc-title-span">${esc(tripSpanLabel(state))}</span> <span>hết bao nhiêu</span></h1>
-        <p class="tc-head__sub">Tự chọn nơi xuất phát, ngày đi – về, số khách, chỗ ngủ và địa danh muốn ghé. Lịch trình, dự toán có nguồn và hồ sơ chuyến đi tự cập nhật theo bạn.</p>
+        <p class="tc-head__sub">Chọn ngày, số khách, chỗ nghỉ và điểm ghé — lịch và chi phí tự cập nhật.</p>
         ${ONLY_VI[lang] ? `<p class="tc-head__sub" lang="${lang}">${esc(ONLY_VI[lang])}</p>` : ""}
         <nav class="tc-jump no-print" aria-label="Đi nhanh tới từng bước">
           <a href="#muc-thoi-gian">1. Ngày &amp; khách</a>
@@ -117,163 +117,172 @@ function pageHtml(lang) {
           <a href="#muc-luu-tru">3. Lưu trú</a>
           <a href="#muc-dia-danh">4. Địa danh</a>
           <a href="#lich-trinh">Lịch trình</a>
-          <a href="#ho-so-booking">Hồ sơ chuyến đi</a>
+          <a href="#ho-so-booking">Hồ sơ</a>
         </nav>
       </div>
     </section>
     <div class="wrap tc">
       <form class="tc-main no-print" id="tc-form" autocomplete="off">
-        ${resumed ? '<p class="tc-again" id="tc-again">Trang đang giữ các lựa chọn lần trước của bạn. <button type="button" class="link-btn" data-reset>Làm lại từ đầu</button></p>' : ""}
+        ${resumed ? '<p class="tc-again" id="tc-again">Đang giữ lựa chọn lần trước. <button type="button" class="link-btn" data-reset>Làm lại từ đầu</button></p>' : ""}
+        <div class="tc-mob-bar">
+          <button type="button" class="chip" id="tc-toggle-steps">Thu gọn 4 bước</button>
+          <a class="chip is-accent" href="#lich-trinh">Tới lịch trình ↓</a>
+        </div>
 
-        <section id="muc-thoi-gian">
-          <h2 class="font-display">1. Đi ngày nào, mấy người</h2>
-          <div class="tc-dates">
-            <div class="tc-date"><label for="tc-ngay"><strong>Ngày khởi hành</strong><small id="tc-ngay-note"></small></label><input type="date" id="tc-ngay" name="ngay" min="${today()}" value="${state.ngay}"></div>
-            <div class="tc-date"><label for="tc-ngay-ve"><strong>Ngày kết thúc</strong><small id="tc-ngayve-note">Tối đa ${MAX_DAYS} ngày ${MAX_NIGHTS} đêm (để trống tính 2N1Đ)</small></label><input type="date" id="tc-ngay-ve" name="ngayve" min="${state.ngay || today()}"${state.ngay ? ` max="${maxEndDate(state.ngay)}"` : ""} value="${state.ngayve}"></div>
-          </div>
-          <div class="tc-alert tc-alert--err tc-hide" id="tc-trip-err" role="alert"></div>
-          <fieldset><legend class="sr-only">Ngày thường, cuối tuần hay lễ Tết</legend>
-            <div class="tc-row tc-row--3 tc-row--when">${Object.entries(WHEN).map(([k, w]) => option("g", k, `<strong>${w.name}</strong><small>${w.line}</small>`)).join("")}</div>
-          </fieldset>
-          <p class="tc-tip tc-hide" id="tc-daytype-note" role="status"></p>
-          <div class="tc-steps">${stepper("n", "Người lớn", "từ 12 tuổi trở lên")}${stepper("k", "Trẻ em", "dưới 12 tuổi (tùy chiều cao)")}</div>
-          <div class="tc-kids tc-hide" data-when="be">
-            <div class="tc-kids__head">
-              <strong>Chiều cao &amp; độ tuổi từng trẻ em</strong>
-              <small>Giá trẻ em tới dưới 1m4 ở cáp treo, Datanla, Langbiang, Thung lũng Tình Yêu; tới dưới 1m2 ở vườn hoa, Dinh III. Ga Đà Lạt miễn vé dưới 6 tuổi hoặc dưới 1m32. Nguồn: ${srcHtml("ve")}; ${srcHtml("tre")}.</small>
+        <details class="tc-fold" id="muc-thoi-gian" open>
+          <summary class="tc-fold__head"><h2 class="font-display">1. Đi ngày nào, mấy người</h2><span class="tc-fold__val" id="tc-fold-1"></span></summary>
+          <div class="tc-fold__body">
+            <div class="tc-dates">
+              <div class="tc-date"><label for="tc-ngay"><strong>Ngày đi</strong><small id="tc-ngay-note"></small></label><input type="date" id="tc-ngay" name="ngay" min="${today()}" value="${state.ngay}"></div>
+              <div class="tc-date"><label for="tc-ngay-ve"><strong>Ngày về</strong><small id="tc-ngayve-note">Tối đa ${MAX_DAYS}N${MAX_NIGHTS}Đ</small></label><input type="date" id="tc-ngay-ve" name="ngayve" min="${state.ngay || today()}"${state.ngay ? ` max="${maxEndDate(state.ngay)}"` : ""} value="${state.ngayve}"></div>
             </div>
-            <div class="tc-kids__list" id="tc-kids-list"></div>
-          </div>
-        </section>
-
-        <section id="muc-di-chuyen">
-          <h2 class="font-display">2. Di chuyển tới nơi &amp; trong phố</h2>
-          <fieldset><legend class="sr-only">Cách tới Đà Lạt</legend>
-            <div class="tc-row tc-row--5">${Object.entries(MODES).map(([k, a]) => option("x", k, `${pic({ dem: "moon", sang: "sun", rieng: "car", bay: "plane", san: "pin" }[k], 26)}<strong>${a.name}</strong><small>${a.line}</small>`)).join("")}</div>
-          </fieldset>
-          <div class="tc-times">
-            <label class="tc-hide" data-when="xa"><span>Nơi xuất phát</span>
-              <select name="tu">${Object.entries(ORIGINS).map(([k, o]) => `<option value="${k}">${esc(o.name)}</option>`).join("")}</select>
-            </label>
-            <label class="tc-hide" data-when="tuten"><span>Ghi tên tỉnh, thành</span><input type="text" id="tc-tuten" name="tuten" maxlength="60" placeholder="Ví dụ: Biên Hòa, Quy Nhơn..." value="${esc(state.tuten)}"></label>
-            <label><span id="tc-den-name"></span><select name="den"></select></label>
-            <label><span id="tc-di-name"></span><select name="di"></select></label>
-          </div>
-          <p class="tc-tip tc-hide" id="tc-fly-note"></p>
-          <div class="tc-hide" data-when="ve"><div class="tc-fill">
-            <p><strong>Giá vé một người</strong><small id="tc-fare"></small></p>
-            <label class="tc-fare">Đi ${moneyBox("vd", "tc-vd")}</label>
-            <label class="tc-fare">Về ${moneyBox("ve", "tc-ve")}</label>
-            <p class="tc-odd" id="tc-odd-ve" role="status"></p>
-          </div></div>
-          <fieldset class="tc-hide" data-when="pho"><legend>Phương tiện di chuyển tại Đà Lạt</legend>
-            <div class="tc-row tc-row--3 tc-row--slim">${Object.entries(RIDES).map(([k, r]) => option("d", k, `${pic({ may: "bike", oto: "car", khong: "key" }[k], 22)}<strong>${r.name}</strong><small data-ride="${k}"></small>`)).join("")}</div>
-            <div class="tc-row tc-row--3 tc-row--slim tc-hide" data-when="oto">${Object.entries(CARS).map(([k, c]) => option("c", k, `<strong>Xe ${k} chỗ (${c.passengers} khách)</strong><small data-car="${k}"></small>`, "tc-opt--plain")).join("")}</div>
-            <div class="tc-alert tc-hide" id="tc-car-warn" role="status"></div>
-          </fieldset>
-        </section>
-
-        <section id="muc-luu-tru">
-          <h2 class="font-display">3. Lưu trú</h2>
-          <p class="tc-tip tc-hide" data-when="daytrip">Chuyến đi về trong ngày (0 đêm), không cần đặt chỗ nghỉ.</p>
-          <div class="tc-hide" data-when="overnight">
-            <div class="tc-chips" role="group" aria-label="Lọc theo loại hình lưu trú" id="tc-stay-filter">
-              ${Object.entries(STAY_TYPES).map(([k, label]) => `<button type="button" class="chip${stayFilter === k ? " is-on" : ""}" data-stay-type="${k}">${esc(label)}</button>`).join("")}
-            </div>
-            <fieldset><legend class="sr-only">Chỗ ngủ</legend>
-              <div class="tc-row tc-row--2" id="tc-stay-grid">
-                ${Object.entries(STAYS).map(([k, s]) => option("o", k, `
-                  <span class="tc-stay"><strong>${esc(s.name)}</strong><b data-room="${k}"></b></span>
-                  <small>${esc(s.where)}</small><small data-rooms="${k}"></small>
-                  <span class="tc-tags">
-                    <i class="tc-tag--type">${esc(STAY_TYPES[s.type] || "")}</i>
-                    <i>${s.sourceType === "recommended" ? "Dạo Việt đề xuất" : "Nhập giá thực tế"}</i>
-                    ${s.early === null && s.ask ? `<i>Giờ nhận phòng: gọi ${esc(s.ask)}</i>` : [...rule(s), s.bag].filter(Boolean).map((x) => `<i>${esc(x)}</i>`).join("")}
-                  </span>`, "tc-opt--stay", `data-stay-kind="${s.type}"`)).join("")}
-                ${option("o", "khac", `<span class="tc-stay"><strong>Chỗ nghỉ bạn tự chọn</strong><b data-room="khac"></b></span><small>Khách sạn, homestay, villa, resort hoặc nhà người quen bạn đã ngắm sẵn</small><span class="tc-tags"><i>Tự nhập tên, khu vực, sức chứa &amp; giá</i></span>`, "tc-opt--stay", `data-stay-kind="custom"`)}
-              </div>
+            <div class="tc-alert tc-alert--err tc-hide" id="tc-trip-err" role="alert"></div>
+            <fieldset><legend class="sr-only">Ngày thường, cuối tuần hay lễ Tết</legend>
+              <div class="tc-row tc-row--3 tc-row--when">${Object.entries(WHEN).map(([k, w]) => option("g", k, `<strong>${w.name}</strong><small>${w.line}</small>`)).join("")}</div>
             </fieldset>
-            <div class="tc-alert tc-hide" id="tc-stay-warn" role="status"></div>
-            <div class="tc-hide" data-when="khac"><div class="tc-fill tc-fill--col">
-              <div class="tc-fill__row">
-                <p><label for="tc-gp"><strong id="tc-gp-label">Tiền phòng một đêm, cả nhóm</strong></label><small id="tc-gp-note">Nhập giá 1 đêm cả đoàn; trang sẽ tự nhân theo số đêm.</small></p>
-                ${moneyBox("gp", "tc-gp")}
+            <p class="tc-tip tc-hide" id="tc-daytype-note" role="status"></p>
+            <div class="tc-steps">${stepper("n", "Người lớn", "từ 12 tuổi")}${stepper("k", "Trẻ em", "dưới 12 tuổi")}</div>
+            <div class="tc-kids tc-hide" data-when="be">
+              <div class="tc-kids__head">
+                <strong>Chiều cao &amp; tuổi trẻ em</strong>
+                <small>Dưới 1m4: cáp treo, Datanla, Langbiang, Thung lũng Tình Yêu; dưới 1m2: vườn hoa, Dinh III; Ga Đà Lạt miễn dưới 6 tuổi hoặc 1m32 (${srcHtml("ve", "Dalattourist")}, ${srcHtml("tre", "tham khảo")}).</small>
               </div>
-              <p class="tc-odd" id="tc-odd-gp" role="status"></p>
-              <p class="tc-odd" id="tc-gp-review" role="status"></p>
-              <div class="tc-stay-custom">
-                <label><span>Tên chỗ nghỉ (tùy chọn)</span><input type="text" id="tc-oten" name="oten" maxlength="80" placeholder="Ví dụ: Ana Mandara, Dalat Wonder..." value="${esc(state.oten)}"></label>
-                <label><span>Khu vực (tính quãng đường ước tính)</span>
-                  <select name="okhu">${Object.entries(STAY_AREAS).map(([k, a]) => `<option value="${k}">${esc(a.name)}</option>`).join("")}</select>
-                </label>
-                <label><span>Số phòng / căn (tối đa ${MAX_ROOMS})</span><input type="number" id="tc-oph" name="oph" min="0" max="${MAX_ROOMS}" placeholder="Tự tính" value="${state.oph || ""}"></label>
-                <label><span>Sức chứa / phòng (khách)</span><input type="number" id="tc-osuc" name="osuc" min="0" max="${MAX_ROOM_CAP}" placeholder="Mặc định" value="${state.osuc || ""}"></label>
-                <label><span>Giờ nhận phòng</span><select name="ci"><option value="0">Mặc định (14:00)</option>${CHECKIN_HOURS.map((m) => `<option value="${m}">${clock(m)}</option>`).join("")}</select></label>
-                <label><span>Giờ trả phòng</span><select name="co"><option value="0">Mặc định (12:00)</option>${CHECKOUT_HOURS.map((m) => `<option value="${m}">${clock(m)}</option>`).join("")}</select></label>
-              </div>
+              <div class="tc-kids__list" id="tc-kids-list"></div>
+            </div>
+          </div>
+        </details>
+
+        <details class="tc-fold" id="muc-di-chuyen" open>
+          <summary class="tc-fold__head"><h2 class="font-display">2. Di chuyển</h2><span class="tc-fold__val" id="tc-fold-2"></span></summary>
+          <div class="tc-fold__body">
+            <fieldset><legend class="sr-only">Cách tới Đà Lạt</legend>
+              <div class="tc-row tc-row--5">${Object.entries(MODES).map(([k, a]) => option("x", k, `${pic({ dem: "moon", sang: "sun", rieng: "car", bay: "plane", san: "pin" }[k], 26)}<strong>${a.name}</strong><small>${a.line}</small>`)).join("")}</div>
+            </fieldset>
+            <div class="tc-times">
+              <label class="tc-hide" data-when="xa"><span>Xuất phát</span>
+                <select name="tu">${Object.entries(ORIGINS).map(([k, o]) => `<option value="${k}">${esc(o.name)}</option>`).join("")}</select>
+              </label>
+              <label class="tc-hide" data-when="tuten"><span>Tỉnh, thành</span><input type="text" id="tc-tuten" name="tuten" maxlength="60" placeholder="Biên Hòa, Quy Nhơn..." value="${esc(state.tuten)}"></label>
+              <label><span id="tc-den-name"></span><select name="den"></select></label>
+              <label><span id="tc-di-name"></span><select name="di"></select></label>
+            </div>
+            <p class="tc-tip tc-hide" id="tc-fly-note"></p>
+            <div class="tc-hide" data-when="ve"><div class="tc-fill">
+              <p><strong>Giá vé 1 người</strong><small id="tc-fare"></small></p>
+              <label class="tc-fare">Đi ${moneyBox("vd", "tc-vd")}</label>
+              <label class="tc-fare">Về ${moneyBox("ve", "tc-ve")}</label>
+              <p class="tc-odd" id="tc-odd-ve" role="status"></p>
             </div></div>
-            <fieldset class="tc-hide" data-when="som"><legend>Tới sớm, phòng chưa mở thì</legend>
-              <div class="tc-row tc-row--2 tc-row--slim">
-                ${option("s", "gui", `${pic("bag", 22)}<strong>Gửi đồ, đi chơi luôn</strong><small>Không tốn thêm</small>`)}
-                ${option("s", "som", `${pic("bed", 22)}<strong>Vào phòng sớm ngủ bù</strong><small id="tc-early"></small>`)}
-              </div>
-              <p class="tc-tip">Khách sạn thường nhận phòng từ 13:00 hoặc 14:00. Vào trước 6 giờ sáng thường tính nguyên một đêm. Xem quy định của ${srcHtml("laritaRule", "LaRita")} và ${srcHtml("minhchien", "Minh Chiến")}.</p>
+            <fieldset class="tc-hide" data-when="pho"><legend>Đi lại trong phố</legend>
+              <div class="tc-row tc-row--3 tc-row--slim">${Object.entries(RIDES).map(([k, r]) => option("d", k, `${pic({ may: "bike", oto: "car", khong: "key" }[k], 22)}<strong>${r.name}</strong><small data-ride="${k}"></small>`)).join("")}</div>
+              <div class="tc-row tc-row--3 tc-row--slim tc-hide" data-when="oto">${Object.entries(CARS).map(([k, c]) => option("c", k, `<strong>Xe ${k} chỗ (${c.passengers} khách)</strong><small data-car="${k}"></small>`, "tc-opt--plain")).join("")}</div>
+              <div class="tc-alert tc-hide" id="tc-car-warn" role="status"></div>
             </fieldset>
-            <p class="tc-tip tc-honest">Lưu ý: Giá lưu trú là bảng giá tham khảo có nguồn hoặc do bạn tự nhập. Dạo Việt chưa kiểm tra phòng trống theo thời gian thực và chưa đặt phòng với chỗ nghỉ.</p>
           </div>
-        </section>
+        </details>
 
-        <section id="muc-dia-danh">
-          <h2 class="font-display">4. Chọn địa danh muốn ghé <span class="tc-count" id="tc-count"></span></h2>
-          <fieldset><legend class="sr-only">Nhịp độ trải nghiệm</legend>
-            <div class="tc-row tc-row--3 tc-row--when">${Object.entries(PACES).map(([k, x]) => option("nd", k, `<strong>${x.name}</strong><small>${x.line}</small>`)).join("")}</div>
-          </fieldset>
-
-          <div class="tc-presets">
-            <span class="tc-presets__label">Đề xuất nhanh:</span>
-            <button type="button" class="chip" data-preset="auto">Phù hợp đoàn &amp; ngân sách</button>
-            ${Object.entries(PRESETS).map(([k, pr]) => `<button type="button" class="chip" data-preset="${k}" title="${esc(pr.desc)}">${esc(pr.name)}</button>`).join("")}
+        <details class="tc-fold" id="muc-luu-tru" open>
+          <summary class="tc-fold__head"><h2 class="font-display">3. Lưu trú</h2><span class="tc-fold__val" id="tc-fold-3"></span></summary>
+          <div class="tc-fold__body">
+            <p class="tc-tip tc-hide" data-when="daytrip">Đi về trong ngày (0 đêm).</p>
+            <div class="tc-hide" data-when="overnight">
+              <div class="tc-chips" role="group" aria-label="Lọc theo loại hình lưu trú" id="tc-stay-filter">
+                ${Object.entries(STAY_TYPES).map(([k, label]) => `<button type="button" class="chip${stayFilter === k ? " is-on" : ""}" data-stay-type="${k}">${esc(label)}</button>`).join("")}
+              </div>
+              <fieldset><legend class="sr-only">Chỗ ngủ</legend>
+                <div class="tc-row tc-row--2" id="tc-stay-grid">
+                  ${Object.entries(STAYS).map(([k, s]) => option("o", k, `
+                    <span class="tc-stay"><strong>${esc(s.name)}</strong><b data-room="${k}"></b></span>
+                    ${s.where ? `<small>${esc(s.where)}</small>` : ""}<small data-rooms="${k}"></small>
+                    <span class="tc-tags">
+                      <i class="tc-tag--type">${esc(STAY_TYPES[s.type] || "")}</i>
+                      ${s.sourceType === "recommended" ? (s.early === null && s.ask ? `<i>Gọi ${esc(s.ask)}</i>` : [...rule(s), s.bag].filter(Boolean).map((x) => `<i>${esc(x)}</i>`).join("")) : "<i>Tự nhập giá</i>"}
+                    </span>`, "tc-opt--stay", `data-stay-kind="${s.type}"`)).join("")}
+                  ${option("o", "khac", `<span class="tc-stay"><strong>Chỗ nghỉ khác</strong><b data-room="khac"></b></span><small>Tự nhập tên, khu vực, số phòng &amp; giá</small>`, "tc-opt--stay", `data-stay-kind="custom"`)}
+                </div>
+              </fieldset>
+              <div class="tc-alert tc-hide" id="tc-stay-warn" role="status"></div>
+              <div class="tc-hide" data-when="khac"><div class="tc-fill tc-fill--col">
+                <div class="tc-fill__row">
+                  <p><label for="tc-gp"><strong id="tc-gp-label">Tiền phòng 1 đêm cả nhóm</strong></label><small id="tc-gp-note">Tự nhân theo số đêm.</small></p>
+                  ${moneyBox("gp", "tc-gp")}
+                </div>
+                <p class="tc-odd" id="tc-odd-gp" role="status"></p>
+                <p class="tc-odd" id="tc-gp-review" role="status"></p>
+                <div class="tc-stay-custom">
+                  <label><span>Tên chỗ nghỉ</span><input type="text" id="tc-oten" name="oten" maxlength="80" placeholder="Tùy chọn" value="${esc(state.oten)}"></label>
+                  <label><span>Khu vực</span>
+                    <select name="okhu">${Object.entries(STAY_AREAS).map(([k, a]) => `<option value="${k}">${esc(a.name)}</option>`).join("")}</select>
+                  </label>
+                  <label><span>Số phòng (tối đa ${MAX_ROOMS})</span><input type="number" id="tc-oph" name="oph" min="0" max="${MAX_ROOMS}" placeholder="Tự tính" value="${state.oph || ""}"></label>
+                  <label><span>Sức chứa / phòng</span><input type="number" id="tc-osuc" name="osuc" min="0" max="${MAX_ROOM_CAP}" placeholder="Mặc định" value="${state.osuc || ""}"></label>
+                  <label><span>Nhận phòng</span><select name="ci"><option value="0">14:00</option>${CHECKIN_HOURS.map((m) => `<option value="${m}">${clock(m)}</option>`).join("")}</select></label>
+                  <label><span>Trả phòng</span><select name="co"><option value="0">12:00</option>${CHECKOUT_HOURS.map((m) => `<option value="${m}">${clock(m)}</option>`).join("")}</select></label>
+                </div>
+              </div></div>
+              <fieldset class="tc-hide" data-when="som"><legend>Tới sớm, phòng chưa mở</legend>
+                <div class="tc-row tc-row--2 tc-row--slim">
+                  ${option("s", "gui", `${pic("bag", 22)}<strong>Gửi đồ, đi chơi luôn</strong><small>Miễn phí</small>`)}
+                  ${option("s", "som", `${pic("bed", 22)}<strong>Vào phòng sớm</strong><small id="tc-early"></small>`)}
+                </div>
+                <p class="tc-tip">Quy định nhận sớm: ${srcHtml("laritaRule", "LaRita")}, ${srcHtml("minhchien", "Minh Chiến")}.</p>
+              </fieldset>
+            </div>
           </div>
+        </details>
 
-          <div class="tc-filterbar">
-            <input type="search" id="tc-psearch" class="tc-search" placeholder="Tìm địa danh (không cần gõ dấu)..." aria-label="Tìm địa danh Đà Lạt" value="${esc(placeSearch)}">
-            <select id="tc-pgroup" aria-label="Lọc theo nhóm trải nghiệm">
-              <option value="all">Mọi nhóm trải nghiệm</option>
-              ${regGroups.map((g) => `<option value="${g.id}">${esc(g.name)}</option>`).join("")}
-            </select>
-            <select id="tc-pprice" aria-label="Lọc theo giá vé">
-              <option value="all">Mọi mức vé</option>
-              <option value="free">Miễn phí</option>
-              <option value="paid">Có giá tham khảo</option>
-              <option value="unverified">Chưa xác minh giá</option>
-            </select>
-          </div>
+        <details class="tc-fold" id="muc-dia-danh" open>
+          <summary class="tc-fold__head"><h2 class="font-display">4. Địa danh <span class="tc-count" id="tc-count"></span></h2><span class="tc-fold__val" id="tc-fold-4"></span></summary>
+          <div class="tc-fold__body">
+            <fieldset><legend class="sr-only">Nhịp độ trải nghiệm</legend>
+              <div class="tc-row tc-row--3 tc-row--when">${Object.entries(PACES).map(([k, x]) => option("nd", k, `<strong>${x.name}</strong><small>${x.line}</small>`)).join("")}</div>
+            </fieldset>
 
-          <p class="tc-tip">Bấm ${pic("star", 15)} ở nơi <strong>bắt buộc phải ghé</strong>, thuật toán sẽ ưu tiên giữ lại trước khi rút bớt điểm quá giờ.</p>
-          <div class="tc-places" id="tc-places">
-            ${Object.keys(PLACES).map((id, i) => {
-              const pObj = placeById(id) || {};
-              const pm = priceMeta(id);
-              return `
-              <div class="tc-cell" data-pid="${id}" data-group="${esc(pObj.g || "")}" data-pkind="${pm.kind}"${i >= FIRST_SHOWN && !state.p.includes(id) ? " data-more" : ""}>
-                <label class="tc-place"><input type="checkbox" name="p" value="${id}"${state.p.includes(id) ? " checked" : ""}>
-                  <span class="tc-place__box">${imgHtml(thumb(id), "", { style: "width:100%;height:100%;" })}<span class="tc-place__tick" aria-hidden="true">✓</span>
-                  <span class="tc-place__text"><strong>${esc(nameOf(id))}</strong><small class="tc-pbadge is-${pm.kind}" data-price="${id}">${esc(pm.text)}</small></span></span></label>
-                ${PLACES[id].night ? "" : `<button type="button" class="tc-star" data-star="${id}" aria-label="Nhất định ghé ${esc(nameOf(id))}" title="Bắt buộc phải ghé">${pic("star", 19)}</button>`}
-              </div>`;
-            }).join("")}
+            <div class="tc-presets">
+              <span class="tc-presets__label">Gợi ý:</span>
+              <button type="button" class="chip" data-preset="auto">Theo đoàn &amp; ngân sách</button>
+              ${Object.entries(PRESETS).map(([k, pr]) => `<button type="button" class="chip" data-preset="${k}" title="${esc(pr.desc)}">${esc(pr.name)}</button>`).join("")}
+            </div>
+
+            <div class="tc-filterbar">
+              <input type="search" id="tc-psearch" class="tc-search" placeholder="Tìm địa danh..." aria-label="Tìm địa danh Đà Lạt" value="${esc(placeSearch)}">
+              <select id="tc-pgroup" aria-label="Lọc theo nhóm trải nghiệm">
+                <option value="all">Mọi nhóm</option>
+                ${regGroups.map((g) => `<option value="${g.id}">${esc(g.name)}</option>`).join("")}
+              </select>
+              <select id="tc-pprice" aria-label="Lọc theo giá vé">
+                <option value="all">Mọi mức vé</option>
+                <option value="free">Miễn phí</option>
+                <option value="paid">Có giá</option>
+                <option value="unverified">Chưa rõ giá</option>
+              </select>
+            </div>
+
+            <p class="tc-tip">Bấm ${pic("star", 14)} để ưu tiên giữ điểm bắt buộc.</p>
+            <div class="tc-places" id="tc-places">
+              ${Object.keys(PLACES).map((id, i) => {
+                const pObj = placeById(id) || {};
+                const pm = priceMeta(id);
+                return `
+                <div class="tc-cell" data-pid="${id}" data-group="${esc(pObj.g || "")}" data-pkind="${pm.kind}"${i >= FIRST_SHOWN && !state.p.includes(id) ? " data-more" : ""}>
+                  <label class="tc-place"><input type="checkbox" name="p" value="${id}"${state.p.includes(id) ? " checked" : ""}>
+                    <span class="tc-place__box">${imgHtml(thumb(id), "", { style: "width:100%;height:100%;" })}<span class="tc-place__tick" aria-hidden="true">✓</span>
+                    <span class="tc-place__text"><strong>${esc(nameOf(id))}</strong><small class="tc-pbadge is-${pm.kind}" data-price="${id}">${esc(pm.text)}</small></span></span></label>
+                  ${PLACES[id].night ? "" : `<button type="button" class="tc-star" data-star="${id}" aria-label="Nhất định ghé ${esc(nameOf(id))}" title="Bắt buộc phải ghé">${pic("star", 19)}</button>`}
+                </div>`;
+              }).join("")}
+            </div>
+            <p class="tc-empty tc-hide" id="tc-pempty">Không khớp bộ lọc.</p>
+            <button type="button" class="btn btn-sm tc-more" id="tc-more">Xem thêm (${Object.keys(PLACES).length - FIRST_SHOWN})</button>
+            <div class="tc-extras">${Object.entries(EXTRAS).map(([k, x]) => `<label class="tc-hide tc-extra" data-when="${k}"><input type="checkbox" name="t" value="${k}"${state.t.includes(k) ? " checked" : ""}> <span><strong>${x.name}</strong> ${vnd(x.adult)}đ/người, ${x.note}</span></label>`).join("")}</div>
           </div>
-          <p class="tc-empty tc-hide" id="tc-pempty">Không tìm thấy địa danh khớp bộ lọc hiện tại.</p>
-          <button type="button" class="btn btn-sm tc-more" id="tc-more">Xem thêm nơi khác (${Object.keys(PLACES).length - FIRST_SHOWN})</button>
-          <div class="tc-extras">${Object.entries(EXTRAS).map(([k, x]) => `<label class="tc-hide tc-extra" data-when="${k}"><input type="checkbox" name="t" value="${k}"${state.t.includes(k) ? " checked" : ""}> <span><strong>${x.name}</strong> ${vnd(x.adult)}đ một người, ${x.note}</span></label>`).join("")}</div>
-        </section>
+        </details>
       </form>
 
       <aside class="tc-bill" id="tong-tien">
         <div class="tc-bill__top on-dark">
           <p id="tc-who"></p>
           <p class="tc-bill__sum font-display"><span class="tc-min" id="tc-min"></span><b id="tc-sum"></b> triệu</p>
-          <p class="tc-bill__exact" id="tc-exact-vnd"></p>
           <p id="tc-each"></p>
           <p id="tc-state"></p>
         </div>
@@ -284,26 +293,21 @@ function pageHtml(lang) {
             <strong>Chưa cộng / Nhập thêm</strong>
             <button type="button" class="link-btn no-print" id="tc-add-buffer" title="Điền nhanh 10% dự phòng">+10% dự phòng</button>
           </div>
-          <small>Biết giá thì điền tiền của cả nhóm, trang tự cộng ngay.</small>
           <ul id="tc-blank"></ul>
         </div>
-        <div class="tc-budget"><label for="tc-ns"><strong>Ngân sách dự kiến cả đoàn</strong></label>${moneyBox("ns", "tc-ns")}<p id="tc-ns-say" role="status"></p></div>
-        <p class="tc-bill__note">Dữ liệu giá xem ngày ${CHECKED} (tách nguồn đơn vị vận hành và bài tham khảo). <span id="tc-note"></span></p>
+        <div class="tc-budget"><label for="tc-ns"><strong>Ngân sách dự kiến</strong></label>${moneyBox("ns", "tc-ns")}<p id="tc-ns-say" role="status"></p></div>
+        <p class="tc-bill__note">Giá xem ngày ${CHECKED} (có link nguồn từng dòng). Chưa kiểm tra phòng trống hay đặt dịch vụ. <span id="tc-note"></span></p>
       </aside>
 
       <section class="tc-plan" id="lich-trinh">
         <h2 class="font-display" id="tc-plan-title">Hai ngày của bạn</h2>
         <p class="tc-tip" id="tc-loose"></p>
         <p class="tc-tip tc-pace-note" id="tc-pace-note"></p>
-        <div class="tc-legend">
-          <span class="tc-badge-ok">Giá &amp; giờ mở cửa: nguồn đơn vị vận hành hoặc bài tham khảo (${CHECKED})</span>
-          <span class="tc-badge-est">Ước tính: quãng đường chim bay ×1,35, kẹt xe &amp; thời gian ghé</span>
-        </div>
         <div class="tc-tools no-print">
           <button type="button" class="btn btn-sm" id="tc-edit" aria-pressed="false">Đổi thứ tự</button>
-          <button type="button" class="btn btn-sm" id="tc-share">Chia sẻ liên kết</button>
-          <button type="button" class="btn btn-sm" id="tc-print">${icon("print", 15)} In, lưu PDF</button>
-          <button type="button" class="btn btn-sm" data-reset>Làm lại từ đầu</button>
+          <button type="button" class="btn btn-sm" id="tc-share">Chia sẻ link</button>
+          <button type="button" class="btn btn-sm" id="tc-print">${icon("print", 15)} In / PDF</button>
+          <button type="button" class="btn btn-sm" data-reset>Làm lại</button>
           <span id="tc-said" role="status"></span>
         </div>
         <div id="tc-mine"></div>
@@ -311,36 +315,36 @@ function pageHtml(lang) {
         <div class="tc-days" id="tc-days"></div>
         <div class="mini-map tc-map no-print" id="tc-map" role="region" aria-label="Bản đồ các nơi đã chọn"></div>
 
-        <section class="tc-dossier" id="ho-so-booking" aria-labelledby="tc-dossier-title">
-          <div class="tc-dossier__head">
+        <details class="tc-dossier" id="ho-so-booking">
+          <summary class="tc-dossier__summary">
             <div>
-              <p class="tc-dossier__eyebrow">Hồ sơ chuyến đi tổng hợp</p>
-              <h2 class="font-display" id="tc-dossier-title">Bản tổng hợp yêu cầu chuyến đi</h2>
+              <h2 class="font-display" id="tc-dossier-title">Hồ sơ chuyến đi</h2>
+              <small id="tc-dossier-brief">Lưu trú · Xe · Vé tham quan — Dự kiến (bấm để mở)</small>
             </div>
-            <span class="tc-dossier__status">Bản nháp riêng tư · Chưa gửi đối tác</span>
+            <span class="tc-dossier__status">Dự kiến</span>
+          </summary>
+          <div class="tc-dossier__body">
+            <div class="tc-dossier__notes no-print">
+              <label for="tc-yc"><strong>Ghi chú riêng tư</strong><small>Chỉ lưu trên máy bạn, không gắn vào link chia sẻ.</small></label>
+              <textarea id="tc-yc" name="yc" rows="2" maxlength="400" placeholder="Phòng tầng trệt, ăn chay, ghế trẻ em...">${esc(state.yc)}</textarea>
+            </div>
+
+            <div class="tc-dossier__grid" id="tc-dossier-grid"></div>
+
+            <div class="tc-dossier__actions no-print">
+              <button type="button" class="btn btn-sm is-primary" id="tc-save-draft">Lưu bản nháp</button>
+              <button type="button" class="btn btn-sm" id="tc-copy-summary">Chép tóm tắt</button>
+              <button type="button" class="btn btn-sm" id="tc-export-json">Tải JSON</button>
+              <button type="button" class="btn btn-sm" id="tc-dossier-share">Chép link</button>
+              <button type="button" class="btn btn-sm" id="tc-dossier-print">${icon("print", 15)} In / PDF</button>
+              <span id="tc-dossier-said" role="status"></span>
+            </div>
+
+            <div class="tc-drafts no-print" id="tc-drafts"></div>
           </div>
-          <p class="tc-dossier__disclaimer">Bản nháp lưu cục bộ trên trình duyệt của bạn, chưa gửi yêu cầu thật, chưa kiểm tra phòng trống và chưa đặt dịch vụ. Liên kết chia sẻ công khai chỉ mang cấu hình chuyến đi, <strong>không gắn nội dung yêu cầu bổ sung</strong>.</p>
+        </details>
 
-          <div class="tc-dossier__notes no-print">
-            <label for="tc-yc"><strong>Yêu cầu bổ sung riêng tư (tùy chọn)</strong><small>Chỉ lưu trên máy bạn và khi tải/chép hồ sơ — không đưa vào URL chia sẻ. Tránh nhập mật khẩu hay thông tin thẻ.</small></label>
-            <textarea id="tc-yc" name="yc" rows="2" maxlength="400" placeholder="Ví dụ: cần phòng tầng trệt, ăn chay, ghế trẻ em...">${esc(state.yc)}</textarea>
-          </div>
-
-          <div class="tc-dossier__grid" id="tc-dossier-grid"></div>
-
-          <div class="tc-dossier__actions no-print">
-            <button type="button" class="btn btn-sm is-primary" id="tc-save-draft">Lưu bản nháp trên máy</button>
-            <button type="button" class="btn btn-sm" id="tc-copy-summary">Sao chép tóm tắt</button>
-            <button type="button" class="btn btn-sm" id="tc-export-json">Tải hồ sơ JSON</button>
-            <button type="button" class="btn btn-sm" id="tc-dossier-share">Chép link chia sẻ công khai</button>
-            <button type="button" class="btn btn-sm" id="tc-dossier-print">${icon("print", 15)} In / Lưu PDF</button>
-            <span id="tc-dossier-said" role="status"></span>
-          </div>
-
-          <div class="tc-drafts no-print" id="tc-drafts"></div>
-        </section>
-
-        <p class="tc-links no-print"><a class="btn" href="./chuyen-di.html?r=da-lat">Xem các lịch trình Đà Lạt khác</a> <a class="btn" href="./vung-dat.html?r=da-lat">Trang Đà Lạt</a></p>
+        <p class="tc-links no-print"><a class="btn" href="./chuyen-di.html?r=da-lat">Lịch trình Đà Lạt khác</a> <a class="btn" href="./vung-dat.html?r=da-lat">Trang Đà Lạt</a></p>
       </section>
     </div>
     ${creditsBlockHtml()}
@@ -411,11 +415,14 @@ function applyPlaceFilters() {
 /* ---------- Bảng tiền ---------- */
 const LINE_ICON = { way: () => (state.x === "bay" ? "plane" : "bus"), bed: () => "bed", ride: () => (state.d === "may" ? "bike" : "car"), ticket: () => "ticket", eat: () => "eat" };
 const lineSum = (g) => (g.own ? `${range(g.sum)}<small>bạn nhập</small>` : brief(g.sum));
+const rowMetaHtml = (r) => `${esc(r.how)}${r.src ? `<br>${srcHtml(r.src)}${SRC[r.src]?.[2] === "secondary" ? " (tham khảo)" : ""}, ${CHECKED}` : ""}`;
 const lineHtml = (g) => `
   <details class="tc-line${g.own ? " is-own" : ""}" data-line="${g.key}"${openLines.has(g.key) ? " open" : ""}>
     <summary>${pic(LINE_ICON[g.key]())}<span>${g.name}</span><b>${lineSum(g)}</b></summary>
-    <ul>${g.rows.map((r) => `<li><span>${esc(r.name)}<small>${esc(r.how)}${r.src ? `<br>${srcHtml(r.src)}${SRC[r.src]?.[2] === "secondary" ? " (tham khảo)" : ""}, ${CHECKED}` : ""}</small></span><b>${range(r.sum)}</b></li>`).join("")}</ul>
-    <div class="tc-own no-print"><label for="tc-own-${g.key}">Bạn trả khác? Nhập cả mục</label>${moneyBox(`sua.${g.key}`, `tc-own-${g.key}`)}<p class="tc-odd" role="status">${esc(oddMoney(state, g.was, g.own))}</p></div>
+    <div class="tc-line__body">
+      <div class="tc-own no-print"><label for="tc-own-${g.key}">Sửa cả mục</label>${moneyBox(`sua.${g.key}`, `tc-own-${g.key}`)}<p class="tc-odd" role="status">${esc(oddMoney(state, g.was, g.own))}</p></div>
+      <ul>${g.rows.map((r) => `<li data-row="${esc(r.id || "")}"${r.own ? ' class="is-row-own"' : ""}><span>${esc(r.name)}<small>${rowMetaHtml(r)}</small></span><b>${range(r.sum)}</b>${r.id ? `<span class="tc-row-edit no-print">${moneyBox(`dong.${r.id}`, `tc-dong-${r.id}`, `Sửa ${r.name}`, "sửa dòng")}</span>` : ""}</li>`).join("")}</ul>
+    </div>
   </details>`;
 
 function drawBill(b) {
@@ -442,6 +449,16 @@ function drawBill(b) {
       el.classList.toggle("is-own", !!g.own);
       el.querySelector("summary b").innerHTML = lineSum(g);
       el.querySelector(".tc-odd").textContent = oddMoney(state, g.was, g.own);
+      g.rows.forEach((r) => {
+        if (!r.id) return;
+        const li = el.querySelector(`li[data-row="${r.id}"]`);
+        if (!li) return;
+        li.classList.toggle("is-row-own", !!r.own);
+        const bEl = li.querySelector(":scope > b");
+        if (bEl) bEl.textContent = range(r.sum);
+        const sm = li.querySelector("span > small");
+        if (sm) sm.innerHTML = rowMetaHtml(r);
+      });
     } else {
       const t = document.createElement("template");
       t.innerHTML = lineHtml(g).trim();
@@ -460,7 +477,7 @@ function drawBill(b) {
     warnBox.innerHTML = [
       ...shown.map((w) => {
         if (w.kind === "car_size") return `<p>${esc(w.text)} <button type="button" class="link-btn" data-fix-car="${w.fixCar}">Đổi sang ${w.fixCount || 1} xe ${w.fixCar} chỗ</button></p>`;
-        if (w.kind === "stay_capacity") return `<p>${esc(w.text)} <button type="button" class="link-btn" data-fix-rooms="${w.fixRooms}">Tăng lên ${w.fixRooms} phòng/căn</button></p>`;
+        if (w.kind === "stay_capacity") return `<p>${esc(w.text)} <button type="button" class="link-btn" data-fix-rooms="${w.fixRooms}">Tăng lên ${w.fixRooms} phòng</button></p>`;
         return `<p>${esc(w.text)}</p>`;
       }),
       ...extraReview,
@@ -477,10 +494,10 @@ function drawBill(b) {
   }
   fillMoney();
   const [lo, hi] = b.sum, ns = state.ns, more = b.missing ? `, chưa kể ${b.missing} khoản chưa cộng` : "";
-  set("tc-ns-say", !ns ? "" : ns >= hi ? `Còn dư ${short([ns - hi, ns - lo])} triệu${more}.` : ns < lo ? `Vượt ${short([lo - ns, hi - ns])} triệu${more}.` : `Vừa đủ nếu chi mức thấp, mức cao thì vượt ${short([hi - ns, hi - ns])} triệu${more}.`);
+  set("tc-ns-say", !ns ? "" : ns >= hi ? `Còn dư ${short([ns - hi, ns - lo])} triệu${more}.` : ns < lo ? `Vượt ${short([lo - ns, hi - ns])} triệu${more}.` : `Vừa đủ mức thấp, mức cao vượt ${short([hi - ns, hi - ns])} triệu${more}.`);
 }
 
-const moneyAt = (key) => { const [a, b] = key.split("."); return b ? state[a][b] || 0 : state[a]; };
+const moneyAt = (key) => { const [a, b] = key.split("."); return b ? (hasOwn(state[a], b) ? state[a][b] : 0) : state[a]; };
 function fillMoney() {
   document.querySelectorAll("[data-money]").forEach((el) => { if (el !== document.activeElement) el.value = moneyAt(el.dataset.money) ? vnd(moneyAt(el.dataset.money)) : ""; });
 }
@@ -502,13 +519,13 @@ function loadHtml(load, over) {
     ${over ? `<p class="tc-over">Quá giờ chừng ${lasts(over)}, dời hoặc bỏ bớt một nơi.</p>` : ""}</div>`;
 }
 const LOOSE = {
-  thuong: "Thời gian đi lại ước tính từ tọa độ đường chim bay nhân hệ số đường đèo (×1,35), không phải tuyến đường đo thực tế; bấm Chỉ đường Google Maps để xem lộ trình thật.",
-  cuoi: "Thời gian đi lại ước tính từ tọa độ đường chim bay ×1,35 cộng thêm kẹt xe và xếp hàng cuối tuần (ước tính của Dạo Việt, không phải lộ trình đo thực tế).",
-  le: "Ngày lễ khó nói trước. Lịch tính theo đường chim bay ×1,35 và đã nới nhiều cho kẹt xe, xếp hàng (ước tính của Dạo Việt), thực tế vẫn có thể trễ hơn.",
+  thuong: "Thời gian đi ước tính theo đường chim bay ×1,35; bấm Google Maps để xem đường thực tế.",
+  cuoi: "Ước tính đường chim bay ×1,35 cộng kẹt xe cuối tuần; xem lộ trình thật trên Google Maps.",
+  le: "Ngày lễ đường hay kẹt, ước tính đường chim bay ×1,35 đã nới thêm nhưng thực tế vẫn có thể trễ.",
 };
 const NOTE = {
   thuong: "", cuoi: "Cuối tuần phòng có thể cao hơn.",
-  le: "Ngày lễ mới có giá riêng của xe máy, Thác Prenn và Thung lũng Tình Yêu, nên thực tế sẽ cao hơn tổng này.",
+  le: "Ngày lễ mới có giá riêng cho xe máy, Thác Prenn, Thung lũng Tình Yêu.",
 };
 
 function renderTripErrors(errors) {
@@ -530,7 +547,7 @@ function drawPlan() {
     if (paceEl) { paceEl.textContent = ""; paceEl.hidden = true; }
     set("tc-mine", "");
     set("tc-left", "");
-    set("tc-days", `<div class="tc-invalid-box"><strong>Cần điều chỉnh thời gian chuyến đi trước khi lập lịch trình:</strong>${html}</div>`);
+    set("tc-days", `<div class="tc-invalid-box"><strong>Cần chỉnh thời gian trước khi lập lịch:</strong>${html}</div>`);
     $("tc-edit").hidden = true;
     return;
   }
@@ -540,7 +557,7 @@ function drawPlan() {
   const order = lists.flat();
   const ends = [order[0], order.at(-1)];
   const dayCount = days.length;
-  set("tc-plan-title", dayCount === 2 ? "Hai ngày của bạn" : dayCount === 1 ? "Một ngày của bạn" : `Lịch trình ${tripSpanLabel(state)} của bạn`);
+  set("tc-plan-title", dayCount === 2 ? "Hai ngày của bạn" : dayCount === 1 ? "Một ngày của bạn" : `Lịch trình ${tripSpanLabel(state)}`);
   const paceEl = $("tc-pace-note");
   if (paceEl) { paceEl.textContent = paceNote || ""; paceEl.hidden = !paceNote; }
 
@@ -550,13 +567,13 @@ function drawPlan() {
     const ids = d.flatMap((part) => part.rows).filter((e) => e.id && !(e.id === "truclam" && paired(state.p))).map((e) => e.id);
     return `<section class="tc-day" style="--day:${color};"><h3 class="font-display">Ngày ${di + 1}${state.ngay ? ` <small>${dateName(state, di)}</small>` : ""}</h3>
       ${ids.length ? `<a class="tc-gmap no-print" href="${esc(googleMapsDirUrl(ids.map(placeById)))}" target="_blank" rel="noreferrer">${pic("pin", 15)} Chỉ đường Google Maps</a>` : ""}
-      ${d.map((part) => `<div class="tc-part"><h4>${part.name}${part.when ? ` <small>${part.when}</small>` : ""}</h4>${part.load ? loadHtml(part.load, part.over) : ""}<ol>${part.rows.map((e) => rowHtml(e, e.id ? ++i : 0, ends)).join("")}</ol></div>`).join("")}</section>`;
+      ${d.map((part) => `<div class="tc-part"><h4>${part.name}${part.when ? ` <small>${part.when}</small>` : ""}</h4>${part.load ? loadHtml(part.load, part.over) : ""}<ol>${part.rows.map((e) => rowHtml(e, e.id ? ++i : 0, ends)).join("")}</ol>${part.suggestions?.length ? `<div class="tc-slot-suggest no-print"><span>Thêm nhanh:</span>${part.suggestions.map((sg) => `<button type="button" class="chip" data-add-place="${sg.id}">+ ${esc(sg.name)}</button>`).join("")}</div>` : ""}</div>`).join("")}</section>`;
   }).join(""));
   hydrateImages($("tc-days"));
   $("tc-edit").setAttribute("aria-pressed", String(editing));
   $("tc-edit").textContent = editing ? "Xong" : "Đổi thứ tự";
   $("tc-edit").hidden = order.length < 2 && !editing;
-  set("tc-mine", mine ? '<p class="tc-mine">Lịch đang theo thứ tự bạn xếp. <button type="button" class="link-btn" data-auto>Để trang xếp lại</button></p>' : editing ? '<p class="tc-mine">Bấm mũi tên để dời một nơi lên hoặc xuống, hết buổi này thì sang buổi kế.</p>' : "");
+  set("tc-mine", mine ? '<p class="tc-mine">Đang theo thứ tự bạn xếp. <button type="button" class="link-btn" data-auto>Để trang xếp lại</button></p>' : editing ? '<p class="tc-mine">Bấm ↑ ↓ để dời địa danh.</p>' : "");
   drawLeft(left);
   drawMap(days);
 }
@@ -715,19 +732,20 @@ function drawDossier(b) {
     </div>
 
     <div class="tc-dcard tc-dcard--wide">
-      <div class="tc-dcard__top"><h3>Tóm tắt chi phí &amp; nguồn dữ liệu</h3>${editLink("#tong-tien")}</div>
+      <div class="tc-dcard__top"><h3>Tóm tắt chi phí</h3>${editLink("#tong-tien")}</div>
       <ul class="tc-dossier__costs">
         ${d.pricing.groups.map((g) => `<li><span>${esc(g.name)}${g.userOverride ? " (bạn nhập)" : ""}</span><strong>${esc(range(g.totalRange))}</strong></li>`).join("")}
         ${d.pricing.unpricedItems.filter((x) => x.userEntered).map((x) => `<li><span>${esc(x.label)} (bạn nhập)</span><strong>${vnd(x.userEntered)}đ</strong></li>`).join("")}
-        <li class="is-total"><span>Tổng tạm tính cả đoàn (${d.guests.total} người)</span><strong>${d.pricing.isLowerBound ? "ít nhất " : ""}${esc(range(d.pricing.totalRange))}</strong></li>
-        <li><span>Bình quân mỗi người</span><strong>${esc(range(d.pricing.perPersonRange))}</strong></li>
+        <li class="is-total"><span>Tổng tạm tính (${d.guests.total} người)</span><strong>${d.pricing.isLowerBound ? "ít nhất " : ""}${esc(range(d.pricing.totalRange))}</strong></li>
+        <li><span>Bình quân / người</span><strong>${esc(range(d.pricing.perPersonRange))}</strong></li>
         ${d.trip.budgetTarget ? `<li><span>Ngân sách dự kiến</span><strong>${vnd(d.trip.budgetTarget)}đ</strong></li>` : ""}
       </ul>
-      ${d.pricing.unpricedItems.some((x) => !x.userEntered) ? `<p class="text-mute" style="margin-top:6px;">Khoản chưa tính: ${esc(d.pricing.unpricedItems.filter((x) => !x.userEntered).map((x) => x.label).join(", "))}.</p>` : ""}
-      <p class="text-mute" style="margin-top:4px;">Kiểm tra ngày ${esc(d.pricing.priceCheckedAt)}: ${d.pricing.officialRows} khoản nguồn đơn vị vận hành · ${d.pricing.secondaryRows} khoản bài tham khảo tổng hợp. Khoảng cách là ước tính chim bay ×1,35.</p>
-      ${d.privateNotes ? `<p class="text-mute" style="margin-top:4px;">Yêu cầu bổ sung riêng tư: "${esc(d.privateNotes)}"</p>` : ""}
+      ${d.pricing.unpricedItems.some((x) => !x.userEntered) ? `<p class="text-mute" style="margin-top:6px;">Chưa cộng: ${esc(d.pricing.unpricedItems.filter((x) => !x.userEntered).map((x) => x.label).join(", "))}.</p>` : ""}
+      ${d.privateNotes ? `<p class="text-mute" style="margin-top:4px;">Ghi chú riêng: "${esc(d.privateNotes)}"</p>` : ""}
     </div>
   `;
+  const briefEl = $("tc-dossier-brief");
+  if (briefEl) briefEl.textContent = `${d.trip.spanLabel} · ${d.guests.total} khách · Lưu trú, Xe, Vé tham quan (Dự kiến)`;
   drawDrafts();
 }
 
@@ -736,14 +754,14 @@ function drawDrafts() {
   if (!box) return;
   const list = loadDrafts();
   if (!list.length) {
-    box.innerHTML = `<p class="text-mute">Chưa có bản nháp riêng tư nào được lưu trên trình duyệt này.</p>`;
+    box.innerHTML = `<p class="text-mute">Chưa có bản nháp lưu trên máy.</p>`;
     return;
   }
   box.innerHTML = `
-    <p class="tc-drafts__title"><strong>Bản nháp riêng tư đã lưu cục bộ (${list.length})</strong></p>
+    <p class="tc-drafts__title"><strong>Bản nháp trên máy (${list.length})</strong></p>
     <ul>${list.map((d) => `
       <li>
-        <span><strong>${esc(d.title)}</strong><small>${esc(d.summary)}${d.privateNotes ? " · có ghi chú riêng tư" : ""}</small></span>
+        <span><strong>${esc(d.title)}</strong><small>${esc(d.summary)}${d.privateNotes ? " · có ghi chú" : ""}</small></span>
         <span>
           <button type="button" class="chip" data-open-draft="${esc(d.id)}">Mở lại</button>
           <button type="button" class="chip" data-del-draft="${esc(d.id)}" aria-label="Xóa bản nháp ${esc(d.title)}">Xóa</button>
@@ -788,23 +806,21 @@ function update({ money = false } = {}) {
   if (b.invalid) {
     set("tc-who", `${n} người · ${esc(spanText)} · cần sửa thời gian`);
     set("tc-sum", "—");
-    set("tc-exact-vnd", "Chưa tính do khoảng ngày hoặc giờ đến–rời chưa hợp lệ.");
     set("tc-min", "");
     set("tc-each", "");
-    set("tc-state", "Hãy chỉnh lại ngày hoặc giờ ở bước 1–2.");
+    set("tc-state", "Chỉnh lại ngày hoặc giờ ở mục 1–2.");
     set("tc-bar-sum", `<i>Chưa hợp lệ</i>`);
     set("tc-bar-each", "Cần chỉnh lại thời gian");
   } else {
     set("tc-who", `${n} người · ${spanText} · ${isValidIsoDate(state.ngay) ? dateName(state) : state.g === "le" ? "lễ Tết" : WHEN[state.g].name.toLowerCase()} · ${MODES[state.x].name.toLowerCase().replace("đà lạt", "Đà Lạt")}${nights > 0 ? ` · ${esc(s.name)}` : ""}`);
     const lacks = b.lacks.length ? `Chưa gồm ${b.lacks.join(", ")}` : "", least = state.g === "le" || lacks ? "ít nhất " : "";
-    const each = `${short(b.sum.map((v) => v / n))} triệu một người (${range(b.perPerson)})`;
+    const each = `${short(b.sum.map((v) => v / n))} triệu / người`;
     set("tc-sum", short(b.sum));
-    set("tc-exact-vnd", `Chi tiết: ${least}${range(b.sum)}`);
     set("tc-min", least);
     set("tc-each", each);
-    set("tc-state", `${lacks ? `<strong class="tc-lack">${lacks}</strong>` : ""}${b.missing ? `Tạm tính, còn ${b.missing} khoản chưa cộng` : "Tạm tính, các khoản chính đã có số"}`);
+    set("tc-state", `${lacks ? `<strong class="tc-lack">${lacks}</strong>` : ""}${b.missing ? `Còn ${b.missing} khoản chưa cộng` : "Các khoản chính đã có số"}`);
     set("tc-bar-sum", `<span class="tc-min">${least}</span><i>${short(b.sum)} triệu</i>`);
-    set("tc-bar-each", lacks || `${short(b.sum.map((v) => v / n))} triệu / người`);
+    set("tc-bar-each", lacks || each);
   }
   set("tc-odd-ve", esc(oddMoney(state, "vd", state.vd) || oddMoney(state, "ve", state.ve)));
   set("tc-odd-gp", esc(oddMoney(state, "gp", state.gp)));
@@ -828,17 +844,15 @@ function drawForm(n, s) {
   const validStart = isValidIsoDate(state.ngay);
   const holiday = validStart && nights >= 0 && nights <= MAX_NIGHTS && dt.autoWhy;
   set("tc-ngay-note", validStart
-    ? `${dateName(state)}${days > 1 && nights <= MAX_NIGHTS ? ` đến ${dateName(state, days - 1)}` : ""} (${tripSpanLabel(state)})${holiday ? `, dịp ${holiday} (dự kiến tham khảo)` : ""}`
-    : (state.ngayve ? "Hãy chọn ngày khởi hành" : "Chưa chốt thì chọn loại ngày ở dưới"));
+    ? `${dateName(state)}${days > 1 && nights <= MAX_NIGHTS ? ` – ${dateName(state, days - 1)}` : ""}${holiday ? ` (${holiday})` : ""}`
+    : (state.ngayve ? "Hãy chọn ngày đi" : "Hoặc chọn loại ngày bên dưới"));
   const ngayVeInput = $("tc-ngay-ve");
   if (ngayVeInput) {
     ngayVeInput.min = validStart ? state.ngay : today();
     if (validStart) ngayVeInput.max = maxEndDate(state.ngay);
     else ngayVeInput.removeAttribute("max");
   }
-  set("tc-ngayve-note", validStart
-    ? `Tối đa ${MAX_DAYS} ngày ${MAX_NIGHTS} đêm (đến ${maxEndDate(state.ngay)})`
-    : `Tối đa ${MAX_DAYS} ngày ${MAX_NIGHTS} đêm (để trống tính 2N1Đ)`);
+  set("tc-ngayve-note", validStart ? `Tối đa đến ${maxEndDate(state.ngay)}` : `Tối đa ${MAX_DAYS}N${MAX_NIGHTS}Đ (trống = 2N1Đ)`);
 
   const dtNote = $("tc-daytype-note");
   if (dtNote) {
@@ -847,10 +861,10 @@ function drawForm(n, s) {
       dtNote.innerHTML = "";
     } else if (dt.isOverride) {
       dtNote.hidden = false;
-      dtNote.innerHTML = `Đang dùng loại ngày <strong>chọn thủ công (${esc(WHEN[dt.g].name)})</strong> — khác với lịch thực tế (${esc(WHEN[dt.autoG].name)}${dt.autoWhy ? `, ${esc(dt.autoWhy)}` : ""}). <button type="button" class="link-btn" data-sync-daytype>Dùng lại theo ngày thực tế</button>`;
+      dtNote.innerHTML = `Đang chọn thủ công: <strong>${esc(WHEN[dt.g].name)}</strong> (lịch thực tế: ${esc(WHEN[dt.autoG].name)}${dt.autoWhy ? `, ${esc(dt.autoWhy)}` : ""}). <button type="button" class="link-btn" data-sync-daytype>Theo ngày thực tế</button>`;
     } else {
       dtNote.hidden = false;
-      dtNote.innerHTML = `Loại ngày tự động theo lịch thực tế: <strong>${esc(WHEN[dt.g].name)}</strong>${dt.autoWhy ? ` (${esc(dt.autoWhy)} — dự kiến tham khảo)` : ""}. Bạn vẫn có thể bấm chọn lại thủ công ở trên nếu muốn.`;
+      dtNote.innerHTML = `Tự động theo lịch: <strong>${esc(WHEN[dt.g].name)}</strong>${dt.autoWhy ? ` (${esc(dt.autoWhy)})` : ""}.`;
     }
   }
 
@@ -860,8 +874,8 @@ function drawForm(n, s) {
     const roomsEl = document.querySelector(`[data-rooms="${k}"]`);
     if (roomEl) roomEl.textContent = r.verified ? `${vnd(r.cost)}đ/đêm` : "Nhập giá";
     if (roomsEl) roomsEl.textContent = r.verified
-      ? `${r.text} cho ${n} người (${nights} đêm: ${vnd(r.cost * nights)}đ)`
-      : `Gợi ý ${r.roomsCount} ${STAYS[k].unitName} (sức chứa ${r.capacity} khách), ${nights} đêm`;
+      ? `${r.text} · ${nights} đêm: ${vnd(r.cost * nights)}đ`
+      : `${r.roomsCount} ${STAYS[k].unitName} (${r.capacity} khách), ${nights} đêm`;
   });
   const khacRoom = document.querySelector('[data-room="khac"]');
   if (khacRoom) khacRoom.textContent = state.o === "khac" && state.gp ? `${vnd(state.gp)}đ/đêm` : "";
@@ -873,14 +887,14 @@ function drawForm(n, s) {
     stayWarn.hidden = !showCapWarn;
     if (showCapWarn) {
       const unitLabel = curRoom.unitName || "phòng";
-      stayWarn.innerHTML = `Đoàn ${n} người nhưng đang chọn <strong>${curRoom.roomsCount} ${unitLabel}</strong> (sức chứa ${curRoom.capacity} khách, thiếu ${n - curRoom.capacity} chỗ). <button type="button" class="chip" data-fix-rooms="${curRoom.minRooms}">Tăng lên ${curRoom.minRooms} ${unitLabel}</button>`;
+      stayWarn.innerHTML = `Thiếu ${n - curRoom.capacity} chỗ (${curRoom.roomsCount} ${unitLabel} = ${curRoom.capacity} khách). <button type="button" class="chip" data-fix-rooms="${curRoom.minRooms}">Tăng lên ${curRoom.minRooms} ${unitLabel}</button>`;
     }
   }
 
   const gpLabel = $("tc-gp-label");
-  if (gpLabel) gpLabel.textContent = `Tiền phòng một đêm cả nhóm (${nights > 0 ? `${nights} đêm sẽ nhân ×${nights}` : "0 đêm"})`;
+  if (gpLabel) gpLabel.textContent = `Tiền phòng 1 đêm cả nhóm (${nights > 0 ? `×${nights} đêm` : "0 đêm"})`;
   const gpNote = $("tc-gp-note");
-  if (gpNote) gpNote.textContent = (hasOwn(STAYS, state.o) && STAYS[state.o].priceNote) || "Nhập giá 1 đêm cả đoàn; trang tự nhân theo số đêm.";
+  if (gpNote) gpNote.textContent = "Tự nhân theo số đêm.";
   const okhuSel = document.querySelector('select[name="okhu"]');
   if (okhuSel) okhuSel.value = state.okhu;
   const ciSel = document.querySelector('select[name="ci"]');
@@ -888,21 +902,19 @@ function drawForm(n, s) {
   const coSel = document.querySelector('select[name="co"]');
   if (coSel) coSel.value = String(state.co);
   const osucInput = $("tc-osuc");
-  if (osucInput) osucInput.placeholder = `Mặc định (${(hasOwn(STAYS, state.o) && STAYS[state.o].unitCap) || 2} khách)`;
+  if (osucInput) osucInput.placeholder = `${(hasOwn(STAYS, state.o) && STAYS[state.o].unitCap) || 2} khách`;
 
   applyStayFilter();
 
   const carRec = recommendedCar(n);
   const perDay = (c) => {
     const count = carsFor(state, c), day = CARS[c].day, cap = CARS[c].passengers;
-    return `Cần ${count} xe (${cap} khách/xe), ${day ? `${brief(day.map((v) => v * count))} một ngày` : "chưa có giá chắc chắn"}`;
+    return `${count} xe (${cap} khách/xe), ${day ? `${brief(day.map((v) => v * count))}/ngày` : "chưa có giá"}`;
   };
-  document.querySelector('[data-ride="may"]').textContent = `${range(rideDay(state, RIDES.may))} một ngày, ${RIDES.may.need}`;
+  document.querySelector('[data-ride="may"]').textContent = `${range(rideDay(state, RIDES.may))}/ngày, ${RIDES.may.need}`;
   document.querySelector('[data-ride="oto"]').textContent = carRec.size === 4
-    ? `${range(CARS[4].day)} một ngày, xe 4 chỗ (${CARS[4].passengers} khách)`
-    : carRec.needMultiple
-      ? `Đoàn ${n} người cần ${carRec.count} xe ${carRec.size} chỗ (${carRec.maxPerCar} khách/xe)`
-      : `Đoàn ${n} người gợi ý 1 xe ${carRec.size} chỗ (${carRec.maxPerCar} khách/xe)`;
+    ? `${range(CARS[4].day)}/ngày (${CARS[4].passengers} khách)`
+    : `${carRec.count} xe ${carRec.size} chỗ (${carRec.maxPerCar} khách/xe)`;
   document.querySelector('[data-ride="khong"]').textContent = RIDES.khong.line;
   document.querySelectorAll("[data-car]").forEach((el) => { el.textContent = perDay(el.dataset.car); });
 
@@ -913,9 +925,9 @@ function drawForm(n, s) {
     const needMulti = state.x !== "rieng" && state.d === "oto" && !needSwitch && carRec.needMultiple && state.c === carRec.size;
     carWarn.hidden = !needSwitch && !needMulti;
     if (needSwitch) {
-      carWarn.innerHTML = `Nhóm ${n} người đang chọn <strong>${curCount} xe ${state.c} chỗ</strong> (tối đa ${CARS[state.c].passengers} khách/xe). <button type="button" class="chip" data-fix-car="${carRec.size}">Chuyển sang ${carRec.count} xe ${carRec.size} chỗ</button>`;
+      carWarn.innerHTML = `${curCount} xe ${state.c} chỗ (${CARS[state.c].passengers} khách/xe). <button type="button" class="chip" data-fix-car="${carRec.size}">Đổi ${carRec.count} xe ${carRec.size} chỗ</button>`;
     } else if (needMulti) {
-      carWarn.innerHTML = `Đoàn ${n} người vượt sức chứa 1 xe ${carRec.size} chỗ (${carRec.maxPerCar} khách, đã trừ ghế tài xế), hiện tính <strong>${carRec.count} xe ${carRec.size} chỗ</strong> (hoặc cân nhắc xe 29 chỗ riêng).`;
+      carWarn.innerHTML = `Đoàn ${n} người cần <strong>${carRec.count} xe ${carRec.size} chỗ</strong> (${carRec.maxPerCar} khách/xe).`;
     }
   }
 
@@ -931,8 +943,8 @@ function drawForm(n, s) {
   applyPlaceFilters();
 
   const hrs = hours(state), here = state.x === "san", fly = state.x === "bay";
-  set("tc-den-name", here ? "Bắt đầu" : fly ? "Giờ đáp Liên Khương" : "Tới Đà Lạt");
-  set("tc-di-name", here ? "Kết thúc" : fly ? "Giờ bay rời Liên Khương" : "Rời Đà Lạt");
+  set("tc-den-name", here ? "Bắt đầu" : fly ? "Đáp Liên Khương" : "Tới Đà Lạt");
+  set("tc-di-name", here ? "Kết thúc" : fly ? "Bay rời Liên Khương" : "Rời Đà Lạt");
   [["den", ARRIVE, state.x === "dem" ? WHEN[state.g].bus : about(hrs.auto[0])], ["di", LEAVE, about(hrs.auto[1])]].forEach(([key, all, say]) => {
     const el = document.querySelector(`select[name="${key}"]`);
     el.innerHTML = `<option value="0">Cỡ ${say}</option>${all.filter((v) => v !== hrs.auto[key === "den" ? 0 : 1]).map((v) => `<option value="${v}">Cỡ ${about(v)}</option>`).join("")}`;
@@ -943,21 +955,27 @@ function drawForm(n, s) {
   if (flyNote) {
     flyNote.hidden = !fly;
     if (fly) {
-      flyNote.textContent = `Ước tính về tới trung tâm cỡ ${about(hrs.cityArrive)} (+${lasts(hrs.landBuf)} lấy hành lý & 28 km); ngày về cần rời trung tâm cỡ ${about(hrs.cityLeave)} (chừa ${lasts(hrs.depBuf)} di chuyển & làm thủ tục trước giờ bay).`;
+      flyNote.textContent = `Về phố cỡ ${about(hrs.cityArrive)} (+${lasts(hrs.landBuf)}); ngày về rời phố cỡ ${about(hrs.cityLeave)} (chừa ${lasts(hrs.depBuf)}).`;
     }
   }
   document.querySelector('select[name="tu"]').value = state.tu;
   const hcm = state.tu === "hcm" && state.x !== "bay";
   $("tc-vd").placeholder = hcm ? vnd(320000) : "chưa có";
   set("tc-fare", state.x === "bay"
-    ? `Vé máy bay từ ${esc(originName(state))} mỗi ngày một giá, xem ở hãng rồi nhập vào.`
+    ? `Nhập vé máy bay từ ${esc(originName(state))}.`
     : hcm
-      ? `Vé đi lấy theo ${srcHtml("futa", "Phương Trang")}. Vé về mỗi trang ghi một giá, xem đúng ngày bạn về rồi nhập vào.`
-      : `Chưa có bảng giá xe khách từ ${esc(originName(state))}; xem giá nhà xe chỗ bạn rồi nhập vào.`);
-  set("tc-early", s.early ? `Thêm ${vnd(roomOf(state).cost * s.early)}đ, còn phòng mới được` : "Chỗ nghỉ không công bố giá, cần hỏi trực tiếp");
-  set("tc-count", state.p.length ? `đã chọn ${state.p.length}${state.m.length ? ` (${state.m.length} bắt buộc)` : ""}` : "chưa chọn nơi nào");
+      ? `Vé đi theo ${srcHtml("futa", "Phương Trang")}; vé về tự nhập.`
+      : `Nhập giá xe khách từ ${esc(originName(state))}.`);
+  set("tc-early", s.early ? `+${vnd(roomOf(state).cost * s.early)}đ` : "Hỏi lễ tân");
+  set("tc-count", state.p.length ? `${state.p.length} nơi${state.m.length ? ` · ${state.m.length} ★` : ""}` : "0 nơi");
   set("tc-note", NOTE[state.g]);
   set("tc-loose", LOOSE[state.g]);
+
+  // Tóm tắt gọn khi gập bước trên điện thoại
+  set("tc-fold-1", `${esc(tripSpanLabel(state))} · ${n} khách`);
+  set("tc-fold-2", `${esc(MODES[state.x].name)}${state.x !== "rieng" ? ` · ${esc(RIDES[state.d].name)}` : ""}`);
+  set("tc-fold-3", nights > 0 ? esc(s.name) : "Đi về trong ngày");
+  set("tc-fold-4", `${state.p.length} địa danh`);
 }
 
 function syncForm(form) {
@@ -1051,7 +1069,17 @@ function wire(root) {
     }
     if (!el.dataset.money) return;
     const v = Math.min(MONEY_MAX, Number(el.value.replace(/\D/g, "").slice(0, 10))), [a, b] = el.dataset.money.split(".");
-    if (b) state[a][b] = v; else state[a] = v;
+    if (b) {
+      if (v) state[a][b] = v; else delete state[a][b];
+      if (a === "dong") {
+        const grp = el.closest("[data-line]")?.dataset.line;
+        if (grp && state.sua[grp]) {
+          delete state.sua[grp];
+          const grpInp = $(`tc-own-${grp}`);
+          if (grpInp) grpInp.value = "";
+        }
+      }
+    } else state[a] = v;
     if (el.dataset.money === "gp") gpRoomReview = "";
     el.value = v ? vnd(v) : "";
     changed({ money: true });
@@ -1063,19 +1091,52 @@ function wire(root) {
     say[targetId] = setTimeout(() => set(targetId, ""), 6000);
   };
 
+  const syncToggleStepsLabel = () => {
+    const btn = $("tc-toggle-steps");
+    if (!btn) return;
+    const folds = [...form.querySelectorAll("details.tc-fold")];
+    const allClosed = folds.every((d) => !d.open);
+    btn.textContent = allClosed ? "Mở 4 bước" : "Thu gọn 4 bước";
+  };
+  form.querySelectorAll("details.tc-fold").forEach((d) => d.addEventListener("toggle", syncToggleStepsLabel));
+
   root.addEventListener("click", (e) => {
     const hit = (sel) => e.target.closest(sel);
     const step = hit("[data-step]"), drop = hit("[data-drop]"), fix = hit("[data-fix]"), star = hit("[data-star]"), move = hit("[data-move]"), jump = hit("[data-jump]");
     const stayTypeBtn = hit("[data-stay-type]"), presetBtn = hit("[data-preset]"), fixCarBtn = hit("[data-fix-car]"), fixRoomsBtn = hit("[data-fix-rooms]"), fixTripBtn = hit("[data-fix-trip]");
-    const openDraftBtn = hit("[data-open-draft]"), delDraftBtn = hit("[data-del-draft]");
+    const openDraftBtn = hit("[data-open-draft]"), delDraftBtn = hit("[data-del-draft]"), addPlaceBtn = hit("[data-add-place]");
+    const anchorHit = hit('a[href^="#"]');
 
+    if (anchorHit && !jump) {
+      const target = $(anchorHit.getAttribute("href").slice(1));
+      if (target) {
+        const det = target.tagName === "DETAILS" ? target : target.closest("details");
+        if (det && !det.open) det.open = true;
+      }
+    }
+    if (hit("#tc-toggle-steps")) {
+      const folds = [...form.querySelectorAll("details.tc-fold")];
+      const nextOpen = folds.every((d) => !d.open);
+      folds.forEach((d) => { d.open = nextOpen; });
+      syncToggleStepsLabel();
+    }
+    if (addPlaceBtn) {
+      const id = addPlaceBtn.dataset.addPlace;
+      if (hasOwn(PLACES, id) && !state.p.includes(id)) {
+        state.p = [...state.p, id];
+        state.xep = "";
+        syncForm(form);
+        changed();
+        say(`Đã thêm ${nameOf(id)} vào lịch.`);
+      }
+    }
     if (step) {
       const prevRooms = roomOf(state).roomsCount;
       state[step.dataset.step] += Number(step.dataset.by);
       syncKids(state);
       const nextRooms = roomOf(state).roomsCount;
       if (state.gp > 0 && nextRooms !== prevRooms) {
-        gpRoomReview = `Số phòng đề xuất đã đổi (${prevRooms} → ${nextRooms}) theo số khách, nhưng giá lưu trú vẫn giữ ${vnd(state.gp)}đ/đêm. Hãy kiểm tra lại.`;
+        gpRoomReview = `Số phòng đổi (${prevRooms} → ${nextRooms}), giá đang giữ ${vnd(state.gp)}đ/đêm. Hãy kiểm tra lại.`;
       }
       changed();
     }
@@ -1094,7 +1155,7 @@ function wire(root) {
       expandedPlaces = true;
       syncForm(form);
       changed();
-      say("Đã cập nhật gợi ý địa danh — bạn vẫn có thể tick thêm hoặc bỏ từng nơi.");
+      say("Đã cập nhật gợi ý địa danh.");
     }
     if (fixCarBtn) {
       state.c = Number(fixCarBtn.dataset.fixCar);
@@ -1138,7 +1199,14 @@ function wire(root) {
     }
     if (hit("[data-auto]")) { state.xep = ""; changed(); $("tc-edit").focus({ preventScroll: true }); }
     if (hit("#tc-edit")) { editing = !editing; drawPlan(); }
-    if (jump) { e.preventDefault(); const el = $(jump.dataset.jump); el?.scrollIntoView({ block: "center" }); el?.focus({ preventScroll: true }); }
+    if (jump) {
+      e.preventDefault();
+      const el = $(jump.dataset.jump);
+      const det = el?.closest("details");
+      if (det && !det.open) det.open = true;
+      el?.scrollIntoView({ block: "center" });
+      el?.focus({ preventScroll: true });
+    }
     if (hit("#tc-add-buffer") && lastBill && !lastBill.invalid) {
       const baseSum = Math.round(((lastBill.sum[0] + lastBill.sum[1]) / 2 - (state.them.phong || 0)) * 0.1 / 10000) * 10000;
       state.them.phong = Math.max(100000, baseSum);
@@ -1149,12 +1217,12 @@ function wire(root) {
       const tid = hit("#tc-dossier-share") ? "tc-dossier-said" : "tc-said";
       const shareUrl = `${location.origin}${location.pathname}?${toQuery(state)}`;
       if (navigator.share && matchMedia("(pointer: coarse)").matches) navigator.share({ title: document.title, url: shareUrl }).catch(() => {});
-      else if (navigator.clipboard) navigator.clipboard.writeText(shareUrl).then(() => say("Đã chép liên kết chia sẻ công khai (không chứa yêu cầu bổ sung riêng tư).", tid), () => say("Chưa chép được, bạn chép link trên thanh địa chỉ nhé.", tid));
-      else say("Bạn chép link trên thanh địa chỉ rồi gửi nhé.", tid);
+      else if (navigator.clipboard) navigator.clipboard.writeText(shareUrl).then(() => say("Đã chép link chia sẻ.", tid), () => say("Chưa chép được, hãy chép từ thanh địa chỉ.", tid));
+      else say("Chép link trên thanh địa chỉ rồi gửi nhé.", tid);
     }
     if (hit("#tc-copy-summary") && lastDossier && lastDossier.status !== "invalid_trip_inputs") {
       const text = dossierToText(lastDossier);
-      if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => say("Đã chép bản tóm tắt hồ sơ chuyến đi.", "tc-dossier-said"), () => say("Không chép được tự động, hãy dùng nút In hoặc Tải JSON.", "tc-dossier-said"));
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => say("Đã chép tóm tắt hồ sơ.", "tc-dossier-said"), () => say("Không chép được, hãy dùng In hoặc Tải JSON.", "tc-dossier-said"));
       else say("Trình duyệt không hỗ trợ chép tự động.", "tc-dossier-said");
     }
     if (hit("#tc-export-json") && lastDossier && lastDossier.status !== "invalid_trip_inputs") {
@@ -1164,12 +1232,12 @@ function wire(root) {
       a.download = `daoviet-hoso-${lastDossier.trip.destinationId}-${today()}.json`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 1500);
-      say("Đã tải tệp hồ sơ JSON có cấu trúc (bản nháp cục bộ).", "tc-dossier-said");
+      say("Đã tải tệp JSON.", "tc-dossier-said");
     }
     if (hit("#tc-save-draft") && lastDossier && lastDossier.status !== "invalid_trip_inputs") {
       const res = saveDraft("", lastDossier);
       drawDrafts();
-      say(res.ok ? "Đã lưu bản nháp riêng tư vào trình duyệt của bạn (chưa gửi tới đối tác)." : "Trình duyệt đang chặn lưu cục bộ.", "tc-dossier-said");
+      say(res.ok ? "Đã lưu bản nháp trên máy." : "Trình duyệt chặn lưu cục bộ.", "tc-dossier-said");
     }
     if (openDraftBtn) {
       const found = loadDrafts().find((d) => d.id === openDraftBtn.dataset.openDraft);
@@ -1180,7 +1248,7 @@ function wire(root) {
         editing = false;
         syncForm(form);
         changed();
-        say(`Đã mở lại bản nháp "${found.title}".`, "tc-dossier-said");
+        say(`Đã mở "${found.title}".`, "tc-dossier-said");
       }
     }
     if (delDraftBtn) {
@@ -1203,7 +1271,7 @@ function wire(root) {
       const gSel = $("tc-pgroup"); if (gSel) gSel.value = "all";
       const pSel = $("tc-pprice"); if (pSel) pSel.value = "all";
       changed();
-      say("Đã đưa về lựa chọn ban đầu.");
+      say("Đã đưa về mặc định.");
     }
     if (hit("#tc-more")) {
       expandedPlaces = true;

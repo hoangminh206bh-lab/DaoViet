@@ -1,6 +1,6 @@
 # Việc còn lại của Dạo Việt
 
-Cập nhật 29/12/2026. Làm xong việc nào thì xoá dòng đó.
+Cập nhật 30/12/2026. Làm xong việc nào thì xoá dòng đó.
 
 ## Nên làm trước khi nộp đơn affiliate
 
@@ -33,18 +33,19 @@ Trang gốc ghi là phạm vi công cộng, nhưng chưa tra được đúng lo�
 
 ## Giá chưa có hoặc chưa chắc
 
-Trang "Đà Lạt 2 ngày 1 đêm" còn thiếu:
+Trang lập lịch & dự toán Đà Lạt (`da-lat-2-ngay-1-dem.html`) hiện mới lưu nháp cục bộ trên máy khách (gồm ghi chú riêng tư, bản nháp, tuổi và chiều cao trẻ em — đã khai báo trong `js/app/policy.js`); hồ sơ tách 3 phần Lưu trú / Xe / Vé tham quan đều ở trạng thái **Dự kiến**, chưa có đăng nhập, trang đối tác hay thanh toán. Các khoản giá còn thiếu hoặc cần kiểm tra thêm:
 
 - Vé xe chiều về: các nơi ghi từ 290.000 đến 470.000 đồng, chưa có giá của nhà xe. Trang để ô cho khách tự nhập.
-- Vé máy bay, vé xe từ nơi khác TP.HCM: khách tự nhập.
+- Vé máy bay, vé xe từ nơi khác TP.HCM và giá phòng homestay / villa / resort: khách tự nhập (khi chưa nhập tiền phòng, tổng tiền và thanh điện thoại ghi rõ "chưa gồm tiền phòng").
 - Giá thuê xe 7 chỗ và 16 chỗ có tài xế: chưa tìm được nơi nào đăng giá đi trong Đà Lạt. Giá 500.000 đến 850.000 đồng một ngày đang dùng cho xe 4 chỗ, bài gốc chỉ ghi "ô tô có tài xế", không ghi mấy chỗ. Hỏi được thì điền vào `CARS` trong `js/app/gia-da-lat.js`.
 - Lịch nghỉ lễ 2027 (`HOLIDAYS`) tính theo ngày lễ trong luật và tin báo tra qua máy tìm kiếm, chưa mở được văn bản gốc. Xem lại Tết (4/2 đến 10/2) và Quốc khánh (2/9 đến 5/9).
 - Giờ nhận phòng và phụ thu vào sớm của Pine Hill: trang của họ không ghi. Gọi 0981 393 039 hỏi rồi điền vào `STAYS` trong `js/app/gia-da-lat.js`.
 - Vé Hồ Than Thở, Bảo tàng Lâm Đồng, Thung lũng Vàng, Bảo tàng Trà Long Đỉnh, và vé trẻ em ở Thác Prenn (đang tính như người lớn).
-- Tiền xăng, cà phê, quà, bữa trưa dọc đường không cộng sẵn vì mỗi người mỗi khác, trang có ô để khách tự điền.
+- Tiền xăng, cà phê, quà, bữa trưa dọc đường không cộng sẵn vì mỗi người mỗi khác, trang có ô để khách tự điền; các dòng đã tính cũng sửa trực tiếp từng dòng được.
 - Thời gian kẹt xe và xếp hàng ngày cuối tuần, lễ Tết là ước tính, chưa có nơi nào đo. Chỉ có cáp treo là có chỗ dựa: cẩm nang MerPerle ghi cuối tuần và ngày lễ hàng chờ có thể lâu hơn cả thời gian ngồi cáp (12 phút). Sửa ở `wait` và `WHEN` trong `js/app/gia-da-lat.js`.
 - Giá ngày lễ mới có của xe máy, Thác Prenn và Thung lũng Tình Yêu. Phòng, xe khách và các vé khác vẫn tính giá thường.
 - Giá xe máy, ô tô, món ăn và vài vé tham quan lấy từ cẩm nang của khách sạn MerPerle (họ ghi kiểm tra tháng 10/2026), không phải do nơi bán đăng.
+- Trang booking hiện chỉ hỗ trợ tiếng Việt; chưa dịch sang Anh, Trung, Hàn, Nhật và chưa nhân rộng sang 34 vùng còn lại.
 
 85 địa danh còn nhãn "chưa xác minh" ở giá vé:
 

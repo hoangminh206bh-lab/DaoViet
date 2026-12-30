@@ -63,7 +63,7 @@ Thời gian đi chơi cũng sửa ở tệp này:
 - `HOLIDAYS`: các đợt nghỉ lễ, để khách chọn ngày là trang biết ngày lễ. **Mỗi năm phải thêm lịch mới**, đang có năm 2027.
 - `PACES`: ba nhịp đi. `rest: 30` là mỗi buổi chừa thêm 30 phút nghỉ.
 
-`wait` và `jam` là ước tính, đi thực tế thấy khác thì sửa số ở đây. Cách cộng tiền và chia buổi nằm ở `js/app/tinh-chuyen.js`, cách xếp nơi vào từng buổi nằm ở `js/app/xep-ngay.js`, bình thường không cần đụng tới.
+`wait` và `jam` là ước tính, đi thực tế thấy khác thì sửa số ở đây. Cách cộng tiền, sửa từng dòng/mục và chia buổi nằm ở `js/app/tinh-chuyen.js`, cách xếp nơi vào từng buổi nằm ở `js/app/xep-ngay.js`, hồ sơ chuyến đi và lưu bản nháp cục bộ nằm ở `js/app/ho-so-booking.js`. Sau khi sửa giá hay thuật toán, chạy `node scripts/test-booking-planner.mjs` để kiểm tra.
 
 ## 4. Đổi ảnh
 
@@ -220,10 +220,11 @@ Lệnh sẽ thêm các câu còn thiếu vào `js/app/dich-zh.js`, `dich-ko.js`,
 ## 7. Kiểm tra trước khi đăng
 
 ```bash
-node scripts/dich.mjs                # còn câu nào chưa dịch không
-node scripts/bang-giay-phep.mjs      # ảnh nào thiếu nguồn không
-node scripts/kiem-link.mjs           # link trong web có hỏng không
-node scripts/kiem-link.mjs --ngoai   # link ra ngoài, lâu hơn, ghi vào ket-qua-link.txt
+node scripts/test-booking-planner.mjs # kiểm tra thuật toán lập lịch, tính giá & hồ sơ Đà Lạt
+node scripts/dich.mjs                 # còn câu nào chưa dịch không
+node scripts/bang-giay-phep.mjs       # ảnh nào thiếu nguồn không
+node scripts/kiem-link.mjs            # link trong web có hỏng không
+node scripts/kiem-link.mjs --ngoai    # link ra ngoài, lâu hơn, ghi vào ket-qua-link.txt
 ```
 
 Rồi tự mở trang vừa sửa:
@@ -291,8 +292,9 @@ Cách này tạo thêm một lần sửa mới, lịch sử vẫn còn nguyên n
 | Giới thiệu một vùng | `data/regions.json` |
 | Lịch trình | `js/app/lich-trinh.js`, `js/app/lich-trinh-them.js` |
 | Chữ trên nút, menu, chân trang (5 thứ tiếng) | `js/app/dict.js` |
-| Màu sắc, khoảng cách | `css/cinematic.css` |
+| Màu sắc, khoảng cách | `css/cinematic.css`, `css/tu-chon.css` |
 | Bản đồ | `js/app/basemap.js` (nhìn xa), `js/app/duong-pho.js` (đường phố) |
-| Bài Đà Lạt | `js/app/bai-da-lat.js` |
+| Trang lập lịch & dự toán Đà Lạt | `js/app/bai-da-lat.js`, `js/app/gia-da-lat.js`, `js/app/tinh-chuyen.js`, `js/app/xep-ngay.js`, `js/app/ho-so-booking.js` |
+| Bộ test thuật toán booking | `scripts/test-booking-planner.mjs` |
 | Chính sách bảo mật | `js/app/policy.js` |
 | Việc còn dở, rủi ro | `VIEC-CON-LAI.md` |
