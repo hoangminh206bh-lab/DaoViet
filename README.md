@@ -8,9 +8,10 @@ Nhánh này chỉ để ghi việc và báo cáo. Đẩy lên đây **web không
 
 ## Đang làm
 
+Chưa có việc nào. Khi nhận việc, thêm một dòng vào bảng này:
+
 | Việc | Ai | Nhánh code | Bắt đầu |
 |---|---|---|---|
-| Soát web còn thiếu gì, bổ sung cho khách đi đoàn và đối tác | Claude | `chuan-bi-affiliate` | 30/12/2026 |
 
 ## Chờ chủ web
 
@@ -30,6 +31,7 @@ Danh sách đầy đủ ở [VIEC-CON-LAI.md](https://github.com/hoangminh206bh-
 
 ## Đã xong
 
+- 30/12/2026: soát web, thêm trang Đi đông người và Về Dạo Việt, đủ giá thuê ô tô có tài xế, sửa 5 câu dịch lệch ở Thác Voi. [Báo cáo](./bao-cao/2026-12-30-claude-bo-sung-web.md).
 - 30/12/2026: Đà Lạt có 30 nơi, cả web 267 nơi, đủ 5 thứ tiếng.
 - 30/12/2026: sửa giờ mở cửa Thiền viện Vạn Hạnh, Thác Voi, Thác Pongour theo trang cập nhật mới nhất.
 - 30/12/2026: trang lập lịch Đà Lạt đổi lịch ngay tại từng nơi, tách vé đi và vé về.
