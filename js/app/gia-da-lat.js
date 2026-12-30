@@ -1,38 +1,63 @@
-// Dạo Việt — Giá và giờ giấc dùng cho trang "Đà Lạt 2 ngày 1 đêm hết bao nhiêu".
-// Muốn sửa giá: đổi số ở đây rồi đổi ngày trong CHECKED, trang tự cộng lại. Giá chưa chắc thì để null, đừng đoán.
+// Dạo Việt — Dữ liệu điểm đến, giá tham khảo, giờ mở cửa và chính sách dịch vụ cho Đà Lạt.
+// Kiến trúc cấu hình theo điểm đến (DALAT_CONFIG) để tái sử dụng khi nhân rộng sang các vùng khác.
+// Muốn sửa giá: đổi số ở đây rồi cập nhật CHECKED. Giá chưa có nguồn xác minh thì để null, không đoán.
 
 export const CHECKED = "29/12/2026";
 
 const MP = "https://merperle.vn/vi/properties/merperle-dalat-hotel/articles/";
-/* Nơi lấy giá: [tên hiện trên trang, link] */
+/* Nơi lấy giá: [tên hiện trên trang, link, mức nguồn: "official" (đơn vị vận hành công bố trực tiếp) | "secondary" (bài tổng hợp tham khảo)] */
 export const SRC = {
-  futa: ["Phương Trang, chuyến ngày 17/12/2026", "https://futabus.vn/"],
-  larita: ["LaRita Dalat, trang đặt phòng", "https://laritadalat.com/dat-phong/"],
-  laritaRule: ["LaRita Dalat, điều khoản", "https://laritadalat.com/chinh-sach/dieu-khoan/"],
-  pine: ["Pine Hill, trang phòng", "https://pinehillhoteldalat.com.vn/phong/"],
-  minhchien: ["Minh Chiến Hotel, quy định lưu trú", "https://minhchienhotel.com/quy-dinh-chinh-sach-dat-phong-bid41.html"],
-  cap: ["Dalattourist, trang cáp treo", "https://dalattourist.com.vn/hoat-dong/cap-treo-da-lat"],
-  ve: ["Dalattourist, trang đặt vé", "https://dalattourist.com.vn/dat-ve/buoc1"],
-  xe: ["MerPerle, bài thuê xe máy", `${MP}thue-xe-may-da-lat`],
-  tlty: ["MerPerle, bài Thung lũng Tình Yêu", `${MP}thung-lung-tinh-yeu-da-lat`],
-  dinh: ["MerPerle, bài Dinh Bảo Đại", `${MP}dinh-bao-dai-da-lat`],
-  ga: ["MerPerle, bài ga Đà Lạt", `${MP}ga-da-lat`],
-  hoa: ["MerPerle, bài vườn hoa", `${MP}vuon-hoa-thanh-pho-da-lat`],
-  prenn: ["MerPerle, bài đèo Prenn", `${MP}deo-prenn-da-lat`],
-  datanla: ["MerPerle, bài thác Datanla", `${MP}thac-datanla-da-lat`],
-  mon: ["MerPerle, bài đặc sản", `${MP}dac-san-da-lat`],
-  cho: ["MerPerle, bài chợ đêm", `${MP}cho-dem-da-lat`],
-  xekhach: ["MerPerle, bài xe đi Đà Lạt", `${MP}xe-di-da-lat`],
-  sanbay: ["MerPerle, bài sân bay Liên Khương", `${MP}san-bay-lien-khuong-di-da-lat`],
-  tre: ["MerPerle, bảng chiều cao miễn vé", `${MP}bo-tui-nhung-kinh-nghiem-du-lich-da-lat-co-tre-em`],
+  futa: ["Phương Trang, chuyến ngày 17/12/2026", "https://futabus.vn/", "official"],
+  larita: ["LaRita Dalat, trang đặt phòng", "https://laritadalat.com/dat-phong/", "official"],
+  laritaRule: ["LaRita Dalat, điều khoản", "https://laritadalat.com/chinh-sach/dieu-khoan/", "official"],
+  pine: ["Pine Hill, trang phòng", "https://pinehillhoteldalat.com.vn/phong/", "official"],
+  minhchien: ["Minh Chiến Hotel, quy định lưu trú", "https://minhchienhotel.com/quy-dinh-chinh-sach-dat-phong-bid41.html", "official"],
+  cap: ["Dalattourist, trang cáp treo", "https://dalattourist.com.vn/hoat-dong/cap-treo-da-lat", "official"],
+  ve: ["Dalattourist, trang đặt vé", "https://dalattourist.com.vn/dat-ve/buoc1", "official"],
+  xe: ["MerPerle, bài tổng hợp thuê xe máy", `${MP}thue-xe-may-da-lat`, "secondary"],
+  tlty: ["MerPerle, bài tham khảo Thung lũng Tình Yêu", `${MP}thung-lung-tinh-yeu-da-lat`, "secondary"],
+  dinh: ["MerPerle, bài tham khảo Dinh Bảo Đại", `${MP}dinh-bao-dai-da-lat`, "secondary"],
+  ga: ["MerPerle, bài tham khảo ga Đà Lạt", `${MP}ga-da-lat`, "secondary"],
+  hoa: ["MerPerle, bài tham khảo vườn hoa", `${MP}vuon-hoa-thanh-pho-da-lat`, "secondary"],
+  prenn: ["MerPerle, bài tham khảo đèo Prenn", `${MP}deo-prenn-da-lat`, "secondary"],
+  datanla: ["MerPerle, bài tham khảo thác Datanla", `${MP}thac-datanla-da-lat`, "secondary"],
+  mon: ["MerPerle, bài tham khảo đặc sản", `${MP}dac-san-da-lat`, "secondary"],
+  cho: ["MerPerle, bài tham khảo chợ đêm", `${MP}cho-dem-da-lat`, "secondary"],
+  xekhach: ["MerPerle, bài tham khảo xe đi Đà Lạt", `${MP}xe-di-da-lat`, "secondary"],
+  sanbay: ["MerPerle, bài tham khảo sân bay Liên Khương", `${MP}san-bay-lien-khuong-di-da-lat`, "secondary"],
+  tre: ["MerPerle, bài tổng hợp chiều cao miễn vé", `${MP}bo-tui-nhung-kinh-nghiem-du-lich-da-lat-co-tre-em`, "secondary"],
+};
+
+/* Nơi xuất phát phổ biến: không mặc định mọi khách đi từ TP.HCM.
+   roadHours: thời gian chạy đường bộ cỡ chừng (giờ), dùng để gợi ý lời nhắc chặng đường chứ không áp giá đoán. */
+export const ORIGINS = {
+  hcm: { name: "TP.HCM", roadHours: 7, hasBusRef: true },
+  hn: { name: "Hà Nội", roadHours: null, preferFly: true },
+  dn: { name: "Đà Nẵng", roadHours: 12, preferFly: true },
+  nt: { name: "Nha Trang", roadHours: 3.5 },
+  ct: { name: "Cần Thơ", roadHours: 9 },
+  khac: { name: "Tỉnh, thành khác", roadHours: null },
+};
+
+/* Các mức chiều cao và nhóm tuổi trẻ em để áp đúng chính sách từng dịch vụ */
+export const CHILD_HEIGHTS = {
+  u100: { name: "Dưới 1m", cm: 95 },
+  h100_120: { name: "1m – dưới 1m2", cm: 110 },
+  h120_140: { name: "1m2 – dưới 1m4", cm: 130 },
+  o140: { name: "Từ 1m4 trở lên", cm: 145 },
+};
+export const CHILD_AGES = {
+  u2: { name: "Dưới 2 tuổi", slow: 15, seatOwn: false },
+  a2_5: { name: "2 – 5 tuổi", slow: 10, seatOwn: true },
+  a6_11: { name: "6 – 11 tuổi", slow: 0, seatOwn: true },
 };
 
 /* Đi ngày nào. jam: phần kẹt xe [ít, nhiều] cộng vào mỗi chặng; bus: xe đêm tới nơi cỡ mấy giờ; day: xe sáng và xe nhà tới nơi cỡ mấy giờ (phút).
-   Chưa có nơi nào đo kẹt xe hay xếp hàng ở Đà Lạt, nên jam ở đây và wait ở PLACES là ước tính. Đi thực tế thấy khác thì sửa. */
+   Chưa có nơi nào đo kẹt xe hay xếp hàng ở Đà Lạt, nên jam ở đây và wait ở PLACES là ước tính của Dạo Việt. */
 export const WHEN = {
-  thuong: { name: "Ngày thường", line: "Đường thoáng, ít xếp hàng", jam: [0, .3], bus: "5–7 giờ", late: 0, day: 13 * 60 + 30 },
-  cuoi: { name: "Cuối tuần", line: "Đông, chờ cáp treo lâu", jam: [.2, .8], bus: "5–7 giờ", late: 15, day: 14 * 60 + 30 },
-  le: { name: "Lễ, Tết", line: "Kẹt xe, việc gì cũng chậm", jam: [.5, 1.6], bus: "5–9 giờ", late: 30, day: 16 * 60 },
+  thuong: { name: "Ngày thường", line: "Đường thoáng, ít xếp hàng", jam: [0, 0.3], bus: "5–7 giờ", late: 0, day: 13 * 60 + 30 },
+  cuoi: { name: "Cuối tuần", line: "Đông, chờ cáp treo lâu", jam: [0.2, 0.8], bus: "5–7 giờ", late: 15, day: 14 * 60 + 30 },
+  le: { name: "Lễ, Tết", line: "Kẹt xe, việc gì cũng chậm", jam: [0.5, 1.6], bus: "5–9 giờ", late: 30, day: 16 * 60 },
 };
 
 /* Ngày nghỉ lễ, để chọn ngày đi là trang biết ngày thường hay ngày lễ. Mỗi năm thêm lịch mới vào đây.
@@ -49,67 +74,136 @@ export const HOLIDAYS = [
 /* Đi kiểu nào: thư thả thì ở mỗi nơi lâu nhất và mỗi buổi chừa nửa tiếng nghỉ, đi nhiều thì ghé nhanh nhất */
 export const PACES = {
   cham: { name: "Thư thả", line: "Ở lâu, có lúc ngồi nghỉ", rest: 30 },
-  vua: { name: "Vừa phải", line: "Không vội, không trống", rest: 0 },
-  nhieu: { name: "Đi nhiều nơi", line: "Ghé nhanh, kín ngày", rest: 0 },
+  vua: { name: "Cân bằng", line: "Không vội, không trống", rest: 0 },
+  nhieu: { name: "Khám phá nhiều", line: "Ghé nhanh, kín ngày", rest: 0 },
 };
 
-/** Khu chợ và hồ Xuân Hương, nơi tính đường đi và về */
+/** Khu chợ và hồ Xuân Hương, điểm mốc mặc định ở trung tâm Đà Lạt */
 export const BASE = [11.9404, 108.4380];
+
+/* Khu vực lưu trú tại Đà Lạt để tính khoảng cách di chuyển sát thực tế hơn */
+export const STAY_AREAS = {
+  "trung-tam": { name: "Trung tâm / Hồ Xuân Hương", at: BASE },
+  "tuyen-lam": { name: "Khu Hồ Tuyền Lâm", at: [11.8940, 108.4310] },
+  "trai-mat": { name: "Trại Mát / hướng Cầu Đất", at: [11.9430, 108.4980] },
+  "bac": { name: "Hướng Thung lũng Tình Yêu / Langbiang", at: [11.9780, 108.4480] },
+};
 
 const H = (h, m = 0) => h * 60 + m;
 const ALL_DAY = [[H(5), H(22)]];
 
+/* Chính sách chiều cao theo từng điểm (tham khảo bảng chiều cao miễn vé và trang bán vé Dalattourist/MerPerle).
+   freeUnder: dưới mức cm này miễn vé; kidUnder: dưới mức cm này tính giá trẻ em; null = chưa xác minh ngưỡng. */
+const KID_120 = { freeUnder: 100, kidUnder: 120, note: "dưới 1m miễn vé, 1m–dưới 1m2 giá trẻ em, từ 1m2 giá người lớn" };
+const KID_140 = { freeUnder: 100, kidUnder: 140, note: "dưới 1m miễn vé, 1m–dưới 1m4 giá trẻ em, từ 1m4 giá người lớn" };
+const KID_GA = { freeUnder: 120, kidUnder: 120, note: "trẻ dưới 1m2 miễn vé vào ga" };
+const KID_UNKNOWN = { freeUnder: null, kidUnder: null, note: "chưa xác minh giá trẻ em, tạm tính như người lớn" };
+
 /* Vé một người: adult và kid là số tiền, hoặc [thấp, cao]. free: không bán vé. Không có adult lẫn free nghĩa là chưa rõ giá.
-   le: giá khác trong ngày lễ. go: ở chơi [nhanh, thong thả] mấy phút. wait: xếp hàng nhiều nhất mấy phút vào [ngày thường, cuối tuần, lễ]. */
+   le: giá khác trong ngày lễ. go: ở chơi [nhanh, thong thả] mấy phút. wait: xếp hàng nhiều nhất mấy phút vào [ngày thường, cuối tuần, lễ].
+   sector: hướng địa lý (center/south/north/east) để gom điểm cùng tuyến, hạn chế đi vòng. */
 export const PLACES = {
-  xuanhuong: { free: true, open: ALL_DAY, go: [45, 90] },
-  lamvien: { free: true, open: ALL_DAY, go: [30, 45] },
-  nhathotho: { free: true, open: [[H(6), H(18)]], go: [20, 40] },
-  "cap-treo-da-lat": { adult: 150000, kid: 120000, src: "cap", how: "vé khứ hồi", open: [[H(7, 30), H(12)], [H(13), H(16, 45)]], weekend: [[H(7, 30), H(16, 45)]], go: [40, 60], wait: [5, 25, 60] },
-  truclam: { free: true, open: [[H(7), H(17)]], go: [60, 90] },
-  langbiang: { adult: 50000, kid: 25000, src: "ve", open: [[H(7, 30), H(17)]], early: true, go: [60, 120], wait: [0, 10, 20] },
-  linhphuoc: { free: true, open: [[H(7), H(17)]], go: [60, 90], wait: [0, 0, 15] },
-  chodem: { free: true, night: true, go: [60, 120] },
-  datanla: { adult: 80000, kid: 50000, src: "ve", how: "thác 1", open: [[H(7, 30), H(16, 30)]], go: [60, 90], wait: [0, 10, 20] },
-  vuonhoa: { adult: 100000, kid: 50000, src: "hoa", open: [[H(6, 30), H(18)]], go: [60, 90], wait: [0, 10, 20] },
-  dinh: { adult: 60000, kid: 40000, src: "dinh", open: [[H(7), H(17, 30)]], go: [60, 90], wait: [0, 10, 20] },
-  thunglungtinhyeu: { adult: 250000, kid: [125000, 150000], le: { adult: 270000 }, src: "tlty", how: "gồm xe điện, đạp vịt", open: [[H(7), H(17)]], go: [150, 240], wait: [0, 10, 25] },
-  tuyenlam: { free: true, open: [[H(6), H(17, 30)]], go: [60, 120] },
-  ga: { adult: 50000, kid: 0, src: "ga", how: "vào ga, chưa gồm vé tàu", open: [[H(7), H(17)]], go: [30, 60], wait: [0, 10, 20] },
-  caudat: { free: true, open: [[H(7, 30), H(17)]], early: true, go: [60, 120] },
-  domainemarie: { free: true, open: [[H(7), H(17, 30)]], go: [20, 40] },
-  "thac-prenn": { adult: 220000, kid: null, le: { adult: 255000 }, src: "prenn", open: [[H(7, 30), H(17)]], go: [120, 180], wait: [0, 10, 25] },
-  "ca-phe-tung": { free: true, how: "chỉ trả tiền nước", open: [[H(7), H(21, 30)]], go: [30, 60], wait: [0, 10, 20] },
-  "ho-than-tho": { open: [[H(8), H(17)]], go: [45, 75] },
-  "chua-linh-son": { free: true, open: [[H(6), H(18)]], go: [20, 40] },
-  "bao-tang-lam-dong": { open: [[H(7, 30), H(11, 30)], [H(13, 30), H(17)]], go: [45, 75] },
-  "thung-lung-vang": { open: [[H(7), H(16, 30)]], go: [120, 180] },
-  "bao-tang-tra-long-dinh": { open: [[H(8), H(16, 30)]], go: [45, 75] },
+  xuanhuong: { free: true, open: ALL_DAY, go: [45, 90], sector: "center" },
+  lamvien: { free: true, open: ALL_DAY, go: [30, 45], sector: "center" },
+  nhathotho: { free: true, open: [[H(6), H(18)]], go: [20, 40], sector: "center" },
+  "cap-treo-da-lat": { adult: 150000, kid: 120000, kidRule: KID_120, src: "cap", how: "vé khứ hồi", open: [[H(7, 30), H(12)], [H(13), H(16, 45)]], weekend: [[H(7, 30), H(16, 45)]], go: [40, 60], wait: [5, 25, 60], sector: "south" },
+  truclam: { free: true, open: [[H(7), H(17)]], go: [60, 90], sector: "south" },
+  langbiang: { adult: 50000, kid: 25000, kidRule: KID_120, src: "ve", open: [[H(7, 30), H(17)]], early: true, go: [60, 120], wait: [0, 10, 20], sector: "north" },
+  linhphuoc: { free: true, open: [[H(7), H(17)]], go: [60, 90], wait: [0, 0, 15], sector: "east" },
+  chodem: { free: true, night: true, go: [60, 120], sector: "center" },
+  datanla: { adult: 80000, kid: 50000, kidRule: KID_120, src: "ve", how: "thác 1", open: [[H(7, 30), H(16, 30)]], go: [60, 90], wait: [0, 10, 20], sector: "south" },
+  vuonhoa: { adult: 100000, kid: 50000, kidRule: KID_120, src: "hoa", open: [[H(6, 30), H(18)]], go: [60, 90], wait: [0, 10, 20], sector: "center" },
+  dinh: { adult: 60000, kid: 40000, kidRule: KID_120, src: "dinh", open: [[H(7), H(17, 30)]], go: [60, 90], wait: [0, 10, 20], sector: "center" },
+  thunglungtinhyeu: { adult: 250000, kid: [125000, 150000], kidRule: KID_140, le: { adult: 270000 }, src: "tlty", how: "gồm xe điện, đạp vịt", open: [[H(7), H(17)]], go: [150, 240], wait: [0, 10, 25], sector: "north" },
+  tuyenlam: { free: true, open: [[H(6), H(17, 30)]], go: [60, 120], sector: "south" },
+  ga: { adult: 50000, kid: 0, kidRule: KID_GA, src: "ga", how: "vào ga, chưa gồm vé tàu", open: [[H(7), H(17)]], go: [30, 60], wait: [0, 10, 20], sector: "center" },
+  caudat: { free: true, open: [[H(7, 30), H(17)]], early: true, go: [60, 120], sector: "east" },
+  domainemarie: { free: true, open: [[H(7), H(17, 30)]], go: [20, 40], sector: "center" },
+  "thac-prenn": { adult: 220000, kid: null, kidRule: KID_UNKNOWN, le: { adult: 255000 }, src: "prenn", open: [[H(7, 30), H(17)]], go: [120, 180], wait: [0, 10, 25], sector: "south" },
+  "ca-phe-tung": { free: true, how: "chỉ trả tiền nước", open: [[H(7), H(21, 30)]], go: [30, 60], wait: [0, 10, 20], sector: "center" },
+  "ho-than-tho": { open: [[H(8), H(17)]], go: [45, 75], sector: "east" },
+  "chua-linh-son": { free: true, open: [[H(6), H(18)]], go: [20, 40], sector: "center" },
+  "bao-tang-lam-dong": { open: [[H(7, 30), H(11, 30)], [H(13, 30), H(17)]], go: [45, 75], sector: "center" },
+  "thung-lung-vang": { open: [[H(7), H(16, 30)]], go: [120, 180], sector: "north" },
+  "bao-tang-tra-long-dinh": { open: [[H(8), H(16, 30)]], go: [45, 75], sector: "east" },
 };
 
 /* Chơi thêm ở nơi đã chọn, go và wait thay cho số của nơi đó */
 export const EXTRAS = {
-  radar: { at: "langbiang", name: "Xe lên đỉnh Radar", note: "ghép đủ 6 khách mới chạy", adult: 120000, kid: 120000, src: "ve", go: [120, 180], wait: [15, 25, 60] },
-  truot: { at: "datanla", name: "Xe trượt máng thác 1", note: "khứ hồi", adult: 130000, kid: 90000, src: "datanla", go: [90, 120], wait: [5, 20, 45] },
+  radar: {
+    at: "langbiang", name: "Xe lên đỉnh Radar", note: "ghép đủ 6 khách mới chạy",
+    adult: 120000, kid: 120000,
+    kidRule: { freeUnder: null, kidUnder: null, note: "tính theo chỗ ngồi xe Jeep (hỏi trực tiếp nếu bé nhỏ ngồi chung)" },
+    src: "ve", go: [120, 180], wait: [15, 25, 60],
+  },
+  truot: {
+    at: "datanla", name: "Xe trượt máng thác 1", note: "khứ hồi",
+    adult: 130000, kid: 90000,
+    kidRule: KID_120,
+    src: "datanla", go: [90, 120], wait: [5, 20, 45],
+  },
 };
 
-/* Chỗ ngủ. rooms: [tên phòng, mấy khách, giá một đêm]. inAt, outAt: giờ nhận, trả phòng (phút).
-   early: phụ thu khi vào phòng lúc 6 giờ sáng, tính theo phần tiền phòng; null là khách sạn không công bố. */
+/* Phân loại lưu trú */
+export const STAY_TYPES = {
+  all: "Tất cả",
+  khachsan: "Khách sạn",
+  homestay: "Homestay",
+  villa: "Villa",
+  resort: "Resort",
+};
+
+/* Chỗ ngủ. rooms: [tên phòng, mấy khách, giá một đêm] (null nếu chưa công bố giá cố định để tránh bịa giá).
+   inAt, outAt: giờ nhận, trả phòng (phút). early: phụ thu khi vào phòng lúc 6 giờ sáng, tính theo phần tiền phòng; null là không công bố.
+   sourceType: "recommended" (Dạo Việt đề xuất có bảng giá công bố) | "category" (nhóm loại hình cần nhập giá thực tế). */
 export const STAYS = {
   larita: {
-    name: "LaRita Dalat", where: "Sát hồ Xuân Hương, cách chợ 1 km", src: "larita", rule: "laritaRule",
+    name: "LaRita Dalat", type: "khachsan", sourceType: "recommended", area: "trung-tam",
+    where: "Sát hồ Xuân Hương, cách chợ 1 km", src: "larita", rule: "laritaRule",
     rooms: [["phòng áp mái", 2, 600000], ["phòng ba người", 3, 850000], ["phòng gia đình", 4, 1150000]],
-    inAt: H(13), outAt: H(11), early: .5, bag: "Nhận giữ đồ từ 7:00",
+    inAt: H(13), outAt: H(11), early: 0.5, bag: "Nhận giữ đồ từ 7:00",
+    kidPolicy: "Hỏi trực tiếp lễ tân về phụ thu trẻ em theo độ tuổi.",
   },
   pine: {
-    name: "Pine Hill, có cửa sổ", where: "Gần trung tâm", src: "pine",
+    name: "Pine Hill, có cửa sổ", type: "khachsan", sourceType: "recommended", area: "trung-tam",
+    where: "Gần trung tâm", src: "pine",
     rooms: [["phòng đôi", 2, 600000], ["phòng gia đình", 4, 990000]],
     inAt: H(14), outAt: H(12), early: null, ask: "0981 393 039",
+    kidPolicy: "Hỏi trực tiếp số 0981 393 039 về phụ thu trẻ em.",
   },
   pine0: {
-    name: "Pine Hill, không cửa sổ", where: "Cùng khách sạn, phòng rẻ hơn", src: "pine",
+    name: "Pine Hill, không cửa sổ", type: "khachsan", sourceType: "recommended", area: "trung-tam",
+    where: "Cùng khách sạn, phòng rẻ hơn", src: "pine",
     rooms: [["phòng đôi", 2, 500000], ["phòng gia đình", 4, 900000]],
     inAt: H(14), outAt: H(12), early: null, ask: "0981 393 039",
+    kidPolicy: "Hỏi trực tiếp số 0981 393 039 về phụ thu trẻ em.",
+  },
+  homestay: {
+    name: "Homestay Đà Lạt (tự chọn giá)", type: "homestay", sourceType: "category", area: "trung-tam",
+    where: "Không gian ấm cúng, thường ở dốc phố hoặc ven đồi",
+    rooms: null, unitCap: 2, unitName: "phòng homestay",
+    inAt: H(14), outAt: H(12), early: null,
+    bag: "Đa số homestay giữ đồ được, nhắn chủ nhà trước",
+    kidPolicy: "Chính sách trẻ em tùy từng homestay, cần hỏi trực tiếp.",
+    priceNote: "Giá homestay biến động theo ngày; nhập giá bạn hỏi được ở dưới.",
+  },
+  villa: {
+    name: "Villa nguyên căn (tự chọn giá)", type: "villa", sourceType: "category", area: "bac",
+    where: "Phù hợp gia đình, nhóm đông muốn không gian riêng và sân BBQ",
+    rooms: null, unitCap: 8, unitName: "căn villa",
+    inAt: H(14), outAt: H(12), early: null,
+    bag: "Cần hẹn trước giờ gửi đồ với quản gia",
+    kidPolicy: "Thường tính theo sức chứa cả căn và phụ thu vượt người.",
+    priceNote: "Giá villa tùy số phòng ngủ và cuối tuần; nhập giá cả căn một đêm.",
+  },
+  resort: {
+    name: "Resort nghỉ dưỡng (tự chọn giá)", type: "resort", sourceType: "category", area: "tuyen-lam",
+    where: "Khu Hồ Tuyền Lâm yên tĩnh, nhiều cây xanh, cách chợ ~6–8 km",
+    rooms: null, unitCap: 2, unitName: "phòng resort",
+    inAt: H(14), outAt: H(12), early: null,
+    bag: "Lễ tân 24/7 thường nhận giữ hành lý trước giờ nhận phòng",
+    kidPolicy: "Resort thường tính phụ thu ăn sáng cho trẻ từ 6 tuổi, hỏi trực tiếp khi đặt.",
+    priceNote: "Giá resort thay đổi theo hạng phòng và mùa; nhập giá tổng một đêm.",
   },
 };
 
@@ -117,20 +211,25 @@ export const STAYS = {
 export const BUS = { price: 320000, src: "futa", usual: [200000, 550000], usualSrc: "xekhach" };
 /* Xe buýt sân bay Liên Khương về phố, một người một lượt */
 export const AIRPORT = { price: 50000, src: "sanbay" };
+/* Khoảng đệm ước tính khi đi máy bay qua sân bay Liên Khương (28 km):
+   landToCityMin: ~30 phút nhận hành lý + 45–60 phút đi xe về trung tâm.
+   cityToFlightMin: ~45–60 phút ra sân bay + 75–90 phút làm thủ tục, ký gửi và an ninh trước giờ cất cánh. */
+export const FLIGHT_BUFFERS = { landToCityMin: 90, cityToFlightMin: 135, holidayAddMin: 15 };
 /* Đi lại trong phố, giá một ngày. le: ngày lễ nhân thêm [ít, nhiều] */
 export const RIDES = {
   may: { name: "Thuê xe máy", unit: "xe máy", seats: 2, day: [120000, 150000], le: [1.3, 1.5], src: "xe", need: "phải có bằng lái" },
   oto: { name: "Ô tô có tài xế" },
   khong: { name: "Taxi, hoặc có xe sẵn", line: "Không tính tiền thuê xe" },
 };
-/* Ô tô theo số chỗ, đã trừ ghế tài xế. day để null là chưa có giá chắc chắn, khách tự nhập. */
+/* Ô tô có tài xế: phân biệt rõ tổng số ghế (totalSeats) và số hành khách tối đa sau khi trừ 1 ghế tài xế (passengers / seats).
+   day để null là chưa có giá tham khảo chắc chắn, khách tự nhập. */
 export const CARS = {
-  4: { seats: 4, day: [500000, 850000], src: "tlty" },
-  7: { seats: 6, day: null },
-  16: { seats: 15, day: null },
+  4: { totalSeats: 4, passengers: 3, seats: 3, day: [500000, 850000], src: "tlty" },
+  7: { totalSeats: 7, passengers: 6, seats: 6, day: null },
+  16: { totalSeats: 16, passengers: 15, seats: 15, day: null },
 };
 
-/* Bữa ăn: part là bữa nào (chuyến không có bữa đó thì không tính). per: mấy người một phần. */
+/* Bữa ăn mẫu Đà Lạt có nguồn giá: part là bữa nào (chuyến nhiều ngày xoay vòng hợp lý). per: mấy người một phần. */
 export const FOODS = [
   { name: "Bánh mì xíu mại", meal: "sáng ngày 1", part: "sang1", price: [15000, 40000], src: "mon" },
   { name: "Bánh ướt lòng gà", meal: "trưa ngày 1", part: "trua1", price: [35000, 35000], src: "mon" },
@@ -141,4 +240,74 @@ export const FOODS = [
   { name: "Nem nướng", meal: "trưa ngày 2", part: "trua2", price: [45000, 45000], src: "mon" },
   { name: "Bún hoặc cơm trong chợ", meal: "tối ngày 2", part: "toi2", price: [35000, 60000], src: "cho" },
 ];
+/* Bữa ăn bổ sung khi chuyến đi từ 3 ngày trở lên (tái dùng cùng bảng giá đã có nguồn, không bịa giá mới) */
+export const EXTRA_DAY_MEALS = {
+  sang: { name: "Bánh căn hoặc bánh mì xíu mại", price: [15000, 40000], src: "mon" },
+  trua: { name: "Bánh ướt lòng gà hoặc nem nướng", price: [35000, 45000], src: "mon" },
+  toi: { name: "Bún, cơm hoặc lẩu tối", price: [35000, 60000], src: "cho" },
+};
 export const PARKING = { price: [10000, 20000], src: "cho" };
+
+/* Gói gợi ý điểm đến theo sở thích, ngân sách và đối tượng khách */
+export const PRESETS = {
+  tieuchuan: {
+    name: "Cân bằng lần đầu",
+    desc: "Điểm tiêu biểu, dễ đi",
+    ids: ["xuanhuong", "lamvien", "nhathotho", "cap-treo-da-lat", "truclam", "chodem", "langbiang", "linhphuoc"],
+  },
+  tietkiem: {
+    name: "Tiết kiệm (ưu tiên miễn phí)",
+    desc: "Toàn bộ miễn phí vé vào cổng",
+    ids: ["xuanhuong", "lamvien", "nhathotho", "truclam", "tuyenlam", "linhphuoc", "caudat", "domainemarie", "chodem"],
+  },
+  giadinh: {
+    name: "Gia đình có trẻ em",
+    desc: "Đi gần, nhẹ nhàng, không dốc gắt",
+    ids: ["xuanhuong", "lamvien", "vuonhoa", "ga", "cap-treo-da-lat", "truclam", "thunglungtinhyeu", "chodem"],
+  },
+  thiennhien: {
+    name: "Cảnh đẹp & thiên nhiên",
+    desc: "Đồi chè, hồ, thác và núi cao",
+    ids: ["caudat", "linhphuoc", "tuyenlam", "datanla", "langbiang", "xuanhuong", "chodem"],
+  },
+  vanhoa: {
+    name: "Kiến trúc & hoài cổ",
+    desc: "Ga cổ, dinh thự, nhà thờ, cà phê xưa",
+    ids: ["ga", "dinh", "nhathotho", "domainemarie", "bao-tang-lam-dong", "ca-phe-tung", "xuanhuong", "chodem"],
+  },
+};
+
+/** Cấu hình đầy đủ cho điểm đến Đà Lạt — mẫu chuẩn để nhân rộng cho các vùng khác */
+export const DALAT_CONFIG = {
+  regionId: "da-lat",
+  name: "Đà Lạt",
+  airportName: "Liên Khương",
+  airportDistKm: 28,
+  checked: CHECKED,
+  base: BASE,
+  pairIds: ["cap-treo-da-lat", "truclam"],
+  pairRideMin: 25,
+  nightId: "chodem",
+  defaultPlaces: PRESETS.tieuchuan.ids,
+  defaultExtras: ["radar"],
+  defaultStay: "larita",
+  origins: ORIGINS,
+  when: WHEN,
+  holidays: HOLIDAYS,
+  paces: PACES,
+  stayAreas: STAY_AREAS,
+  stayTypes: STAY_TYPES,
+  stays: STAYS,
+  places: PLACES,
+  extras: EXTRAS,
+  bus: BUS,
+  airport: AIRPORT,
+  flightBuffers: FLIGHT_BUFFERS,
+  rides: RIDES,
+  cars: CARS,
+  foods: FOODS,
+  extraDayMeals: EXTRA_DAY_MEALS,
+  parking: PARKING,
+  presets: PRESETS,
+  src: SRC,
+};
