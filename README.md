@@ -4,6 +4,7 @@ Website khám phá du lịch Việt Nam kết hợp trải nghiệm thị giác 
 
 - **Website công khai:** https://hoangminh206bh-lab.github.io/DaoViet/
 - **Tác giả:** Hoàng Văn Minh
+- **Kế hoạch, cách tính, bảng việc:** nhánh [`bao-cao`](https://github.com/hoangminh206bh-lab/DaoViet/tree/bao-cao), đọc `KE-HOACH.md` trước khi nhận việc
 
 ## Quy mô dữ liệu & tính xác thực
 

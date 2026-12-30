@@ -4,7 +4,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -27,12 +27,12 @@ globalThis.fetch = async (url) => {
   return { ok: true, status: 200, json: async () => JSON.parse(text), text: async () => text };
 };
 
-const { loadCoreData } = await import(path.join(REPO, "js/app/data.js"));
+const { loadCoreData } = await import(pathToFileURL(path.join(REPO, "js/app/data.js")).href);
 await loadCoreData();
 
-const gia = await import(path.join(REPO, "js/app/gia-da-lat.js"));
-const tc = await import(path.join(REPO, "js/app/tinh-chuyen.js"));
-const hs = await import(path.join(REPO, "js/app/ho-so-booking.js"));
+const gia = await import(pathToFileURL(path.join(REPO, "js/app/gia-da-lat.js")).href);
+const tc = await import(pathToFileURL(path.join(REPO, "js/app/tinh-chuyen.js")).href);
+const hs = await import(pathToFileURL(path.join(REPO, "js/app/ho-so-booking.js")).href);
 
 let passed = 0;
 let failed = 0;

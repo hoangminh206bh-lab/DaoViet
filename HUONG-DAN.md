@@ -65,7 +65,7 @@ Thời gian đi chơi cũng sửa ở tệp này:
 - `HOLIDAYS`: các đợt nghỉ lễ, để khách chọn ngày là trang biết ngày lễ. **Mỗi năm phải thêm lịch mới**, đang có năm 2027.
 - `PACES`: ba nhịp đi. `rest: 30` là mỗi buổi chừa thêm 30 phút nghỉ.
 
-`wait` và `jam` là ước tính, đi thực tế thấy khác thì sửa số ở đây. Cách cộng tiền, sửa từng dòng/mục và chia buổi nằm ở `js/app/tinh-chuyen.js`, cách xếp nơi vào từng buổi nằm ở `js/app/xep-ngay.js`, hồ sơ chuyến đi và lưu bản nháp cục bộ nằm ở `js/app/ho-so-booking.js`. Sau khi sửa giá hay thuật toán, chạy `node scripts/test-booking-planner.mjs` để kiểm tra.
+`wait` và `jam` là ước tính, đi thực tế thấy khác thì sửa số ở đây. Cách cộng tiền, sửa từng dòng/mục và chia buổi nằm ở `js/app/tinh-chuyen.js`, cách xếp nơi vào từng buổi nằm ở `js/app/xep-ngay.js`, hồ sơ chuyến đi và lưu bản nháp cục bộ nằm ở `js/app/ho-so-booking.js`. Sau khi sửa giá hay thuật toán, chạy `node scripts/test-booking-planner.mjs` để kiểm tra. Muốn biết lần sửa làm đổi những chuyến nào thì chạy `node scripts/so-ket-qua.mjs --ghi` trước khi sửa, sửa xong chạy lại không có `--ghi`.
 
 ## 4. Đổi ảnh
 
@@ -355,4 +355,5 @@ Thường mất vài ngày tới vài tuần mới thấy trên Google, và khô
 | Chính sách bảo mật | `js/app/policy.js` |
 | Đổi địa chỉ web khi có tên miền | `scripts/doi-ten-mien.mjs`, cách làm ở phần 10 |
 | Việc còn dở, rủi ro | `VIEC-CON-LAI.md` |
-| Bảng việc và báo cáo của các AI | nhánh [`bao-cao`](https://github.com/hoangminh206bh-lab/DaoViet/tree/bao-cao), đẩy lên đó không làm web đăng lại |
+| Kế hoạch, cách tính, bảng việc và báo cáo | nhánh [`bao-cao`](https://github.com/hoangminh206bh-lab/DaoViet/tree/bao-cao): đọc `KE-HOACH.md` trước khi nhận việc. Đẩy lên đó không làm web đăng lại |
+| So kết quả trang Đà Lạt trước và sau khi sửa | `scripts/so-ket-qua.mjs` |
