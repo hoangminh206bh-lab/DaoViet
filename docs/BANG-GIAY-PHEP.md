@@ -5,16 +5,16 @@ Tệp này do `scripts/bang-giay-phep.mjs` tạo ra từ `data/credits.json`. Đ
 
 ## Tóm tắt
 
-- Ảnh địa danh đang dùng: **365** ảnh, ảnh nào cũng có tác giả, trang nguồn và tên giấy phép.
+- Ảnh địa danh đang dùng: **368** ảnh, ảnh nào cũng có tác giả, trang nguồn và tên giấy phép.
 - Ảnh có giấy phép cấm dùng thương mại (NC) hoặc cấm sửa (ND): **0**.
 - Video và nhạc trên web: **không có**.
-- Ảnh cần tự xem lại trước khi nộp đơn: **55** (cột "Cần xem").
+- Ảnh cần tự xem lại trước khi nộp đơn: **57** (cột "Cần xem").
 - Ảnh chưa có link giấy phép riêng: **8** (`h/lang-chai-ham-ninh.webp`, `h/mieu-ba-phi-yen.webp`, `h/ho-dau-tieng.webp`, `h/vien-hai-duong-hoc.webp`, `g/phja-oac-2.webp`, `g/vuon-quoc-gia-bach-ma-1.webp`, `h/lang-thoai-ngoc-hau.webp`, `h/nha-co-binh-thuy.webp`). Trang nguồn ghi là phạm vi công cộng.
 
 | Giấy phép | Số ảnh | Dùng thương mại |
 |---|---:|---|
-| CC BY-SA | 154 | Được, như CC BY, bản ảnh đã sửa giữ cùng giấy phép |
-| CC BY | 93 | Được, phải ghi tên tác giả, giấy phép và phần đã sửa |
+| CC BY-SA | 155 | Được, như CC BY, bản ảnh đã sửa giữ cùng giấy phép |
+| CC BY | 95 | Được, phải ghi tên tác giả, giấy phép và phần đã sửa |
 | CC0 | 26 | Được, không bắt buộc ghi công |
 | Phạm vi công cộng | 25 | Được |
 | Pexels | 57 | Được, không bán lại nguyên ảnh |
@@ -26,9 +26,9 @@ Giấy phép ở trên là của **người chụp ảnh**. Công trình, tượ
 Theo trang tổng hợp của Wikimedia Commons về Việt Nam, từ 1/1/2023 ảnh chụp công trình kiến trúc, tác phẩm mỹ thuật ở nơi công cộng chỉ được dùng không cần xin phép khi **không nhằm mục đích thương mại**
 ([nguồn](https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/Vietnam), xem ngày 29/12/2026).
 Chưa rõ quy định này áp dụng tới đâu cho một trang giới thiệu du lịch có liên kết tiếp thị, nên ảnh vẫn để nguyên và được đánh dấu để Minh quyết.
-Trong 55 ảnh đó, 9 ảnh có sẵn ảnh khác của cùng nơi để thay, còn lại phải tìm ảnh mới (phong cảnh rộng, không lấy cận công trình) trên Wikimedia Commons, Pexels hoặc Unsplash.
+Trong 57 ảnh đó, 9 ảnh có sẵn ảnh khác của cùng nơi để thay, còn lại phải tìm ảnh mới (phong cảnh rộng, không lấy cận công trình) trên Wikimedia Commons, Pexels hoặc Unsplash.
 
-- **Chụp cận công trình hoặc tượng thời nay**: 46 ảnh
+- **Chụp cận công trình hoặc tượng thời nay**: 48 ảnh
 - **Thấy rõ mặt người**: 7 ảnh
 - **Có dấu tên người chụp trên ảnh**: 1 ảnh
 - **Ảnh minh hoạ, không chụp đúng địa danh**: 1 ảnh
@@ -137,6 +137,7 @@ Cột cuối: ảnh khác của cùng nơi đó đang có sẵn trên web và kh
 | `g/linhphuoc-1.webp` | Chùa Linh Phước | Diane Selwyn | [Public Domain](https://commons.wikimedia.org/wiki/Template:PD-self) | [mở](https://commons.wikimedia.org/wiki/File:Linh_Phuoc_Pagoda_01.jpg) | Chụp cận công trình hoặc tượng thời nay | chưa có |
 | `g/nhathotho-1.webp` | Nhà thờ Chính tòa Đà Lạt | qiv | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [mở](https://commons.wikimedia.org/wiki/File:Cathedral_of_Da_Lat.jpg) |  |  |
 | `g/thac-pongour-1.webp` | Thác Pongour | Rick McCharles | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [mở](https://www.flickr.com/photos/rickmccharles/54862555440/) |  |  |
+| `g/thien-vien-van-hanh-1.webp` | Thiền viện Vạn Hạnh | Андрей Бобровский | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | [mở](https://commons.wikimedia.org/wiki/File:Vietnam_-_panoramio_%28122%29.jpg) | Chụp cận công trình hoặc tượng thời nay | chưa có |
 | `g/thunglungtinhyeu-1.webp` | Thung lũng Tình Yêu | Diane Selwyn | [Public Domain (PD-self)](https://commons.wikimedia.org/wiki/Template:PD-self) | [mở](https://commons.wikimedia.org/wiki/File:Valley_of_Love_02.jpg) |  |  |
 | `g/truclam-1.webp` | Thiền viện Trúc Lâm | Serg Alesenko | [Pexels License](https://www.pexels.com/license/) | [mở](https://www.pexels.com/photo/road-view-of-truc-lam-buddhist-monastery-in-da-lat-in-vietnam-23915215/) |  |  |
 | `g/truclam-2.webp` | Thiền viện Trúc Lâm | Phương Huy | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [mở](https://commons.wikimedia.org/wiki/File:Thi%E1%BB%81n_vi%E1%BB%87n_Tr%C3%BAc_L%C3%A2m_%28l%E1%BA%A7u_chu%C3%B4ng_nh%C3%ACn_th%E1%BA%B3ng%29_%281%29.jpg) |  |  |
@@ -166,6 +167,8 @@ Cột cuối: ảnh khác của cùng nơi đó đang có sẵn trên web và kh
 | `h/thac-bao-dai.webp` | Thác Bảo Đại | Serg Alesenko | [Pexels License](https://www.pexels.com/license/) | [mở](https://www.pexels.com/photo/waterfall-bao-dai-lam-dong-vietnam-15388103/) |  |  |
 | `h/thac-pongour.webp` | Thác Pongour | Quang Nguyen Vinh | [Pexels License](https://www.pexels.com/license/) | [mở](https://www.pexels.com/photo/waterfalls-under-blue-sky-8257846/) |  |  |
 | `h/thac-prenn.webp` | Thác Prenn | Prenn | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [mở](https://commons.wikimedia.org/wiki/File:Th%C3%A1c_Prenn%2C_062015.jpg) |  |  |
+| `h/thac-voi.webp` | Thác Voi | Tuong Lam Photos | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [mở](https://commons.wikimedia.org/wiki/File:Th%C3%A1c_Voi.jpg) |  |  |
+| `h/thien-vien-van-hanh.webp` | Thiền viện Vạn Hạnh | Андрей Бобровский | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | [mở](https://commons.wikimedia.org/wiki/File:Vietnam_-_panoramio_%28106%29.jpg) | Chụp cận công trình hoặc tượng thời nay | chưa có |
 | `h/thung-lung-vang.webp` | Thung lũng Vàng | Nhà khoa học (Wikipedia tiếng Việt) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | [mở](https://commons.wikimedia.org/wiki/File:Thung_l%C5%A9ng_v%C3%A0ng.jpg) |  |  |
 | `h/thunglungtinhyeu.webp` | Thung lũng Tình Yêu | Banhtrung1 | [Public Domain](https://commons.wikimedia.org/wiki/Template:PD-self) | [mở](https://commons.wikimedia.org/wiki/File:Thung_l%C5%A9ng_t%C3%ACnh_y%C3%AAu.JPG) |  |  |
 | `h/truclam.webp` | Thiền viện Trúc Lâm | Phương Huy | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [mở](https://commons.wikimedia.org/wiki/File:Thi%E1%BB%81n_vi%E1%BB%87n_Tr%C3%BAc_L%C3%A2m_%28ch%C3%A1nh_%C4%91i%E1%BB%87n_m%E1%BA%B7t_ngo%C3%A0i%29_%281%29.jpg) | Chụp cận công trình hoặc tượng thời nay | `g/truclam-1.webp`, `g/truclam-2.webp`, `g/truclam-3.webp` |

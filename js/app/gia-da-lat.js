@@ -137,6 +137,7 @@ export const PLACES = {
     open: [[H(7, 30), H(17)]], weekend: [[H(7, 30), H(17, 30)]], holidayOpen: [[H(7, 30), H(17, 30)]],
     go: [60, 90], sector: "north",
   },
+  "thien-vien-van-hanh": { free: true, open: [[H(7), H(17)]], go: [40, 75], sector: "north" },
 };
 
 /* Chơi thêm ở nơi đã chọn, go và wait thay cho số của nơi đó */

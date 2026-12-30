@@ -33,7 +33,7 @@ Trang gốc ghi là phạm vi công cộng, nhưng chưa tra được đúng lo�
 
 ## Địa danh Đà Lạt còn thiếu
 
-Web có 28 nơi ở Đà Lạt, gồm cả Samten Hills, Thác Pongour và Làng Cù Lần. Ngày 30/12/2026 đã thêm Chợ Đà Lạt ban ngày và Thác Bảo Đại. So với hai tour đang bán của Hoa Dalat Travel ([nội thành](https://hoadalattravel.vn/tour-da-lat/tour-noi-thanh-da-lat/), [TP.HCM – Đà Lạt 3 ngày 2 đêm](https://hoadalattravel.vn/tour-da-lat/tour-sai-gon-da-lat-3-ngay-2-dem/), xem ngày 30/12/2026), web có 13 trong 19 điểm.
+Web có 30 nơi ở Đà Lạt, gồm cả Samten Hills, Thác Pongour, Làng Cù Lần, Thác Voi (kèm chùa Linh Ẩn) và Thiền viện Vạn Hạnh. Ngày 30/12/2026 đã thêm Chợ Đà Lạt ban ngày và Thác Bảo Đại. So với hai tour đang bán của Hoa Dalat Travel ([nội thành](https://hoadalattravel.vn/tour-da-lat/tour-noi-thanh-da-lat/), [TP.HCM – Đà Lạt 3 ngày 2 đêm](https://hoadalattravel.vn/tour-da-lat/tour-sai-gon-da-lat-3-ngay-2-dem/), xem ngày 30/12/2026), web có 13 trong 19 điểm.
 
 Mỗi nơi dưới đây chỉ còn thiếu ảnh giấy phép mở. Có ảnh thì làm theo phần 5 trong `HUONG-DAN.md`. Toạ độ lấy từ OpenStreetMap, trừ chỗ ghi khác.
 
@@ -41,8 +41,6 @@ Antigravity đã tìm video YouTube giấy phép mở cho các nơi này ngày 3
 
 | Nơi | Toạ độ | Giá, giờ (tháng 12/2026) | Nguồn | Ảnh |
 |---|---|---|---|---|
-| Thác Voi + chùa Linh Ẩn | 11.82351, 108.33490 | 20.000đ, đóng 17:00 | [Lâm Đồng Tours](https://lamdongtours.com/dia-diem-du-lich-da-lat/thien-nhien/thac-voi-da-lat/) | Có: Commons `File:Thác Voi.jpg`, CC BY-SA 4.0, Tuong Lam Photos, 03/10/2020; máy dựng web không tải được, tải bằng máy khác |
-| Thiền viện Vạn Hạnh | 11.96400, 108.44361 | Miễn phí, khoảng 7:00–19:00 | [Hoa Dalat Travel](https://hoadalattravel.vn/dia-diem-du-lich/thien-vien-van-hanh-da-lat/) | Có: [Commons, 9 ảnh 6016 px](https://commons.wikimedia.org/wiki/Category:Van_Hanh_Zen_Monastery) tên "Vietnam - panoramio (106)…(122)", CC BY 3.0, Андрей Бобровский, 06/01/2015; chưa xem được ảnh |
 | Puppy Farm | 11.96266, 108.38907 | 120.000đ, bé 90–130 cm 70.000đ; 7:30–17:30 | [Lâm Đồng Tours](https://lamdongtours.com/dia-diem-du-lich-da-lat/check-in/nong-trai-cho-puppy-farm-da-lat/) | Chưa có |
 | Dapa Hill | chưa có | 100.000đ, xem lại | [Lâm Đồng Tours](https://lamdongtours.com/dia-diem-du-lich-da-lat/check-in/dapa-hill-da-lat/) | Chưa có |
 | Vườn cẩm tú cầu | tuỳ vườn | chưa có | [Lâm Đồng Tours](https://lamdongtours.com/dia-diem-du-lich-da-lat/thien-nhien/vuon-hoa-cam-tu-cau-da-lat/) | Chưa có ảnh toàn cảnh |
@@ -52,7 +50,7 @@ Chưa có thông tin lẫn ảnh: xưởng mứt BerryLand, ZooDoo, Mongo Land, 
 
 Crazy House (Biệt thự Hằng Nga) từng có rồi được thay bằng Thung lũng Tình Yêu, vì chưa rõ quyền đối với công trình. Muốn đưa lại thì xem kỹ chỗ này trước.
 
-Trang lập lịch có Chợ Đà Lạt và Làng Cù Lần. Thác Bảo Đại, Thác Pongour và Samten Hills ở xa nên để ngoài lịch. Chưa xác nhận giờ mở cửa Thác Pongour và giá vé trẻ em ở Làng Cù Lần.
+Trang lập lịch có Chợ Đà Lạt, Làng Cù Lần và Thiền viện Vạn Hạnh. Thác Bảo Đại, Thác Pongour, Thác Voi và Samten Hills ở xa nên để ngoài lịch. Chưa xác nhận giờ mở cửa Thác Pongour và giá vé trẻ em ở Làng Cù Lần. Giá vé Thác Voi (20.000đ) lấy từ một bài cũ, trên web ghi "Tham khảo". Thiền viện Vạn Hạnh có hai nguồn ghi giờ khác nhau: đóng 17:00 và 19:00; trang lập lịch tính tới 17:00.
 
 ## Giá chưa có hoặc chưa chắc
 
