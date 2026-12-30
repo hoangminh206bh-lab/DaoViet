@@ -9,7 +9,7 @@ Website khám phá du lịch Việt Nam kết hợp trải nghiệm thị giác 
 
 - **35 vùng đất**, **265 địa danh** trải dài Bắc – Trung – Tây – Nam.
 - **35 / 35 vùng đất (100%)** có ảnh bìa cảnh quan thật đã xác minh.
-- **265 / 265 địa danh (100%)** có ảnh WebP cục bộ tối ưu dung lượng (364 dòng ghi công tác giả, giấy phép và link nguồn gốc Wikimedia Commons, Flickr, YouTube, Pexels, Unsplash trong [`data/credits.json`](data/credits.json)); 6 điểm dùng ảnh khu vực gần đó, trang của từng điểm ghi rõ ở phần Lưu ý.
+- **265 / 265 địa danh (100%)** có ảnh WebP cục bộ tối ưu dung lượng (365 dòng ghi công tác giả, giấy phép và link nguồn gốc Wikimedia Commons, Flickr, YouTube, Pexels, Unsplash trong [`data/credits.json`](data/credits.json)); 6 điểm dùng ảnh khu vực gần đó, trang của từng điểm ghi rõ ở phần Lưu ý.
 - **264 địa danh có tọa độ** trên bản đồ tương tác Leaflet (xem xa là nền địa hình Natural Earth có sẵn trong `img/ban-do/`, phóng gần là đường phố từ OpenFreeMap; hiển thị rõ nhãn chủ quyền **Quần đảo Hoàng Sa (Việt Nam)**, **Quần đảo Trường Sa (Việt Nam)** và **Biển Đông**).
 - **5 ngôn ngữ giao diện đồng bộ:** Tiếng Việt (`vi`), English (`en`), 简体中文 (`zh-Hans`), 한국어 (`ko`), 日本語 (`ja`).
 

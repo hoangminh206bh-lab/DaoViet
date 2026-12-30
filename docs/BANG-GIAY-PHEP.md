@@ -5,7 +5,7 @@ Tệp này do `scripts/bang-giay-phep.mjs` tạo ra từ `data/credits.json`. Đ
 
 ## Tóm tắt
 
-- Ảnh địa danh đang dùng: **364** ảnh, ảnh nào cũng có tác giả, trang nguồn và tên giấy phép.
+- Ảnh địa danh đang dùng: **365** ảnh, ảnh nào cũng có tác giả, trang nguồn và tên giấy phép.
 - Ảnh có giấy phép cấm dùng thương mại (NC) hoặc cấm sửa (ND): **0**.
 - Video và nhạc trên web: **không có**.
 - Ảnh cần tự xem lại trước khi nộp đơn: **55** (cột "Cần xem").
@@ -17,7 +17,7 @@ Tệp này do `scripts/bang-giay-phep.mjs` tạo ra từ `data/credits.json`. Đ
 | CC BY | 93 | Được, phải ghi tên tác giả, giấy phép và phần đã sửa |
 | CC0 | 26 | Được, không bắt buộc ghi công |
 | Phạm vi công cộng | 25 | Được |
-| Pexels | 56 | Được, không bán lại nguyên ảnh |
+| Pexels | 57 | Được, không bán lại nguyên ảnh |
 | Unsplash | 10 | Được, không bán lại nguyên ảnh |
 
 ## Vì sao có ảnh "cần xem"
@@ -136,6 +136,7 @@ Cột cuối: ảnh khác của cùng nơi đó đang có sẵn trên web và kh
 | `g/langbiang-1.webp` | Núi Langbiang | Damian Vo | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [mở](https://commons.wikimedia.org/wiki/File:Langbiang_Mountain_%28August_6,_2018%29_%2830157439748%29.jpg) |  |  |
 | `g/linhphuoc-1.webp` | Chùa Linh Phước | Diane Selwyn | [Public Domain](https://commons.wikimedia.org/wiki/Template:PD-self) | [mở](https://commons.wikimedia.org/wiki/File:Linh_Phuoc_Pagoda_01.jpg) | Chụp cận công trình hoặc tượng thời nay | chưa có |
 | `g/nhathotho-1.webp` | Nhà thờ Chính tòa Đà Lạt | qiv | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [mở](https://commons.wikimedia.org/wiki/File:Cathedral_of_Da_Lat.jpg) |  |  |
+| `g/thac-pongour-1.webp` | Thác Pongour | Rick McCharles | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [mở](https://www.flickr.com/photos/rickmccharles/54862555440/) |  |  |
 | `g/thunglungtinhyeu-1.webp` | Thung lũng Tình Yêu | Diane Selwyn | [Public Domain (PD-self)](https://commons.wikimedia.org/wiki/Template:PD-self) | [mở](https://commons.wikimedia.org/wiki/File:Valley_of_Love_02.jpg) |  |  |
 | `g/truclam-1.webp` | Thiền viện Trúc Lâm | Serg Alesenko | [Pexels License](https://www.pexels.com/license/) | [mở](https://www.pexels.com/photo/road-view-of-truc-lam-buddhist-monastery-in-da-lat-in-vietnam-23915215/) |  |  |
 | `g/truclam-2.webp` | Thiền viện Trúc Lâm | Phương Huy | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [mở](https://commons.wikimedia.org/wiki/File:Thi%E1%BB%81n_vi%E1%BB%87n_Tr%C3%BAc_L%C3%A2m_%28l%E1%BA%A7u_chu%C3%B4ng_nh%C3%ACn_th%E1%BA%B3ng%29_%281%29.jpg) |  |  |
@@ -163,7 +164,7 @@ Cột cuối: ảnh khác của cùng nơi đó đang có sẵn trên web và kh
 | `h/nhathotho.webp` | Nhà thờ Chính tòa Đà Lạt | Quang Minh | [Pexels License](https://www.pexels.com/license/) | [mở](https://www.pexels.com/photo/cathedral-of-da-lat-diocese-11510641/) |  |  |
 | `h/samten-hills.webp` | Samten Hills Đà Lạt | Dung Lee | [Pexels License](https://www.pexels.com/license/) | [mở](https://www.pexels.com/photo/samten-hills-dalat-19953189/) | Chụp cận công trình hoặc tượng thời nay | chưa có |
 | `h/thac-bao-dai.webp` | Thác Bảo Đại | Serg Alesenko | [Pexels License](https://www.pexels.com/license/) | [mở](https://www.pexels.com/photo/waterfall-bao-dai-lam-dong-vietnam-15388103/) |  |  |
-| `h/thac-pongour.webp` | Thác Pongour | Rick McCharles | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [mở](https://www.flickr.com/photos/rickmccharles/54862555440/) |  |  |
+| `h/thac-pongour.webp` | Thác Pongour | Quang Nguyen Vinh | [Pexels License](https://www.pexels.com/license/) | [mở](https://www.pexels.com/photo/waterfalls-under-blue-sky-8257846/) |  |  |
 | `h/thac-prenn.webp` | Thác Prenn | Prenn | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [mở](https://commons.wikimedia.org/wiki/File:Th%C3%A1c_Prenn%2C_062015.jpg) |  |  |
 | `h/thung-lung-vang.webp` | Thung lũng Vàng | Nhà khoa học (Wikipedia tiếng Việt) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | [mở](https://commons.wikimedia.org/wiki/File:Thung_l%C5%A9ng_v%C3%A0ng.jpg) |  |  |
 | `h/thunglungtinhyeu.webp` | Thung lũng Tình Yêu | Banhtrung1 | [Public Domain](https://commons.wikimedia.org/wiki/Template:PD-self) | [mở](https://commons.wikimedia.org/wiki/File:Thung_l%C5%A9ng_t%C3%ACnh_y%C3%AAu.JPG) |  |  |

@@ -77,7 +77,7 @@ export const hero = (id) => asset(`h/${id}.webp`);
 export const regionHero = (r) => (r && r.hero ? hero(r.hero) : null);
 
 /* Vị trí ngang của điểm nhấn trong ảnh (0 = mép trái, 1 = mép phải), để khung hẹp trên điện thoại không cắt mất. */
-const PHOTO_FOCUS = { "samten-hills": .29, "lang-cu-lan": .6, "thac-pongour": .36, "ky-co": .74, "cho-da-lat": .47,
+const PHOTO_FOCUS = { "samten-hills": .29, "lang-cu-lan": .6, "thac-pongour": .42, "ky-co": .74, "cho-da-lat": .47,
   "ho-hoan-kiem": .47, "xuanhuong": .45, "doi-che-moc-chau-1": .7, "dong-phong-nha": .42, "chua-tran-quoc": .37, "lang-gom-thanh-ha": .6, "tam-coc-bich-dong": .58, "lamvien": .33, "ban-lac": .3, "hon-mun": .58, "chua-bai-dinh": .58, "toan-canh-phan-thiet": .46, "vuon-quoc-gia-cat-ba": .56, "thap-ba-ponagar": .62,
   "chua-thien-mu": .37, "hang-son-doong": .6, "cho-ben-thanh": .7, "bai-bien-co-thach": .7, "co-do-hoa-lu": .4, "nha-tho-nui-nha-trang": .38, "vuon-quoc-gia-con-dao": .44, "vuon-quoc-gia-cat-tien": .45, "mui-ne": .62,
   "deo-hai-van": .17, "ho-thang-hen": .57, "bao-tang-tra-long-dinh": .69,

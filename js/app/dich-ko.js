@@ -2127,6 +2127,8 @@ export default {
 "Hỏi quầy vé giờ về của chuyến xe điện cuối. Đừng bước ra những phiến đá ướt để chụp ảnh.": "매표소에서 돌아오는 마지막 전동차 시간을 확인하세요. 사진을 찍으려고 젖은 바위에 올라서지 마세요.",
 "Xe điện đi đến đâu?": "전동차는 어디까지 갈까요?",
 "Xe điện chỉ đưa khách đi một đoạn. Muốn xuống điểm ngắm thấp hơn, bạn vẫn có thể phải đi bộ.": "전동차는 일부 구간만 운행합니다. 아래쪽 전망 지점까지는 걸어 내려가야 할 수도 있습니다.",
+"Nước trắng chảy qua nhiều bậc đá đen xuống hồ, phía trên là trời xanh.": "하얀 물줄기가 여러 단의 검은 바위를 타고 못으로 흘러내리고, 위로는 파란 하늘이 보인다.",
+"Thác Pongour nhìn từ dưới chân thác.": "폭포 아래에서 바라본 퐁구르 폭포.",
 "Nước trắng xóa tràn qua nhiều bậc đá sẫm màu, bên phải là khoảng trời xanh và cây ven thác.": "짙은 바위 층마다 흰 물이 쏟아지고 오른쪽에는 파란 하늘과 나무가 보인다.",
 "Nhìn nghiêng dọc theo mặt thác Pongour, tháng 9/2018.": "옆에서 바라본 퐁구르 폭포, 2018년 9월.",
 // Làng Cù Lần = 꾸런 마을

@@ -37,13 +37,15 @@ Web có 28 nơi ở Đà Lạt, gồm cả Samten Hills, Thác Pongour và Làng
 
 Mỗi nơi dưới đây chỉ còn thiếu ảnh giấy phép mở. Có ảnh thì làm theo phần 5 trong `HUONG-DAN.md`. Toạ độ lấy từ OpenStreetMap, trừ chỗ ghi khác.
 
+Antigravity đã tìm video YouTube giấy phép mở cho các nơi này ngày 30/12/2026, nộp 9 ảnh ở nhánh `anh-da-lat-youtube`. Không dùng ảnh nào: dính logo, viền đen, có mặt trẻ em, hoặc chỉ là cận cảnh.
+
 | Nơi | Toạ độ | Giá, giờ (tháng 12/2026) | Nguồn | Ảnh |
 |---|---|---|---|---|
-| Thác Voi + chùa Linh Ẩn | 11.82351, 108.33490 | 20.000đ, đóng 17:00 | [Lâm Đồng Tours](https://lamdongtours.com/dia-diem-du-lich-da-lat/thien-nhien/thac-voi-da-lat/) | Có: Commons `File:Thác Voi.jpg`, CC BY-SA 4.0, Tuong Lam Photos, 03/10/2020; chưa tải được |
-| Thiền viện Vạn Hạnh | 11.96400, 108.44361 | Miễn phí, khoảng 7:00–19:00 | [Hoa Dalat Travel](https://hoadalattravel.vn/dia-diem-du-lich/thien-vien-van-hanh-da-lat/) | Chưa có |
+| Thác Voi + chùa Linh Ẩn | 11.82351, 108.33490 | 20.000đ, đóng 17:00 | [Lâm Đồng Tours](https://lamdongtours.com/dia-diem-du-lich-da-lat/thien-nhien/thac-voi-da-lat/) | Có: Commons `File:Thác Voi.jpg`, CC BY-SA 4.0, Tuong Lam Photos, 03/10/2020; máy dựng web không tải được, tải bằng máy khác |
+| Thiền viện Vạn Hạnh | 11.96400, 108.44361 | Miễn phí, khoảng 7:00–19:00 | [Hoa Dalat Travel](https://hoadalattravel.vn/dia-diem-du-lich/thien-vien-van-hanh-da-lat/) | Có: [Commons, 9 ảnh 6016 px](https://commons.wikimedia.org/wiki/Category:Van_Hanh_Zen_Monastery) tên "Vietnam - panoramio (106)…(122)", CC BY 3.0, Андрей Бобровский, 06/01/2015; chưa xem được ảnh |
 | Puppy Farm | 11.96266, 108.38907 | 120.000đ, bé 90–130 cm 70.000đ; 7:30–17:30 | [Lâm Đồng Tours](https://lamdongtours.com/dia-diem-du-lich-da-lat/check-in/nong-trai-cho-puppy-farm-da-lat/) | Chưa có |
 | Dapa Hill | chưa có | 100.000đ, xem lại | [Lâm Đồng Tours](https://lamdongtours.com/dia-diem-du-lich-da-lat/check-in/dapa-hill-da-lat/) | Chưa có |
-| Vườn cẩm tú cầu | tuỳ vườn | chưa có | [Lâm Đồng Tours](https://lamdongtours.com/dia-diem-du-lich-da-lat/thien-nhien/vuon-hoa-cam-tu-cau-da-lat/) | Pexels, Unsplash có thể có |
+| Vườn cẩm tú cầu | tuỳ vườn | chưa có | [Lâm Đồng Tours](https://lamdongtours.com/dia-diem-du-lich-da-lat/thien-nhien/vuon-hoa-cam-tu-cau-da-lat/) | Chưa có ảnh toàn cảnh |
 | Rừng hoa Đà Lạt | chưa có | chưa có | [Lâm Đồng Tours](https://lamdongtours.com/dia-diem-du-lich-da-lat/check-in/rung-hoa-da-lat/) | Chưa có |
 
 Chưa có thông tin lẫn ảnh: xưởng mứt BerryLand, ZooDoo, Mongo Land, Dalat Wonderland, làng hoa Vạn Thành.

@@ -2127,6 +2127,8 @@ export default {
 "Hỏi quầy vé giờ về của chuyến xe điện cuối. Đừng bước ra những phiến đá ướt để chụp ảnh.": "窓口で帰りのカートの最終時刻を確認しましょう。撮影のために濡れた岩に乗るのは避けてください。",
 "Xe điện đi đến đâu?": "電動カートでどこまで行ける？",
 "Xe điện chỉ đưa khách đi một đoạn. Muốn xuống điểm ngắm thấp hơn, bạn vẫn có thể phải đi bộ.": "電動カートが走るのは途中までです。低い位置の展望場所へは歩いて下りる場合があります。",
+"Nước trắng chảy qua nhiều bậc đá đen xuống hồ, phía trên là trời xanh.": "幾段もの黒い岩を伝って滝つぼへ流れ落ちる白い水と、その上の青空。",
+"Thác Pongour nhìn từ dưới chân thác.": "滝の下から見たポングール滝。",
 "Nước trắng xóa tràn qua nhiều bậc đá sẫm màu, bên phải là khoảng trời xanh và cây ven thác.": "黒っぽい岩の段を白い水が流れ落ち、右に青空と木々が見える。",
 "Nhìn nghiêng dọc theo mặt thác Pongour, tháng 9/2018.": "横から見たポングール滝、2018年9月。",
 // Làng Cù Lần = クーラン村

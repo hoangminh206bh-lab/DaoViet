@@ -2104,7 +2104,7 @@ export default {
 "Gần hồ Tuyền Lâm có một khu du lịch cũng mang tên Thác Bảo Đại. Khi tìm đường, xem địa chỉ có chữ Tà Hine mới đúng thác này.": "泉林湖附近有一个旅游区也叫 Thác Bảo Đại。查路线时，地址里写着 Tà Hine 的才是这座瀑布。",
 "Nhiều dòng nước trắng đổ qua vách đá xuống hồ rộng, đá phủ rêu ở phía trước": "多股白色水流越过岩壁落入宽阔水潭，前方是长满青苔的岩石",
 "Thác Bảo Đại, đầu năm 2023.": "保大瀑布，2023 年初。",
-// Samten Hills Đà Lạt = 大叻桑腾山
+// Samten Hills Đà Lạt = 大叻 Samten Hills
 "Sau lưng tượng Phật là kinh luân lớn, từng hàng chữ nổi chạy vòng quanh thân trụ.": "佛像身后，巨大的转经筒上环绕着一行行凸起的经文。",
 "Từ thôn Kambute, xe trung chuyển đưa khách lên khu văn hóa Phật giáo Kim Cương thừa. Trên đồi, kinh luân màu vàng nổi bật phía sau tượng Phật.": "从坎布特村乘接驳车可上山到金刚乘佛教文化区。佛像身后，金色的转经筒格外醒目。",
 "Đi một mình, thử đi chậm một vòng để nhìn từng dải hoa văn. Đi hai người, lùi ra xa một chút để lấy cả tượng và kinh luân vào cùng khung hình.": "独自来时可以慢慢绕一圈，细看每一层花纹。两人同行时，退后几步就能把佛像和转经筒一起拍进画面。",
@@ -2116,7 +2116,7 @@ export default {
 "Hai giờ đóng cửa": "两处闭馆时间不同",
 "Nhà trưng bày Di sản đóng lúc 18:00. Nếu đến buổi chiều, xem tranh mạn đà la ở đây trước rồi ra sân ngắm kinh luân.": "遗产展馆18:00闭馆。下午来访，可以先在馆内看曼荼罗画，再到室外看转经筒。",
 "Tượng Phật đội mão trước kinh luân màu vàng khắc nhiều hàng chữ, phía trên là trời xanh.": "蓝天下，头戴宝冠的佛像身后是刻有多行经文的金色转经筒。",
-"Đại Bảo Tháp Kinh Luân ở Samten Hills, tháng 8/2023.": "桑腾山大转经筒，2023年8月。",
+"Đại Bảo Tháp Kinh Luân ở Samten Hills, tháng 8/2023.": "Samten Hills大转经筒，2023年8月。",
 // Thác Pongour = 蓬古尔瀑布
 "Nước xòe ngang trên những bậc đá rộng, chỗ thành màn, chỗ tách ra từng sợi.": "水流沿宽阔的岩阶铺开，时而连成水帘，时而分成细丝。",
 "Ở Pongour, nước đổ từ bậc đá này xuống bậc đá khác như qua một cầu thang rộng. Người ta còn gọi nơi này là Thác Bảy Tầng.": "蓬古尔的水流沿着宽阔的岩阶逐级跌落，像流过一座巨大的楼梯。这里也叫七层瀑布。",
@@ -2127,6 +2127,8 @@ export default {
 "Hỏi quầy vé giờ về của chuyến xe điện cuối. Đừng bước ra những phiến đá ướt để chụp ảnh.": "请在售票处问清末班电瓶车的返程时间。拍照时不要踩上湿滑的岩石。",
 "Xe điện đi đến đâu?": "电瓶车能到哪里？",
 "Xe điện chỉ đưa khách đi một đoạn. Muốn xuống điểm ngắm thấp hơn, bạn vẫn có thể phải đi bộ.": "电瓶车只走其中一段。去较低的观景点可能还要步行下坡。",
+"Nước trắng chảy qua nhiều bậc đá đen xuống hồ, phía trên là trời xanh.": "白色水流越过层层黑色岩阶流入水潭，上方是蓝天。",
+"Thác Pongour nhìn từ dưới chân thác.": "从瀑布脚下看蓬古尔瀑布。",
 "Nước trắng xóa tràn qua nhiều bậc đá sẫm màu, bên phải là khoảng trời xanh và cây ven thác.": "白色水流漫过层层深色岩石，右侧是蓝天和瀑布旁的树木。",
 "Nhìn nghiêng dọc theo mặt thác Pongour, tháng 9/2018.": "蓬古尔瀑布侧景，2018年9月。",
 // Làng Cù Lần = 古兰村
