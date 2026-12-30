@@ -11,7 +11,7 @@ const credits = JSON.parse(readFileSync(join(ROOT, "data/credits.json"), "utf8")
 const BUILDING = "Chụp cận công trình hoặc tượng thời nay";
 const PEOPLE = "Thấy rõ mặt người";
 const LOOK = {
-  [BUILDING]: `h/lamvien h/linhphuoc g/linhphuoc-1 h/truclam h/bao-tang-lam-dong h/aqua-adventure g/aqua-adventure-1 g/aqua-adventure-2
+  [BUILDING]: `h/samten-hills h/lamvien h/linhphuoc g/linhphuoc-1 h/truclam h/bao-tang-lam-dong h/aqua-adventure g/aqua-adventure-1 g/aqua-adventure-2
     h/thap-quang-truong-tam-thang h/tuong-chua-kito-vua g/tuong-chua-kito-vua-1 h/thich-ca-phat-dai h/bao-tang-ba-ria-vung-tau h/cot-co-lung-cu
     h/nui-ta-cu h/lang-bac h/lang-gom-bat-trang h/cau-kinh-bach-long h/chua-bai-dinh h/ba-na-hills h/ban-dao-son-tra h/cau-rong g/cau-rong-1
     h/bien-my-khe h/bao-tang-the-gioi-ca-phe h/bao-tang-dak-lak h/pho-di-bo-nguyen-hue h/landmark-81 h/ben-ninh-kieu

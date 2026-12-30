@@ -5,19 +5,19 @@ Tệp này do `scripts/bang-giay-phep.mjs` tạo ra từ `data/credits.json`. Đ
 
 ## Tóm tắt
 
-- Ảnh địa danh đang dùng: **361** ảnh, ảnh nào cũng có tác giả, trang nguồn và tên giấy phép.
+- Ảnh địa danh đang dùng: **364** ảnh, ảnh nào cũng có tác giả, trang nguồn và tên giấy phép.
 - Ảnh có giấy phép cấm dùng thương mại (NC) hoặc cấm sửa (ND): **0**.
 - Video và nhạc trên web: **không có**.
-- Ảnh cần tự xem lại trước khi nộp đơn: **54** (cột "Cần xem").
+- Ảnh cần tự xem lại trước khi nộp đơn: **55** (cột "Cần xem").
 - Ảnh chưa có link giấy phép riêng: **8** (`h/lang-chai-ham-ninh.webp`, `h/mieu-ba-phi-yen.webp`, `h/ho-dau-tieng.webp`, `h/vien-hai-duong-hoc.webp`, `g/phja-oac-2.webp`, `g/vuon-quoc-gia-bach-ma-1.webp`, `h/lang-thoai-ngoc-hau.webp`, `h/nha-co-binh-thuy.webp`). Trang nguồn ghi là phạm vi công cộng.
 
 | Giấy phép | Số ảnh | Dùng thương mại |
 |---|---:|---|
 | CC BY-SA | 154 | Được, như CC BY, bản ảnh đã sửa giữ cùng giấy phép |
-| CC BY | 91 | Được, phải ghi tên tác giả, giấy phép và phần đã sửa |
+| CC BY | 93 | Được, phải ghi tên tác giả, giấy phép và phần đã sửa |
 | CC0 | 26 | Được, không bắt buộc ghi công |
 | Phạm vi công cộng | 25 | Được |
-| Pexels | 55 | Được, không bán lại nguyên ảnh |
+| Pexels | 56 | Được, không bán lại nguyên ảnh |
 | Unsplash | 10 | Được, không bán lại nguyên ảnh |
 
 ## Vì sao có ảnh "cần xem"
@@ -26,9 +26,9 @@ Giấy phép ở trên là của **người chụp ảnh**. Công trình, tượ
 Theo trang tổng hợp của Wikimedia Commons về Việt Nam, từ 1/1/2023 ảnh chụp công trình kiến trúc, tác phẩm mỹ thuật ở nơi công cộng chỉ được dùng không cần xin phép khi **không nhằm mục đích thương mại**
 ([nguồn](https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/Vietnam), xem ngày 29/12/2026).
 Chưa rõ quy định này áp dụng tới đâu cho một trang giới thiệu du lịch có liên kết tiếp thị, nên ảnh vẫn để nguyên và được đánh dấu để Minh quyết.
-Trong 54 ảnh đó, 9 ảnh có sẵn ảnh khác của cùng nơi để thay, còn lại phải tìm ảnh mới (phong cảnh rộng, không lấy cận công trình) trên Wikimedia Commons, Pexels hoặc Unsplash.
+Trong 55 ảnh đó, 9 ảnh có sẵn ảnh khác của cùng nơi để thay, còn lại phải tìm ảnh mới (phong cảnh rộng, không lấy cận công trình) trên Wikimedia Commons, Pexels hoặc Unsplash.
 
-- **Chụp cận công trình hoặc tượng thời nay**: 45 ảnh
+- **Chụp cận công trình hoặc tượng thời nay**: 46 ảnh
 - **Thấy rõ mặt người**: 7 ảnh
 - **Có dấu tên người chụp trên ảnh**: 1 ảnh
 - **Ảnh minh hoạ, không chụp đúng địa danh**: 1 ảnh
@@ -157,10 +157,13 @@ Cột cuối: ảnh khác của cùng nơi đó đang có sẵn trên web và kh
 | `h/ga.webp` | Ga Đà Lạt | Huynhdat1909 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [mở](https://commons.wikimedia.org/wiki/File:Ga_%C4%90%C3%A0_L%E1%BA%A1t_2022.jpg) |  |  |
 | `h/ho-than-tho.webp` | Hồ Than Thở | Bem photography | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [mở](https://commons.wikimedia.org/wiki/File:S%C6%B0%C6%A1ng_tr%C3%AAn_m%E1%BA%B7t_h%E1%BB%93_Than_Th%E1%BB%9F.jpg) | Có dấu tên người chụp trên ảnh | chưa có |
 | `h/lamvien.webp` | Quảng trường Lâm Viên | Phi Long | [Pexels License](https://www.pexels.com/license/) | [mở](https://www.pexels.com/photo/aerial-view-of-the-lam-vien-square-in-da-lat-vietnam-21250288/) | Chụp cận công trình hoặc tượng thời nay | `g/lamvien-1.webp` |
+| `h/lang-cu-lan.webp` | Làng Cù Lần | Zc D. Gyu Photography (zcmgyu) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [mở](https://www.flickr.com/photos/101506959@N02/27672147059/) |  |  |
 | `h/langbiang.webp` | Núi Langbiang | Tường Chopper | [Pexels License](https://www.pexels.com/license/) | [mở](https://www.pexels.com/photo/37715411/) |  |  |
 | `h/linhphuoc.webp` | Chùa Linh Phước | Diane Selwyn | [Public Domain](https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/Vietnam) | [mở](https://commons.wikimedia.org/wiki/File:Linh_Phuoc_Pagoda_08.jpg) | Chụp cận công trình hoặc tượng thời nay | chưa có |
 | `h/nhathotho.webp` | Nhà thờ Chính tòa Đà Lạt | Quang Minh | [Pexels License](https://www.pexels.com/license/) | [mở](https://www.pexels.com/photo/cathedral-of-da-lat-diocese-11510641/) |  |  |
+| `h/samten-hills.webp` | Samten Hills Đà Lạt | Dung Lee | [Pexels License](https://www.pexels.com/license/) | [mở](https://www.pexels.com/photo/samten-hills-dalat-19953189/) | Chụp cận công trình hoặc tượng thời nay | chưa có |
 | `h/thac-bao-dai.webp` | Thác Bảo Đại | Serg Alesenko | [Pexels License](https://www.pexels.com/license/) | [mở](https://www.pexels.com/photo/waterfall-bao-dai-lam-dong-vietnam-15388103/) |  |  |
+| `h/thac-pongour.webp` | Thác Pongour | Rick McCharles | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [mở](https://www.flickr.com/photos/rickmccharles/54862555440/) |  |  |
 | `h/thac-prenn.webp` | Thác Prenn | Prenn | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [mở](https://commons.wikimedia.org/wiki/File:Th%C3%A1c_Prenn%2C_062015.jpg) |  |  |
 | `h/thung-lung-vang.webp` | Thung lũng Vàng | Nhà khoa học (Wikipedia tiếng Việt) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | [mở](https://commons.wikimedia.org/wiki/File:Thung_l%C5%A9ng_v%C3%A0ng.jpg) |  |  |
 | `h/thunglungtinhyeu.webp` | Thung lũng Tình Yêu | Banhtrung1 | [Public Domain](https://commons.wikimedia.org/wiki/Template:PD-self) | [mở](https://commons.wikimedia.org/wiki/File:Thung_l%C5%A9ng_t%C3%ACnh_y%C3%AAu.JPG) |  |  |

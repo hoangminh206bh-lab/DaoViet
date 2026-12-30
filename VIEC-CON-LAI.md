@@ -4,7 +4,7 @@ Cập nhật 30/12/2026. Làm xong việc nào thì xoá dòng đó.
 
 ## Nên làm trước khi nộp đơn affiliate
 
-1. **Xem 54 ảnh cần xem lại.** Danh sách và lý do nằm ở đầu `docs/BANG-GIAY-PHEP.md`: 45 ảnh chụp cận công trình hoặc tượng, 7 ảnh có người nhận ra mặt, 1 ảnh có dấu tên người chụp, 1 ảnh minh hoạ không chụp đúng nơi đó. Ảnh có giấy phép mở của người chụp, nhưng công trình và người trong ảnh có thể có quyền riêng. Lý do phải để ý: luật Việt Nam từ 01/01/2023 cho chụp công trình, tượng đặt nơi công cộng để giới thiệu, *không nhằm mục đích thương mại* (Luật 07/2022/QH15, điều 25; xem [bản tóm tắt của Wikimedia Commons](https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/Vietnam)). Nơi nào có sẵn ảnh thay thì bảng đã ghi.
+1. **Xem 55 ảnh cần xem lại.** Danh sách và lý do nằm ở đầu `docs/BANG-GIAY-PHEP.md`: 46 ảnh chụp cận công trình hoặc tượng, 7 ảnh có người nhận ra mặt, 1 ảnh có dấu tên người chụp, 1 ảnh minh hoạ không chụp đúng nơi đó. Ảnh có giấy phép mở của người chụp, nhưng công trình và người trong ảnh có thể có quyền riêng. Lý do phải để ý: luật Việt Nam từ 01/01/2023 cho chụp công trình, tượng đặt nơi công cộng để giới thiệu, *không nhằm mục đích thương mại* (Luật 07/2022/QH15, điều 25; xem [bản tóm tắt của Wikimedia Commons](https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/Vietnam)). Nơi nào có sẵn ảnh thay thì bảng đã ghi.
 2. **Mở lại trang vé Phương Trang** ([futabus.vn](https://futabus.vn/)), xem giá TP.HCM – Đà Lạt có đúng 320.000 đồng một người không. Trang này chặn trình duyệt tự động, nên giá lấy từ bản lưu trên máy tìm kiếm của trang đặt vé, chuyến 17/12/2026. Sai thì sửa trong `js/app/gia-da-lat.js`.
 3. **Chạy kiểm tra link ra ngoài** trên máy của mình: `node scripts/kiem-link.mjs --ngoai`. Khoảng 1.000 link nguồn và ghi công chưa được kiểm tra, vì máy dựng web không mở được phần lớn các trang đó.
 4. **Đọc điều khoản của chương trình định nộp.** Có nơi đòi tên miền riêng, lượng khách tối thiểu, hoặc cách ghi câu hoa hồng khác với câu đang có ở chân trang.
@@ -33,17 +33,14 @@ Trang gốc ghi là phạm vi công cộng, nhưng chưa tra được đúng lo�
 
 ## Địa danh Đà Lạt còn thiếu
 
-Web có 25 nơi ở Đà Lạt. Ngày 30/12/2026 đã thêm Chợ Đà Lạt ban ngày và Thác Bảo Đại. So với hai tour đang bán của Hoa Dalat Travel ([nội thành](https://hoadalattravel.vn/tour-da-lat/tour-noi-thanh-da-lat/), [TP.HCM – Đà Lạt 3 ngày 2 đêm](https://hoadalattravel.vn/tour-da-lat/tour-sai-gon-da-lat-3-ngay-2-dem/), xem ngày 30/12/2026), web có 13 trong 19 điểm.
+Web có 28 nơi ở Đà Lạt, gồm cả Samten Hills, Thác Pongour và Làng Cù Lần. Ngày 30/12/2026 đã thêm Chợ Đà Lạt ban ngày và Thác Bảo Đại. So với hai tour đang bán của Hoa Dalat Travel ([nội thành](https://hoadalattravel.vn/tour-da-lat/tour-noi-thanh-da-lat/), [TP.HCM – Đà Lạt 3 ngày 2 đêm](https://hoadalattravel.vn/tour-da-lat/tour-sai-gon-da-lat-3-ngay-2-dem/), xem ngày 30/12/2026), web có 13 trong 19 điểm.
 
 Mỗi nơi dưới đây chỉ còn thiếu ảnh giấy phép mở. Có ảnh thì làm theo phần 5 trong `HUONG-DAN.md`. Toạ độ lấy từ OpenStreetMap, trừ chỗ ghi khác.
 
 | Nơi | Toạ độ | Giá, giờ (tháng 12/2026) | Nguồn | Ảnh |
 |---|---|---|---|---|
 | Thác Voi + chùa Linh Ẩn | 11.82351, 108.33490 | 20.000đ, đóng 17:00 | [Lâm Đồng Tours](https://lamdongtours.com/dia-diem-du-lich-da-lat/thien-nhien/thac-voi-da-lat/) | Có: Commons `File:Thác Voi.jpg`, CC BY-SA 4.0, Tuong Lam Photos, 03/10/2020; chưa tải được |
-| Thác Pongour | 11.68929, 108.26549 | 40.000đ, trẻ em 20.000đ, xe điện 15.000đ/lượt | [Hoa Dalat Travel](https://hoadalattravel.vn/tin-hoa-dalat-travel/hoa-dalat-travel-khao-sat-thuc-te-thac-pongour-thang-3-2026/) | Chưa có |
-| Samten Hills | 11.69287, 108.42392 | 275.000đ; 190.000đ cho bé 1m–1m4 và khách trên 65 tuổi; 6:00–20:00, nhận khách tới 18:00 | [Lâm Đồng Tours](https://lamdongtours.com/dia-diem-du-lich-da-lat/cong-trinh-ton-giao/samten-hills-da-lat/) | Pexels có, chưa rõ mã ảnh |
 | Thiền viện Vạn Hạnh | 11.96400, 108.44361 | Miễn phí, khoảng 7:00–19:00 | [Hoa Dalat Travel](https://hoadalattravel.vn/dia-diem-du-lich/thien-vien-van-hanh-da-lat/) | Chưa có |
-| Làng Cù Lần | 12.02602, 108.36112 (bản đồ nhúng, xem lại) | 200.000đ; 7:30–17:00, cuối tuần tới 17:30 | [Lâm Đồng Tours](https://lamdongtours.com/dia-diem-du-lich-da-lat/du-lich-van-hoa/lang-cu-lan/) | Chưa có |
 | Puppy Farm | 11.96266, 108.38907 | 120.000đ, bé 90–130 cm 70.000đ; 7:30–17:30 | [Lâm Đồng Tours](https://lamdongtours.com/dia-diem-du-lich-da-lat/check-in/nong-trai-cho-puppy-farm-da-lat/) | Chưa có |
 | Dapa Hill | chưa có | 100.000đ, xem lại | [Lâm Đồng Tours](https://lamdongtours.com/dia-diem-du-lich-da-lat/check-in/dapa-hill-da-lat/) | Chưa có |
 | Vườn cẩm tú cầu | tuỳ vườn | chưa có | [Lâm Đồng Tours](https://lamdongtours.com/dia-diem-du-lich-da-lat/thien-nhien/vuon-hoa-cam-tu-cau-da-lat/) | Pexels, Unsplash có thể có |
@@ -53,7 +50,7 @@ Chưa có thông tin lẫn ảnh: xưởng mứt BerryLand, ZooDoo, Mongo Land, 
 
 Crazy House (Biệt thự Hằng Nga) từng có rồi được thay bằng Thung lũng Tình Yêu, vì chưa rõ quyền đối với công trình. Muốn đưa lại thì xem kỹ chỗ này trước.
 
-Thác Bảo Đại chưa có trong trang lập lịch Đà Lạt vì xa trung tâm 60–70 km, đi mất nửa ngày. Chợ Đà Lạt thì có.
+Trang lập lịch có Chợ Đà Lạt và Làng Cù Lần. Thác Bảo Đại, Thác Pongour và Samten Hills ở xa nên để ngoài lịch. Chưa xác nhận giờ mở cửa Thác Pongour và giá vé trẻ em ở Làng Cù Lần.
 
 ## Giá chưa có hoặc chưa chắc
 
@@ -127,4 +124,3 @@ Trang lập lịch & dự toán Đà Lạt (`da-lat-2-ngay-1-dem.html`) hiện m
 
 - **Bài kiểm tra "Tuyết và cánh hoa né chữ" thỉnh thoảng báo hỏng** trên GitHub (3 lần trong 30 lần chạy gần nhất), vì tuyết và hoa rơi ngẫu nhiên. Web vẫn đăng bình thường. Thấy dấu đỏ ở *Browser i18n QA* thì bấm vào đọc: nếu chỉ hỏng đúng bài này thì chạy lại, hỏng bài khác thì phải sửa.
 - Trang trí Tết tự hiện từ 1/1 tới rằm tháng Giêng, ngày rằm đang ghi cho năm 2027. Sang năm phải sửa trong `js/app/store.js`, dòng dưới chữ "Trang trí theo mùa".
-- `README.md` còn ghi 224 địa danh có toạ độ, số đúng hiện nay là 259.
