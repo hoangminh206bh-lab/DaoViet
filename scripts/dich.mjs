@@ -186,6 +186,12 @@ if (langs.length) {
   console.log(`Đã gửi ${num(sent)} ký tự.`);
 }
 
+/** Câu dài mà bản dịch cụt lủn, hoặc tựa ngắn mà bản dịch dài cả đoạn: thường là bản dịch của câu bên cạnh. */
+function looksShifted(source, translated) {
+  const ratio = translated.length / source.length;
+  return (source.length > 60 && ratio < 0.15) || (translated.length > 25 && ratio > 1.6);
+}
+
 for (const [lang, { groups, done }] of Object.entries(work)) {
   const old = writeTranslations(lang, groups, done);
   const all = groups.flatMap((g) => g.list);
@@ -195,5 +201,6 @@ for (const [lang, { groups, done }] of Object.entries(work)) {
   for (const s of all) {
     const lost = done[s] ? lostNumbers(s, done[s]) : [];
     if (lost.length) console.log(`  thiếu số ${lost.join(", ")}: ${done[s].slice(0, 80)}`);
+    if (done[s] && looksShifted(s, done[s])) console.log(`  nghi nằm lệch dòng: "${s.slice(0, 50)}" đang mang bản dịch "${done[s].slice(0, 50)}"`);
   }
 }
