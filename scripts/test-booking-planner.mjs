@@ -394,5 +394,131 @@ test("14. Exhaustive 2,160-combo matrix: valid combos have zero NaN/undefined/HH
   console.log(`  Checked ${validCount + invalidCount} combinations (${validCount} valid, ${invalidCount} properly rejected as invalid).`);
 });
 
+/* ---------- 14. [Final Review #1] Chống lỗi prototype (p=constructor, p=__proto__, t=toString...) ---------- */
+test("15. Prototype keys in URL (p=constructor, p=__proto__, t=toString, o=valueOf) never crash or leak into state", () => {
+  for (const qs of [
+    "p=constructor",
+    "p=__proto__",
+    "p=constructor.__proto__.toString.xuanhuong&t=constructor.valueOf&m=__proto__&o=constructor&g=toString&x=valueOf&xep=0:constructor.__proto__._",
+  ]) {
+    const st = tc.fromQuery(new URLSearchParams(qs));
+    assert.ok(!st.p.includes("constructor") && !st.p.includes("__proto__") && !st.p.includes("toString"));
+    assert.ok(!st.t.includes("constructor") && !st.t.includes("valueOf"));
+    assert.ok(!st.m.includes("__proto__"));
+    const plan = tc.schedule(st);
+    const b = tc.bill(st, plan);
+    const d = hs.buildBookingDossier(st, plan, b);
+    assert.equal(plan.invalid, false);
+    assert.equal(b.invalid, false);
+    assert.equal(d.status, "local_draft_ready");
+  }
+  // Defense-in-depth nếu gọi trực tiếp với ID prototype
+  const direct = tc.freshState();
+  direct.p = ["constructor", "__proto__", "xuanhuong"];
+  direct.t = ["toString"];
+  const p2 = tc.schedule(direct);
+  const b2 = tc.bill(direct, p2);
+  assert.equal(p2.invalid, false);
+  assert.equal(b2.invalid, false);
+});
+
+/* ---------- 15. [Final Review #2] Xác thực ngày lịch thực tế (loại 31/02, 29/02 năm không nhuận, 31/04) ---------- */
+test("16. Real calendar validation rejects 2027-02-31, 2027-02-29, 2027-04-31 and accepts leap day 2028-02-29", () => {
+  assert.equal(tc.isValidIsoDate("2027-02-31"), false);
+  assert.equal(tc.isValidIsoDate("2027-02-29"), false);
+  assert.equal(tc.isValidIsoDate("2027-04-31"), false);
+  assert.equal(tc.isValidIsoDate("2027-13-01"), false);
+  assert.equal(tc.isValidIsoDate("2028-02-29"), true);
+  assert.equal(tc.isValidIsoDate("2027-03-10"), true);
+
+  // URL có ngày không tồn tại -> không chấp nhận vào state
+  const fromBad = tc.fromQuery(new URLSearchParams("ngay=2027-02-31&ngayve=2027-04-31"));
+  assert.equal(fromBad.ngay, "");
+  assert.equal(fromBad.ngayve, "");
+
+  // Gán trực tiếp ngày không tồn tại -> validateTrip() chặn ngay với code date_invalid
+  const directBad = tc.freshState();
+  directBad.ngay = "2027-02-31";
+  const check = tc.validateTrip(directBad);
+  assert.equal(check.ok, false);
+  assert.ok(check.errors.some((e) => e.code === "date_invalid"));
+  assert.equal(tc.schedule(directBad).invalid, true);
+});
+
+/* ---------- 16. [Final Review #3] Chỉ nhập ngày kết thúc mà thiếu ngày khởi hành ---------- */
+test("17. End date without start date fails validation clearly and suggests start date (2N1Đ)", () => {
+  const st = tc.fromQuery(new URLSearchParams("ngayve=2027-03-12"));
+  assert.equal(st.ngay, "");
+  assert.equal(st.ngayve, "2027-03-12");
+  const check = tc.validateTrip(st);
+  assert.equal(check.ok, false);
+  const err = check.errors.find((e) => e.code === "date_missing_start");
+  assert.ok(err, "Must report date_missing_start when only ngayve is set");
+  assert.equal(err.fix.change.ngay, "2027-03-11");
+  assert.equal(tc.schedule(st).invalid, true);
+
+  Object.assign(st, err.fix.change);
+  assert.equal(tc.validateTrip(st).ok, true);
+  assert.equal(tc.tripDays(st), 2);
+  assert.equal(tc.tripNights(st), 1);
+});
+
+/* ---------- 17. [Final Review #4] Đồng bộ loại ngày theo lịch thực tế & phân biệt ghi đè thủ công ---------- */
+test("18. Day type auto-syncs with actual dates in URL/draft/dossier and explicitly distinguishes manual override (gm=1)", () => {
+  // 2027-01-01 là Tết Dương lịch -> kể cả URL truyền g=thuong mà không có gm=1 thì tự đồng bộ về lễ
+  const stAuto = tc.fromQuery(new URLSearchParams("ngay=2027-01-01&ngayve=2027-01-02&g=thuong"));
+  assert.equal(stAuto.g, "le");
+  assert.equal(stAuto.gm, 0);
+  const dtAuto = tc.effectiveDayType(stAuto);
+  assert.equal(dtAuto.mode, "auto_from_dates");
+  assert.equal(dtAuto.isOverride, false);
+  const dAuto = hs.buildBookingDossier(stAuto, tc.schedule(stAuto), tc.bill(stAuto, tc.schedule(stAuto)));
+  assert.equal(dAuto.trip.dayType, "le");
+  assert.equal(dAuto.trip.dayTypeMode, "auto_from_dates");
+  assert.equal(dAuto.trip.dayTypeManualOverride, false);
+
+  // Khi khách chủ động ghi đè thủ công (gm=1) -> giữ g=thuong nhưng ghi rõ là manual_override và autoDayType="le"
+  const stMan = tc.fromQuery(new URLSearchParams("ngay=2027-01-01&ngayve=2027-01-02&g=thuong&gm=1"));
+  assert.equal(stMan.g, "thuong");
+  assert.equal(stMan.gm, 1);
+  const dtMan = tc.effectiveDayType(stMan);
+  assert.equal(dtMan.mode, "manual_override");
+  assert.equal(dtMan.isOverride, true);
+  assert.equal(dtMan.autoG, "le");
+  const qMan = tc.toQuery(stMan);
+  assert.equal(qMan.get("g"), "thuong");
+  assert.equal(qMan.get("gm"), "1");
+  const dMan = hs.buildBookingDossier(stMan, tc.schedule(stMan), tc.bill(stMan, tc.schedule(stMan)));
+  assert.equal(dMan.trip.dayType, "thuong");
+  assert.equal(dMan.trip.dayTypeManualOverride, true);
+  assert.equal(dMan.trip.autoDayType, "le");
+  assert.ok(hs.dossierToText(dMan).includes("chọn thủ công"));
+});
+
+/* ---------- 18. [Final Review #5] Đồng bộ giới hạn 20 phòng giữa thuật toán, nút sửa nhanh và URL ---------- */
+test("19. Room-count limit (MAX_ROOMS=20) stays synchronized for 20 guests across roomOf, URL round-trip, and dossier", () => {
+  assert.equal(tc.MAX_ROOMS, 20);
+  const st = tc.freshState();
+  st.n = 12;
+  st.k = 8; // 20 guests (max)
+  st.o = "homestay";
+  st.osuc = 1; // 1 guest/room -> needs 20 rooms
+  st.oph = 1;
+  const rShort = tc.roomOf(st);
+  assert.equal(rShort.underCapacity, true);
+  assert.equal(rShort.minRooms, 20);
+
+  // Áp dụng nút sửa nhanh lên 20 phòng -> mở lại từ URL PHẢI giữ nguyên 20 phòng (không bị cắt còn 10)
+  st.oph = rShort.minRooms;
+  const q = tc.toQuery(st);
+  assert.equal(q.get("oph"), "20");
+  const restored = tc.fromQuery(q);
+  assert.equal(restored.oph, 20);
+  const rRestored = tc.roomOf(restored);
+  assert.equal(rRestored.roomsCount, 20);
+  assert.equal(rRestored.capacity, 20);
+  assert.equal(rRestored.underCapacity, false);
+});
+
 console.log(`\nBOOKING PLANNER TEST RESULT: ${passed} passed, ${failed} failed.`);
 if (failed > 0) process.exit(1);

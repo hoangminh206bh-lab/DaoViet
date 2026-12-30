@@ -4,7 +4,7 @@
 
 import { CHILD_AGES, CHILD_HEIGHTS, DALAT_CONFIG, STAY_AREAS, STAY_TYPES } from "./gia-da-lat.js";
 import {
-  MODES, about, carsFor, childProfiles, clock, dateName, hours, kindOf, nameOf,
+  MODES, about, carsFor, childProfiles, clock, dateName, effectiveDayType, hasOwn, hours, nameOf,
   originName, people, priceOf, range, roomOf, stayOf, toQuery, tripDays, tripNights, tripSpanLabel, vnd,
 } from "./tinh-chuyen.js";
 
@@ -13,7 +13,7 @@ const PRIVATE_NOTE_KEY = "daoviet.v2.bookingPrivateNote";
 const MAX_DRAFTS = 8;
 
 const srcMeta = (srcKey, cfg) => {
-  const entry = srcKey && cfg.src[srcKey];
+  const entry = hasOwn(cfg.src, srcKey) ? cfg.src[srcKey] : null;
   if (!entry) return null;
   return {
     label: entry[0],
@@ -43,8 +43,8 @@ export function buildBookingDossier(st, plan, billData, cfg = DALAT_CONFIG) {
   const days = tripDays(st), nights = tripNights(st), totalGuests = people(st);
   const s = stayOf(st, cfg), room = roomOf(st, st.o, cfg), hrs = hours(st, cfg);
   const kids = childProfiles(st);
-  const going = isInvalid ? [] : st.p.filter((id) => !plan.left.includes(id));
-  const holidayWhy = st.ngay && !isInvalid ? kindOf(st.ngay, st.ngayve, cfg).why : "";
+  const dt = effectiveDayType(st, cfg);
+  const going = isInvalid ? [] : st.p.filter((id) => hasOwn(cfg.places, id) && !plan.left.includes(id));
 
   const placesScheduled = going.map((id) => {
     const p = priceOf(st, id, cfg);
@@ -60,14 +60,14 @@ export function buildBookingDossier(st, plan, billData, cfg = DALAT_CONFIG) {
     };
   });
 
-  const placesExcluded = (plan?.left || []).map((id) => ({
+  const placesExcluded = (plan?.left || []).filter((id) => hasOwn(cfg.places, id)).map((id) => ({
     id,
     name: nameOf(id),
     mustVisit: st.m.includes(id),
   }));
 
   const extrasSelected = st.t
-    .filter((k) => cfg.extras[k] && going.includes(cfg.extras[k].at))
+    .filter((k) => hasOwn(cfg.extras, k) && going.includes(cfg.extras[k].at))
     .map((k) => ({ id: k, name: cfg.extras[k].name, at: cfg.extras[k].at, adultPrice: cfg.extras[k].adult, source: srcMeta(cfg.extras[k].src, cfg) }));
 
   const itinerary = isInvalid ? [] : plan.days.map((parts, idx) => ({
@@ -116,9 +116,13 @@ export function buildBookingDossier(st, plan, billData, cfg = DALAT_CONFIG) {
       days,
       nights,
       spanLabel: tripSpanLabel(st),
-      dayType: st.g,
-      dayTypeLabel: cfg.when[st.g].name,
-      holidayName: holidayWhy || null,
+      dayType: dt.g,
+      dayTypeLabel: cfg.when[dt.g].name,
+      dayTypeMode: dt.mode,
+      dayTypeManualOverride: dt.isOverride,
+      autoDayType: dt.autoG,
+      autoDayTypeLabel: dt.autoG ? cfg.when[dt.autoG].name : null,
+      holidayName: !isInvalid && dt.autoWhy ? dt.autoWhy : null,
       arriveWindow: about(hrs.arrive),
       leaveWindow: about(hrs.leave),
       cityArriveWindow: about(hrs.cityArrive),
@@ -205,13 +209,13 @@ export function buildBookingDossier(st, plan, billData, cfg = DALAT_CONFIG) {
       missingCount: billData?.missing || 0,
       officialRows: billData?.officialRows || 0,
       secondaryRows: billData?.secondaryRows || 0,
-      isLowerBound: st.g === "le" || (billData?.missing || 0) > 0,
+      isLowerBound: dt.g === "le" || (billData?.missing || 0) > 0,
       warnings: (billData?.warnings || []).map((w) => w.text),
       priceCheckedAt: cfg.checked,
     },
     privateNotes: st.yc || "",
     notes: st.yc || "",
-    shareQuery: String(toQuery(st)),
+    shareQuery: String(toQuery(st, new URLSearchParams(), cfg)),
   };
 }
 
@@ -223,6 +227,9 @@ export function dossierToText(d) {
       ...d.validationErrors.map((e) => `- Lỗi cần sửa: ${e.text}`),
     ].join("\n");
   }
+  const dayTypeText = d.trip.dayTypeManualOverride
+    ? `${d.trip.dayTypeLabel} (chọn thủ công; lịch thực tế là ${d.trip.autoDayTypeLabel}${d.trip.holidayName ? `, ${d.trip.holidayName}` : ""})`
+    : `${d.trip.dayTypeLabel}${d.trip.dayTypeMode === "auto_from_dates" ? " (tự động theo ngày)" : ""}${d.trip.holidayName ? ` (${d.trip.holidayName})` : ""}`;
   const timeLine = d.trip.flightBuffersMin
     ? `- Giờ bay: đáp Liên Khương cỡ ${d.trip.arriveWindow} (về phố cỡ ${d.trip.cityArriveWindow}) · bay về cỡ ${d.trip.leaveWindow} (rời phố cỡ ${d.trip.cityLeaveWindow})`
     : `- Giờ tới / rời: cỡ ${d.trip.arriveWindow} / cỡ ${d.trip.leaveWindow}`;
@@ -233,7 +240,7 @@ export function dossierToText(d) {
     `1. THÔNG TIN CHUYẾN ĐI`,
     `- Điểm đến: ${d.trip.destinationName}`,
     `- Xuất phát: ${d.trip.originName} (${d.transport.intercityLabel})`,
-    `- Thời gian: ${d.trip.startDate ? `${d.trip.startDate}${d.trip.endDate ? ` → ${d.trip.endDate}` : ""} (${d.trip.spanLabel})` : d.trip.spanLabel} · ${d.trip.dayTypeLabel}${d.trip.holidayName ? ` (${d.trip.holidayName})` : ""}`,
+    `- Thời gian: ${d.trip.startDate ? `${d.trip.startDate}${d.trip.endDate ? ` → ${d.trip.endDate}` : ""} (${d.trip.spanLabel})` : d.trip.spanLabel} · ${dayTypeText}`,
     timeLine,
     `- Nhịp độ: ${d.trip.paceLabel}`,
     ``,
