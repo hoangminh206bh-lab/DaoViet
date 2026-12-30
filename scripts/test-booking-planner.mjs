@@ -908,7 +908,7 @@ test("36. Own car names the uncounted fuel next to the total; a whole-group pric
 test("37. 1,200 mixed trips: places appear once, days run in order, sums match rows, market and meals agree with the schedule", () => {
   let seed = 7;
   const rnd = (n) => { seed = (seed * 1103515245 + 12345) % 2147483648; return Math.floor((seed / 2147483648) * n); }, pick = (a) => a[rnd(a.length)];
-  const RANK = { "Sáng sớm": 0, "Bắt đầu": 1, Sáng: 1, "Buổi sáng": 2, "Đi cả ngày": 2, "Buổi đi chơi": 2, "Trước trưa": 3, "Ăn trưa": 3, Trưa: 3, Chiều: 4, "Buổi chiều": 5, "Cuối chiều": 5, "Chiều tối": 6, Tối: 7 };
+  const RANK = { "Sáng sớm": 0, "Bắt đầu": 1, Sáng: 1, "Buổi sáng": 2, "Đi cả ngày": 2, "Buổi đi chơi": 2, "Trước trưa": 3, "Ăn trưa": 3, Trưa: 3, Chiều: 5, "Buổi chiều": 5, "Cuối chiều": 5, "Chiều tối": 6, Tối: 7 };
   const ids = Object.keys(gia.PLACES);
   let good = 0;
   for (let i = 0; i < 1200; i++) {

@@ -60,6 +60,7 @@ Thời gian đi chơi cũng sửa ở tệp này:
 - `go: [60, 90]`: ở chơi từ 60 đến 90 phút.
 - `wait: [5, 25, 60]`: xếp hàng nhiều nhất mấy phút vào ngày thường, cuối tuần, lễ Tết.
 - `WHEN`: mức kẹt xe (`jam`) và giờ tới nơi của từng loại ngày. `jam: [.2, .8]` nghĩa là chặng 20 phút cộng thêm từ 4 đến 16 phút.
+- `ORIGINS`: khách đi từ đâu lên. `roadHours` là ngồi xe một chiều mấy tiếng vào ngày thường, trang lấy số này tính giờ tới và giờ về của xe sáng, xe nhà. `overDay` là đường bộ mất hơn một ngày, `preferFly` là nhắc đổi sang máy bay. Thêm nơi mới thì tra số tiếng ở trang nhà xe hoặc trang du lịch, ghi nguồn và ngày xem vào dòng ghi chú phía trên, không biết thì để `null`.
 - `le`: giá riêng ngày lễ, nơi nào có thì ghi.
 - `HOLIDAYS`: các đợt nghỉ lễ, để khách chọn ngày là trang biết ngày lễ. **Mỗi năm phải thêm lịch mới**, đang có năm 2027.
 - `PACES`: ba nhịp đi. `rest: 30` là mỗi buổi chừa thêm 30 phút nghỉ.

@@ -57,6 +57,9 @@ Trang lập lịch & dự toán Đà Lạt (`da-lat-2-ngay-1-dem.html`) hiện m
 
 - Vé xe chiều về: các nơi ghi từ 290.000 đến 470.000 đồng, chưa có giá của nhà xe. Trang ghi "chưa có giá" và để ô cho khách tự nhập. Xem được giá Phương Trang chiều Đà Lạt – TP.HCM thì điền vào `BUS.back` trong `js/app/gia-da-lat.js`.
 - Đi theo tour của đối tác: chưa làm, đợi có đối tác thật gửi lịch dừng, giá và quy định. Không dựng tour mẫu.
+- Vé xe từ Nha Trang, Đà Nẵng, Cần Thơ: có giá tham khảo nhưng chưa đưa lên trang. [MerPerle](https://merperle.vn/vi/properties/merperle-dalat-hotel/articles/xe-di-da-lat) (cập nhật 08/12/2026) ghi Nha Trang 180.000 đến 230.000 đồng, Đà Nẵng 450.000 đến 800.000 đồng, xe chạy từ 13:30 đến 18:00; [vietnamtourism.com](https://www.vietnamtourism.com/vi/transport/can-tho-da-lat) (10/12/2026) ghi Cần Thơ từ 600.000 đồng.
+- Giờ tới của xe sáng, xe nhà là ước tính theo số tiếng đường (`roadHours` trong `ORIGINS`). Hà Nội và tỉnh khác chưa có số nên đang dùng mốc của TP.HCM, trang có câu nhắc. Máy bay chỉ chọn được giờ đáp muộn nhất là 18 giờ (`ARRIVE` trong `js/app/tinh-chuyen.js`).
+- Luật chở trẻ em bằng xe máy (Điều 33 Luật Trật tự, an toàn giao thông đường bộ) đọc qua hai trang báo, chưa mở được văn bản gốc.
 - Vé máy bay, vé xe từ nơi khác TP.HCM và giá phòng homestay / villa / resort: khách tự nhập (khi chưa nhập tiền phòng, tổng tiền và thanh điện thoại ghi rõ "chưa gồm tiền phòng").
 - Giá thuê ô tô có tài xế lấy từ [bảng giá Lâm Đồng Tours](https://lamdongtours.com/thue-o-to-da-lat/) cập nhật 3/6/2026, có ghi số chỗ. Nơi khác ghi khác: [Hoa Dalat Travel](https://hoadalattravel.vn/thue-o-to-da-lat/) từ 1,2 triệu xe 4 chỗ, 1,4 triệu xe 7 chỗ, 1,8 triệu xe 16 chỗ; MerPerle 500.000 đến 850.000 đồng nhưng không ghi mấy chỗ. Có đối tác xe thì sửa `CARS` trong `js/app/gia-da-lat.js`, xe 29 và 45 chỗ ở `COACHES` trong `js/app/group.js`.
 - Lịch nghỉ lễ 2027 (`HOLIDAYS`) tính theo ngày lễ trong luật và tin báo tra qua máy tìm kiếm, chưa mở được văn bản gốc. Xem lại Tết (4/2 đến 10/2) và Quốc khánh (2/9 đến 5/9).
@@ -68,9 +71,9 @@ Trang lập lịch & dự toán Đà Lạt (`da-lat-2-ngay-1-dem.html`) hiện m
 - Giá xe máy, món ăn và vài vé tham quan lấy từ cẩm nang của khách sạn MerPerle (họ ghi kiểm tra tháng 10/2026), không phải do nơi bán đăng.
 - Trang booking hiện chỉ hỗ trợ tiếng Việt; chưa dịch sang Anh, Trung, Hàn, Nhật và chưa nhân rộng sang 34 vùng còn lại.
 
-85 địa danh còn nhãn "chưa xác minh" ở giá vé:
+86 địa danh còn nhãn "chưa xác minh" ở giá vé:
 
-- Đà Lạt: Dinh Bảo Đại (Dinh III), Thung lũng Tình Yêu, Bảo tàng Lâm Đồng, Thác Prenn, Thung lũng Vàng, Hồ Than Thở, Bảo tàng Trà Long Đỉnh
+- Đà Lạt: Dinh Bảo Đại (Dinh III), Thung lũng Tình Yêu, Bảo tàng Lâm Đồng, Thác Prenn, Thung lũng Vàng, Hồ Than Thở, Bảo tàng Trà Long Đỉnh, Thác Voi
 - Vũng Tàu: Hồ Mây Park, Sun World Vũng Tàu Aqua Adventure
 - Hà Giang: Sông Nho Quế và Hẻm Tu Sản, Bãi đá Mặt Trăng Đồng Văn
 - Mũi Né: Bàu Trắng, Suối Tiên Mũi Né

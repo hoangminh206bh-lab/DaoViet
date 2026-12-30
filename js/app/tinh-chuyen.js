@@ -719,7 +719,7 @@ export function bill(st, plan, cfg = DALAT_CONFIG) {
   group("eat", "Ăn uống", eat);
   if (plan.lunchOnRoad || plan.dinnerOnRoad) blank("trua", !plan.dinnerOnRoad ? "Ăn trưa dọc đường" : plan.lunchOnRoad ? "Ăn trưa, ăn tối dọc đường" : "Ăn tối dọc đường");
   if ((bike || st.x === "rieng") && going.filter((id) => id !== cfg.nightId).length >= 2) {
-    blank("gui", "Gửi xe tại các điểm tham quan ban ngày");
+    blank("gui", bike && plan.meals.has("cho") ? "Gửi xe tại các điểm tham quan ban ngày" : "Gửi xe khi đi chơi");
   }
   blank("cafe", "Cà phê, quà mang về");
   blank("phong", "Dự phòng phát sinh");
@@ -828,6 +828,8 @@ export function wayHint(st, cfg = DALAT_CONFIG) {
 export const at = (id) => { const p = placeById(id); return [p.lat, p.lng]; };
 const middle = ([lo, hi]) => Math.ceil((lo + hi) / 10) * 5;
 
+/** Rời Đà Lạt buổi chiều thì gọi là gì */
+const afternoon = (m) => (m >= H(17, 30) ? "Chiều tối" : m >= H(16) ? "Cuối chiều" : "Chiều");
 const START = H(6); // xe sáng, xe nhà: coi như rời nhà lúc 6 giờ
 const quarter = (min) => Math.round(min / 15) * 15;
 const nearRoad = (st, cfg) => { const h = cfg.origins[st.tu]?.roadHours; return Boolean(h) && h <= 5; };
@@ -1143,7 +1145,7 @@ export function schedule(st, tries, cfg = DALAT_CONFIG) {
       meals.add("toi1");
       if (st.p.includes(cfg.nightId)) meals.add("cho");
     } else if (pack.length || home.length) {
-      d1.push({ name: leave < H(12) ? "Trước trưa" : leave <= H(14, 15) ? "Trưa" : "Cuối chiều", when: gone, rows: [...pack, ...home] });
+      d1.push({ name: leave < H(12) ? "Trước trưa" : leave < H(13) && !meals.has("trua1") ? "Trưa" : afternoon(leave), when: gone, rows: [...pack, ...home] });
     }
     daysOut.push(d1.filter((x) => x.rows.length));
   } else {
@@ -1232,7 +1234,7 @@ export function schedule(st, tries, cfg = DALAT_CONFIG) {
         dLast.push({ name: "Tối", when: gone, rows: [...pack, { k: "eat", text: dLastNum === 2 ? "Bún hoặc cơm trong chợ" : cfg.extraDayMeals.toi.name, note: "" }, ...market(lastIdx), ...home] });
         meals.add(`toi${dLastNum}`);
       } else {
-        dLast.push({ name: leave >= H(17, 30) ? "Chiều tối" : "Cuối chiều", when: gone, rows: [...pack, ...home] });
+        dLast.push({ name: afternoon(leave), when: gone, rows: [...pack, ...home] });
       }
     }
     daysOut.push(dLast.filter((x) => x.rows.length));
