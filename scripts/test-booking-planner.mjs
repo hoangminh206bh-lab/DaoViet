@@ -520,5 +520,47 @@ test("19. Room-count limit (MAX_ROOMS=20) stays synchronized for 20 guests acros
   assert.equal(rRestored.underCapacity, false);
 });
 
+/* ---------- 19. [Mục 7] Tách hồ sơ chuyến đi thành 3 phần riêng với trạng thái độc lập "Dự kiến" ---------- */
+test("20. Booking dossier splits accommodation, transport, and tickets with independent 'Dự kiến' status", () => {
+  const st = tc.freshState();
+  const plan = tc.schedule(st);
+  const b = tc.bill(st, plan);
+  const d = hs.buildBookingDossier(st, plan, b);
+
+  assert.equal(d.accommodation.status, "planned");
+  assert.equal(d.accommodation.statusLabel, "Dự kiến");
+  assert.equal(d.transport.status, "planned");
+  assert.equal(d.transport.statusLabel, "Dự kiến");
+  assert.equal(d.tickets.status, "planned");
+  assert.equal(d.tickets.statusLabel, "Dự kiến");
+  assert.equal(d.tickets.scheduledCount, d.places.scheduled.length);
+
+  assert.deepEqual(
+    d.serviceParts.map((p) => [p.key, p.status, p.statusLabel]),
+    [
+      ["accommodation", "planned", "Dự kiến"],
+      ["transport", "planned", "Dự kiến"],
+      ["tickets", "planned", "Dự kiến"],
+    ],
+  );
+
+  // Tách 3 mục riêng trong bản văn bản xuất ra
+  const txt = hs.dossierToText(d);
+  assert.ok(txt.includes("3. LƯU TRÚ [Trạng thái: Dự kiến]"));
+  assert.ok(txt.includes("4. XE & DI CHUYỂN [Trạng thái: Dự kiến]"));
+  assert.ok(txt.includes("5. VÉ THAM QUAN [Trạng thái: Dự kiến]"));
+
+  // Chuyến đi trong ngày (0 đêm) vẫn giữ trạng thái "Dự kiến" riêng cho từng phần
+  const stDay = tc.freshState();
+  stDay.ngay = "2027-04-10";
+  stDay.ngayve = "2027-04-10";
+  const pDay = tc.schedule(stDay);
+  const dDay = hs.buildBookingDossier(stDay, pDay, tc.bill(stDay, pDay));
+  assert.equal(dDay.accommodation.needed, false);
+  assert.equal(dDay.accommodation.statusLabel, "Dự kiến");
+  assert.equal(dDay.transport.statusLabel, "Dự kiến");
+  assert.equal(dDay.tickets.statusLabel, "Dự kiến");
+});
+
 console.log(`\nBOOKING PLANNER TEST RESULT: ${passed} passed, ${failed} failed.`);
 if (failed > 0) process.exit(1);

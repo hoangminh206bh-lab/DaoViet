@@ -654,6 +654,9 @@ function drawDossier(b) {
     ? `${esc(d.trip.dayTypeLabel)} (chọn thủ công; lịch thực tế là ${esc(d.trip.autoDayTypeLabel)}${d.trip.holidayName ? `, ${esc(d.trip.holidayName)}` : ""})`
     : `${esc(d.trip.dayTypeLabel)}${d.trip.dayTypeMode === "auto_from_dates" ? " (tự động theo ngày)" : ""}${d.trip.holidayName ? ` (${esc(d.trip.holidayName)} — dự kiến tham khảo)` : ""}`;
 
+  const statusBadge = (key, label) => `<span class="tc-dstatus is-planned" data-part-status="${key}">${esc(label)}</span>`;
+  const rangeLine = (label, r) => (r && r[1] > 0 ? `<p class="tc-dcard__cost">${label}: <strong>${esc(range(r))}</strong></p>` : "");
+
   grid.innerHTML = `
     <div class="tc-dcard">
       <div class="tc-dcard__top"><h3>Thông tin chuyến đi</h3>${editLink("#muc-thoi-gian")}</div>
@@ -670,30 +673,45 @@ function drawDossier(b) {
       ${kidsText || "<p class=\"text-mute\">Không có trẻ em đi cùng.</p>"}
     </div>
 
-    <div class="tc-dcard">
-      <div class="tc-dcard__top"><h3>Nhu cầu lưu trú</h3>${editLink("#muc-luu-tru")}</div>
+    <div class="tc-dcard tc-dcard--service" data-dossier-part="accommodation">
+      <div class="tc-dcard__top">
+        <h3>Lưu trú</h3>
+        <span class="tc-dcard__head-right">${statusBadge("accommodation", d.accommodation.statusLabel)}${editLink("#muc-luu-tru")}</span>
+      </div>
       ${d.accommodation.needed ? `
         <p><strong>${esc(d.accommodation.name)}</strong> (${esc(d.accommodation.typeLabel)})</p>
         <p>Khu vực: ${esc(d.accommodation.areaLabel)}</p>
         <p>${esc(d.accommodation.roomsSummary)} · ${d.accommodation.nights} đêm (nhận ${esc(d.accommodation.checkIn)}, trả ${esc(d.accommodation.checkOut)}${d.accommodation.earlyCheckInRequested ? ", yêu cầu nhận sớm" : ""})</p>
+        ${rangeLine("Tạm tính lưu trú", d.accommodation.costRange)}
         ${d.accommodation.underCapacity ? `<p class="tc-dcard__warn">Cảnh báo thiếu sức chứa: đang chọn ${d.accommodation.capacity} chỗ cho ${d.guests.total} khách (nên chọn từ ${d.accommodation.recommendedMinRooms} phòng/căn hoặc nhập đúng sức chứa).</p>` : ""}
-        <p class="tc-dcard__warn">Chưa kiểm tra phòng trống · Chưa đặt phòng</p>
+        <p class="tc-dcard__warn">${esc(d.accommodation.statusNote)}</p>
       ` : `<p>${esc(d.accommodation.note)}</p>`}
     </div>
 
-    <div class="tc-dcard">
-      <div class="tc-dcard__top"><h3>Nhu cầu phương tiện</h3>${editLink("#muc-di-chuyen")}</div>
+    <div class="tc-dcard tc-dcard--service" data-dossier-part="transport">
+      <div class="tc-dcard__top">
+        <h3>Xe &amp; di chuyển</h3>
+        <span class="tc-dcard__head-right">${statusBadge("transport", d.transport.statusLabel)}${editLink("#muc-di-chuyen")}</span>
+      </div>
       <p>Hai chiều: <strong>${esc(d.transport.intercityLabel)}</strong> (từ ${esc(d.transport.originName)})</p>
       <p>Nội thành: <strong>${esc(d.transport.localLabel)}</strong>${d.transport.vehicleSize ? ` · ${d.transport.vehicleCount} xe ${d.transport.vehicleSize} chỗ (tối đa ${d.transport.passengersPerVehicle} khách/xe)` : d.transport.localMode === "may" ? ` · ${d.transport.vehicleCount} xe máy` : ""}</p>
+      ${rangeLine("Tạm tính di chuyển", d.transport.costRange)}
+      <p class="text-mute">${esc(d.transport.statusNote)}</p>
     </div>
 
-    <div class="tc-dcard tc-dcard--wide">
-      <div class="tc-dcard__top"><h3>Danh sách địa danh (${d.places.scheduled.length} trong lịch)</h3>${editLink("#muc-dia-danh")}</div>
-      <div class="tc-dtags">
-        ${d.places.scheduled.map((p) => `<span class="tc-dtag is-${p.ticketStatus === "free" ? "free" : p.adultPrice ? "paid" : "unverified"}">${p.mustVisit ? "★ " : ""}${esc(p.name)} <small>${p.ticketStatus === "free" ? "Miễn phí" : p.adultPrice ? `${vnd(p.adultPrice)}đ` : "Chưa rõ giá"}</small></span>`).join("") || "<span class=\"text-mute\">Chưa chọn địa danh nào.</span>"}
+    <div class="tc-dcard tc-dcard--wide tc-dcard--service" data-dossier-part="tickets">
+      <div class="tc-dcard__top">
+        <h3>Vé tham quan (${d.tickets.scheduledCount} điểm trong lịch)</h3>
+        <span class="tc-dcard__head-right">${statusBadge("tickets", d.tickets.statusLabel)}${editLink("#muc-dia-danh")}</span>
       </div>
-      ${d.places.extras.length ? `<p style="margin-top:8px;">Trải nghiệm thêm: ${esc(d.places.extras.map((e) => e.name).join(", "))}</p>` : ""}
-      ${d.places.excluded.length ? `<p class="tc-dcard__warn" style="margin-top:8px;">Chưa kịp xếp (${d.places.excluded.length}): ${esc(d.places.excluded.map((p) => p.name).join(", "))}</p>` : ""}
+      <p class="text-mute">${d.tickets.paidCount} điểm có giá tham khảo · ${d.tickets.freeCount} miễn phí${d.tickets.unverifiedCount ? ` · ${d.tickets.unverifiedCount} chưa xác minh giá` : ""}</p>
+      <div class="tc-dtags" style="margin-top:6px;">
+        ${d.tickets.items.map((p) => `<span class="tc-dtag is-${p.ticketStatus === "free" ? "free" : p.adultPrice ? "paid" : "unverified"}">${p.mustVisit ? "★ " : ""}${esc(p.name)} <small>${p.ticketStatus === "free" ? "Miễn phí" : p.adultPrice ? `${vnd(p.adultPrice)}đ` : "Chưa rõ giá"}</small></span>`).join("") || "<span class=\"text-mute\">Chưa chọn địa danh nào.</span>"}
+      </div>
+      ${d.tickets.extras.length ? `<p style="margin-top:8px;">Trải nghiệm thêm: ${esc(d.tickets.extras.map((e) => e.name).join(", "))}</p>` : ""}
+      ${rangeLine("Tạm tính vé tham quan", d.tickets.costRange)}
+      ${d.tickets.excluded.length ? `<p class="tc-dcard__warn" style="margin-top:6px;">Chưa kịp xếp (${d.tickets.excluded.length}): ${esc(d.tickets.excluded.map((p) => p.name).join(", "))}</p>` : ""}
+      <p class="text-mute" style="margin-top:4px;">${esc(d.tickets.statusNote)}</p>
     </div>
 
     <div class="tc-dcard tc-dcard--wide">

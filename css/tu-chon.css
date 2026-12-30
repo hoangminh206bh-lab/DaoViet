@@ -282,8 +282,11 @@
 .tc-dossier__grid { display: grid; gap: 12px; margin-top: 16px; }
 @media (min-width: 680px) { .tc-dossier__grid { grid-template-columns: 1fr 1fr; } .tc-dcard--wide { grid-column: 1 / -1; } }
 .tc-dcard { padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); font-size: .9rem; line-height: 1.5; }
-.tc-dcard__top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.tc-dcard__top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
+.tc-dcard__head-right { display: inline-flex; align-items: center; gap: 8px; }
 .tc-dcard h3 { font-size: .95rem; font-weight: 600; color: var(--c-deep); }
+.tc-dstatus { display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px; font-size: .74rem; font-weight: 600; letter-spacing: .02em; background: rgba(168, 65, 42, .12); color: #8c2d19; border: 1px solid rgba(168, 65, 42, .25); }
+.tc-dcard__cost { margin-top: 6px; font-size: .86rem; color: var(--c-deep); }
 .tc-dossier__edit { font-size: .8rem; font-weight: 600; color: var(--seal, #a8412a); text-decoration: underline; text-underline-offset: 2px; }
 .tc-dcard__warn { color: #9a3412; font-size: .82rem; font-weight: 500; margin-top: 4px; }
 .tc-dossier__sub { margin: 4px 0 0 16px; font-size: .84rem; color: var(--ink-2); list-style: disc; }

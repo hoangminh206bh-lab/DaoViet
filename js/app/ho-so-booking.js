@@ -37,6 +37,19 @@ export function savePrivateNote(text) {
   return clean;
 }
 
+export const PART_STATUS_PLANNED = Object.freeze({
+  code: "planned",
+  label: "Dự kiến",
+});
+
+const groupRangeOf = (billData, keys) => {
+  const groups = billData?.groups || [];
+  return keys.reduce((acc, key) => {
+    const g = groups.find((x) => x.key === key);
+    return g ? [acc[0] + g.sum[0], acc[1] + g.sum[1]] : acc;
+  }, [0, 0]);
+};
+
 /** Tạo hồ sơ booking có cấu trúc chuẩn schema v1, độc lập giao diện */
 export function buildBookingDossier(st, plan, billData, cfg = DALAT_CONFIG) {
   const isInvalid = Boolean(plan?.invalid || billData?.invalid);
@@ -86,6 +99,74 @@ export function buildBookingDossier(st, plan, billData, cfg = DALAT_CONFIG) {
   const carNeeded = st.x !== "rieng" && st.d === "oto" ? carsFor(st, st.c, cfg) : 0;
   const carPassengersPerUnit = st.x !== "rieng" && st.d === "oto" ? (cfg.cars[st.c]?.passengers ?? cfg.cars[st.c]?.seats ?? null) : null;
   const bikeNeeded = st.x !== "rieng" && st.d === "may" ? Math.ceil(totalGuests / cfg.rides.may.seats) : 0;
+
+  const stayCostRange = isInvalid ? [0, 0] : groupRangeOf(billData, ["bed"]);
+  const transportCostRange = isInvalid ? [0, 0] : groupRangeOf(billData, ["way", "move"]);
+  const ticketCostRange = isInvalid ? [0, 0] : groupRangeOf(billData, ["play"]);
+
+  const accommodation = nights <= 0 ? {
+    needed: false,
+    status: PART_STATUS_PLANNED.code,
+    statusLabel: PART_STATUS_PLANNED.label,
+    statusNote: nights === 0 ? "Chuyến đi về trong ngày, không cần đặt lưu trú qua đêm." : "Khoảng ngày chưa hợp lệ.",
+    costRange: [0, 0],
+    note: nights === 0 ? "Chuyến đi về trong ngày, không cần lưu trú qua đêm." : "Khoảng ngày chưa hợp lệ.",
+  } : {
+    needed: true,
+    status: PART_STATUS_PLANNED.code,
+    statusLabel: PART_STATUS_PLANNED.label,
+    statusNote: "Chưa kiểm tra phòng trống, chưa đặt phòng với chỗ nghỉ.",
+    id: st.o,
+    type: s.type || "khac",
+    typeLabel: STAY_TYPES[s.type] || "Tự chọn",
+    sourceType: s.sourceType || "custom",
+    name: s.name,
+    areaCode: s.area,
+    areaLabel: STAY_AREAS[s.area]?.name || s.where || "",
+    roomsCount: room.roomsCount,
+    unitCapacity: room.unitCap,
+    capacity: room.capacity,
+    underCapacity: Boolean(room.underCapacity),
+    recommendedMinRooms: room.minRooms,
+    roomsSummary: room.text,
+    nights,
+    checkIn: clock(s.inAt),
+    checkOut: clock(s.outAt),
+    earlyCheckInRequested: Boolean(plan?.nap),
+    availabilityStatus: "unverified_local_draft",
+    kidPolicy: s.kidPolicy || "",
+    costRange: stayCostRange,
+  };
+
+  const transport = {
+    status: PART_STATUS_PLANNED.code,
+    statusLabel: PART_STATUS_PLANNED.label,
+    statusNote: "Ước tính phương tiện theo lựa chọn, chưa giữ vé hay đặt xe với nhà cung cấp.",
+    intercityMode: st.x,
+    intercityLabel: MODES[st.x].name,
+    originName: originName(st, cfg),
+    localMode: st.x === "rieng" ? "rieng" : st.d,
+    localLabel: st.x === "rieng" ? "Dùng xe nhà" : cfg.rides[st.d].name,
+    vehicleSize: st.x !== "rieng" && st.d === "oto" ? st.c : null,
+    passengersPerVehicle: carPassengersPerUnit,
+    vehicleCount: st.x !== "rieng" ? (st.d === "oto" ? carNeeded : st.d === "may" ? bikeNeeded : 0) : 1,
+    costRange: transportCostRange,
+  };
+
+  const tickets = {
+    status: PART_STATUS_PLANNED.code,
+    statusLabel: PART_STATUS_PLANNED.label,
+    statusNote: "Giá vé tham khảo theo từng địa danh, chưa đặt vé trực tuyến.",
+    scheduledCount: placesScheduled.length,
+    paidCount: placesScheduled.filter((p) => p.adultPrice > 0).length,
+    freeCount: placesScheduled.filter((p) => p.ticketStatus === "free").length,
+    unverifiedCount: placesScheduled.filter((p) => p.ticketStatus === "unverified").length,
+    excludedCount: placesExcluded.length,
+    items: placesScheduled,
+    extras: extrasSelected,
+    excluded: placesExcluded,
+    costRange: ticketCostRange,
+  };
 
   return {
     schemaVersion: "daoviet.booking.v1",
@@ -145,41 +226,14 @@ export function buildBookingDossier(st, plan, billData, cfg = DALAT_CONFIG) {
         ageLabel: CHILD_AGES[c.a]?.name || "",
       })),
     },
-    accommodation: nights <= 0 ? {
-      needed: false,
-      note: nights === 0 ? "Chuyến đi về trong ngày, không cần lưu trú qua đêm." : "Khoảng ngày chưa hợp lệ.",
-    } : {
-      needed: true,
-      id: st.o,
-      type: s.type || "khac",
-      typeLabel: STAY_TYPES[s.type] || "Tự chọn",
-      sourceType: s.sourceType || "custom",
-      name: s.name,
-      areaCode: s.area,
-      areaLabel: STAY_AREAS[s.area]?.name || s.where || "",
-      roomsCount: room.roomsCount,
-      unitCapacity: room.unitCap,
-      capacity: room.capacity,
-      underCapacity: Boolean(room.underCapacity),
-      recommendedMinRooms: room.minRooms,
-      roomsSummary: room.text,
-      nights,
-      checkIn: clock(s.inAt),
-      checkOut: clock(s.outAt),
-      earlyCheckInRequested: Boolean(plan?.nap),
-      availabilityStatus: "unverified_local_draft",
-      kidPolicy: s.kidPolicy || "",
-    },
-    transport: {
-      intercityMode: st.x,
-      intercityLabel: MODES[st.x].name,
-      originName: originName(st, cfg),
-      localMode: st.x === "rieng" ? "rieng" : st.d,
-      localLabel: st.x === "rieng" ? "Dùng xe nhà" : cfg.rides[st.d].name,
-      vehicleSize: st.x !== "rieng" && st.d === "oto" ? st.c : null,
-      passengersPerVehicle: carPassengersPerUnit,
-      vehicleCount: st.x !== "rieng" ? (st.d === "oto" ? carNeeded : st.d === "may" ? bikeNeeded : 0) : 1,
-    },
+    accommodation,
+    transport,
+    tickets,
+    serviceParts: [
+      { key: "accommodation", title: "Lưu trú", status: accommodation.status, statusLabel: accommodation.statusLabel, needed: accommodation.needed, costRange: accommodation.costRange },
+      { key: "transport", title: "Xe & di chuyển", status: transport.status, statusLabel: transport.statusLabel, needed: true, costRange: transport.costRange },
+      { key: "tickets", title: "Vé tham quan", status: tickets.status, statusLabel: tickets.statusLabel, needed: tickets.scheduledCount > 0, costRange: tickets.costRange },
+    ],
     places: {
       scheduled: placesScheduled,
       excluded: placesExcluded,
@@ -233,9 +287,12 @@ export function dossierToText(d) {
   const timeLine = d.trip.flightBuffersMin
     ? `- Giờ bay: đáp Liên Khương cỡ ${d.trip.arriveWindow} (về phố cỡ ${d.trip.cityArriveWindow}) · bay về cỡ ${d.trip.leaveWindow} (rời phố cỡ ${d.trip.cityLeaveWindow})`
     : `- Giờ tới / rời: cỡ ${d.trip.arriveWindow} / cỡ ${d.trip.leaveWindow}`;
+  const stayRangeText = d.accommodation.costRange?.[1] ? ` · Tạm tính: ${range(d.accommodation.costRange)}` : "";
+  const moveRangeText = d.transport.costRange?.[1] ? ` · Tạm tính: ${range(d.transport.costRange)}` : "";
+  const ticketRangeText = d.tickets.costRange?.[1] ? ` · Tạm tính: ${range(d.tickets.costRange)}` : "";
   const lines = [
     `HỒ SƠ CHUYẾN ĐI DẠO VIỆT — ${d.trip.destinationName.toUpperCase()} (${d.trip.spanLabel})`,
-    `Trạng thái: Bản nháp cục bộ (chưa kiểm tra phòng trống, chưa đặt dịch vụ với nhà cung cấp)`,
+    `Trạng thái chung: Bản nháp cục bộ (chưa kiểm tra phòng trống, chưa đặt dịch vụ với nhà cung cấp)`,
     `---`,
     `1. THÔNG TIN CHUYẾN ĐI`,
     `- Điểm đến: ${d.trip.destinationName}`,
@@ -248,29 +305,32 @@ export function dossierToText(d) {
     `- Tổng ${d.guests.total} người (${d.guests.adults} người lớn${d.guests.children ? `, ${d.guests.children} trẻ em` : ""})`,
     ...d.guests.childDetails.map((c) => `  • Bé ${c.index}: ${c.heightLabel}, ${c.ageLabel}`),
     ``,
-    `3. LƯU TRÚ & PHƯƠNG TIỆN`,
+    `3. LƯU TRÚ [Trạng thái: ${d.accommodation.statusLabel}]`,
     d.accommodation.needed
-      ? `- Chỗ nghỉ: ${d.accommodation.name} (${d.accommodation.typeLabel}) · ${d.accommodation.areaLabel} · ${d.accommodation.roomsSummary}, ${d.accommodation.nights} đêm (nhận ${d.accommodation.checkIn}, trả ${d.accommodation.checkOut}${d.accommodation.earlyCheckInRequested ? ", có nhu cầu nhận phòng sớm" : ""})${d.accommodation.underCapacity ? " [CẢNH BÁO: THIẾU SỨC CHỨA]" : ""}`
+      ? `- Chỗ nghỉ: ${d.accommodation.name} (${d.accommodation.typeLabel}) · ${d.accommodation.areaLabel} · ${d.accommodation.roomsSummary}, ${d.accommodation.nights} đêm (nhận ${d.accommodation.checkIn}, trả ${d.accommodation.checkOut}${d.accommodation.earlyCheckInRequested ? ", có nhu cầu nhận phòng sớm" : ""})${stayRangeText}${d.accommodation.underCapacity ? " [CẢNH BÁO: THIẾU SỨC CHỨA]" : ""}`
       : `- Lưu trú: ${d.accommodation.note}`,
-    `- Di chuyển nội thành: ${d.transport.localLabel}${d.transport.vehicleSize ? ` (${d.transport.vehicleCount} xe ${d.transport.vehicleSize} chỗ, tối đa ${d.transport.passengersPerVehicle} khách/xe)` : d.transport.localMode === "may" ? ` (${d.transport.vehicleCount} xe máy)` : ""}`,
     ``,
-    `4. ĐỊA DANH (${d.places.scheduled.length} nơi trong lịch${d.places.excluded.length ? `, ${d.places.excluded.length} nơi chưa kịp` : ""})`,
-    ...d.places.scheduled.map((p) => `- ${p.name}${p.mustVisit ? " [Bắt buộc]" : ""} (${p.ticketStatus === "free" ? "Miễn phí" : p.adultPrice ? `${vnd(p.adultPrice)}đ` : "Chưa xác minh giá"})`),
-    ...(d.places.extras.length ? [`- Trải nghiệm thêm: ${d.places.extras.map((e) => e.name).join(", ")}`] : []),
-    ...(d.places.excluded.length ? [`- Chưa kịp xếp: ${d.places.excluded.map((p) => p.name).join(", ")}`] : []),
+    `4. XE & DI CHUYỂN [Trạng thái: ${d.transport.statusLabel}]`,
+    `- Hai chiều: ${d.transport.intercityLabel} (từ ${d.transport.originName})`,
+    `- Nội thành: ${d.transport.localLabel}${d.transport.vehicleSize ? ` (${d.transport.vehicleCount} xe ${d.transport.vehicleSize} chỗ, tối đa ${d.transport.passengersPerVehicle} khách/xe)` : d.transport.localMode === "may" ? ` (${d.transport.vehicleCount} xe máy)` : ""}${moveRangeText}`,
     ``,
-    `5. LỊCH TRÌNH TỪNG NGÀY (ước tính theo đường chim bay ×1,35 — không phải lộ trình đo thực tế)`,
+    `5. VÉ THAM QUAN [Trạng thái: ${d.tickets.statusLabel}] (${d.tickets.scheduledCount} nơi trong lịch${d.tickets.excludedCount ? `, ${d.tickets.excludedCount} nơi chưa kịp` : ""}${ticketRangeText})`,
+    ...d.tickets.items.map((p) => `- ${p.name}${p.mustVisit ? " [Bắt buộc]" : ""} (${p.ticketStatus === "free" ? "Miễn phí" : p.adultPrice ? `${vnd(p.adultPrice)}đ` : "Chưa xác minh giá"})`),
+    ...(d.tickets.extras.length ? [`- Trải nghiệm thêm: ${d.tickets.extras.map((e) => e.name).join(", ")}`] : []),
+    ...(d.tickets.excluded.length ? [`- Chưa kịp xếp: ${d.tickets.excluded.map((p) => p.name).join(", ")}`] : []),
+    ``,
+    `6. LỊCH TRÌNH TỪNG NGÀY (ước tính theo đường chim bay ×1,35 — không phải lộ trình đo thực tế)`,
     ...d.itinerary.flatMap((day) => [
       `Ngày ${day.day}${day.dateLabel ? ` (${day.dateLabel})` : ""}:`,
       ...day.parts.map((part) => `  • ${part.name}${part.window ? ` (${part.window})` : ""}: ${part.items.map((it) => it.name || it.text).join(" → ")}`),
     ]),
     ``,
-    `6. CHI PHÍ TẠM TÍNH (kiểm tra ngày ${d.pricing.priceCheckedAt}; gồm ${d.pricing.officialRows} khoản nguồn đơn vị vận hành, ${d.pricing.secondaryRows} khoản bài tham khảo)`,
+    `7. CHI PHÍ TẠM TÍNH (kiểm tra ngày ${d.pricing.priceCheckedAt}; gồm ${d.pricing.officialRows} khoản nguồn đơn vị vận hành, ${d.pricing.secondaryRows} khoản bài tham khảo)`,
     ...d.pricing.groups.map((g) => `- ${g.name}: ${range(g.totalRange)}${g.userOverride ? " (bạn nhập)" : ""}`),
     ...(d.pricing.unpricedItems.length ? [`- Khoản chưa cộng / nhập riêng: ${d.pricing.unpricedItems.map((b) => (b.userEntered ? `${b.label}: ${vnd(b.userEntered)}đ` : b.label)).join("; ")}`] : []),
     `- Tổng tạm tính cả đoàn: ${d.pricing.isLowerBound ? "ít nhất " : ""}${range(d.pricing.totalRange)} (bình quân ${range(d.pricing.perPersonRange)}/người)`,
     ...(d.trip.budgetTarget ? [`- Ngân sách dự kiến: ${vnd(d.trip.budgetTarget)}đ`] : []),
-    ...(d.privateNotes ? ["", `7. YÊU CẦU BỔ SUNG (riêng tư, không gắn vào link chia sẻ)`, d.privateNotes] : []),
+    ...(d.privateNotes ? ["", `8. YÊU CẦU BỔ SUNG (riêng tư, không gắn vào link chia sẻ)`, d.privateNotes] : []),
   ];
   return lines.join("\n");
 }
