@@ -61,4 +61,4 @@ Thêm một câu nhắc kèm nút khi cách đi chưa hợp quãng đường: t�
 2. Từ 01/01/2027 đăng ký tên miền (việc N1).
 3. Rủ 5 tới 10 người dùng thử (việc N2).
 4. Xem giá vé xe Đà Lạt về TP.HCM.
-5. Trả lời việc T9: các lịch mẫu có đổi sang ghi khoảng giờ luôn không.
+5. Trả lời việc T9: các lịch mẫu có đổi sang ghi khoảng giờ luôn không. (Đã trả lời trong ngày: đổi. Xem [báo cáo](./2026-12-31-claude-khoang-gio.md).)

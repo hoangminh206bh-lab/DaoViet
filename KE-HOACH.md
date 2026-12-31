@@ -30,7 +30,7 @@ Câu giao việc không có chữ "được gộp vào main" thì làm trên nh�
 | Bước | Làm gì | Mã việc |
 |---|---|---|
 | 1 | Xong Đà Lạt, nhờ 5 đến 10 người thật dùng thử | N1 đến N6 |
-| 2 | Gắn link tiếp thị khi được duyệt, thêm dần vùng mới | T1 đến T9 |
+| 2 | Gắn link tiếp thị khi được duyệt, thêm dần vùng mới | T1 đến T8 |
 | 3 | Nhận yêu cầu cho **một** loại dịch vụ, chủ web tự nhắn 3 đến 5 đối tác | S1 |
 | 4 | Làm tay không xuể thì mới xây đăng nhập và trang đối tác | S2, S3 |
 | 5 | Thanh toán, hoa hồng trực tiếp | S4 |
@@ -53,7 +53,7 @@ Không nhảy bước. Chưa có khách và đối tác thật thì chưa xây h
 | T6 | Dịch trang lập lịch sang 4 thứ tiếng | T1, chủ web nói bắt đầu |
 | T7 | Đi theo tour của đối tác | đối tác thật gửi lịch và giá |
 | T8 | Gắn link tiếp thị, chuyển chỗ chứa web | chương trình đầu tiên được duyệt |
-| T9 | Giờ ở các lịch trình mẫu | chủ web trả lời một câu |
+| T9 | Giờ ở các lịch trình mẫu | **xong 31/12/2026** |
 | S1 đến S4 | Nhận yêu cầu, đăng nhập, trang đối tác, thanh toán | xem mục 6 |
 
 **Giao cho nhiều AI cùng lúc thì chia thế này, kẻo sửa đè lên nhau:**
@@ -367,7 +367,14 @@ Quy tắc cho link: chữ "Link tiếp thị" ngay cạnh, `rel="sponsored noope
 
 ### T9. Giờ ở các lịch trình mẫu
 
-Trang `chuyen-di.html` đang ghi giờ tới từng 5 phút ("5:55 – 7:25"), trong khi chủ web đã chốt trang Đà Lạt chỉ ghi khoảng. Hỏi chủ web: đổi các lịch mẫu sang "khoảng 6 giờ đến 7 giờ rưỡi" luôn không? Đồng ý thì chỉ đổi cách hiện trong `js/app/trip.js`, giữ nguyên phép tính trong `gio-di.js`.
+**Xong 31/12/2026**, mã commit `406eee5`, đã lên web. Chủ web đồng ý đổi cả 125 lịch.
+
+Cách ghi đang dùng, ai sửa trang `chuyen-di.html` thì giữ đúng như vậy:
+
+- Giờ chỉ nằm ở đầu mỗi buổi, tròn nửa tiếng: "Sáng khoảng 7 giờ đến 11 giờ rưỡi". Kéo sang buổi sau thì tên buổi cũng kéo theo: "Trưa tới chiều".
+- Từng nơi, từng chặng chỉ ghi mất bao lâu. **Đừng ghi lại giờ cho từng dòng**: làm tròn từng dòng thì rời chỗ này lúc "8 giờ rưỡi", đi 25 phút, tới chỗ kia cũng "8 giờ rưỡi".
+- Mất từ 1 giờ thì tròn 15 phút, từ 2 giờ thì tròn nửa tiếng.
+- `clockOf` trong `js/app/gio-di.js` vẫn tính tới từng 5 phút như cũ. `partsOf` cùng tệp gom thành buổi, `js/app/trip.js` chỉ lo hiện chữ.
 
 ---
 
