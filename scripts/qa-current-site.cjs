@@ -47,7 +47,7 @@ test('Lịch trình: ngày nào cũng có ăn sáng, ăn trưa, nghỉ ngơi, gi
   await open(page, 'chuyen-di.html', TRIP);
   const bad = await page.evaluate(async () => {
     const { plansOf, routes } = await import('./js/app/lich-trinh.js');
-    const { clockOf, NGU_DOC_DUONG } = await import('./js/app/gio-di.js');
+    const { clockOf, partsOf, NGU_DOC_DUONG } = await import('./js/app/gio-di.js');
     const { REGIONS, hasCoords, placeById } = await import('./js/app/data.js');
     const info = (id) => { const p = placeById(id); return { r: p.r, d: p.d, at: hasCoords(p) ? [p.lat, p.lng] : null }; };
     const out = [];
@@ -76,8 +76,18 @@ test('Lịch trình: ngày nào cũng có ăn sáng, ăn trưa, nghỉ ngơi, gi
       if (ride?.min >= 90 && rows[0].from >= 360 && ride.from < meal('am').to) say('chưa ăn sáng đã lên xe');
       rows.forEach((e) => { if (e.night && !NGU_DOC_DUONG[e.night] && !REGIONS.some((r) => r.id === e.night)) say(`nơi ngủ lạ ${e.night}`); });
     });
-    REGIONS.forEach((r) => plansOf(r.id).forEach((p, i) => check(`${r.id}#${i}`, p.days)));
-    routes().forEach((c) => check(c.id, c.days));
+    // Giờ ghi cho khách là cỡ chừng theo từng buổi: tròn nửa tiếng, buổi sau không bắt đầu trước khi buổi trước xong, không sót việc nào
+    const parts = (tag, days) => clockOf(days, info).forEach((rows, i) => {
+      const ps = partsOf(rows), say = (x) => out.push(`${tag} ngày ${i + 1}: ${x}`);
+      if (ps.reduce((n, p) => n + p.rows.length, 0) !== rows.length) say('chia buổi bị sót việc');
+      ps.forEach((p, n) => {
+        if (p.from % 30 || p.to % 30) say(`buổi ${p.part} không tròn nửa tiếng`);
+        if (p.to <= p.from) say(`buổi ${p.part} không có khoảng giờ`);
+        if (n && p.from < ps[n - 1].to) say(`buổi ${p.part} chồng giờ buổi trước`);
+      });
+    });
+    REGIONS.forEach((r) => plansOf(r.id).forEach((p, i) => { check(`${r.id}#${i}`, p.days); parts(`${r.id}#${i}`, p.days); }));
+    routes().forEach((c) => { check(c.id, c.days); parts(c.id, c.days); });
     return out;
   });
   assert.deepEqual(bad, []);
@@ -86,10 +96,10 @@ test('Lịch trình: ngày nào cũng có ăn sáng, ăn trưa, nghỉ ngơi, gi
   // Ngày sang Ninh Bình: ăn sáng ở Hà Nội rồi mới lên xe, xe chạy khoảng 2 giờ
   const day2 = await page.locator('#d2').innerText();
   assert.match(day2, /Ăn ở Hà Nội, trả phòng rồi mới lên đường[\s\S]*Ô tô · khoảng 2 giờ[\s\S]*Tràng An[\s\S]*Nghỉ trưa[\s\S]*Tới Ninh Bình, nhận phòng/);
-  // Ngày đổi chỗ ngủ phải nói rõ đêm trước ở đâu, mấy giờ lên đường, đi bao lâu
-  assert.match(day2, /Tối hôm trước ngủ ở Hà Nội, sáng thức dậy và 7:45 bắt đầu di chuyển tới Ninh Bình\. Thời gian di chuyển khoảng 2 giờ\./);
+  // Ngày đổi chỗ ngủ phải nói rõ đêm trước ở đâu, khoảng mấy giờ lên đường, đi bao lâu
+  assert.match(day2, /Tối hôm trước ngủ ở Hà Nội, sáng thức dậy và khoảng 8 giờ bắt đầu di chuyển tới Ninh Bình\. Thời gian di chuyển khoảng 2 giờ\./);
   const day3 = await page.locator('#d3').innerText();
-  assert.match(day3, /Ninh Bình → Vịnh Hạ Long[\s\S]*cộng lại 4 giờ 30 phút[\s\S]*Tối hôm trước ngủ ở Ninh Bình, sáng thức dậy đi chơi, 12:20 bắt đầu di chuyển tới Vịnh Hạ Long\. Thời gian di chuyển khoảng 3 giờ 30 phút\./);
+  assert.match(day3, /Ninh Bình → Vịnh Hạ Long[\s\S]*cộng lại chừng 4 giờ rưỡi[\s\S]*Tối hôm trước ngủ ở Ninh Bình, sáng thức dậy đi chơi, khoảng 12 giờ rưỡi bắt đầu di chuyển tới Vịnh Hạ Long\. Thời gian di chuyển khoảng 3 giờ rưỡi\./);
   assert.match(day3, /Tam Cốc[\s\S]*Ăn trưa[\s\S]*Ô tô tới Vịnh Hạ Long/);
   // Bữa nào cũng có món gợi ý, bữa trưa và tối ở quán có thêm đặc sản của đúng vùng
   assert.match(day3, /Ăn sáng[\s\S]*Gợi ý món:\s*(Bún mọc|Miến lươn)[\s\S]*Gợi ý món: Dê tái chanh[\s\S]*Nên thử thêm:/);
@@ -1206,6 +1216,19 @@ for (const [lang, htmlLang, scriptRe] of [
     assert.ok(crLocalized >= crNames.length - 5, `Ghi công ${lang}: chỉ ${crLocalized}/${crNames.length} tên được bản địa hóa`);
   });
 }
+
+test('Lịch trình chỉ ghi khoảng giờ theo buổi, không ghi giờ sát từng phút, ở cả 5 thứ tiếng', async (page) => {
+  const MARK = { vi: /^khoảng \d+ giờ( rưỡi)? đến \d+ giờ( rưỡi)?$/, en: /^around \d+:[03]0–\d+:[03]0$/, zh: /^约 \d+:[03]0–\d+:[03]0$/, ko: /^약 \d+:[03]0~\d+:[03]0$/, ja: /^\d+:[03]0〜\d+:[03]0ごろ$/ };
+  for (const [lang, mark] of Object.entries(MARK)) for (const q of ['c=xuyen-viet', 'r=phong-nha&v=2']) {
+    await open(page, `chuyen-di.html?${q}&lang=${lang}`, TRIP);
+    const parts = await page.locator('.it-slot__name small').allInnerTexts();
+    assert.ok(parts.length >= 6, `${q} (${lang}) chỉ thấy ${parts.length} buổi`);
+    for (const x of parts) assert.match(x.trim(), mark, `${q} (${lang}): "${x}"`);
+    const lines = await page.locator('.it-day__head h3, .it-go, .it-calm, .it-stop__time, .it-eat').allInnerTexts();
+    const exact = lines.filter((x) => (lang === 'vi' ? /\d:\d\d/ : /\d:(?![03]0)\d\d/).test(x) || /(^|[^\d.])0 ?(phút|min|分|분)/.test(x));
+    assert.deepEqual(exact, [], `${q} (${lang}) còn giờ sát từng phút hoặc "0 phút"`);
+  }
+});
 
 test('Đầu lịch trình không cắt mất nút khi chữ dài', async (page) => {
   for (const [w, q] of [[900, 'lang=vi&r=phan-thiet&d=4'], [1366, 'lang=vi&r=phan-thiet&d=4'], [1366, 'lang=ja&r=phan-thiet&d=4'], [1024, 'lang=en&c=xuyen-viet']]) {

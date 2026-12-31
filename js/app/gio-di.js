@@ -49,6 +49,43 @@ export function legMinutes({ by, min, note }) {
   return up5(min + 5 + (min >= 150 ? 15 : 0));
 }
 
+/** Giờ ghi cho khách là cỡ chừng, tròn nửa tiếng. Luôn về mốc gần nhất nên hai buổi liền nhau không bao giờ chồng giờ. */
+export const half = (min) => Math.round(min / 30) * 30;
+const PARTS = ["am", "noon", "pm", "eve"];
+/** Kéo dài quá mốc này thì gọi thêm tên buổi sau: "Sáng tới trưa", "Trưa tới chiều" */
+const PART_END = { am: H(12, 30), noon: H(14, 30), pm: H(18, 30) };
+/**
+ * Gom một ngày của clockOf thành từng buổi { part, last, from, to, rows }; from và to đã tròn nửa tiếng, last là buổi cuối mà nó kéo tới.
+ * Sáng tới 11 giờ, trưa tới 13 giờ 30, chiều tới 17 giờ 30; bữa tối trở đi là buổi tối.
+ */
+export function partsOf(rows) {
+  const out = [];
+  rows.forEach((e) => {
+    // Ăn trưa ngay tại chỗ thì nằm chung buổi với nơi đang chơi
+    const part = e.inside ? out.at(-1).part
+      : (e.kind === "eat" && e.x.slot === "eve") || e.from >= H(17, 30) ? "eve" : e.from < H(11) ? "am" : e.from < H(13, 30) ? "noon" : "pm";
+    if (out.at(-1)?.part !== part) out.push({ part, from: half(e.from), to: 0, rows: [] });
+    const now = out.at(-1);
+    now.rows.push(e);
+    now.to = Math.max(now.to, half(e.to));
+  });
+  // Buổi chỉ gói trong một mốc giờ (nghỉ chân 15 phút, về tới nơi) thì nhập vào buổi trước
+  const parts = out.filter((p, i) => {
+    if (!i || p.to > p.from) return true;
+    let k = i - 1;
+    while (k && out[k].to === out[k].from) k -= 1;
+    out[k].rows.push(...p.rows);
+    out[k].to = Math.max(out[k].to, p.to);
+    return false;
+  });
+  parts.forEach((p) => {
+    let i = PARTS.indexOf(p.part);
+    while (p.to > PART_END[PARTS[i]]) i += 1;
+    p.last = PARTS[i];
+  });
+  return parts;
+}
+
 /** Đường từ nơi cuối cùng về chỗ ngủ */
 function wayHome(last, lastLeg, home, out) {
   if (!last?.at || !home) return lastLeg?.min && out ? { by: lastLeg.by, min: lastLeg.min } : { by: "m", min: 15 };

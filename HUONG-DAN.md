@@ -344,7 +344,7 @@ Thường mất vài ngày tới vài tuần mới thấy trên Google, và khô
 |---|---|
 | Nội dung một địa danh | `data/places/<mã>.json` |
 | Giới thiệu một vùng | `data/regions.json` |
-| Lịch trình | `js/app/lich-trinh.js`, `js/app/lich-trinh-them.js` |
+| Lịch trình | `js/app/lich-trinh.js`, `js/app/lich-trinh-them.js`. Giờ do `js/app/gio-di.js` tính; trang chỉ ghi khoảng giờ theo buổi, tròn nửa tiếng (`partsOf`) |
 | Chữ trên nút, menu, chân trang (5 thứ tiếng) | `js/app/dict.js` |
 | Màu sắc, khoảng cách | `css/cinematic.css`, `css/tu-chon.css` |
 | Bản đồ | `js/app/basemap.js` (nhìn xa), `js/app/duong-pho.js` (đường phố) |
