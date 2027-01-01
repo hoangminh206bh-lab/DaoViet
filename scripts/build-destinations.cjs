@@ -1,6 +1,6 @@
 /* Run node scripts/build-destinations.cjs after changing place data/templates. */
 const fs=require('fs'),path=require('path'),vm=require('vm');
-const root=path.resolve(__dirname,'..'),base='https://hoangminh206bh-lab.github.io/DaoViet/';
+const root=path.resolve(__dirname,'..'),base='https://daoviet.id.vn/';
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const write=(p,s)=>{const file=path.join(root,p);fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,s);};
 const ctx=vm.createContext({});ctx.window=ctx;

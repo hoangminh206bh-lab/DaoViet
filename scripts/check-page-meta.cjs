@@ -52,7 +52,7 @@ for (const p of pages) {
 const indexable = pages.filter((p) => !p.isNoindex);
 assert.ok(indexable.length >= 28, 'số trang trong chỉ mục quá ít: ' + indexable.length);
 for (const p of indexable) {
-  assert.match(p.html, /<link rel="canonical" href="https:\/\/hoangminh206bh-lab\.github\.io\/DaoViet\//,
+  assert.match(p.html, /<link rel="canonical" href="https:\/\/daoviet\.id\.vn\//,
     p.file + ': thiếu canonical tuyệt đối');
   for (const tag of ['og:title', 'og:description', 'og:url', 'og:type', 'og:site_name']) {
     assert.match(p.html, new RegExp('property="' + tag + '" content="[^"]+"'),
@@ -110,7 +110,7 @@ for (const p of pages) {
 /* ---------- 5. sitemap khớp chính sách chỉ mục ---------- */
 const sitemap = read('sitemap.xml');
 const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-const slug = (url) => url.replace(/^https:\/\/hoangminh206bh-lab\.github\.io\/DaoViet\//, '');
+const slug = (url) => url.replace(/^https:\/\/daoviet\.id\.vn\//, '');
 const listed = new Set(locs.map(slug));
 assert.ok(locs.length === listed.size, 'sitemap có URL trùng');
 for (const p of indexable) {
@@ -121,7 +121,7 @@ for (const file of ['hanh-trinh-ven-bien.html', 'vung-tau-3d.html', 'diadanh.htm
   'vung-tau-diem-den.html', 'lienhe-thanhcong.html', '404.html']) {
   assert.ok(!listed.has(file), file + ': trang noindex không được nằm trong sitemap');
 }
-assert.match(read('robots.txt'), /Sitemap: https:\/\/hoangminh206bh-lab\.github\.io\/DaoViet\/sitemap\.xml/,
+assert.match(read('robots.txt'), /Sitemap: https:\/\/daoviet\.id\.vn\/sitemap\.xml/,
   'robots.txt phải trỏ tới sitemap');
 
 /* ---------- 6. manifest + biểu tượng ---------- */

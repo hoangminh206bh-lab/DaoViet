@@ -2,7 +2,7 @@
 
 Website khám phá du lịch Việt Nam kết hợp trải nghiệm thị giác điện ảnh (Cinematic Editorial Travel), bản đồ tương tác và công cụ lập kế hoạch chuyến đi — **xây dựng 100% thuần HTML, CSS và Vanilla JavaScript (ES Modules), không dùng framework và không cần bước build**.
 
-- **Website công khai:** https://hoangminh206bh-lab.github.io/DaoViet/
+- **Website công khai:** https://daoviet.id.vn/
 - **Tác giả:** Hoàng Văn Minh
 - **Kế hoạch, cách tính, bảng việc:** nhánh [`bao-cao`](https://github.com/hoangminh206bh-lab/DaoViet/tree/bao-cao), đọc `KE-HOACH.md` trước khi nhận việc
 

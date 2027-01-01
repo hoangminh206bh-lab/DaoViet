@@ -15,7 +15,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BASE = 'https://hoangminh206bh-lab.github.io/DaoViet/'
+BASE = 'https://daoviet.id.vn/'
 START = '  <!-- dv:page-meta -->'
 END = '  <!-- /dv:page-meta -->'
 BLOCK_RE = re.compile(r'[ \t]*<!-- dv:page-meta -->[\s\S]*?<!-- /dv:page-meta -->\n?')

@@ -8,7 +8,7 @@ const danhSach = JSON.parse(readFileSync(process.argv[2] ?? new URL("tai-anh-dot
 const thuMuc = new URL(process.argv[3] ? `${process.argv[3]}/` : "anh-moi-dot3/", goc);
 mkdirSync(thuMuc, { recursive: true });
 
-const headers = { "User-Agent": "DaoVietPhotoFinder/1.0 (https://hoangminh206bh-lab.github.io/DaoViet/)" };
+const headers = { "User-Agent": "DaoVietPhotoFinder/1.0 (https://daoviet.id.vn/)" };
 const loi = [];
 for (const [stt, anh] of danhSach.entries()) {
   const dich = new URL(anh.luuThanh, thuMuc);

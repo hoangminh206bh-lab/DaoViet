@@ -14,7 +14,7 @@ const doc = (u, macDinh) => (existsSync(u) ? JSON.parse(readFileSync(u, "utf8"))
 const ghi = (u, x) => writeFileSync(u, `${JSON.stringify(x, null, 1)}\n`);
 
 const noi = doc(new URL("can-anh-dot4.json", goc));
-const headers = { "User-Agent": "DaoVietPhotoFinder/1.0 (https://hoangminh206bh-lab.github.io/DaoViet/)" };
+const headers = { "User-Agent": "DaoVietPhotoFinder/1.0 (https://daoviet.id.vn/)" };
 const GIAY_PHEP = /^(CC0|Public domain|CC BY(-SA)? [\d.]+)/i;
 const NAM_MOI = 2020;
 const TRANG_DAU_2020 = 84_000_000; // mã trang nhỏ hơn mức này được tải lên trước 2020

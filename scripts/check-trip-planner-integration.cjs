@@ -98,7 +98,7 @@ for (const [region, ids] of [
 assert.match(read('lap-ke-hoach.html'), /href="index\.html#vung-dat"/);
 assert.doesNotMatch(read('lap-ke-hoach.html'), /href="index\.html""/);
 const sitemap = read('sitemap.xml');
-assert.match(sitemap, /<loc>https:\/\/hoangminh206bh-lab\.github\.io\/DaoViet\/lap-ke-hoach\.html<\/loc>/);
+assert.match(sitemap, /<loc>https:\/\/daoviet\.id\.vn\/lap-ke-hoach\.html<\/loc>/);
 const build = read('scripts/build-destinations.cjs');
 assert.match(build, /write\('lap-ke-hoach\.html',plannerPage\)/);
 const jekyll = read('_config.yml');

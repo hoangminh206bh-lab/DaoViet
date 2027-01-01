@@ -202,7 +202,7 @@ Ví dụ thêm nơi có mã `noi-moi` vào vùng Đà Lạt. Mã viết thườn
 **Bước 5.** Thêm dòng vào `sitemap.xml`, cạnh các dòng `dia-danh.html` khác:
 
 ```xml
-<url><loc>https://hoangminh206bh-lab.github.io/DaoViet/dia-danh.html?id=noi-moi</loc></url>
+<url><loc>https://daoviet.id.vn/dia-danh.html?id=noi-moi</loc></url>
 ```
 
 **Bước 6.** Số địa danh trong trang tự đếm, nhưng câu mô tả viết sẵn ở `index.html`, `kham-pha.html` và `lienhe.html` thì phải sửa tay: tìm `267 địa danh`, tăng thêm 1.
@@ -249,7 +249,7 @@ git merge sua-gia-da-lat
 git push origin main
 ```
 
-Chờ khoảng 2–4 phút, xem tab **Actions** trên GitHub. Dòng *Deploy Dạo Việt to GitHub Pages* có dấu xanh là web đã đổi. Mở <https://hoangminh206bh-lab.github.io/DaoViet/> và tải lại bằng `Ctrl + Shift + R`. Dấu đỏ thì web vẫn giữ bản cũ, bấm vào dòng đó để đọc lỗi. Dòng *Browser i18n QA* là bộ kiểm tra, chạy riêng: đỏ thì web vẫn đổi, nhưng cần đọc xem hỏng gì.
+Chờ khoảng 2–4 phút, xem tab **Actions** trên GitHub. Dòng *Deploy Dạo Việt to GitHub Pages* có dấu xanh là web đã đổi. Mở <https://daoviet.id.vn/> và tải lại bằng `Ctrl + Shift + R`. Dấu đỏ thì web vẫn giữ bản cũ, bấm vào dòng đó để đọc lỗi. Dòng *Browser i18n QA* là bộ kiểm tra, chạy riêng: đỏ thì web vẫn đổi, nhưng cần đọc xem hỏng gì.
 
 Không dùng `git push --force`.
 
@@ -314,6 +314,8 @@ Các bước này lấy từ [trang của iNET](https://developers.inet.vn/docs/
 | A | `@` | `185.199.110.153` |
 | A | `@` | `185.199.111.153` |
 | CNAME | `www` | `hoangminh206bh-lab.github.io` |
+
+Nếu nhà đăng ký có nút bảo vệ (proxy) cho bản ghi, như **OneShield** của iNET, thì để cả 4 bản ghi A ở **Chỉ DNS**. Còn bật thì tên miền trả về IP của họ, GitHub không xác minh được và không cho bật HTTPS.
 
 Xoá các bản ghi khác đang trỏ `@` hoặc `www` đi nơi khác. Chờ từ vài phút tới một ngày. Khi trang Pages báo kiểm tra xong thì tích **Enforce HTTPS**. Bốn số trên lấy từ [hướng dẫn của GitHub](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site), xem lại ở đó nếu không chạy.
 

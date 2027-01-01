@@ -604,7 +604,7 @@ function syncHead() {
   link.href = `${SITE}${own[1]}.html?${key}=${encodeURIComponent(id)}`;
   document.head.append(link);
 }
-const SITE = "https://hoangminh206bh-lab.github.io/DaoViet/";
+const SITE = "https://daoviet.id.vn/";
 
 /** Ghi cho Google biết trang này nói về nơi nào: tên, ảnh, toạ độ. path là phần sau địa chỉ web, img là đường dẫn ảnh trong trang. */
 export function describePage({ type, name, text, path, img, at, within }) {

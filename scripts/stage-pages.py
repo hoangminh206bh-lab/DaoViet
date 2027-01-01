@@ -16,7 +16,7 @@ from urllib.parse import unquote, urljoin, urlsplit
 from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parent.parent
-PUBLIC = 'https://hoangminh206bh-lab.github.io/DaoViet/'
+PUBLIC = 'https://daoviet.id.vn/'
 PREFIX = urlsplit(PUBLIC).path
 ENTRY_PAGES = {
     '404.html', 'index.html', 'dalat.html', 'dalat-3d.html', 'diadanh.html', 'international.html',
@@ -80,7 +80,7 @@ def site_path(raw, base):
     if not raw or raw.startswith(('#', 'data:')):
         return None
     resolved = urlsplit(urljoin(base, raw))
-    if (resolved.scheme, resolved.netloc) != ('https', 'hoangminh206bh-lab.github.io'):
+    if (resolved.scheme, resolved.netloc) != ('https', 'daoviet.id.vn'):
         return None
     require(resolved.path.startswith(PREFIX), f'Local URL escapes the project prefix: {raw!r}')
     value = unquote(resolved.path[len(PREFIX):])

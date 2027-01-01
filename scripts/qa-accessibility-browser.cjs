@@ -32,7 +32,7 @@ const pages = [
 // thêm những URL chỉ có trong danh sách tay nếu sitemap thiếu.
 const sitemapFile = path.join(__dirname, '..', 'sitemap.xml');
 if (fs.existsSync(sitemapFile)) {
-  const publicPrefix = 'https://hoangminh206bh-lab.github.io/DaoViet/';
+  const publicPrefix = 'https://daoviet.id.vn/';
   const listed = [...fs.readFileSync(sitemapFile, 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)]
     .map(m => m[1].startsWith(publicPrefix) ? m[1].slice(publicPrefix.length) : null)
     .filter(Boolean);

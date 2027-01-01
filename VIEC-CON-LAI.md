@@ -21,14 +21,14 @@ Trang gốc ghi là phạm vi công cộng, nhưng chưa tra được đúng lo�
 
 | Địa danh | Tệp | Xem ở |
 |---|---|---|
-| [Làng chài Hàm Ninh](https://hoangminh206bh-lab.github.io/DaoViet/dia-danh.html?id=lang-chai-ham-ninh) | `img/h/lang-chai-ham-ninh.webp` | [trang gốc](https://commons.wikimedia.org/wiki/File:Fishignet.jpg) |
-| [Miếu bà Phi Yến](https://hoangminh206bh-lab.github.io/DaoViet/dia-danh.html?id=mieu-ba-phi-yen) | `img/h/mieu-ba-phi-yen.webp` | [trang gốc](https://commons.wikimedia.org/wiki/File:An_S%C6%A1n_Mi%E1%BA%BFu_%E1%BB%9F_C%C3%B4n_%C4%90%E1%BA%A3o_n%C6%A1i_th%E1%BB%9D_b%C3%A0_Phi_Y%E1%BA%BFn.jpg) |
-| [Hồ Dầu Tiếng](https://hoangminh206bh-lab.github.io/DaoViet/dia-danh.html?id=ho-dau-tieng) | `img/h/ho-dau-tieng.webp` | [trang gốc](https://commons.wikimedia.org/wiki/File:Dau_Tieng_Lake_-_50766650163.png) |
-| [Viện Hải dương học Nha Trang](https://hoangminh206bh-lab.github.io/DaoViet/dia-danh.html?id=vien-hai-duong-hoc) | `img/h/vien-hai-duong-hoc.webp` | [trang gốc](https://commons.wikimedia.org/wiki/File:Vi%E1%BB%87n_H%E1%BA%A3i_d%C6%B0%C6%A1ng_h%E1%BB%8Dc_-_B%E1%BA%A3o_t%C3%A0ng_H%E1%BA%A3i_d%C6%B0%C6%A1ng_h%E1%BB%8Dc.jpg) |
-| [Núi Phja Oắc – Phja Đén](https://hoangminh206bh-lab.github.io/DaoViet/dia-danh.html?id=phja-oac) | `img/g/phja-oac-2.webp` | [trang gốc](https://commons.wikimedia.org/wiki/File:Rung_suong_mu_Phia_Oac.JPG) |
-| [Vườn quốc gia Bạch Mã](https://hoangminh206bh-lab.github.io/DaoViet/dia-danh.html?id=vuon-quoc-gia-bach-ma) | `img/g/vuon-quoc-gia-bach-ma-1.webp` | [trang gốc](https://commons.wikimedia.org/wiki/File:Thacdoquyen.jpg) |
-| [Lăng Thoại Ngọc Hầu](https://hoangminh206bh-lab.github.io/DaoViet/dia-danh.html?id=lang-thoai-ngoc-hau) | `img/h/lang-thoai-ngoc-hau.webp` | [trang gốc](https://commons.wikimedia.org/wiki/File:Tr%C6%B0%E1%BB%9Bc_l%C4%83ng_Th%E1%BA%A1i_Ng%E1%BB%8Dc_H%E1%BA%A7u.jpg) |
-| [Nhà cổ Bình Thủy](https://hoangminh206bh-lab.github.io/DaoViet/dia-danh.html?id=nha-co-binh-thuy) | `img/h/nha-co-binh-thuy.webp` | [trang gốc](https://commons.wikimedia.org/wiki/File:Nha_co_Binh_Thuy_1.jpg) |
+| [Làng chài Hàm Ninh](https://daoviet.id.vn/dia-danh.html?id=lang-chai-ham-ninh) | `img/h/lang-chai-ham-ninh.webp` | [trang gốc](https://commons.wikimedia.org/wiki/File:Fishignet.jpg) |
+| [Miếu bà Phi Yến](https://daoviet.id.vn/dia-danh.html?id=mieu-ba-phi-yen) | `img/h/mieu-ba-phi-yen.webp` | [trang gốc](https://commons.wikimedia.org/wiki/File:An_S%C6%A1n_Mi%E1%BA%BFu_%E1%BB%9F_C%C3%B4n_%C4%90%E1%BA%A3o_n%C6%A1i_th%E1%BB%9D_b%C3%A0_Phi_Y%E1%BA%BFn.jpg) |
+| [Hồ Dầu Tiếng](https://daoviet.id.vn/dia-danh.html?id=ho-dau-tieng) | `img/h/ho-dau-tieng.webp` | [trang gốc](https://commons.wikimedia.org/wiki/File:Dau_Tieng_Lake_-_50766650163.png) |
+| [Viện Hải dương học Nha Trang](https://daoviet.id.vn/dia-danh.html?id=vien-hai-duong-hoc) | `img/h/vien-hai-duong-hoc.webp` | [trang gốc](https://commons.wikimedia.org/wiki/File:Vi%E1%BB%87n_H%E1%BA%A3i_d%C6%B0%C6%A1ng_h%E1%BB%8Dc_-_B%E1%BA%A3o_t%C3%A0ng_H%E1%BA%A3i_d%C6%B0%C6%A1ng_h%E1%BB%8Dc.jpg) |
+| [Núi Phja Oắc – Phja Đén](https://daoviet.id.vn/dia-danh.html?id=phja-oac) | `img/g/phja-oac-2.webp` | [trang gốc](https://commons.wikimedia.org/wiki/File:Rung_suong_mu_Phia_Oac.JPG) |
+| [Vườn quốc gia Bạch Mã](https://daoviet.id.vn/dia-danh.html?id=vuon-quoc-gia-bach-ma) | `img/g/vuon-quoc-gia-bach-ma-1.webp` | [trang gốc](https://commons.wikimedia.org/wiki/File:Thacdoquyen.jpg) |
+| [Lăng Thoại Ngọc Hầu](https://daoviet.id.vn/dia-danh.html?id=lang-thoai-ngoc-hau) | `img/h/lang-thoai-ngoc-hau.webp` | [trang gốc](https://commons.wikimedia.org/wiki/File:Tr%C6%B0%E1%BB%9Bc_l%C4%83ng_Th%E1%BA%A1i_Ng%E1%BB%8Dc_H%E1%BA%A7u.jpg) |
+| [Nhà cổ Bình Thủy](https://daoviet.id.vn/dia-danh.html?id=nha-co-binh-thuy) | `img/h/nha-co-binh-thuy.webp` | [trang gốc](https://commons.wikimedia.org/wiki/File:Nha_co_Binh_Thuy_1.jpg) |
 
 ## Địa danh Đà Lạt còn thiếu
 
