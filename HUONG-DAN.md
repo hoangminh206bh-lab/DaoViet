@@ -205,7 +205,7 @@ Ví dụ thêm nơi có mã `noi-moi` vào vùng Đà Lạt. Mã viết thườn
 <url><loc>https://daoviet.id.vn/dia-danh.html?id=noi-moi</loc></url>
 ```
 
-**Bước 6.** Số địa danh trong trang tự đếm, nhưng câu mô tả viết sẵn ở `index.html`, `kham-pha.html` và `lienhe.html` thì phải sửa tay: tìm `267 địa danh`, tăng thêm 1.
+**Bước 6.** Số địa danh trong trang tự đếm, nhưng câu mô tả viết sẵn ở `index.html`, `kham-pha.html` và `lienhe.html` thì phải sửa tay: tìm `269 địa danh`, tăng thêm 1.
 
 **Bước 7.** Làm phần 6, rồi mở `http://localhost:8080/dia-danh.html?id=noi-moi` xem thử. Nơi mới sẽ tự có mặt trong Khám phá, Bản đồ và trang vùng, nhưng chưa có trong lịch trình. Muốn thêm vào lịch trình thì sửa `js/app/lich-trinh.js`, cách viết ghi ở đầu tệp.
 

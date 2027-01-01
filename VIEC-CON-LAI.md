@@ -4,7 +4,7 @@ Cập nhật 30/12/2026. Làm xong việc nào thì xoá dòng đó.
 
 ## Nên làm trước khi nộp đơn affiliate
 
-1. **Xem 57 ảnh cần xem lại.** Danh sách và lý do nằm ở đầu `docs/BANG-GIAY-PHEP.md`: 48 ảnh chụp cận công trình hoặc tượng, 7 ảnh có người nhận ra mặt, 1 ảnh có dấu tên người chụp, 1 ảnh minh hoạ không chụp đúng nơi đó. Ảnh có giấy phép mở của người chụp, nhưng công trình và người trong ảnh có thể có quyền riêng. Lý do phải để ý: luật Việt Nam từ 01/01/2023 cho chụp công trình, tượng đặt nơi công cộng để giới thiệu, *không nhằm mục đích thương mại* (Luật 07/2022/QH15, điều 25; xem [bản tóm tắt của Wikimedia Commons](https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/Vietnam)). Nơi nào có sẵn ảnh thay thì bảng đã ghi.
+1. **Xem 58 ảnh cần xem lại.** Danh sách và lý do nằm ở đầu `docs/BANG-GIAY-PHEP.md`: 48 ảnh chụp cận công trình hoặc tượng, 8 ảnh có người cần xem lại, 1 ảnh có dấu tên người chụp, 1 ảnh minh hoạ không chụp đúng nơi đó. Ảnh có giấy phép mở của người chụp, nhưng công trình và người trong ảnh có thể có quyền riêng. Lý do phải để ý: luật Việt Nam từ 01/01/2023 cho chụp công trình, tượng đặt nơi công cộng để giới thiệu, *không nhằm mục đích thương mại* (Luật 07/2022/QH15, điều 25; xem [bản tóm tắt của Wikimedia Commons](https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/Vietnam)). Nơi nào có sẵn ảnh thay thì bảng đã ghi.
 2. **Mở lại trang vé Phương Trang** ([futabus.vn](https://futabus.vn/)), xem giá TP.HCM – Đà Lạt có đúng 320.000 đồng một người không. Trang này chặn trình duyệt tự động, nên giá lấy từ bản lưu trên máy tìm kiếm của trang đặt vé, chuyến 17/12/2026. Sai thì sửa trong `js/app/gia-da-lat.js`.
 3. **Chạy kiểm tra link ra ngoài** trên máy của mình: `node scripts/kiem-link.mjs --ngoai`. Khoảng 1.000 link nguồn và ghi công chưa được kiểm tra, vì máy dựng web không mở được phần lớn các trang đó.
 4. **Đọc điều khoản của chương trình định nộp.** Có nơi đòi tên miền riêng, lượng khách tối thiểu, hoặc cách ghi câu hoa hồng khác với câu đang có ở chân trang.
@@ -32,24 +32,23 @@ Trang gốc ghi là phạm vi công cộng, nhưng chưa tra được đúng lo�
 
 ## Địa danh Đà Lạt còn thiếu
 
-Web có 30 nơi ở Đà Lạt, gồm cả Samten Hills, Thác Pongour, Làng Cù Lần, Thác Voi (kèm chùa Linh Ẩn) và Thiền viện Vạn Hạnh. Ngày 30/12/2026 đã thêm Chợ Đà Lạt ban ngày và Thác Bảo Đại. So với hai tour đang bán của Hoa Dalat Travel ([nội thành](https://hoadalattravel.vn/tour-da-lat/tour-noi-thanh-da-lat/), [TP.HCM – Đà Lạt 3 ngày 2 đêm](https://hoadalattravel.vn/tour-da-lat/tour-sai-gon-da-lat-3-ngay-2-dem/), xem ngày 30/12/2026), web có 14 trong 19 điểm. Còn thiếu Rừng hoa, đồi cẩm tú cầu, Puppy Farm, Dapa Hill và xưởng mứt BerryLand.
+Web có 32 nơi ở Đà Lạt, gồm cả Puppy Farm, làng hoa Vạn Thành, Samten Hills, Thác Pongour, Làng Cù Lần, Thác Voi (kèm chùa Linh Ẩn) và Thiền viện Vạn Hạnh. Ngày 30/12/2026 đã thêm Chợ Đà Lạt ban ngày và Thác Bảo Đại. So với hai tour đang bán của Hoa Dalat Travel ([nội thành](https://hoadalattravel.vn/tour-da-lat/tour-noi-thanh-da-lat/), [TP.HCM – Đà Lạt 3 ngày 2 đêm](https://hoadalattravel.vn/tour-da-lat/tour-sai-gon-da-lat-3-ngay-2-dem/), xem ngày 30/12/2026), web có 15 trong 19 điểm. Còn thiếu Rừng hoa, đồi cẩm tú cầu, Dapa Hill và xưởng mứt BerryLand.
 
 Mỗi nơi dưới đây chỉ còn thiếu ảnh giấy phép mở. Có ảnh thì làm theo phần 5 trong `HUONG-DAN.md`. Toạ độ lấy từ OpenStreetMap, trừ chỗ ghi khác.
 
-Antigravity đã tìm video YouTube giấy phép mở cho các nơi này ngày 30/12/2026, nộp 9 ảnh ở nhánh `anh-da-lat-youtube`. Không dùng ảnh nào: dính logo, viền đen, có mặt trẻ em, hoặc chỉ là cận cảnh.
+Hai ảnh mới lấy từ [hồ sơ Antigravity](https://github.com/hoangminh206bh-lab/DaoViet/blob/5e2b60da3d405cffe2adcca4c30b0fa49a80663f/docs/handover/anh-da-lat-youtube/NGUON.md). Hồ sơ ghi CC BY và ngày đăng, không ghi phiên bản giấy phép hay ngày quay. YouTube trả HTTP 403 lúc đối chiếu. Ảnh Puppy Farm có khách đứng nghiêng bên trái. Đã xem lại cả 9 ảnh. Hai khung dùng cho Puppy Farm và làng hoa Vạn Thành không có chữ hay logo đè lên, không có trẻ em trong ảnh. Bảy ảnh còn lại bị viền đen, tên kênh, logo hoặc chỉ thấy cận cảnh hoa.
 
 | Nơi | Toạ độ | Giá, giờ (tháng 12/2026) | Nguồn | Ảnh |
 |---|---|---|---|---|
-| Puppy Farm | 11.96266, 108.38907 | 120.000đ, bé 90–130 cm 70.000đ; 7:30–17:30 | [Lâm Đồng Tours](https://lamdongtours.com/dia-diem-du-lich-da-lat/check-in/nong-trai-cho-puppy-farm-da-lat/) | Chưa có |
 | Dapa Hill | chưa có | 100.000đ, xem lại | [Lâm Đồng Tours](https://lamdongtours.com/dia-diem-du-lich-da-lat/check-in/dapa-hill-da-lat/) | Chưa có |
 | Vườn cẩm tú cầu | tuỳ vườn | chưa có | [Lâm Đồng Tours](https://lamdongtours.com/dia-diem-du-lich-da-lat/thien-nhien/vuon-hoa-cam-tu-cau-da-lat/) | Pexels có ảnh cô gái váy hồng giữa vườn cẩm tú cầu Đà Lạt, nằm trong [trang tìm kiếm này](https://www.pexels.com/search/dalat%20flower%20garden/); cần mở bằng trình duyệt để lấy link ảnh |
 | Rừng hoa Đà Lạt | chưa có | chưa có | [Lâm Đồng Tours](https://lamdongtours.com/dia-diem-du-lich-da-lat/check-in/rung-hoa-da-lat/) | Chưa có |
 
-Chưa có thông tin lẫn ảnh: xưởng mứt BerryLand, ZooDoo, Mongo Land, Dalat Wonderland, làng hoa Vạn Thành.
+Chưa có thông tin lẫn ảnh: xưởng mứt BerryLand, ZooDoo, Mongo Land, Dalat Wonderland.
 
 Crazy House (Biệt thự Hằng Nga) từng có rồi được thay bằng Thung lũng Tình Yêu, vì chưa rõ quyền đối với công trình. Muốn đưa lại thì xem kỹ chỗ này trước.
 
-Trang lập lịch có Chợ Đà Lạt, Làng Cù Lần và Thiền viện Vạn Hạnh. Thác Bảo Đại, Thác Pongour, Thác Voi và Samten Hills ở xa nên để ngoài lịch. Chưa xác nhận giá vé trẻ em ở Làng Cù Lần. Giờ Thác Pongour (7:00–17:30) theo trang Nam Thiên Travel cập nhật 27/01/2026. Giá vé Thác Voi (20.000đ) lấy từ một bài cũ, trên web ghi "Tham khảo". Giờ Thiền viện Vạn Hạnh (7:00–19:00) theo trang Hoa Dalat Travel cập nhật 26/10/2026, giờ Thác Voi (8:00–17:00) theo trang Lâm Đồng Tours cập nhật 23/06/2026; cổng du lịch tỉnh ghi thác đóng lúc 16:00 nhưng không có ngày cập nhật, nên trên web có dặn tới trước 16:00.
+Trang lập lịch có Chợ Đà Lạt, Làng Cù Lần, Thiền viện Vạn Hạnh và Puppy Farm. Ghim Vạn Thành chỉ khu làng nghề, chưa có giá vé và giờ mở cửa chung cho các vườn. Thác Bảo Đại, Thác Pongour, Thác Voi và Samten Hills ở xa nên để ngoài lịch. Chưa xác nhận giá vé trẻ em ở Làng Cù Lần. Giờ Thác Pongour (7:00–17:30) theo trang Nam Thiên Travel cập nhật 27/01/2026. Giá vé Thác Voi (20.000đ) lấy từ một bài cũ, trên web ghi "Tham khảo". Giờ Thiền viện Vạn Hạnh (7:00–19:00) theo trang Hoa Dalat Travel cập nhật 26/10/2026, giờ Thác Voi (8:00–17:00) theo trang Lâm Đồng Tours cập nhật 23/06/2026; cổng du lịch tỉnh ghi thác đóng lúc 16:00 nhưng không có ngày cập nhật, nên trên web có dặn tới trước 16:00.
 
 ## Giá chưa có hoặc chưa chắc
 

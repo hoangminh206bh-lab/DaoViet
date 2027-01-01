@@ -18,7 +18,7 @@ const LOOK = {
     h/thien-vien-truc-lam-phuong-nam g/nui-ba-den-1 h/van-mieu-tran-bien h/dinh-doc-lap g/bao-tang-chung-tich-chien-tranh-1 h/chua-go-ken
     h/nui-sam h/vinwonders-nha-trang h/chua-ho-quoc h/yen-tu h/chua-tay-an h/nghia-trang-hang-duong h/ga-phan-thiet h/nha-tho-phan-thiet
     h/toan-canh-phan-thiet h/cot-moc-km0-ha-giang`,
-  [PEOPLE]: `h/cho-phien-meo-vac g/ban-lac-1 h/mieu-ba-phi-yen h/lang-gom-thanh-ha h/lang-chai-ham-ninh h/pho-co-ha-noi g/doi-cat-bay-1`,
+  [PEOPLE]: `h/puppy-farm h/cho-phien-meo-vac g/ban-lac-1 h/mieu-ba-phi-yen h/lang-gom-thanh-ha h/lang-chai-ham-ninh h/pho-co-ha-noi g/doi-cat-bay-1`,
   "Có dấu tên người chụp trên ảnh": "h/ho-than-tho",
   "Ảnh minh hoạ, không chụp đúng địa danh": "h/bao-tang-tra-long-dinh",
 };
