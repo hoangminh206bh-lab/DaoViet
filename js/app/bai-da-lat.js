@@ -1077,6 +1077,8 @@ function wire(root) {
       }
     }
     if (addPlaceBtn) {
+      // Một lượt bấm mới chấm dứt cuộn tới buổi vừa đổi trước khi đo và vẽ lại lịch.
+      window.scrollTo({ top: window.scrollY, behavior: "instant" });
       const id = addPlaceBtn.dataset.addPlace, slot = Number(addPlaceBtn.dataset.to), next = hasOwn(PLACES, id) && putInto(state, plan, id, slot);
       if (next) {
         const before = kept();

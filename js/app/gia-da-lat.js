@@ -26,6 +26,7 @@ export const SRC = {
   cho: ["MerPerle, bài tham khảo chợ đêm", `${MP}cho-dem-da-lat`, "secondary"],
   xekhach: ["MerPerle, bài tham khảo xe đi Đà Lạt", `${MP}xe-di-da-lat`, "secondary"],
   sanbay: ["MerPerle, bài tham khảo sân bay Liên Khương", `${MP}san-bay-lien-khuong-di-da-lat`, "secondary"],
+  puppy: ["Lâm Đồng Tours, vé ban ngày và giờ mở cửa Puppy Farm", "https://lamdongtours.com/dia-diem-du-lich-da-lat/check-in/nong-trai-cho-puppy-farm-da-lat/", "secondary"],
   culan: ["Làng Cù Lần, vé tham quan và giờ đón khách", "https://langculan.vn/activity/hoat-dong-hang-ngay/ve-tham-quan", "official"],
   tre: ["MerPerle, bài tổng hợp chiều cao miễn vé", `${MP}bo-tui-nhung-kinh-nghiem-du-lich-da-lat-co-tre-em`, "secondary"],
 };
@@ -109,7 +110,7 @@ const KID_UNKNOWN = { freeUnder: null, kidUnder: null, note: "chưa xác minh gi
 
 /* Vé một người: adult và kid là số tiền, hoặc [thấp, cao]. free: không bán vé. Không có adult lẫn free nghĩa là chưa rõ giá.
    le: giá khác trong ngày lễ. go: ở chơi [nhanh, thong thả] mấy phút. wait: xếp hàng nhiều nhất mấy phút vào [ngày thường, cuối tuần, lễ].
-   sector: hướng địa lý (center/south/north/east) để gom điểm cùng tuyến, hạn chế đi vòng. */
+   sector: hướng địa lý (center/south/north/east/west) để gom điểm cùng tuyến, hạn chế đi vòng. */
 export const PLACES = {
   xuanhuong: { free: true, open: ALL_DAY, go: [45, 90], sector: "center" },
   lamvien: { free: true, open: ALL_DAY, go: [30, 45], sector: "center" },
@@ -141,6 +142,15 @@ export const PLACES = {
     go: [60, 90], sector: "north",
   },
   "thien-vien-van-hanh": { free: true, open: [[H(7), H(19)]], go: [40, 75], sector: "north" },
+  "puppy-farm": {
+    adult: 120000, kid: 70000, src: "puppy", how: "vé ban ngày cho cả hai khu",
+    kidRule: {
+      freeUnder: 90, kidUnder: 131, note: "dưới 90 cm miễn vé, 90–130 cm giá trẻ em, trên 130 cm giá người lớn",
+      // Hai nhóm chiều cao trên biểu mẫu nằm giữa hai mức vé.
+      split: { u100: ["free", "kid"], h120_132: ["kid", "adult"] },
+    },
+    open: [[H(7, 30), H(17, 30)]], go: [150, 240], sector: "west",
+  },
 };
 
 /* Chơi thêm ở nơi đã chọn, go và wait thay cho số của nơi đó */

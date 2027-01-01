@@ -512,7 +512,12 @@ export function ticket(st, x) {
     return [plus(times(x.adult, st.n), times(kidPrice, kids.length)), parts.join(", ")];
   }
   let freeK = 0, kidK = 0, adultK = 0;
+  const uncertain = new Map();
   for (const c of kids) {
+    if (rule.split?.[c.h]) {
+      uncertain.set(c.h, (uncertain.get(c.h) || 0) + 1);
+      continue;
+    }
     const cm = CHILD_HEIGHTS[c.h]?.cm ?? 110;
     if (cm < rule.freeUnder || rule.freeAges?.includes(c.a)) freeK++;
     else if (cm < rule.kidUnder) kidK++;
@@ -525,6 +530,13 @@ export function ticket(st, x) {
   if (adultK) parts.push(`${say(x.adult)} × ${adultK} trẻ từ ${fmtH(rule.kidUnder)}`);
   if (kidK) parts.push(`${say(x.kid)} × ${kidK} trẻ em`);
   if (freeK) parts.push(`miễn phí × ${freeK} ${rule.freeText || `bé dưới ${fmtH(rule.freeUnder)}`}`);
+  for (const [height, count] of uncertain) {
+    const [lo, hi] = rule.split[height];
+    const prices = [lo === "free" ? 0 : pair(x[lo])[0], pair(x[hi])[1]];
+    total = plus(total, times(prices, count));
+    parts.push(`${say(prices)} × ${count} trẻ (${CHILD_HEIGHTS[height].name})`);
+  }
+  if (uncertain.size) parts.push(rule.note);
   return [total, parts.join(", ")];
 }
 

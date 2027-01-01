@@ -332,6 +332,25 @@ test("Cu Lan Village keeps its place in a shared plan and shows the child fare a
   assert.ok(tc.schedule(st).lists.flat().includes(id));
 });
 
+test("Puppy Farm keeps the day ticket and both height boundaries in shared plans", () => {
+  const id = "puppy-farm";
+  const st = tc.fromQuery(new URLSearchParams(`p=${id}&n=2&k=1`));
+  assert.deepEqual(tc.fromQuery(tc.toQuery(st)).p, [id]);
+  const price = tc.priceOf(st, id);
+  const family = (...heights) => tc.ticket({ ...st, k: heights.length, be: heights.map(h => ({ h, a: "a6_11" })) }, price);
+  assert.deepEqual(family()[0], [240000, 240000]);
+  assert.deepEqual(family("u100")[0], [240000, 310000]);
+  assert.deepEqual(family("h100_120")[0], [310000, 310000]);
+  assert.deepEqual(family("h120_132")[0], [310000, 360000]);
+  assert.deepEqual(family("h132_140")[0], [360000, 360000]);
+  assert.deepEqual(family("u100", "u100", "h120_132")[0], [310000, 500000]);
+  assert.match(family("u100")[1], /90–130 cm/);
+  assert.deepEqual(gia.PLACES[id].open, [[450, 1050]]);
+  assert.equal(gia.SRC[price.src][2], "secondary");
+  assert.ok(tc.schedule(st).lists.flat().includes(id));
+  assert.ok(!gia.PLACES["lang-hoa-van-thanh"]);
+});
+
 /* ---------- 11. Xuất phát ngoài TP.HCM & lưu trú không bịa giá ---------- */
 test("12. Non-TP.HCM origins never auto-add HCM bus fare; homestay/villa/resort never fabricate prices", () => {
   for (const tu of ["hn", "dn", "nt", "ct", "khac"]) {
