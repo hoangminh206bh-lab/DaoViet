@@ -5,17 +5,17 @@ import { initShell, showLoadError, t } from "./shell.js";
 import { langStore } from "./store.js";
 
 const MAIL = "hoangminh206bh@gmail.com";
-const UPDATED = "30/12/2026";
+const UPDATED = "02/01/2027";
 const LANG_AT = { vi: 0, en: 1, zh: 2, ko: 3, ja: 4 };
 
 const T = {
   updated: ["Cập nhật ngày {d}", "Updated {d} (day/month/year)", "更新日期：{d}（日/月/年）", "업데이트: {d} (일/월/년)", "更新日：{d}（日/月/年）"],
   lead: [
-    "Dạo Việt không có tài khoản, không đặt cookie, không gắn quảng cáo hay công cụ theo dõi. Dưới đây là những gì trang có lưu hoặc có gửi đi.",
-    "Dạo Việt has no accounts, sets no cookies and uses no ads or tracking tools. Below is what the site does save or send.",
-    "Dạo Việt 没有账号，不设置 cookie，也没有广告或跟踪工具。以下是本站会保存或发送的内容。",
-    "Dạo Việt에는 회원 계정이 없고, 쿠키를 설정하지 않으며, 광고나 추적 도구도 쓰지 않습니다. 저장하거나 전송하는 정보는 아래와 같습니다.",
-    "Dạo Việt にはアカウントがなく、Cookie も広告も追跡ツールも使っていません。保存・送信する情報は次のとおりです。",
+    "Dạo Việt không có tài khoản. Trang dùng công cụ tiếp thị liên kết Travelpayouts Drive. Công cụ này có thể ghi nhận lượt xem, lượt bấm, dùng cookie và hiện ưu đãi đặt chỗ. Dưới đây là những gì trang có lưu hoặc có gửi đi.",
+    "Dạo Việt has no accounts. The site uses the Travelpayouts Drive affiliate tool, which may record visits and clicks, use cookies and show booking offers. Below is what the site saves or sends.",
+    "Dạo Việt 没有账号。本站使用联盟营销工具 Travelpayouts Drive，它可能记录访问和点击、使用 cookie 并显示预订优惠。以下是本站会保存或发送的内容。",
+    "Dạo Việt에는 회원 계정이 없습니다. 이 사이트는 제휴 마케팅 도구 Travelpayouts Drive를 사용하며, 이 도구는 방문과 클릭을 기록하고 쿠키를 쓰며 예약 혜택을 표시할 수 있습니다. 저장하거나 전송하는 정보는 아래와 같습니다.",
+    "Dạo Việt にはアカウントがありません。本サイトはアフィリエイトツール Travelpayouts Drive を使っており、閲覧やクリックの記録、Cookie の使用、予約特典の表示を行うことがあります。保存・送信する情報は次のとおりです。",
   ],
 };
 
@@ -76,11 +76,11 @@ const PARTS = [
   {
     h: ["Liên kết tiếp thị", "Affiliate links", "推广链接", "제휴 링크", "アフィリエイトリンク"],
     p: [[
-      "Lúc này trang chưa gắn liên kết tiếp thị nào. Khi có, Dạo Việt có thể nhận hoa hồng nếu bạn đặt dịch vụ qua liên kết đó, và trang bạn mở ra có thể dùng cookie để ghi nhận. Mục này sẽ được cập nhật trước khi gắn liên kết đầu tiên.",
-      "There are no affiliate links on the site yet. Once there are, Dạo Việt may earn a commission when you book through them, and the site you land on may use cookies to record it. This section will be updated before the first link is added.",
-      "目前本站还没有任何推广链接。以后如有，你通过链接预订时 Dạo Việt 可能会获得佣金，而你打开的网站可能会用 cookie 记录。添加第一个链接之前，我们会更新本节。",
-      "아직 제휴 링크는 없습니다. 앞으로 생기면 그 링크로 예약하실 때 Dạo Việt이 수수료를 받을 수 있고, 연결된 사이트가 이를 기록하려고 쿠키를 쓸 수 있습니다. 첫 링크를 넣기 전에 이 항목을 업데이트하겠습니다.",
-      "現在、アフィリエイトリンクはありません。今後設置した場合、リンクからの予約で Dạo Việt が手数料を受け取ることがあり、移動先のサイトが記録のために Cookie を使うことがあります。最初のリンクを置く前にこの項目を更新します。",
+      "Một số liên kết đặt chỗ trên trang là liên kết tiếp thị, kể cả liên kết được Travelpayouts Drive tự đổi. Bạn đặt dịch vụ qua đó thì Dạo Việt có thể nhận hoa hồng. Dạo Việt không thu tiền của bạn; việc đặt và thanh toán diễn ra trên trang của bên bán.",
+      "Some booking links on this site are affiliate links, including links that Travelpayouts Drive converts automatically. If you book through them, Dạo Việt may earn a commission. Dạo Việt does not take your money; booking and payment happen on the seller's site.",
+      "本站部分预订链接是推广链接，包括 Travelpayouts Drive 自动转换的链接。你通过它们预订时，Dạo Việt 可能获得佣金。Dạo Việt 不向你收款，预订和付款都在商家网站上完成。",
+      "이 사이트의 일부 예약 링크는 제휴 링크이며, Travelpayouts Drive가 자동으로 바꾼 링크도 포함됩니다. 이 링크로 예약하시면 Dạo Việt이 수수료를 받을 수 있습니다. Dạo Việt은 돈을 받지 않으며, 예약과 결제는 판매처 사이트에서 이루어집니다.",
+      "本サイトの一部の予約リンクはアフィリエイトリンクで、Travelpayouts Drive が自動で置き換えたものも含みます。そこから予約すると Dạo Việt が手数料を受け取ることがあります。Dạo Việt はお金を受け取りません。予約と支払いは販売元のサイトで行います。",
     ]],
   },
   {
@@ -99,6 +99,7 @@ const SERVICES = [
   ["GitHub Pages", ["nơi đặt trang web", "hosts this website", "网站托管", "웹사이트 호스팅", "サイトの公開場所"], "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"],
   ["Google Fonts", ["phông chữ", "fonts", "字体", "글꼴", "フォント"], "https://developers.google.com/fonts/faq/privacy"],
   ["OpenFreeMap", ["đường phố trên bản đồ khi phóng gần", "map streets when you zoom in", "放大地图时的街道", "지도를 확대할 때 보이는 거리", "地図を拡大したときの道路"], "https://openfreemap.org/privacy/"],
+  ["Travelpayouts", ["liên kết tiếp thị và ưu đãi đặt chỗ", "affiliate links and booking offers", "推广链接和预订优惠", "제휴 링크와 예약 혜택", "アフィリエイトリンクと予約特典"], "https://woolly-hawk-b50.notion.site/How-to-manage-user-data-processed-by-Travelpayouts-Emerald-software-tool-383e3ad2278042fbb65c5b689bbd5c04"],
   ["EmailJS", ["chuyển thư từ form liên hệ", "delivers the contact form", "转发联系表单", "문의 양식 전달", "お問い合わせの送信"], "https://www.emailjs.com/legal/privacy-policy/"],
 ];
 

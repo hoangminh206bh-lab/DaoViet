@@ -1,5 +1,5 @@
 // Dạo Việt — trang Về Dạo Việt (5 ngôn ngữ): ai làm, trang giúp được gì, số liệu và ảnh lấy ở đâu, công ty du lịch gửi gì.
-// Có đối tác đầu tiên hoặc gắn link hoa hồng thì phải sửa mục "Có ai trả tiền cho Dạo Việt không" trong cùng lần cập nhật đó.
+// Đổi đối tác hoặc gỡ link hoa hồng thì phải sửa mục "Có ai trả tiền cho Dạo Việt không" trong cùng lần cập nhật đó.
 import { PLACES, REGIONS, esc, hero, loadCoreData, regionById, regionHero } from "./data.js";
 import { creditsBlockHtml, hydrateImages, icon, imgHtml, initShell, showLoadError, t, wireCreditsBlock } from "./shell.js";
 import { langStore } from "./store.js";
@@ -109,11 +109,11 @@ const PARTS = [
   {
     h: ["Có ai trả tiền cho Dạo Việt không", "Does anyone pay Dạo Việt?", "有人付钱给 Dạo Việt 吗", "누군가 Dạo Việt에 돈을 내나요", "Dạo Việt にお金を払っている会社はありますか"],
     p: [[
-      "Chưa có. Trang chưa hợp tác với công ty nào và chưa gắn link nhận hoa hồng. Khi nào có, Dạo Việt sẽ ghi rõ ngay cạnh link đó.",
-      "Not at this time. We have no partner companies and no commission links. If that changes, we will say so right next to the link.",
-      "目前没有。本站还没有合作公司，也没有佣金链接。以后如果有，会在链接旁边写清楚。",
-      "아직 없습니다. 제휴한 회사도, 수수료를 받는 링크도 없습니다. 생기면 해당 링크 바로 옆에 분명히 적겠습니다.",
-      "今のところありません。提携先も、紹介料が入るリンクもありません。始めるときは、そのリンクのすぐ横にはっきり書きます。",
+      "Có thể có. Trang tham gia chương trình tiếp thị liên kết Travelpayouts. Nếu bạn đặt dịch vụ qua liên kết trên trang, Dạo Việt có thể nhận hoa hồng. Dạo Việt không thu tiền của bạn.",
+      "It can happen. The site takes part in the Travelpayouts affiliate program. If you book through a link on this site, Dạo Việt may earn a commission. Dạo Việt does not take your money.",
+      "可能有。本站参加了 Travelpayouts 联盟营销计划。你通过本站链接预订时，Dạo Việt 可能获得佣金。Dạo Việt 不向你收款。",
+      "그럴 수 있습니다. 이 사이트는 Travelpayouts 제휴 프로그램에 참여합니다. 사이트의 링크로 예약하시면 Dạo Việt이 수수료를 받을 수 있습니다. Dạo Việt은 돈을 받지 않습니다.",
+      "場合によります。本サイトは Travelpayouts のアフィリエイトプログラムに参加しています。サイトのリンクから予約すると、Dạo Việt が手数料を受け取ることがあります。Dạo Việt はお金を受け取りません。",
     ]],
   },
   {
