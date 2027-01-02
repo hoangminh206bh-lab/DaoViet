@@ -36,6 +36,7 @@ test('Lịch trình: đủ 35 vùng, vùng nào cũng có nơi ghé, bữa ăn v
   for (const id of ids) {
     await page.evaluate((r) => document.querySelector(`[data-it-region="${r}"]`).click(), id);
     await page.waitForFunction((r) => new URLSearchParams(location.search).get('r') === r, id);
+    assert.equal(await page.locator('.dat-cho').count(), id === 'da-lat' ? 1 : 0, id);
     assert.ok(await page.locator('.it .it-day').count() >= 1, `${id} không có ngày nào`);
     assert.ok(await page.locator('.it .it-eat').count() >= 1, `${id} chưa ghi bữa ăn`);
     assert.ok(await page.locator('.it .it-go').count() >= 1, `${id} chưa ghi cách đi`);
@@ -560,81 +561,81 @@ test('Lịch Đà Lạt trên điện thoại: bấm gợi ý là vào đúng bu
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 }, { viewport: { width: 390, height: 844 } });
 
-test('Đi đông người: chọn xong thì phiếu đổi theo, link mở lại đúng, ghi thêm không nằm trong link, chép được cả bản tiếng Việt', async (page) => {
-  await page.addInitScript(() => { window.__copied = ''; navigator.clipboard.writeText = async (s) => { window.__copied = s; }; });
-  await open(page, 'di-doan.html?lang=vi', '#gr-rows dd');
-  const sheet = () => page.locator('.gr-sheet').innerText();
-  assert.match(await sheet(), /Đi\s+chưa chọn/);
-  await page.locator('[name="d"][value="cty"]').check({ force: true });
-  await page.fill('#gr-n', '60');
-  await page.click('[data-step="k"][data-by="1"]');
-  assert.match(await sheet(), /Công ty, 60 người lớn, 1 trẻ em/);
-  assert.match(await page.locator('#gr-cars').innerText(), /^Vừa đoàn: 1 xe 45 chỗ, 1 xe 29 chỗ\.$/);
-  // Vùng xếp theo thứ tự bấm; từ hai vùng thì có lời nhắc và thêm một câu hỏi
-  assert.equal(await page.isVisible('#gr-one'), false);
-  await page.locator('[name="v"][value="vung-tau"]').check({ force: true });
-  await page.locator('[name="v"][value="da-lat"]').check({ force: true });
-  await page.selectOption('#gr-more', 'mui-ne');
-  assert.match(await sheet(), /Vũng Tàu → Đà Lạt → Mũi Né/);
-  assert.equal(await page.isVisible('#gr-one'), true);
-  assert.equal(await page.locator('#gr-asks li').count(), 6);
-  assert.match(await page.locator('#gr-cars').innerText(), /Đà Lạt thuê có tài xế khoảng 6,2 – 6,6 triệu/);
-  await page.fill('#gr-ngay', '2027-03-15');
-  await page.fill('#gr-ve', '2027-03-12');
-  assert.match(await page.locator('#gr-date-bad').innerText(), /trước ngày đi/);
-  await page.fill('#gr-ve', '2027-03-18');
-  assert.equal(await page.locator('#gr-date-bad').innerText(), '');
-  assert.match(await sheet(), /4 ngày 3 đêm/);
-  await page.fill('#gr-ns', '3500000');
-  await page.fill('#gr-them', 'Có 3 người ăn chay <b>thử</b>');
-  assert.match(await sheet(), /3\.500\.000đ một người/);
-  assert.match(await sheet(), /ăn chay <b>thử<\/b>/);
-  await page.click('[data-copy="vi"]');
-  await page.waitForFunction(() => /Đã chép/.test(document.querySelector('#gr-said').textContent));
-  const text = await page.evaluate(() => window.__copied);
-  assert.match(text, /^PHIẾU HỎI GIÁ\nĐoàn: Công ty, 60 người lớn/);
-  assert.match(text, /ăn chay/);
-  const link = text.match(/https?:\S+$/)[0];
-  assert.doesNotMatch(decodeURIComponent(link), /chay/, 'phần ghi thêm lọt vào link');
-  assert.doesNotMatch(decodeURIComponent(page.url()), /chay/);
-  // Mở lại từ link trong phiếu, đổi sang tiếng Anh thì có thêm nút chép bản tiếng Việt
-  await page.goto(link);
-  await page.waitForSelector('#gr-rows dd');
-  assert.match(await sheet(), /60 người lớn[\s\S]*Vũng Tàu → Đà Lạt → Mũi Né[\s\S]*4 ngày 3 đêm/);
-  await page.selectOption('.lang-select', 'en');
-  await page.waitForFunction(() => /Quote request/i.test(document.querySelector('.gr-sheet').innerText));
-  assert.match(await sheet(), /60 adults, 1 child/);
-  await page.click('[data-copy="vi"]');
-  await page.waitForFunction(() => /PHIẾU HỎI GIÁ/.test(window.__copied));
-  // Bấm quá số vùng tối đa thì các thẻ còn lại khóa, có lời nhắc
-  await open(page, 'di-doan.html?lang=vi&v=da-lat.vung-tau.ha-giang.phu-quoc.da-nang.nha-trang.khong-co', '#gr-rows dd');
-  assert.equal(await page.locator('[name="v"]:checked').count(), 6);
-  assert.equal(await page.locator('#gr-more').isDisabled(), true);
-  assert.match(await page.locator('#gr-full').innerText(), /Đã đủ 6 vùng/);
+const bookingLabels = {
+  vi: ['Đặt cho chuyến này', 'Tour và vé', 'Dạo Việt có thể nhận hoa hồng nếu bạn đặt qua liên kết này.'],
+  en: ['Book for this trip', 'Tours and tickets', 'Dạo Việt may earn a commission if you book through this link.'],
+  zh: ['预订本次行程', '行程和门票', '通过此链接预订，Dạo Việt 可能获得佣金。'],
+  ko: ['이번 여행 예약하기', '투어 및 입장권', '이 링크로 예약하시면 Dạo Việt이 수수료를 받을 수 있습니다.'],
+  ja: ['この旅の予約', 'ツアー・チケット', 'このリンクから予約すると、Dạo Việt が手数料を受け取ることがあります。'],
+};
+
+async function checkBooking(page, lang) {
+  const [title, type, note] = bookingLabels[lang];
+  const box = page.locator('.dat-cho');
+  assert.equal(await box.count(), 1);
+  assert.equal(await box.locator('h2').textContent(), title);
+  assert.equal(await box.locator('h3').textContent(), type);
+  assert.equal(await box.locator('#dat-cho-note').textContent(), note);
+  assert.ok(await box.locator('#dat-cho-note').isVisible());
+  const link = box.locator('a');
+  assert.equal(await link.count(), 1);
+  assert.match(await link.textContent(), /Klook/);
+  assert.equal(await link.getAttribute('href'), 'https://klook.tpk.lv/hPaQ5fWW');
+  assert.equal(await link.getAttribute('target'), '_blank');
+  assert.equal(await link.getAttribute('rel'), 'sponsored nofollow noopener');
+  assert.equal(await link.getAttribute('aria-describedby'), 'dat-cho-note');
+  assert.ok(await link.evaluate((a) => {
+    const r = a.getBoundingClientRect();
+    return r.height >= 44 && r.left >= 0 && r.right <= innerWidth;
+  }));
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+}
+
+for (const path of ['vung-dat.html?r=da-lat', 'chuyen-di.html?r=da-lat', 'chuyen-di.html?c=mui-ne-da-lat']) {
+  test(`Đặt cho chuyến này trên điện thoại, đủ 5 ngôn ngữ • ${path}`, async (page) => {
+    await open(page, path + '&lang=vi', '.dat-cho');
+    const descriptions = new Set();
+    for (const lang of Object.keys(bookingLabels)) {
+      await page.locator('.lang-select').first().selectOption(lang);
+      await page.waitForFunction((title) => document.querySelector('.dat-cho h2')?.textContent === title, bookingLabels[lang][0]);
+      await checkBooking(page, lang);
+      descriptions.add(await page.locator('.dat-cho li p').innerText());
+    }
+    assert.equal(descriptions.size, 5);
+  }, { viewport: PHONE });
+}
+
+test('Link cũ mở lịch trình, giữ vùng đầu và ngôn ngữ, bỏ dữ liệu riêng của đoàn', async (page) => {
+  await open(page, 'di-doan.html?lang=en&v=da-lat.vung-tau&n=60&k=1&ngay=2027-03-12&ns=1000000', TRIP);
+  const dest = new URL(page.url());
+  assert.ok(dest.pathname.endsWith('/chuyen-di.html'));
+  assert.deepEqual(Object.fromEntries(dest.searchParams), { r: 'da-lat', lang: 'en' });
+  await checkBooking(page, 'en');
+  await open(page, 'di-doan.html', TRIP);
+  assert.equal(page.url(), new URL('chuyen-di.html', BASE).href);
+  assert.doesNotMatch(await (await page.request.get(new URL('sitemap.xml', BASE).href)).text(), /di-doan\.html/);
 }, { viewport: PHONE });
 
-test('Đi đông người mở được từ lịch trình, trang Đà Lạt, chân trang; trang Về Dạo Việt dẫn đúng chỗ, 5 ngôn ngữ', async (page) => {
-  await open(page, 'chuyen-di.html?r=ha-giang&lang=vi', '.it-top__group a');
-  assert.equal(await page.getAttribute('.it-top__group a', 'href'), './di-doan.html?v=ha-giang');
+test('Không còn lối vào phiếu hỏi giá, giữ liên hệ công ty du lịch và giới hạn dự toán', async (page) => {
+  const check = async () => assert.equal(await page.locator('a[href*="di-doan.html"], .dat-cho, a[href*="klook.tpk.lv"]').count(), 0);
+  await open(page, 'index.html', '.tool-grid');
+  await check();
+  await open(page, 'vung-dat.html?r=hue', '#st-all');
+  await check();
   await open(page, 'da-lat-2-ngay-1-dem.html?lang=vi&n=11', '.tc-day');
-  assert.equal(await page.isVisible('#tc-group'), false);
   await page.click('[data-step="n"][data-by="1"]');
-  assert.equal(await page.isVisible('#tc-group'), true);
-  await page.click('#tc-group-link');
-  await page.waitForSelector('#gr-rows dd');
-  assert.match(await page.locator('.gr-sheet').innerText(), /12 người lớn[\s\S]*Đà Lạt/);
-  for (const lang of ['vi', 'en', 'zh', 'ko', 'ja']) {
+  assert.ok(await page.isDisabled('[data-step="n"][data-by="1"]'));
+  await check();
+  for (const lang of Object.keys(bookingLabels)) {
     await open(page, `ve-dao-viet.html?lang=${lang}`, '.ab-firm');
-    assert.equal(await page.locator('.ab-card').count(), 4, lang);
-    assert.doesNotMatch(await page.locator('main').innerText(), /undefined|NaN|\{[a-z]+\}/, lang);
-    assert.equal(await page.locator('.site-footer a[href="./ve-dao-viet.html"], .site-footer a[href="./di-doan.html"]').count(), 2);
-    await open(page, `di-doan.html?lang=${lang}&v=da-lat.vung-tau&n=1&k=1&ngay=2027-03-12&ve=2027-03-13&ns=1000000`, '#gr-rows dd');
-    assert.doesNotMatch(await page.locator('main').innerText(), /undefined|NaN|Invalid|\{[a-z]+\}/, lang);
-    if (lang !== 'vi') assert.doesNotMatch((await page.locator('#gr-form').innerText()).replace('Lâm Đồng Tours', ''), /[ăơưạảấầẩẫậắằẳẵặẹẻẽềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/i, `${lang} còn chữ Việt`);
+    assert.equal(await page.locator('.ab-card').count(), 3, lang);
+    assert.doesNotMatch(await page.locator('main').innerText(), /undefined|NaN|\{[a-z]+\}|phiếu hỏi giá|quote request|询价单|견적 요청서|見積もり依頼書/i, lang);
+    assert.equal(await page.locator('.site-footer a[href="./ve-dao-viet.html"]').count(), 1);
+    await check();
   }
   await open(page, 'lienhe.html?type=partner&lang=vi', '#contact-type');
   assert.equal(await page.inputValue('#contact-type'), 'Công ty du lịch');
-});
+}, { viewport: PHONE });
 
 test('Trang địa danh, trang vùng và trang chủ có dữ liệu tên, ảnh, toạ độ cho máy tìm kiếm', async (page) => {
   const read = (sel) => page.evaluate((s) => JSON.parse(document.querySelector(s).textContent), sel);
@@ -651,7 +652,7 @@ test('Trang địa danh, trang vùng và trang chủ có dữ liệu tên, ảnh
 });
 
 test('Tên trên thẻ trình duyệt đổi theo ngôn ngữ, tải lại vẫn giữ', async (page) => {
-  for (const file of ['index', 'kham-pha', 'ban-do', 'chuyen-di', 'yeu-thich', 'lienhe', 'ghi-cong', 'chinh-sach', 've-dao-viet', 'di-doan']) {
+  for (const file of ['index', 'kham-pha', 'ban-do', 'chuyen-di', 'yeu-thich', 'lienhe', 'ghi-cong', 'chinh-sach', 've-dao-viet']) {
     await open(page, `${file}.html?lang=vi`, '.lang-select');
     await page.waitForFunction(() => document.title.includes('Dạo Việt'));
     const vi = await page.title();
@@ -806,6 +807,8 @@ test('Lịch trình: đổi kiểu đi, đổi sang cung nhiều vùng, link m�
     await page.locator(`.it-pick__chips [data-it-route="${id}"]`).click();
     await page.waitForFunction((x) => new URLSearchParams(location.search).get('c') === x, id);
     assert.ok(await days() >= 2, id);
+    const hasDalat = await page.locator('.it-legs [data-it-region="da-lat"]').count();
+    assert.equal(await page.locator('.dat-cho').count(), hasDalat ? 1 : 0, id);
     assert.ok(await page.locator('.it-legs li').count() >= 2, `${id} phải đi qua ít nhất hai vùng`);
     assert.doesNotMatch(await page.locator('.it').innerText(), /undefined|NaN|\[object|it\.by\./, id);
   }
@@ -945,7 +948,7 @@ test('Phím mũi tên không kéo trang vùng về đầu', async (page) => {
   await page.waitForURL(/[?&]p=/);
 });
 
-for (const [name, path, root] of [['Trang chủ', 'index.html', 'home'], ['Khám phá', 'kham-pha.html', 'explore'], ['Bản đồ', 'ban-do.html', 'map'], ['Lịch trình', 'chuyen-di.html', 'trip'], ['Vùng', 'vung-dat.html?r=hue', 'region'], ['Chi tiết', 'dia-danh.html?id=ga', 'detail'], ['Về Dạo Việt', 've-dao-viet.html', 'about'], ['Đi đông người', 'di-doan.html', 'group']]) {
+for (const [name, path, root] of [['Trang chủ', 'index.html', 'home'], ['Khám phá', 'kham-pha.html', 'explore'], ['Bản đồ', 'ban-do.html', 'map'], ['Lịch trình', 'chuyen-di.html', 'trip'], ['Vùng', 'vung-dat.html?r=hue', 'region'], ['Chi tiết', 'dia-danh.html?id=ga', 'detail'], ['Về Dạo Việt', 've-dao-viet.html', 'about'], ['Lịch trình Đà Lạt', 'chuyen-di.html?r=da-lat', 'trip']]) {
   test(`${name}: mất dữ liệu thì báo lỗi, không trắng trang`, async (page) => {
     await page.route('**/data/index.json', (r) => r.abort());
     await open(page, path, `#${root}-root [role="alert"]`);
@@ -1078,7 +1081,7 @@ test('Ghi công ảnh nằm cuối trang, không đè lên ảnh, đủ tác gi�
 // Tách theo khổ màn hình và ngôn ngữ để chạy song song
 for (const viewport of [PHONE, DESKTOP]) for (const lang of ['vi', 'en', 'zh', 'ko', 'ja']) {
   test(`Không tràn ngang, không lỗi JS ở ${viewport.width}px (${lang})`, async (page) => {
-    for (const path of ['index.html', 'kham-pha.html', 'ban-do.html', 'chuyen-di.html', 'yeu-thich.html', 'dia-danh.html?id=ga', 'vung-dat.html?r=hue', 've-dao-viet.html', 'di-doan.html?v=da-lat.vung-tau&n=60']) {
+    for (const path of ['index.html', 'kham-pha.html', 'ban-do.html', 'chuyen-di.html', 'yeu-thich.html', 'dia-danh.html?id=ga', 'vung-dat.html?r=hue', 've-dao-viet.html', 'chuyen-di.html?c=da-lat-nha-trang', 'vung-dat.html?r=da-lat']) {
       await open(page, `${path}${path.includes('?') ? '&' : '?'}lang=${lang}`, '#dv-footer .site-footer__grid');
       await page.waitForTimeout(80);
       const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);

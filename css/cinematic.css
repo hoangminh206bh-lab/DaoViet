@@ -1732,9 +1732,9 @@ body.is-themed {
 }
 @media (min-width: 1024px) { .region-row--tap, .region-open { display: none; } }
 .tool-grid { display: grid; gap: 16px; }
-@media (min-width: 700px) { .tool-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 800px) { .tool-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .tool-row__name { display: block; font-weight: 300; font-size: clamp(1.7rem, 4vw, 2.6rem); line-height: 1.08; }
-@media (min-width: 1200px) { .tool-grid { grid-template-columns: repeat(4, 1fr); } .tool-row__name { font-size: 2rem; } }
+@media (min-width: 1200px) { .tool-row__name { font-size: 2rem; } }
 .tool-row {
   display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 26px;
   border: 0; border-radius: 16px; background: var(--c-deep); color: #fff; transition: transform .35s var(--ease);
@@ -1852,8 +1852,20 @@ body.is-themed {
 .it-top__meta strong { padding: 4px 14px; border-radius: 999px; background: var(--c-pop); color: var(--c-deep); }
 .it-top__way { margin-top: 14px; line-height: 1.68; }
 .it-top__btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
-.it-top__group { margin-top: 12px; font-size: .94rem; }
-.it-top__group a { display: inline-block; padding: 6px 0; font-weight: 600; text-underline-offset: 4px; }
+/* Đặt cho chuyến này — trang vùng và lịch trình */
+.dat-cho {
+  margin-top: 24px; padding: clamp(18px, 3vw, 28px); border: 1px solid var(--line);
+  border-radius: 18px; background: var(--paper-card); color: var(--ink);
+}
+.dat-cho h2 { font-size: clamp(1.6rem, 3vw, 2rem); line-height: 1.15; font-weight: 400; color: var(--c-deep); }
+.dat-cho__group { margin-top: 16px; }
+.dat-cho__group ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px; list-style: none; padding: 0; margin: 8px 0 0; }
+.dat-cho__group li { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.dat-cho__group li p { flex: 1 1 200px; line-height: 1.5; }
+.dat-cho__group .btn { min-width: 128px; }
+#dat-cho-note { margin-top: 14px; font-size: .875rem; line-height: 1.5; color: var(--ink-2); }
+@media (min-width: 541px) { #dat-cho-note { text-align: right; } }
+@media (max-width: 540px) { .dat-cho__group .btn { width: 100%; } }
 .it-grid { display: grid; gap: 34px; margin-top: 38px; }
 .it-grid > * { min-width: 0; }
 .it-aside { display: flex; flex-direction: column; gap: 22px; }

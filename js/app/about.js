@@ -15,7 +15,7 @@ const LEAD = [
   "Dạo Việt は Hoàng Văn Minh が一人で作っているサイトです。ベトナムの旅を自分で組み立てるために使ってください。",
 ];
 
-/* Bốn việc làm được trên trang. only: chỉ hiện ở thứ tiếng đó, not: ẩn ở thứ tiếng đó */
+/* Các việc làm được trên trang. only: chỉ hiện ở thứ tiếng đó, not: ẩn ở thứ tiếng đó */
 const CARDS = [
   {
     href: "./kham-pha.html", img: () => regionHero(regionById("ha-long")),
@@ -53,17 +53,6 @@ const CARDS = [
       "看看哪些地方离得近，并用 Google 地图打开路线。",
       "어디가 서로 가까운지 보고 구글 지도로 길을 찾을 수 있습니다.",
       "どこが近いかを見て、Google マップで道順を開けます。",
-    ],
-  },
-  {
-    href: "./di-doan.html", img: () => hero("bai-truoc"),
-    h: ["Đi cả lớp, cả công ty", "Travel as a big group", "一大群人出行", "여럿이 함께 가기", "大人数で行く"],
-    p: [
-      "Chọn vùng, số người, ngày đi. Trang soạn phiếu hỏi giá để bạn gửi công ty du lịch.",
-      "Choose regions, people and dates. The site writes a quote request you can send to a tour company.",
-      "选好地区、人数和日期，本站会写好询价单，你可以发给旅行社。",
-      "지역, 인원, 날짜를 고르면 여행사에 보낼 견적 요청서를 만들어 줍니다.",
-      "エリア・人数・日程を選ぶと、旅行会社に送る見積もり依頼書ができます。",
     ],
   },
 ];

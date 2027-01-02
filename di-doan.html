@@ -3,39 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Đi đông người — Dạo Việt</title>
-  <meta name="description" content="Chọn vùng, số người, ngày đi rồi chép phiếu hỏi giá gửi công ty du lịch. Dùng cho gia đình, nhóm bạn, lớp học và công ty." />
-  <link rel="canonical" href="https://daoviet.id.vn/di-doan.html" />
-  <meta property="og:site_name" content="Dạo Việt" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Đi đông người — Dạo Việt" />
-  <meta property="og:description" content="Chọn vùng, số người, ngày đi rồi chép phiếu hỏi giá gửi công ty du lịch. Dùng cho gia đình, nhóm bạn, lớp học và công ty." />
-  <meta property="og:url" content="https://daoviet.id.vn/di-doan.html" />
+  <title>Lịch trình từng vùng — Dạo Việt</title>
+  <meta name="robots" content="noindex" />
+  <link rel="canonical" href="https://daoviet.id.vn/chuyen-di.html" />
+  <meta property="og:title" content="Lịch trình từng vùng — Dạo Việt" />
+  <meta property="og:description" content="Xem lịch trình từng ngày ở một vùng hoặc trên cung đường qua nhiều vùng." />
   <meta property="og:image" content="https://daoviet.id.vn/images/brand/chia-se.jpg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Ruộng bậc thang Mù Cang Chải lúc nắng sớm" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#f4efe6" />
-  <link rel="icon" href="./images/brand/favicon.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./css/cinematic.css" />
-  <link rel="stylesheet" href="./css/tu-chon.css" />
-  <link rel="stylesheet" href="./css/doan.css" />
-  <link rel="stylesheet" href="./css/festive.css" />
-  <link rel="modulepreload" href="./js/app/group.js" />
-  <link rel="modulepreload" href="./js/app/data.js" />
-  <link rel="modulepreload" href="./js/app/dict.js" />
-  <link rel="modulepreload" href="./js/app/group-names.js" />
-  <link rel="modulepreload" href="./js/app/store.js" />
-  <link rel="modulepreload" href="./js/app/shell.js" />
-  <link rel="modulepreload" href="./js/app/search.js" />
-  <link rel="modulepreload" href="./js/app/festive.js" />
-  <link rel="modulepreload" href="./js/app/gia-da-lat.js" />
-  <link rel="preload" href="./data/index.json" as="fetch" crossorigin />
-  <link rel="preload" href="./data/regions.json" as="fetch" crossorigin />
+  <noscript><meta http-equiv="refresh" content="0;url=./chuyen-di.html" /></noscript>
   <!-- Travelpayouts Drive (link hoa hồng). Gỡ thì gỡ ở mọi trang và sửa lại trang chính sách, giới thiệu. -->
   <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
     (function () {
@@ -46,10 +20,17 @@
       document.head.appendChild(script);
     })();
   </script>
+  <script>
+    // Link cũ dùng v cho danh sách vùng, còn trang lịch trình dùng v cho thứ tự lịch.
+    const old = new URLSearchParams(location.search);
+    const trip = new URL("./chuyen-di.html", location.href);
+    const region = old.get("v")?.split(".")[0] || old.get("r");
+    if (region && /^[a-z][a-z0-9-]*$/.test(region)) trip.searchParams.set("r", region);
+    if (["vi", "en", "zh", "ko", "ja"].includes(old.get("lang"))) trip.searchParams.set("lang", old.get("lang"));
+    location.replace(trip.href);
+  </script>
 </head>
 <body>
-  <a href="#main" class="skip-link">Bỏ qua đến nội dung</a>
-  <main id="main" tabindex="-1"><div id="group-root"></div></main>
-  <script type="module" src="./js/app/group.js"></script>
+  <main><a href="./chuyen-di.html">Lịch trình · Itineraries · 行程 · 여행 일정 · 旅程</a></main>
 </body>
 </html>

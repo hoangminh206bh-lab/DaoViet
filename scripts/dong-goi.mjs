@@ -27,7 +27,7 @@ const write = (p, s) => { mkdirSync(dirname(join(OUT, p)), { recursive: true });
 const copy = (p) => { mkdirSync(dirname(join(OUT, p)), { recursive: true }); cpSync(join(ROOT, p), join(OUT, p), { recursive: true }); };
 
 const PAGES = ["index", "kham-pha", "vung-dat", "dia-danh", "ban-do", "chuyen-di", "yeu-thich",
-  "ghi-cong", "lienhe", "chinh-sach", "ve-dao-viet", "di-doan", "da-lat-2-ngay-1-dem"];
+  "ghi-cong", "lienhe", "chinh-sach", "ve-dao-viet", "da-lat-2-ngay-1-dem"];
 
 /* Mã nguồn và dữ liệu */
 ["css/cinematic.css", "css/tu-chon.css", "css/doan.css", "css/festive.css", "js/app", "js/lienhe.js", "libs", "data/index.json", "data/regions.json", "data/regions-en.json",
@@ -62,7 +62,7 @@ write("js/khoi-dong.js", `/* Chọn cách chạy mã của trang.
 
 /* Bản gộp cho trường hợp nhấp đúp */
 const entry = join(OUT, "js/_vao.js");
-writeFileSync(entry, `const trang = {\n${Object.keys(modules).map((m) => `  ${m}: () => import("./app/${m}.js"),`).join("\n")}\n};\ntrang[document.currentScript.dataset.trang]();\n`);
+writeFileSync(entry, `const trang = {\n${Object.keys(modules).map((m) => `  ${JSON.stringify(m)}: () => import("./app/${m}.js"),`).join("\n")}\n};\ntrang[document.currentScript.dataset.trang]();\n`);
 execFileSync("npx", ["--yes", "esbuild@0.28.2", entry, "--bundle", "--format=iife", "--charset=utf8", "--minify-whitespace", "--minify-syntax",
   "--log-level=warning", `--outfile=${join(OUT, "js/mo-truc-tiep/trang.js")}`], { stdio: "inherit" });
 rmSync(entry);
@@ -121,7 +121,6 @@ yeu-thich.html            Nơi đã lưu
 ghi-cong.html             Nguồn ảnh và giấy phép
 chinh-sach.html           Chính sách bảo mật
 ve-dao-viet.html          Ai làm trang, số liệu lấy ở đâu, công ty du lịch gửi gì
-di-doan.html              Đi đông người, soạn phiếu hỏi giá
 da-lat-2-ngay-1-dem.html  Tự chọn chuyến Đà Lạt và tính tiền
 
 CÁC THƯ MỤC

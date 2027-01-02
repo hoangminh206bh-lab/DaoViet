@@ -107,10 +107,10 @@ Trang lập lịch & dự toán Đà Lạt (`da-lat-2-ngay-1-dem.html`) hiện m
 - Hà Tiên: Thạch Động, Biển Mũi Nai
 - Sóc Trăng – Bạc Liêu: Cánh đồng điện gió Bạc Liêu, Nhà Công tử Bạc Liêu
 
-## Hai trang thêm ngày 30/12/2026
+## Liên kết đặt dịch vụ
 
-- `di-doan.html` (Đi đông người) chỉ soạn phiếu để khách tự gửi, không gửi đi đâu và không lưu. Có đối tác nhận khách đoàn thì mới thêm nút gửi thẳng cho họ.
-- `ve-dao-viet.html` (Về Dạo Việt) đang ghi "chưa hợp tác với công ty nào và chưa gắn link nhận hoa hồng". **Ngày gắn link hoa hồng đầu tiên phải sửa câu này** ở mục "Có ai trả tiền cho Dạo Việt không" trong `js/app/about.js`, đủ 5 thứ tiếng.
+- Cập nhật từng hãng trong `js/app/dat-cho.js`. Trang Đà Lạt và lịch trình đi qua Đà Lạt hiện có liên kết Klook. Việc đặt và thanh toán diễn ra trên trang của hãng.
+- Khi đổi đối tác, kiểm tra lại nội dung tiếp thị liên kết ở trang giới thiệu và chính sách trong cả 5 ngôn ngữ.
 - Vũng Tàu, Hà Giang và 32 vùng còn lại chưa có trang tính tiền như Đà Lạt.
 
 ## Chưa kiểm tra

@@ -352,7 +352,7 @@ Thường mất vài ngày tới vài tuần mới thấy trên Google, và khô
 | Bản đồ | `js/app/basemap.js` (nhìn xa), `js/app/duong-pho.js` (đường phố) |
 | Trang lập lịch & dự toán Đà Lạt | `js/app/bai-da-lat.js`, `js/app/gia-da-lat.js`, `js/app/tinh-chuyen.js`, `js/app/xep-ngay.js`, `js/app/ho-so-booking.js` |
 | Bộ test thuật toán booking | `scripts/test-booking-planner.mjs` |
-| Trang Đi đông người (phiếu hỏi giá) | `js/app/group.js`, `css/doan.css` |
+| Liên kết đặt dịch vụ trên trang vùng và lịch trình | `js/app/dat-cho.js` |
 | Trang Về Dạo Việt | `js/app/about.js`, `css/doan.css` |
 | Chính sách bảo mật | `js/app/policy.js` |
 | Đổi địa chỉ web khi có tên miền | `scripts/doi-ten-mien.mjs`, cách làm ở phần 10 |

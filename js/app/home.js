@@ -291,7 +291,6 @@ function renderHome() {
       <div class="tool-grid">${[
         { href: "./ban-do.html", k: "tools.map", c: regionById("ha-long").theme },
         { href: "./chuyen-di.html", k: "tools.trip", c: regionById("hoi-an").theme },
-        { href: "./di-doan.html", k: "tools.group", c: regionById("vung-tau").theme },
         { href: "./yeu-thich.html", k: "tools.fav", c: regionById("ha-giang").theme },
       ].map((it, i) => `
         <a href="${it.href}" class="tool-row reveal" style="--c-deep:${esc(it.c[0])};--c-pop:${esc(it.c[1])}">

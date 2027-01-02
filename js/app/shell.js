@@ -489,7 +489,6 @@ export function initShell(opts = {}) {
 
     const allMobileLinks = [
       ...links,
-      { id: "group", href: "./di-doan.html", label: t("nav.group") },
       { id: "about", href: "./ve-dao-viet.html", label: t("nav.about") },
       { id: "credits", href: "./ghi-cong.html", label: t("nav.credits") },
     ];
@@ -536,7 +535,7 @@ export function initShell(opts = {}) {
           <p class="site-footer__tag">${esc(t("foot.tag"))}</p>
           <p class="site-footer__stats"><strong>${pCount}</strong> ${esc(t("foot.places"))}<strong>${rCount}</strong> ${esc(t("foot.regions"))}</p>
         </div>
-        ${col(t("foot.nav"), [["./kham-pha.html", t("nav.explore")], ["./ban-do.html", t("nav.map")], ["./chuyen-di.html", t("nav.trip")], ["./di-doan.html", t("nav.group")], ["./yeu-thich.html", t("nav.fav")], ["./lienhe.html", t("nav.contact")], ["./ghi-cong.html", t("nav.credits")]])}
+        ${col(t("foot.nav"), [["./kham-pha.html", t("nav.explore")], ["./ban-do.html", t("nav.map")], ["./chuyen-di.html", t("nav.trip")], ["./yeu-thich.html", t("nav.fav")], ["./lienhe.html", t("nav.contact")], ["./ghi-cong.html", t("nav.credits")]])}
         ${MACROS.filter((m) => FOOT_REGIONS[m.id]).map((m) => col(t(m.key), regionLinks("vung-dat", FOOT_REGIONS[m.id]))).join("")}
         ${col(t("foot.trips"), regionLinks("chuyen-di", ["ha-giang", "da-nang", "da-lat", "phu-quoc", "can-tho"]))}
       </div>

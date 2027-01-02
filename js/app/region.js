@@ -1,4 +1,5 @@
 // Dạo Việt — Region Panorama Stage & Story Controller (Pure Vanilla ES Module)
+import { datChoHtml } from "./dat-cho.js";
 import {
   dayRange,
   PLACES, REGIONS, esc, groupName, hasTranslation, hero, loadCoreData, loadPlace, monthName,
@@ -26,23 +27,6 @@ let infoOpen = false;
 let pickedGroup = "";
 let containMode = false;
 let keyHandler = null;
-
-// Link hoa hồng tạo tay trong Travelpayouts, mỗi vùng một link. Câu báo hoa hồng luôn đi kèm nút.
-const KLOOK_LINKS = { "da-lat": "https://klook.tpk.lv/hPaQ5fWW" };
-const KLOOK_TEXT = {
-  vi: ["Tour và vé Đà Lạt trên Klook", "Dạo Việt có thể nhận hoa hồng nếu bạn đặt qua liên kết này."],
-  en: ["Da Lat tours and tickets on Klook", "Dạo Việt may earn a commission if you book through this link."],
-  zh: ["在 Klook 查看大叻行程与门票", "通过此链接预订，Dạo Việt 可能获得佣金。"],
-  ko: ["Klook에서 달랏 투어·입장권 보기", "이 링크로 예약하시면 Dạo Việt이 수수료를 받을 수 있습니다."],
-  ja: ["Klookでダラットのツアー・チケットを見る", "このリンクから予約すると、Dạo Việt が手数料を受け取ることがあります。"],
-};
-function klookHtml(id, lang) {
-  const url = KLOOK_LINKS[id];
-  if (!url) return "";
-  const [label, note] = KLOOK_TEXT[lang] || KLOOK_TEXT.en;
-  return `<p style="margin-top:14px;"><a href="${url}" class="btn" target="_blank" rel="sponsored nofollow noopener">${label}</a></p>
-        <p style="margin-top:8px;font-size:.8rem;opacity:.75;">${note}</p>`;
-}
 
 function renderPage() {
   if (keyHandler) { document.removeEventListener("keydown", keyHandler); keyHandler = null; }
@@ -175,7 +159,7 @@ function renderPage() {
           <div><dt class="eyebrow pop">${esc(t("tips"))}</dt><dd style="margin-top:8px;font-size:.95rem;"><ul style="list-style:disc;padding-left:18px;display:flex;flex-direction:column;gap:4px;">${rTips.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></dd></div>
         </dl>
         <p style="margin-top:22px;display:flex;flex-wrap:wrap;gap:12px;">${tripBtnHtml(r, "btn btn-solid")}${costLinkHtml(r.id, lang, "btn")}</p>
-        ${klookHtml(r.id, lang)}
+        ${datChoHtml([r.id], lang)}
       </section>
 
       <!-- 3. ALL PLACES IN THIS REGION -->
