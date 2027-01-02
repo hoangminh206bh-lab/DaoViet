@@ -256,17 +256,15 @@ test('Địa danh Đà Lạt giữ dòng giới thiệu dưới tên khi đổi 
   assert.ok(cut.length <= 1, cut.join('\n'));
 });
 
-test('Chân trang có câu hoa hồng và chính sách bảo mật; trang Liên hệ có email bấm được, 5 ngôn ngữ', async (page) => {
+test('Chân trang có chính sách bảo mật; trang Liên hệ có email bấm được, 5 ngôn ngữ', async (page) => {
   const seen = new Set();
   for (const lang of ['vi', 'en', 'zh', 'ko', 'ja']) {
     await open(page, `chinh-sach.html?lang=${lang}`, '.doc h2');
     assert.equal(await page.locator('.doc h2').count(), 6);
     assert.equal(await page.locator('.site-footer a[href="./chinh-sach.html"]').count(), 1);
-    seen.add(await page.locator('.site-footer__aff').innerText());
     seen.add(await page.locator('.doc').innerText());
   }
-  assert.equal(seen.size, 10);
-  assert.ok(seen.has('Dạo Việt có thể nhận hoa hồng khi bạn đặt dịch vụ qua liên kết tiếp thị trên trang.'));
+  assert.equal(seen.size, 5);
   await open(page, 'lienhe.html?lang=vi', '.contact-card');
   assert.ok(await page.locator('main a[href="mailto:hoangminh206bh@gmail.com"]:visible').count() >= 2);
 });

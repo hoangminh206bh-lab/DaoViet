@@ -355,7 +355,6 @@ select.field { padding-right: 2.1rem; }
 .site-footer__bottom-inner {
   display: flex; flex-direction: column; gap: 8px;
 }
-.site-footer__aff { margin-bottom: 12px; line-height: 1.55; }
 .site-footer__bottom-inner a { color: inherit; text-underline-offset: 3px; }
 @media (min-width: 640px) {
   .site-footer__bottom-inner { flex-direction: row; justify-content: space-between; }

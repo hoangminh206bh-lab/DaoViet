@@ -329,7 +329,6 @@ export const DICT = {
   "nav.about": ["Về Dạo Việt", "About Dạo Việt", "关于 Dạo Việt", "Dạo Việt 소개", "Dạo Việt について"],
   "nav.group": ["Đi đông người", "Group trips", "团体出行", "단체 여행", "グループ旅行"],
   "nav.policy": ["Chính sách bảo mật", "Privacy", "隐私政策", "개인정보 처리방침", "プライバシーポリシー"],
-  "foot.aff": ["Dạo Việt có thể nhận hoa hồng khi bạn đặt dịch vụ qua liên kết tiếp thị trên trang.", "Dạo Việt may earn a commission when you book through affiliate links on this site.", "如果你通过本站的推广链接预订服务，Dạo Việt 可能会获得佣金。", "이 사이트의 제휴 링크로 예약하시면 Dạo Việt이 수수료를 받을 수 있습니다.", "このサイトのアフィリエイトリンクから予約された場合、Dạo Việt が手数料を受け取ることがあります。"],
   "ct.note": ["Nếu thư không gửi được, trang sẽ báo ngay và bạn có thể sao chép nội dung để gửi lại.", "If your message cannot be sent, we will tell you right away so you can copy it and try again.", "如果发送失败，页面会立即提示，你可以复制内容后重新发送。", "전송되지 않으면 바로 알려 드리며, 내용을 복사해 다시 보낼 수 있습니다.", "送信できなかった場合はすぐにお知らせし、内容をコピーして再送できます。"],
   "plan.gmaps": ["Chỉ đường Google Maps","Directions in Google Maps","谷歌地图路线","Google 지도 길찾기","Google マップで経路"],
   "home.compass.make": ["Gợi ý cho tôi", "Suggest places for me", "帮我推荐", "나에게 맞는 곳 추천", "おすすめを見る"],
